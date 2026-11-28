@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { timeAgo, catBadgeClass } from '@/lib/portal/format';
+import { materiaEstaticaMaisRecente } from '@/data/materias-estaticas';
 
 const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPA_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -37,7 +38,13 @@ async function fetchHeroPost(): Promise<Post | null> {
 }
 
 export default async function HomeHero() {
-  const post = await fetchHeroPost();
+  const doBanco   = await fetchHeroPost();
+  const estatica  = materiaEstaticaMaisRecente();
+  // Usa a matéria estática quando ela é mais nova que a última do banco (ou o banco falhou)
+  const post: Post | null =
+    estatica && (!doBanco || new Date(estatica.criado_em) > new Date(doBanco.criado_em))
+      ? estatica
+      : doBanco;
 
   return (
     <section className="relative w-full overflow-hidden" style={{ height: 'clamp(420px, 65vh, 720px)' }}>
