@@ -18,7 +18,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: 'O Novorizontino',
-  description: 'Portal oficial da torcida do Novorizontino',
+  description: 'Mídia independente do torcedor do Novorizontino',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,

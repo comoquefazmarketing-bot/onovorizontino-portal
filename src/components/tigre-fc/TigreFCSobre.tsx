@@ -79,7 +79,7 @@ export default function TigreFCSobre() {
         <div className="hero-scan" />
 
         <div className="bc" style={{ fontSize:11, fontWeight:700, letterSpacing:6, color:'#F5C400', textTransform:'uppercase', opacity:.7, marginBottom:12 }}>
-          Fantasy League · Novorizontino · Série B 2026
+          Fantasy League · Novorizontino · Temporada 2027
         </div>
         <img src={TIGRE_FC_LOGO} className="hero-logo" alt="Tigre FC" style={{ width:100, height:100, objectFit:'contain', margin:'0 0 20px' }} />
         <h1 className="bc" style={{ fontSize:'clamp(64px,16vw,140px)', fontWeight:900, fontStyle:'italic', textTransform:'uppercase', letterSpacing:-3, lineHeight:.85, animation:'fadeUp .8s .5s both', color:'#fff' }}>

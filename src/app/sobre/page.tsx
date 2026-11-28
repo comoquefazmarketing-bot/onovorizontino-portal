@@ -90,7 +90,7 @@ export default function SobrePage() {
 
           <p className="fade-3 text-zinc-400 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
             Somos o principal veículo de comunicação digital dedicado exclusivamente ao{' '}
-            <strong className="text-white">Grêmio Novorizontino</strong> — o Tigre do Vale da Série B 2026.
+            <strong className="text-white">Grêmio Novorizontino</strong> — o Tigre do Vale, campeão da Série B 2026 e estreante na Série A em 2027.
           </p>
         </div>
       </header>

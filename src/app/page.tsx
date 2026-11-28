@@ -7,13 +7,14 @@ import ProximoJogo, { type JogoData } from '@/components/portal/ProximoJogo';
 import Manifesto        from '@/components/sections/Manifesto';
 import CTSection        from '@/components/sections/CTSection';
 import TigreFCShowcase  from '@/components/sections/TigreFCShowcase';
+import NovaEraFuria     from '@/components/sections/NovaEraFuria';
 import Footer        from '@/components/layout/Footer';
 
 /* ── Metadata estática da home ──────────────────────────────────────────── */
 export const metadata: Metadata = {
-  title: 'O Novorizontino — Portal oficial da torcida',
+  title: 'O Novorizontino — A mídia independente do torcedor aurinegro',
   description:
-    'Notícias, análises, escalações e o Tigre FC — o jogo oficial da torcida do Novorizontino. Acompanhe o Tigrão na Série B do Brasileirão.',
+    'Notícias, análises, escalações e o Tigre FC — o fantasy game da torcida do Novorizontino. Cobertura independente do campeão da Série B 2026 rumo à Série A 2027.',
   metadataBase: new URL('https://www.onovorizontino.com.br'),
   alternates: {
     canonical: 'https://www.onovorizontino.com.br',
@@ -22,30 +23,30 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://www.onovorizontino.com.br',
     siteName: 'O Novorizontino',
-    title: 'O Novorizontino — Portal oficial da torcida',
+    title: 'O Novorizontino — A mídia independente do torcedor aurinegro',
     description:
-      'Notícias, análises, escalações e o Tigre FC — o jogo oficial da torcida do Novorizontino.',
+      'Notícias, análises, escalações e o Tigre FC — cobertura independente do campeão da Série B rumo à Série A 2027.',
     locale: 'pt_BR',
     images: [
       {
         url: 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png',
         width: 1200,
         height: 630,
-        alt: 'O Novorizontino — Portal oficial da torcida',
+        alt: 'O Novorizontino — A mídia independente do torcedor aurinegro',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'O Novorizontino — Portal oficial da torcida',
+    title: 'O Novorizontino — A mídia independente do torcedor aurinegro',
     description:
-      'Notícias, análises, escalações e o Tigre FC — o jogo oficial da torcida do Novorizontino.',
+      'Notícias, análises, escalações e o Tigre FC — cobertura independente do campeão da Série B rumo à Série A 2027.',
     images: [
       'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png',
     ],
   },
   keywords: [
-    'Novorizontino', 'Grêmio Novorizontino', 'Série B', 'Brasileirão',
+    'Novorizontino', 'Grêmio Novorizontino', 'FURIA Novorizontino', 'Série A 2027', 'Brasileirão', 'Paulistão 2027',
     'futebol', 'torcida', 'notícias', 'Tigre FC', 'escalação',
   ],
   robots: { index: true, follow: true },
@@ -77,7 +78,7 @@ const jsonLd = {
       '@id': 'https://www.onovorizontino.com.br/#website',
       url: 'https://www.onovorizontino.com.br',
       name: 'O Novorizontino',
-      description: 'Portal oficial da torcida do Novorizontino',
+      description: 'Mídia independente do torcedor do Novorizontino',
       publisher: { '@id': 'https://www.onovorizontino.com.br/#organization' },
       inLanguage: 'pt-BR',
       potentialAction: {
@@ -167,6 +168,7 @@ export default async function Home() {
       <main className="min-h-screen bg-bg">
         <ProximoJogo jogo={jogo} />
         <HomeHero />
+        <NovaEraFuria />
         <HomeNewsGrid />
         <TigreFCShowcase />
         <Manifesto />

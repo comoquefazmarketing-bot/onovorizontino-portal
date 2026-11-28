@@ -8,8 +8,8 @@ import BuscaNoticia from '@/components/portal/BuscaNoticia';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Notícias do Grêmio Novorizontino | Série B 2026',
-  description: 'Todas as notícias do Grêmio Novorizontino. Cobertura completa da Série B 2026.',
+  title: 'Notícias do Novorizontino | Campeão da Série B, Série A 2027',
+  description: 'Todas as notícias do Novorizontino: título da Série B 2026, parceria com a FURIA e a preparação para Paulistão e Série A 2027.',
 };
 
 const SUPA_URL  = process.env.NEXT_PUBLIC_SUPABASE_URL!;

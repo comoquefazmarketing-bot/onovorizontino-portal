@@ -95,7 +95,7 @@ export default function TigreFCShowcase() {
             {/* Badge */}
             <div style={{ display:'inline-flex', alignItems:'center', gap:8, background:'rgba(245,196,0,.07)', border:'1px solid rgba(245,196,0,.2)', borderRadius:8, padding:'5px 14px', marginBottom:20 }}>
               <img src={LOGO_TIGRE} style={{ width:16, height:16, objectFit:'contain' }} alt="" />
-              <span style={{ fontSize:9, fontWeight:900, color:'#F5C400', textTransform:'uppercase', letterSpacing:3 }}>NOVORIZONTINO FC · TEMPORADA 2026</span>
+              <span style={{ fontSize:9, fontWeight:900, color:'#F5C400', textTransform:'uppercase', letterSpacing:3 }}>TIGRE FC · TEMPORADA 2027</span>
               <span style={{ width:6, height:6, borderRadius:'50%', background:'#4ade80', animation:'sc-dot 1.2s ease infinite' }} />
             </div>
 
@@ -107,7 +107,7 @@ export default function TigreFCShowcase() {
             </h2>
 
             <p style={{ fontSize:13, color:'#777', lineHeight:1.8, margin:'22px 0 30px', maxWidth:440 }}>
-              Torcer não é suficiente. <strong style={{ color:'#fff' }}>Escale seus 11, escolha seu capitão e aposte no herói</strong> — dispute rodada a rodada com a torcida mais apaixonada da Série B.
+              Torcer não é suficiente. <strong style={{ color:'#fff' }}>Escale seus 11, escolha seu capitão e aposte no herói</strong> — dispute rodada a rodada com a torcida do campeão da Série B. Em 2027, o jogo continua no Paulistão e na Série A.
             </p>
 
             {/* Steps */}
@@ -200,10 +200,10 @@ export default function TigreFCShowcase() {
       <div style={{ background:'#070707', borderTop:'1px solid #111', borderBottom:'1px solid #111' }}>
         <div style={{ maxWidth:1240, margin:'0 auto', padding:'18px 24px', display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:0 }}>
           {[
-            { v:'14ª', l:'Rodada Atual',           c:'#F5C400' },
-            { v:'10',  l:'Torcedores no Jogo',     c:'#60a5fa' },
-            { v:'39',  l:'Jogadores Disponíveis',  c:'#4ade80' },
-            { v:'114', l:'Recorde de Pontos',       c:'#f87171' },
+            { v:'🏆',   l:'Campeão Série B 2026',  c:'#F5C400' },
+            { v:'A',    l:'Série A 2027',          c:'#60a5fa' },
+            { v:'JAN',  l:'Nova temporada no Paulistão', c:'#4ade80' },
+            { v:'0',    l:'Custo para jogar (R$)', c:'#f87171' },
           ].map((s,i) => (
             <div key={i} style={{ textAlign:'center', padding:'10px 0', borderRight:i<3?'1px solid #111':'none' }}>
               <div style={{ fontSize:26, fontWeight:900, color:s.c, lineHeight:1, fontStyle:'italic' }}>{s.v}</div>

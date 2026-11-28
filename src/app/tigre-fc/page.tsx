@@ -83,7 +83,7 @@ export default function TigreFCPage() {
         <h1 className="text-7xl md:text-8xl font-black italic uppercase tracking-[-2px]">
           TIGRE <span className="text-[#F5C400]">FC</span>
         </h1>
-        <p className="text-xl text-white/60 mt-3">O jogo oficial da torcida do Novorizontino</p>
+        <p className="text-xl text-white/60 mt-3">O fantasy game da torcida do Novorizontino</p>
       </div>
 
       <div className="max-w-6xl mx-auto px-4 space-y-12">
