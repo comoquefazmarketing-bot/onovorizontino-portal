@@ -3,20 +3,20 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
-const ST = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal';
+const A = '/tigre-fc/atletas';
 
-const ESCALACAO_IMG = `${ST}/tigre-fc-escalacao-4-2-3-1.png`;
-const LOGO_TIGRE    = `${ST}/tigre-fc-logo.png`;
+const ESCALACAO_IMG = '/tigre-fc/novorizontino-furia.png';
+const LOGO_TIGRE    = '/img/tigre-fc-logo.png';
 
-/* ── Jogadores com fundo transparente confirmados ───────────────────────── */
+/* ── Elenco 2027: atletas com contrato até o fim de 2027 ou renovados ─────── */
 const PLAYERS = [
-  { name: 'JORDI',   short: 'JORDI',  pos: 'GOL', num: 93, ovr: 92, rar: 'toty'   as const, foto: `${ST}/JORDI%20FUNDO%20TRANSPARENTE.png`   },
-  { name: 'RÔMULO',  short: 'RÔMULO', pos: 'MEI', num: 21, ovr: 85, rar: 'gold'   as const, foto: `${ST}/ROMULO%20FUNDO%20TRANSPARENTE.png`  },
-  { name: 'ROBSON',  short: 'ROBSON', pos: 'ATA', num: 9,  ovr: 85, rar: 'gold'   as const, foto: `${ST}/ROBSON%20FUNDO%20TRANSPARENTE.png`  },
-  { name: 'CARLÃO',  short: 'CARLÃO', pos: 'ATA', num: 90, ovr: 84, rar: 'gold'   as const, foto: `${ST}/CARLAO%20FUNDO%20TRANSPARENTE.png`  },
-  { name: 'OYAMA',   short: 'OYAMA',  pos: 'MEI', num: 5,  ovr: 80, rar: 'purple' as const, foto: `${ST}/OYAMA%20FUNDO%20TRANSPARENTE.png`   },
-  { name: 'DANTAS',  short: 'DANTAS', pos: 'MEI', num: 8,  ovr: 79, rar: 'purple' as const, foto: `${ST}/DANTAS%20FUNDO%20TRANSPARENTE.png`  },
-  { name: 'JUNINHO', short: 'JNH',    pos: 'ATA', num: 11, ovr: 78, rar: 'purple' as const, foto: `${ST}/JUNINHO%20FUNDO%20TRANSPARENTE.png` },
+  { name: 'JORDI',        short: 'JORDI',  pos: 'GOL', num: 93, ovr: 90, rar: 'toty'   as const, foto: `${A}/jordi.webp`         },
+  { name: 'LUÍS OYAMA',   short: 'OYAMA',  pos: 'VOL', num: 6,  ovr: 84, rar: 'gold'   as const, foto: `${A}/luis-oyama.webp`    },
+  { name: 'SANDER',       short: 'SANDER', pos: 'LAT', num: 5,  ovr: 82, rar: 'gold'   as const, foto: `${A}/sander.jpg`         },
+  { name: 'DANTAS',       short: 'DANTAS', pos: 'ZAG', num: 25, ovr: 81, rar: 'gold'   as const, foto: `${A}/dantas.webp`        },
+  { name: 'JUNINHO',      short: 'JNH',    pos: 'MEI', num: 50, ovr: 80, rar: 'purple' as const, foto: `${A}/juninho.webp`       },
+  { name: 'PATRICK',      short: 'PATRICK',pos: 'ZAG', num: 4,  ovr: 79, rar: 'purple' as const, foto: `${A}/patrick.webp`       },
+  { name: 'HÉLIO BORGES', short: 'HÉLIO',  pos: 'ATA', num: 41, ovr: 78, rar: 'purple' as const, foto: `${A}/helio-borges.webp`  },
 ];
 
 const RAR = {
@@ -132,10 +132,10 @@ export default function TigreFCShowcase() {
             {/* CTAs */}
             <div style={{ display:'flex', gap:12, flexWrap:'wrap', marginBottom:28 }}>
               <Link href="/tigre-fc" className="sc-btn" style={{ display:'inline-flex', alignItems:'center', gap:8, background:'linear-gradient(135deg,#F5C400,#d4a800)', color:'#111', fontWeight:900, fontSize:12, padding:'14px 28px', borderRadius:10, textDecoration:'none', textTransform:'uppercase', letterSpacing:2, boxShadow:'0 0 28px rgba(245,196,0,.3)' }}>
-                ⚡ ENTRAR NO JOGO
+                ⚡ MONTAR TIME DOS SONHOS
               </Link>
-              <Link href="/tigre-fc/ranking" className="sc-btn" style={{ display:'inline-flex', alignItems:'center', gap:8, background:'transparent', color:'#F5C400', fontWeight:900, fontSize:12, padding:'14px 24px', borderRadius:10, textDecoration:'none', textTransform:'uppercase', letterSpacing:2, border:'1px solid rgba(245,196,0,.25)' }}>
-                🏆 RANKING
+              <Link href="/tigre-fc#mercado" className="sc-btn" style={{ display:'inline-flex', alignItems:'center', gap:8, background:'transparent', color:'#F5C400', fontWeight:900, fontSize:12, padding:'14px 24px', borderRadius:10, textDecoration:'none', textTransform:'uppercase', letterSpacing:2, border:'1px solid rgba(245,196,0,.25)' }}>
+                🗳️ PEDIR REFORÇO
               </Link>
             </div>
 

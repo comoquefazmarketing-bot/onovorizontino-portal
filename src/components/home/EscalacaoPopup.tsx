@@ -111,7 +111,7 @@ export default function PopupConvocacaoTigreFC() {
               width: '75px', height: '75px', display: 'flex', alignItems: 'center', justifyContent: 'center',
               filter: `drop-shadow(${C.glowGold})` 
             }}>
-              <img src="https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/Escudo%20Novorizontino.png" 
+              <img src="/img/escudo-novorizontino.png" 
                    style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
             </div>
             <div style={{ color: C.gold, fontSize: '10px', marginTop: '10px', fontWeight: 900 }}>MANDANTE</div>

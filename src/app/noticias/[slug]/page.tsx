@@ -20,7 +20,7 @@ const SUPA_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 const SITE_URL = 'https://www.onovorizontino.com.br';
 
 const FALLBACK_IMAGE =
-  'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png';
+  '/img/garra-logo.png';
 
 const headers = {
   apikey: SUPA_ANON,

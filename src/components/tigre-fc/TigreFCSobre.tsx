@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 
-const TIGRE_FC_LOGO = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/tigre-fc-logo.png';
+const TIGRE_FC_LOGO = '/img/tigre-fc-logo.png';
 
 const faqs = [
   ['É de graça?','Sim, 100% gratuito. Não tem nada pra pagar, sem assinatura, sem compra dentro do jogo. Entra e joga.'],

@@ -5,9 +5,9 @@ import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-mo
 import confetti from 'canvas-confetti';
 import Image from 'next/image';
 
-const ESCUDO_TIGRE = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/ESCUDOS/novorizontino.png';
+const ESCUDO_TIGRE = '/img/escudo-novorizontino.png';
 const ESCUDO_SPORT = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/ESCUDOS/sport.png';
-const PATA_LOGO = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png';
+const PATA_LOGO = '/img/garra-logo.png';
 
 export default function FinalCardReveal({ 
   lineup, formation, captainId, heroId, scoreTigre, scoreAdversario, onClose 

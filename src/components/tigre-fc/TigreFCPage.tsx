@@ -6,7 +6,7 @@ import TigreFCPerfilPublico from '@/components/tigre-fc/TigreFCPerfilPublico';
 import TigreFCChat from '@/components/tigre-fc/TigreFCChat';
 import JumbotronJogo from '@/components/tigre-fc/JumbotronJogo';
 
-const PATA_LOGO = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png';
+const PATA_LOGO = '/img/garra-logo.png';
 
 export default function TigreFCPage() {
   const [mounted, setMounted] = useState(false);

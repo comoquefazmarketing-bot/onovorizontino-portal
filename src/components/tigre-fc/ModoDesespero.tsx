@@ -8,7 +8,7 @@ import { createClient } from '@supabase/supabase-js';
 const ROTAS_EXCLUIDAS = ['/selecao'];
 
 const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
-const LOGO = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/tigre-fc-logo.png';
+const LOGO = '/img/tigre-fc-logo.png';
 const MINUTOS_FECHAMENTO = 90;
 
 function pad(n: number) { return String(n).padStart(2, '0'); }

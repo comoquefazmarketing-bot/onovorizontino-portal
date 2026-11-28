@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     images: [
       {
-        url: 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png',
+        url: '/img/garra-logo.png',
         width: 1200,
         height: 630,
         alt: 'O Novorizontino — A mídia independente do torcedor aurinegro',
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     description:
       'Notícias, análises, escalações e o Tigre FC — cobertura independente do campeão da Série B rumo à Série A 2027.',
     images: [
-      'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png',
+      '/img/garra-logo.png',
     ],
   },
   keywords: [

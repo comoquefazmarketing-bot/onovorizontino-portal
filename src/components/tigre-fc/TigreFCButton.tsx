@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 // Rotas onde o TigreFCButton NÃO deve aparecer (seções especiais, editoriais)
 const ROTAS_EXCLUIDAS = ['/selecao'];
 
-const LOGO = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/tigre-fc-logo.png';
+const LOGO = '/img/tigre-fc-logo.png';
 
 const COPYS = [
   { titulo: 'Você já discutiu a escalação no grupo.', texto: 'Agora tem ranking pra provar quem manja mais. É grátis. É do Tigre.', cta: 'Entrar no jogo →' },

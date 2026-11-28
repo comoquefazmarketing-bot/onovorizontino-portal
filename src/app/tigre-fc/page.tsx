@@ -1,140 +1,172 @@
-﻿'use client';
-import { useState, useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { supabase as sb } from '@/lib/supabase';
-import TigreFCPerfilPublico from '@/components/tigre-fc/TigreFCPerfilPublico';
-import TigreFCChat from '@/components/tigre-fc/TigreFCChat';
-import JumbotronJogo from '@/components/tigre-fc/JumbotronJogo';
-import DestaquesFifa from '@/components/tigre-fc/DestaquesFifa';
+// Tigre FC 2027 — Pré-temporada: elenco confirmado, Time dos Sonhos e Mercado da Torcida.
+// Funciona sem banco: elenco vem de src/data/tigre-fc-2027.ts; votos usam Redis (KV) quando configurado.
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import PortalHeader from '@/components/layout/PortalHeader';
+import Footer from '@/components/layout/Footer';
+import CardAtleta from '@/components/tigre-fc/pre-temporada/CardAtleta';
+import TimeDosSonhos from '@/components/tigre-fc/pre-temporada/TimeDosSonhos';
+import MercadoTorcida from '@/components/tigre-fc/pre-temporada/MercadoTorcida';
+import {
+  ELENCO_2027, VAGAS_ABERTAS, TECNICO_2027, SERIE_A_2027, SITUACAO_LABEL, ATUALIZADO_EM,
+} from '@/data/tigre-fc-2027';
 
-const PATA_LOGO = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png';
+export const metadata: Metadata = {
+  title: 'Tigre FC 2027 — Monte o Time dos Sonhos do Novorizontino | O Novorizontino',
+  description:
+    'Pré-temporada do Tigre FC: veja quem está garantido no Novorizontino para 2027, monte seu time dos sonhos para a Série A e vote nos reforços que a torcida quer.',
+  alternates: { canonical: 'https://www.onovorizontino.com.br/tigre-fc' },
+  robots: { index: true, follow: true },
+  openGraph: {
+    title: 'Tigre FC 2027 — Monte o Time dos Sonhos',
+    description: 'Quem o Novorizontino deve contratar para a Série A? Monte seu time e vote.',
+    url: 'https://www.onovorizontino.com.br/tigre-fc',
+    images: [{ url: 'https://www.onovorizontino.com.br/tigre-fc/novorizontino-furia.png', width: 1280, height: 720 }],
+    locale: 'pt_BR', type: 'website',
+  },
+};
 
-export default function TigreFCPage() {
-  const [mounted, setMounted] = useState(false);
-  const [jogo, setJogo] = useState<any>(null);
-  const [ranking, setRanking] = useState<any[]>([]);
-  const [meuId, setMeuId] = useState<string | null>(null);
-  const [perfilAberto, setPerfilAberto] = useState<string | null>(null);
-  const [totalEscalacoes, setTotalEscalacoes] = useState(0);
+const WHATS = 'https://wa.me/5517988031679';
 
-  useEffect(() => { setMounted(true); }, []);
+const ROADMAP = [
+  { quando: 'Agora', titulo: 'Pré-temporada', texto: 'Time dos Sonhos e Mercado da Torcida. Seu card vira figurinha para compartilhar.' },
+  { quando: 'Dezembro', titulo: 'Elenco fechando', texto: 'Cada reforço anunciado ganha card no jogo. O ranking de pedidos vira matéria semanal no portal.' },
+  { quando: 'Janeiro', titulo: 'Tigre FC no Paulistão', texto: 'Ranking zerado, escalação a cada rodada e palpite de placar na estreia do FURIA Novorizontino.' },
+  { quando: 'Série A', titulo: 'Liga nacional', texto: 'Ligas entre amigos, prêmios de parceiros e o desafio contra torcedores dos outros 19 clubes.' },
+];
 
-  useEffect(() => {
-    if (!mounted) return;
-
-    async function loadData() {
-      // Auth
-      try {
-        const { data: { session } } = await sb.auth.getSession();
-        if (session?.user?.id) {
-          const { data: profile } = await sb
-            .from('tigre_fc_usuarios')
-            .select('id')
-            .eq('google_id', session.user.id)
-            .maybeSingle();
-          if (profile) setMeuId(profile.id);
-        }
-      } catch { /* sem sessão, continua */ }
-
-      // Próximo jogo via API server-side
-      try {
-        const res = await fetch('/api/tigre-fc/jogo-ativo');
-        if (res.ok) {
-          const data = await res.json();
-          if (data?.id) setJogo(data);
-        }
-      } catch (e) {
-        console.error(e);
-      }
-
-      // Ranking
-      const { data: resRank } = await sb
-        .from('tigre_fc_usuarios')
-        .select('id, nome, apelido, avatar_url, pontos_total')
-        .order('pontos_total', { ascending: false })
-        .limit(10);
-
-      if (resRank) setRanking(resRank);
-
-      // Total de escalações
-      if (jogo?.id) {
-        const { count } = await sb
-          .from('tigre_fc_escalacoes')
-          .select('*', { count: 'exact', head: true })
-          .eq('jogo_id', jogo.id);
-        setTotalEscalacoes(count || 0);
-      }
-    }
-
-    loadData();
-  }, [mounted, jogo?.id]);
+export default function TigreFC2027Page() {
+  const garantidos = SERIE_A_2027.filter((c) => c.situacao !== 'garantido');
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white pb-20">
-      {/* HERO HEADER */}
-      <div className="relative pt-20 pb-16 text-center">
-        <motion.img
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          src={PATA_LOGO}
-          className="w-20 mx-auto mb-4 drop-shadow-2xl"
-          alt="Tigre FC"
-        />
-        <h1 className="text-7xl md:text-8xl font-black italic uppercase tracking-[-2px]">
-          TIGRE <span className="text-[#F5C400]">FC</span>
-        </h1>
-        <p className="text-xl text-white/60 mt-3">O fantasy game da torcida do Novorizontino</p>
-      </div>
+    <>
+      <PortalHeader />
+      <main className="min-h-screen bg-black text-white">
 
-      <div className="max-w-6xl mx-auto px-4 space-y-12">
-        {/* JUMBOTRON */}
-        {jogo && <JumbotronJogo jogo={jogo} totalEscalacoes={totalEscalacoes} />}
+        {/* HERO */}
+        <section className="relative overflow-hidden border-b border-white/10">
+          <img src="/tigre-fc/novorizontino-furia.png" alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/30" />
+          <div className="relative max-w-7xl mx-auto px-6 py-20">
+            <div className="flex items-center gap-3 mb-6">
+              <img src="/img/tigre-fc-logo.png" alt="Tigre FC" className="w-12 h-12 object-contain" />
+              <span className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em]">Tigre FC · Pré-temporada 2027</span>
+            </div>
+            <h1 className="font-black uppercase italic leading-[0.9] tracking-tighter" style={{ fontSize: 'clamp(2.8rem, 7vw, 6rem)' }}>
+              O Tigre é Série A.<br /><span className="text-yellow-500">Monte o time dos sonhos.</span>
+            </h1>
+            <p className="text-zinc-300 text-lg max-w-2xl mt-6 leading-relaxed">
+              Enquanto a temporada não começa, a escalação é sua: escolha entre quem já está garantido para 2027,
+              crie os reforços que você quer ver no Jorjão e vote no Mercado da Torcida.
+            </p>
+            <div className="flex flex-wrap gap-3 mt-8">
+              <a href="#time-dos-sonhos" className="bg-yellow-500 hover:bg-white text-black font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">⚡ Montar meu time</a>
+              <a href="#mercado" className="border border-yellow-500/50 text-yellow-500 hover:bg-yellow-500/10 font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🗳️ Pedir reforço</a>
+            </div>
+          </div>
+        </section>
 
-        {/* SOFASCORE + DESTAQUES */}
-        <DestaquesFifa />
+        {/* ELENCO 2027 */}
+        <section className="max-w-7xl mx-auto px-6 py-16" id="elenco">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <div className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em] mb-2">Elenco 2027</div>
+              <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter">Quem já está garantido</h2>
+              <p className="text-zinc-400 mt-3 max-w-2xl">
+                Renovações anunciadas e atletas com contrato até o fim de 2027 ou mais. Os cards com os escudos são as vagas
+                que o clube ainda vai preencher. Atualizado em {ATUALIZADO_EM}.
+              </p>
+            </div>
+            <div className="flex items-center gap-3 border border-white/10 bg-zinc-950 px-4 py-3">
+              <img src={TECNICO_2027.foto} alt={TECNICO_2027.nome} className="w-12 h-12 object-cover rounded-full" />
+              <div>
+                <div className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Técnico · até dez/2027</div>
+                <div className="font-black uppercase">{TECNICO_2027.nome}</div>
+              </div>
+            </div>
+          </div>
 
-        {/* RANKING */}
-        <section>
-          <h3 className="text-2xl font-black mb-6 flex items-center gap-3">
-            🏆 Ranking Geral
-            <span className="text-sm font-normal text-zinc-500">({ranking.length} torcedores)</span>
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {ranking.map((u, i) => (
-              <div
-                key={u.id}
-                onClick={() => setPerfilAberto(u.id)}
-                className="flex items-center gap-4 p-5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 cursor-pointer transition-all border border-white/5"
-              >
-                <span className="text-3xl font-black text-yellow-400 w-10">#{i + 1}</span>
-                <img src={u.avatar_url || PATA_LOGO} className="w-12 h-12 rounded-xl object-cover" alt={u.apelido || u.nome} />
-                <div className="flex-1">
-                  <p className="font-bold text-lg">{u.apelido || u.nome}</p>
+          <div className="flex flex-wrap gap-4">
+            {ELENCO_2027.map((a) => <CardAtleta key={a.id} atleta={a} />)}
+            {Array.from({ length: VAGAS_ABERTAS }).map((_, i) => <CardAtleta key={`vaga-${i}`} />)}
+          </div>
+        </section>
+
+        {/* TIME DOS SONHOS */}
+        <section className="border-y border-white/10 bg-[#070707]" id="time-dos-sonhos">
+          <div className="max-w-7xl mx-auto px-6 py-16">
+            <div className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em] mb-2">Time dos Sonhos</div>
+            <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter mb-8">Escale o Tigre da Série A</h2>
+            <TimeDosSonhos />
+          </div>
+        </section>
+
+        {/* MERCADO DA TORCIDA */}
+        <section className="max-w-7xl mx-auto px-6 py-16" id="mercado">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <div className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em] mb-2">Mercado da Torcida</div>
+              <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter">Quem você quer no Jorjão?</h2>
+            </div>
+            {/* Espaço comercial — cota de patrocínio do Mercado */}
+            <a href={`${WHATS}?text=${encodeURIComponent('Quero apresentar o Mercado da Torcida do Tigre FC')}`} target="_blank" rel="noopener noreferrer"
+              className="border border-dashed border-white/20 hover:border-yellow-500 px-4 py-3 text-right transition-colors">
+              <div className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Mercado da Torcida apresentado por</div>
+              <div className="text-sm font-black uppercase text-zinc-300">Sua marca aqui →</div>
+            </a>
+          </div>
+          <MercadoTorcida />
+        </section>
+
+        {/* SÉRIE A 2027 */}
+        <section className="border-t border-white/10 bg-[#070707]" id="serie-a">
+          <div className="max-w-7xl mx-auto px-6 py-16">
+            <div className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em] mb-2">Brasileirão Série A 2027</div>
+            <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter mb-3">Os adversários do Tigre</h2>
+            <p className="text-zinc-400 mb-8 max-w-2xl">
+              Remo e Chapecoense já caíram. Mais dois rebaixados saem da última rodada da Série A 2026, e a quarta vaga
+              do acesso sai entre Fortaleza e Criciúma.
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+              {SERIE_A_2027.map((c) => (
+                <div key={c.nome} className={`border px-3 py-3 ${c.nome === 'Novorizontino' ? 'border-yellow-500 bg-yellow-500/10' : 'border-white/10 bg-zinc-950'}`}>
+                  <div className="font-black uppercase text-sm leading-tight">{c.nome}</div>
+                  <div className={`text-[10px] font-bold mt-1 ${c.situacao === 'subiu' ? 'text-green-400' : c.situacao === 'garantido' ? 'text-zinc-500' : 'text-orange-400'}`}>
+                    {c.uf} · {SITUACAO_LABEL[c.situacao]}
+                  </div>
                 </div>
-                <p className="text-3xl font-black text-yellow-400">{u.pontos_total ?? 0}</p>
+              ))}
+            </div>
+            <p className="text-zinc-600 text-xs mt-4">{garantidos.length} clubes com situação em aberto ou recém-promovidos. Situação em {ATUALIZADO_EM}.</p>
+          </div>
+        </section>
+
+        {/* O QUE VEM AÍ */}
+        <section className="max-w-7xl mx-auto px-6 py-16">
+          <div className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em] mb-2">O que vem aí</div>
+          <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter mb-8">A temporada do Tigre FC</h2>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+            {ROADMAP.map((r) => (
+              <div key={r.titulo} className="border border-white/10 bg-zinc-950 p-5">
+                <div className="text-yellow-500 text-[10px] font-black uppercase tracking-widest">{r.quando}</div>
+                <div className="font-black uppercase italic text-xl mt-1">{r.titulo}</div>
+                <p className="text-zinc-400 text-sm mt-2 leading-relaxed">{r.texto}</p>
               </div>
             ))}
           </div>
-        </section>
-
-        {/* VESTIÁRIO */}
-        <section>
-          <h3 className="text-2xl font-black mb-4">💬 Vestiário ao Vivo</h3>
-          <div className="rounded-3xl overflow-hidden border border-white/10 bg-black/80 h-[520px]">
-            <TigreFCChat usuarioId={meuId} />
+          <div className="flex flex-wrap gap-3 mt-8">
+            <a href={`${WHATS}?text=${encodeURIComponent('Quero receber o aviso quando o Tigre FC 2027 abrir')}`} target="_blank" rel="noopener noreferrer"
+              className="bg-green-500 hover:bg-green-400 text-black font-black uppercase tracking-widest text-xs px-6 py-4">
+              Avisar no WhatsApp quando abrir
+            </a>
+            <Link href="/tigre-fc/temporada-2026" className="border border-white/15 text-zinc-300 hover:border-yellow-500 font-black uppercase tracking-widest text-xs px-6 py-4">
+              Temporada 2026 (arquivo)
+            </Link>
           </div>
         </section>
-      </div>
 
-      <AnimatePresence>
-        {perfilAberto && (
-          <TigreFCPerfilPublico
-            targetUsuarioId={perfilAberto}
-            viewerUsuarioId={meuId || undefined}
-            onClose={() => setPerfilAberto(null)}
-          />
-        )}
-      </AnimatePresence>
-    </main>
+        <Footer />
+      </main>
+    </>
   );
 }

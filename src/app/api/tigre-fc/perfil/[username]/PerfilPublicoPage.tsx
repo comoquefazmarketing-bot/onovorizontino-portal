@@ -17,8 +17,8 @@ import { useParams, useRouter }      from 'next/navigation';
 
 // ─── Assets ──────────────────────────────────────────────────────────────────
 const BASE    = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/JOGADORES/';
-const ESCUDO  = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/Escudo%20Novorizontino.png';
-const PATA    = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png';
+const ESCUDO  = '/img/escudo-novorizontino.png';
+const PATA    = '/img/garra-logo.png';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Player = { id: number; short: string; pos: string; foto: string; num: number };

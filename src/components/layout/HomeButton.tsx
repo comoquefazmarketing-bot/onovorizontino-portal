@@ -18,7 +18,7 @@ export default function HomeButton({ position = 'top', className = '' }: Props) 
         <Link href="/" className="flex items-center gap-2 group">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/Escudo%20Novorizontino.png"
+            src="/img/escudo-novorizontino.png"
             alt="Novorizontino"
             width={28}
             height={28}
