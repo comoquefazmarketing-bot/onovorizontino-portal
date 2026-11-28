@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import BuscaNoticia from '@/components/portal/BuscaNoticia';
+import { MATERIAS_ESTATICAS } from '@/data/materias-estaticas';
 
 export const revalidate = 60;
 
@@ -50,6 +51,15 @@ export default async function NoticiasPage({
     postagens = [];
   }
 
+  // Matérias publicadas no código entram na lista mesmo se o banco estiver fora
+  const estaticas = MATERIAS_ESTATICAS.filter((m) =>
+    (!categoria || categoria === 'Todas' || m.categoria === categoria) &&
+    (!query || m.titulo.toLowerCase().includes(query.toLowerCase())),
+  );
+  const slugsBanco = new Set(postagens.map((p) => p.slug));
+  postagens = [...estaticas.filter((m) => !slugsBanco.has(m.slug)), ...postagens]
+    .sort((a, b) => new Date(b.criado_em).getTime() - new Date(a.criado_em).getTime());
+
   return (
     <main className="min-h-screen bg-black text-white pb-24 selection:bg-yellow-500">
 
@@ -67,7 +77,7 @@ export default async function NoticiasPage({
             RADAR <span className="text-yellow-500">TIGRE</span>
           </h1>
           <p className="text-zinc-500 mt-4 text-sm font-medium uppercase tracking-widest">
-            Temporada 2026 · {postagens.length} matéria{postagens.length !== 1 ? 's' : ''}
+            Cobertura independente · {postagens.length} matéria{postagens.length !== 1 ? 's' : ''}
             {query && <> · busca: "<span className="text-yellow-500">{query}</span>"</>}
           </p>
         </div>
