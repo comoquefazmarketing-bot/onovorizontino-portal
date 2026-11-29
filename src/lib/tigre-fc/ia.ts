@@ -1,6 +1,6 @@
 // Cliente mínimo de IA para a Duda, sem dependências. Dois provedores:
 // • Gemini (Google AI Studio, tem faixa grátis): GEMINI_API_KEY (ou GOOGLE_API_KEY / GOOGLE_GENERATIVE_AI_API_KEY).
-//   Modelo: GEMINI_MODEL, padrão gemini-3.5-flash-lite (com reserva se o Google aposentar o modelo).
+//   Modelo: GEMINI_MODEL, padrão gemini-3.5-flash-lite (com reservas, até o apelido gemini-flash-latest, se o Google aposentar o modelo).
 // • Claude (Anthropic, pago): ANTHROPIC_API_KEY. Usado só se não houver chave do Gemini.
 // Opcional: sem chave a Duda continua funcionando com respostas prontas (faqLocal).
 // Teto diário de chamadas no Redis (IA_LIMITE_DIA, padrão 400). Limite estourado, erro ou demora → resposta pronta.
@@ -11,7 +11,7 @@ const limpa = (v: string | undefined) => (v ?? '').trim().replace(/^["']|["']$/g
 const GEMINI = limpa(process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GEMINI_KEY
   || process.env.GOOGLE_GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY);
 const CLAUDE = limpa(process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY || process.env.ANTHROPIC_KEY || process.env.CLAUDE_KEY);
-const MODELOS_GEMINI = [...new Set([limpa(process.env.GEMINI_MODEL), 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash'].filter(Boolean))];
+const MODELOS_GEMINI = [...new Set([limpa(process.env.GEMINI_MODEL), 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash', 'gemini-flash-latest'].filter(Boolean))];
 const MODELO_CLAUDE = process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5';
 const LIMITE_DIA = Number(process.env.IA_LIMITE_DIA ?? 400) || 400;
 
