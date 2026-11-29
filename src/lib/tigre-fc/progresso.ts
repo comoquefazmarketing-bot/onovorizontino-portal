@@ -1,7 +1,8 @@
 // Regras puras de progressão do Tigre FC (sem I/O): XP por ação, níveis, patentes e missões semanais.
 // Fonte: docs/TIGRE-FC-ARQUITETURA-GAME.md §2.
 
-export type Acao = 'primeiro_login' | 'login_diario' | 'voto_mercado' | 'time_sonhos' | 'leitura' | 'bau_semanal';
+export type Acao = 'primeiro_login' | 'login_diario' | 'voto_mercado' | 'time_sonhos' | 'leitura' | 'bau_semanal'
+  | 'escalou_rodada' | 'sequencia_5' | 'cravou_placar' | 'leitura_perfeita';
 
 export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: string }> = {
   primeiro_login: { xp: 50, rotulo: 'Boas-vindas ao Tigre FC' },
@@ -10,6 +11,10 @@ export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: strin
   time_sonhos:    { xp: 20, limiteDia: 1, rotulo: 'Time dos Sonhos compartilhado' },
   leitura:        { xp: 5, limiteDia: 5, rotulo: 'Matéria lida até o fim' },
   bau_semanal:    { xp: 100, rotulo: 'Baú das missões da semana' },
+  escalou_rodada: { xp: 50, rotulo: 'Escalação da rodada' },
+  sequencia_5:    { xp: 100, rotulo: 'Marco de 5 rodadas escaladas' },
+  cravou_placar:  { xp: 40, rotulo: 'Placar cravado' },
+  leitura_perfeita: { xp: 80, rotulo: 'Leitura perfeita (11/11)' },
 };
 
 /** Ações que o navegador pode reportar (as outras só o servidor concede). */

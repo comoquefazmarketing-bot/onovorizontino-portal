@@ -9,10 +9,10 @@ import {
 export const K_RANK_XP = 'tfc27:xp:rank';
 export const K_PERFIS = 'tfc27:xp:perfis';
 
-export type Usuario = { id: string; nome: string; apelido: string | null; avatar: string | null; avatarGoogle?: string | null; email: string | null; xp: number; criadoEm: string };
+export type Usuario = { id: string; nome: string; apelido: string | null; avatar: string | null; avatarGoogle?: string | null; cidade?: string | null; email: string | null; xp: number; criadoEm: string };
 
 const paraUsuario = (l: Linha): Usuario => ({
-  id: l.id!, nome: l.nome ?? 'Torcedor', apelido: l.apelido, avatar: l.avatar_url, avatarGoogle: l.avatar_google, email: l.email,
+  id: l.id!, nome: l.nome ?? 'Torcedor', apelido: l.apelido, avatar: l.avatar_url, avatarGoogle: l.avatar_google, cidade: l.cidade, email: l.email,
   xp: Number(l.xp_total ?? 0), criadoEm: l.criado_em ?? '',
 });
 
@@ -109,7 +109,7 @@ export async function painel(u: Usuario) {
     } catch { /* sem ranking agora */ }
   }
   return {
-    usuario: { id: atual.id, nome: atual.apelido || atual.nome, apelido: atual.apelido, nomeGoogle: atual.nome, avatar: atual.avatar, avatarGoogle: atual.avatarGoogle ?? null, desde: atual.criadoEm },
+    usuario: { id: atual.id, nome: atual.apelido || atual.nome, apelido: atual.apelido, cidade: atual.cidade ?? null, nomeGoogle: atual.nome, avatar: atual.avatar, avatarGoogle: atual.avatarGoogle ?? null, desde: atual.criadoEm },
     xp: atual.xp, ...nv, patente: patenteDe(nv.nivel),
     semana: { id: semana.id, fim: semana.fim, missoes: progresso, bauResgatado: bau, bauXp: ACOES.bau_semanal.xp },
     ranking: { posicao, jogadores },
@@ -169,8 +169,15 @@ export function validarApelido(bruto: string): { ok: true; apelido: string } | {
 
 type MudancaAvatar = { tipo: 'google' } | { tipo: 'pronto'; id: string } | { tipo: 'foto'; mime: string; dados: string };
 
-export async function atualizarPerfil(usuarioId: string, mud: { apelido?: string; avatar?: MudancaAvatar }) {
+export const CIDADES = [
+  'Novo Horizonte', 'São José do Rio Preto', 'Catanduva', 'Itápolis', 'Borborema', 'Urupês', 'Sales', 'Irapuã',
+  'Marapoama', 'Itajobi', 'Ibirá', 'Novais', 'Tabapuã', 'Pindorama', 'Santa Adélia', 'Uchoa', 'Cedral', 'Mirassol',
+  'Araraquara', 'São Carlos', 'Bauru', 'Ribeirão Preto', 'Campinas', 'São Paulo', 'Outra cidade',
+];
+
+export async function atualizarPerfil(usuarioId: string, mud: { apelido?: string; avatar?: MudancaAvatar; cidade?: string }) {
   await garantirSchema();
+  if (mud.cidade !== undefined) await sql(`UPDATE tfc_usuarios SET cidade = $2 WHERE id = $1`, [usuarioId, mud.cidade || null]);
   if (mud.apelido !== undefined) {
     try {
       await sql(`UPDATE tfc_usuarios SET apelido = $2 WHERE id = $1`, [usuarioId, mud.apelido]);

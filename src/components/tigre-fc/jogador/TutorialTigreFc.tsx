@@ -23,14 +23,17 @@ const PASSOS: Passo[] = [
     dica: 'Cada pedido vale +10 XP (até 3 por dia).' },
   { alvo: '#adversarios', icone: '⚔️', titulo: 'Conheça os rivais',
     texto: 'Os adversários do Paulistão e da primeira Série A da história do clube, com quem é clássico e quem subiu junto.' },
+  { alvo: 'nav[aria-label="Navegação rápida"] a[href="/tigre-fc/escalar"]', icone: '🎯', titulo: 'Escalação da rodada',
+    texto: 'Antes de cada jogo, escale os 11 que você acha que o técnico vai mandar a campo, escolha capitão e herói e crave o placar. Trava no apito inicial.',
+    dica: 'Acertar o time titular dá ponto extra: +15 se acertar os 11.' },
   { alvo: 'nav[aria-label="Navegação rápida"] a[href="/tigre-fc/ranking"]', icone: '🏆', titulo: 'Ranking da Torcida',
     texto: 'Aqui você vê quem está na frente. Na pré-temporada vale o XP; a partir da estreia, os pontos das rodadas.' },
-  { icone: '🎁', titulo: 'Missões da semana',
-    texto: 'Toda semana aparecem 3 missões no seu perfil. Complete as três e abra o baú de +100 XP.',
-    dica: 'Na estreia do Paulistão começa o desafio de verdade: acertar a escalação da rodada.' },
+  { icone: '👥', titulo: 'Ligas com a turma',
+    texto: 'Crie uma liga, mande o convite no WhatsApp e dispute com os amigos. Tem também o ranking da sua cidade.',
+    dica: 'Ligas e escalação ficam no seu perfil, junto com as missões da semana (baú de +100 XP).' },
 ];
 
-const CHAVE = 'tfc27:tutorial:v1';
+const CHAVE = 'tfc27:tutorial:v2';
 const MARGEM = 10;
 
 type Caixa = { top: number; left: number; width: number; height: number };

@@ -1,7 +1,8 @@
 // Painel do torcedor logado: nível, patente, XP, missões da semana, posição no ranking.
 import { NextRequest, NextResponse } from 'next/server';
 import { lerSessao, authConfigurado, ehAdmin } from '@/lib/tigre-fc/sessao';
-import { buscarUsuario, painel } from '@/lib/tigre-fc/jogador';
+import { buscarUsuario, painel, CIDADES } from '@/lib/tigre-fc/jogador';
+import { conquistasDoUsuario, divisoesDoUsuario } from '@/lib/tigre-fc/rodada';
 import { dbDisponivel } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -21,7 +22,10 @@ export async function GET(req: NextRequest) {
   try {
     const u = await buscarUsuario(s.uid);
     if (!u) return NextResponse.json({ logado: false, loginDisponivel: true });
-    return NextResponse.json({ logado: true, admin: ehAdmin(u.email), ...(await painel(u)) });
+    const [p, conquistas, divisoes] = await Promise.all([
+      painel(u), conquistasDoUsuario(u.id).catch(() => ({})), divisoesDoUsuario(u.id).catch(() => []),
+    ]);
+    return NextResponse.json({ logado: true, admin: ehAdmin(u.email), ...p, conquistas, divisoes, cidades: CIDADES });
   } catch {
     return NextResponse.json({ logado: true, erro: 'indisponivel', usuario: { nome: s.nome, avatar: s.avatar } }, { status: 503 });
   }

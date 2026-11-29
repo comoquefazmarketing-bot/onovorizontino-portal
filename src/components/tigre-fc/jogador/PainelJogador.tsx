@@ -6,6 +6,7 @@ import Avatar from './Avatar';
 import EditarPerfil from './EditarPerfil';
 import BotaoGoogle from './BotaoGoogle';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
+import { CONQUISTAS, DIVISOES, nomeCompeticao } from '@/lib/tigre-fc/pontuacao';
 import type { RespostaEu } from './tipos';
 
 const fmtData = (iso: string | null) =>
@@ -82,6 +83,16 @@ export default function PainelJogador() {
         </div>
       </section>
 
+      {/* Atalhos do jogo */}
+      <nav className="mt-6 grid grid-cols-3 gap-3" aria-label="Atalhos do Tigre FC">
+        {[['/tigre-fc/escalar', '🎯', 'Escalar rodada'], ['/tigre-fc/ligas', '🏆', 'Minhas ligas'], ['/tigre-fc/ranking', '📊', 'Ranking']].map(([href, ic, txt]) => (
+          <Link key={href} href={href} className="rounded-2xl border border-white/10 bg-zinc-950 p-4 text-center transition-colors hover:border-yellow-500/50">
+            <span className="block text-2xl" aria-hidden>{ic}</span>
+            <span className="mt-1 block text-[10px] font-black uppercase tracking-widest text-zinc-200">{txt}</span>
+          </Link>
+        ))}
+      </nav>
+
       {/* Missões */}
       <section className="mt-6 rounded-3xl border border-white/10 bg-zinc-950 p-6">
         <div className="flex items-baseline justify-between gap-4">
@@ -103,6 +114,38 @@ export default function PainelJogador() {
           <span className="text-2xl" aria-hidden>{eu.semana.bauResgatado ? '🏆' : '🎁'}</span>
           {eu.semana.bauResgatado ? `Baú aberto: +${eu.semana.bauXp} XP nesta semana!` : `Complete as 3 missões e abra o baú de +${eu.semana.bauXp} XP.`}
         </div>
+      </section>
+
+      {/* Conquistas */}
+      <section className="mt-6 rounded-3xl border border-white/10 bg-zinc-950 p-6">
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-xl font-black uppercase italic">Conquistas</h2>
+          <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500">{Object.keys(eu.conquistas ?? {}).length}/{CONQUISTAS.length}</span>
+        </div>
+        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
+          {CONQUISTAS.map((c) => {
+            const quando = eu.conquistas?.[c.id];
+            return (
+              <li key={c.id} title={c.texto} className={`rounded-2xl border p-3 text-center ${quando ? 'border-yellow-500/50 bg-yellow-500/[.08]' : 'border-white/10 opacity-45 grayscale'}`}>
+                <span className="block text-3xl" aria-hidden>{quando ? c.icone : '🔒'}</span>
+                <span className="mt-1 block text-[11px] font-black uppercase leading-tight">{c.nome}</span>
+                <span className="mt-1 block text-[10px] leading-snug text-zinc-500">{quando ? fmtData(quando) : c.texto}</span>
+              </li>
+            );
+          })}
+        </ul>
+        {(eu.divisoes ?? []).length > 0 && (
+          <div className="mt-5 flex flex-wrap gap-2">
+            {eu.divisoes!.map((d) => {
+              const dv = DIVISOES.find((x) => x.id === d.divisao);
+              return (
+                <span key={d.competicao} className="rounded-full border px-4 py-2 text-[11px] font-black uppercase tracking-widest" style={{ borderColor: dv?.cor, color: dv?.cor }}>
+                  {dv?.nome ?? d.divisao} · {nomeCompeticao(d.competicao)} · #{d.posicao}
+                </span>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       {/* Histórico */}

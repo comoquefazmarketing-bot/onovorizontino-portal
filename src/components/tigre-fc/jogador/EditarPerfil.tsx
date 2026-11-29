@@ -25,6 +25,7 @@ async function prepararFoto(arquivo: File): Promise<string> {
 
 export default function EditarPerfil({ eu, onFechar, onSalvo }: { eu: Painel; onFechar: () => void; onSalvo: () => void }) {
   const [apelido, setApelido] = useState(eu.usuario.apelido ?? '');
+  const [cidade, setCidade] = useState(eu.usuario.cidade ?? '');
   const [escolha, setEscolha] = useState<string | null>(null); // 'google' | 'pronto:x' | dataURL
   const [previa, setPrevia] = useState<string | null>(eu.usuario.avatar);
   const [salvando, setSalvando] = useState(false);
@@ -40,11 +41,12 @@ export default function EditarPerfil({ eu, onFechar, onSalvo }: { eu: Painel; on
   }
 
   async function salvar() {
-    const corpo: { apelido?: string; avatar?: string } = {};
+    const corpo: { apelido?: string; avatar?: string; cidade?: string } = {};
     const ap = apelido.trim();
     if (ap && ap !== (eu.usuario.apelido ?? '')) corpo.apelido = ap;
     if (escolha) corpo.avatar = escolha;
-    if (!corpo.apelido && !corpo.avatar) { onFechar(); return; }
+    if (cidade !== (eu.usuario.cidade ?? '')) corpo.cidade = cidade;
+    if (!corpo.apelido && !corpo.avatar && corpo.cidade === undefined) { onFechar(); return; }
     setSalvando(true); setErro(null);
     try {
       const r = await fetch('/api/tigre-fc/perfil-editar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
@@ -86,6 +88,16 @@ export default function EditarPerfil({ eu, onFechar, onSalvo }: { eu: Painel; on
           <span className="mt-1 flex justify-between text-xs text-zinc-500">
             <span>É o nome que aparece no ranking.</span><span>{apelido.length}/20</span>
           </span>
+        </label>
+
+        <label className="mt-6 block">
+          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">De onde você torce</span>
+          <select value={cidade} onChange={(e) => setCidade(e.target.value)}
+            className="mt-2 w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-base font-bold text-white outline-none focus:border-yellow-500">
+            <option value="">Prefiro não dizer</option>
+            {(eu.cidades ?? []).map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+          <span className="mt-1 block text-xs text-zinc-500">Vale para o ranking da sua cidade.</span>
         </label>
 
         <div className="mt-6">

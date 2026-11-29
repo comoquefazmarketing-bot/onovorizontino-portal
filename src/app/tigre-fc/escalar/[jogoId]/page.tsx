@@ -1,39 +1,7 @@
-// src/app/tigre-fc/escalar/[jogoId]/page.tsx
-import { createClient } from '@supabase/supabase-js';
-import EscalacaoFormacao from '@/components/tigre-fc/EscalacaoFormacao';
+// Endereço antigo (temporada 2026): leva para a escalação nova.
+import { redirect } from 'next/navigation';
 
-interface Props {
-  params: Promise<{ jogoId: string }>;
-}
-
-export default async function EscalacaoPage({ params }: Props) {
+export default async function Page({ params }: { params: Promise<{ jogoId: string }> }) {
   const { jogoId } = await params;
-
-  // Busca slugs server-side para evitar flash de escudo errado no client
-  let mandanteSlug: string | undefined;
-  let visitanteSlug: string | undefined;
-  try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-    const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-    const client = createClient(supabaseUrl, supabaseKey);
-    const { data } = await client
-      .from('jogos')
-      .select('mandante_slug, visitante_slug')
-      .eq('id', Number(jogoId))
-      .maybeSingle();
-    if (data) {
-      mandanteSlug = data.mandante_slug ?? undefined;
-      visitanteSlug = data.visitante_slug ?? undefined;
-    }
-  } catch { /* fallback: component faz o fetch client-side */ }
-
-  return (
-    <main className="min-h-screen bg-black overflow-hidden">
-      <EscalacaoFormacao
-        jogoId={jogoId}
-        mandanteSlug={mandanteSlug}
-        visitanteSlug={visitanteSlug}
-      />
-    </main>
-  );
+  redirect(/^[a-z0-9-]+$/.test(jogoId) && /[a-z]/.test(jogoId) ? `/tigre-fc/escalar?partida=${jogoId}` : '/tigre-fc/escalar');
 }

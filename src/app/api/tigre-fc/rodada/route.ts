@@ -1,0 +1,44 @@
+// Rodada da vez: partida, minha escalação (GET) e salvar escalação (PUT, travada no início do jogo).
+import { NextRequest, NextResponse } from 'next/server';
+import { lerSessao } from '@/lib/tigre-fc/sessao';
+import {
+  partidaDaVez, buscarPartida, buscarEscalacao, salvarEscalacao, validarEscalacao, contarEscalacoes, resultadoDoUsuario,
+} from '@/lib/tigre-fc/rodada';
+import { dbDisponivel } from '@/lib/db';
+
+export const dynamic = 'force-dynamic';
+
+export async function GET(req: NextRequest) {
+  if (!dbDisponivel) return NextResponse.json({ partida: null });
+  const s = lerSessao(req);
+  try {
+    const id = req.nextUrl.searchParams.get('partida');
+    const partida = id ? await buscarPartida(id) : await partidaDaVez();
+    if (!partida) return NextResponse.json({ partida: null, logado: Boolean(s) });
+    const [minha, participantes, resultado] = await Promise.all([
+      s ? buscarEscalacao(s.uid, partida.id) : null,
+      contarEscalacoes(partida.id),
+      s && partida.status === 'processada' ? resultadoDoUsuario(s.uid, partida.id) : null,
+    ]);
+    // Escalação oficial só aparece depois da trava (não entrega a resposta antes do jogo).
+    const pub = partida.travada ? partida : { ...partida, formacaoOficial: null, titularesOficiais: [] };
+    return NextResponse.json({ partida: pub, logado: Boolean(s), minha, participantes, resultado, agora: new Date().toISOString() });
+  } catch {
+    return NextResponse.json({ partida: null, erro: 'indisponivel' }, { status: 503 });
+  }
+}
+
+export async function PUT(req: NextRequest) {
+  const s = lerSessao(req);
+  if (!s) return NextResponse.json({ ok: false, motivo: 'Entre com o Google para salvar a escalação.' }, { status: 401 });
+  let body: Record<string, unknown>;
+  try { body = await req.json(); } catch { return NextResponse.json({ ok: false }, { status: 400 }); }
+  const v = validarEscalacao(body as never);
+  if (!v.ok) return NextResponse.json({ ok: false, motivo: v.motivo }, { status: 400 });
+  try {
+    const r = await salvarEscalacao(s.uid, String(body.partidaId ?? ''), v.esc);
+    return NextResponse.json(r, { status: r.ok ? 200 : 409 });
+  } catch {
+    return NextResponse.json({ ok: false, motivo: 'Servidor indisponível. Tente de novo.' }, { status: 503 });
+  }
+}

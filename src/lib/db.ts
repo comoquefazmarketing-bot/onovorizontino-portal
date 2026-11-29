@@ -89,6 +89,52 @@ export function garantirSchema(): Promise<void> {
       { query: `CREATE TABLE IF NOT EXISTS tfc_avatares (
           usuario_id uuid PRIMARY KEY REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
           mime text NOT NULL, dados text NOT NULL, atualizado_em timestamptz NOT NULL DEFAULT now())` },
+      // ── Rodadas ──
+      { query: `CREATE TABLE IF NOT EXISTS tfc_partidas (
+          id text PRIMARY KEY, competicao text NOT NULL, rodada integer NOT NULL,
+          adversario text NOT NULL, mando text NOT NULL DEFAULT 'casa', inicio timestamptz NOT NULL,
+          status text NOT NULL DEFAULT 'agendada',
+          placar_nov integer, placar_adv integer, formacao_oficial text, titulares_oficiais text,
+          criado_em timestamptz NOT NULL DEFAULT now(), processado_em timestamptz)` },
+      { query: `CREATE TABLE IF NOT EXISTS tfc_escalacoes (
+          usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          partida_id text NOT NULL REFERENCES tfc_partidas(id) ON DELETE CASCADE,
+          formacao text NOT NULL, atletas text NOT NULL, capitao_id text NOT NULL, heroi_id text NOT NULL,
+          palpite_nov integer NOT NULL, palpite_adv integer NOT NULL,
+          salva_em timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (usuario_id, partida_id))` },
+      { query: `CREATE INDEX IF NOT EXISTS tfc_escalacoes_partida ON tfc_escalacoes (partida_id)` },
+      { query: `CREATE TABLE IF NOT EXISTS tfc_scouts (
+          partida_id text NOT NULL REFERENCES tfc_partidas(id) ON DELETE CASCADE, atleta_id text NOT NULL,
+          titular boolean NOT NULL DEFAULT false, minutos integer NOT NULL DEFAULT 0,
+          gols integer NOT NULL DEFAULT 0, assist integer NOT NULL DEFAULT 0,
+          amarelo integer NOT NULL DEFAULT 0, vermelho integer NOT NULL DEFAULT 0,
+          PRIMARY KEY (partida_id, atleta_id))` },
+      { query: `CREATE TABLE IF NOT EXISTS tfc_pontos_eventos (
+          id bigserial PRIMARY KEY,
+          usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          partida_id text NOT NULL REFERENCES tfc_partidas(id) ON DELETE CASCADE,
+          tipo text NOT NULL, atleta_id text NOT NULL DEFAULT '', pontos integer NOT NULL,
+          UNIQUE (usuario_id, partida_id, tipo, atleta_id))` },
+      { query: `CREATE INDEX IF NOT EXISTS tfc_pontos_partida ON tfc_pontos_eventos (partida_id)` },
+      // ── Ligas ──
+      { query: `CREATE TABLE IF NOT EXISTS tfc_ligas (
+          id uuid PRIMARY KEY DEFAULT gen_random_uuid(), nome text NOT NULL, codigo text UNIQUE NOT NULL,
+          tipo text NOT NULL DEFAULT 'privada', dono_id uuid REFERENCES tfc_usuarios(id) ON DELETE SET NULL,
+          escudo text NOT NULL DEFAULT 'garra-ouro', patrocinador_nome text, patrocinador_logo text, patrocinador_link text,
+          oculta boolean NOT NULL DEFAULT false, criada_em timestamptz NOT NULL DEFAULT now())` },
+      { query: `CREATE TABLE IF NOT EXISTS tfc_liga_membros (
+          liga_id uuid NOT NULL REFERENCES tfc_ligas(id) ON DELETE CASCADE,
+          usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          entrou_em timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (liga_id, usuario_id))` },
+      { query: `CREATE INDEX IF NOT EXISTS tfc_liga_membros_usuario ON tfc_liga_membros (usuario_id)` },
+      // ── Engatilhados: conquistas e divisões ──
+      { query: `CREATE TABLE IF NOT EXISTS tfc_conquistas_usuario (
+          usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE, conquista_id text NOT NULL,
+          obtida_em timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (usuario_id, conquista_id))` },
+      { query: `CREATE TABLE IF NOT EXISTS tfc_divisoes_usuario (
+          usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE, competicao text NOT NULL,
+          divisao text NOT NULL, posicao integer NOT NULL, percentil numeric NOT NULL,
+          PRIMARY KEY (usuario_id, competicao))` },
     ]).then(() => undefined).catch((e) => { schemaPronto = null; throw e; });
   }
   return schemaPronto;

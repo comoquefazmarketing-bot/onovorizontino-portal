@@ -2,7 +2,7 @@
 // avatar: "google" | "pronto:<id>" | data URL (webp/jpeg/png, já reduzida a 256 px no navegador, até ~120 KB).
 import { NextRequest, NextResponse } from 'next/server';
 import { lerSessao } from '@/lib/tigre-fc/sessao';
-import { atualizarPerfil, validarApelido, AVATARES_PRONTOS } from '@/lib/tigre-fc/jogador';
+import { atualizarPerfil, validarApelido, AVATARES_PRONTOS, CIDADES } from '@/lib/tigre-fc/jogador';
 
 export const dynamic = 'force-dynamic';
 const MAX_BYTES = 120 * 1024;
@@ -10,7 +10,7 @@ const MAX_BYTES = 120 * 1024;
 export async function POST(req: NextRequest) {
   const s = lerSessao(req);
   if (!s) return NextResponse.json({ ok: false, motivo: 'Entre de novo para editar o perfil.' }, { status: 401 });
-  let body: { apelido?: string; avatar?: string };
+  let body: { apelido?: string; avatar?: string; cidade?: string };
   try { body = await req.json(); } catch { return NextResponse.json({ ok: false }, { status: 400 }); }
 
   const mud: Parameters<typeof atualizarPerfil>[1] = {};
@@ -18,6 +18,10 @@ export async function POST(req: NextRequest) {
     const v = validarApelido(body.apelido);
     if (!v.ok) return NextResponse.json({ ok: false, motivo: v.motivo }, { status: 400 });
     mud.apelido = v.apelido;
+  }
+  if (typeof body.cidade === 'string') {
+    if (body.cidade && !CIDADES.includes(body.cidade)) return NextResponse.json({ ok: false, motivo: 'Cidade inválida.' }, { status: 400 });
+    mud.cidade = body.cidade;
   }
   if (typeof body.avatar === 'string') {
     if (body.avatar === 'google') mud.avatar = { tipo: 'google' };
@@ -37,7 +41,7 @@ export async function POST(req: NextRequest) {
       mud.avatar = { tipo: 'foto', mime: m[1], dados: m[2] };
     }
   }
-  if (!mud.apelido && !mud.avatar) return NextResponse.json({ ok: false }, { status: 400 });
+  if (!mud.apelido && !mud.avatar && mud.cidade === undefined) return NextResponse.json({ ok: false }, { status: 400 });
 
   try {
     const r = await atualizarPerfil(s.uid, mud);

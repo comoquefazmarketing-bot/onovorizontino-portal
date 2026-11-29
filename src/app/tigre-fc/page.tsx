@@ -73,6 +73,8 @@ export default function TigreFC2027Page() {
             <div className="flex flex-wrap gap-3 mt-8">
               <a href="#time-dos-sonhos" className="bg-yellow-500 hover:bg-white text-black font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">⚡ Montar meu time</a>
               <a href="#mercado" className="border border-yellow-500/50 text-yellow-500 hover:bg-yellow-500/10 font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🗳️ Pedir reforço</a>
+              <a href="/tigre-fc/escalar" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🎯 Escalar rodada</a>
+              <a href="/tigre-fc/ligas" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">👥 Ligas</a>
               <BotaoComoJogar />
             </div>
           </div>

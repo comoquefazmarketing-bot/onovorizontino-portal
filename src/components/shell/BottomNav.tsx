@@ -27,7 +27,7 @@ const ITENS: Item[] = [
     icon: (a) => (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={stroke(a)} strokeWidth="2" strokeLinecap="round"><path d="M8 21V11M12 21V5M16 21v-7" /></svg>),
   },
   {
-    href: '/tigre-fc#time-dos-sonhos', label: 'Meu time', match: (p, h) => p === '/tigre-fc' && h === '#time-dos-sonhos',
+    href: '/tigre-fc/escalar', label: 'Escalar', match: (p) => p.startsWith('/tigre-fc/escalar'),
     icon: (a) => (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={stroke(a)} strokeWidth="2" strokeLinecap="round"><path d="M6 4 3 7l3 3v10h12V10l3-3-3-3-3 2h-6z" /></svg>),
   },
 ];

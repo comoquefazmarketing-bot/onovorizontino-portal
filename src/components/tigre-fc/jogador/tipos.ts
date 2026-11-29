@@ -1,12 +1,15 @@
 export type Painel = {
   logado: true; admin?: boolean; erro?: string;
-  usuario: { id: string; nome: string; apelido: string | null; nomeGoogle: string; avatar: string | null; avatarGoogle: string | null; desde: string };
+  usuario: { id: string; nome: string; apelido: string | null; cidade: string | null; nomeGoogle: string; avatar: string | null; avatarGoogle: string | null; desde: string };
   xp: number; nivel: number; xpNoNivel: number; xpParaProximo: number; pct: number;
   patente: { nome: string; raridade: 'prata' | 'ouro' | 'neon' | 'lenda'; cor: string };
   semana: { id: string; fim: string; bauResgatado: boolean; bauXp: number;
     missoes: { id: string; titulo: string; meta: number; feito: number; completa: boolean; link: string; cta: string }[] };
   ranking: { posicao: number | null; jogadores: number | null };
   historico: { rotulo: string; xp: number; quando: string | null }[];
+  conquistas?: Record<string, string>;
+  divisoes?: { competicao: string; divisao: string; posicao: number }[];
+  cidades?: string[];
 };
 export type Deslogado = { logado: false; loginDisponivel: boolean };
 export type RespostaEu = Painel | Deslogado;

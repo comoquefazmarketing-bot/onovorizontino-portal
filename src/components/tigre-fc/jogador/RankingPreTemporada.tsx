@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Avatar from './Avatar';
 import BotaoGoogle from './BotaoGoogle';
+import RankingPontos from '@/components/tigre-fc/rodada/RankingPontos';
 import type { RespostaEu } from './tipos';
 
 type Item = { posicao: number; id: string; nome: string; avatar: string | null; xp: number; nivel: number; patente: string };
@@ -11,6 +12,7 @@ type Item = { posicao: number; id: string; nome: string; avatar: string | null; 
 export default function RankingPreTemporada() {
   const [lista, setLista] = useState<Item[] | null>(null);
   const [eu, setEu] = useState<RespostaEu | null>(null);
+  const [aba, setAba] = useState<'xp' | 'geral' | 'rodada' | 'cidade'>('xp');
 
   useEffect(() => {
     fetch('/api/tigre-fc/ranking-xp').then((r) => r.json()).then((d) => setLista(d.ranking ?? [])).catch(() => setLista([]));
@@ -29,11 +31,21 @@ export default function RankingPreTemporada() {
         <div className="relative mx-auto max-w-3xl px-6 py-12 text-center">
           <p className="text-[10px] font-black uppercase tracking-[0.45em] text-yellow-500">Pré-temporada 2027</p>
           <h1 className="mt-3 text-4xl font-black uppercase italic tracking-tighter md:text-5xl">Ranking da Torcida</h1>
-          <p className="mx-auto mt-3 max-w-lg text-zinc-400">Quem soma mais XP até a estreia no Paulistão. Depois começa a valer o ranking de pontos das rodadas.</p>
+          <p className="mx-auto mt-3 max-w-lg text-zinc-400">XP mede quem mais joga; pontos medem quem mais entende. Os pontos começam na primeira rodada do Paulistão.</p>
         </div>
       </section>
 
       <div className="mx-auto max-w-3xl px-4">
+        <div role="tablist" className="no-scrollbar mt-6 flex gap-2 overflow-x-auto">
+          {([['xp', 'XP pré-temporada'], ['geral', 'Pontos · Geral'], ['rodada', 'Última rodada'], ['cidade', 'Minha cidade']] as const).map(([id, rotulo]) => (
+            <button key={id} type="button" role="tab" aria-selected={aba === id} onClick={() => setAba(id)}
+              className={`shrink-0 rounded-full border px-4 py-2 text-[11px] font-black uppercase tracking-widest ${aba === id ? 'border-yellow-500 bg-yellow-500 text-black' : 'border-white/15 text-zinc-300'}`}>{rotulo}</button>
+          ))}
+        </div>
+        {aba !== 'xp' && <RankingPontos escopo={aba} />}
+      </div>
+
+      <div className={`mx-auto max-w-3xl px-4 ${aba === 'xp' ? '' : 'hidden'}`}>
         {lista === null && <div className="mt-10 h-72 animate-pulse rounded-3xl bg-white/5" />}
 
         {lista?.length === 0 && (
@@ -76,7 +88,7 @@ export default function RankingPreTemporada() {
       </div>
 
       {/* Você — fixo acima da toolbar */}
-      {eu?.logado && !eu.erro && (
+      {aba === 'xp' && eu?.logado && !eu.erro && (
         <Link href="/tigre-fc/perfil" className="fixed inset-x-0 z-40 border-t border-yellow-500/40 bg-black/95 backdrop-blur" style={{ bottom: 'var(--shell-bottom, 0px)' }}>
           <div className="mx-auto flex max-w-3xl items-center gap-4 px-4 py-3">
             <span className="w-10 text-center font-black text-yellow-500">{eu.ranking.posicao ? `#${eu.ranking.posicao}` : '—'}</span>

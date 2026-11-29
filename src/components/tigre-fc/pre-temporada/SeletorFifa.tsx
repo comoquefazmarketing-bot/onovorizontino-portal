@@ -18,13 +18,17 @@ interface Props {
   onFechar: () => void;
   onEscolher: (e: Escolha | null) => void;
   onCapitao: () => void;
+  /** Escalação da rodada: só elenco atual (sem Olheiro) e botão de herói. */
+  somenteElenco?: boolean;
+  heroi?: boolean;
+  onHeroi?: () => void;
 }
 
 const FILTROS: (Posicao | 'TODOS')[] = ['TODOS', 'GOL', 'ZAG', 'LAT', 'VOL', 'MEI', 'ATA'];
 
 function anoContrato(a: Atleta2027) { return a.contratoAte.slice(0, 4); }
 
-export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFechar, onEscolher, onCapitao }: Props) {
+export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFechar, onEscolher, onCapitao, somenteElenco, heroi, onHeroi }: Props) {
   const [aba, setAba] = useState<'elenco' | 'sonho'>(atual?.tipo === 'sonho' ? 'sonho' : 'elenco');
   const [filtro, setFiltro] = useState<Posicao | 'TODOS'>(posicao);
   const [busca, setBusca] = useState('');
@@ -58,10 +62,10 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
             <div className="text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">{temAtual ? 'Substituir' : 'Escalar'}</div>
             <div className="text-xl font-black uppercase italic text-white">{POSICAO_LABEL[posicao]}</div>
           </div>
-          <div className="flex rounded-full border border-white/10 p-1 text-[10px] font-black uppercase">
+          {!somenteElenco && <div className="flex rounded-full border border-white/10 p-1 text-[10px] font-black uppercase">
             <button type="button" onClick={() => setAba('elenco')} className={`rounded-full px-3 py-2 ${aba === 'elenco' ? 'bg-yellow-500 text-black' : 'text-white/60'}`}>Elenco</button>
             <button type="button" onClick={() => setAba('sonho')} className={`rounded-full px-3 py-2 ${aba === 'sonho' ? 'bg-indigo-400 text-black' : 'text-white/60'}`}>✦ Olheiro</button>
-          </div>
+          </div>}
         </div>
 
         {aba === 'elenco' ? (
@@ -113,17 +117,23 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
         )}
 
         {/* Barra de ações (sempre visível, zona do polegar) */}
-        <div className="grid grid-cols-3 gap-2 border-t border-white/10 bg-black/60 px-4 pt-3" style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' }}>
+        <div className={`grid ${onHeroi ? 'grid-cols-4 sm:grid-cols-5' : 'grid-cols-3'} gap-2 border-t border-white/10 bg-black/60 px-4 pt-3`} style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' }}>
           <button type="button"
             disabled={aba === 'elenco' ? !marcado : true}
             onClick={() => aba === 'elenco' && marcado && onEscolher({ tipo: 'elenco', id: marcado })}
-            className="col-span-3 rounded-xl bg-yellow-500 py-4 text-sm font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] transition-transform active:scale-[.98] disabled:opacity-30 sm:col-span-1">
+            className={`${onHeroi ? 'col-span-4 sm:col-span-1' : 'col-span-3 sm:col-span-1'} rounded-xl bg-yellow-500 py-4 text-sm font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] transition-transform active:scale-[.98] disabled:opacity-30`}>
             {aba === 'sonho' ? 'Escolha no olheiro ↑' : temAtual ? 'Substituir' : 'Escalar'}
           </button>
           <button type="button" onClick={onCapitao} disabled={!temAtual || capitao}
             className="rounded-xl border border-yellow-500/50 py-4 text-xs font-black uppercase text-yellow-500 disabled:opacity-30 col-span-1 sm:col-span-1">
             {capitao ? 'Capitão ✓' : 'Capitão'}
           </button>
+          {onHeroi && (
+            <button type="button" onClick={onHeroi} disabled={!temAtual || heroi}
+              className="rounded-xl border border-cyan-400/50 py-4 text-xs font-black uppercase text-cyan-300 disabled:opacity-30">
+              {heroi ? 'Herói ✓' : 'Herói'}
+            </button>
+          )}
           <button type="button" onClick={() => onEscolher(null)} disabled={!temAtual}
             className="rounded-xl border border-white/15 py-4 text-xs font-black uppercase text-white/70 disabled:opacity-30">
             Remover
