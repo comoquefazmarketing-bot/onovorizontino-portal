@@ -24,7 +24,7 @@ const ArtePatente = forwardRef<HTMLDivElement, { d: DadosArtePatente }>(function
       </div>
 
       <div style={{ position: 'absolute', top: 600, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
-        <EmblemaPatente patente={d.patente} tamanho={560} titulo={false} />
+        <EmblemaPatente patente={d.patente} nivel={d.nivel} tamanho={540} titulo={false} />
       </div>
 
       <div style={{ position: 'absolute', top: 1240, left: 40, right: 40, textAlign: 'center' }}>

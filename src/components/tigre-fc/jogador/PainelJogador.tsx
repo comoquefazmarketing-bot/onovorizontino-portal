@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import EmblemaPatente from './EmblemaPatente';
-import { PATENTES, xpDoNivel } from '@/lib/tigre-fc/progresso';
+import { PATENTES, xpDoNivel, rotuloPatente } from '@/lib/tigre-fc/progresso';
 import EditarPerfil from './EditarPerfil';
 import BotaoGoogle from './BotaoGoogle';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
@@ -79,10 +79,10 @@ export default function PainelJogador() {
                   : <span className="flex h-full w-full items-center justify-center text-5xl font-black text-yellow-500">{eu.usuario.nome.slice(0, 1).toUpperCase()}</span>}
               </span>
             </span>
-            <span className="absolute -bottom-5 left-1/2 -translate-x-1/2"><EmblemaPatente patente={eu.patente.nome} tamanho={56} /></span>
+            <span className="absolute -bottom-5 left-1/2 -translate-x-1/2"><EmblemaPatente patente={eu.patente.nome} nivel={eu.nivel} tamanho={56} /></span>
           </div>
 
-          <p className="mt-8 text-[11px] font-black uppercase tracking-[0.35em]" style={{ color: eu.patente.cor }}>{eu.patente.nome}</p>
+          <p className="mt-8 text-[11px] font-black uppercase tracking-[0.35em]" style={{ color: eu.patente.cor }}>{rotuloPatente(eu.nivel)}</p>
           <h1 className="mt-1 truncate text-[clamp(2rem,9vw,3.2rem)] font-black uppercase italic leading-none tracking-tight">{eu.usuario.nome}</h1>
           {eu.usuario.cidade && <p className="mt-1 text-xs font-bold uppercase tracking-widest text-zinc-500">{eu.usuario.cidade}</p>}
           <button type="button" onClick={() => setEditando(true)}

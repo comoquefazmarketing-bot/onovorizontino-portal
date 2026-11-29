@@ -38,7 +38,7 @@ function Jogador({ l, vazio, venceu, perdeu, mostrarPts }: { l: Lado | null; vaz
               : <span className="text-4xl font-black text-yellow-500">{l ? l.nome.slice(0, 1).toUpperCase() : '?'}</span>}
           </span>
         </span>
-        {l && <span className="absolute -bottom-4 left-1/2 -translate-x-1/2"><EmblemaPatente patente={l.patente} tamanho={36} /></span>}
+        {l && <span className="absolute -bottom-4 left-1/2 -translate-x-1/2"><EmblemaPatente patente={l.patente} nivel={l.nivel} tamanho={36} /></span>}
       </div>
       <p className="mt-6 w-full truncate text-[clamp(.9rem,4.2vw,1.4rem)] font-black uppercase italic leading-none">{l ? l.nome : vazio}</p>
       <p className="mt-1 text-[9px] font-black uppercase tracking-widest text-zinc-500">{l ? `${l.patente} · Nv ${l.nivel}` : 'Aguardando'}</p>

@@ -2,7 +2,7 @@
 // Emblema de cada patente do Tigre FC, desenhado em SVG (estilo insígnia de ranked de game).
 // Quanto mais alta a patente, mais metal, mais ornamento: divisas → garras → asas → coroa.
 import { useId } from 'react';
-import { PATENTES } from '@/lib/tigre-fc/progresso';
+import { PATENTES, divisaoDe, ROMANO } from '@/lib/tigre-fc/progresso';
 
 type Estilo = { a: string; b: string; c: string; borda: string; divisas: number; garras: boolean; asas: boolean; coroa: boolean; estrela: boolean; hex: boolean };
 
@@ -23,15 +23,18 @@ export function nivelDaPatente(nome: string) {
   return Math.max(0, i);
 }
 
-export default function EmblemaPatente({ patente, tamanho = 40, titulo = true }: { patente: string; tamanho?: number; titulo?: boolean }) {
+/** Com `nivel`, desenha as divisas da divisão (I, II ou III) embaixo do emblema. */
+export default function EmblemaPatente({ patente, tamanho = 40, titulo = true, nivel }: { patente: string; tamanho?: number; titulo?: boolean; nivel?: number }) {
   const id = useId().replace(/:/g, '');
+  const div = nivel ? divisaoDe(nivel) : null;
+  const rotulo = div ? `${patente} ${ROMANO[div]}` : patente;
   const e = ESTILOS[nivelDaPatente(patente)] ?? ESTILOS[0];
   const forma = e.hex
     ? 'M50 6 L88 26 L88 70 L50 94 L12 70 L12 26 Z'
     : 'M50 8 L86 20 L86 50 C86 72 70 86 50 94 C30 86 14 72 14 50 L14 20 Z';
   return (
-    <svg width={tamanho} height={tamanho} viewBox="0 0 100 100" role="img" aria-label={`Patente ${patente}`} style={{ flexShrink: 0, overflow: 'visible' }}>
-      {titulo && <title>{patente}</title>}
+    <svg width={tamanho} height={tamanho} viewBox="0 0 100 100" role="img" aria-label={`Patente ${rotulo}`} style={{ flexShrink: 0, overflow: 'visible' }}>
+      {titulo && <title>{rotulo}</title>}
       <defs>
         <linearGradient id={`m${id}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={e.a} /><stop offset=".5" stopColor={e.b} /><stop offset="1" stopColor={e.c} />
@@ -63,6 +66,14 @@ export default function EmblemaPatente({ patente, tamanho = 40, titulo = true }:
       {e.estrela && (
         <path d="M50 20 L54 29 L64 30 L56.5 36.5 L59 46 L50 41 L41 46 L43.5 36.5 L36 30 L46 29 Z" fill={`url(#m${id})`}
           transform={e.garras ? 'translate(0 46) scale(1)' : 'translate(0 14) scale(1)'} />
+      )}
+      {div && (
+        <g transform="translate(50 101)">
+          {Array.from({ length: div }).map((_, k) => {
+            const x = (k - (div - 1) / 2) * 15;
+            return <path key={k} d={`M${x} -6 L${x + 6} 0 L${x} 6 L${x - 6} 0 Z`} fill={`url(#m${id})`} stroke="#050505" strokeWidth="1.5" />;
+          })}
+        </g>
       )}
       {e.coroa && (
         <path d="M28 4 L36 -10 L44 2 L50 -14 L56 2 L64 -10 L72 4 Z" fill={`url(#m${id})`} stroke={e.c} strokeWidth="1.5" />

@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import EmblemaPatente from './EmblemaPatente';
+import { rotuloPatente } from '@/lib/tigre-fc/progresso';
 
 export type ItemRanking = { posicao: number; id: string; nome: string; avatar: string | null; xp: number; nivel: number; patente: string; pontos?: number };
 /** O que o placar mostra: XP (pré-temporada) ou pontos das rodadas. */
@@ -56,7 +57,7 @@ export function PodioGame({ top, meuId, grande = false, unidade = 'XP' }: { top:
             style={{ clipPath: corte(14), background: campeao ? 'linear-gradient(180deg, rgba(245,196,0,.28), rgba(245,196,0,.04) 70%)' : 'linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02) 70%)', borderTop: `3px solid ${cor}` }}>
             <span className="absolute left-2 top-1 text-[clamp(1.6rem,7vw,2.6rem)] font-black italic leading-none" style={{ color: cor, textShadow: campeao ? '0 0 18px rgba(245,196,0,.7)' : undefined }}>{p.posicao}</span>
             <Foto src={p.avatar} nome={p.nome} tamanho={campeao ? (grande ? 88 : 64) : (grande ? 68 : 50)} borda={`linear-gradient(140deg, #fff, ${cor} 45%, #000)`} />
-            <span className="-mt-3 relative"><EmblemaPatente patente={p.patente} tamanho={campeao ? 34 : 28} /></span>
+            <span className="-mt-3 relative"><EmblemaPatente patente={p.patente} nivel={p.nivel} tamanho={campeao ? 34 : 28} /></span>
             <span className={`mt-1 w-full truncate px-1 font-black uppercase italic ${campeao ? 'text-sm sm:text-base' : 'text-xs sm:text-sm'} ${p.id === meuId ? 'text-yellow-400' : ''}`}>{p.nome}</span>
             <span className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Nv {p.nivel}</span>
             <span className="mt-1 font-black italic tabular-nums" style={{ color: cor }}>{fmt(valorDe(p, unidade))} <span className="text-[10px] text-zinc-400">{unidade}</span></span>
@@ -73,13 +74,13 @@ export function LinhaGame({ p, eu = false, extra, unidade = 'XP' }: { p: ItemRan
     <li className={`relative flex items-center gap-3 px-3 py-2.5 ${eu ? 'bg-yellow-500/[.12]' : 'odd:bg-white/[.025]'}`}
       style={eu ? { boxShadow: 'inset 4px 0 0 #F5C400' } : undefined}>
       <span className={`w-9 shrink-0 text-center text-xl font-black italic tabular-nums ${eu ? 'text-yellow-400' : 'text-zinc-500'}`}>{p.posicao}</span>
-      <EmblemaPatente patente={p.patente} tamanho={32} />
+      <EmblemaPatente patente={p.patente} nivel={p.nivel} tamanho={32} />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
           <span className="truncate text-sm font-black uppercase italic">{p.nome}</span>
           {eu && <span className="shrink-0 rounded-sm bg-yellow-500 px-1.5 py-px text-[9px] font-black tracking-widest text-black">VOCÊ</span>}
         </span>
-        <span className="block truncate text-[10px] font-bold uppercase tracking-widest text-zinc-500">{p.patente} · Nv {p.nivel}</span>
+        <span className="block truncate text-[10px] font-bold uppercase tracking-widest text-zinc-500">{rotuloPatente(p.nivel)} · Nv {p.nivel}</span>
       </span>
       <span className="shrink-0 text-right font-black italic tabular-nums text-yellow-400">{fmt(valorDe(p, unidade))}<span className="ml-1 text-[10px] text-zinc-500">{unidade}</span></span>
       {extra}

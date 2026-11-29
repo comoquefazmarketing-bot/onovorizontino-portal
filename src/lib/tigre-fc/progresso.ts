@@ -52,6 +52,22 @@ export const PATENTES: { min: number; nome: string; raridade: Raridade; cor: str
 
 export const patenteDe = (nivel: number) => PATENTES.find((p) => nivel >= p.min) ?? PATENTES[PATENTES.length - 1];
 
+/**
+ * Divisão dentro da patente (I → II → III, a III é a mais alta), como nos games de ranked:
+ * a faixa de níveis da patente é dividida em 3. Imortal não tem divisão (é o topo).
+ */
+export function divisaoDe(nivel: number): 1 | 2 | 3 | null {
+  const asc = [...PATENTES].reverse();
+  const i = asc.findIndex((p, k) => nivel >= p.min && (k === asc.length - 1 || nivel < asc[k + 1].min));
+  if (i < 0 || i === asc.length - 1) return null;
+  const min = asc[i].min, tam = asc[i + 1].min - min;
+  const d = nivel - min;
+  return d < Math.ceil(tam / 3) ? 1 : d < Math.ceil((2 * tam) / 3) ? 2 : 3;
+}
+export const ROMANO = ['', 'I', 'II', 'III'] as const;
+/** "Garra Aurinegra II" (ou só "Imortal"). */
+export const rotuloPatente = (nivel: number) => { const d = divisaoDe(nivel); return `${patenteDe(nivel).nome}${d ? ` ${ROMANO[d]}` : ''}`; };
+
 // ── Datas no fuso de Brasília (sem horário de verão desde 2019) ─────────────
 export function diaSP(d = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);

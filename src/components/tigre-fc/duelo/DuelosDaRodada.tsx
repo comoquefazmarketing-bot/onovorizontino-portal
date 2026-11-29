@@ -59,7 +59,7 @@ export default function DuelosDaRodada({ partidaId, aberta }: { partidaId: strin
             return (
               <li key={d.id}>
                 <Link href={`/tigre-fc/duelo/${d.codigo}`} className="flex items-center gap-3 border border-white/10 bg-white/[.03] px-3 py-2 hover:border-yellow-500/50" style={{ clipPath: corte(8) }}>
-                  {r ? <EmblemaPatente patente={r.patente} tamanho={26} /> : <span className="flex h-[26px] w-[26px] items-center justify-center text-zinc-500">?</span>}
+                  {r ? <EmblemaPatente patente={r.patente} nivel={r.nivel} tamanho={26} /> : <span className="flex h-[26px] w-[26px] items-center justify-center text-zinc-500">?</span>}
                   <span className="min-w-0 flex-1 truncate text-sm font-black uppercase italic">{r ? `vs ${r.nome}` : 'Esperando alguém aceitar'}</span>
                   {d.status === 'encerrado' && <span className="text-xs font-black tabular-nums text-zinc-300">{d.desafiante.id === eu ? d.desafiante.pontos : d.desafiado?.pontos}×{d.desafiante.id === eu ? d.desafiado?.pontos : d.desafiante.pontos}</span>}
                   <span className={`px-1.5 py-0.5 text-[9px] font-black uppercase tracking-widest ${rotulo(d) === 'Vitória' ? 'bg-yellow-500 text-black' : rotulo(d) === 'Marcado' ? 'bg-green-500/20 text-green-300' : 'bg-white/10 text-zinc-300'}`}>{rotulo(d)}</span>

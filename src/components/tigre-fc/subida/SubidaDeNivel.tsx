@@ -3,14 +3,14 @@
 // raios girando, onda de choque, flash, emblema antigo trincando e o novo caindo com impacto,
 // confete dourado, contador de nível rolando, nome da patente letra por letra e card para o story.
 // Detecta sozinho: compara o nível atual com o último que o torcedor viu (guardado no aparelho).
-// Para ver agora: abra qualquer página do Tigre FC com ?tfc-subida=1
+// Para ver agora: abra qualquer página do Tigre FC com ?tfc-subida=1 (patente), =divisao ou =nivel
 import { useCallback, useEffect, useRef, useState } from 'react';
 import EmblemaPatente from '../jogador/EmblemaPatente';
 import ArtePatente from './ArtePatente';
-import { PATENTES, patenteDe } from '@/lib/tigre-fc/progresso';
+import { PATENTES, patenteDe, divisaoDe, rotuloPatente } from '@/lib/tigre-fc/progresso';
 import { capturarPng } from '@/lib/tigre-fc/captura';
 
-type Subida = { de: number; para: number; patenteAntes: string; patente: string; cor: string; nome: string; mudouPatente: boolean };
+type Subida = { de: number; para: number; patenteAntes: string; patente: string; cor: string; nome: string; mudouPatente: boolean; mudouDivisao?: boolean };
 
 const corDe = (nome: string) => PATENTES.find((p) => p.nome === nome)?.cor ?? '#F5C400';
 
@@ -131,13 +131,13 @@ function Tela({ s, onFechar }: { s: Subida; onFechar: () => void }) {
         ))}
           {s.mudouPatente && (
             <div className="tfcup-mov absolute" style={{ animation: `tfcup-treme .45s .1s both, tfcup-some .35s ${IMPACTO - 0.35}s ease-in both` }}>
-              <EmblemaPatente patente={s.patenteAntes} tamanho={150} />
+              <EmblemaPatente patente={s.patenteAntes} nivel={s.de} tamanho={150} />
             </div>
           )}
           <div className="tfcup-mov relative" style={{ opacity: 0, animation: `tfcup-cai .7s ${IMPACTO - 0.05}s cubic-bezier(.2,.9,.3,1.2) both` }}>
             <div className="tfcup-mov" style={{ animation: `tfcup-flutua 3s ${IMPACTO + 0.8}s ease-in-out infinite` }}>
               <div className="relative overflow-hidden" style={{ filter: `drop-shadow(0 0 28px ${cor})` }}>
-                <EmblemaPatente patente={s.patente} tamanho={s.mudouPatente ? 210 : 170} />
+                <EmblemaPatente patente={s.patente} nivel={s.para} tamanho={s.mudouPatente ? 210 : 170} />
                 <span aria-hidden className="tfcup-mov pointer-events-none absolute inset-y-0 left-0 w-1/3"
                   style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent)', animation: `tfcup-brilho 1.1s ${IMPACTO + 0.6}s ease-in-out both` }} />
               </div>
@@ -148,17 +148,17 @@ function Tela({ s, onFechar }: { s: Subida; onFechar: () => void }) {
         {/* título */}
         <h2 className="tfcup-mov mt-4 text-[clamp(2.6rem,13vw,4.4rem)] font-black uppercase italic leading-[.85]"
           style={{ animation: `tfcup-titulo .55s ${IMPACTO + 0.15}s cubic-bezier(.2,.9,.3,1.1) both`, textShadow: `0 0 34px ${cor}` }}>
-          {s.mudouPatente ? <>Nova<br />patente!</> : <>Subiu de<br />nível!</>}
+          {s.mudouPatente ? <>Nova<br />patente!</> : s.mudouDivisao ? <>Subiu de<br />divisão!</> : <>Subiu de<br />nível!</>}
         </h2>
 
-        {s.mudouPatente && (
-          <p className="mt-3 text-[clamp(1.4rem,7vw,2.2rem)] font-black uppercase italic leading-none" style={{ color: cor }} aria-label={s.patente}>
-            {(() => { let k = 0; return s.patente.split(' ').map((palavra, w) => (
+        {(s.mudouPatente || s.mudouDivisao) && (
+          <p className="mt-3 text-[clamp(1.4rem,7vw,2.2rem)] font-black uppercase italic leading-none" style={{ color: cor }} aria-label={rotuloPatente(s.para)}>
+            {(() => { let k = 0; const rot = rotuloPatente(s.para); return rot.split(' ').map((palavra, w) => (
               <span key={w} aria-hidden className="inline-block whitespace-nowrap">
                 {palavra.split('').map((c) => { const i = k++; return (
                   <span key={i} className="tfcup-mov inline-block" style={{ opacity: 0, animation: `tfcup-letra .35s ${IMPACTO + 0.45 + i * 0.035}s cubic-bezier(.2,.9,.3,1.3) both` }}>{c}</span>
                 ); })}
-                {w < s.patente.split(' ').length - 1 && <span className="inline-block w-[.3em]" />}
+                {w < rot.split(' ').length - 1 && <span className="inline-block w-[.3em]" />}
               </span>
             )); })()}
           </p>
@@ -215,7 +215,8 @@ export default function SubidaDeNivel() {
       try { localStorage.setItem(chave, String(eu.nivel)); } catch { /* sem storage */ }
       if (visto === null || eu.nivel <= visto) return; // primeira vez neste aparelho: só registra
       const antes = patenteDe(visto).nome;
-      setS({ de: visto, para: eu.nivel, patenteAntes: antes, patente: eu.patente, cor: corDe(eu.patente), nome: eu.nome ?? 'Torcedor', mudouPatente: antes !== eu.patente });
+      setS({ de: visto, para: eu.nivel, patenteAntes: antes, patente: eu.patente, cor: corDe(eu.patente), nome: eu.nome ?? 'Torcedor',
+        mudouPatente: antes !== eu.patente, mudouDivisao: antes === eu.patente && divisaoDe(visto) !== divisaoDe(eu.nivel) });
     } catch { /* offline */ }
   }, []);
 
@@ -224,7 +225,9 @@ export default function SubidaDeNivel() {
     const demo = new URLSearchParams(window.location.search).get('tfc-subida');
     if (demo) {
       setS(demo === 'nivel'
-        ? { de: 2, para: 3, patenteAntes: 'Filhote', patente: 'Filhote', cor: corDe('Filhote'), nome: 'Torcedor', mudouPatente: false }
+        ? { de: 5, para: 6, patenteAntes: 'Tigre de Várzea', patente: 'Tigre de Várzea', cor: corDe('Tigre de Várzea'), nome: 'Torcedor', mudouPatente: false }
+        : demo === 'divisao'
+        ? { de: 2, para: 3, patenteAntes: 'Filhote', patente: 'Filhote', cor: corDe('Filhote'), nome: 'Torcedor', mudouPatente: false, mudouDivisao: true }
         : { de: 4, para: 5, patenteAntes: 'Filhote', patente: 'Tigre de Várzea', cor: corDe('Tigre de Várzea'), nome: 'Torcedor', mudouPatente: true });
       return;
     }
