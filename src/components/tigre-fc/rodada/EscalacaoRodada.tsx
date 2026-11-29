@@ -13,6 +13,7 @@ import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 type Partida = {
   id: string; competicao: string; rodada: number; adversario: string; mando: 'casa' | 'fora'; inicio: string;
   status: string; placarNov: number | null; placarAdv: number | null; formacaoOficial: string | null; titularesOficiais: string[]; travada: boolean;
+  local?: string | null; horarioConfirmado?: boolean;
 };
 type Minha = { formacao: string; atletas: string[]; reservas?: string[]; capitaoId: string; heroiId: string; palpiteNov: number; palpiteAdv: number; salvaEm: string };
 type Resultado = { total: number; posicao: number | null; participantes: number | null; eventos: { tipo: string; atletaId: string | null; pontos: number }[] };
@@ -206,7 +207,17 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
             {casa ? partida.adversario : 'Novorizontino'}
           </h1>
         </div>
-        <p className="mt-2 text-sm text-zinc-400">{fmtData(partida.inicio)} · {casa ? 'Jorjão' : 'Fora de casa'} · {dados.participantes ?? 0} torcedores escalaram</p>
+        <p className="mt-2 text-sm text-zinc-400">
+          {partida.horarioConfirmado === false
+            ? new Date(partida.inicio).toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', timeZone: 'America/Sao_Paulo' })
+            : fmtData(partida.inicio)}
+          {' · '}{partida.local ?? (casa ? 'Jorjão' : 'Fora de casa')} · {dados.participantes ?? 0} torcedores escalaram
+        </p>
+        {partida.horarioConfirmado === false && (
+          <p className="mt-2 inline-flex rounded-full border border-orange-400/40 bg-orange-500/10 px-3 py-1.5 text-[11px] font-bold text-orange-200">
+            ⏰ Horário a definir pela FPF · por segurança, a escalação trava às 11h do dia do jogo
+          </p>
+        )}
         {editavel && (
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <span className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-500">Trava em</span>

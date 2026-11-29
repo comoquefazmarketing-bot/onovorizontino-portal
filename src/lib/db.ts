@@ -137,6 +137,8 @@ export function garantirSchema(): Promise<void> {
           PRIMARY KEY (usuario_id, competicao))` },
       // Banco de reservas (até 5) na escalação da rodada
       { query: `ALTER TABLE tfc_escalacoes ADD COLUMN IF NOT EXISTS reservas text NOT NULL DEFAULT ''` },
+      { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS local text` },
+      { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS horario_confirmado boolean NOT NULL DEFAULT true` },
       // ── Vem ou Não Vem? (boatos do mercado) ──
       { query: `CREATE TABLE IF NOT EXISTS tfc_boatos (
           id uuid PRIMARY KEY DEFAULT gen_random_uuid(), jogador text NOT NULL, posicao text NOT NULL, clube text NOT NULL,

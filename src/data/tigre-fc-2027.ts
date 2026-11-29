@@ -199,6 +199,21 @@ export const PAULISTAO_2027: ClubePaulista[] = [
   { nome: 'Ferroviária',         cidade: 'Araraquara',            tag: 'subiu' },
 ];
 
+/** Jogos do Novorizontino na 1ª fase do Paulistão 2027 (tabela da FPF de 25/11/2026). Horários e estádios: a FPF ainda vai divulgar. */
+export interface JogoTabela { rodada: number; data: string; diaSemana: string; adversario: string; mando: 'casa' | 'fora' }
+export const TABELA_PAULISTAO_2027: JogoTabela[] = [
+  { rodada: 1, data: '2027-01-10', diaSemana: 'dom', adversario: 'Corinthians',         mando: 'fora' },
+  { rodada: 2, data: '2027-01-13', diaSemana: 'qua', adversario: 'Capivariano',         mando: 'casa' },
+  { rodada: 3, data: '2027-01-17', diaSemana: 'dom', adversario: 'Red Bull Bragantino', mando: 'casa' },
+  { rodada: 4, data: '2027-01-20', diaSemana: 'qua', adversario: 'São Bernardo',        mando: 'fora' },
+  { rodada: 5, data: '2027-01-24', diaSemana: 'dom', adversario: 'Botafogo-SP',         mando: 'fora' },
+  { rodada: 6, data: '2027-01-31', diaSemana: 'dom', adversario: 'Portuguesa',          mando: 'casa' },
+  { rodada: 7, data: '2027-02-06', diaSemana: 'sáb', adversario: 'Juventus',            mando: 'fora' },
+  { rodada: 8, data: '2027-02-14', diaSemana: 'dom', adversario: 'São Paulo',           mando: 'casa' },
+];
+/** Enquanto a FPF não divulga o horário, a escalação trava neste horário do dia do jogo (antes de qualquer partida). */
+export const HORA_TRAVA_PROVISORIA = '11:00';
+
 export const TAG_PAULISTA_LABEL: Record<TagPaulista, string> = {
   casa: 'É nóis', grande: 'Grande da capital', interior: 'Interior', subiu: 'Subiu da A2',
 };

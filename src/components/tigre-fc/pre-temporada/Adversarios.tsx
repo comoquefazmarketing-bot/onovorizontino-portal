@@ -1,7 +1,7 @@
 'use client';
 // Adversários 2027 em abas: Paulistão (estreia em janeiro) e Série A.
 import { useState } from 'react';
-import { PAULISTAO_2027, TAG_PAULISTA_LABEL, SERIE_A_2027, SITUACAO_LABEL, ATUALIZADO_EM } from '@/data/tigre-fc-2027';
+import { TABELA_PAULISTAO_2027, PAULISTAO_2027, TAG_PAULISTA_LABEL, SERIE_A_2027, SITUACAO_LABEL, ATUALIZADO_EM } from '@/data/tigre-fc-2027';
 
 const COR_TAG = { casa: 'text-yellow-400', grande: 'text-red-400', interior: 'text-zinc-400', subiu: 'text-green-400' } as const;
 
@@ -17,9 +17,30 @@ export default function Adversarios() {
       {aba === 'paulista' ? (
         <>
           <p className="mb-6 max-w-2xl text-zinc-400">
-            A primeira competição com o nome FURIA Novorizontino. São 15 adversários, com os quatro grandes da capital e
-            os clássicos do interior. Juventus e Ferroviária chegam da A2.
+            A primeira competição com o nome FURIA Novorizontino. Estreia no dia 10 de janeiro contra o Corinthians, fora de
+            casa, e o Jorjão recebe a torcida já no dia 13, contra o Capivariano.
           </p>
+          <h3 className="mb-3 text-sm font-black uppercase tracking-widest text-yellow-500">Tabela do Tigre · 1ª fase</h3>
+          <ol className="mb-8 grid gap-2 sm:grid-cols-2">
+            {TABELA_PAULISTAO_2027.map((j) => {
+              const [, m, d] = j.data.split('-');
+              return (
+                <li key={j.rodada} className={`flex items-center gap-4 rounded-xl border px-4 py-3 ${j.mando === 'casa' ? 'border-yellow-500/40 bg-yellow-500/[.06]' : 'border-white/10 bg-white/[.03]'}`}>
+                  <span className="w-12 shrink-0 text-center">
+                    <b className="block text-xl font-black italic leading-none">{d}/{m}</b>
+                    <span className="text-[10px] font-black uppercase text-zinc-500">{j.diaSemana}</span>
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-black uppercase">{j.mando === 'casa' ? `Novorizontino x ${j.adversario}` : `${j.adversario} x Novorizontino`}</span>
+                    <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500">{j.rodada}ª rodada · {j.mando === 'casa' ? 'Jorjão' : 'fora'}</span>
+                  </span>
+                  <a href="/tigre-fc/escalar" className="shrink-0 text-[10px] font-black uppercase tracking-widest text-yellow-500">Escalar →</a>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="-mt-5 mb-8 text-xs text-zinc-500">Tabela divulgada pela FPF em 25/11/2026. Horários e estádios ainda serão definidos. Os 8 melhores vão às quartas; os 2 últimos caem para a A2.</p>
+          <h3 className="mb-3 text-sm font-black uppercase tracking-widest text-zinc-400">Os 16 do Paulistão</h3>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {PAULISTAO_2027.map((c, i) => (
               <div key={c.nome}

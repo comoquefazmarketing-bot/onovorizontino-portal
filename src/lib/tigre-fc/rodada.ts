@@ -1,7 +1,7 @@
 // Serviço das rodadas do Tigre FC: partidas, escalações com trava, scouts, processamento idempotente,
 // rankings de pontos, ligas, conquistas e divisões. Fonte da verdade: Postgres (Neon).
 import { sql, sqlTransacao, garantirSchema, type Linha } from '@/lib/db';
-import { ELENCO_2027, FORMACOES, type Posicao } from '@/data/tigre-fc-2027';
+import { ELENCO_2027, FORMACOES, TABELA_PAULISTAO_2027, PAULISTAO_2027, HORA_TRAVA_PROVISORIA, type Posicao } from '@/data/tigre-fc-2027';
 import {
   calcularEscalacao, craquesDaRodada, DIVISOES, MAX_RESERVAS, type EscalacaoUsuario, type EventoPontos, type Scout,
 } from './pontuacao';
@@ -22,7 +22,7 @@ export type Partida = {
   id: string; competicao: string; rodada: number; adversario: string; mando: 'casa' | 'fora'; inicio: string;
   status: 'agendada' | 'travada' | 'encerrada' | 'processada';
   placarNov: number | null; placarAdv: number | null; formacaoOficial: string | null; titularesOficiais: string[];
-  travada: boolean;
+  travada: boolean; local: string | null; horarioConfirmado: boolean;
 };
 
 const paraPartida = (l: Linha): Partida => {
@@ -33,11 +33,34 @@ const paraPartida = (l: Linha): Partida => {
     inicio, status, placarNov: n(l.placar_nov), placarAdv: n(l.placar_adv), formacaoOficial: l.formacao_oficial,
     titularesOficiais: l.titulares_oficiais ? l.titulares_oficiais.split(',').filter(Boolean) : [],
     travada: status !== 'agendada' || new Date(inicio).getTime() <= Date.now(),
+    local: l.local ?? null, horarioConfirmado: l.horario_confirmado !== 'f',
   };
 };
 
+// ── Tabela oficial semeada automaticamente (não sobrescreve o que o admin editou) ──
+let semeado: Promise<void> | null = null;
+function semearTabela() {
+  if (!semeado) {
+    const cidade = (nome: string) => PAULISTAO_2027.find((c) => c.nome === nome)?.cidade ?? null;
+    const jogos = TABELA_PAULISTAO_2027.map((j) => ({
+      id: `paulistao-2027-r${j.rodada}-${slug(j.adversario)}`, rodada: j.rodada, adversario: j.adversario, mando: j.mando,
+      inicio: `${j.data}T${HORA_TRAVA_PROVISORIA}:00-03:00`, local: j.mando === 'casa' ? 'Jorjão · Novo Horizonte' : cidade(j.adversario),
+    }));
+    semeado = sql(
+      `INSERT INTO tfc_partidas (id, competicao, rodada, adversario, mando, inicio, local, horario_confirmado)
+       SELECT id, 'paulistao-2027', rodada, adversario, mando, inicio, local, false
+       FROM unnest($1::text[], $2::int[], $3::text[], $4::text[], $5::timestamptz[], $6::text[]) AS x(id, rodada, adversario, mando, inicio, local)
+       ON CONFLICT (id) DO NOTHING`,
+      [pgArr(jogos.map((j) => j.id)), pgArr(jogos.map((j) => j.rodada)), pgArr(jogos.map((j) => j.adversario)),
+        pgArr(jogos.map((j) => j.mando)), pgArr(jogos.map((j) => j.inicio)), pgArr(jogos.map((j) => j.local ?? ''))],
+    ).then(() => undefined).catch((e) => { semeado = null; throw e; });
+  }
+  return semeado;
+}
+
 export async function listarPartidas() {
   await garantirSchema();
+  await semearTabela();
   return (await sql(`SELECT * FROM tfc_partidas ORDER BY inicio`)).map(paraPartida);
 }
 
@@ -50,6 +73,7 @@ export async function buscarPartida(id: string) {
 /** Próxima partida ainda não processada (até 6 h depois do início); senão a última processada. */
 export async function partidaDaVez() {
   await garantirSchema();
+  await semearTabela();
   const [prox] = await sql(
     `SELECT * FROM tfc_partidas WHERE status <> 'processada' AND inicio > now() - interval '6 hours' ORDER BY inicio LIMIT 1`);
   if (prox) return paraPartida(prox);
@@ -61,8 +85,8 @@ export async function criarPartida(d: { competicao: string; rodada: number; adve
   await garantirSchema();
   const id = `${d.competicao}-r${d.rodada}-${slug(d.adversario)}`.slice(0, 80);
   await sql(
-    `INSERT INTO tfc_partidas (id, competicao, rodada, adversario, mando, inicio) VALUES ($1, $2, $3, $4, $5, $6::timestamptz)
-     ON CONFLICT (id) DO UPDATE SET adversario = EXCLUDED.adversario, mando = EXCLUDED.mando, inicio = EXCLUDED.inicio`,
+    `INSERT INTO tfc_partidas (id, competicao, rodada, adversario, mando, inicio, horario_confirmado) VALUES ($1, $2, $3, $4, $5, $6::timestamptz, true)
+     ON CONFLICT (id) DO UPDATE SET adversario = EXCLUDED.adversario, mando = EXCLUDED.mando, inicio = EXCLUDED.inicio, horario_confirmado = true`,
     [id, d.competicao, d.rodada, d.adversario, d.mando === 'fora' ? 'fora' : 'casa', d.inicio]);
   return id;
 }

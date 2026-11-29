@@ -10,6 +10,7 @@ import AdminBoatos from './AdminBoatos';
 type Partida = {
   id: string; competicao: string; rodada: number; adversario: string; mando: string; inicio: string; status: string;
   placarNov: number | null; placarAdv: number | null; formacaoOficial: string | null; titularesOficiais: string[]; escalacoes?: number;
+  horarioConfirmado?: boolean; local?: string | null;
 };
 
 const api = async (corpo?: Record<string, unknown>, q = '') => {
@@ -66,6 +67,7 @@ export default function AdminTigreFc() {
                 <span className="font-black">{nomeCompeticao(p.competicao)} · R{p.rodada} · {p.mando === 'casa' ? 'x' : '@'} {p.adversario}</span>
                 <span className="text-sm text-zinc-500">{fmt(p.inicio)}</span>
                 {p.placarNov !== null && <span className="font-black text-yellow-400">{p.placarNov} × {p.placarAdv}</span>}
+                {p.horarioConfirmado === false && <span className="rounded-full bg-orange-500/20 px-2 py-1 text-[10px] font-black uppercase text-orange-300">horário a confirmar</span>}
                 <span className="ml-auto text-xs text-zinc-500">{p.escalacoes ?? 0} escalações</span>
               </button>
               {aberta === p.id && <EditorPartida id={p.id} onMudou={recarregar} avisar={avisar} />}
@@ -168,6 +170,7 @@ function EditorPartida({ id, onMudou, avisar }: { id: string; onMudou: () => voi
 
   return (
     <div className="space-y-4 border-t border-white/10 p-4">
+      <HorarioOficial p={p} avisar={avisar} onMudou={onMudou} />
       <div className="flex flex-wrap items-end gap-3">
         <label className="text-xs">Placar Novorizontino<input className={`${num} mt-1 block`} type="number" min={0} value={placar.nov} onChange={(e) => setPlacar({ ...placar, nov: e.target.value })} /></label>
         <label className="text-xs">Placar {p.adversario}<input className={`${num} mt-1 block`} type="number" min={0} value={placar.adv} onChange={(e) => setPlacar({ ...placar, adv: e.target.value })} /></label>
@@ -257,6 +260,29 @@ function Ferramentas({ avisar }: { avisar: (ok: boolean, t: string) => void }) {
         <button type="button" onClick={reconstruir} className="rounded-xl border border-white/20 px-5 py-3 text-xs font-black uppercase tracking-widest">♻️ Reconstruir ranking de XP</button>
       </div>
     </section>
+  );
+}
+
+function HorarioOficial({ p, avisar, onMudou }: { p: Partida; avisar: (ok: boolean, t: string) => void; onMudou: () => void }) {
+  const loc = new Date(p.inicio);
+  const dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(loc);
+  const hora = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false }).format(loc);
+  const [f, setF] = useState({ data: dia, hora });
+  async function salvar() {
+    try {
+      await api({ acao: 'criar-partida', competicao: p.competicao, rodada: p.rodada, adversario: p.adversario, mando: p.mando, inicio: `${f.data}T${f.hora}:00-03:00` });
+      avisar(true, 'Horário oficial salvo. A escalação passa a travar nesse horário.'); onMudou();
+    } catch (e) { avisar(false, (e as Error).message); }
+  }
+  return (
+    <div className={`flex flex-wrap items-end gap-2 rounded-xl border p-3 ${p.horarioConfirmado === false ? 'border-orange-500/40 bg-orange-500/5' : 'border-white/10'}`}>
+      <span className="w-full text-xs font-black uppercase tracking-widest text-zinc-400">
+        {p.horarioConfirmado === false ? '⏰ Horário provisório (trava às 11h). Quando a FPF divulgar, confirme aqui:' : 'Data e horário (Brasília)'}
+      </span>
+      <input type="date" value={f.data} onChange={(e) => setF({ ...f, data: e.target.value })} className="rounded-lg border border-white/15 bg-black px-3 py-2 text-sm" />
+      <input type="time" value={f.hora} onChange={(e) => setF({ ...f, hora: e.target.value })} className="rounded-lg border border-white/15 bg-black px-3 py-2 text-sm" />
+      <button type="button" onClick={salvar} className="rounded-lg bg-yellow-500 px-4 py-2 text-[11px] font-black uppercase text-black">Confirmar horário</button>
+    </div>
   );
 }
 
