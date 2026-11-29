@@ -8,7 +8,7 @@ export function timeAgo(iso: string): string {
   if (h < 24) return `${h}h atrás`;
   const d = Math.floor(h / 24);
   if (d < 7)  return `${d}d atrás`;
-  return new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+  return new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', timeZone: 'America/Sao_Paulo' });
 }
 
 /** Badge de categoria — dourado/grafite apenas (sem azul/verde/roxo) */

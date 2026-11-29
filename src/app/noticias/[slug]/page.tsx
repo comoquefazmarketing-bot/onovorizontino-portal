@@ -135,6 +135,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
   const imageUrl     = post.imagem_capa || FALLBACK_IMAGE;
   const dataISO      = post.criado_em;
   const dataFormatada = new Date(post.criado_em).toLocaleDateString('pt-BR', {
+    timeZone: 'America/Sao_Paulo',
     day: '2-digit',
     month: 'long',
     year: 'numeric',
@@ -238,7 +239,8 @@ export default async function NoticiaSlugPage({ params }: Props) {
           fill
           priority
           unoptimized={Boolean(post.imagem_capa && /^https?:/.test(post.imagem_capa))}
-          className="object-cover object-center"
+          className="object-cover"
+          style={{ objectPosition: 'center 22%' }}
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/55 to-[#050505]/10" />
