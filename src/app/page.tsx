@@ -71,7 +71,7 @@ const jsonLd = {
       sameAs: ['https://www.instagram.com/onovorizontino'],
       contactPoint: {
         '@type': 'ContactPoint',
-        email: 'redacao@onovorizontino.com.br',
+        email: 'comoquefazmarketing@gmail.com',
         contactType: 'editorial',
         availableLanguage: 'Portuguese',
       },

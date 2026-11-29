@@ -225,8 +225,8 @@ export default function PoliticaPrivacidadePage() {
             Para dúvidas, solicitações relativas a dados pessoais ou exercício de direitos previstos na LGPD, fale conosco:
           </p>
           <p>
-            <a href="mailto:redacao@onovorizontino.com.br" className="text-yellow-500 underline font-black">
-              redacao@onovorizontino.com.br
+            <a href="mailto:comoquefazmarketing@gmail.com" className="text-yellow-500 underline font-black">
+              comoquefazmarketing@gmail.com
             </a>
             <br />
             <span className="text-zinc-500">

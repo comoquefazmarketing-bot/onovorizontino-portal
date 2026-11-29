@@ -205,13 +205,13 @@ export default function ExpedientePage() {
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <a href="mailto:redacao@onovorizontino.com.br"
+            <a href="mailto:comoquefazmarketing@gmail.com"
               className="flex flex-col gap-3 p-6 bg-white/[0.025] border border-white/5 rounded-2xl hover:border-yellow-500/30 transition-all group cursor-pointer no-underline">
               <span className="text-3xl">✉️</span>
               <div>
                 <p className="text-yellow-500 text-[9px] font-black uppercase tracking-[0.3em] mb-1">E-MAIL EDITORIAL</p>
                 <p className="text-white text-sm font-black group-hover:text-yellow-500 transition-colors">
-                  redacao@onovorizontino.com.br
+                  comoquefazmarketing@gmail.com
                 </p>
               </div>
             </a>
