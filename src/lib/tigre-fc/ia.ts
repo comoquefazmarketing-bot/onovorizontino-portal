@@ -4,11 +4,12 @@
 import { kvPipeline, kvDisponivel } from '@/lib/kv';
 import { diaSP } from './progresso';
 
-const CHAVE = process.env.ANTHROPIC_API_KEY ?? '';
+// Aceita os nomes mais comuns da variável (e ignora espaços/aspas coladas por engano).
+const CHAVE = (process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY || process.env.ANTHROPIC_KEY || process.env.CLAUDE_KEY || '').trim().replace(/^["']|["']$/g, '');
 const MODELO = process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5';
 const LIMITE_DIA = Number(process.env.IA_LIMITE_DIA ?? 400) || 400;
 
-export const iaDisponivel = CHAVE.startsWith('sk-');
+export const iaDisponivel = CHAVE.length >= 20;
 
 async function dentroDoTeto(): Promise<boolean> {
   if (!kvDisponivel) return true; // sem Redis não há como contar; as rotas já têm limite por usuário
