@@ -8,6 +8,7 @@ import TimeDosSonhos from '@/components/tigre-fc/pre-temporada/TimeDosSonhos';
 import MercadoTorcida from '@/components/tigre-fc/pre-temporada/MercadoTorcida';
 import Adversarios from '@/components/tigre-fc/pre-temporada/Adversarios';
 import BarraJogador from '@/components/tigre-fc/jogador/BarraJogador';
+import TutorialTigreFc, { BotaoComoJogar } from '@/components/tigre-fc/jogador/TutorialTigreFc';
 import {
   ELENCO_2027, VAGAS_ABERTAS, TECNICO_2027, ATUALIZADO_EM,
 } from '@/data/tigre-fc-2027';
@@ -48,7 +49,8 @@ export default function TigreFC2027Page() {
   return (
     <>
       <main className="min-h-screen bg-black text-white">
-        <BarraJogador />
+        <div data-tutorial="jogador"><BarraJogador /></div>
+        <TutorialTigreFc />
 
         {/* HERO */}
         <section className="relative overflow-hidden border-b border-white/10">
@@ -69,6 +71,7 @@ export default function TigreFC2027Page() {
             <div className="flex flex-wrap gap-3 mt-8">
               <a href="#time-dos-sonhos" className="bg-yellow-500 hover:bg-white text-black font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">⚡ Montar meu time</a>
               <a href="#mercado" className="border border-yellow-500/50 text-yellow-500 hover:bg-yellow-500/10 font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🗳️ Pedir reforço</a>
+              <BotaoComoJogar />
             </div>
           </div>
         </section>
