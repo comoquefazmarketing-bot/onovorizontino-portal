@@ -13,6 +13,7 @@ import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 import { capturarPng } from '@/lib/tigre-fc/captura';
 import ArteRodada, { type DadosArteRodada } from './ArteRodada';
 import ArteEscalacao, { type DadosArteEscalacao } from './ArteEscalacao';
+import DuelosDaRodada from '../duelo/DuelosDaRodada';
 
 type Partida = {
   id: string; competicao: string; rodada: number; adversario: string; mando: 'casa' | 'fora'; inicio: string;
@@ -274,6 +275,7 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
 
       {/* Resultado */}
       {processada && dados.resultado && <PainelResultado r={dados.resultado} partida={partida} />}
+      {processada && dados.logado && <div className="mt-4"><DuelosDaRodada partidaId={partida.id} aberta={false} /></div>}
       {processada && !dados.minha && <p className="mt-6 text-center text-zinc-400">Você não escalou nesta rodada. A próxima abre logo!</p>}
 
       {!dados.logado && editavel && (
@@ -376,6 +378,7 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
                 nome: dados.eu?.nome ?? 'Torcedor', avatar: dados.eu?.avatar ?? null,
               }} />
             )}
+            {dados.logado && !processada && <DuelosDaRodada partidaId={partida.id} aberta={editavel} />}
             {aviso && <p role="status" className={`rounded-xl border p-3 text-sm ${aviso.tipo === 'ok' ? 'border-green-400/40 bg-green-400/10 text-green-200' : 'border-red-400/40 bg-red-500/10 text-red-200'}`}>{aviso.texto}</p>}
             <p className="text-[11px] leading-relaxed text-zinc-600">
               Leitura de jogo: +1 por titular que você acertar, +3 pela formação e +15 se acertar os 11.

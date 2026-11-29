@@ -232,6 +232,8 @@ export async function processarPartida(partidaId: string) {
   if (!p.simulacao) await aplicarRecompensas(partidaId);
   // Avisos (rodada fechada e ultrapassagens): falhar aqui não pode desfazer os pontos.
   const avisos = await gerarAvisosDaPartida(partidaId).catch(() => 0);
+  // Duelos 1×1 desta rodada fecham junto (import dinâmico: duelos.ts importa este arquivo)
+  await import('./duelos').then((m) => m.resolverDuelos(partidaId)).catch(() => 0);
   return {
     avisos,
     escalacoes: escs.length, craques,

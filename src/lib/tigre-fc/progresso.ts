@@ -2,7 +2,8 @@
 // Fonte: docs/TIGRE-FC-ARQUITETURA-GAME.md §2.
 
 export type Acao = 'primeiro_login' | 'login_diario' | 'voto_mercado' | 'time_sonhos' | 'leitura' | 'bau_semanal'
-  | 'escalou_rodada' | 'sequencia_5' | 'cravou_placar' | 'leitura_perfeita' | 'tigre_do_dia' | 'tigre_do_dia_rapido' | 'boato_palpite' | 'boato_acerto';
+  | 'escalou_rodada' | 'sequencia_5' | 'cravou_placar' | 'leitura_perfeita' | 'tigre_do_dia' | 'tigre_do_dia_rapido' | 'boato_palpite' | 'boato_acerto'
+  | 'duelo_aceito' | 'duelo_vitoria';
 
 export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: string }> = {
   primeiro_login: { xp: 50, rotulo: 'Boas-vindas ao Tigre FC' },
@@ -19,6 +20,8 @@ export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: strin
   tigre_do_dia_rapido: { xp: 20, rotulo: 'Bônus: Tigre do dia em até 3 chutes' },
   boato_palpite:  { xp: 5, limiteDia: 5, rotulo: 'Palpite no Vem ou Não Vem?' },
   boato_acerto:   { xp: 25, rotulo: 'Acertou um boato do mercado' },
+  duelo_aceito:   { xp: 10, limiteDia: 5, rotulo: 'Duelo marcado' },
+  duelo_vitoria:  { xp: 40, rotulo: 'Venceu um duelo 1×1' },
 };
 
 /** Ações que o navegador pode reportar (as outras só o servidor concede). */

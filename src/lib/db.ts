@@ -163,6 +163,18 @@ export function garantirSchema(): Promise<void> {
       { query: `ALTER TABLE tfc_usuarios ADD COLUMN IF NOT EXISTS bot boolean NOT NULL DEFAULT false` },
       { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS simulacao boolean NOT NULL DEFAULT false` },
       { query: `ALTER TABLE tfc_ligas ADD COLUMN IF NOT EXISTS simulacao boolean NOT NULL DEFAULT false` },
+      // ── Duelos 1×1 (um torcedor desafia outro para uma rodada) ──
+      { query: `CREATE TABLE IF NOT EXISTS tfc_duelos (
+          id uuid PRIMARY KEY DEFAULT gen_random_uuid(), codigo text UNIQUE NOT NULL,
+          partida_id text NOT NULL REFERENCES tfc_partidas(id) ON DELETE CASCADE,
+          desafiante_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          desafiado_id uuid REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          revanche_de uuid, status text NOT NULL DEFAULT 'aberto',
+          pts_desafiante integer, pts_desafiado integer, vencedor_id uuid,
+          criado_em timestamptz NOT NULL DEFAULT now(), aceito_em timestamptz, encerrado_em timestamptz)` },
+      { query: `CREATE INDEX IF NOT EXISTS tfc_duelos_partida ON tfc_duelos (partida_id, status)` },
+      { query: `CREATE INDEX IF NOT EXISTS tfc_duelos_desafiante ON tfc_duelos (desafiante_id)` },
+      { query: `CREATE INDEX IF NOT EXISTS tfc_duelos_desafiado ON tfc_duelos (desafiado_id)` },
       // ── Avisos sociais (ultrapassagens, rodada fechada) ──
       { query: `CREATE TABLE IF NOT EXISTS tfc_avisos (
           id bigserial PRIMARY KEY, usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,

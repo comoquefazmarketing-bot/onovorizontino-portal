@@ -117,6 +117,8 @@ export const CONQUISTAS: { id: string; icone: string; nome: string; texto: strin
   { id: 'cartola', icone: '🏆', nome: 'Cartola da torcida', texto: 'Criou uma liga com 10 ou mais membros.' },
   { id: 'mercado_aberto', icone: '🗳️', nome: 'Mercado aberto', texto: 'Pediu 10 reforços no Mercado da Torcida.' },
   { id: 'faro_de_mercado', icone: '📡', nome: 'Faro de mercado', texto: 'Acertou 5 boatos no Vem ou Não Vem?.' },
+  { id: 'duelista', icone: '⚔️', nome: 'Duelista', texto: 'Venceu o primeiro duelo 1×1.' },
+  { id: 'carrasco', icone: '🗡️', nome: 'Carrasco', texto: 'Venceu 5 duelos 1×1.' },
 ];
 
 // ── Divisões (fim de competição, por percentil) ────────────────────────────
