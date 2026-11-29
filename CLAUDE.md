@@ -48,6 +48,10 @@ limites e cache.
   `src/lib/tigre-fc/pontuacao.ts` (pontuação, conquistas, divisões de fim de competição).
 - Rodadas e rankings: `rodada.ts` · social/avisos: `social.ts` · duelos 1×1: `duelos.ts` · push: `push.ts`
   · automação (ESPN, a cada 10 min pelo GitHub Actions): `automacao.ts` + `fontes.ts`.
+- Duda (agente de operação e suporte, roda junto com a automação): `duda.ts` (vigia com alertas em `tfc_alertas`
+  que abrem e fecham sozinhos, auto-correção, boletins pré/pós-jogo, resumo diário ao admin), `suporte.ts`
+  ("Fale com a gente" em `/tigre-fc/ajuda`, tabela `tfc_suporte`; regras geradas das constantes; assuntos
+  sensíveis nunca passam pela IA), `ia.ts` (Claude via API, opcional, teto diário) e `whatsapp.ts` (Evolution API, opcional).
 - Simulação com bots (admin): `simulacao.ts`; partidas/ligas com `simulacao = true` e usuários com `bot = true`
   ficam fora de XP, conquistas, rankings reais e da contagem regressiva.
 
@@ -127,7 +131,9 @@ TIGRE_FC_ADMIN_SECRET  # Protege rotas de admin do portal (limpeza de posts; mí
 DATABASE_URL           # Neon (Tigre FC 2027)
 UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN  # (ou KV_REST_API_*) ranking e limites
 AUTH_GOOGLE_ID / AUTH_GOOGLE_SECRET / AUTH_SECRET  # login do Tigre FC; AUTH_SECRET também gera as chaves de push
-TIGRE_FC_ADMINS        # e-mails de admin do Tigre FC
+TIGRE_FC_ADMINS        # e-mails de admin do Tigre FC (recebem os alertas da Duda)
+ANTHROPIC_API_KEY      # Opcional: respostas da Duda escritas pela IA (ANTHROPIC_MODEL, IA_LIMITE_DIA=400)
+EVOLUTION_API_URL / EVOLUTION_API_KEY / EVOLUTION_INSTANCE / DUDA_WHATSAPP  # Opcional: alertas no WhatsApp
 ```
 
 ### Domínios de imagem do Next.js

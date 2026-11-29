@@ -186,6 +186,18 @@ export function garantirSchema(): Promise<void> {
           chave text NOT NULL, icone text NOT NULL DEFAULT '🐯', texto text NOT NULL, link text,
           criado_em timestamptz NOT NULL DEFAULT now(), lido boolean NOT NULL DEFAULT false, UNIQUE (usuario_id, chave))` },
       { query: `CREATE INDEX IF NOT EXISTS tfc_avisos_usuario_data ON tfc_avisos (usuario_id, criado_em DESC)` },
+      // ── Duda (agente de operação e suporte) ──
+      { query: `CREATE TABLE IF NOT EXISTS tfc_suporte (
+          id bigserial PRIMARY KEY, usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          texto text NOT NULL, categoria text, prioridade text NOT NULL DEFAULT 'normal', resumo text,
+          status text NOT NULL DEFAULT 'pendente', resposta text, respondido_por text, tentativas integer NOT NULL DEFAULT 0,
+          avaliacao smallint, criado_em timestamptz NOT NULL DEFAULT now(), respondido_em timestamptz)` },
+      { query: `CREATE INDEX IF NOT EXISTS tfc_suporte_usuario ON tfc_suporte (usuario_id, criado_em DESC)` },
+      { query: `CREATE INDEX IF NOT EXISTS tfc_suporte_status ON tfc_suporte (status, criado_em)` },
+      { query: `CREATE TABLE IF NOT EXISTS tfc_alertas (
+          chave text PRIMARY KEY, nivel text NOT NULL, texto text NOT NULL, acao text,
+          ocorrencias integer NOT NULL DEFAULT 1, criado_em timestamptz NOT NULL DEFAULT now(),
+          visto_em timestamptz NOT NULL DEFAULT now(), resolvido_em timestamptz)` },
     ]).then(() => undefined).catch((e) => { schemaPronto = null; throw e; });
   }
   return schemaPronto;

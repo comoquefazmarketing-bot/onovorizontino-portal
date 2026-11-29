@@ -21,7 +21,7 @@ export async function registrar(msg: string) {
 }
 
 /** Executa no máximo 1× por `seg` segundos (trava no Redis). Sem Redis, não executa tarefas com custo de API. */
-async function aCada(chave: string, seg: number): Promise<boolean> {
+export async function aCada(chave: string, seg: number): Promise<boolean> {
   if (!kvDisponivel) return false;
   try { return (await kv(['SET', `tfc:auto:t:${chave}`, '1', 'NX', 'EX', seg])) === 'OK'; } catch { return false; }
 }
@@ -30,11 +30,32 @@ async function aCada(chave: string, seg: number): Promise<boolean> {
 type Ref = { nome: string; numero?: number | null };
 const INDICE = ELENCO_2027.map((a) => ({ id: a.id, numero: a.numero ?? null, nomes: [norm(a.nome), norm(a.id.replace(/-/g, ' '))] }));
 
+// Apelidos aprendidos pela Duda (nome da API → id do elenco), guardados no Redis.
+const ALIASES = new Map<string, string>();
+const IDS = new Set(ELENCO_2027.map((a) => a.id));
+export const normNome = norm;
+export async function carregarAliases() {
+  if (!kvDisponivel) return ALIASES;
+  try {
+    const flat = ((await kv(['HGETALL', 'tfc:alias'])) as string[] | null) ?? [];
+    ALIASES.clear();
+    for (let i = 0; i + 1 < flat.length; i += 2) if (IDS.has(flat[i + 1])) ALIASES.set(flat[i], flat[i + 1]);
+  } catch { /* segue sem */ }
+  return ALIASES;
+}
+export async function salvarAlias(nome: string, id: string) {
+  if (!IDS.has(id) || !kvDisponivel) return false;
+  ALIASES.set(norm(nome), id);
+  try { await kv(['HSET', 'tfc:alias', norm(nome), id]); return true; } catch { return false; }
+}
+
 export function mapearAtleta(r: Ref): string | null {
   const n = norm(r.nome);
   if (!n) return null;
   const exato = INDICE.find((a) => a.nomes.includes(n));
   if (exato) return exato.id;
+  const apelido = ALIASES.get(n);
+  if (apelido) return apelido;
   // Fora do nome exato, camisa diferente desclassifica (ex.: "Mayk #77" ≠ "Maykon Jesus #66").
   const numeroOk = (a: (typeof INDICE)[number]) => !r.numero || !a.numero || a.numero === r.numero;
   const partes = n.split(' ');
@@ -74,9 +95,11 @@ function mesmoAdversario(nosso: string, api: string) {
   return norm(nosso).split(' ').filter((t) => t.length > 2 && !IGNORAR.has(t)).some((t) => a.includes(t));
 }
 
-async function guardarNaoMapeados(partidaId: string, nomes: string[]) {
-  if (!kvDisponivel || !nomes.length) return;
-  try { await kvPipeline([['SADD', `tfc:auto:naomap:${partidaId}`, ...nomes], ['EXPIRE', `tfc:auto:naomap:${partidaId}`, 30 * 86400]]); } catch { /* ok */ }
+async function guardarNaoMapeados(partidaId: string, refs: Ref[]) {
+  if (!kvDisponivel || !refs.length) return;
+  const k = `tfc:auto:naomap:${partidaId}`, kn = `tfc:auto:naomapn:${partidaId}`;
+  // naomap: só nomes (painel); naomapn: "nome|camisa" (a Duda usa a camisa para aprender o apelido com segurança)
+  try { await kvPipeline([['SADD', k, ...refs.map((r) => r.nome)], ['EXPIRE', k, 30 * 86400], ['SADD', kn, ...refs.map((r) => `${r.nome}|${r.numero ?? ''}`)], ['EXPIRE', kn, 30 * 86400]]); } catch { /* ok */ }
 }
 
 // ── 1. Calendário: horário, estádio e id do jogo em cada fonte (a cada 3 h) ─
@@ -120,9 +143,10 @@ async function sincronizarEscalacao(fontes: Fonte[], p: PartidaAuto) {
       if (!esc) continue;
       const ids = esc.titulares.map((x) => mapearAtleta({ nome: x.nome, numero: x.numero }));
       const titulares = ids.filter((x): x is string => Boolean(x));
-      const faltam = esc.titulares.filter((_, i) => !ids[i]).map((x) => x.nome);
+      const faltamRef = esc.titulares.filter((_, i) => !ids[i]);
+      const faltam = faltamRef.map((x) => x.nome);
       if (titulares.length !== 11) {
-        await guardarNaoMapeados(p.id, faltam);
+        await guardarNaoMapeados(p.id, faltamRef);
         await registrar(`Escalação de ${p.adversario} (${fonte.nome}): ${titulares.length}/11 reconhecidos — ${faltam.join(', ')}.`);
         return;
       }
@@ -153,13 +177,13 @@ async function sincronizarResultado(fontes: Fonte[], p: PartidaAuto) {
       const comMinutos = r.jogadores.filter((j) => j.minutos > 0);
       if (!comMinutos.length && agora < t + 6 * 3600_000) { await registrar(`${p.adversario}: ${r.placarNov}×${r.placarAdv}, aguardando estatísticas (${fonte.nome}).`); continue; }
 
-      const scouts: Scout[] = []; const faltam: string[] = [];
+      const scouts: Scout[] = []; const faltam: string[] = []; const faltamRef: Ref[] = [];
       for (const j of comMinutos) {
         const id = mapearAtleta({ nome: j.nome, numero: j.numero });
-        if (!id) { faltam.push(j.nome); continue; }
+        if (!id) { faltam.push(j.nome); faltamRef.push({ nome: j.nome, numero: j.numero }); continue; }
         scouts.push({ atletaId: id, titular: j.titular, minutos: j.minutos, gols: j.gols, assist: j.assist, amarelo: j.amarelo, vermelho: j.vermelho });
       }
-      await guardarNaoMapeados(p.id, faltam);
+      await guardarNaoMapeados(p.id, faltamRef);
       await salvarResultado(p.id, {
         placarNov: r.placarNov, placarAdv: r.placarAdv, formacaoOficial: p.formacaoOficial,
         titularesOficiais: p.titularesOficiais.length === 11 ? p.titularesOficiais : scouts.filter((s) => s.titular).map((s) => s.atletaId),
@@ -229,6 +253,8 @@ export async function rodarAutomacao(origem: string) {
   const feito: string[] = [];
   try {
     await garantirSchema();
+    await carregarAliases();
+    if (kvDisponivel) await kvPipeline([['SET', 'tfc:auto:ultimo', new Date().toISOString()], ...(origem === 'http' ? [['SET', 'tfc:auto:ultimo-agendador', new Date().toISOString()]] : [])] as (string | number)[][]).catch(() => null);
     await travarPartidasIniciadas().catch(() => 0);
     const fontes = fontesAtivas();
     await sincronizarBoatos(fontes).then(() => feito.push('boatos')).catch((e) => registrar(`Boatos: ${(e as Error).message}`));
@@ -239,7 +265,9 @@ export async function rodarAutomacao(origem: string) {
     if (await aCada('social-xp', 24 * 3600)) {
       await avisosDoRankingXp().then((n) => { feito.push('social'); if (n) registrar(`Avisos de ranking: ${n}`); }).catch((e) => registrar(`Avisos: ${(e as Error).message}`));
     }
-    if (!fontes.length) return { ok: true, motivo: 'sem-fonte', feito };
+    // Duda: vigia, auto-correção, suporte pendente e resumo diário (tem trava própria; roda depois do essencial)
+    const duda = () => import('./duda').then((d) => d.rodarDuda()).then((r) => { if (r) feito.push('duda'); }).catch((e) => registrar(`Duda: ${(e as Error).message}`));
+    if (!fontes.length) { await duda(); return { ok: true, motivo: 'sem-fonte', feito }; }
 
     const linhas = await sql(`SELECT id, fonte_evento, auto_status, auto_em, auto_passadas FROM tfc_partidas`);
     const extra = new Map(linhas.map((l) => [l.id!, l]));
@@ -255,6 +283,7 @@ export async function rodarAutomacao(origem: string) {
       await sincronizarResultado(fontes, p).catch((e) => registrar(`Resultado ${p.adversario}: ${(e as Error).message}`));
     }
     feito.push('partidas');
+    await duda();
     return { ok: true, feito };
   } finally {
     rodandoAqui = false;

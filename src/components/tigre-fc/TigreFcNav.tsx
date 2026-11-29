@@ -13,6 +13,7 @@ const ABAS: { href: string; rotulo: string; ativo: (p: string) => boolean }[] = 
   { href: '/tigre-fc/vem-ou-nao-vem', rotulo: 'Vem ou não vem', ativo: (p) => p.startsWith('/tigre-fc/vem-ou-nao-vem') },
   { href: '/tigre-fc/perfil', rotulo: 'Perfil', ativo: (p) => p.startsWith('/tigre-fc/perfil') },
   { href: '/tigre-fc/sobre', rotulo: 'Como jogar', ativo: (p) => p.startsWith('/tigre-fc/sobre') },
+  { href: '/tigre-fc/ajuda', rotulo: 'Ajuda', ativo: (p) => p.startsWith('/tigre-fc/ajuda') },
 ];
 
 export default function TigreFcNav() {
