@@ -327,6 +327,12 @@ const paraLinhaRanking = (l: Linha): LinhaRanking => ({
   xp: l.xp_total !== undefined ? Number(l.xp_total) : undefined,
 });
 
+/** Nome público e foto do torcedor (para os cards de compartilhar). */
+export async function perfilCurto(usuarioId: string) {
+  const [u] = await sql(`SELECT nome, apelido, avatar_url FROM tfc_usuarios WHERE id = $1`, [usuarioId]);
+  return u ? { nome: nomePublico(u), avatar: u.avatar_url ?? null } : null;
+}
+
 export async function rankingPontos(f: { competicao?: string; partidaId?: string; cidade?: string; me?: string | null; limite?: number }) {
   await garantirSchema();
   const params: (string | number | null)[] = [];

@@ -12,6 +12,7 @@ import { nomeCompeticao, ROTULO_EVENTO, MAX_RESERVAS } from '@/lib/tigre-fc/pont
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 import { capturarPng } from '@/lib/tigre-fc/captura';
 import ArteRodada, { type DadosArteRodada } from './ArteRodada';
+import ArteEscalacao, { type DadosArteEscalacao } from './ArteEscalacao';
 
 type Partida = {
   id: string; competicao: string; rodada: number; adversario: string; mando: 'casa' | 'fora'; inicio: string;
@@ -24,7 +25,7 @@ type Resultado = {
   capitao?: { id: string; pontos: number } | null; palpite?: { nov: number; adv: number } | null;
   geral?: { posicao: number; antes: number | null; total: number } | null; eu?: { nome: string; avatar: string | null } | null;
 };
-type Resposta = { partida: Partida | null; logado?: boolean; minha?: Minha | null; participantes?: number; resultado?: Resultado | null; erro?: string };
+type Resposta = { partida: Partida | null; logado?: boolean; eu?: { nome: string; avatar: string | null } | null; minha?: Minha | null; participantes?: number; resultado?: Resultado | null; erro?: string };
 
 type Estado = { formacao: string; escolhas: Record<string, string>; reservas: string[]; capitao: string | null; heroi: string | null; nov: number; adv: number };
 const BANCO_VAZIO = Array.from({ length: MAX_RESERVAS }, () => '');
@@ -105,6 +106,10 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
   const idsUsados = useMemo(() => new Set([...Object.values(est.escolhas), ...est.reservas.filter(Boolean)]), [est.escolhas, est.reservas]);
   const noBanco = est.reservas.filter(Boolean).length;
   const pronto = preenchidos === 11 && est.capitao && est.heroi;
+  const capNome = est.capitao && est.escolhas[est.capitao] ? ATLETA[est.escolhas[est.capitao]]?.nome : null;
+  const textoDesafio = partida
+    ? `Escalei o Tigre contra o ${partida.adversario} no Tigre FC: ${est.formacao}${capNome ? `, capitão ${capNome}` : ''} e palpite ${partida.mando === 'casa' ? `${est.nov}×${est.adv}` : `${est.adv}×${est.nov}`}. Monta o seu e me desafia 🐯 https://www.onovorizontino.com.br/tigre-fc/escalar`
+    : '';
 
   function trocarFormacao(f: string) {
     // Reaproveita os jogadores pela ordem dos setores
@@ -337,6 +342,15 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
                 </button>
               </>
             )}
+            {dados.minha && preenchidos === 11 && est.capitao && est.heroi && (
+              <CompartilharEscalacao texto={textoDesafio} arte={{
+                competicao: nomeCompeticao(partida.competicao), rodada: partida.rodada, adversario: partida.adversario, casa: partida.mando === 'casa',
+                formacao: est.formacao, palpite: { nov: est.nov, adv: est.adv },
+                titulares: slots.map((sl) => ({ nome: sl.atleta?.nome ?? '', foto: sl.atleta?.foto ?? null, posicao: sl.posicao, x: sl.x, y: sl.y, capitao: sl.id === est.capitao, heroi: sl.id === est.heroi })),
+                banco: est.reservas.filter(Boolean).map((id) => ({ nome: ATLETA[id]?.nome ?? '', foto: ATLETA[id]?.foto ?? null })),
+                nome: dados.eu?.nome ?? 'Torcedor', avatar: dados.eu?.avatar ?? null,
+              }} />
+            )}
             {aviso && <p role="status" className={`rounded-xl border p-3 text-sm ${aviso.tipo === 'ok' ? 'border-green-400/40 bg-green-400/10 text-green-200' : 'border-red-400/40 bg-red-500/10 text-red-200'}`}>{aviso.texto}</p>}
             <p className="text-[11px] leading-relaxed text-zinc-600">
               Leitura de jogo: +1 por titular que você acertar, +3 pela formação e +15 se acertar os 11.
@@ -382,6 +396,53 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
   );
 }
 
+/** Gera o PNG da arte e abre o compartilhar do celular (ou baixa, no computador). Devolve um aviso ou null. */
+async function compartilharArte(el: HTMLElement, arquivo: string, titulo: string, texto: string): Promise<string | null> {
+  try {
+    const url = await capturarPng(el, { width: 1080, height: 1920, backgroundColor: '#000' });
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], arquivo, { type: 'image/png' });
+    const nav = navigator as Navigator & { canShare?: (d: unknown) => boolean };
+    if (nav.canShare?.({ files: [file] })) { await nav.share({ files: [file], title: titulo, text: texto }); return null; }
+    const a = document.createElement('a'); a.href = url; a.download = arquivo; document.body.appendChild(a); a.click(); a.remove();
+    return 'Card salvo! Poste no story e marque @onovorizontino.';
+  } catch (e) {
+    return (e as Error)?.name === 'AbortError' ? null : 'Não consegui gerar a imagem agora. Tente de novo.';
+  }
+}
+
+function CompartilharEscalacao({ arte, texto }: { arte: DadosArteEscalacao; texto: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [gerando, setGerando] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  async function gerar() {
+    if (!ref.current) return;
+    setGerando(true); setMsg(null);
+    setMsg(await compartilharArte(ref.current, `tigre-fc-escalacao-r${arte.rodada}.png`, 'Minha escalação no Tigre FC', texto));
+    setGerando(false);
+  }
+  return (
+    <div className="rounded-2xl border border-yellow-500/40 bg-gradient-to-br from-yellow-500/15 via-black to-black p-4">
+      <p className="text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">Desafie a galera</p>
+      <p className="mt-1 text-sm text-zinc-300">Mostre seu time antes do jogo e chame os amigos para montar o deles.</p>
+      <div className="mt-3 grid gap-2">
+        <button type="button" onClick={gerar} disabled={gerando}
+          className="w-full rounded-xl bg-yellow-500 py-3.5 text-[11px] font-black uppercase tracking-widest text-black transition-colors hover:bg-white disabled:opacity-60">
+          {gerando ? 'Gerando card…' : '📸 Card da escalação'}
+        </button>
+        <a href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener noreferrer"
+          className="w-full rounded-xl bg-[#25D366] py-3.5 text-center text-[11px] font-black uppercase tracking-widest text-black">
+          Desafiar no WhatsApp
+        </a>
+      </div>
+      {msg && <p className="mt-2 text-center text-xs text-zinc-300">{msg}</p>}
+      <div aria-hidden style={{ position: 'fixed', left: -99999, top: 0, pointerEvents: 'none' }}>
+        <ArteEscalacao ref={ref} d={arte} />
+      </div>
+    </div>
+  );
+}
+
 const DESTAQUES: Record<string, string> = { PLACAR_EXATO: 'Cravou o placar', LEITURA_PERFEITA: 'Leitura perfeita', HEROI: 'Acertou o herói' };
 
 function PainelResultado({ r, partida }: { r: Resultado; partida: Partida }) {
@@ -414,23 +475,10 @@ function PainelResultado({ r, partida }: { r: Resultado; partida: Partida }) {
   async function story() {
     if (!arteRef.current) return;
     setGerando(true); setAviso(null);
-    try {
-      const url = await capturarPng(arteRef.current, { width: 1080, height: 1920, backgroundColor: '#000' });
-      const nome = `tigre-fc-rodada-${partida.rodada}.png`;
-      const blob = await (await fetch(url)).blob();
-      const file = new File([blob], nome, { type: 'image/png' });
-      const nav = navigator as Navigator & { canShare?: (d: unknown) => boolean };
-      if (nav.canShare?.({ files: [file] })) {
-        await nav.share({ files: [file], title: `Minha rodada no Tigre FC`, text: provocacao });
-      } else {
-        const a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
-        setAviso('Card salvo! Poste no story e marque @onovorizontino.');
-      }
-    } catch (e) {
-      if ((e as Error)?.name !== 'AbortError') setAviso('Não consegui gerar a imagem agora. Tente de novo.');
-    }
+    setAviso(await compartilharArte(arteRef.current, `tigre-fc-rodada-${partida.rodada}.png`, 'Minha rodada no Tigre FC', provocacao));
     setGerando(false);
   }
+
 
   return (
     <section id="minha-rodada" className="mt-6 scroll-mt-24 rounded-3xl border border-yellow-500/40 bg-gradient-to-br from-yellow-500/15 via-black to-black p-6">

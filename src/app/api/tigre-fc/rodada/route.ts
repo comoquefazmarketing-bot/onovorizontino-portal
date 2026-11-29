@@ -4,7 +4,7 @@ import { rodarAutomacao } from '@/lib/tigre-fc/automacao';
 import { dentroDoLimite } from '@/lib/seguranca';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import {
-  partidaDaVez, buscarPartida, buscarEscalacao, salvarEscalacao, validarEscalacao, contarEscalacoes, resultadoDoUsuario,
+  partidaDaVez, buscarPartida, buscarEscalacao, salvarEscalacao, validarEscalacao, contarEscalacoes, resultadoDoUsuario, perfilCurto,
 } from '@/lib/tigre-fc/rodada';
 import { dbDisponivel } from '@/lib/db';
 
@@ -18,14 +18,15 @@ export async function GET(req: NextRequest) {
     const id = req.nextUrl.searchParams.get('partida');
     const partida = id ? await buscarPartida(id) : await partidaDaVez();
     if (!partida) return NextResponse.json({ partida: null, logado: Boolean(s) });
-    const [minha, participantes, resultado] = await Promise.all([
+    const [minha, participantes, resultado, eu] = await Promise.all([
       s ? buscarEscalacao(s.uid, partida.id) : null,
       contarEscalacoes(partida.id),
       s && partida.status === 'processada' ? resultadoDoUsuario(s.uid, partida.id) : null,
+      s ? perfilCurto(s.uid).catch(() => null) : null,
     ]);
     // Escalação oficial só aparece depois da trava (não entrega a resposta antes do jogo).
     const pub = partida.travada ? partida : { ...partida, formacaoOficial: null, titularesOficiais: [] };
-    return NextResponse.json({ partida: pub, logado: Boolean(s), minha, participantes, resultado, agora: new Date().toISOString() });
+    return NextResponse.json({ partida: pub, logado: Boolean(s), eu, minha, participantes, resultado, agora: new Date().toISOString() });
   } catch {
     return NextResponse.json({ partida: null, erro: 'indisponivel' }, { status: 503 });
   }
