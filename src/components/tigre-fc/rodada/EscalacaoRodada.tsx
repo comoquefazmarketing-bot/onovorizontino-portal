@@ -217,7 +217,7 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
             <Escudo nome={casa ? 'Novorizontino' : partida.adversario} tamanho={52} />
             <Escudo nome={casa ? partida.adversario : 'Novorizontino'} tamanho={52} />
           </span>
-          <h1 className="text-2xl font-black uppercase italic leading-tight md:text-4xl">
+          <h1 className="min-w-0 max-w-full break-words pr-2 text-[clamp(1.15rem,5.6vw,2.25rem)] font-black uppercase italic leading-tight">
             {casa ? 'Novorizontino' : partida.adversario}
             <span className="mx-3 text-yellow-500">{processada ? `${casa ? partida.placarNov : partida.placarAdv} × ${casa ? partida.placarAdv : partida.placarNov}` : '×'}</span>
             {casa ? partida.adversario : 'Novorizontino'}

@@ -109,6 +109,10 @@ const ArteEscalacao = forwardRef<HTMLDivElement, { d: DadosArteEscalacao }>(func
           return (
             <div key={s.id} style={{ position: 'absolute', left: `${q.left}%`, top: `${top}%`, transform: `translate(-50%,-55%) scale(${esc})`, transformOrigin: '50% 55%', zIndex: q.z }}>
               <SombrasHolofote w={150} x={s.x} />
+              {(d.capitao === s.id || heroi) && (
+                <div style={{ position: 'absolute', left: -46, right: -46, top: -46, bottom: -46, borderRadius: '50%',
+                  background: `radial-gradient(closest-side, ${d.capitao === s.id ? 'rgba(245,196,0,.55)' : 'rgba(56,189,248,.5)'}, rgba(0,0,0,0))` }} />
+              )}
               <div style={{ position: 'relative' }}>
                 <CardFifa paraImagem tamanho="vitrine" atleta={s.atleta} capitao={d.capitao === s.id} selecionado={d.capitao === s.id || heroi} />
                 <BrilhoHolofote raio={16} />

@@ -66,11 +66,12 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
   return (
     <button type="button" onClick={onClick} aria-label={nome || vazioLabel}
       className="card-fifa group"
-      data-ativo={ativo ? 'true' : 'false'}
+      data-ativo={ativo && !paraImagem ? 'true' : 'false'}
       style={{
         width: d.w, height: d.h, borderRadius: d.r, padding: rar === 'vazio' ? 1 : 2, flexShrink: 0, position: 'relative',
         background: R.borda, cursor: onClick ? 'pointer' : 'default', touchAction: 'none',
-        boxShadow: ativo
+        // Na imagem de compartilhar o iPhone desenha box-shadow como retângulo: quem usa paraImagem põe o brilho por fora.
+        boxShadow: paraImagem ? undefined : ativo
           ? `0 0 0 1px rgba(255,255,255,.25), 0 0 ${mini ? 14 : 26}px ${R.brilho}, 0 ${mini ? 6 : 14}px ${mini ? 14 : 30}px rgba(0,0,0,.6)`
           : `0 ${mini ? 4 : 10}px ${mini ? 10 : 24}px rgba(0,0,0,.55)`,
         transform: arrastando ? 'scale(1.12) rotate(-2deg)' : undefined,
