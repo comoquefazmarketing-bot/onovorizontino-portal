@@ -5,6 +5,7 @@ import { sql, garantirSchema } from '@/lib/db';
 import { kv, kvPipeline, kvDisponivel } from '@/lib/kv';
 import { ELENCO_2027, FORMACOES } from '@/data/tigre-fc-2027';
 import { fontesAtivas, type Fonte, type JogoFonte } from './fontes';
+import { avisosDoRankingXp } from './social';
 import { listarPartidas, salvarResultado, processarPartida, travarPartidasIniciadas, type Partida } from './rodada';
 import { resolverBoato } from './boatos';
 import { diaSP } from './progresso';
@@ -212,6 +213,10 @@ export async function rodarAutomacao(origem: string) {
     await travarPartidasIniciadas().catch(() => 0);
     const fontes = fontesAtivas();
     await sincronizarBoatos(fontes).then(() => feito.push('boatos')).catch((e) => registrar(`Boatos: ${(e as Error).message}`));
+    // Pré-temporada: quem passou quem no ranking de XP, 1× por dia
+    if (await aCada('social-xp', 24 * 3600)) {
+      await avisosDoRankingXp().then((n) => { feito.push('social'); if (n) registrar(`Avisos de ranking: ${n}`); }).catch((e) => registrar(`Avisos: ${(e as Error).message}`));
+    }
     if (!fontes.length) return { ok: true, motivo: 'sem-fonte', feito };
 
     const linhas = await sql(`SELECT id, fonte_evento, auto_status, auto_em, auto_passadas FROM tfc_partidas`);

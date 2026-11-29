@@ -41,10 +41,10 @@ const SETORES: { titulo: string; posicoes: string[] }[] = [
 ];
 
 const ROADMAP = [
-  { quando: 'Agora', titulo: 'Pré-temporada', texto: 'Time dos Sonhos e Mercado da Torcida. Seu card vira figurinha para compartilhar.' },
+  { quando: 'Agora', titulo: 'Pré-temporada', texto: 'Time dos Sonhos, Mercado da Torcida, Quem é o Tigre? e Vem ou Não Vem? Tudo vira XP e card para compartilhar.' },
   { quando: 'Dezembro', titulo: 'Elenco fechando', texto: 'Cada reforço anunciado ganha card no jogo. O ranking de pedidos vira matéria semanal no portal.' },
   { quando: 'Janeiro', titulo: 'Tigre FC no Paulistão', texto: 'Ranking zerado, escalação a cada rodada e palpite de placar na estreia do FURIA Novorizontino.' },
-  { quando: 'Série A', titulo: 'Liga nacional', texto: 'Ligas entre amigos, prêmios de parceiros e o desafio contra torcedores dos outros 19 clubes.' },
+  { quando: 'Série A', titulo: 'Tigre FC na elite', texto: 'Ligas patrocinadas, divisões por temporada e o desafio contra torcedores dos outros 19 clubes.' },
 ];
 
 export default function TigreFC2027Page() {
@@ -75,10 +75,10 @@ export default function TigreFC2027Page() {
               que vão compor o time: quem já está garantido para 2027 e os reforços que quer ver no Jorjão.
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
-              <a href="#time-dos-sonhos" className="bg-yellow-500 hover:bg-white text-black font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">⚡ Montar meu time</a>
-              <a href="#mercado" className="border border-yellow-500/50 text-yellow-500 hover:bg-yellow-500/10 font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🗳️ Pedir reforço</a>
-              <a href="/tigre-fc/escalar" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🎯 Escalar rodada</a>
-              <a href="/tigre-fc/ligas" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">👥 Ligas</a>
+              <a href="#time-dos-sonhos" className="bg-yellow-500 hover:bg-white text-black rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">⚡ Montar meu time</a>
+              <a href="#mercado" className="border border-yellow-500/50 text-yellow-500 hover:bg-yellow-500/10 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🗳️ Pedir reforço</a>
+              <a href="/tigre-fc/escalar" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🎯 Escalar rodada</a>
+              <a href="/tigre-fc/ligas" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">👥 Ligas</a>
               <BotaoComoJogar />
             </div>
           </div>
@@ -95,7 +95,7 @@ export default function TigreFC2027Page() {
                 termina contrato agora. Os cards com os escudos são as vagas de reforço. Atualizado em {ATUALIZADO_EM}.
               </p>
             </div>
-            <div className="flex items-center gap-3 border border-white/10 bg-zinc-950 px-4 py-3">
+            <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-zinc-950 px-4 py-3">
               <img src={TECNICO_2027.foto} alt={TECNICO_2027.nome} className="w-12 h-12 object-cover rounded-full" />
               <div>
                 <div className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Técnico · até dez/2027</div>
@@ -160,7 +160,7 @@ export default function TigreFC2027Page() {
             </div>
             {/* Espaço comercial — cota de patrocínio do Mercado */}
             <a href={`${WHATS}?text=${encodeURIComponent('Quero apresentar o Mercado da Torcida do Tigre FC')}`} target="_blank" rel="noopener noreferrer"
-              className="border border-dashed border-white/20 hover:border-yellow-500 px-4 py-3 text-right transition-colors">
+              className="rounded-2xl border border-dashed border-white/20 hover:border-yellow-500 px-4 py-3 text-right transition-colors">
               <div className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Mercado da Torcida apresentado por</div>
               <div className="text-sm font-black uppercase text-zinc-300">Sua marca aqui →</div>
             </a>
@@ -183,7 +183,7 @@ export default function TigreFC2027Page() {
           <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter mb-8">A temporada do Tigre FC</h2>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
             {ROADMAP.map((r) => (
-              <div key={r.titulo} className="border border-white/10 bg-zinc-950 p-5">
+              <div key={r.titulo} className="rounded-3xl border border-white/10 bg-zinc-950 p-5">
                 <div className="text-yellow-500 text-[10px] font-black uppercase tracking-widest">{r.quando}</div>
                 <div className="font-black uppercase italic text-xl mt-1">{r.titulo}</div>
                 <p className="text-zinc-400 text-sm mt-2 leading-relaxed">{r.texto}</p>
@@ -192,10 +192,10 @@ export default function TigreFC2027Page() {
           </div>
           <div className="flex flex-wrap gap-3 mt-8">
             <a href={`${WHATS}?text=${encodeURIComponent('Quero receber o aviso quando o Tigre FC 2027 abrir')}`} target="_blank" rel="noopener noreferrer"
-              className="bg-green-500 hover:bg-green-400 text-black font-black uppercase tracking-widest text-xs px-6 py-4">
+              className="bg-green-500 hover:bg-green-400 text-black rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4">
               Avisar no WhatsApp quando abrir
             </a>
-            <Link href="/tigre-fc/temporada-2026" className="border border-white/15 text-zinc-300 hover:border-yellow-500 font-black uppercase tracking-widest text-xs px-6 py-4">
+            <Link href="/tigre-fc/temporada-2026" className="border border-white/15 text-zinc-300 hover:border-yellow-500 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4">
               Temporada 2026 (arquivo)
             </Link>
           </div>

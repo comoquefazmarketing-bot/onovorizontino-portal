@@ -159,6 +159,12 @@ export function garantirSchema(): Promise<void> {
           boato_id uuid NOT NULL REFERENCES tfc_boatos(id) ON DELETE CASCADE,
           usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
           vem boolean NOT NULL, criado_em timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (boato_id, usuario_id))` },
+      // ── Avisos sociais (ultrapassagens, rodada fechada) ──
+      { query: `CREATE TABLE IF NOT EXISTS tfc_avisos (
+          id bigserial PRIMARY KEY, usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          chave text NOT NULL, icone text NOT NULL DEFAULT '🐯', texto text NOT NULL, link text,
+          criado_em timestamptz NOT NULL DEFAULT now(), lido boolean NOT NULL DEFAULT false, UNIQUE (usuario_id, chave))` },
+      { query: `CREATE INDEX IF NOT EXISTS tfc_avisos_usuario_data ON tfc_avisos (usuario_id, criado_em DESC)` },
     ]).then(() => undefined).catch((e) => { schemaPronto = null; throw e; });
   }
   return schemaPronto;

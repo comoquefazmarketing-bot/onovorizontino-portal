@@ -10,6 +10,7 @@ export type Painel = {
   conquistas?: Record<string, string>;
   divisoes?: { competicao: string; divisao: string; posicao: number }[];
   cidades?: string[];
+  avisosNaoLidos?: number;
 };
 export type Deslogado = { logado: false; loginDisponivel: boolean };
 export type RespostaEu = Painel | Deslogado;

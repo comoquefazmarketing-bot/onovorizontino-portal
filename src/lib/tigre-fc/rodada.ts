@@ -6,6 +6,7 @@ import {
   calcularEscalacao, craquesDaRodada, DIVISOES, MAX_RESERVAS, type EscalacaoUsuario, type EventoPontos, type Scout,
 } from './pontuacao';
 import { darXp, reconstruirRanking } from './jogador';
+import { gerarAvisosDaPartida } from './social';
 
 const POSICOES: Record<string, Posicao> = Object.fromEntries(ELENCO_2027.map((a) => [a.id, a.posicao]));
 const IDS_ELENCO = new Set(ELENCO_2027.map((a) => a.id));
@@ -227,7 +228,10 @@ export async function processarPartida(partidaId: string) {
   await sqlTransacao(qs);
 
   await aplicarRecompensas(partidaId);
+  // Avisos (rodada fechada e ultrapassagens): falhar aqui não pode desfazer os pontos.
+  const avisos = await gerarAvisosDaPartida(partidaId).catch(() => 0);
   return {
+    avisos,
     escalacoes: escs.length, craques,
     media: totais.length ? Math.round((totais.reduce((a, b) => a + b, 0) / totais.length) * 10) / 10 : 0,
     maior: totais.length ? Math.max(...totais) : 0,
@@ -274,9 +278,32 @@ export async function resultadoDoUsuario(usuarioId: string, partidaId: string) {
   const [pos] = await sql(
     `SELECT pos, total FROM (SELECT usuario_id, rank() OVER (ORDER BY sum(pontos) DESC) AS pos, count(*) OVER () AS total
        FROM tfc_pontos_eventos WHERE partida_id = $2 GROUP BY usuario_id) r WHERE usuario_id = $1`, [usuarioId, partidaId]);
+  // Para o card de compartilhar: capitão, palpite e posição no geral antes × depois desta partida
+  const [esc] = await sql(`SELECT capitao_id, heroi_id, palpite_nov, palpite_adv FROM tfc_escalacoes WHERE usuario_id = $1 AND partida_id = $2`, [usuarioId, partidaId]);
+  const [geral] = await sql(
+    `WITH p AS (SELECT competicao, inicio FROM tfc_partidas WHERE id = $2),
+     b AS (SELECT pe.usuario_id,
+                  COALESCE(sum(pe.pontos) FILTER (WHERE pa.inicio < p.inicio), 0) AS antes,
+                  COALESCE(sum(pe.pontos) FILTER (WHERE pa.inicio <= p.inicio), 0) AS depois
+           FROM tfc_pontos_eventos pe JOIN tfc_partidas pa ON pa.id = pe.partida_id JOIN p ON pa.competicao = p.competicao
+           JOIN tfc_usuarios u ON u.id = pe.usuario_id AND NOT u.banido
+           GROUP BY pe.usuario_id)
+     SELECT (SELECT count(*) FROM b WHERE b.depois > me.depois) + 1 AS pos,
+            (SELECT count(*) FROM b WHERE b.antes > me.antes) + 1 AS pos_antes,
+            (SELECT count(*) FROM b WHERE b.antes <> 0 OR b.depois <> 0) AS total,
+            me.antes = 0 AND NOT EXISTS (SELECT 1 FROM tfc_pontos_eventos x JOIN tfc_partidas y ON y.id = x.partida_id JOIN p ON y.competicao = p.competicao
+                                          WHERE x.usuario_id = $1 AND y.inicio < p.inicio) AS estreia
+     FROM b me WHERE me.usuario_id = $1`, [usuarioId, partidaId]);
+  const [u] = await sql(`SELECT nome, apelido, avatar_url FROM tfc_usuarios WHERE id = $1`, [usuarioId]);
+  const capId = esc?.capitao_id ?? null;
+  const ptsCapitao = capId ? evs.filter((e) => e.atleta_id === capId && (e.tipo === 'ATLETA' || e.tipo === 'CAPITAO')).reduce((s, e) => s + Number(e.pontos), 0) : 0;
   return {
     total, posicao: n(pos?.pos), participantes: n(pos?.total),
     eventos: evs.map((e) => ({ tipo: e.tipo!, atletaId: e.atleta_id || null, pontos: Number(e.pontos) })),
+    capitao: capId ? { id: capId, pontos: ptsCapitao } : null,
+    palpite: esc ? { nov: Number(esc.palpite_nov), adv: Number(esc.palpite_adv) } : null,
+    geral: geral ? { posicao: Number(geral.pos), antes: geral.estreia === 't' ? null : Number(geral.pos_antes), total: Number(geral.total) } : null,
+    eu: u ? { nome: nomePublico(u), avatar: u.avatar_url ?? null } : null,
   };
 }
 

@@ -18,14 +18,14 @@ export default function RankingPontos({ escopo }: { escopo: 'geral' | 'rodada' |
   if (d.semCidade) {
     return (
       <Vazio titulo="Escolha sua cidade" texto="Diga de onde você torce e dispute o ranking da sua cidade.">
-        <Link href="/tigre-fc/perfil" className="mt-6 inline-block bg-yellow-500 px-6 py-4 text-xs font-black uppercase tracking-widest text-black">Escolher no perfil</Link>
+        <Link href="/tigre-fc/perfil" className="mt-6 inline-block rounded-xl bg-yellow-500 px-6 py-4 text-xs font-black uppercase tracking-widest text-black">Escolher no perfil</Link>
       </Vazio>
     );
   }
   if (!d.ranking.length) {
     return (
       <Vazio titulo="Ainda sem pontos" texto="O ranking de pontos começa na primeira rodada do Paulistão. Até lá, vale o XP da pré-temporada.">
-        <Link href="/tigre-fc/escalar" className="mt-6 inline-block border border-yellow-500/50 px-6 py-4 text-xs font-black uppercase tracking-widest text-yellow-400">Ver a rodada</Link>
+        <Link href="/tigre-fc/escalar" className="mt-6 inline-block rounded-xl border border-yellow-500/50 px-6 py-4 text-xs font-black uppercase tracking-widest text-yellow-400">Ver a rodada</Link>
       </Vazio>
     );
   }

@@ -180,7 +180,7 @@ export default function TutorialTigreFc() {
 export function BotaoComoJogar({ className = '' }: { className?: string }) {
   return (
     <button type="button" onClick={() => window.dispatchEvent(new Event('tfc:tutorial'))}
-      className={`border border-white/20 px-6 py-4 text-xs font-black uppercase tracking-widest text-white transition-colors hover:border-yellow-500 hover:text-yellow-500 ${className}`}>
+      className={`rounded-xl border border-white/20 px-6 py-4 text-xs font-black uppercase tracking-widest text-white transition-colors hover:border-yellow-500 hover:text-yellow-500 ${className}`}>
       ❓ Como jogar
     </button>
   );

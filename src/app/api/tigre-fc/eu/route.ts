@@ -4,6 +4,7 @@ import { lerSessao, authConfigurado, ehAdmin } from '@/lib/tigre-fc/sessao';
 import { buscarUsuario, painel, CIDADES } from '@/lib/tigre-fc/jogador';
 import { conquistasDoUsuario, divisoesDoUsuario } from '@/lib/tigre-fc/rodada';
 import { dbDisponivel } from '@/lib/db';
+import { contarNaoLidos } from '@/lib/tigre-fc/social';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,10 +23,10 @@ export async function GET(req: NextRequest) {
   try {
     const u = await buscarUsuario(s.uid);
     if (!u) return NextResponse.json({ logado: false, loginDisponivel: true });
-    const [p, conquistas, divisoes] = await Promise.all([
-      painel(u), conquistasDoUsuario(u.id).catch(() => ({})), divisoesDoUsuario(u.id).catch(() => []),
+    const [p, conquistas, divisoes, avisosNaoLidos] = await Promise.all([
+      painel(u), conquistasDoUsuario(u.id).catch(() => ({})), divisoesDoUsuario(u.id).catch(() => []), contarNaoLidos(u.id).catch(() => 0),
     ]);
-    return NextResponse.json({ logado: true, admin: ehAdmin(u.email), ...p, conquistas, divisoes, cidades: CIDADES });
+    return NextResponse.json({ logado: true, admin: ehAdmin(u.email), ...p, conquistas, divisoes, avisosNaoLidos, cidades: CIDADES });
   } catch {
     return NextResponse.json({ logado: true, erro: 'indisponivel', usuario: { nome: s.nome, avatar: s.avatar } }, { status: 503 });
   }

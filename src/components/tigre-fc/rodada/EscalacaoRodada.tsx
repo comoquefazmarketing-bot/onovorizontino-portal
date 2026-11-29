@@ -1,7 +1,7 @@
 'use client';
 // Escalação da rodada: campo 3D, gaveta só com o elenco atual, capitão (×2), herói, palpite de placar
 // e contagem regressiva até a trava. Depois do jogo, mostra os pontos por eixo.
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Campo3D, { type SlotCampo } from '@/components/tigre-fc/pre-temporada/Campo3D';
 import SeletorFifa from '@/components/tigre-fc/pre-temporada/SeletorFifa';
@@ -10,6 +10,8 @@ import Escudo from '@/components/tigre-fc/Escudo';
 import { ELENCO_2027, FORMACOES, type Posicao } from '@/data/tigre-fc-2027';
 import { nomeCompeticao, ROTULO_EVENTO, MAX_RESERVAS } from '@/lib/tigre-fc/pontuacao';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
+import { capturarPng } from '@/lib/tigre-fc/captura';
+import ArteRodada, { type DadosArteRodada } from './ArteRodada';
 
 type Partida = {
   id: string; competicao: string; rodada: number; adversario: string; mando: 'casa' | 'fora'; inicio: string;
@@ -17,7 +19,11 @@ type Partida = {
   local?: string | null; horarioConfirmado?: boolean;
 };
 type Minha = { formacao: string; atletas: string[]; reservas?: string[]; capitaoId: string; heroiId: string; palpiteNov: number; palpiteAdv: number; salvaEm: string };
-type Resultado = { total: number; posicao: number | null; participantes: number | null; eventos: { tipo: string; atletaId: string | null; pontos: number }[] };
+type Resultado = {
+  total: number; posicao: number | null; participantes: number | null; eventos: { tipo: string; atletaId: string | null; pontos: number }[];
+  capitao?: { id: string; pontos: number } | null; palpite?: { nov: number; adv: number } | null;
+  geral?: { posicao: number; antes: number | null; total: number } | null; eu?: { nome: string; avatar: string | null } | null;
+};
 type Resposta = { partida: Partida | null; logado?: boolean; minha?: Minha | null; participantes?: number; resultado?: Resultado | null; erro?: string };
 
 type Estado = { formacao: string; escolhas: Record<string, string>; reservas: string[]; capitao: string | null; heroi: string | null; nov: number; adv: number };
@@ -185,8 +191,8 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
             Enderson, o placar e o herói do jogo.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/tigre-fc#time-dos-sonhos" className="bg-yellow-500 px-6 py-4 text-xs font-black uppercase tracking-widest text-black hover:bg-white">⚡ Montar o time dos sonhos</Link>
-            <Link href="/tigre-fc/ligas" className="border border-white/20 px-6 py-4 text-xs font-black uppercase tracking-widest text-white hover:border-yellow-500">🏆 Criar uma liga</Link>
+            <Link href="/tigre-fc#time-dos-sonhos" className="rounded-xl bg-yellow-500 px-6 py-4 text-xs font-black uppercase tracking-widest text-black hover:bg-white">⚡ Montar o time dos sonhos</Link>
+            <Link href="/tigre-fc/ligas" className="rounded-xl border border-white/20 px-6 py-4 text-xs font-black uppercase tracking-widest text-white hover:border-yellow-500">🏆 Criar uma liga</Link>
           </div>
         </div>
       </Caixa>
@@ -237,7 +243,7 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
       </section>
 
       {/* Resultado */}
-      {processada && dados.resultado && <PainelResultado r={dados.resultado} />}
+      {processada && dados.resultado && <PainelResultado r={dados.resultado} partida={partida} />}
       {processada && !dados.minha && <p className="mt-6 text-center text-zinc-400">Você não escalou nesta rodada. A próxima abre logo!</p>}
 
       {!dados.logado && editavel && (
@@ -376,24 +382,100 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
   );
 }
 
-function PainelResultado({ r }: { r: Resultado }) {
+const DESTAQUES: Record<string, string> = { PLACAR_EXATO: 'Cravou o placar', LEITURA_PERFEITA: 'Leitura perfeita', HEROI: 'Acertou o herói' };
+
+function PainelResultado({ r, partida }: { r: Resultado; partida: Partida }) {
   const porTipo = new Map<string, number>();
   for (const e of r.eventos) porTipo.set(e.tipo, (porTipo.get(e.tipo) ?? 0) + e.pontos);
+  const arteRef = useRef<HTMLDivElement>(null);
+  const [gerando, setGerando] = useState(false);
+  const [aviso, setAviso] = useState<string | null>(null);
+  const comp = nomeCompeticao(partida.competicao);
+  const link = 'https://www.onovorizontino.com.br/tigre-fc';
+  // Vindo do aviso "sua rodada saiu": rola até aqui (a página carrega os dados depois do primeiro paint).
+  useEffect(() => {
+    if (window.location.hash === '#minha-rodada') document.getElementById('minha-rodada')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
+  const arte: DadosArteRodada = {
+    competicao: comp, rodada: partida.rodada, adversario: partida.adversario, casa: partida.mando === 'casa',
+    placarNov: partida.placarNov ?? 0, placarAdv: partida.placarAdv ?? 0,
+    total: r.total, posicao: r.posicao, participantes: r.participantes, geral: r.geral ?? null,
+    capitao: r.capitao ? { nome: ATLETA[r.capitao.id]?.nome ?? 'Capitão', pontos: r.capitao.pontos } : null,
+    palpite: r.palpite ?? null,
+    destaques: Object.keys(DESTAQUES).filter((t) => porTipo.has(t)).map((t) => DESTAQUES[t]),
+    nome: r.eu?.nome ?? 'Torcedor', avatar: r.eu?.avatar ?? null,
+  };
+
+  const provocacao = `Fiz ${r.total} pts na rodada ${partida.rodada} do Tigre FC (${partida.adversario})`
+    + (r.posicao ? ` e fiquei em ${r.posicao}º de ${r.participantes}` : '')
+    + (r.geral ? `. No geral estou em ${r.geral.posicao}º` : '') + '. Duvido você me passar 🐯 ' + link;
+
+  async function story() {
+    if (!arteRef.current) return;
+    setGerando(true); setAviso(null);
+    try {
+      const url = await capturarPng(arteRef.current, { width: 1080, height: 1920, backgroundColor: '#000' });
+      const nome = `tigre-fc-rodada-${partida.rodada}.png`;
+      const blob = await (await fetch(url)).blob();
+      const file = new File([blob], nome, { type: 'image/png' });
+      const nav = navigator as Navigator & { canShare?: (d: unknown) => boolean };
+      if (nav.canShare?.({ files: [file] })) {
+        await nav.share({ files: [file], title: `Minha rodada no Tigre FC`, text: provocacao });
+      } else {
+        const a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+        setAviso('Card salvo! Poste no story e marque @onovorizontino.');
+      }
+    } catch (e) {
+      if ((e as Error)?.name !== 'AbortError') setAviso('Não consegui gerar a imagem agora. Tente de novo.');
+    }
+    setGerando(false);
+  }
+
   return (
-    <section className="mt-6 rounded-3xl border border-yellow-500/40 bg-gradient-to-br from-yellow-500/15 via-black to-black p-6">
+    <section id="minha-rodada" className="mt-6 scroll-mt-24 rounded-3xl border border-yellow-500/40 bg-gradient-to-br from-yellow-500/15 via-black to-black p-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[10px] font-black uppercase tracking-[0.35em] text-yellow-500">Seus pontos</p>
           <p className="text-6xl font-black italic text-white">{r.total}</p>
         </div>
-        {r.posicao && <p className="text-right text-sm text-zinc-400"><b className="block text-3xl font-black text-yellow-400">#{r.posicao}</b>de {r.participantes} na rodada</p>}
+        <div className="flex gap-6 text-right">
+          {r.posicao && <p className="text-sm text-zinc-400"><b className="block text-3xl font-black text-yellow-400">{r.posicao}º</b>de {r.participantes} na rodada</p>}
+          {r.geral && (
+            <p className="text-sm text-zinc-400">
+              <b className="block text-3xl font-black text-white">{r.geral.posicao}º</b>
+              no geral{' '}
+              {r.geral.antes !== null && r.geral.antes !== r.geral.posicao && (
+                <b className={r.geral.antes > r.geral.posicao ? 'text-green-400' : 'text-red-400'}>
+                  {r.geral.antes > r.geral.posicao ? `▲${r.geral.antes - r.geral.posicao}` : `▼${r.geral.posicao - r.geral.antes}`}
+                </b>
+              )}
+            </p>
+          )}
+        </div>
       </div>
       <ul className="mt-5 divide-y divide-white/5">
         {[...porTipo.entries()].map(([t, p]) => (
           <li key={t} className="flex justify-between py-2 text-sm"><span className="text-zinc-300">{ROTULO_EVENTO[t] ?? t}</span><b className={p >= 0 ? 'text-yellow-400' : 'text-red-400'}>{p > 0 ? `+${p}` : p}</b></li>
         ))}
       </ul>
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <button type="button" onClick={story} disabled={gerando}
+          className="rounded-xl bg-yellow-500 py-4 text-[11px] font-black uppercase tracking-widest text-black transition-colors hover:bg-white disabled:opacity-60">
+          {gerando ? 'Gerando card…' : '📸 Card para o story'}
+        </button>
+        <a href={`https://wa.me/?text=${encodeURIComponent(provocacao)}`} target="_blank" rel="noopener noreferrer"
+          className="rounded-xl bg-[#25D366] py-4 text-center text-[11px] font-black uppercase tracking-widest text-black">
+          Provocar no WhatsApp
+        </a>
+      </div>
+      {aviso && <p className="mt-3 text-center text-sm text-zinc-300">{aviso}</p>}
       <Link href="/tigre-fc/ranking" className="mt-4 inline-block text-[11px] font-black uppercase tracking-widest text-yellow-500">Ver ranking →</Link>
+
+      <div aria-hidden style={{ position: 'fixed', left: -99999, top: 0, pointerEvents: 'none' }}>
+        <ArteRodada ref={arteRef} d={arte} />
+      </div>
     </section>
   );
 }
