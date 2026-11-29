@@ -122,7 +122,54 @@ const FURIA = `
 </div>
 `;
 
+const ALVARINO = `
+<p class="m-credito">Foto: arquivo do Portal O Novorizontino</p>
+
+<p>O zagueiro argentino <strong>Iván Alvariño</strong> anunciou neste sábado (28), nas redes sociais, que não seguirá no Novorizontino em 2027. Na despedida, ele escreveu que <em>"hoje tenho que encerrar uma etapa da minha carreira"</em> e fez questão de agradecer a todos que fizeram parte do caminho.</p>
+
+<p>O Portal O Novorizontino retribui: <strong>obrigado, Iván.</strong> Você vestiu a 22 na temporada mais vitoriosa da história do clube.</p>
+
+<div class="m-stats">
+  <div><b>22</b><span>camisa</span></div>
+  <div><b>2026</b><span>temporada no Tigre</span></div>
+  <div><b>🏆</b><span>campeão da Série B</span></div>
+  <div><b>🥈</b><span>vice paulista</span></div>
+</div>
+
+<h2>Um ano para guardar</h2>
+<p>Alvariño chegou emprestado pelo Remo para a temporada de 2026 e fez parte do elenco que foi vice-campeão paulista, conquistou o acesso inédito à Série A e levantou a taça da Série B. Na noite do título, contra o Criciúma, ele entrou em campo no lugar de Madson.</p>
+
+<ol class="m-linha">
+  <li><time>DEZ.25</time><div><b>Chegada</b>Anunciado como reforço para a temporada, junto com o goleiro César Augusto e o atacante Hélio Borges.</div></li>
+  <li><time>MAR.26</time><div><b>Paulistão</b>Presente nos mata-matas contra Santos e Corinthians e na decisão contra o Palmeiras.</div></li>
+  <li><time>14.11.26</time><div><b>Campeão</b>Em campo no Heriberto Hülse, na conquista do título da Série B.</div></li>
+  <li><time>28.11.26</time><div><b>Despedida</b>Anuncia a saída e agradece à torcida aurinegra.</div></li>
+</ol>
+
+<div class="m-painel">
+  <h3>Trajetória</h3>
+  <p>Formado no <b>Boca Juniors</b>, clube em que fez parte do elenco campeão da Copa Argentina de 2020, o defensor de 25 anos chegou ao futebol brasileiro em 2022 pelo <b>Guarani</b>. Depois passou por <b>Amazonas</b> e <b>Remo</b> antes de defender o Novorizontino.</p>
+</div>
+
+<blockquote class="m-citacao">Obrigado, Iván. Você faz parte da história.</blockquote>
+
+<p>O próximo destino do zagueiro ainda não foi divulgado. No Tigre FC, o jogo do portal, o elenco já foi atualizado: a vaga na zaga está aberta no <a href="/tigre-fc#time-dos-sonhos">Time dos Sonhos</a>, e a torcida pode pedir um substituto no <a href="/tigre-fc#mercado">Mercado da Torcida</a>.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-ivan-alvarino-se-despede-do-novorizontino',
+    titulo: 'Obrigado, Iván: Alvariño se despede do Novorizontino depois do ano do título',
+    slug: 'ivan-alvarino-se-despede-do-novorizontino',
+    categoria: 'Mercado',
+    resumo_ia: 'O zagueiro argentino anunciou a saída neste sábado e agradeceu ao clube. Ele fez parte do elenco vice-campeão paulista e campeão da Série B em 2026.',
+    conteudo: ALVARINO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/ivan-alvarino-despedida.webp',
+    criado_em: '2026-11-28T23:30:00-03:00',
+    fonte_nome: 'Instagram de Iván Alvariño (@a.ivanalvarino)',
+    fonte_url: 'https://www.instagram.com/a.ivanalvarino/',
+  },
   {
     id: 'estatica-novorizontino-campeao-serie-b-2026-acesso-serie-a',
     titulo: 'Campeão e na elite: o Novorizontino cumpriu a promessa de 2026',
