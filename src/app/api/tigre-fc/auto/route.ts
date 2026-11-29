@@ -3,7 +3,8 @@
 // Chamado pelo agendador do GitHub (a cada 10 min), pelo cron diário da Vercel e pelo tráfego do site.
 // ?status=1 (só admin) devolve o painel: chamadas da API, registro e jogadores não reconhecidos.
 import { NextRequest, NextResponse } from 'next/server';
-import { rodarAutomacao, statusAutomacao } from '@/lib/tigre-fc/automacao';
+import { rodarAutomacao, statusAutomacao, mapearAtleta } from '@/lib/tigre-fc/automacao';
+import { testarEspn } from '@/lib/tigre-fc/fontes';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import { dbDisponivel } from '@/lib/db';
 import { dentroDoLimite, idCliente } from '@/lib/seguranca';
@@ -12,6 +13,15 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 export async function GET(req: NextRequest) {
+  if (req.nextUrl.searchParams.get('testar') === 'espn') {
+    const s = lerSessao(req);
+    if (!s || !ehAdmin(s.email)) return NextResponse.json({ ok: false }, { status: 403 });
+    try {
+      const r = await testarEspn();
+      const jogadores = 'jogadores' in r ? (r.jogadores ?? []).map((j) => ({ ...j, elenco: mapearAtleta({ nome: j.nome, numero: j.numero }) })) : [];
+      return NextResponse.json({ ...r, jogadores });
+    } catch (e) { return NextResponse.json({ ok: false, motivo: String((e as Error).message).slice(0, 160) }); }
+  }
   if (req.nextUrl.searchParams.get('status') === '1') {
     const s = lerSessao(req);
     if (!s || !ehAdmin(s.email)) return NextResponse.json({ ok: false }, { status: 403 });
