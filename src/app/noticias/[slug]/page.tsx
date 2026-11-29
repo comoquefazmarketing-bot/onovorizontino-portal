@@ -4,8 +4,8 @@ import { notFound } from 'next/navigation';
 import { getMateriaEstatica } from '@/data/materias-estaticas';
 import type { Metadata } from 'next';
 
-import VoltarNoticias from '@/components/layout/VoltarNoticias';
 import ComentariosNoticia from '@/components/comentarios/ComentariosNoticia';
+import LeituraXp from '@/components/tigre-fc/jogador/LeituraXp';
 
 const SITE_NAME = 'Portal O Novorizontino';
 const ORG_ID    = 'https://www.onovorizontino.com.br/#organization';
@@ -46,7 +46,7 @@ async function getPostBanco(slug: string) {
   const url = `${SUPA_URL}/rest/v1/postagens?slug=eq.${encodeURIComponent(
     slug,
   )}&select=id,titulo,slug,categoria,imagem_capa,criado_em,conteudo,resumo_ia,autor_ia,fonte_nome,fonte_url&limit=1`;
-  const res = await fetch(url, { headers, next: { revalidate: 60 } });
+  const res = await fetch(url, { signal: AbortSignal.timeout(2500), headers, next: { revalidate: 60 } });
   const data = await res.json();
   return data?.[0] ?? null;
 }
@@ -56,7 +56,7 @@ async function getRelacionadas(slug: string) {
     slug,
   )}&select=id,titulo,slug,imagem_capa,categoria,criado_em&order=criado_em.desc&limit=3`;
   try {
-    const res = await fetch(url, { headers, next: { revalidate: 60 } });
+    const res = await fetch(url, { signal: AbortSignal.timeout(2500), headers, next: { revalidate: 60 } });
     const data = await res.json();
     return Array.isArray(data) ? data : [];
   } catch {
@@ -136,6 +136,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
   const imageUrl     = post.imagem_capa || FALLBACK_IMAGE;
   const dataISO      = post.criado_em;
   const dataFormatada = new Date(post.criado_em).toLocaleDateString('pt-BR', {
+    timeZone: 'America/Sao_Paulo',
     day: '2-digit',
     month: 'long',
     year: 'numeric',
@@ -231,56 +232,44 @@ export default async function NoticiaSlugPage({ params }: Props) {
         </ol>
       </nav>
 
-      {/* Hero — título à esquerda, imagem à direita com fade */}
-      <div className="relative w-full overflow-hidden bg-[#050505]" style={{ minHeight: '340px' }}>
+      {/* Hero cinematográfico — foto do tema em tela cheia, título sobreposto */}
+      <header className="relative w-full overflow-hidden bg-[#050505]" style={{ minHeight: 'min(78vh, 640px)' }}>
+        <Image
+          src={post.imagem_capa || FALLBACK_IMAGE}
+          alt={post.titulo}
+          fill
+          priority
+          unoptimized={Boolean(post.imagem_capa && /^https?:/.test(post.imagem_capa))}
+          className="object-cover"
+          style={{ objectPosition: 'center 22%' }}
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/55 to-[#050505]/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/70 via-transparent to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-[3px] bg-[#F5C400]" />
 
-        {/* Imagem — metade direita, fade para a esquerda */}
-        <div className="absolute inset-y-0 right-0 w-full md:w-3/5 lg:w-1/2">
-          <Image
-            src={post.imagem_capa || FALLBACK_IMAGE}
-            alt={post.titulo}
-            fill
-            priority
-            unoptimized
-            className="object-cover object-center"
-            sizes="(max-width: 768px) 100vw, 55vw"
-          />
-          {/* Fade da direita para a esquerda */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/70 to-transparent" />
-          {/* Fade inferior */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/80 via-transparent to-transparent" />
-        </div>
-
-        {/* Conteúdo — lado esquerdo */}
-        <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-12 py-10 md:py-16 flex flex-col justify-end md:w-3/5 lg:w-1/2">
-
-          {/* Voltar */}
-          <div className="mb-6">
-            <VoltarNoticias />
+        <div className="relative z-10 mx-auto flex max-w-5xl flex-col justify-end px-5 pb-10 pt-40 md:px-8 md:pb-14" style={{ minHeight: 'min(78vh, 640px)' }}>
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <span className="bg-[#F5C400] px-3 py-1 text-[10px] font-black uppercase italic tracking-wider text-black">
+              {post.categoria || 'TIGRE'}
+            </span>
+            <span className="border border-white/20 bg-black/40 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white/80 backdrop-blur">
+              {Math.max(2, Math.round(((post.conteudo ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).length) / 200))} min de leitura
+            </span>
           </div>
-
-          <span className="bg-[#F5C400] text-black text-[9px] font-black px-3 py-1 uppercase tracking-tighter italic mb-4 inline-block self-start">
-            {post.categoria || 'TIGRE'}
-          </span>
-
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black uppercase italic leading-[1.05] tracking-tighter text-white">
+          <h1 className="max-w-4xl text-4xl font-black uppercase italic leading-[0.95] tracking-tighter text-white drop-shadow-[0_4px_24px_rgba(0,0,0,.7)] md:text-6xl">
             {post.titulo}
           </h1>
-
-          <div className="flex items-center gap-4 mt-5 flex-wrap">
-            <span className="text-zinc-400 text-xs font-bold uppercase tracking-widest">
-              {dataFormatada}
-            </span>
-            <span className="text-zinc-700">·</span>
-            <span className="text-zinc-500 text-xs font-bold uppercase tracking-widest">
-              Por {BYLINE}
-            </span>
+          <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-widest">
+            <span className="text-zinc-300">{dataFormatada}</span>
+            <span className="text-zinc-600">·</span>
+            <span className="text-zinc-400">Por {BYLINE}</span>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Conteúdo */}
-      <div className="max-w-3xl mx-auto px-4 py-12">
+      <div className="max-w-3xl mx-auto px-4 py-10 md:py-14">
         {post.resumo_ia && (
           <p className="text-zinc-300 text-lg leading-relaxed border-l-4 border-[#F5C400] pl-5 mb-10 font-medium">
             {post.resumo_ia}
@@ -288,7 +277,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
         )}
 
         <div
-          className="prose prose-invert prose-lg max-w-none
+          className="materia prose prose-invert prose-lg max-w-none
             prose-headings:font-black prose-headings:uppercase prose-headings:italic prose-headings:tracking-tighter
             prose-h2:text-[#F5C400] prose-h2:text-2xl prose-h2:mt-10
             prose-h3:text-white prose-h3:text-xl
@@ -299,6 +288,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
             prose-img:rounded-xl"
           dangerouslySetInnerHTML={{ __html: post.conteudo ?? '' }}
         />
+        <LeituraXp slug={post.slug} />
 
         {post.fonte_nome && (
           <div className="mt-10 pt-6 border-t border-white/5 text-xs text-zinc-600 font-bold uppercase tracking-widest">

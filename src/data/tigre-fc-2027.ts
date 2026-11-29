@@ -7,6 +7,7 @@ export type Posicao = 'GOL' | 'ZAG' | 'LAT' | 'VOL' | 'MEI' | 'ATA';
 export type StatusAtleta =
   | 'renovado'   // renovação anunciada para 2027
   | 'contrato'   // vínculo já ia até o fim de 2027 ou depois
+  | 'definir'    // elenco campeão da Série B com contrato até o fim de 2026: situação a definir
   | 'reforco';   // contratação anunciada para 2027
 
 export interface Atleta2027 {
@@ -20,7 +21,7 @@ export interface Atleta2027 {
   contratoAte: string;       // AAAA-MM
 }
 
-export const ATUALIZADO_EM = '28/11/2026';
+export const ATUALIZADO_EM = '28/11/2026, 23h';
 
 export const TECNICO_2027 = {
   nome: 'Enderson Moreira',
@@ -30,30 +31,59 @@ export const TECNICO_2027 = {
 
 const F = '/tigre-fc/atletas';
 
+// Elenco conforme a página oficial do clube (gremionovorizontino.com.br/elenco, 28/11/2026), 36 atletas.
+// Iván Alvariño anunciou a saída em 28/11/2026. Sem quem já saiu
+// (Dantas → Athletico-PR em jul/26; Mayk → Remo em mar/26). Contratos conforme base do portal (abr/26)
+// e anúncios de renovação de nov/26. Atualize o status à medida que o clube anunciar renovações e saídas.
+const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
+  ({ id, nome, posicao, numero, status, contratoAte, ...extra, foto: extra.foto === undefined ? `${F}/${id}.webp` : (extra.foto || undefined) });
+
 export const ELENCO_2027: Atleta2027[] = [
   // Goleiros
-  { id: 'jordi',         nome: 'Jordi',         posicao: 'GOL', numero: 93, foto: `${F}/jordi.webp`,         status: 'contrato', contratoAte: '2027-12' },
-  { id: 'cesar',         nome: 'César',         posicao: 'GOL', numero: 31, foto: `${F}/cesar-augusto.webp`, status: 'contrato', contratoAte: '2027-12' },
+  a('jordi', 'Jordi', 'GOL', 93, 'contrato', '2027-12'),
+  a('cesar-augusto', 'César', 'GOL', 31, 'contrato', '2027-12'),
+  a('joao-scapin', 'João Scapin', 'GOL', 12, 'definir', '2026-12'),
+  a('lucas-ribeiro', 'Lucas Ribeiro', 'GOL', 1, 'definir', '2026-12'),
+  a('paulo-henrique', 'Paulo Henrique', 'GOL', undefined, 'definir', '2026-12'),
   // Laterais
-  { id: 'madson',        nome: 'Madson',        posicao: 'LAT', detalhe: 'Lateral-direito',                  status: 'renovado', contratoAte: '2027-12' },
-  { id: 'sander',        nome: 'Sander',        posicao: 'LAT', detalhe: 'Lateral-esquerdo', numero: 5, foto: `${F}/sander.jpg`, status: 'renovado', contratoAte: '2027-12' },
+  a('madson', 'Madson', 'LAT', undefined, 'renovado', '2027-12', { detalhe: 'Lateral-direito' }),
+  a('sander', 'Sander', 'LAT', 5, 'renovado', '2027-12', { detalhe: 'Lateral-esquerdo' }),
+  a('maykon-jesus', 'Maykon Jesus', 'LAT', 66, 'definir', '2026-12', { detalhe: 'Lateral-esquerdo' }),
+  a('lora', 'Jhilmar Lora', 'LAT', 24, 'definir', '2026-12', { detalhe: 'Lateral-direito' }),
+  a('arthur-barbosa', 'Arthur Barbosa', 'LAT', undefined, 'definir', '2026-12', { detalhe: 'Lateral-direito' }),
   // Zagueiros
-  { id: 'patrick',       nome: 'Patrick',       posicao: 'ZAG', numero: 4,  foto: `${F}/patrick.webp`,       status: 'contrato', contratoAte: '2027-12' },
-  { id: 'eduardo-brock', nome: 'Eduardo Brock', posicao: 'ZAG', numero: 14, foto: `${F}/eduardo-brock.webp`, status: 'contrato', contratoAte: '2027-12' },
-  { id: 'dantas',        nome: 'Dantas',        posicao: 'ZAG', numero: 25, foto: `${F}/dantas.webp`,        status: 'contrato', contratoAte: '2028-12' },
-  { id: 'kauan-alemao',  nome: 'Kauan Alemão',  posicao: 'ZAG', numero: 21, foto: `${F}/alemao.webp`,        status: 'contrato', contratoAte: '2028-12' },
+  a('patrick', 'Patrick', 'ZAG', 4, 'contrato', '2027-12'),
+  a('eduardo-brock', 'Eduardo Brock', 'ZAG', 14, 'contrato', '2027-12'),
+  a('carlinhos', 'Carlinhos', 'ZAG', 3, 'definir', '2026-12'),
+  a('gabriel-bahia', 'Gabriel Bahia', 'ZAG', 26, 'definir', '2026-12'),
+  a('renato-palm', 'Renato Palm', 'ZAG', 33, 'definir', '2026-11'),
   // Volantes
-  { id: 'luis-oyama',    nome: 'Luís Oyama',    posicao: 'VOL', numero: 6,  foto: `${F}/luis-oyama.webp`,    status: 'renovado', contratoAte: '2027-12' },
+  a('luis-oyama', 'Luís Oyama', 'VOL', 6, 'renovado', '2027-12'),
+  a('juninho', 'Juninho', 'VOL', 50, 'contrato', '2028-12', { detalhe: 'Volante · gol do título' }),
+  a('leo-naldi', 'Léo Naldi', 'VOL', 18, 'definir', '2026-12'),
+  a('miguel-contiero', 'Miguel Contiero', 'VOL', undefined, 'definir', '2026-12'),
+  a('marlon', 'Marlon', 'VOL', 28, 'definir', '2026-11'),
   // Meias
-  { id: 'juninho',       nome: 'Juninho',       posicao: 'MEI', numero: 50, foto: `${F}/juninho.webp`,       status: 'contrato', contratoAte: '2028-12' },
-  { id: 'diego-galo',    nome: 'Diego Galo',    posicao: 'MEI', numero: 19, foto: `${F}/diego-galo.webp`,    status: 'contrato', contratoAte: '2028-12' },
-  { id: 'tavinho',       nome: 'Tavinho',       posicao: 'MEI', numero: 15, foto: `${F}/tavinho.webp`,       status: 'contrato', contratoAte: '2028-12' },
+  a('diego-galo', 'Diego Galo', 'MEI', 19, 'contrato', '2028-12'),
+  a('tavinho', 'Tavinho', 'MEI', 15, 'contrato', '2028-12', { detalhe: 'Meia-atacante' }),
+  a('romulo', 'Rômulo', 'MEI', 10, 'definir', '2026-12', { detalhe: 'Meia-atacante · Seleção da Série B' }),
+  a('matheus-bianqui', 'Matheus Bianqui', 'MEI', 17, 'definir', '2026-12'),
+  a('hector-bianchi', 'Hector', 'MEI', 35, 'definir', '2026-12'),
   // Atacantes
-  { id: 'helio-borges',  nome: 'Hélio Borges',  posicao: 'ATA', numero: 41, foto: `${F}/helio-borges.webp`,  status: 'contrato', contratoAte: '2027-12' },
+  a('helio-borges', 'Hélio Borges', 'ATA', 41, 'contrato', '2027-12'),
+  a('robson', 'Robson', 'ATA', 11, 'definir', '2026-12'),
+  a('reidiney', 'Reidiney', 'ATA', undefined, 'definir', '2026-12'),
+  a('carlao', 'Carlão', 'ATA', 9, 'definir', '2026-11'),
+  a('ronald-barcellos', 'Ronald Barcellos', 'ATA', 7, 'definir', '2026-11'),
+  a('vinicius-paiva', 'Vinícius Paiva', 'ATA', 16, 'definir', '2026-12'),
+  a('diego-mathias', 'Diego Mathias', 'ATA', 27, 'definir', '2026-12'),
+  a('jardiel', 'Jardiel', 'ATA', 40, 'definir', '2026-12'),
+  a('nicolas-careca', 'Nicolas Careca', 'ATA', 30, 'definir', '2026-11'),
+  a('titi-ortiz', 'Titi Ortiz', 'ATA', 8, 'definir', '2026-12'),
 ];
 
 /** Quantos cards "reforço a anunciar" mostrar no elenco (o clube trabalha para fechar o grupo). */
-export const VAGAS_ABERTAS = 11;
+export const VAGAS_ABERTAS = 4;
 
 export const POSICAO_LABEL: Record<Posicao, string> = {
   GOL: 'Goleiro', ZAG: 'Zagueiro', LAT: 'Lateral', VOL: 'Volante', MEI: 'Meia', ATA: 'Atacante',
@@ -62,6 +92,7 @@ export const POSICAO_LABEL: Record<Posicao, string> = {
 export const STATUS_LABEL: Record<StatusAtleta, string> = {
   renovado: 'Renovou para 2027',
   contrato: 'Contrato até o fim de 2027 ou mais',
+  definir:  'Contrato até o fim de 2026 · situação a definir',
   reforco:  'Reforço 2027',
 };
 
@@ -71,32 +102,32 @@ export interface Slot { id: string; posicao: Posicao; x: number; y: number }
 
 export const FORMACOES: Record<string, Slot[]> = {
   '4-3-3': [
-    { id: 'gol', posicao: 'GOL', x: 50, y: 90 },
-    { id: 'ld',  posicao: 'LAT', x: 85, y: 70 }, { id: 'zd', posicao: 'ZAG', x: 62, y: 74 },
-    { id: 'ze',  posicao: 'ZAG', x: 38, y: 74 }, { id: 'le', posicao: 'LAT', x: 15, y: 70 },
+    { id: 'gol', posicao: 'GOL', x: 50, y: 96 },
+    { id: 'ld',  posicao: 'LAT', x: 90, y: 68 }, { id: 'zd', posicao: 'ZAG', x: 66, y: 76 },
+    { id: 'ze',  posicao: 'ZAG', x: 34, y: 76 }, { id: 'le', posicao: 'LAT', x: 10, y: 68 },
     { id: 'vol', posicao: 'VOL', x: 50, y: 55 }, { id: 'm1', posicao: 'MEI', x: 72, y: 45 },
     { id: 'm2',  posicao: 'MEI', x: 28, y: 45 },
     { id: 'pd',  posicao: 'ATA', x: 80, y: 20 }, { id: 'ca', posicao: 'ATA', x: 50, y: 13 },
     { id: 'pe',  posicao: 'ATA', x: 20, y: 20 },
   ],
   '4-2-3-1': [
-    { id: 'gol', posicao: 'GOL', x: 50, y: 90 },
-    { id: 'ld',  posicao: 'LAT', x: 85, y: 70 }, { id: 'zd', posicao: 'ZAG', x: 62, y: 74 },
-    { id: 'ze',  posicao: 'ZAG', x: 38, y: 74 }, { id: 'le', posicao: 'LAT', x: 15, y: 70 },
-    { id: 'v1',  posicao: 'VOL', x: 62, y: 56 }, { id: 'v2', posicao: 'VOL', x: 38, y: 56 },
+    { id: 'gol', posicao: 'GOL', x: 50, y: 96 },
+    { id: 'ld',  posicao: 'LAT', x: 90, y: 68 }, { id: 'zd', posicao: 'ZAG', x: 66, y: 76 },
+    { id: 'ze',  posicao: 'ZAG', x: 34, y: 76 }, { id: 'le', posicao: 'LAT', x: 10, y: 68 },
+    { id: 'v1',  posicao: 'VOL', x: 64, y: 60 }, { id: 'v2', posicao: 'VOL', x: 36, y: 60 },
     { id: 'md',  posicao: 'MEI', x: 80, y: 35 }, { id: 'mc', posicao: 'MEI', x: 50, y: 33 },
     { id: 'me',  posicao: 'MEI', x: 20, y: 35 }, { id: 'ca', posicao: 'ATA', x: 50, y: 13 },
   ],
   '4-4-2': [
-    { id: 'gol', posicao: 'GOL', x: 50, y: 90 },
-    { id: 'ld',  posicao: 'LAT', x: 85, y: 70 }, { id: 'zd', posicao: 'ZAG', x: 62, y: 74 },
-    { id: 'ze',  posicao: 'ZAG', x: 38, y: 74 }, { id: 'le', posicao: 'LAT', x: 15, y: 70 },
+    { id: 'gol', posicao: 'GOL', x: 50, y: 96 },
+    { id: 'ld',  posicao: 'LAT', x: 90, y: 68 }, { id: 'zd', posicao: 'ZAG', x: 66, y: 76 },
+    { id: 'ze',  posicao: 'ZAG', x: 34, y: 76 }, { id: 'le', posicao: 'LAT', x: 10, y: 68 },
     { id: 'v1',  posicao: 'VOL', x: 62, y: 52 }, { id: 'v2', posicao: 'VOL', x: 38, y: 52 },
     { id: 'md',  posicao: 'MEI', x: 85, y: 40 }, { id: 'me', posicao: 'MEI', x: 15, y: 40 },
     { id: 'a1',  posicao: 'ATA', x: 62, y: 16 }, { id: 'a2', posicao: 'ATA', x: 38, y: 16 },
   ],
   '3-5-2': [
-    { id: 'gol', posicao: 'GOL', x: 50, y: 90 },
+    { id: 'gol', posicao: 'GOL', x: 50, y: 96 },
     { id: 'z1',  posicao: 'ZAG', x: 72, y: 74 }, { id: 'z2', posicao: 'ZAG', x: 50, y: 77 },
     { id: 'z3',  posicao: 'ZAG', x: 28, y: 74 },
     { id: 'ld',  posicao: 'LAT', x: 88, y: 48 }, { id: 'le', posicao: 'LAT', x: 12, y: 48 },
@@ -145,8 +176,36 @@ export const SITUACAO_LABEL: Record<SituacaoSerieA, string> = {
   garantido: 'Garantido',
 };
 
+/* ── Paulistão 2027 (16 clubes; Juventus e Ferroviária subiram da A2) ──── */
+export type TagPaulista = 'grande' | 'interior' | 'subiu' | 'casa';
+export interface ClubePaulista { nome: string; cidade: string; tag: TagPaulista }
+
+export const PAULISTAO_2027: ClubePaulista[] = [
+  { nome: 'Novorizontino',       cidade: 'Novo Horizonte',        tag: 'casa' },
+  { nome: 'Corinthians',         cidade: 'São Paulo',             tag: 'grande' },
+  { nome: 'Palmeiras',           cidade: 'São Paulo',             tag: 'grande' },
+  { nome: 'Santos',              cidade: 'Santos',                tag: 'grande' },
+  { nome: 'São Paulo',           cidade: 'São Paulo',             tag: 'grande' },
+  { nome: 'Red Bull Bragantino', cidade: 'Bragança Paulista',     tag: 'interior' },
+  { nome: 'Mirassol',            cidade: 'Mirassol',              tag: 'interior' },
+  { nome: 'Botafogo-SP',         cidade: 'Ribeirão Preto',        tag: 'interior' },
+  { nome: 'Guarani',             cidade: 'Campinas',              tag: 'interior' },
+  { nome: 'Noroeste',            cidade: 'Bauru',                 tag: 'interior' },
+  { nome: 'Capivariano',         cidade: 'Capivari',              tag: 'interior' },
+  { nome: 'Primavera',           cidade: 'Indaiatuba',            tag: 'interior' },
+  { nome: 'São Bernardo',        cidade: 'São Bernardo do Campo', tag: 'interior' },
+  { nome: 'Portuguesa',          cidade: 'São Paulo',             tag: 'interior' },
+  { nome: 'Juventus',            cidade: 'São Paulo',             tag: 'subiu' },
+  { nome: 'Ferroviária',         cidade: 'Araraquara',            tag: 'subiu' },
+];
+
+export const TAG_PAULISTA_LABEL: Record<TagPaulista, string> = {
+  casa: 'É nóis', grande: 'Grande da capital', interior: 'Interior', subiu: 'Subiu da A2',
+};
+
 /** Clubes de origem aceitos no Mercado da Torcida. */
 export const CLUBES_ORIGEM = [
   ...SERIE_A_2027.filter((c) => c.nome !== 'Novorizontino').map((c) => c.nome),
+  ...PAULISTAO_2027.filter((c) => !SERIE_A_2027.some((a) => a.nome === c.nome) && c.nome !== 'Red Bull Bragantino').map((c) => c.nome),
   'Clube da Série B', 'Futebol do exterior', 'Sem clube', 'Outro',
 ];

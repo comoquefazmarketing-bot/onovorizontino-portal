@@ -16,7 +16,7 @@ export default function CopaSubnav() {
   return (
     <nav
       aria-label="Copa 2026 — ferramentas"
-      className="sticky top-0 z-30 border-b"
+      className="sticky top-[var(--shell-top)] z-30 border-b"
       style={{
         background: 'rgba(5,8,5,0.96)',
         backdropFilter: 'blur(12px)',

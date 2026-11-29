@@ -7,6 +7,7 @@ import { materiaEstaticaMaisRecente } from '@/data/materias-estaticas';
 const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPA_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 const FALLBACK  = '/jorjao.webp';
+const FALLBACK_BLUR = 'data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaABVI4ekPro8L9vLWGmgjAAA/pG+NS/QScPtjiatofCoXvpYHqdLRBHFA0CavAyGvk6U/qeb58EEZLA50w3ubrMKQ3r+p7ZnRCDO0MIBIB5+Ycf+zk3iFXLpa29neVGLSHvndxwUUumbytgARfQ9SgsyywAA';
 
 interface Post {
   id: string;
@@ -25,7 +26,7 @@ async function fetchHeroPost(): Promise<Post | null> {
       + `&status=eq.published`
       + `&order=criado_em.desc.nullslast`
       + `&limit=1`;
-    const res = await fetch(url, {
+    const res = await fetch(url, { signal: AbortSignal.timeout(2500),
       headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}` },
       next: { revalidate: 60 },
     });
@@ -57,7 +58,8 @@ export default async function HomeHero() {
         priority
         sizes="100vw"
         className="object-cover"
-        unoptimized={!post?.imagem_capa}
+        placeholder={post?.imagem_capa ? 'empty' : 'blur'}
+        blurDataURL={post?.imagem_capa ? undefined : FALLBACK_BLUR}
       />
 
       {/* Gradientes */}

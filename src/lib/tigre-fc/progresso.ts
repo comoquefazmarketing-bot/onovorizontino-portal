@@ -1,0 +1,76 @@
+// Regras puras de progressão do Tigre FC (sem I/O): XP por ação, níveis, patentes e missões semanais.
+// Fonte: docs/TIGRE-FC-ARQUITETURA-GAME.md §2.
+
+export type Acao = 'primeiro_login' | 'login_diario' | 'voto_mercado' | 'time_sonhos' | 'leitura' | 'bau_semanal';
+
+export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: string }> = {
+  primeiro_login: { xp: 50, rotulo: 'Boas-vindas ao Tigre FC' },
+  login_diario:   { xp: 5, limiteDia: 1, rotulo: 'Check-in do dia' },
+  voto_mercado:   { xp: 10, limiteDia: 3, rotulo: 'Voto no Mercado da Torcida' },
+  time_sonhos:    { xp: 20, limiteDia: 1, rotulo: 'Time dos Sonhos compartilhado' },
+  leitura:        { xp: 5, limiteDia: 5, rotulo: 'Matéria lida até o fim' },
+  bau_semanal:    { xp: 100, rotulo: 'Baú das missões da semana' },
+};
+
+/** Ações que o navegador pode reportar (as outras só o servidor concede). */
+export const ACOES_CLIENTE: Acao[] = ['time_sonhos', 'leitura'];
+
+// ── Níveis ─────────────────────────────────────────────────────────────────
+/** XP acumulado necessário para chegar ao nível n (nível 1 = 0 XP). */
+export const xpDoNivel = (n: number) => (n <= 1 ? 0 : Math.round(100 * Math.pow(n - 1, 1.5)));
+
+export function nivelDe(xp: number) {
+  let n = 1;
+  while (xp >= xpDoNivel(n + 1)) n++;
+  const base = xpDoNivel(n), prox = xpDoNivel(n + 1);
+  return { nivel: n, xpNoNivel: xp - base, xpParaProximo: prox - base, pct: Math.min(100, Math.round(((xp - base) / (prox - base)) * 100)) };
+}
+
+export type Raridade = 'prata' | 'ouro' | 'neon' | 'lenda';
+
+export const PATENTES: { min: number; nome: string; raridade: Raridade; cor: string }[] = [
+  { min: 50, nome: 'Imortal',                 raridade: 'lenda', cor: '#F5C400' },
+  { min: 40, nome: 'Lenda de Novo Horizonte', raridade: 'lenda', cor: '#F5C400' },
+  { min: 30, nome: 'Fera do Jorjão',          raridade: 'neon',  cor: '#22D3EE' },
+  { min: 20, nome: 'Garra Aurinegra',         raridade: 'neon',  cor: '#FACC15' },
+  { min: 10, nome: 'Tigre da Arquibancada',   raridade: 'ouro',  cor: '#EAB308' },
+  { min: 5,  nome: 'Tigre de Várzea',         raridade: 'prata', cor: '#D97706' },
+  { min: 1,  nome: 'Filhote',                 raridade: 'prata', cor: '#A1A1AA' },
+];
+
+export const patenteDe = (nivel: number) => PATENTES.find((p) => nivel >= p.min) ?? PATENTES[PATENTES.length - 1];
+
+// ── Datas no fuso de Brasília (sem horário de verão desde 2019) ─────────────
+export function diaSP(d = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+}
+export const inicioDoDiaSP = (dia: string) => `${dia}T00:00:00-03:00`;
+
+/** Semana ISO (segunda a domingo) no fuso de Brasília. */
+export function semanaSP(d = new Date()) {
+  const [y, m, dd] = diaSP(d).split('-').map(Number);
+  const data = new Date(Date.UTC(y, m - 1, dd));
+  const dow = (data.getUTCDay() + 6) % 7; // 0 = segunda
+  const segunda = new Date(data); segunda.setUTCDate(data.getUTCDate() - dow);
+  const quinta = new Date(segunda); quinta.setUTCDate(segunda.getUTCDate() + 3);
+  const ano = quinta.getUTCFullYear();
+  const num = Math.floor((quinta.getTime() - Date.UTC(ano, 0, 1)) / 86400000 / 7) + 1;
+  const domingo = new Date(segunda); domingo.setUTCDate(segunda.getUTCDate() + 6);
+  return { id: `${ano}-S${String(num).padStart(2, '0')}`, num, inicio: inicioDoDiaSP(segunda.toISOString().slice(0, 10)), fim: domingo.toISOString().slice(0, 10) };
+}
+
+// ── Missões semanais ───────────────────────────────────────────────────────
+export type Missao = { id: string; titulo: string; acao: Acao; meta: number; link: string; cta: string };
+
+const CATALOGO: Missao[] = [
+  { id: 'votar3',    titulo: 'Vote em 3 reforços no Mercado da Torcida', acao: 'voto_mercado', meta: 3, link: '/tigre-fc#mercado',         cta: 'Votar' },
+  { id: 'sonhos1',   titulo: 'Monte e compartilhe o seu Time dos Sonhos', acao: 'time_sonhos',  meta: 1, link: '/tigre-fc#time-dos-sonhos', cta: 'Montar' },
+  { id: 'ler3',      titulo: 'Leia 3 matérias do portal até o fim',      acao: 'leitura',      meta: 3, link: '/noticias',                 cta: 'Ler' },
+  { id: 'presenca4', titulo: 'Faça check-in em 4 dias da semana',         acao: 'login_diario', meta: 4, link: '/tigre-fc/perfil',          cta: 'Ver' },
+];
+
+/** 3 missões por semana, girando pelo catálogo. */
+export function missoesDaSemana(num: number): Missao[] {
+  const fora = num % CATALOGO.length;
+  return CATALOGO.filter((_, i) => i !== fora);
+}

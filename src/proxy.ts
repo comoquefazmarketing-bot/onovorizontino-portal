@@ -3,8 +3,17 @@ import { NextRequest, NextResponse } from 'next/server';
 const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPA_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
+// Pontuação que costuma grudar em links colados de WhatsApp/Instagram: "/tigre-fc." "/tigre-fc)" "/tigre-fc,"
+const SUJEIRA_FINAL = /[.,;:!?)\]}>'"»]+$/;
+
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  if (pathname.length > 1 && SUJEIRA_FINAL.test(pathname) && !/\.[a-z0-9]{2,5}$/i.test(pathname)) {
+    const url = req.nextUrl.clone();
+    url.pathname = pathname.replace(SUJEIRA_FINAL, '') || '/';
+    return NextResponse.redirect(url, 308);
+  }
 
   // Verifica slugs removidos apenas em rotas de notícias
   if (pathname.startsWith('/noticias/')) {
@@ -21,6 +30,8 @@ export async function proxy(req: NextRequest) {
           },
           // Cache de 5 minutos no Edge para não bater o DB em toda requisição
           next: { revalidate: 300 },
+          // Banco fora do ar não pode travar a abertura da matéria
+          signal: AbortSignal.timeout(1200),
         },
       );
 
@@ -45,5 +56,6 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/noticias/:slug+'],
+  // Todas as páginas, menos arquivos estáticos e internos do Next
+  matcher: ['/((?!_next/|api/|favicon|assets/|img/|tigre-fc/atletas/).*)'],
 };

@@ -1,11 +1,6 @@
 import type { ReactNode } from 'react';
-import PortalHeader from '@/components/layout/PortalHeader';
 
+// O header global agora vem do AppShell (src/app/layout.tsx).
 export default function NoticiasLayout({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <PortalHeader />
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }

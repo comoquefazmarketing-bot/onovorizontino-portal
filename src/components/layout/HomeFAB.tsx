@@ -50,7 +50,7 @@ export default function HomeFAB({
       href={href}
       aria-label="Voltar para a Home"
       className={`
-        fixed bottom-5 left-5 z-40
+        fixed bottom-[calc(var(--shell-bottom)+20px)] left-5 z-40
         flex h-14 w-14 items-center justify-center
         rounded-full
         bg-[#050505]/85 text-[#F5C400]

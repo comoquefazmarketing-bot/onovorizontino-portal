@@ -17,7 +17,7 @@ export default function LgpdBanner() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-[9999] bg-zinc-950 border-t-2 border-yellow-500 px-4 py-4 shadow-2xl">
+    <div className="fixed bottom-[var(--shell-bottom)] left-0 right-0 z-[9999] bg-zinc-950 border-t-2 border-yellow-500 px-4 py-4 shadow-2xl">
       <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center gap-4">
         <div className="flex-1">
           <p className="text-white text-xs leading-relaxed">

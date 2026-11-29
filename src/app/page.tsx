@@ -1,6 +1,5 @@
 // Server Component — home do portal
 import type { Metadata } from 'next';
-import PortalHeader  from '@/components/layout/PortalHeader';
 import HomeHero      from '@/components/home/HomeHero';
 import HomeNewsGrid  from '@/components/layout/HomeNewsGrid';
 import ProximoJogo, { type JogoData } from '@/components/portal/ProximoJogo';
@@ -9,6 +8,7 @@ import CTSection        from '@/components/sections/CTSection';
 import TigreFCShowcase  from '@/components/sections/TigreFCShowcase';
 import NovaEraFuria     from '@/components/sections/NovaEraFuria';
 import Footer        from '@/components/layout/Footer';
+import PartidaEncontrada from '@/components/home/PartidaEncontrada';
 
 /* ── Metadata estática da home ──────────────────────────────────────────── */
 export const metadata: Metadata = {
@@ -112,13 +112,13 @@ async function fetchProximoJogo(): Promise<JogoData | null> {
 
     let res = await fetch(
       `${base}&data_hora=gte.${encodeURIComponent(cutoff)}&order=data_hora.asc&limit=1`,
-      { headers: HEADERS, next: { revalidate: 60 } },
+      { headers: HEADERS, next: { revalidate: 60 }, signal: AbortSignal.timeout(2500) },
     );
     let jogos: any[] = await res.json();
 
     if (!jogos?.length) {
       res = await fetch(`${base}&order=data_hora.asc&limit=1`, {
-        headers: HEADERS, next: { revalidate: 60 },
+        headers: HEADERS, next: { revalidate: 60 }, signal: AbortSignal.timeout(2500),
       });
       jogos = await res.json();
     }
@@ -130,7 +130,7 @@ async function fetchProximoJogo(): Promise<JogoData | null> {
       .filter(Boolean).map((s: string) => `"${s}"`).join(',');
     const timesRes = await fetch(
       `${SUPA_URL}/rest/v1/times_serie_b?select=slug,nome,escudo_url&slug=in.(${slugs})`,
-      { headers: HEADERS, next: { revalidate: 3600 } },
+      { headers: HEADERS, next: { revalidate: 3600 }, signal: AbortSignal.timeout(2500) },
     );
     const times: any[] = await timesRes.json();
     const bySlug: Record<string, any> = Object.fromEntries((times ?? []).map(t => [t.slug, t]));
@@ -163,7 +163,6 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <PortalHeader />
 
       <main className="min-h-screen bg-bg">
         <ProximoJogo jogo={jogo} />
@@ -175,6 +174,7 @@ export default async function Home() {
         <CTSection />
         <Footer />
       </main>
+      <PartidaEncontrada />
     </>
   );
 }

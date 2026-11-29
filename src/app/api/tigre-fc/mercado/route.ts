@@ -5,6 +5,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createHash } from 'crypto';
 import { kv, kvPipeline, kvDisponivel } from '@/lib/kv';
 import { CLUBES_ORIGEM, type Posicao } from '@/data/tigre-fc-2027';
+import { lerSessao } from '@/lib/tigre-fc/sessao';
+import { darXp } from '@/lib/tigre-fc/jogador';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,7 +43,7 @@ export async function GET() {
     const total = Number((await kv(['GET', 'tfc27:mercado:total'])) ?? 0);
     const ranking = filtrados.map((p, i) => {
       const m = metas[i] ? JSON.parse(metas[i] as string) : {};
-      return { nome: m.nome ?? p.chave, posicao: m.posicao ?? '', clube: m.clube ?? '', votos: p.votos };
+      return { nome: m.nome ?? p.chave, posicao: m.posicao ?? '', clube: m.clube ?? '', foto: m.foto, votos: p.votos };
     });
     return NextResponse.json({ ativo: true, total, ranking });
   } catch (e) {
@@ -52,12 +54,15 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   if (!kvDisponivel) return NextResponse.json({ ok: false, motivo: 'votacao-offline' }, { status: 503 });
 
-  let body: { nome?: string; posicao?: string; clube?: string };
+  let body: { nome?: string; posicao?: string; clube?: string; foto?: string };
   try { body = await req.json(); } catch { return NextResponse.json({ ok: false }, { status: 400 }); }
 
   const nome = (body.nome ?? '').replace(/\s+/g, ' ').trim();
   const posicao = (body.posicao ?? '') as Posicao;
-  const clube = CLUBES_ORIGEM.includes(body.clube ?? '') ? (body.clube as string) : 'Outro';
+  const clubeTxt = (body.clube ?? '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  const clube = CLUBES_ORIGEM.includes(clubeTxt) || /^[\p{L}\d\s.'&-]{2,40}$/u.test(clubeTxt) ? clubeTxt : 'Outro';
+  const fotoTxt = (body.foto ?? '').slice(0, 400);
+  const foto = /^\/(api\/tigre-fc\/foto\?u=https%3A%2F%2F(r2|www)\.thesportsdb\.com|tigre-fc\/atletas\/)/.test(fotoTxt) ? fotoTxt : undefined;
 
   if (!nomeValido(nome) || !POSICOES.includes(posicao)) {
     return NextResponse.json({ ok: false, motivo: 'dados-invalidos' }, { status: 400 });
@@ -80,11 +85,14 @@ export async function POST(req: NextRequest) {
 
     const [votos] = (await kvPipeline([
       ['ZINCRBY', K_RANK, 1, chave],
-      ['HSETNX', K_META, chave, JSON.stringify({ nome, posicao, clube })],
+      ['HSETNX', K_META, chave, JSON.stringify({ nome, posicao, clube, foto })],
       ['INCR', 'tfc27:mercado:total'],
     ])) as [string];
 
-    return NextResponse.json({ ok: true, votos: Number(votos) });
+    // Torcedor logado ganha XP pelo voto (até 3 por dia, 1 por reforço).
+    const sessao = lerSessao(req);
+    const xp = sessao ? await darXp(sessao.uid, 'voto_mercado', `${dia}:${chave}`).catch(() => null) : null;
+    return NextResponse.json({ ok: true, votos: Number(votos), xp: xp?.ganho ?? 0 });
   } catch {
     return NextResponse.json({ ok: false, motivo: 'erro' }, { status: 500 });
   }

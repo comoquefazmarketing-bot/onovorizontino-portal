@@ -731,7 +731,7 @@ export default function CopaPage() {
         </div>
 
         {/* ── TABS ── */}
-        <div className="border-b border-white/8 sticky top-0 z-20 backdrop-blur-md"
+        <div className="border-b border-white/8 sticky top-[var(--shell-top)] z-20 backdrop-blur-md"
           style={{ background: 'rgba(9,9,11,0.92)' }}>
           <div className="max-w-5xl mx-auto px-4">
             <div className="flex gap-0">

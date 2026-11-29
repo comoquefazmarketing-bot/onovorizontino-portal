@@ -1,3 +1,8 @@
-﻿import TigreFCRankingPage from '@/components/tigre-fc/TigreFCRankingPage';
-export const metadata = { title: 'Ranking | Tigre FC' };
-export default function Page() { return <TigreFCRankingPage />; }
+import type { Metadata } from 'next';
+import RankingPreTemporada from '@/components/tigre-fc/jogador/RankingPreTemporada';
+
+export const metadata: Metadata = { title: 'Ranking da Torcida | Tigre FC' };
+
+export default function Page() {
+  return <RankingPreTemporada />;
+}

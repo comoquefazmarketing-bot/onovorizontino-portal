@@ -38,7 +38,7 @@ export default async function NoticiasPage({
 
   let postagens: any[] = [];
   try {
-    const res = await fetch(url, {
+    const res = await fetch(url, { signal: AbortSignal.timeout(2500),
       headers: {
         apikey:        SUPA_ANON,
         Authorization: `Bearer ${SUPA_ANON}`,
@@ -84,7 +84,7 @@ export default async function NoticiasPage({
       </div>
 
       {/* Filtros + busca */}
-      <div className="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-zinc-800 py-3 px-4">
+      <div className="sticky top-[var(--shell-top)] z-40 bg-black/90 backdrop-blur-md border-b border-zinc-800 py-3 px-4">
         <div className="max-w-7xl mx-auto flex items-center gap-3">
           {/* Categorias — scroll horizontal */}
           <div className="flex gap-3 overflow-x-auto no-scrollbar flex-1 min-w-0">
@@ -171,6 +171,7 @@ export default async function NoticiasPage({
                   <div className="flex items-center justify-between mt-auto pt-6 border-t border-zinc-800/50">
                     <span className="text-zinc-600 text-[10px] font-bold uppercase tracking-widest">
                       {new Date(post.criado_em).toLocaleDateString('pt-BR', {
+                        timeZone: 'America/Sao_Paulo',
                         day: '2-digit', month: 'short', timeZone: 'America/Sao_Paulo',
                       })}
                     </span>

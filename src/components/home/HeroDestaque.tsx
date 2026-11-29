@@ -22,7 +22,7 @@ type Postagem = {
 async function getUltimaPostagem(): Promise<Postagem | null> {
   try {
     const url = `${SUPABASE_URL}/rest/v1/postagens?select=id,titulo,slug,imagem_capa,categoria,criado_em&status=eq.published&order=criado_em.desc&limit=1`;
-    const res = await fetch(url, {
+    const res = await fetch(url, { signal: AbortSignal.timeout(2500),
       headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}`, Accept: 'application/json' },
       next: { revalidate: 300 },
     });

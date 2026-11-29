@@ -1,12 +1,8 @@
-"use client"; // Adicione isso no topo
+import type { Metadata } from 'next';
+import PainelJogador from '@/components/tigre-fc/jogador/PainelJogador';
 
-import dynamic from 'next/dynamic';
+export const metadata: Metadata = { title: 'Meu perfil | Tigre FC', robots: { index: false } };
 
-// Importação dinâmica para evitar erro de hidratação e garantir que o componente carregue no cliente
-const TigreFCPerfil = dynamic(() => import('@/components/tigre-fc/TigreFCPerfil'), { 
-  ssr: false 
-});
-
-export default function Page() { 
-  return <TigreFCPerfil />; 
+export default function Page() {
+  return <PainelJogador />;
 }
