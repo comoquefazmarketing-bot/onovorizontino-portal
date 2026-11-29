@@ -102,7 +102,7 @@ export const COMPETICOES: { id: string; nome: string }[] = [
   { id: 'copa-do-brasil-2027', nome: 'Copa do Brasil 2027' },
 ];
 export const COMPETICAO_ATUAL = 'paulistao-2027';
-export const nomeCompeticao = (id: string) => COMPETICOES.find((c) => c.id === id)?.nome ?? id;
+export const nomeCompeticao = (id: string) => (id === 'simulacao' ? 'Teste' : COMPETICOES.find((c) => c.id === id)?.nome ?? id);
 
 // ── Conquistas (catálogo; regras aplicadas em rodada.ts) ────────────────────
 export const CONQUISTAS: { id: string; icone: string; nome: string; texto: string }[] = [

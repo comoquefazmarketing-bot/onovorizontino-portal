@@ -159,6 +159,10 @@ export function garantirSchema(): Promise<void> {
           boato_id uuid NOT NULL REFERENCES tfc_boatos(id) ON DELETE CASCADE,
           usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
           vem boolean NOT NULL, criado_em timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (boato_id, usuario_id))` },
+      // ── Simulação com bots (isolada do jogo real) ──
+      { query: `ALTER TABLE tfc_usuarios ADD COLUMN IF NOT EXISTS bot boolean NOT NULL DEFAULT false` },
+      { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS simulacao boolean NOT NULL DEFAULT false` },
+      { query: `ALTER TABLE tfc_ligas ADD COLUMN IF NOT EXISTS simulacao boolean NOT NULL DEFAULT false` },
       // ── Avisos sociais (ultrapassagens, rodada fechada) ──
       { query: `CREATE TABLE IF NOT EXISTS tfc_avisos (
           id bigserial PRIMARY KEY, usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,

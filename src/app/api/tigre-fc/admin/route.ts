@@ -7,6 +7,7 @@ import {
   contarEscalacoes, criarLiga, fecharCompeticao,
 } from '@/lib/tigre-fc/rodada';
 import { reconstruirRanking } from '@/lib/tigre-fc/jogador';
+import { statusSimulacao, criarSimulacao, fecharSimulacao, apagarSimulacao } from '@/lib/tigre-fc/simulacao';
 import { COMPETICOES } from '@/lib/tigre-fc/pontuacao';
 import type { Scout } from '@/lib/tigre-fc/pontuacao';
 
@@ -21,12 +22,13 @@ export async function GET(req: NextRequest) {
   if (!s || !ehAdmin(s.email)) return proibido();
   const q = req.nextUrl.searchParams;
   try {
+    if (q.get('acao') === 'simulacao') return NextResponse.json(await statusSimulacao());
     if (q.get('acao') === 'partida') {
       const id = q.get('id') ?? '';
       const [partida, scouts, escalacoes] = await Promise.all([buscarPartida(id), buscarScouts(id), contarEscalacoes(id)]);
       return NextResponse.json({ partida, scouts, escalacoes });
     }
-    const partidas = await listarPartidas();
+    const partidas = await listarPartidas(true);
     const contagens = await Promise.all(partidas.map((p) => contarEscalacoes(p.id)));
     return NextResponse.json({ partidas: partidas.map((p, i) => ({ ...p, escalacoes: contagens[i] })) });
   } catch (e) { return erro(e); }
@@ -78,6 +80,13 @@ export async function POST(req: NextRequest) {
       }
       case 'fechar-competicao':
         return NextResponse.json({ ok: true, torcedores: await fecharCompeticao(String(b.competicao)) });
+      // Simulação com bots (jogo-teste isolado do real)
+      case 'simulacao-criar':
+        return NextResponse.json(await criarSimulacao(s.uid));
+      case 'simulacao-fechar':
+        return NextResponse.json(await fecharSimulacao());
+      case 'simulacao-apagar':
+        return NextResponse.json(await apagarSimulacao());
       case 'reconstruir-ranking-xp':
         return NextResponse.json({ ok: true, jogadores: await reconstruirRanking() });
       default:

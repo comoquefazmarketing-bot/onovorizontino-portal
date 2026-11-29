@@ -7,6 +7,7 @@ import { ELENCO_2027, FORMACOES, PAULISTAO_2027, SERIE_A_2027, POSICAO_LABEL } f
 import { COMPETICOES, nomeCompeticao, type Scout } from '@/lib/tigre-fc/pontuacao';
 import AdminBoatos from './AdminBoatos';
 import AdminAutomacao from './AdminAutomacao';
+import AdminSimulacao from './AdminSimulacao';
 import AdminEscudos from './AdminEscudos';
 
 type Partida = {
@@ -57,6 +58,7 @@ export default function AdminTigreFc() {
       {msg && <p role="status" className={`mt-4 rounded-xl border p-3 text-sm ${msg.ok ? 'border-green-400/40 bg-green-500/10 text-green-200' : 'border-red-400/40 bg-red-500/10 text-red-200'}`}>{msg.t}</p>}
 
       <AdminAutomacao avisar={avisar} />
+      <AdminSimulacao avisar={avisar} />
 
       <NovaPartida onCriada={(id) => { avisar(true, 'Partida criada.'); recarregar(); setAberta(id); }} onErro={(t) => avisar(false, t)} />
 

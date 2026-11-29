@@ -24,6 +24,8 @@ export type Partida = {
   status: 'agendada' | 'travada' | 'encerrada' | 'processada';
   placarNov: number | null; placarAdv: number | null; formacaoOficial: string | null; titularesOficiais: string[];
   travada: boolean; local: string | null; horarioConfirmado: boolean;
+  /** Jogo-teste com bots: fora da contagem, dos rankings reais, de XP e de conquistas. */
+  simulacao: boolean;
 };
 
 const paraPartida = (l: Linha): Partida => {
@@ -34,7 +36,7 @@ const paraPartida = (l: Linha): Partida => {
     inicio, status, placarNov: n(l.placar_nov), placarAdv: n(l.placar_adv), formacaoOficial: l.formacao_oficial,
     titularesOficiais: l.titulares_oficiais ? l.titulares_oficiais.split(',').filter(Boolean) : [],
     travada: status !== 'agendada' || new Date(inicio).getTime() <= Date.now(),
-    local: l.local ?? null, horarioConfirmado: l.horario_confirmado !== 'f',
+    local: l.local ?? null, horarioConfirmado: l.horario_confirmado !== 'f', simulacao: l.simulacao === 't',
   };
 };
 
@@ -59,10 +61,10 @@ function semearTabela() {
   return semeado;
 }
 
-export async function listarPartidas() {
+export async function listarPartidas(incluirSimulacao = false) {
   await garantirSchema();
   await semearTabela();
-  return (await sql(`SELECT * FROM tfc_partidas ORDER BY inicio`)).map(paraPartida);
+  return (await sql(`SELECT * FROM tfc_partidas ${incluirSimulacao ? '' : 'WHERE NOT simulacao'} ORDER BY inicio`)).map(paraPartida);
 }
 
 export async function buscarPartida(id: string) {
@@ -76,9 +78,9 @@ export async function partidaDaVez() {
   await garantirSchema();
   await semearTabela();
   const [prox] = await sql(
-    `SELECT * FROM tfc_partidas WHERE status <> 'processada' AND inicio > now() - interval '6 hours' ORDER BY inicio LIMIT 1`);
+    `SELECT * FROM tfc_partidas WHERE NOT simulacao AND status <> 'processada' AND inicio > now() - interval '6 hours' ORDER BY inicio LIMIT 1`);
   if (prox) return paraPartida(prox);
-  const [ult] = await sql(`SELECT * FROM tfc_partidas WHERE status = 'processada' ORDER BY inicio DESC LIMIT 1`);
+  const [ult] = await sql(`SELECT * FROM tfc_partidas WHERE NOT simulacao AND status = 'processada' ORDER BY inicio DESC LIMIT 1`);
   return ult ? paraPartida(ult) : null;
 }
 
@@ -133,9 +135,9 @@ export async function buscarEscalacao(usuarioId: string, partidaId: string): Pro
   };
 }
 
-export async function salvarEscalacao(usuarioId: string, partidaId: string, esc: EntradaEscalacao) {
+export async function salvarEscalacao(usuarioId: string, partidaId: string, esc: EntradaEscalacao, o: { admin?: boolean } = {}) {
   const p = await buscarPartida(partidaId);
-  if (!p) return { ok: false as const, motivo: 'Partida não encontrada.' };
+  if (!p || (p.simulacao && !o.admin)) return { ok: false as const, motivo: 'Partida não encontrada.' };
   // Trava pelo relógio do servidor, dentro da própria query (nada depende do relógio do aparelho).
   const r = await sql(
     `INSERT INTO tfc_escalacoes (usuario_id, partida_id, formacao, atletas, capitao_id, heroi_id, palpite_nov, palpite_adv, reservas)
@@ -148,7 +150,7 @@ export async function salvarEscalacao(usuarioId: string, partidaId: string, esc:
   if (!r.length) return { ok: false as const, motivo: 'A escalação desta partida já está travada.' };
 
   let xp = 0;
-  if (r[0].nova === 't') {
+  if (r[0].nova === 't' && !p.simulacao) {
     xp += (await darXp(usuarioId, 'escalou_rodada', partidaId)).ganho;
     await sql(`INSERT INTO tfc_conquistas_usuario (usuario_id, conquista_id) VALUES ($1, 'primeiro_passo') ON CONFLICT DO NOTHING`, [usuarioId]);
     const [c] = await sql(`SELECT count(*) AS n FROM tfc_escalacoes WHERE usuario_id = $1`, [usuarioId]);
@@ -227,7 +229,7 @@ export async function processarPartida(partidaId: string) {
   qs.push({ query: `UPDATE tfc_partidas SET status = 'processada', processado_em = now() WHERE id = $1`, params: [partidaId] });
   await sqlTransacao(qs);
 
-  await aplicarRecompensas(partidaId);
+  if (!p.simulacao) await aplicarRecompensas(partidaId);
   // Avisos (rodada fechada e ultrapassagens): falhar aqui não pode desfazer os pontos.
   const avisos = await gerarAvisosDaPartida(partidaId).catch(() => 0);
   return {
@@ -240,7 +242,7 @@ export async function processarPartida(partidaId: string) {
 
 /** XP e conquistas derivados dos eventos (tudo idempotente por chave única). */
 async function aplicarRecompensas(partidaId: string) {
-  const [primeira] = await sql(`SELECT id FROM tfc_partidas ORDER BY inicio LIMIT 1`);
+  const [primeira] = await sql(`SELECT id FROM tfc_partidas WHERE NOT simulacao ORDER BY inicio LIMIT 1`);
   await sqlTransacao([
     // XP: placar cravado e leitura perfeita
     { query: `INSERT INTO tfc_xp_eventos (usuario_id, acao, ref, xp)
@@ -332,6 +334,7 @@ export async function rankingPontos(f: { competicao?: string; partidaId?: string
   const conds: string[] = [];
   if (f.partidaId) conds.push(`pe.partida_id = ${p(f.partidaId)}`);
   else if (f.competicao) conds.push(`pa.competicao = ${p(f.competicao)}`);
+  else conds.push('NOT pa.simulacao');
   const condU = f.cidade ? `AND u.cidade = ${p(f.cidade)}` : '';
   const lim = Math.min(200, f.limite ?? 100);
   const linhas = await sql(
@@ -422,7 +425,7 @@ export async function criarLiga(usuarioId: string | null, d: { nome: string; esc
 export async function entrarNaLiga(usuarioId: string, codigo: string) {
   await garantirSchema();
   const cod = codigo.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const [l] = await sql(`${SELECT_LIGA} WHERE l.codigo = $1 AND NOT l.oculta`, [cod]);
+  const [l] = await sql(`${SELECT_LIGA} WHERE l.codigo = $1 AND NOT l.oculta AND NOT l.simulacao`, [cod]);
   if (!l) return { ok: false as const, motivo: 'Código não encontrado. Confira com quem te convidou.' };
   const liga = paraLiga(l);
   const [ja] = await sql(`SELECT 1 AS s FROM tfc_liga_membros WHERE liga_id = $1 AND usuario_id = $2`, [liga.id, usuarioId]);
@@ -468,7 +471,7 @@ export async function rankingLiga(ligaId: string) {
               count(pe.id) FILTER (WHERE pe.tipo = 'LEITURA_PERFEITA') AS perfeitas
        FROM tfc_liga_membros m
        JOIN tfc_ligas l ON l.id = m.liga_id
-       LEFT JOIN tfc_partidas pa ON pa.inicio >= l.criada_em
+       LEFT JOIN tfc_partidas pa ON pa.inicio >= l.criada_em AND pa.simulacao = l.simulacao
        LEFT JOIN tfc_pontos_eventos pe ON pe.usuario_id = m.usuario_id AND pe.partida_id = pa.id
        WHERE m.liga_id = $1 GROUP BY m.usuario_id)
      SELECT b.*, u.nome, u.apelido, u.avatar_url, u.cidade, u.xp_total,

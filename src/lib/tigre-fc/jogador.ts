@@ -139,7 +139,7 @@ function primeiroNome(n: string) {
 /** Reconstrói o ranking de XP do zero a partir do Postgres. */
 export async function reconstruirRanking() {
   await garantirSchema();
-  const linhas = await sql(`SELECT id, nome, apelido, avatar_url, xp_total FROM tfc_usuarios WHERE NOT banido`);
+  const linhas = await sql(`SELECT id, nome, apelido, avatar_url, xp_total FROM tfc_usuarios WHERE NOT banido AND NOT bot`);
   if (!kvDisponivel) return 0;
   await kvPipeline([['DEL', K_RANK_XP]]);
   for (let i = 0; i < linhas.length; i += 200) {

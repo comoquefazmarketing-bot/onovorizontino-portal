@@ -135,7 +135,7 @@ const juntarIds = (...mapas: Map<string, Mudanca>[]) => {
 /** Gera: "sua rodada saiu", ultrapassagens no ranking geral da competição e em cada liga. */
 export async function gerarAvisosDaPartida(partidaId: string) {
   await garantirSchema();
-  const [p] = await sql(`SELECT id, competicao, rodada, adversario, inicio FROM tfc_partidas WHERE id = $1`, [partidaId]);
+  const [p] = await sql(`SELECT id, competicao, rodada, adversario, inicio, simulacao FROM tfc_partidas WHERE id = $1`, [partidaId]);
   if (!p) return 0;
   const linkRodada = `/tigre-fc/escalar?partida=${encodeURIComponent(partidaId)}#minha-rodada`;
   const avisos: NovoAviso[] = [];
@@ -169,7 +169,7 @@ export async function gerarAvisosDaPartida(partidaId: string) {
      FROM tfc_liga_membros m
      JOIN tfc_ligas l ON l.id = m.liga_id AND NOT l.oculta
      JOIN tfc_usuarios u ON u.id = m.usuario_id AND NOT u.banido
-     LEFT JOIN tfc_partidas pa ON pa.inicio >= l.criada_em
+     LEFT JOIN tfc_partidas pa ON pa.inicio >= l.criada_em AND pa.simulacao = l.simulacao
      LEFT JOIN tfc_pontos_eventos pe ON pe.usuario_id = m.usuario_id AND pe.partida_id = pa.id
      WHERE m.liga_id IN (SELECT lm.liga_id FROM tfc_liga_membros lm JOIN tfc_escalacoes e ON e.usuario_id = lm.usuario_id WHERE e.partida_id = $1)
      GROUP BY m.liga_id, l.nome, m.usuario_id`, [partidaId, p.inicio!]);
@@ -182,7 +182,8 @@ export async function gerarAvisosDaPartida(partidaId: string) {
   const mudLigas = [...porLiga.entries()].map(([id, g]) => ({ id, nome: g.nome, mud: ultrapassagens(g.antes, g.depois) }));
 
   const nomes = await nomesDe(juntarIds(mudGeral, ...mudLigas.map((x) => x.mud)));
-  avisos.push(...avisosDeUltrapassagem(mudGeral, nomes, {
+  // Na simulação o "geral" é a própria liga dos bots: não manda para o ranking do Paulistão.
+  if (p.simulacao !== 't') avisos.push(...avisosDeUltrapassagem(mudGeral, nomes, {
     chave: `geral:${partidaId}`, escopo: `no ranking geral do ${nomeCompeticao(p.competicao!)}`, link: '/tigre-fc/ranking',
   }));
   for (const lg of mudLigas) {

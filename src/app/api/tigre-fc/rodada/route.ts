@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse, after } from 'next/server';
 import { rodarAutomacao } from '@/lib/tigre-fc/automacao';
 import { dentroDoLimite } from '@/lib/seguranca';
-import { lerSessao } from '@/lib/tigre-fc/sessao';
+import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import {
   partidaDaVez, buscarPartida, buscarEscalacao, salvarEscalacao, validarEscalacao, contarEscalacoes, resultadoDoUsuario,
 } from '@/lib/tigre-fc/rodada';
@@ -40,7 +40,7 @@ export async function PUT(req: NextRequest) {
   const v = validarEscalacao(body as never);
   if (!v.ok) return NextResponse.json({ ok: false, motivo: v.motivo }, { status: 400 });
   try {
-    const r = await salvarEscalacao(s.uid, String(body.partidaId ?? ''), v.esc);
+    const r = await salvarEscalacao(s.uid, String(body.partidaId ?? ''), v.esc, { admin: ehAdmin(s.email) });
     return NextResponse.json(r, { status: r.ok ? 200 : 409 });
   } catch {
     return NextResponse.json({ ok: false, motivo: 'Servidor indisponível. Tente de novo.' }, { status: 503 });
