@@ -3,23 +3,26 @@
 import type { Atleta2027 } from '@/data/tigre-fc-2027';
 import { POSICAO_LABEL } from '@/data/tigre-fc-2027';
 
-export type Raridade = 'lenda' | 'ouro' | 'neon' | 'sonho' | 'vazio';
+export type Raridade = 'lenda' | 'ouro' | 'neon' | 'prata' | 'sonho' | 'vazio';
 
 export const RARIDADE: Record<Raridade, { borda: string; brilho: string; fundo: string; texto: string; selo: string }> = {
   lenda: { borda: 'linear-gradient(140deg,#fff6c8,#F5C400 35%,#8a6500 65%,#fff1a8)', brilho: 'rgba(245,196,0,.65)', fundo: 'linear-gradient(165deg,rgba(60,44,0,.85),rgba(8,8,8,.92) 70%)', texto: '#FFE27A', selo: 'LENDA' },
   ouro:  { borda: 'linear-gradient(140deg,#ffe58a,#c99a12 50%,#ffe58a)',              brilho: 'rgba(245,196,0,.45)', fundo: 'linear-gradient(165deg,rgba(45,34,0,.8),rgba(8,8,8,.9) 70%)',  texto: '#F5C400', selo: 'ATÉ 2028' },
   neon:  { borda: 'linear-gradient(140deg,#7CFFB2,#18c964 50%,#7CFFB2)',              brilho: 'rgba(74,222,128,.55)', fundo: 'linear-gradient(165deg,rgba(6,48,26,.8),rgba(6,8,8,.92) 70%)', texto: '#7CFFB2', selo: 'RENOVOU' },
+  prata: { borda: 'linear-gradient(140deg,#f4f4f5,#9ca3af 50%,#f4f4f5)',              brilho: 'rgba(212,212,216,.45)', fundo: 'linear-gradient(165deg,rgba(39,39,42,.85),rgba(8,8,8,.92) 70%)', texto: '#E4E4E7', selo: 'ATÉ 2026' },
   sonho: { borda: 'linear-gradient(140deg,#a5b4fc,#60a5fa 35%,#c084fc 70%,#a5b4fc)',   brilho: 'rgba(129,140,248,.6)', fundo: 'linear-gradient(165deg,rgba(30,27,75,.85),rgba(8,6,20,.92) 70%)', texto: '#C7D2FE', selo: 'SONHO' },
   vazio: { borda: 'linear-gradient(140deg,#e8c55a,#8a6a14 50%,#e8c55a)',              brilho: 'rgba(212,175,55,.35)', fundo: '#000', texto: '#D4AF37', selo: '' },
 };
 
 export function raridadeDe(a: Atleta2027): Raridade {
-  return a.status === 'renovado' ? 'neon' : 'ouro';
+  if (a.status === 'renovado') return 'neon';
+  if (a.status === 'definir') return 'prata';
+  return 'ouro';
 }
 
 interface Props {
   atleta?: Atleta2027 | null;
-  sonho?: { nome: string; clube: string; posicao: string } | null;
+  sonho?: { nome: string; clube: string; posicao: string; foto?: string } | null;
   tamanho?: 'campo' | 'menu' | 'vitrine';
   capitao?: boolean;
   selecionado?: boolean;
@@ -42,7 +45,10 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
   const ativo = selecionado || capitao || arrastando;
   const nome = atleta?.nome ?? sonho?.nome ?? '';
   const pos = atleta?.posicao ?? sonho?.posicao ?? '';
-  const selo = rar === 'ouro' && atleta ? `ATÉ ${atleta.contratoAte.slice(0, 4)}` : R.selo;
+  const MESES = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+  const selo = (rar === 'ouro' || rar === 'prata') && atleta
+    ? `ATÉ ${MESES[Number(atleta.contratoAte.slice(5, 7)) - 1] ?? ''}/${atleta.contratoAte.slice(2, 4)}`
+    : R.selo;
 
   return (
     <button type="button" onClick={onClick} aria-label={nome || vazioLabel}
@@ -67,8 +73,8 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
         )}
 
         {/* Foto ou iniciais */}
-        {atleta?.foto ? (
-          <img src={atleta.foto} alt="" draggable={false}
+        {(atleta?.foto || sonho?.foto) ? (
+          <img src={(atleta?.foto || sonho?.foto)!} alt="" draggable={false}
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', maskImage: 'linear-gradient(to bottom,#000 55%,transparent 92%)', WebkitMaskImage: 'linear-gradient(to bottom,#000 55%,transparent 92%)' }} />
         ) : rar !== 'vazio' ? (
           <div style={{ position: 'absolute', top: '24%', left: 0, right: 0, textAlign: 'center', color: R.texto, fontSize: mini ? 20 : 46, fontWeight: 900, fontStyle: 'italic', textShadow: `0 0 18px ${R.brilho}` }}>

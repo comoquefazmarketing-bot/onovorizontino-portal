@@ -27,6 +27,13 @@ export const metadata: Metadata = {
 
 const WHATS = 'https://wa.me/5517988031679';
 
+const SETORES: { titulo: string; posicoes: string[] }[] = [
+  { titulo: 'Goleiros', posicoes: ['GOL'] },
+  { titulo: 'Defensores', posicoes: ['LAT', 'ZAG'] },
+  { titulo: 'Meio-campo', posicoes: ['VOL', 'MEI'] },
+  { titulo: 'Ataque', posicoes: ['ATA'] },
+];
+
 const ROADMAP = [
   { quando: 'Agora', titulo: 'Pré-temporada', texto: 'Time dos Sonhos e Mercado da Torcida. Seu card vira figurinha para compartilhar.' },
   { quando: 'Dezembro', titulo: 'Elenco fechando', texto: 'Cada reforço anunciado ganha card no jogo. O ranking de pedidos vira matéria semanal no portal.' },
@@ -69,10 +76,10 @@ export default function TigreFC2027Page() {
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
               <div className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em] mb-2">Elenco 2027</div>
-              <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter">Quem já está garantido</h2>
+              <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter">O elenco do Tigre</h2>
               <p className="text-zinc-400 mt-3 max-w-2xl">
-                Renovações anunciadas e atletas com contrato até o fim de 2027 ou mais. Os cards com os escudos são as vagas
-                que o clube ainda vai preencher. Atualizado em {ATUALIZADO_EM}.
+                O elenco campeão da Série B com a situação de cada contrato: quem renovou, quem já tem vínculo para 2027 e quem
+                termina contrato agora. Os cards com os escudos são as vagas de reforço. Atualizado em {ATUALIZADO_EM}.
               </p>
             </div>
             <div className="flex items-center gap-3 border border-white/10 bg-zinc-950 px-4 py-3">
@@ -84,9 +91,38 @@ export default function TigreFC2027Page() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 justify-items-center gap-4 min-[420px]:grid-cols-3 sm:flex sm:flex-wrap">
-            {ELENCO_2027.map((a) => <CardFifa key={a.id} atleta={a} />)}
-            {Array.from({ length: VAGAS_ABERTAS }).map((_, i) => <CardFifa key={`vaga-${i}`} />)}
+          {/* Legenda de status */}
+          <div className="mb-8 flex flex-wrap gap-2 text-[10px] font-black uppercase tracking-widest">
+            <span className="rounded-full border border-green-400/40 bg-green-400/10 px-3 py-1.5 text-green-300">Renovou para 2027</span>
+            <span className="rounded-full border border-yellow-500/40 bg-yellow-500/10 px-3 py-1.5 text-yellow-400">Contrato até 2027+</span>
+            <span className="rounded-full border border-zinc-400/40 bg-zinc-400/10 px-3 py-1.5 text-zinc-300">Até o fim de 2026 · a definir</span>
+            <span className="rounded-full border border-[#D4AF37]/50 bg-black px-3 py-1.5 text-[#D4AF37]">Reforço a anunciar</span>
+          </div>
+
+          <div className="space-y-10">
+            {SETORES.map((setor) => {
+              const atletas = ELENCO_2027.filter((a) => setor.posicoes.includes(a.posicao));
+              return (
+                <div key={setor.titulo}>
+                  <div className="mb-4 flex items-baseline gap-3 border-b border-white/10 pb-2">
+                    <h3 className="text-xl font-black uppercase italic">{setor.titulo}</h3>
+                    <span className="text-xs font-bold text-zinc-500">{atletas.length} atletas</span>
+                  </div>
+                  <div className="no-scrollbar -mx-6 flex gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+                    {atletas.map((a) => <CardFifa key={a.id} atleta={a} />)}
+                  </div>
+                </div>
+              );
+            })}
+            <div>
+              <div className="mb-4 flex items-baseline gap-3 border-b border-white/10 pb-2">
+                <h3 className="text-xl font-black uppercase italic">Reforços 2027</h3>
+                <span className="text-xs font-bold text-zinc-500">a anunciar</span>
+              </div>
+              <div className="no-scrollbar -mx-6 flex gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+                {Array.from({ length: VAGAS_ABERTAS }).map((_, i) => <CardFifa key={`vaga-${i}`} />)}
+              </div>
+            </div>
           </div>
         </section>
 

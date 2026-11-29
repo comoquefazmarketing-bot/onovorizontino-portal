@@ -3,11 +3,12 @@
 // busca, cards de vidro e barra de ações fixa (Escalar / Substituir / Capitão / Remover).
 import { useMemo, useState } from 'react';
 import CardFifa from './CardFifa';
-import { ELENCO_2027, POSICAO_LABEL, CLUBES_ORIGEM, type Atleta2027, type Posicao } from '@/data/tigre-fc-2027';
+import OlheiroSonho from './OlheiroSonho';
+import { ELENCO_2027, POSICAO_LABEL, type Atleta2027, type Posicao } from '@/data/tigre-fc-2027';
 
 export type Escolha =
   | { tipo: 'elenco'; id: string }
-  | { tipo: 'sonho'; nome: string; clube: string; posicao: Posicao };
+  | { tipo: 'sonho'; nome: string; clube: string; posicao: Posicao; foto?: string };
 
 interface Props {
   posicao: Posicao;
@@ -28,8 +29,6 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
   const [filtro, setFiltro] = useState<Posicao | 'TODOS'>(posicao);
   const [busca, setBusca] = useState('');
   const [marcado, setMarcado] = useState<string | null>(atual?.tipo === 'elenco' ? atual.id : null);
-  const [nome, setNome] = useState(atual?.tipo === 'sonho' ? atual.nome : '');
-  const [clube, setClube] = useState(atual?.tipo === 'sonho' ? atual.clube : CLUBES_ORIGEM[0]);
 
   const lista = useMemo(() => {
     const q = busca.trim().toLowerCase();
@@ -42,7 +41,6 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
   const atletaMarcado = ELENCO_2027.find((a) => a.id === marcado) ?? null;
   const emUso = (id: string) => idsUsados.has(id) && !(atual?.tipo === 'elenco' && atual.id === id);
   const temAtual = Boolean(atual);
-  const nomeOk = nome.trim().length >= 2;
 
   return (
     <div className="fixed inset-0 z-[2000] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6" onClick={onFechar}>
@@ -62,7 +60,7 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
           </div>
           <div className="flex rounded-full border border-white/10 p-1 text-[10px] font-black uppercase">
             <button type="button" onClick={() => setAba('elenco')} className={`rounded-full px-3 py-2 ${aba === 'elenco' ? 'bg-yellow-500 text-black' : 'text-white/60'}`}>Elenco</button>
-            <button type="button" onClick={() => setAba('sonho')} className={`rounded-full px-3 py-2 ${aba === 'sonho' ? 'bg-indigo-400 text-black' : 'text-white/60'}`}>Sonho</button>
+            <button type="button" onClick={() => setAba('sonho')} className={`rounded-full px-3 py-2 ${aba === 'sonho' ? 'bg-indigo-400 text-black' : 'text-white/60'}`}>✦ Olheiro</button>
           </div>
         </div>
 
@@ -109,30 +107,18 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
             )}
           </>
         ) : (
-          <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5">
-            <p className="text-sm text-zinc-400">Crie o card do reforço que você quer ver no Jorjão. Ele entra no seu time e pode ir para o Mercado da Torcida.</p>
-            <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={40} placeholder="Nome do jogador"
-              className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-4 text-lg font-bold text-white outline-none focus:border-indigo-400" />
-            <select value={clube} onChange={(e) => setClube(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-black px-4 py-4 text-white outline-none focus:border-indigo-400">
-              {CLUBES_ORIGEM.map((c) => <option key={c} value={c}>{c}</option>)}
-            </select>
-            <div className="flex justify-center pt-2">
-              <CardFifa tamanho="menu" sonho={{ nome: nome.trim() || 'Seu reforço', clube, posicao }} selecionado />
-            </div>
-            <p className="text-center text-[11px] text-zinc-600">Escolha da torcida. Não representa negociação real do clube.</p>
-          </div>
+          <OlheiroSonho posicao={posicao}
+            inicial={atual?.tipo === 'sonho' ? { nome: atual.nome, clube: atual.clube } : null}
+            onConfirmar={(c) => onEscolher({ tipo: 'sonho', nome: c.nome, clube: c.clube, posicao: c.posicao, foto: c.foto })} />
         )}
 
         {/* Barra de ações (sempre visível, zona do polegar) */}
         <div className="grid grid-cols-3 gap-2 border-t border-white/10 bg-black/60 px-4 pt-3" style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' }}>
           <button type="button"
-            disabled={aba === 'elenco' ? !marcado : !nomeOk}
-            onClick={() => aba === 'elenco'
-              ? marcado && onEscolher({ tipo: 'elenco', id: marcado })
-              : onEscolher({ tipo: 'sonho', nome: nome.trim(), clube, posicao })}
+            disabled={aba === 'elenco' ? !marcado : true}
+            onClick={() => aba === 'elenco' && marcado && onEscolher({ tipo: 'elenco', id: marcado })}
             className="col-span-3 rounded-xl bg-yellow-500 py-4 text-sm font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] transition-transform active:scale-[.98] disabled:opacity-30 sm:col-span-1">
-            {temAtual ? 'Substituir' : 'Escalar'}
+            {aba === 'sonho' ? 'Escolha no olheiro ↑' : temAtual ? 'Substituir' : 'Escalar'}
           </button>
           <button type="button" onClick={onCapitao} disabled={!temAtual || capitao}
             className="rounded-xl border border-yellow-500/50 py-4 text-xs font-black uppercase text-yellow-500 disabled:opacity-30 col-span-1 sm:col-span-1">

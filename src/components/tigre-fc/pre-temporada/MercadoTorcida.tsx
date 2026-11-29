@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CLUBES_ORIGEM, POSICAO_LABEL, type Posicao } from '@/data/tigre-fc-2027';
 
-interface Item { nome: string; posicao: string; clube: string; votos: number }
+interface Item { nome: string; posicao: string; clube: string; votos: number; foto?: string }
 interface Pedido { nome: string; posicao: Posicao; clube: string }
 
 const POSICOES = Object.keys(POSICAO_LABEL) as Posicao[];
@@ -126,6 +126,9 @@ export default function MercadoTorcida() {
               <div className="absolute inset-y-0 left-0 bg-yellow-500/10" style={{ width: `${(r.votos / maxVotos) * 100}%` }} />
               <div className="relative flex items-center gap-3 px-3 py-2">
                 <span className="text-yellow-500 font-black italic w-6 text-right">{i + 1}</span>
+                <span className="h-10 w-10 shrink-0 overflow-hidden rounded-full border border-yellow-500/40 bg-zinc-900">
+                  {r.foto ? <img src={r.foto} alt="" className="h-full w-full object-cover object-top" loading="lazy" /> : <span className="flex h-full w-full items-center justify-center text-xs font-black text-yellow-500">{r.nome.slice(0, 1)}</span>}
+                </span>
                 <div className="flex-1 min-w-0">
                   <div className="text-white font-black uppercase truncate">{r.nome}</div>
                   <div className="text-zinc-500 text-[11px] font-bold">{POSICAO_LABEL[r.posicao as Posicao] ?? r.posicao} · {r.clube}</div>

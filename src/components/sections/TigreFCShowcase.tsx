@@ -13,7 +13,7 @@ const PLAYERS = [
   { name: 'JORDI',        short: 'JORDI',  pos: 'GOL', num: 93, ovr: 90, rar: 'toty'   as const, foto: `${A}/jordi.webp`         },
   { name: 'LUÍS OYAMA',   short: 'OYAMA',  pos: 'VOL', num: 6,  ovr: 84, rar: 'gold'   as const, foto: `${A}/luis-oyama.webp`    },
   { name: 'SANDER',       short: 'SANDER', pos: 'LAT', num: 5,  ovr: 82, rar: 'gold'   as const, foto: `${A}/sander.jpg`         },
-  { name: 'DANTAS',       short: 'DANTAS', pos: 'ZAG', num: 25, ovr: 81, rar: 'gold'   as const, foto: `${A}/dantas.webp`        },
+  { name: 'RÔMULO',       short: 'RÔMULO', pos: 'MEI', num: 10, ovr: 85, rar: 'gold'   as const, foto: `${A}/romulo.webp`        },
   { name: 'JUNINHO',      short: 'JNH',    pos: 'MEI', num: 50, ovr: 80, rar: 'purple' as const, foto: `${A}/juninho.webp`       },
   { name: 'PATRICK',      short: 'PATRICK',pos: 'ZAG', num: 4,  ovr: 79, rar: 'purple' as const, foto: `${A}/patrick.webp`       },
   { name: 'HÉLIO BORGES', short: 'HÉLIO',  pos: 'ATA', num: 41, ovr: 78, rar: 'purple' as const, foto: `${A}/helio-borges.webp`  },

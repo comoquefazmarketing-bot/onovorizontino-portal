@@ -145,7 +145,7 @@ export default function TimeDosSonhos() {
       try {
         const r = await fetch('/api/tigre-fc/mercado', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nome: s.nome, posicao: s.posicao, clube: s.clube }),
+          body: JSON.stringify({ nome: s.nome, posicao: s.posicao, clube: s.clube, foto: s.foto }),
         });
         if (r.status === 503) { offline = true; break; }
         if (r.ok) ok++;

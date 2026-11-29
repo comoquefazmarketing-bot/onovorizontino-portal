@@ -13,7 +13,7 @@ export interface SlotCampo {
   x: number;
   y: number;
   atleta: Atleta2027 | null;
-  sonho: { nome: string; clube: string; posicao: string } | null;
+  sonho: { nome: string; clube: string; posicao: string; foto?: string } | null;
 }
 
 interface Props {
@@ -106,6 +106,7 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
             <CardFifa tamanho="campo" atleta={s.atleta} sonho={s.sonho} capitao={capitao === s.id}
               selecionado={selecionado === s.id} arrastando={emArraste} />
             {vazio && <div className="pointer-events-none mt-1 text-center text-[9px] font-black text-white/80 drop-shadow">{s.posicao}</div>}
+            {s.sonho && <div className="pointer-events-none absolute -inset-1 rounded-xl sonho-aura" />}
           </div>
         );
       })}

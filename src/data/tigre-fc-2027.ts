@@ -7,6 +7,7 @@ export type Posicao = 'GOL' | 'ZAG' | 'LAT' | 'VOL' | 'MEI' | 'ATA';
 export type StatusAtleta =
   | 'renovado'   // renovação anunciada para 2027
   | 'contrato'   // vínculo já ia até o fim de 2027 ou depois
+  | 'definir'    // elenco campeão da Série B com contrato até o fim de 2026: situação a definir
   | 'reforco';   // contratação anunciada para 2027
 
 export interface Atleta2027 {
@@ -30,30 +31,59 @@ export const TECNICO_2027 = {
 
 const F = '/tigre-fc/atletas';
 
+// Elenco campeão da Série B 2026 (ficha final contra o Criciúma + base do clube), sem quem já saiu
+// (Dantas → Athletico-PR em jul/26; Mayk → Remo em mar/26). Contratos conforme base do portal (abr/26)
+// e anúncios de renovação de nov/26. Atualize o status à medida que o clube anunciar renovações e saídas.
+const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
+  ({ id, nome, posicao, numero, status, contratoAte, ...extra, foto: extra.foto === undefined ? `${F}/${id}.webp` : (extra.foto || undefined) });
+
 export const ELENCO_2027: Atleta2027[] = [
   // Goleiros
-  { id: 'jordi',         nome: 'Jordi',         posicao: 'GOL', numero: 93, foto: `${F}/jordi.webp`,         status: 'contrato', contratoAte: '2027-12' },
-  { id: 'cesar',         nome: 'César',         posicao: 'GOL', numero: 31, foto: `${F}/cesar-augusto.webp`, status: 'contrato', contratoAte: '2027-12' },
+  a('jordi', 'Jordi', 'GOL', 93, 'contrato', '2027-12'),
+  a('cesar-augusto', 'César', 'GOL', 31, 'contrato', '2027-12'),
+  a('joao-scapin', 'João Scapin', 'GOL', 12, 'definir', '2026-12'),
+  a('lucas', 'Lucas', 'GOL', 1, 'definir', '2026-12', { foto: '' }),
   // Laterais
-  { id: 'madson',        nome: 'Madson',        posicao: 'LAT', detalhe: 'Lateral-direito',                  status: 'renovado', contratoAte: '2027-12' },
-  { id: 'sander',        nome: 'Sander',        posicao: 'LAT', detalhe: 'Lateral-esquerdo', numero: 5, foto: `${F}/sander.webp`, status: 'renovado', contratoAte: '2027-12' },
+  a('madson', 'Madson', 'LAT', undefined, 'renovado', '2027-12', { detalhe: 'Lateral-direito', foto: '' }),
+  a('sander', 'Sander', 'LAT', 5, 'renovado', '2027-12', { detalhe: 'Lateral-esquerdo' }),
+  a('maykon-jesus', 'Maykon Jesus', 'LAT', 66, 'definir', '2026-12'),
+  a('lora', 'Jhilmar Lora', 'LAT', 24, 'definir', '2026-12'),
+  a('castrillon', 'Nilson Castrillón', 'LAT', 20, 'definir', '2026-11'),
   // Zagueiros
-  { id: 'patrick',       nome: 'Patrick',       posicao: 'ZAG', numero: 4,  foto: `${F}/patrick.webp`,       status: 'contrato', contratoAte: '2027-12' },
-  { id: 'eduardo-brock', nome: 'Eduardo Brock', posicao: 'ZAG', numero: 14, foto: `${F}/eduardo-brock.webp`, status: 'contrato', contratoAte: '2027-12' },
-  { id: 'dantas',        nome: 'Dantas',        posicao: 'ZAG', numero: 25, foto: `${F}/dantas.webp`,        status: 'contrato', contratoAte: '2028-12' },
-  { id: 'kauan-alemao',  nome: 'Kauan Alemão',  posicao: 'ZAG', numero: 21, foto: `${F}/alemao.webp`,        status: 'contrato', contratoAte: '2028-12' },
+  a('patrick', 'Patrick', 'ZAG', 4, 'contrato', '2027-12'),
+  a('eduardo-brock', 'Eduardo Brock', 'ZAG', 14, 'contrato', '2027-12'),
+  a('alemao', 'Kauan Alemão', 'ZAG', 21, 'contrato', '2028-12'),
+  a('carlinhos', 'Carlinhos', 'ZAG', 3, 'definir', '2026-12'),
+  a('ivan-alvarino', 'Iván Alvariño', 'ZAG', 22, 'definir', '2026-12'),
+  a('gabriel-bahia', 'Gabriel Bahia', 'ZAG', 26, 'definir', '2026-12'),
+  a('renato-palm', 'Renato Palm', 'ZAG', 33, 'definir', '2026-11'),
   // Volantes
-  { id: 'luis-oyama',    nome: 'Luís Oyama',    posicao: 'VOL', numero: 6,  foto: `${F}/luis-oyama.webp`,    status: 'renovado', contratoAte: '2027-12' },
+  a('luis-oyama', 'Luís Oyama', 'VOL', 6, 'renovado', '2027-12'),
+  a('leo-naldi', 'Léo Naldi', 'VOL', 18, 'definir', '2026-12'),
+  a('luiz-gabriel', 'Luiz Gabriel', 'VOL', 23, 'definir', '2026-12'),
+  a('marlon', 'Marlon', 'VOL', 28, 'definir', '2026-11'),
   // Meias
-  { id: 'juninho',       nome: 'Juninho',       posicao: 'MEI', numero: 50, foto: `${F}/juninho.webp`,       status: 'contrato', contratoAte: '2028-12' },
-  { id: 'diego-galo',    nome: 'Diego Galo',    posicao: 'MEI', numero: 19, foto: `${F}/diego-galo.webp`,    status: 'contrato', contratoAte: '2028-12' },
-  { id: 'tavinho',       nome: 'Tavinho',       posicao: 'MEI', numero: 15, foto: `${F}/tavinho.webp`,       status: 'contrato', contratoAte: '2028-12' },
+  a('juninho', 'Juninho', 'MEI', 50, 'contrato', '2028-12', { detalhe: 'Gol do título' }),
+  a('diego-galo', 'Diego Galo', 'MEI', 19, 'contrato', '2028-12'),
+  a('tavinho', 'Tavinho', 'MEI', 15, 'contrato', '2028-12'),
+  a('romulo', 'Rômulo', 'MEI', 10, 'definir', '2026-12', { detalhe: 'Seleção da Série B' }),
+  a('matheus-bianqui', 'Matheus Bianqui', 'MEI', 17, 'definir', '2026-12'),
+  a('christian-ortiz', 'Christian Ortíz', 'MEI', 8, 'definir', '2026-11', { foto: '' }),
   // Atacantes
-  { id: 'helio-borges',  nome: 'Hélio Borges',  posicao: 'ATA', numero: 41, foto: `${F}/helio-borges.webp`,  status: 'contrato', contratoAte: '2027-12' },
+  a('helio-borges', 'Hélio Borges', 'ATA', 41, 'contrato', '2027-12'),
+  a('robson', 'Robson', 'ATA', 11, 'definir', '2026-12'),
+  a('reidiney', 'Reidiney', 'ATA', undefined, 'definir', '2026-12', { foto: '' }),
+  a('carlao', 'Carlão', 'ATA', 9, 'definir', '2026-11'),
+  a('ronald-barcellos', 'Ronald Barcellos', 'ATA', 7, 'definir', '2026-11'),
+  a('vinicius-paiva', 'Vinícius Paiva', 'ATA', 16, 'definir', '2026-12'),
+  a('diego-mathias', 'Diego Mathias', 'ATA', 27, 'definir', '2026-12'),
+  a('jardiel', 'Jardiel', 'ATA', 40, 'definir', '2026-12'),
+  a('nicolas-careca', 'Nicolas Careca', 'ATA', 30, 'definir', '2026-11'),
+  a('hector-bianchi', 'Hector Bianchi', 'ATA', 35, 'definir', '2026-12'),
 ];
 
 /** Quantos cards "reforço a anunciar" mostrar no elenco (o clube trabalha para fechar o grupo). */
-export const VAGAS_ABERTAS = 11;
+export const VAGAS_ABERTAS = 4;
 
 export const POSICAO_LABEL: Record<Posicao, string> = {
   GOL: 'Goleiro', ZAG: 'Zagueiro', LAT: 'Lateral', VOL: 'Volante', MEI: 'Meia', ATA: 'Atacante',
@@ -62,6 +92,7 @@ export const POSICAO_LABEL: Record<Posicao, string> = {
 export const STATUS_LABEL: Record<StatusAtleta, string> = {
   renovado: 'Renovou para 2027',
   contrato: 'Contrato até o fim de 2027 ou mais',
+  definir:  'Contrato até o fim de 2026 · situação a definir',
   reforco:  'Reforço 2027',
 };
 
