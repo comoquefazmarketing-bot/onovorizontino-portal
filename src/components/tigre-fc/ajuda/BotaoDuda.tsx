@@ -27,7 +27,7 @@ export default function BotaoDuda() {
   const extra = p.startsWith('/tigre-fc/ranking') ? 72 : 0;
 
   return (
-    <div className="pointer-events-none fixed right-3 z-[55] flex items-end gap-2 sm:right-5"
+    <div className="pointer-events-none fixed right-3 z-[55] flex max-w-[calc(100vw-24px)] items-end gap-2 sm:right-5"
       style={{ bottom: `calc(var(--shell-bottom, 0px) + ${16 + extra}px)` }}>
       {balao && (
         <button type="button" onClick={() => setBalao(false)}
@@ -43,7 +43,7 @@ export default function BotaoDuda() {
       </Link>
       <style>{`
         .tfc-duda-pulso { background: radial-gradient(circle, rgba(245,196,0,.45), transparent 70%); animation: tfcDudaPulso 2.6s ease-out infinite; }
-        @keyframes tfcDudaPulso { 0% { transform: scale(.85); opacity: .9 } 100% { transform: scale(1.6); opacity: 0 } }
+        @keyframes tfcDudaPulso { 0% { transform: scale(.9); opacity: .9 } 100% { transform: scale(1.18); opacity: 0 } }
         .tfc-duda-balao { animation: tfcDudaBalao .35s cubic-bezier(.2,1.4,.4,1) both; transform-origin: bottom right; }
         @keyframes tfcDudaBalao { from { transform: scale(.6); opacity: 0 } to { transform: scale(1); opacity: 1 } }
         @media (prefers-reduced-motion: reduce) { .tfc-duda-pulso, .tfc-duda-balao { animation: none } }

@@ -305,3 +305,8 @@ main section[id] { scroll-margin-top: var(--shell-top, 64px); }
 @keyframes tfc-pista-vira { from { transform: rotateX(90deg); opacity: .2; } to { transform: rotateX(0); opacity: 1; } }
 .tfc-pista { animation: tfc-pista-vira .45s cubic-bezier(.2, 1.1, .4, 1) both; }
 @media (prefers-reduced-motion: reduce) { .tfc-pista { animation: none; } }
+
+/* Trava a rolagem lateral: nada que passe da borda (brilhos, balões, animações) deixa a página "solta" no celular.
+   clip (e não hidden) para não quebrar elementos sticky. */
+html, body { overflow-x: clip; max-width: 100%; }
+@supports not (overflow: clip) { html, body { overflow-x: hidden; } }
