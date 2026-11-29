@@ -27,7 +27,7 @@ function nomeValido(nome: string) {
 }
 
 export async function GET() {
-  if (!kvDisponivel) return NextResponse.json({ ativo: false, ranking: [] });
+  if (!kvDisponivel) return NextResponse.json({ ativo: false, motivo: 'sem-config', ranking: [] });
   try {
     const flat = (await kv(['ZREVRANGE', K_RANK, 0, 49, 'WITHSCORES'])) as string[];
     const pares: { chave: string; votos: number }[] = [];
@@ -44,8 +44,8 @@ export async function GET() {
       return { nome: m.nome ?? p.chave, posicao: m.posicao ?? '', clube: m.clube ?? '', votos: p.votos };
     });
     return NextResponse.json({ ativo: true, total, ranking });
-  } catch {
-    return NextResponse.json({ ativo: false, ranking: [] });
+  } catch (e) {
+    return NextResponse.json({ ativo: false, motivo: 'erro-kv', detalhe: String((e as Error)?.message ?? e).slice(0, 80), ranking: [] });
   }
 }
 
