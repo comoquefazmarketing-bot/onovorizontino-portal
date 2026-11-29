@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Campo3D, { type SlotCampo } from './Campo3D';
 import SeletorFifa, { type Escolha } from './SeletorFifa';
+import PosterTime from './PosterTime';
 import { ELENCO_2027, FORMACOES, TECNICO_2027, type Posicao } from '@/data/tigre-fc-2027';
 
 interface Estado {
@@ -35,7 +36,8 @@ export default function TimeDosSonhos() {
   const [slotAberto, setSlotAberto] = useState<string | null>(null);
   const [gerando, setGerando] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
-  const capturaRef = useRef<HTMLDivElement>(null);
+  const capturaRef = useRef<HTMLDivElement>(null); // campo na tela
+  const posterRef = useRef<HTMLDivElement>(null);  // arte 1080×1350 usada no compartilhar
   const completoAntes = useRef(false);
 
   useEffect(() => { setEstado(carregar()); setPronto(true); }, []);
@@ -120,8 +122,8 @@ export default function TimeDosSonhos() {
 
   async function gerarImagem(): Promise<string> {
     const { toPng } = await import('html-to-image');
-    const no = capturaRef.current!;
-    const base = { pixelRatio: 2, backgroundColor: '#050505' };
+    const no = posterRef.current ?? capturaRef.current!;
+    const base = { pixelRatio: 1, width: 1080, height: 1350, backgroundColor: '#05090d' };
     // 1ª tentativa completa; se a incorporação de fontes falhar, tenta de novo sem fontes externas
     try { return await toPng(no, { ...base, cacheBust: true }); }
     catch { return await toPng(no, { ...base, skipFonts: true }); }
@@ -269,6 +271,12 @@ export default function TimeDosSonhos() {
 
         {aviso && <p className="rounded-xl border border-yellow-500/30 bg-yellow-500/5 p-3 text-sm text-yellow-400" role="status">{aviso}</p>}
         <p className="text-[11px] text-zinc-600">Seu time fica salvo neste aparelho automaticamente.</p>
+      </div>
+
+      {/* Arte de compartilhamento (fora da tela) */}
+      <div aria-hidden style={{ position: 'fixed', left: -20000, top: 0, pointerEvents: 'none' }}>
+        <PosterTime ref={posterRef} slots={slots} capitao={estado.capitao} nomeTime={estado.nomeTime}
+          formacao={estado.formacao} tecnico={TECNICO_2027.nome} />
       </div>
 
       {slotAtual && (

@@ -2,7 +2,7 @@
 // Campo 3D com perspectiva real: foto da Arena Tigre FC com câmera baixa atrás do gol
 // (arquibancada e telão ao fundo), na mesma estética do projeto anterior.
 // Os cards encolhem com a distância e podem ser arrastados; soltar sobre outro jogador troca os dois.
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import CardFifa from './CardFifa';
 import { projetar, desprojetar } from '@/lib/tigre-fc/perspectiva';
 import type { Atleta2027, Posicao } from '@/data/tigre-fc-2027';
@@ -32,6 +32,15 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
   const ref = useRef<HTMLDivElement>(null);
   const arraste = useRef<{ id: string; x0: number; y0: number; moveu: boolean } | null>(null);
   const [vivo, setVivo] = useState<{ id: string; x: number; y: number } | null>(null);
+  // Cards crescem com o campo: ~62px no celular, até ~2,2x no desktop
+  const [fator, setFator] = useState(1.1);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const medir = () => setFator(Math.min(2.2, Math.max(1.1, el.clientWidth / 330)));
+    medir();
+    const ro = new ResizeObserver(medir); ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   function emCampo(clientX: number, clientY: number) {
     const r = ref.current!.getBoundingClientRect();
@@ -97,12 +106,12 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
             className={`absolute ${alvoAtual === s.id ? 'tfc-slot-alvo' : ''}`}
             style={{
               left: `${q.left}%`, top: `${q.top}%`, zIndex: emArraste ? 200 : q.z,
-              transform: `translate(-50%,-62%) scale(${q.escala})`, transformOrigin: '50% 62%',
+              transform: `translate(-50%,-62%) scale(${q.escala * fator})`, transformOrigin: '50% 62%',
               transition: emArraste ? 'none' : 'left .35s cubic-bezier(.2,.9,.3,1.1), top .35s cubic-bezier(.2,.9,.3,1.1), transform .35s',
               cursor: emArraste ? 'grabbing' : 'grab', touchAction: 'none',
             }}>
             {/* Sombra no gramado */}
-            <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%] bg-black/50 blur-[3px]" style={{ bottom: -6, width: 46, height: 10 }} />
+            <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%] bg-black/50 blur-[3px]" style={{ bottom: -5, width: 44, height: 9 }} />
             <CardFifa tamanho="campo" atleta={s.atleta} sonho={s.sonho} capitao={capitao === s.id}
               selecionado={selecionado === s.id} arrastando={emArraste} />
             {vazio && <div className="pointer-events-none mt-1 text-center text-[9px] font-black text-white/80 drop-shadow">{s.posicao}</div>}
