@@ -29,7 +29,7 @@ const PASSOS: Passo[] = [
   { alvo: 'nav[aria-label="Navegação rápida"] a[href="/tigre-fc/ranking"]', icone: '🏆', titulo: 'Ranking da Torcida',
     texto: 'Aqui você vê quem está na frente. Na pré-temporada vale o XP; a partir da estreia, os pontos das rodadas.' },
   { icone: '👥', titulo: 'Ligas com a turma',
-    texto: 'Crie uma liga, mande o convite no WhatsApp e dispute com os amigos. Tem também o ranking da sua cidade.',
+    texto: 'A partir do nível 3 você cria sua liga, manda o convite no WhatsApp e disputa com os amigos. Entrar na liga de alguém é livre. Tem também o ranking da sua cidade.',
     dica: 'Ligas e escalação ficam no seu perfil, junto com as missões da semana (baú de +100 XP).' },
 ];
 

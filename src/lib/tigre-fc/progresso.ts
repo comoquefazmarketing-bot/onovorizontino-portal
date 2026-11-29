@@ -79,3 +79,16 @@ export function missoesDaSemana(num: number): Missao[] {
   const fora = num % CATALOGO.length;
   return CATALOGO.filter((_, i) => i !== fora);
 }
+
+// ── Requisito para criar liga ──────────────────────────────────────────────
+/** Nível mínimo para criar liga privada (entrar por convite é livre). Ajustável por TIGRE_FC_NIVEL_LIGA. */
+export const NIVEL_CRIAR_LIGA = 3;
+
+export function requisitoCriarLiga(xp: number, nivelMin = NIVEL_CRIAR_LIGA) {
+  const nv = nivelDe(xp);
+  const xpAlvo = xpDoNivel(nivelMin);
+  return {
+    nivelMin, nivelAtual: nv.nivel, patenteMin: patenteDe(nivelMin).nome, liberado: nv.nivel >= nivelMin,
+    xp, xpAlvo, xpFalta: Math.max(0, xpAlvo - xp), pct: Math.min(100, Math.round((xp / Math.max(1, xpAlvo)) * 100)),
+  };
+}

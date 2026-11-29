@@ -10,11 +10,13 @@ export type LigaResumo = {
   patrocinador: { nome: string; logo: string | null; link: string | null } | null;
 };
 
+type Requisito = { nivelMin: number; nivelAtual: number; patenteMin: string; liberado: boolean; xp: number; xpAlvo: number; xpFalta: number; pct: number };
+
 export const ESCUDOS = ['garra-ouro', 'garra-amarela', 'garra-listrada', 'garra-neon', 'garra-branca', 'garra-fogo'];
 
 export default function Ligas() {
   const router = useRouter();
-  const [d, setD] = useState<{ logado: boolean; minhas: LigaResumo[]; patrocinadas: LigaResumo[] } | null>(null);
+  const [d, setD] = useState<{ logado: boolean; minhas: LigaResumo[]; patrocinadas: LigaResumo[]; requisito?: Requisito | null } | null>(null);
   const [modo, setModo] = useState<'nada' | 'criar' | 'entrar'>('nada');
   const [nome, setNome] = useState('');
   const [escudo, setEscudo] = useState(ESCUDOS[0]);
@@ -62,12 +64,24 @@ export default function Ligas() {
         {d?.logado && (
           <>
             <div className="mt-8 grid grid-cols-2 gap-3">
-              <button type="button" onClick={() => { setModo(modo === 'criar' ? 'nada' : 'criar'); setMsg(null); }}
-                className={`rounded-2xl border p-5 text-left transition-colors ${modo === 'criar' ? 'border-yellow-500 bg-yellow-500/10' : 'border-white/10 bg-zinc-950 hover:border-yellow-500/50'}`}>
-                <span className="text-2xl" aria-hidden>➕</span>
-                <p className="mt-2 font-black uppercase italic">Criar liga</p>
-                <p className="text-xs text-zinc-400">Você ganha o código de convite.</p>
-              </button>
+              {d.requisito && !d.requisito.liberado ? (
+                <div className="rounded-2xl border border-white/10 bg-zinc-950 p-5 text-left">
+                  <span className="text-2xl" aria-hidden>🔒</span>
+                  <p className="mt-2 font-black uppercase italic">Criar liga</p>
+                  <p className="text-xs text-zinc-400">Libera no <b className="text-yellow-400">nível {d.requisito.nivelMin}</b>. Você está no {d.requisito.nivelAtual}.</p>
+                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
+                    <div className="h-full rounded-full bg-gradient-to-r from-yellow-600 to-yellow-300" style={{ width: `${d.requisito.pct}%` }} />
+                  </div>
+                  <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-zinc-500">Faltam {d.requisito.xpFalta} XP · <Link href="/tigre-fc/perfil" className="text-yellow-500">ver missões</Link></p>
+                </div>
+              ) : (
+                <button type="button" onClick={() => { setModo(modo === 'criar' ? 'nada' : 'criar'); setMsg(null); }}
+                  className={`rounded-2xl border p-5 text-left transition-colors ${modo === 'criar' ? 'border-yellow-500 bg-yellow-500/10' : 'border-white/10 bg-zinc-950 hover:border-yellow-500/50'}`}>
+                  <span className="text-2xl" aria-hidden>➕</span>
+                  <p className="mt-2 font-black uppercase italic">Criar liga</p>
+                  <p className="text-xs text-zinc-400">Você ganha o código de convite.</p>
+                </button>
+              )}
               <button type="button" onClick={() => { setModo(modo === 'entrar' ? 'nada' : 'entrar'); setMsg(null); }}
                 className={`rounded-2xl border p-5 text-left transition-colors ${modo === 'entrar' ? 'border-yellow-500 bg-yellow-500/10' : 'border-white/10 bg-zinc-950 hover:border-yellow-500/50'}`}>
                 <span className="text-2xl" aria-hidden>🔑</span>
