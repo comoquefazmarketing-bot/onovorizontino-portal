@@ -6,7 +6,10 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import EmblemaPatente from './EmblemaPatente';
 
-export type ItemRanking = { posicao: number; id: string; nome: string; avatar: string | null; xp: number; nivel: number; patente: string };
+export type ItemRanking = { posicao: number; id: string; nome: string; avatar: string | null; xp: number; nivel: number; patente: string; pontos?: number };
+/** O que o placar mostra: XP (pré-temporada) ou pontos das rodadas. */
+export type Unidade = 'XP' | 'pts';
+const valorDe = (p: ItemRanking, u: Unidade) => (u === 'pts' ? p.pontos ?? 0 : p.xp);
 type Eu = (Partial<ItemRanking> & { posicao: number | null; total: number }) | null;
 
 const corte = (c: number) => `polygon(${c}px 0,100% 0,100% calc(100% - ${c}px),calc(100% - ${c}px) 100%,0 100%,0 ${c}px)`;
@@ -39,7 +42,7 @@ function Foto({ src, nome, tamanho, borda }: { src: string | null; nome: string;
 const MEDALHA = ['#F5C400', '#d4d4d8', '#cd7f32'];
 
 /** Pódio: 2º · 1º · 3º em painéis inclinados, o campeão mais alto e brilhando. */
-export function PodioGame({ top, meuId, grande = false }: { top: ItemRanking[]; meuId?: string | null; grande?: boolean }) {
+export function PodioGame({ top, meuId, grande = false, unidade = 'XP' }: { top: ItemRanking[]; meuId?: string | null; grande?: boolean; unidade?: Unidade }) {
   const ordem = [top[1], top[0], top[2]];
   return (
     <ol className="grid grid-cols-3 items-end gap-2 sm:gap-3">
@@ -56,7 +59,7 @@ export function PodioGame({ top, meuId, grande = false }: { top: ItemRanking[]; 
             <span className="-mt-3 relative"><EmblemaPatente patente={p.patente} tamanho={campeao ? 34 : 28} /></span>
             <span className={`mt-1 w-full truncate px-1 font-black uppercase italic ${campeao ? 'text-sm sm:text-base' : 'text-xs sm:text-sm'} ${p.id === meuId ? 'text-yellow-400' : ''}`}>{p.nome}</span>
             <span className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Nv {p.nivel}</span>
-            <span className="mt-1 font-black italic tabular-nums" style={{ color: cor }}>{fmt(p.xp)} <span className="text-[10px] text-zinc-400">XP</span></span>
+            <span className="mt-1 font-black italic tabular-nums" style={{ color: cor }}>{fmt(valorDe(p, unidade))} <span className="text-[10px] text-zinc-400">{unidade}</span></span>
           </li>
         );
       })}
@@ -65,7 +68,7 @@ export function PodioGame({ top, meuId, grande = false }: { top: ItemRanking[]; 
 }
 
 /** Linha de classificação: posição grande, emblema, nome/patente, barra de nível e XP. */
-export function LinhaGame({ p, eu = false, extra }: { p: ItemRanking; eu?: boolean; extra?: React.ReactNode }) {
+export function LinhaGame({ p, eu = false, extra, unidade = 'XP' }: { p: ItemRanking; eu?: boolean; extra?: React.ReactNode; unidade?: Unidade }) {
   return (
     <li className={`relative flex items-center gap-3 px-3 py-2.5 ${eu ? 'bg-yellow-500/[.12]' : 'odd:bg-white/[.025]'}`}
       style={eu ? { boxShadow: 'inset 4px 0 0 #F5C400' } : undefined}>
@@ -78,7 +81,7 @@ export function LinhaGame({ p, eu = false, extra }: { p: ItemRanking; eu?: boole
         </span>
         <span className="block truncate text-[10px] font-bold uppercase tracking-widest text-zinc-500">{p.patente} · Nv {p.nivel}</span>
       </span>
-      <span className="shrink-0 text-right font-black italic tabular-nums text-yellow-400">{fmt(p.xp)}<span className="ml-1 text-[10px] text-zinc-500">XP</span></span>
+      <span className="shrink-0 text-right font-black italic tabular-nums text-yellow-400">{fmt(valorDe(p, unidade))}<span className="ml-1 text-[10px] text-zinc-500">{unidade}</span></span>
       {extra}
     </li>
   );

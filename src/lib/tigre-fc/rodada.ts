@@ -353,7 +353,7 @@ export async function rankingPontos(f: { competicao?: string; partidaId?: string
        ${conds.length ? `WHERE ${conds.join(' AND ')}` : ''}
        GROUP BY pe.usuario_id),
      r AS (
-       SELECT b.*, u.nome, u.apelido, u.avatar_url, u.cidade,
+       SELECT b.*, u.nome, u.apelido, u.avatar_url, u.cidade, u.xp_total,
               rank() OVER (ORDER BY b.pts DESC, b.exatos DESC, b.perfeitas DESC, b.rodadas DESC) AS pos
        FROM base b JOIN tfc_usuarios u ON u.id = b.usuario_id WHERE NOT u.banido ${condU})
      SELECT * FROM r WHERE pos <= ${p(lim)} OR usuario_id = ${p(f.me ?? null)}::uuid ORDER BY pos LIMIT ${p(lim + 1)}`,

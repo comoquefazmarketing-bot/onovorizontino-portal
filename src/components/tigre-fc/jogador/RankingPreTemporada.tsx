@@ -1,21 +1,40 @@
 'use client';
 // Página de ranking do Tigre FC com cara de game de console: HUD, abas, pódio em painéis,
 // classificação com emblemas de patente e a linha do próprio torcedor fixa no rodapé.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import BotaoGoogle from './BotaoGoogle';
 import BotaoDenunciar from './BotaoDenunciar';
 import EmblemaPatente from './EmblemaPatente';
 import RankingPontos from '@/components/tigre-fc/rodada/RankingPontos';
-import { PodioGame, LinhaGame, useRankingXp } from './PlacarTorcida';
-import { PATENTES } from '@/lib/tigre-fc/progresso';
+import { PodioGame, LinhaGame, useRankingXp, type ItemRanking } from './PlacarTorcida';
+import { PATENTES, nivelDe, patenteDe } from '@/lib/tigre-fc/progresso';
 
 const corte = (c: number) => `polygon(${c}px 0,100% 0,100% calc(100% - ${c}px),calc(100% - ${c}px) 100%,0 100%,0 ${c}px)`;
-const ABAS = [['xp', 'Pré-temporada'], ['geral', 'Geral'], ['rodada', 'Rodada'], ['cidade', 'Cidade']] as const;
+const ABAS_BASE = [['xp', 'Pré-temporada'], ['geral', 'Geral'], ['rodada', 'Rodada'], ['cidade', 'Cidade']] as const;
+type Aba = (typeof ABAS_BASE)[number][0] | 'teste';
+
+type LinhaPontos = { posicao: number; id: string; nome: string; avatar: string | null; pontos: number; xp?: number };
+/** Classificação da simulação com bots (só o admin recebe). */
+function useRankingTeste() {
+  const [lista, setLista] = useState<ItemRanking[]>([]);
+  useEffect(() => {
+    fetch('/api/tigre-fc/ranking?escopo=geral&competicao=simulacao', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : { ranking: [] }))
+      .then((d: { ranking?: LinhaPontos[] }) => setLista((d.ranking ?? []).map((l) => {
+        const nv = nivelDe(l.xp ?? 0).nivel;
+        return { posicao: l.posicao, id: l.id, nome: l.nome, avatar: l.avatar, xp: l.xp ?? 0, nivel: nv, patente: patenteDe(nv).nome, pontos: l.pontos };
+      })))
+      .catch(() => undefined);
+  }, []);
+  return lista;
+}
 
 export default function RankingPreTemporada() {
   const { lista, eu, logado } = useRankingXp();
-  const [aba, setAba] = useState<(typeof ABAS)[number][0]>('xp');
+  const [aba, setAba] = useState<Aba>('xp');
+  const teste = useRankingTeste();
+  const ABAS: (readonly [Aba, string])[] = teste.length ? [...ABAS_BASE, ['teste', 'Teste 🤖']] : [...ABAS_BASE];
   const meuId = eu?.id ?? null;
   const podio = (lista ?? []).slice(0, 3);
   const resto = (lista ?? []).slice(3);
@@ -50,7 +69,18 @@ export default function RankingPreTemporada() {
               style={{ clipPath: corte(6) }}>{rotulo}</button>
           ))}
         </div>
-        {aba !== 'xp' && <RankingPontos escopo={aba} />}
+        {aba !== 'xp' && aba !== 'teste' && <RankingPontos escopo={aba} />}
+        {aba === 'teste' && (
+          <div className="mt-6">
+            <p className="mb-4 text-center text-[11px] font-black uppercase tracking-widest text-purple-300">Simulação com bots · só o admin vê esta aba</p>
+            <PodioGame top={teste.slice(0, 3)} meuId={meuId} grande unidade="pts" />
+            {teste.length > 3 && (
+              <ol className="mt-2 overflow-hidden border border-white/10 bg-black/60" style={{ clipPath: corte(12) }}>
+                {teste.slice(3).map((p) => <LinhaGame key={p.id} p={p} eu={p.id === meuId} unidade="pts" />)}
+              </ol>
+            )}
+          </div>
+        )}
       </div>
 
       <div className={`mx-auto max-w-3xl px-4 ${aba === 'xp' ? '' : 'hidden'}`}>
