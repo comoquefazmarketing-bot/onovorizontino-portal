@@ -9,6 +9,8 @@ export default function Manifesto() {
       <img
         src="/jorjao.webp"
         alt="Jorjão"
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 w-full h-full object-cover object-center"
         style={{ opacity: 0.35 }}
       />

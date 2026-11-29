@@ -10,13 +10,13 @@ import { useEffect, useRef, useState } from 'react';
 
 const CHAVE = 'tfc27:partida-encontrada';
 const ESPERA_MS = 1200;      // tempo na home antes de "encontrar a partida"
-const TEMPO_ACEITE = 15;     // segundos no cronômetro
+const TEMPO_ACEITE = 30;     // segundos no cronômetro
 const SILENCIO_DIAS = 2;     // depois de recusar, não insiste por X dias
 
 const CARTAS = [
-  { tag: 'CARTA SECRETA', titulo: 'Auto-escalar', texto: 'O elenco 2027 entra em campo num toque', cor: '#F5C400' },
-  { tag: 'CARTA SONHO', titulo: 'Contrate quem quiser', texto: 'Crie o card do reforço dos seus sonhos', cor: '#a5b4fc' },
-  { tag: 'MERCADO', titulo: 'Vote no reforço', texto: 'O ranking da torcida vira notícia', cor: '#4ade80' },
+  { tag: 'O DESAFIO', titulo: 'Escale o time certo', texto: 'Acerte os 11 do Enderson na próxima rodada', cor: '#F5C400' },
+  { tag: 'PRÉ-TEMPORADA', titulo: 'Monte o elenco', texto: 'Escolha quem compõe o Tigre 2027', cor: '#4ade80' },
+  { tag: 'CARTA SONHO', titulo: 'Peça reforços', texto: 'Crie o card e vote no Mercado', cor: '#a5b4fc' },
 ];
 
 type Fase = 'oculto' | 'aberto' | 'fila';
@@ -91,7 +91,7 @@ export default function PartidaEncontrada() {
       className="fixed inset-0 z-[3000] flex items-center justify-center p-4"
       onClick={recusar}>
       {/* Fundo: escurecido + malha hexagonal + scanlines */}
-      <div className="pe-fundo absolute inset-0 bg-[#03070b]/85 backdrop-blur-md" />
+      <div className="pe-fundo absolute inset-0 bg-[#03070b]/60 backdrop-blur-[3px]" />
 
       <div onClick={(e) => e.stopPropagation()}
         className="pe-painel relative w-full max-w-[440px] text-center"
@@ -107,7 +107,7 @@ export default function PartidaEncontrada() {
             Partida encontrada
           </h2>
           <p className="mt-2 text-sm text-[#a09b8c]">
-            Pré-temporada da <b className="text-[#f0e6d2]">Série A</b>. Monte o time dos sonhos do FURIA Novorizontino.
+            <b className="text-[#f0e6d2]">Desafio Tigre FC:</b> acerte a escalação da próxima rodada. Na pré-temporada, escolha os jogadores que vão compor o time do FURIA Novorizontino na Série A.
           </p>
 
           {/* Aro circular com cronômetro (aceite estilo LoL/CS2) */}
@@ -140,9 +140,9 @@ export default function PartidaEncontrada() {
 
           {/* Ações */}
           <Link href="/tigre-fc#time-dos-sonhos" onClick={aceitar}
-            className="pe-aceitar mt-5 flex h-14 w-full items-center justify-center bg-gradient-to-b from-[#5bd66f] to-[#2e9e45] text-lg font-black uppercase tracking-[0.2em] text-[#04140a] shadow-[0_0_28px_rgba(74,222,128,.45)] transition-transform active:scale-[.98]"
+            className="pe-aceitar mt-5 flex h-14 w-full items-center justify-center bg-gradient-to-b from-[#5bd66f] to-[#2e9e45] text-base font-black uppercase tracking-[0.18em] text-[#04140a] shadow-[0_0_28px_rgba(74,222,128,.45)] transition-transform active:scale-[.98]"
             style={{ clipPath: 'polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)' }}>
-            Aceitar
+            Aceitar desafio
           </Link>
           <button type="button" onClick={recusar}
             className="mt-3 text-[11px] font-black uppercase tracking-[0.3em] text-[#5b5a56] hover:text-[#a09b8c]">

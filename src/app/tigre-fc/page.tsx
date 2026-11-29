@@ -54,8 +54,8 @@ export default function TigreFC2027Page() {
               O Tigre é Série A.<br /><span className="text-yellow-500">Monte o time dos sonhos.</span>
             </h1>
             <p className="text-zinc-300 text-lg max-w-2xl mt-6 leading-relaxed">
-              Enquanto a temporada não começa, a escalação é sua: escolha entre quem já está garantido para 2027,
-              crie os reforços que você quer ver no Jorjão e vote no Mercado da Torcida.
+              O desafio do Tigre FC é acertar a escalação da próxima rodada. Na pré-temporada, você escolhe os jogadores
+              que vão compor o time: quem já está garantido para 2027 e os reforços que quer ver no Jorjão.
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
               <a href="#time-dos-sonhos" className="bg-yellow-500 hover:bg-white text-black font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">⚡ Montar meu time</a>
