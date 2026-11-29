@@ -68,7 +68,7 @@ export default function MercadoTorcida() {
       <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[.03] backdrop-blur">
         <div className="px-6 pt-6 text-yellow-500 text-[10px] font-black uppercase tracking-[0.3em]">Quem o Tigre deve contratar?</div>
         <div className="flex min-h-[360px] flex-col">
-          <OlheiroSonho key={rodada} rotulo="Olheiro · Mercado da Torcida" textoConfirmar={enviando ? 'Enviando…' : '🗳️ Pedir esse reforço'}
+          <OlheiroSonho key={rodada} autoFocar={false} rotulo="Olheiro · Mercado da Torcida" textoConfirmar={enviando ? 'Enviando…' : '🗳️ Pedir esse reforço'}
             onConfirmar={(c) => votar({ nome: c.nome, posicao: c.posicao, clube: c.clube, foto: c.foto })} />
         </div>
         <div className="space-y-3 px-6 pb-6">

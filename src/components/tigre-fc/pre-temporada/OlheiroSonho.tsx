@@ -17,11 +17,13 @@ interface Props {
   onConfirmar: (c: Contratado) => void;
   textoConfirmar?: string;
   rotulo?: string;
+  /** Foca o campo ao abrir. Só na gaveta; no Mercado (inline) isso rolaria a página ao carregar. */
+  autoFocar?: boolean;
 }
 
 const POSICOES = Object.keys(POSICAO_LABEL) as Posicao[];
 
-export default function OlheiroSonho({ posicao, inicial, onConfirmar, textoConfirmar = '⚡ Levar para o campo', rotulo }: Props) {
+export default function OlheiroSonho({ posicao, inicial, onConfirmar, textoConfirmar = '⚡ Levar para o campo', rotulo, autoFocar = true }: Props) {
   const [posManual, setPosManual] = useState<Posicao>(posicao ?? 'ATA');
   const [q, setQ] = useState(inicial?.nome ?? '');
   const [buscando, setBuscando] = useState(false);
@@ -59,7 +61,7 @@ export default function OlheiroSonho({ posicao, inicial, onConfirmar, textoConfi
           <span className="text-[10px] font-bold text-zinc-500">{buscando ? 'Rastreando…' : resultados ? `${resultados.length} encontrados` : 'Digite 3 letras'}</span>
         </div>
         <div className="relative">
-          <input autoFocus value={q} onChange={(e) => { setQ(e.target.value); setManual(false); }} maxLength={40}
+          <input autoFocus={autoFocar} value={q} onChange={(e) => { setQ(e.target.value); setManual(false); }} maxLength={40}
             placeholder="Quem você quer no Tigre?"
             className="w-full rounded-xl border border-white/10 bg-black/60 py-4 pl-12 pr-4 text-lg font-bold text-white outline-none focus:border-indigo-400" />
           <span className={`olheiro-radar absolute left-3 top-1/2 h-7 w-7 -translate-y-1/2 rounded-full border border-indigo-300/60 ${buscando ? 'ativo' : ''}`} />
