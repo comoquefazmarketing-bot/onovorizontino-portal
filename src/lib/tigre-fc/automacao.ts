@@ -4,7 +4,6 @@
 import { sql, garantirSchema } from '@/lib/db';
 import { kv, kvPipeline, kvDisponivel } from '@/lib/kv';
 import { ELENCO_2027, FORMACOES } from '@/data/tigre-fc-2027';
-import { apiFutebolAtiva, chamadasHoje, TETO_DIARIO } from './api-futebol';
 import { fontesAtivas, type Fonte, type JogoFonte } from './fontes';
 import { listarPartidas, salvarResultado, processarPartida, travarPartidasIniciadas, type Partida } from './rodada';
 import { resolverBoato } from './boatos';
@@ -227,12 +226,12 @@ export async function statusAutomacao() {
   let teamId: string | null = null;
   if (kvDisponivel) {
     try {
-      const [l, tid] = (await kvPipeline([['LRANGE', 'tfc:auto:log', 0, 49], ['GET', 'tfc:auto:teamid']])) as [string[], string | null];
+      const [l, tid] = (await kvPipeline([['LRANGE', 'tfc:auto:log', 0, 49], ['GET', 'tfc:espn:teamid']])) as [string[], string | null];
       log = (l ?? []).map((x) => JSON.parse(x)); teamId = tid;
       const partidas = await sql(`SELECT id FROM tfc_partidas`);
       const sets = partidas.length ? ((await kvPipeline(partidas.map((p) => ['SMEMBERS', `tfc:auto:naomap:${p.id}`]))) as string[][]) : [];
       naoMapeados = Object.fromEntries(partidas.map((p, i) => [p.id!, sets[i] ?? []]).filter(([, v]) => (v as string[]).length));
     } catch { /* sem Redis */ }
   }
-  return { fontes: fontesAtivas().map((f) => f.nome), apiConfigurada: apiFutebolAtiva, chamadasHoje: await chamadasHoje(), teto: TETO_DIARIO, teamId: process.env.API_FOOTBALL_TEAM_ID ?? teamId, log, naoMapeados };
+  return { fontes: fontesAtivas().map((f) => f.nome), teamId: process.env.ESPN_TEAM_ID ?? teamId, log, naoMapeados };
 }

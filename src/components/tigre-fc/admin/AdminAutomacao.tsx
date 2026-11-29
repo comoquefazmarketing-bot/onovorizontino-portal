@@ -3,7 +3,7 @@
 // jogadores que a API trouxe com nome diferente do elenco (para cadastrar o apelido).
 import { useCallback, useEffect, useState } from 'react';
 
-type Status = { fontes: string[]; apiConfigurada: boolean; chamadasHoje: number; teto: number; teamId: string | null; log: { t: string; msg: string }[]; naoMapeados: Record<string, string[]> };
+type Status = { fontes: string[]; teamId: string | null; log: { t: string; msg: string }[]; naoMapeados: Record<string, string[]> };
 
 export default function AdminAutomacao({ avisar }: { avisar: (ok: boolean, t: string) => void }) {
   const [s, setS] = useState<Status | null>(null);
@@ -67,14 +67,10 @@ export default function AdminAutomacao({ avisar }: { avisar: (ok: boolean, t: st
       )}
       {s && (
         <>
-          <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
+          <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
             <li className="rounded-xl border border-white/10 p-3">Fontes: <b className={s.fontes.length ? 'text-green-400' : 'text-orange-400'}>{s.fontes.length ? s.fontes.map((f) => ({ espn: 'ESPN', sofascore: 'SofaScore', apifutebol: 'API-Football' } as Record<string, string>)[f] ?? f).join(' → ') : 'nenhuma'}</b></li>
-            <li className="rounded-xl border border-white/10 p-3">API hoje: <b>{s.chamadasHoje}/{s.teto}</b> chamadas</li>
-            <li className="rounded-xl border border-white/10 p-3">Novorizontino na API: <b>{s.teamId ?? '—'}</b></li>
+            <li className="rounded-xl border border-white/10 p-3">Novorizontino na ESPN: <b>{s.teamId ?? '—'}</b></li>
           </ul>
-          {!s.apiConfigurada && (
-            <p className="mt-3 text-xs text-zinc-400">Rodando só com o SofaScore. Se ele bloquear o servidor (aparece &quot;SofaScore 403&quot; nas ações), crie a chave grátis <code>API_FOOTBALL_KEY</code> na Vercel para ter reserva. Boatos só fecham sozinhos como &quot;veio&quot; com a API-Football.</p>
-          )}
           {Object.keys(s.naoMapeados).length > 0 && (
             <div className="mt-3 rounded-xl border border-orange-500/40 bg-orange-500/5 p-3 text-xs">
               <b className="text-orange-300">Nomes da API que não reconheci no elenco</b> (me passe quem é quem que eu cadastro o apelido):
