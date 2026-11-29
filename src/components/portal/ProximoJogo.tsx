@@ -85,7 +85,7 @@ function TigreFCCta() {
             </h2>
 
             <p className="mt-3 font-body text-sm leading-relaxed text-muted md:text-base">
-              Monte o time ideal, cravo o placar e suba no ranking da torcida.{' '}
+              Pré-temporada aberta: monte o time dos sonhos do Tigre para a Série A e vote nos reforços.{' '}
               <span className="text-ink/80">Cada rodada é uma nova chance de mostrar que você entende mais do Tigre.</span>
             </p>
 
@@ -97,11 +97,11 @@ function TigreFCCta() {
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-                <span className="font-body text-[11px] text-muted">Ranking semanal</span>
+                <span className="font-body text-[11px] text-muted">Time dos Sonhos</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-                <span className="font-body text-[11px] text-muted">Resultado por WhatsApp</span>
+                <span className="font-body text-[11px] text-muted">Mercado da Torcida</span>
               </div>
             </div>
           </div>
@@ -120,7 +120,7 @@ function TigreFCCta() {
               <span className="relative text-lg">⚡</span>
             </Link>
             <p className="mt-2 font-body text-[10px] text-muted text-center">
-              Login com Google em 5 seg
+              Grátis · sem cadastro
             </p>
           </div>
         </div>

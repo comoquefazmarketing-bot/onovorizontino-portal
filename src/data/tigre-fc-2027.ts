@@ -36,7 +36,7 @@ export const ELENCO_2027: Atleta2027[] = [
   { id: 'cesar',         nome: 'César',         posicao: 'GOL', numero: 31, foto: `${F}/cesar-augusto.webp`, status: 'contrato', contratoAte: '2027-12' },
   // Laterais
   { id: 'madson',        nome: 'Madson',        posicao: 'LAT', detalhe: 'Lateral-direito',                  status: 'renovado', contratoAte: '2027-12' },
-  { id: 'sander',        nome: 'Sander',        posicao: 'LAT', detalhe: 'Lateral-esquerdo', numero: 5, foto: `${F}/sander.jpg`, status: 'renovado', contratoAte: '2027-12' },
+  { id: 'sander',        nome: 'Sander',        posicao: 'LAT', detalhe: 'Lateral-esquerdo', numero: 5, foto: `${F}/sander.webp`, status: 'renovado', contratoAte: '2027-12' },
   // Zagueiros
   { id: 'patrick',       nome: 'Patrick',       posicao: 'ZAG', numero: 4,  foto: `${F}/patrick.webp`,       status: 'contrato', contratoAte: '2027-12' },
   { id: 'eduardo-brock', nome: 'Eduardo Brock', posicao: 'ZAG', numero: 14, foto: `${F}/eduardo-brock.webp`, status: 'contrato', contratoAte: '2027-12' },
@@ -71,32 +71,32 @@ export interface Slot { id: string; posicao: Posicao; x: number; y: number }
 
 export const FORMACOES: Record<string, Slot[]> = {
   '4-3-3': [
-    { id: 'gol', posicao: 'GOL', x: 50, y: 90 },
-    { id: 'ld',  posicao: 'LAT', x: 85, y: 70 }, { id: 'zd', posicao: 'ZAG', x: 62, y: 74 },
-    { id: 'ze',  posicao: 'ZAG', x: 38, y: 74 }, { id: 'le', posicao: 'LAT', x: 15, y: 70 },
+    { id: 'gol', posicao: 'GOL', x: 50, y: 96 },
+    { id: 'ld',  posicao: 'LAT', x: 90, y: 68 }, { id: 'zd', posicao: 'ZAG', x: 66, y: 76 },
+    { id: 'ze',  posicao: 'ZAG', x: 34, y: 76 }, { id: 'le', posicao: 'LAT', x: 10, y: 68 },
     { id: 'vol', posicao: 'VOL', x: 50, y: 55 }, { id: 'm1', posicao: 'MEI', x: 72, y: 45 },
     { id: 'm2',  posicao: 'MEI', x: 28, y: 45 },
     { id: 'pd',  posicao: 'ATA', x: 80, y: 20 }, { id: 'ca', posicao: 'ATA', x: 50, y: 13 },
     { id: 'pe',  posicao: 'ATA', x: 20, y: 20 },
   ],
   '4-2-3-1': [
-    { id: 'gol', posicao: 'GOL', x: 50, y: 90 },
-    { id: 'ld',  posicao: 'LAT', x: 85, y: 70 }, { id: 'zd', posicao: 'ZAG', x: 62, y: 74 },
-    { id: 'ze',  posicao: 'ZAG', x: 38, y: 74 }, { id: 'le', posicao: 'LAT', x: 15, y: 70 },
-    { id: 'v1',  posicao: 'VOL', x: 62, y: 56 }, { id: 'v2', posicao: 'VOL', x: 38, y: 56 },
+    { id: 'gol', posicao: 'GOL', x: 50, y: 96 },
+    { id: 'ld',  posicao: 'LAT', x: 90, y: 68 }, { id: 'zd', posicao: 'ZAG', x: 66, y: 76 },
+    { id: 'ze',  posicao: 'ZAG', x: 34, y: 76 }, { id: 'le', posicao: 'LAT', x: 10, y: 68 },
+    { id: 'v1',  posicao: 'VOL', x: 64, y: 60 }, { id: 'v2', posicao: 'VOL', x: 36, y: 60 },
     { id: 'md',  posicao: 'MEI', x: 80, y: 35 }, { id: 'mc', posicao: 'MEI', x: 50, y: 33 },
     { id: 'me',  posicao: 'MEI', x: 20, y: 35 }, { id: 'ca', posicao: 'ATA', x: 50, y: 13 },
   ],
   '4-4-2': [
-    { id: 'gol', posicao: 'GOL', x: 50, y: 90 },
-    { id: 'ld',  posicao: 'LAT', x: 85, y: 70 }, { id: 'zd', posicao: 'ZAG', x: 62, y: 74 },
-    { id: 'ze',  posicao: 'ZAG', x: 38, y: 74 }, { id: 'le', posicao: 'LAT', x: 15, y: 70 },
+    { id: 'gol', posicao: 'GOL', x: 50, y: 96 },
+    { id: 'ld',  posicao: 'LAT', x: 90, y: 68 }, { id: 'zd', posicao: 'ZAG', x: 66, y: 76 },
+    { id: 'ze',  posicao: 'ZAG', x: 34, y: 76 }, { id: 'le', posicao: 'LAT', x: 10, y: 68 },
     { id: 'v1',  posicao: 'VOL', x: 62, y: 52 }, { id: 'v2', posicao: 'VOL', x: 38, y: 52 },
     { id: 'md',  posicao: 'MEI', x: 85, y: 40 }, { id: 'me', posicao: 'MEI', x: 15, y: 40 },
     { id: 'a1',  posicao: 'ATA', x: 62, y: 16 }, { id: 'a2', posicao: 'ATA', x: 38, y: 16 },
   ],
   '3-5-2': [
-    { id: 'gol', posicao: 'GOL', x: 50, y: 90 },
+    { id: 'gol', posicao: 'GOL', x: 50, y: 96 },
     { id: 'z1',  posicao: 'ZAG', x: 72, y: 74 }, { id: 'z2', posicao: 'ZAG', x: 50, y: 77 },
     { id: 'z3',  posicao: 'ZAG', x: 28, y: 74 },
     { id: 'ld',  posicao: 'LAT', x: 88, y: 48 }, { id: 'le', posicao: 'LAT', x: 12, y: 48 },

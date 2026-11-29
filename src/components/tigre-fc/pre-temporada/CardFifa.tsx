@@ -10,7 +10,7 @@ export const RARIDADE: Record<Raridade, { borda: string; brilho: string; fundo: 
   ouro:  { borda: 'linear-gradient(140deg,#ffe58a,#c99a12 50%,#ffe58a)',              brilho: 'rgba(245,196,0,.45)', fundo: 'linear-gradient(165deg,rgba(45,34,0,.8),rgba(8,8,8,.9) 70%)',  texto: '#F5C400', selo: 'ATÉ 2028' },
   neon:  { borda: 'linear-gradient(140deg,#7CFFB2,#18c964 50%,#7CFFB2)',              brilho: 'rgba(74,222,128,.55)', fundo: 'linear-gradient(165deg,rgba(6,48,26,.8),rgba(6,8,8,.92) 70%)', texto: '#7CFFB2', selo: 'RENOVOU' },
   sonho: { borda: 'linear-gradient(140deg,#a5b4fc,#60a5fa 35%,#c084fc 70%,#a5b4fc)',   brilho: 'rgba(129,140,248,.6)', fundo: 'linear-gradient(165deg,rgba(30,27,75,.85),rgba(8,6,20,.92) 70%)', texto: '#C7D2FE', selo: 'SONHO' },
-  vazio: { borda: 'linear-gradient(140deg,rgba(245,196,0,.7),rgba(245,196,0,.2))',    brilho: 'rgba(245,196,0,.25)', fundo: '#F5C400', texto: '#000', selo: '' },
+  vazio: { borda: 'linear-gradient(140deg,#e8c55a,#8a6a14 50%,#e8c55a)',              brilho: 'rgba(212,175,55,.35)', fundo: '#000', texto: '#D4AF37', selo: '' },
 };
 
 export function raridadeDe(a: Atleta2027): Raridade {
@@ -28,13 +28,13 @@ interface Props {
   onClick?: () => void;
 }
 
-const DIM = { campo: { w: 62, h: 84, r: 10 }, menu: { w: 128, h: 176, r: 14 }, vitrine: { w: 150, h: 206, r: 16 } };
+const DIM = { campo: { w: 56, h: 76, r: 9 }, menu: { w: 128, h: 176, r: 14 }, vitrine: { w: 150, h: 206, r: 16 } };
 
 function iniciais(nome: string) {
   return nome.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
 }
 
-export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, selecionado, arrastando, vazioLabel = 'Reforço a anunciar', onClick }: Props) {
+export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, selecionado, arrastando, vazioLabel = 'A anunciar', onClick }: Props) {
   const d = DIM[tamanho];
   const mini = tamanho === 'campo';
   const rar: Raridade = atleta ? (capitao ? 'lenda' : raridadeDe(atleta)) : sonho ? 'sonho' : 'vazio';
@@ -49,7 +49,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
       className="card-fifa group"
       data-ativo={ativo ? 'true' : 'false'}
       style={{
-        width: d.w, height: d.h, borderRadius: d.r, padding: 2, flexShrink: 0, position: 'relative',
+        width: d.w, height: d.h, borderRadius: d.r, padding: rar === 'vazio' ? 1 : 2, flexShrink: 0, position: 'relative',
         background: R.borda, cursor: onClick ? 'pointer' : 'default', touchAction: 'none',
         boxShadow: ativo
           ? `0 0 0 1px rgba(255,255,255,.25), 0 0 ${mini ? 14 : 26}px ${R.brilho}, 0 ${mini ? 6 : 14}px ${mini ? 14 : 30}px rgba(0,0,0,.6)`
@@ -63,13 +63,13 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
       }}>
         {/* Arte do card vazio: Novorizontino + FURIA */}
         {rar === 'vazio' && (
-          <img src="/tigre-fc/card-vazio.png" alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+          <img src="/tigre-fc/card-vazio.webp" alt="" draggable={false} style={{ position: 'absolute', left: '12%', right: '12%', top: '6%', bottom: mini ? '18%' : '24%', width: '76%', height: mini ? '76%' : '70%', objectFit: 'contain' }} />
         )}
 
         {/* Foto ou iniciais */}
         {atleta?.foto ? (
           <img src={atleta.foto} alt="" draggable={false}
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', maskImage: 'linear-gradient(to bottom,#000 55%,transparent 92%)', WebkitMaskImage: 'linear-gradient(to bottom,#000 55%,transparent 92%)' }} />
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', maskImage: 'linear-gradient(to bottom,#000 55%,transparent 92%)', WebkitMaskImage: 'linear-gradient(to bottom,#000 55%,transparent 92%)' }} />
         ) : rar !== 'vazio' ? (
           <div style={{ position: 'absolute', top: '24%', left: 0, right: 0, textAlign: 'center', color: R.texto, fontSize: mini ? 20 : 46, fontWeight: 900, fontStyle: 'italic', textShadow: `0 0 18px ${R.brilho}` }}>
             {iniciais(nome)}
@@ -104,10 +104,10 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
         {/* Rodapé de vidro com o nome */}
         <div style={{
           position: 'absolute', left: 0, right: 0, bottom: 0, padding: mini ? '3px 2px' : '9px 6px 8px', textAlign: 'center',
-          background: rar === 'vazio' ? 'rgba(0,0,0,.82)' : 'linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.35))',
+          background: rar === 'vazio' ? '#000' : 'linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.35))',
           borderTop: `1px solid ${R.brilho}`, backdropFilter: 'blur(8px)',
         }}>
-          <div style={{ color: rar === 'vazio' ? '#F5C400' : '#fff', fontSize: mini ? 8 : 13, fontWeight: 900, textTransform: 'uppercase', lineHeight: 1.1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', letterSpacing: rar === 'vazio' ? 1 : 0 }}>
+          <div style={{ color: rar === 'vazio' ? '#D4AF37' : '#fff', fontSize: mini ? 9 : (rar === 'vazio' ? 10 : 13), fontWeight: 900, textTransform: 'uppercase', lineHeight: 1.1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', letterSpacing: rar === 'vazio' ? 1 : 0 }}>
             {rar === 'vazio' ? (mini ? '+' : vazioLabel) : nome}
           </div>
           {!mini && rar !== 'vazio' && (

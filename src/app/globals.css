@@ -191,3 +191,34 @@ html { scroll-padding-top: calc(var(--shell-top) + 12px); }
 .tfc-gaveta { animation: tfc-sobe .28s cubic-bezier(.2,.9,.3,1) both; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ── Home: popup "Partida encontrada" (CS2 / Hextech / Kings League) ───── */
+.pe-fundo {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at 50% 45%, rgba(200,155,60,.18), transparent 60%);
+  animation: pe-fade .25s ease both;
+}
+.pe-painel { animation: pe-entra .45s cubic-bezier(.2,.9,.25,1.2) both; filter: drop-shadow(0 0 40px rgba(200,155,60,.25)); }
+.pe-titulo { position: relative; }
+.pe-titulo::before, .pe-titulo::after {
+  content: attr(data-texto); position: absolute; inset: 0; pointer-events: none; opacity: .7;
+}
+.pe-titulo::before { color: #f5c400; transform: translate(-2px,0); clip-path: inset(0 0 60% 0); animation: pe-glitch 2.6s steps(1) infinite; }
+.pe-titulo::after  { color: #4ade80; transform: translate(2px,0);  clip-path: inset(55% 0 0 0); animation: pe-glitch 2.6s steps(1) infinite reverse; }
+.pe-carta { animation: pe-carta .5s cubic-bezier(.2,.9,.3,1.2) both; }
+.pe-aceitar { animation: pe-pulso 1.4s ease-in-out infinite; }
+.pe-logo { animation: pe-flutua 2.4s ease-in-out infinite; }
+.pe-radar { animation: pe-radar 1.8s ease-out infinite; }
+.pe-fila { animation: pe-fila .4s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes pe-fade { from { opacity: 0 } }
+@keyframes pe-entra { from { opacity: 0; transform: scale(.85) translateY(20px) } }
+@keyframes pe-glitch { 0%,92%,100% { opacity: 0 } 93%,97% { opacity: .75 } }
+@keyframes pe-carta { from { opacity: 0; transform: rotateY(80deg) translateY(10px) } }
+@keyframes pe-pulso { 50% { box-shadow: 0 0 44px rgba(74,222,128,.75); filter: brightness(1.08) } }
+@keyframes pe-flutua { 50% { transform: translateY(-4px) } }
+@keyframes pe-radar { from { transform: scale(1); opacity: .8 } to { transform: scale(1.7); opacity: 0 } }
+@keyframes pe-fila { from { opacity: 0; transform: translateX(40px) } }
+@media (prefers-reduced-motion: reduce) {
+  .pe-painel, .pe-carta, .pe-aceitar, .pe-logo, .pe-radar, .pe-fila, .pe-titulo::before, .pe-titulo::after { animation: none; }
+}

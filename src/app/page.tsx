@@ -8,6 +8,7 @@ import CTSection        from '@/components/sections/CTSection';
 import TigreFCShowcase  from '@/components/sections/TigreFCShowcase';
 import NovaEraFuria     from '@/components/sections/NovaEraFuria';
 import Footer        from '@/components/layout/Footer';
+import PartidaEncontrada from '@/components/home/PartidaEncontrada';
 
 /* ── Metadata estática da home ──────────────────────────────────────────── */
 export const metadata: Metadata = {
@@ -173,6 +174,7 @@ export default async function Home() {
         <CTSection />
         <Footer />
       </main>
+      <PartidaEncontrada />
     </>
   );
 }
