@@ -213,7 +213,7 @@ export default function TimeDosSonhos() {
             <img src="/img/tigre-fc-logo.png" alt="Tigre FC" className="h-12 w-12 object-contain" />
           </div>
 
-          <Campo3D slots={slots} capitao={estado.capitao} selecionado={slotAberto}
+          <Campo3D formacao={estado.formacao} slots={slots} capitao={estado.capitao} selecionado={slotAberto}
             onTocar={(id) => setSlotAberto(id)}
             onMover={(id, p) => setEstado((e) => ({ ...e, ajustes: { ...e.ajustes, [id]: p } }))}
             onTrocar={trocar} />

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import CardFifa from './CardFifa';
 import { SombrasHolofote, BrilhoHolofote, TorresHolofote } from './Holofotes';
 import { projetar, desprojetar } from '@/lib/tigre-fc/perspectiva';
-import type { Atleta2027, Posicao } from '@/data/tigre-fc-2027';
+import { FORMACOES, type Atleta2027, type Posicao } from '@/data/tigre-fc-2027';
 
 export interface SlotCampo {
   id: string;
@@ -24,12 +24,33 @@ interface Props {
   onTocar: (slotId: string) => void;
   onMover: (slotId: string, pos: { x: number; y: number }) => void;
   onTrocar: (a: string, b: string) => void;
+  /** Com a formação, cada setor ganha sua própria linha no gramado (ninguém fica escondido atrás de ninguém). */
+  formacao?: string;
 }
+
+/** Deslocamento vertical fixo por setor: espaça ataque, meio, volância, defesa e gol por igual. Arrastar continua 1:1. */
+const SETOR: Record<string, number> = { ATA: 0, MEI: 1, VOL: 2, LAT: 3, ZAG: 3, GOL: 4 };
+function deslocamentoPorSetor(formacao?: string): Record<string, number> {
+  const base = formacao ? FORMACOES[formacao] : undefined;
+  if (!base) return {};
+  const setores = [...new Set(base.map((s) => SETOR[s.posicao] ?? 2))].sort((a, b) => a - b);
+  const out: Record<string, number> = {};
+  for (const k of setores) {
+    const doSetor = base.filter((s) => (SETOR[s.posicao] ?? 2) === k);
+    const meio = doSetor.reduce((t, s) => t + s.y, 0) / doSetor.length;
+    const alvo = 8 + (setores.length > 1 ? setores.indexOf(k) / (setores.length - 1) : 0.5) * 86;
+    for (const s of doSetor) out[s.id] = alvo - meio;
+  }
+  return out;
+}
+const limitarY = (y: number) => Math.min(97, Math.max(3, y));
 
 const LIMIAR_TOQUE = 6;     // px: abaixo disso é toque, não arraste
 const RAIO_TROCA = 9;       // unidades de campo para trocar de lugar com outro card
 
-export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover, onTrocar }: Props) {
+export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover, onTrocar, formacao }: Props) {
+  const dy = deslocamentoPorSetor(formacao);
+  const yVis = (s: { id: string; y: number }) => limitarY(s.y + (dy[s.id] ?? 0));
   const ref = useRef<HTMLDivElement>(null);
   const arraste = useRef<{ id: string; x0: number; y0: number; moveu: boolean } | null>(null);
   const [vivo, setVivo] = useState<{ id: string; x: number; y: number } | null>(null);
@@ -52,7 +73,7 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
     let melhor: { id: string; d: number } | null = null;
     for (const s of slots) {
       if (s.id === id) continue;
-      const d = Math.hypot(s.x - x, (s.y - y) * 0.8);
+      const d = Math.hypot(s.x - x, (yVis(s) - y) * 0.8);
       if (d < RAIO_TROCA && (!melhor || d < melhor.d)) melhor = { id: s.id, d };
     }
     return melhor?.id ?? null;
@@ -75,7 +96,8 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
     if (!a.moveu) { setVivo(null); onTocar(a.id); return; }
     const p = emCampo(e.clientX, e.clientY);
     const alvo = alvoDeTroca(a.id, p.x, p.y);
-    if (alvo) onTrocar(a.id, alvo); else onMover(a.id, p);
+    // Guarda a posição "real" (sem o deslocamento do setor) para o arrastar seguir o dedo 1:1
+    if (alvo) onTrocar(a.id, alvo); else onMover(a.id, { x: p.x, y: limitarY(p.y - (dy[a.id] ?? 0)) });
     if (typeof navigator !== 'undefined' && 'vibrate' in navigator) navigator.vibrate?.(12);
     setVivo(null);
   }
@@ -99,7 +121,7 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
       {/* Jogadores */}
       {slots.map((s) => {
         const emArraste = vivo?.id === s.id;
-        const pos = emArraste ? vivo! : s;
+        const pos = emArraste ? vivo! : { x: s.x, y: yVis(s) };
         const q = projetar(pos.x, pos.y);
         const vazio = !s.atleta && !s.sonho;
         return (

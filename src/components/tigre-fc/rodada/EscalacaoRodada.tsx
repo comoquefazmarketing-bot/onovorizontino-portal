@@ -295,7 +295,7 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
               </div>
             )}
             <div className="rounded-2xl bg-[#050505] p-3">
-              <Campo3D slots={slots} capitao={est.capitao} selecionado={slotAberto}
+              <Campo3D formacao={est.formacao} slots={slots} capitao={est.capitao} selecionado={slotAberto}
                 onTocar={(id) => editavel && setSlotAberto(id)}
                 onMover={(id, p) => editavel && setAjustes((a) => ({ ...a, [id]: p }))}
                 onTrocar={(a, b) => editavel && trocar(a, b)} />
