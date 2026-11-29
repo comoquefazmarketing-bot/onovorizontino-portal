@@ -2,37 +2,15 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-
-const A = '/tigre-fc/atletas';
+import CarrosselCards from '@/components/tigre-fc/pre-temporada/CarrosselCards';
 
 const ESCALACAO_IMG = '/tigre-fc/novorizontino-furia.webp';
 const LOGO_TIGRE    = '/img/tigre-fc-logo.png';
 
-/* ── Elenco 2027: atletas com contrato até o fim de 2027 ou renovados ─────── */
-const PLAYERS = [
-  { name: 'JORDI',        short: 'JORDI',  pos: 'GOL', num: 93, ovr: 90, rar: 'toty'   as const, foto: `${A}/jordi.webp`         },
-  { name: 'LUÍS OYAMA',   short: 'OYAMA',  pos: 'VOL', num: 6,  ovr: 84, rar: 'gold'   as const, foto: `${A}/luis-oyama.webp`    },
-  { name: 'SANDER',       short: 'SANDER', pos: 'LAT', num: 5,  ovr: 82, rar: 'gold'   as const, foto: `${A}/sander.webp`         },
-  { name: 'RÔMULO',       short: 'RÔMULO', pos: 'MEI', num: 10, ovr: 85, rar: 'gold'   as const, foto: `${A}/romulo.webp`        },
-  { name: 'JUNINHO',      short: 'JNH',    pos: 'MEI', num: 50, ovr: 80, rar: 'purple' as const, foto: `${A}/juninho.webp`       },
-  { name: 'PATRICK',      short: 'PATRICK',pos: 'ZAG', num: 4,  ovr: 79, rar: 'purple' as const, foto: `${A}/patrick.webp`       },
-  { name: 'HÉLIO BORGES', short: 'HÉLIO',  pos: 'ATA', num: 41, ovr: 78, rar: 'purple' as const, foto: `${A}/helio-borges.webp`  },
-];
-
-const RAR = {
-  toty:   { bg: 'linear-gradient(160deg,#1f2f66 0%,#0b1430 55%,#04030d 100%)', scrim:'#04030d', txt:'#ffe6a3', accent:'#FFD66B', flare:'#FFC24B', grad:'frame-sc-toty'   },
-  gold:   { bg: 'linear-gradient(160deg,#fbe7a0 0%,#d6a52a 50%,#b07d12 100%)', scrim:'#b8841a', txt:'#3a2900', accent:'#7a5800', flare:'#fff3c4', grad:'frame-sc-gold'   },
-  purple: { bg: 'linear-gradient(160deg,#6a2fb0 0%,#3b1170 55%,#160427 100%)', scrim:'#160427', txt:'#ffffff', accent:'#E9B6FF', flare:'#C77DFF', grad:'frame-sc-purple' },
-};
-
-const FRAME = `M150 8 C110 8 70 14 40 26 C30 30 22 38 22 50 L22 360 C22 388 60 410 150 424 C240 410 278 388 278 360 L278 50 C278 38 270 30 260 26 C230 14 190 8 150 8 Z`;
-
 export default function TigreFCShowcase() {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible]   = useState(false);
-  const [active,  setActive]    = useState(0);
   const [count,   setCount]     = useState(0);
-  const [paused,  setPaused]    = useState(false);
 
   useEffect(() => {
     const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisible(true); }, { threshold: 0.1 });
@@ -46,17 +24,6 @@ export default function TigreFCShowcase() {
     const iv = setInterval(() => { n++; setCount(n); if (n >= 10) clearInterval(iv); }, 100);
     return () => clearInterval(iv);
   }, [visible]);
-
-  useEffect(() => {
-    if (paused) return;
-    const iv = setInterval(() => setActive(p => (p + 1) % PLAYERS.length), 3000);
-    return () => clearInterval(iv);
-  }, [paused]);
-
-  const p   = PLAYERS[active];
-  const r   = RAR[p.rar];
-  const prev = () => { setPaused(true); setActive(a => (a - 1 + PLAYERS.length) % PLAYERS.length); };
-  const next = () => { setPaused(true); setActive(a => (a + 1) % PLAYERS.length); };
 
   return (
     <section ref={ref} style={{ position:'relative', overflow:'hidden', background:'#030303' }}>
@@ -151,10 +118,10 @@ export default function TigreFCShowcase() {
           </div>
 
           {/* ── COLUNA DIREITA ───────────────────────────────────────────── */}
-          <div className="sc-direita" style={{ position:'relative', display:'flex', alignItems:'center', justifyContent:'center', gap:32, opacity:visible?1:0, animation:visible?'sc-up .8s ease .2s both':'none' }}>
+          <div className="sc-direita" style={{ position:'relative', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:20, minWidth:0, opacity:visible?1:0, animation:visible?'sc-up .8s ease .2s both':'none' }}>
 
             {/* Imagem da escalação */}
-            <div className="sc-escalacao" style={{ position:'relative', width:'55%', flexShrink:0 }}>
+            <div className="sc-escalacao" style={{ position:'relative', width:'62%', maxWidth:380, flexShrink:0 }}>
               <img
                 src={ESCALACAO_IMG}
                 alt="Escalação Tigre FC 4-2-3-1"
@@ -164,33 +131,9 @@ export default function TigreFCShowcase() {
               <div style={{ position:'absolute', bottom:-20, left:'10%', right:'10%', height:40, background:'radial-gradient(ellipse, rgba(74,222,128,.2), transparent 70%)', filter:'blur(10px)' }} />
             </div>
 
-            {/* Card FIFA + controles */}
-            <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:16, flex:1 }}>
-
-              {/* Card principal */}
-              <div key={active} style={{ animation:'sc-card-in .45s ease both', position:'relative' }}>
-                <FifaCard player={p} />
-              </div>
-
-              {/* Navegação */}
-              <div style={{ display:'flex', alignItems:'center', gap:12 }}>
-                <button onClick={prev} className="sc-nav" style={{ width:32, height:32, borderRadius:'50%', background:'rgba(255,255,255,.05)', border:'1px solid rgba(255,255,255,.1)', color:'#666', fontSize:14, fontWeight:900, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}>‹</button>
-
-                <div style={{ display:'flex', gap:6 }}>
-                  {PLAYERS.map((_,i) => (
-                    <button key={i} onClick={() => { setPaused(true); setActive(i); }} className="sc-dot-btn"
-                      style={{ width:i===active?20:7, height:7, borderRadius:4, background:i===active?'#F5C400':'#333', border:'none', cursor:'pointer', padding:0 }} />
-                  ))}
-                </div>
-
-                <button onClick={next} className="sc-nav" style={{ width:32, height:32, borderRadius:'50%', background:'rgba(255,255,255,.05)', border:'1px solid rgba(255,255,255,.1)', color:'#666', fontSize:14, fontWeight:900, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}>›</button>
-              </div>
-
-              {/* Nome + pos do jogador ativo */}
-              <div style={{ textAlign:'center' }}>
-                <div style={{ fontSize:14, fontWeight:900, color:'#fff', textTransform:'uppercase', letterSpacing:1 }}>{p.name}</div>
-                <div style={{ fontSize:10, color:'#555', fontWeight:700, letterSpacing:2, textTransform:'uppercase', marginTop:2 }}>{p.pos} · #{p.num}</div>
-              </div>
+            {/* Cards do elenco girando, como a vitrine de um game */}
+            <div style={{ width:'100%' }}>
+              <CarrosselCards />
             </div>
           </div>
         </div>
@@ -213,96 +156,13 @@ export default function TigreFCShowcase() {
         </div>
       </div>
 
-      {/* SVG DEFS globais */}
-      <svg style={{ position:'absolute', width:0, height:0 }} aria-hidden>
-        <defs>
-          <clipPath id="sc-futShape" clipPathUnits="objectBoundingBox">
-            <path d="M.5 .0186 C.3667 .0186 .2333 .0326 .1333 .0605 C.1 .0698 .0733 .0884 .0733 .1163 L.0733 .8372 C.0733 .9023 .2 .9535 .5 .986 C.8 .9535 .9267 .9023 .9267 .8372 L.9267 .1163 C.9267 .0884 .9 .0698 .8667 .0605 C.7667 .0326 .6333 .0186 .5 .0186 Z" />
-          </clipPath>
-          <linearGradient id="frame-sc-toty"   x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff4c2"/><stop offset=".5" stopColor="#d4ab2e"/><stop offset="1" stopColor="#9a7414"/></linearGradient>
-          <linearGradient id="frame-sc-gold"   x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff6cf"/><stop offset=".5" stopColor="#e7be4a"/><stop offset="1" stopColor="#a87d18"/></linearGradient>
-          <linearGradient id="frame-sc-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f3e8ff"/><stop offset=".5" stopColor="#b89bd6"/><stop offset="1" stopColor="#6c4f8c"/></linearGradient>
-        </defs>
-      </svg>
-
       <style>{`
         @media (max-width:768px) {
           .sc-hero-grid { grid-template-columns:1fr!important; }
           .sc-stats      { grid-template-columns:repeat(2,1fr)!important; row-gap:16px!important; }
-          .sc-direita    { flex-direction:column!important; gap:24px!important; }
           .sc-escalacao  { width:80%!important; max-width:340px; }
         }
       `}</style>
     </section>
-  );
-}
-
-/* ── Card FIFA UT completo ───────────────────────────────────────────────── */
-function FifaCard({ player }: { player: typeof PLAYERS[0] }) {
-  const r = RAR[player.rar];
-  return (
-    <div style={{ width:170, position:'relative' }}>
-      {/* Glow externo */}
-      <div style={{ position:'absolute', inset:-16, borderRadius:40, filter:'blur(24px)', background:`radial-gradient(50% 50% at 50% 40%,${r.flare}99,transparent 70%)`, animation:'sc-glow 3s ease infinite' }} />
-
-      <div style={{ position:'relative', width:'100%', aspectRatio:'300/430' }}>
-        {/* Interior recortado */}
-        <div style={{ position:'absolute', inset:0, overflow:'hidden', clipPath:'url(#sc-futShape)' }}>
-          <div style={{ position:'absolute', inset:0, background:r.bg }} />
-
-          {/* Flare */}
-          <div style={{ position:'absolute', inset:0, background:`conic-gradient(from 200deg at 62% 30%,transparent,${r.flare}66,transparent 30%,${r.flare}44,transparent 55%)`, mixBlendMode:'screen', opacity:.9 }} />
-          {[...Array(5)].map((_,i) => (
-            <div key={i} style={{ position:'absolute', left:'58%', top:'22%', width:3, height:140, transformOrigin:'top center', transform:`rotate(${-40+i*22}deg)`, background:`linear-gradient(${r.flare},transparent)`, opacity:.5, filter:'blur(1px)' }} />
-          ))}
-
-          {/* Foto jogador */}
-          <img
-            src={player.foto}
-            alt={player.name}
-            style={{ position:'absolute', left:'50%', transform:'translateX(-50%)', top:'3%', height:'68%', width:'82%', objectFit:'contain', objectPosition:'center top', maskImage:'linear-gradient(#000 78%,transparent)', WebkitMaskImage:'linear-gradient(#000 78%,transparent)', filter:'drop-shadow(0 8px 20px rgba(0,0,0,.7))' }}
-          />
-
-          {/* Scrim */}
-          <div style={{ position:'absolute', inset:0, background:`linear-gradient(transparent 44%,${r.scrim} 68%)` }} />
-
-          {/* Brilho holográfico */}
-          <div style={{ position:'absolute', inset:0, background:'linear-gradient(115deg,transparent 36%,rgba(255,255,255,.22) 48%,transparent 60%)', mixBlendMode:'overlay', animation:'sc-shine 5s ease-in-out infinite' }} />
-        </div>
-
-        {/* Moldura SVG */}
-        <svg viewBox="0 0 300 430" preserveAspectRatio="none" style={{ position:'absolute', inset:0, width:'100%', height:'100%', pointerEvents:'none' }}>
-          <path d={FRAME} fill="none" stroke={`url(#${r.grad})`} strokeWidth={5} vectorEffect="non-scaling-stroke" />
-          <path d={FRAME} fill="none" stroke={`url(#${r.grad})`} strokeWidth={1.5} vectorEffect="non-scaling-stroke" transform="translate(11 15.8) scale(.926)" />
-        </svg>
-
-        {/* Textos */}
-        <div style={{ position:'absolute', inset:0 }}>
-          {/* OVR + POS */}
-          <div style={{ position:'absolute', left:'11%', top:'10%' }}>
-            <div style={{ fontSize:34, fontWeight:900, fontStyle:'italic', color:r.txt, lineHeight:1, textShadow:'0 2px 8px rgba(0,0,0,.5)' }}>{player.ovr}</div>
-            <div style={{ fontSize:14, fontWeight:900, color:r.txt, letterSpacing:1, marginTop:2 }}>{player.pos}</div>
-            {/* Ícones playstyle */}
-            <div style={{ display:'flex', flexDirection:'column', gap:3, marginTop:8 }}>
-              {['⚡','➜','◎'].map((g,i) => (
-                <div key={i} style={{ width:18, height:22, display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, color:r.txt, clipPath:'polygon(50% 0,100% 28%,100% 72%,50% 100%,0 72%,0 28%)', background:i===2?r.accent:`${r.accent}33`, border:`1px solid ${r.accent}88` }}>{g}</div>
-              ))}
-            </div>
-          </div>
-
-          {/* Nome */}
-          <div style={{ position:'absolute', left:0, right:0, textAlign:'center', top:'62%' }}>
-            <div style={{ fontSize:18, fontWeight:900, textTransform:'uppercase', letterSpacing:1, color:r.txt, textShadow:'0 2px 8px rgba(0,0,0,.6)' }}>{player.short}</div>
-          </div>
-
-          {/* Bandeira + liga */}
-          <div style={{ position:'absolute', left:0, right:0, display:'flex', alignItems:'center', justifyContent:'center', gap:6, top:'73%' }}>
-            <span style={{ fontSize:12 }}>🇧🇷</span>
-            <span style={{ fontSize:7, fontWeight:900, color:r.txt, opacity:.7, letterSpacing:1 }}>SÉRIE B</span>
-            <span style={{ fontSize:12 }}>🐯</span>
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }
