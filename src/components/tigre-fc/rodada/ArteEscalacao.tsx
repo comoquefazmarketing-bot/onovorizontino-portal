@@ -107,9 +107,9 @@ const ArteEscalacao = forwardRef<HTMLDivElement, { d: DadosArteEscalacao }>(func
           return (
             <div key={s.id} style={{ position: 'absolute', left: `${q.left}%`, top: `${top}%`, transform: `translate(-50%,-55%) scale(${esc})`, transformOrigin: '50% 55%', zIndex: q.z }}>
               <div style={{ position: 'absolute', left: '50%', bottom: -8, width: 110, height: 18, transform: 'translateX(-50%)', borderRadius: '50%', background: 'rgba(0,0,0,.55)', filter: 'blur(4px)' }} />
-              <CardFifa tamanho="vitrine" atleta={s.atleta} capitao={d.capitao === s.id} selecionado={d.capitao === s.id || heroi} />
+              <CardFifa paraImagem tamanho="vitrine" atleta={s.atleta} capitao={d.capitao === s.id} selecionado={d.capitao === s.id || heroi} />
               {heroi && (
-                <div style={{ position: 'absolute', top: -14, left: -14, width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(140deg,#e0f2fe,#38bdf8)', color: '#04121c', border: '3px solid #04121c', boxShadow: '0 0 18px rgba(56,189,248,.9)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, fontWeight: 900 }}>★</div>
+                <div style={{ position: 'absolute', top: -22, left: '50%', marginLeft: -22, width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(140deg,#e0f2fe,#38bdf8)', color: '#04121c', border: '3px solid #04121c', boxShadow: '0 0 18px rgba(56,189,248,.9)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, fontWeight: 900 }}>★</div>
               )}
             </div>
           );
@@ -124,7 +124,7 @@ const ArteEscalacao = forwardRef<HTMLDivElement, { d: DadosArteEscalacao }>(func
             {d.banco.length ? d.banco.map((a) => (
               <div key={a.id} style={{ width: 120, height: 165, position: 'relative' }}>
                 <div style={{ position: 'absolute', left: 0, top: 0, transform: 'scale(0.8)', transformOrigin: '0 0' }}>
-                  <CardFifa tamanho="vitrine" atleta={a} />
+                  <CardFifa paraImagem tamanho="vitrine" atleta={a} />
                 </div>
               </div>
             )) : <div style={{ color: '#a09b8c', fontSize: 24, alignSelf: 'center' }}>Sem reservas</div>}

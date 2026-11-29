@@ -70,7 +70,7 @@ const PosterTime = forwardRef<HTMLDivElement, Props>(function PosterTime({ slots
           const esc = 0.72 + (q.escala - 0.7) * 0.9;
           return (
             <div key={s.id} style={{ position: 'absolute', left: `${q.left}%`, top: `${top}%`, transform: `translate(-50%,-55%) scale(${esc})`, transformOrigin: '50% 55%', zIndex: q.z }}>
-              <CardFifa tamanho="vitrine" atleta={s.atleta} sonho={s.sonho} capitao={capitao === s.id} selecionado={capitao === s.id} />
+              <CardFifa paraImagem tamanho="vitrine" atleta={s.atleta} sonho={s.sonho} capitao={capitao === s.id} selecionado={capitao === s.id} />
             </div>
           );
         })}
