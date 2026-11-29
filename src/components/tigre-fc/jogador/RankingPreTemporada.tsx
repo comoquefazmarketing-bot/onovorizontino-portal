@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Avatar from './Avatar';
 import BotaoGoogle from './BotaoGoogle';
+import BotaoDenunciar from './BotaoDenunciar';
 import RankingPontos from '@/components/tigre-fc/rodada/RankingPontos';
 import type { RespostaEu } from './tipos';
 
@@ -81,6 +82,7 @@ export default function RankingPreTemporada() {
                   <span className="text-[10px] uppercase tracking-widest text-zinc-500">Nv {p.nivel} · {p.patente}</span>
                 </span>
                 <span className="font-black text-yellow-500">{p.xp.toLocaleString('pt-BR')}</span>
+                <BotaoDenunciar id={p.id} nome={p.nome} meuId={meuId} />
               </li>
             ))}
           </ol>

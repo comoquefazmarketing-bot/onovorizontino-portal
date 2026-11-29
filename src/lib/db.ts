@@ -139,6 +139,16 @@ export function garantirSchema(): Promise<void> {
       { query: `ALTER TABLE tfc_escalacoes ADD COLUMN IF NOT EXISTS reservas text NOT NULL DEFAULT ''` },
       { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS local text` },
       { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS horario_confirmado boolean NOT NULL DEFAULT true` },
+      // ── Automação (API-Football) ──
+      { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS api_fixture_id integer` },
+      { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS auto_status text` },
+      { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS auto_em timestamptz` },
+      { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS auto_passadas integer NOT NULL DEFAULT 0` },
+      // ── Moderação pela torcida ──
+      { query: `CREATE TABLE IF NOT EXISTS tfc_denuncias (
+          denunciado uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          denunciante uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          criado_em timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (denunciado, denunciante))` },
       // ── Vem ou Não Vem? (boatos do mercado) ──
       { query: `CREATE TABLE IF NOT EXISTS tfc_boatos (
           id uuid PRIMARY KEY DEFAULT gen_random_uuid(), jogador text NOT NULL, posicao text NOT NULL, clube text NOT NULL,

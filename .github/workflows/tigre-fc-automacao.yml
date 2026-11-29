@@ -1,0 +1,15 @@
+# Agendador gratuito do GitHub: chama a automação do Tigre FC a cada 10 minutos
+# (horários, escalação oficial, scouts, pontos e boatos). A rota é idempotente e tem trava própria.
+name: Tigre FC · automação
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Chamar a automação
+        run: |
+          curl -fsS --max-time 90 -A "tigre-fc-agendador" "https://www.onovorizontino.com.br/api/tigre-fc/auto" || echo "falhou (tenta de novo em 10 min)"

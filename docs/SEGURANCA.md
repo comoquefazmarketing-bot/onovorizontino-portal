@@ -38,3 +38,9 @@ Segredos ficam **só** nas variáveis da Vercel.
 - CSP completa com `script-src` (exige mapear AdSense/YouTube/Analytics; fazer em modo report-only primeiro).
 - Fila de moderação de apelidos, fotos e ligas no admin.
 - Desligar de vez as rotas legadas do Supabase quando o backend antigo for abandonado.
+
+## Automação (29/11/2026)
+- `/api/tigre-fc/auto` é pública **de propósito** (o agendador do GitHub chama sem segredo): é idempotente,
+  tem trava global no Redis, intervalos mínimos por tarefa e limite por cliente. O pior que alguém consegue é
+  pedir para o robô checar mais cedo — e ele recusa.
+- Moderação pela torcida: denúncia só conta de quem tem nível 2+, uma por pessoa; 3 denúncias → foto padrão e sem apelido.

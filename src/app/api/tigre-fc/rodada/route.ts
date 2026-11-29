@@ -1,5 +1,6 @@
 // Rodada da vez: partida, minha escalação (GET) e salvar escalação (PUT, travada no início do jogo).
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
+import { rodarAutomacao } from '@/lib/tigre-fc/automacao';
 import { dentroDoLimite } from '@/lib/seguranca';
 import { lerSessao } from '@/lib/tigre-fc/sessao';
 import {
@@ -11,6 +12,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest) {
   if (!dbDisponivel) return NextResponse.json({ partida: null });
+  after(() => rodarAutomacao('trafego').catch(() => undefined));
   const s = lerSessao(req);
   try {
     const id = req.nextUrl.searchParams.get('partida');

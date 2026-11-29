@@ -10,6 +10,7 @@ import NovaEraFuria     from '@/components/sections/NovaEraFuria';
 import Footer        from '@/components/layout/Footer';
 import PartidaEncontrada from '@/components/home/PartidaEncontrada';
 import { jsonLdSeguro } from '@/lib/html-seguro';
+import ContagemJogo from '@/components/tigre-fc/ContagemJogo';
 
 /* ── Metadata estática da home ──────────────────────────────────────────── */
 export const metadata: Metadata = {
@@ -166,6 +167,7 @@ export default async function Home() {
 
 
       <main className="min-h-screen bg-bg">
+        <ContagemJogo />
         <ProximoJogo jogo={jogo} />
         <HomeHero />
         <NovaEraFuria />

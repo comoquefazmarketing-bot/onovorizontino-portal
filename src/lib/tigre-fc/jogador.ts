@@ -222,3 +222,20 @@ export async function excluirConta(usuarioId: string) {
   await sql(`DELETE FROM tfc_ligas l WHERE l.tipo = 'privada' AND NOT EXISTS (SELECT 1 FROM tfc_liga_membros m WHERE m.liga_id = l.id)`).catch(() => undefined);
   if (kvDisponivel) { try { await kvPipeline([['ZREM', K_RANK_XP, usuarioId], ['HDEL', K_PERFIS, usuarioId]]); } catch { /* ranking se reconstrói */ } }
 }
+
+/** Denúncia de perfil (foto/apelido). Só conta de quem tem nível 2+ (100 XP), 1 por denunciante. */
+export async function denunciarPerfil(denuncianteId: string, denunciadoId: string) {
+  await garantirSchema();
+  const [eu] = await sql(`SELECT xp_total FROM tfc_usuarios WHERE id = $1`, [denuncianteId]);
+  if (Number(eu?.xp_total ?? 0) < 100) return { ok: false as const, motivo: 'Denúncias valem a partir do nível 2.' };
+  await sql(`INSERT INTO tfc_denuncias (denunciado, denunciante) VALUES ($1, $2) ON CONFLICT DO NOTHING`, [denunciadoId, denuncianteId]);
+  const [c] = await sql(`SELECT count(*) AS n FROM tfc_denuncias WHERE denunciado = $1`, [denunciadoId]);
+  if (Number(c?.n ?? 0) < 3) return { ok: true as const, moderado: false };
+  // Ação automática: foto padrão + sem apelido; zera as denúncias (precisa de novas para agir de novo).
+  await sql(`UPDATE tfc_usuarios SET avatar_url = '/tigre-fc/avatares/garra-ouro.webp', avatar_personalizado = true, apelido = NULL WHERE id = $1`, [denunciadoId]);
+  await sql(`DELETE FROM tfc_avatares WHERE usuario_id = $1`, [denunciadoId]);
+  await sql(`DELETE FROM tfc_denuncias WHERE denunciado = $1`, [denunciadoId]);
+  const u = await buscarUsuario(denunciadoId);
+  if (u) await espelharRanking(u);
+  return { ok: true as const, moderado: true };
+}

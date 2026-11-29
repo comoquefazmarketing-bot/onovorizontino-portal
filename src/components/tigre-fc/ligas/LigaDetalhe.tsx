@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Avatar from '@/components/tigre-fc/jogador/Avatar';
 import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
+import BotaoDenunciar from '@/components/tigre-fc/jogador/BotaoDenunciar';
 import { ESCUDOS, type LigaResumo } from './Ligas';
 
 type Linha = { posicao: number; id: string; nome: string; avatar: string | null; pontos: number; rodadas: number; exatos: number; xp?: number };
@@ -103,6 +104,7 @@ export default function LigaDetalhe({ id, nova }: { id: string; nova?: boolean }
                 <span className="block truncate text-sm font-black">{r.nome}{r.id === liga.donoId ? ' 👑' : ''}</span>
                 <span className="text-[10px] uppercase tracking-widest text-zinc-500">{r.rodadas} rodadas · {r.exatos} placares cravados</span>
               </span>
+              <BotaoDenunciar id={r.id} nome={r.nome} meuId={d.eu} />
               <span className="text-right font-black text-yellow-500">{temPontos ? `${r.pontos} pts` : `${(r.xp ?? 0).toLocaleString('pt-BR')} XP`}</span>
               {d.souDono && r.id !== d.eu && liga.tipo === 'privada' && (
                 <button type="button" aria-label={`Remover ${r.nome}`} className="text-zinc-600 hover:text-red-400"

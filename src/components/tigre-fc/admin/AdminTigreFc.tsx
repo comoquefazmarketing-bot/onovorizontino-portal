@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ELENCO_2027, FORMACOES, PAULISTAO_2027, SERIE_A_2027, POSICAO_LABEL } from '@/data/tigre-fc-2027';
 import { COMPETICOES, nomeCompeticao, type Scout } from '@/lib/tigre-fc/pontuacao';
 import AdminBoatos from './AdminBoatos';
+import AdminAutomacao from './AdminAutomacao';
 import AdminEscudos from './AdminEscudos';
 
 type Partida = {
@@ -54,6 +55,8 @@ export default function AdminTigreFc() {
         <Link href="/tigre-fc" className="text-xs font-black uppercase tracking-widest text-yellow-500">← Voltar ao jogo</Link>
       </div>
       {msg && <p role="status" className={`mt-4 rounded-xl border p-3 text-sm ${msg.ok ? 'border-green-400/40 bg-green-500/10 text-green-200' : 'border-red-400/40 bg-red-500/10 text-red-200'}`}>{msg.t}</p>}
+
+      <AdminAutomacao avisar={avisar} />
 
       <NovaPartida onCriada={(id) => { avisar(true, 'Partida criada.'); recarregar(); setAberta(id); }} onErro={(t) => avisar(false, t)} />
 
