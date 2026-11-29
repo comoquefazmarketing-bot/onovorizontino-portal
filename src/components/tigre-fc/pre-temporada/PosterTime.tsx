@@ -20,7 +20,7 @@ const OURO = '#c89b3c';
 
 const PosterTime = forwardRef<HTMLDivElement, Props>(function PosterTime({ slots, capitao, nomeTime, formacao, tecnico }, ref) {
   const cap = slots.find((s) => s.id === capitao);
-  const nomeCap = cap?.atleta?.nome ?? cap?.sonho?.nome ?? '—';
+  const nomeCap = cap?.atleta?.nome ?? cap?.sonho?.nome ?? null;
   const sonhos = slots.filter((s) => s.sonho).length;
   const escalados = slots.filter((s) => s.atleta || s.sonho).length;
 
@@ -51,7 +51,7 @@ const PosterTime = forwardRef<HTMLDivElement, Props>(function PosterTime({ slots
             {nomeTime || 'Meu Time dos Sonhos'}
           </div>
           <div style={{ display: 'flex', gap: 10, marginTop: 14 }}>
-            {[`FORMAÇÃO ${formacao}`, `CAPITÃO ${nomeCap}`, sonhos ? `${sonhos} REFORÇO${sonhos > 1 ? 'S' : ''} DOS SONHOS` : `${escalados}/11 ESCALADOS`].map((t) => (
+            {[`FORMAÇÃO ${formacao}`, nomeCap ? `CAPITÃO ${nomeCap}` : 'SEM CAPITÃO', sonhos ? `${sonhos} REFORÇO${sonhos > 1 ? 'S' : ''} DOS SONHOS` : `${escalados}/11 ESCALADOS`].map((t) => (
               <span key={t} style={{ border: `1px solid ${OURO}`, background: 'rgba(10,20,28,.85)', color: '#f0e6d2', fontSize: 18, fontWeight: 900, letterSpacing: 2, padding: '8px 14px', clipPath: 'polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)', textTransform: 'uppercase' }}>{t}</span>
             ))}
           </div>

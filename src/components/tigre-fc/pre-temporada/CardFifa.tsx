@@ -14,6 +14,16 @@ export const RARIDADE: Record<Raridade, { borda: string; brilho: string; fundo: 
   vazio: { borda: 'linear-gradient(140deg,#e8c55a,#8a6a14 50%,#e8c55a)',              brilho: 'rgba(212,175,55,.35)', fundo: '#000', texto: '#D4AF37', selo: '' },
 };
 
+// Fundo claro atrás da foto: com mix-blend-mode multiply, o branco do estúdio vira a cor do card
+export const FUNDO_FOTO: Record<Raridade, string> = {
+  lenda: 'radial-gradient(circle at 50% 30%, #fff6c8 0%, #f5c400 55%, #b8860b 100%)',
+  ouro:  'radial-gradient(circle at 50% 30%, #fff1b8 0%, #e8b923 60%, #9a7414 100%)',
+  neon:  'radial-gradient(circle at 50% 30%, #d9ffe9 0%, #4ade80 60%, #15803d 100%)',
+  prata: 'radial-gradient(circle at 50% 30%, #ffffff 0%, #d4d4d8 55%, #71717a 100%)',
+  sonho: 'radial-gradient(circle at 50% 30%, #eef0ff 0%, #a5b4fc 55%, #7c3aed 100%)',
+  vazio: '#000',
+};
+
 export function raridadeDe(a: Atleta2027): Raridade {
   if (a.status === 'renovado') return 'neon';
   if (a.status === 'definir') return 'prata';
@@ -74,8 +84,14 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
 
         {/* Foto ou iniciais */}
         {(atleta?.foto || sonho?.foto) ? (
-          <img src={(atleta?.foto || sonho?.foto)!} alt="" draggable={false}
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', maskImage: 'linear-gradient(to bottom,#000 55%,transparent 92%)', WebkitMaskImage: 'linear-gradient(to bottom,#000 55%,transparent 92%)' }} />
+          <div style={{ position: 'absolute', inset: 0, background: FUNDO_FOTO[rar] }}>
+            {/* textura de linhas diagonais, como nos cards de game */}
+            <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(135deg, rgba(255,255,255,.18) 0 2px, transparent 2px 9px)', opacity: .5 }} />
+            <img src={(atleta?.foto || sonho?.foto)!} alt="" draggable={false}
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', mixBlendMode: 'multiply', maskImage: 'linear-gradient(to bottom,#000 62%,transparent 96%)', WebkitMaskImage: 'linear-gradient(to bottom,#000 62%,transparent 96%)' }} />
+            {/* escurece a base para o nome ler bem */}
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 45%, rgba(0,0,0,.55) 100%)' }} />
+          </div>
         ) : rar !== 'vazio' ? (
           <div style={{ position: 'absolute', top: '24%', left: 0, right: 0, textAlign: 'center', color: R.texto, fontSize: mini ? 20 : 46, fontWeight: 900, fontStyle: 'italic', textShadow: `0 0 18px ${R.brilho}` }}>
             {iniciais(nome)}
@@ -89,9 +105,9 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
         {rar !== 'vazio' && (
           <div style={{ position: 'absolute', top: mini ? 3 : 8, left: mini ? 4 : 9, lineHeight: 1, textAlign: 'left' }}>
             {!mini && atleta?.numero != null && (
-              <div style={{ color: R.texto, fontSize: 24, fontWeight: 900, fontStyle: 'italic', textShadow: '0 2px 8px #000' }}>{atleta.numero}</div>
+              <div style={{ color: '#0a0a0a', fontSize: 26, fontWeight: 900, fontStyle: 'italic', textShadow: '0 1px 0 rgba(255,255,255,.5)' }}>{atleta.numero}</div>
             )}
-            <div style={{ color: R.texto, fontSize: mini ? 8 : 10, fontWeight: 900, letterSpacing: 1, textShadow: '0 1px 4px #000' }}>{pos}</div>
+            <div style={{ color: (atleta?.foto || sonho?.foto) ? '#0a0a0a' : R.texto, fontSize: mini ? 8 : 10, fontWeight: 900, letterSpacing: 1 }}>{pos}</div>
           </div>
         )}
 
