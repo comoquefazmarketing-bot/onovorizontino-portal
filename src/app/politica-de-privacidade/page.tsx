@@ -5,12 +5,12 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Política de Privacidade | Portal O Novorizontino',
   description:
-    'Política de Privacidade do Portal O Novorizontino: como tratamos cookies, dados e publicidade (Google AdSense), em conformidade com a LGPD.',
+    'Política de Privacidade do Portal O Novorizontino e do jogo Tigre FC: como tratamos cookies, dados da conta, do jogo, do atendimento e publicidade, em conformidade com a LGPD.',
   alternates: { canonical: 'https://www.onovorizontino.com.br/politica-de-privacidade' },
   robots: { index: true, follow: true },
 };
 
-const ATUALIZADO_EM = '25 de maio de 2026';
+const ATUALIZADO_EM = '29 de novembro de 2026';
 
 export default function PoliticaPrivacidadePage() {
   return (
@@ -66,17 +66,53 @@ export default function PoliticaPrivacidadePage() {
           <p>
             <strong className="text-white">De forma voluntária</strong>, quando você nos envia uma mensagem ou entra em contato — por exemplo, seu nome e e-mail. Não exigimos cadastro para a leitura do conteúdo editorial.
           </p>
+          <p>
+            <strong className="text-white">Ao jogar o Tigre FC</strong>, conforme descrito nas seções 3 a 5 abaixo.
+          </p>
+        </Secao>
+
+        <Secao titulo="3. Tigre FC: conta e dados do jogo">
+          <p>
+            Para jogar o Tigre FC você entra com sua <strong className="text-white">conta Google</strong>. Recebemos do Google apenas seu <strong className="text-white">nome, e-mail, foto de perfil</strong> e um identificador da conta. Não recebemos nem armazenamos sua senha.
+          </p>
+          <p>
+            Durante o jogo guardamos: apelido, foto e cidade que você escolher; escalações, palpites, pontos, XP, nível, patente, troféus e posição nos rankings; ligas e duelos dos quais participa; respostas nos mini-jogos; e registros técnicos de acesso (data e hora), usados para segurança e para evitar fraudes, como contas múltiplas.
+          </p>
+          <p>
+            <strong className="text-white">O que é público:</strong> seu apelido (ou primeiro nome e inicial do sobrenome, se não tiver apelido), foto, cidade, nível, patente, troféus, pontos e posição nos rankings podem ser vistos por outros jogadores. <strong className="text-white">Seu e-mail nunca é exibido.</strong>
+          </p>
+          <p>
+            <strong className="text-white">Excluir a conta:</strong> você pode apagar sua conta e os dados do jogo a qualquer momento em <em>Tigre FC → Perfil → Excluir minha conta e meus dados</em>. A exclusão é definitiva.
+          </p>
+        </Secao>
+
+        <Secao titulo="4. Atendimento pela Duda e uso de inteligência artificial">
+          <p>
+            No <em>Fale com a gente</em> do Tigre FC, as mensagens são respondidas automaticamente pela <strong className="text-white">Duda, uma assistente virtual com inteligência artificial</strong>. Para responder, ela usa as regras oficiais do jogo e os seus dados do jogo (por exemplo, apelido, nível e os pontos da sua última rodada).
+          </p>
+          <p>
+            A mensagem e esses dados do jogo podem ser processados pelo <strong className="text-white">Google Gemini</strong>, serviço de IA de terceiros. <strong className="text-white">Seu e-mail não é enviado</strong> ao serviço de IA. Assuntos de parceria, imprensa ou questões jurídicas não passam pela IA e são encaminhados diretamente à equipe. As mensagens ficam guardadas para que a equipe possa acompanhar o atendimento e melhorar o jogo.
+          </p>
+          <p>
+            As respostas automáticas são informativas e podem conter erros. Elas não alteram pontos, contas ou rankings. <strong className="text-white">Não envie senhas, documentos nem dados pessoais sensíveis</strong> pelo atendimento.
+          </p>
+        </Secao>
+
+        <Secao titulo="5. Notificações no celular">
+          <p>
+            Se você ativar as notificações, guardamos o endereço técnico de notificação do seu navegador para avisar sobre a rodada, o ranking e os duelos. As notificações não carregam o conteúdo da mensagem: o aparelho busca o aviso no portal ao recebê-la. Você pode desativar a qualquer momento nas configurações do navegador ou do celular.
+          </p>
         </Secao>
 
         {/* 3 */}
-        <Secao titulo="3. Cookies e tecnologias de rastreamento">
+        <Secao titulo="6. Cookies e tecnologias de rastreamento">
           <p>
             Cookies são pequenos arquivos armazenados no seu navegador. Utilizamos cookies <strong className="text-white">essenciais</strong> (necessários ao funcionamento do site), <strong className="text-white">de medição</strong> (para entender como o site é usado) e <strong className="text-white">de publicidade</strong> (para exibir anúncios). Você pode gerenciar ou bloquear cookies nas configurações do seu navegador, ciente de que isso pode afetar partes da experiência.
           </p>
         </Secao>
 
         {/* 4 — AdSense (cláusula obrigatória) */}
-        <Secao titulo="4. Publicidade e Google AdSense">
+        <Secao titulo="7. Publicidade e Google AdSense">
           <p>
             Este site utiliza o <strong className="text-white">Google AdSense</strong>, serviço de publicidade fornecido pela Google, para exibir anúncios e sustentar o jornalismo independente.
           </p>
@@ -108,71 +144,83 @@ export default function PoliticaPrivacidadePage() {
         </Secao>
 
         {/* 5 */}
-        <Secao titulo="5. Medição de audiência">
+        <Secao titulo="8. Medição de audiência">
           <p>
             Podemos utilizar ferramentas de análise (como o Google Analytics) para medir audiência e melhorar o conteúdo. Esses serviços coletam dados de navegação de forma agregada e pseudonimizada, por meio de cookies próprios. As informações ajudam a entender quais conteúdos são mais relevantes para os leitores.
           </p>
         </Secao>
 
         {/* 6 */}
-        <Secao titulo="6. Finalidades e base legal (LGPD)">
+        <Secao titulo="9. Finalidades e base legal (LGPD)">
           <p>Tratamos seus dados para as seguintes finalidades:</p>
           <p>
-            Operar e proteger o site; medir e melhorar a experiência e o conteúdo; exibir publicidade que sustenta o veículo; e responder a contatos. As bases legais aplicáveis são o <strong className="text-white">consentimento</strong> (para cookies não essenciais e publicidade personalizada), o <strong className="text-white">legítimo interesse</strong> (para segurança e medição) e o <strong className="text-white">cumprimento de obrigação legal</strong>, quando aplicável.
+            Operar e proteger o site; medir e melhorar a experiência e o conteúdo; exibir publicidade que sustenta o veículo; responder a contatos; e oferecer o Tigre FC (conta, rankings, notificações e atendimento). As bases legais aplicáveis são a <strong className="text-white">execução do serviço</strong> que você solicitou ao criar a conta do Tigre FC, o <strong className="text-white">consentimento</strong> (para cookies não essenciais, publicidade personalizada e notificações), o <strong className="text-white">legítimo interesse</strong> (para segurança, prevenção a fraudes, medição e melhoria do atendimento) e o <strong className="text-white">cumprimento de obrigação legal</strong>, quando aplicável.
           </p>
         </Secao>
 
         {/* 7 */}
-        <Secao titulo="7. Compartilhamento de dados">
+        <Secao titulo="10. Compartilhamento de dados">
           <p>
-            Não vendemos seus dados pessoais. Podemos compartilhar dados de navegação com fornecedores que viabilizam o funcionamento do site, como Google (AdSense e Analytics) e provedores de hospedagem, sempre limitados às finalidades descritas nesta Política. Esses parceiros tratam os dados conforme suas próprias políticas de privacidade.
+            Não vendemos seus dados pessoais. Compartilhamos dados apenas com fornecedores que viabilizam o funcionamento do portal e do jogo, sempre limitados às finalidades desta Política: <strong className="text-white">Vercel</strong> (hospedagem), <strong className="text-white">Neon</strong> (banco de dados), <strong className="text-white">Upstash</strong> (cache e rankings), <strong className="text-white">Supabase</strong> (conteúdo do portal) e <strong className="text-white">Google</strong> (login, AdSense, Analytics e o serviço de IA Gemini). Esses fornecedores tratam os dados conforme seus próprios termos e políticas de privacidade.
+          </p>
+          <p>
+            Alguns desses fornecedores mantêm servidores fora do Brasil. Nesses casos, a transferência internacional ocorre para viabilizar o serviço que você utiliza, com fornecedores que adotam padrões de segurança reconhecidos, nos termos do art. 33 da LGPD.
+          </p>
+          <p>
+            Em ligas patrocinadas ou ações com parceiros comerciais, <strong className="text-white">não repassamos seus dados pessoais ao patrocinador</strong> sem o seu consentimento específico; eventualmente compartilhamos apenas números agregados, sem identificar ninguém.
           </p>
         </Secao>
 
         {/* 8 */}
-        <Secao titulo="8. Seus direitos">
+        <Secao titulo="11. Seus direitos">
           <p>
             Nos termos da LGPD, você pode, a qualquer momento, solicitar: confirmação da existência de tratamento; acesso aos seus dados; correção de dados incompletos ou desatualizados; anonimização, bloqueio ou eliminação de dados desnecessários; portabilidade; informação sobre compartilhamento; e revogação do consentimento. Para exercer esses direitos, entre em contato pelo e-mail informado ao final desta Política.
           </p>
         </Secao>
 
         {/* 9 */}
-        <Secao titulo="9. Gerenciamento de cookies">
+        <Secao titulo="12. Gerenciamento de cookies">
           <p>
             Você controla os cookies pelo seu navegador, podendo aceitá-los, recusá-los ou apagá-los. A recusa de cookies de publicidade não impede a exibição de anúncios, mas estes deixarão de ser personalizados. Instruções específicas estão disponíveis na central de ajuda do navegador que você utiliza.
           </p>
         </Secao>
 
         {/* 10 */}
-        <Secao titulo="10. Segurança">
+        <Secao titulo="13. Por quanto tempo guardamos os dados">
+          <p>
+            Os dados da conta e do jogo ficam guardados enquanto a conta existir e são apagados quando você a exclui. Mensagens do atendimento e registros técnicos de segurança podem ser mantidos por até 12 meses, ou pelo prazo exigido por lei (por exemplo, registros de acesso previstos no Marco Civil da Internet).
+          </p>
+        </Secao>
+
+        <Secao titulo="14. Segurança">
           <p>
             Adotamos medidas técnicas e organizacionais razoáveis para proteger os dados contra acesso não autorizado, perda ou uso indevido. Nenhum método de transmissão pela internet é 100% seguro, mas trabalhamos para preservar a integridade das informações.
           </p>
         </Secao>
 
         {/* 11 */}
-        <Secao titulo="11. Menores de idade">
+        <Secao titulo="15. Menores de idade">
           <p>
-            O conteúdo deste site não é direcionado a crianças menores de 13 anos e não coletamos intencionalmente dados pessoais desse público. Caso identifiquemos tal coleta, os dados serão eliminados.
+            O conteúdo deste site e o Tigre FC não são direcionados a crianças menores de 13 anos, e não coletamos intencionalmente dados pessoais desse público. Adolescentes devem jogar com o conhecimento de seus pais ou responsáveis. Caso identifiquemos dados de crianças, eles serão eliminados; responsáveis podem pedir a exclusão pelo contato abaixo.
           </p>
         </Secao>
 
         {/* 12 */}
-        <Secao titulo="12. Links para sites de terceiros">
+        <Secao titulo="16. Links para sites de terceiros">
           <p>
             Nosso conteúdo pode conter links para sites externos. Não nos responsabilizamos pelas práticas de privacidade desses sites e recomendamos a leitura das respectivas políticas.
           </p>
         </Secao>
 
         {/* 13 */}
-        <Secao titulo="13. Alterações nesta Política">
+        <Secao titulo="17. Alterações nesta Política">
           <p>
             Esta Política pode ser atualizada periodicamente. A data da última revisão está indicada no topo desta página. Recomendamos a consulta regular para acompanhar eventuais mudanças.
           </p>
         </Secao>
 
         {/* 14 */}
-        <Secao titulo="14. Contato">
+        <Secao titulo="18. Contato">
           <p>
             Para dúvidas, solicitações relativas a dados pessoais ou exercício de direitos previstos na LGPD, fale conosco:
           </p>

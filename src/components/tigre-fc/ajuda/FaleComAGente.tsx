@@ -145,7 +145,7 @@ export default function FaleComAGente() {
                 className="shrink-0 rounded-lg bg-yellow-500 px-5 py-3 text-xs font-black uppercase tracking-widest text-black disabled:opacity-40">{enviando ? '…' : 'Enviar'}</button>
             </form>
             {erro && <p role="alert" className="mt-2 text-sm text-red-300">{erro}</p>}
-            <p className="mt-3 text-[11px] text-zinc-500">A Duda é uma assistente virtual com IA e responde com base nas regras oficiais e nos seus dados do jogo. As mensagens podem ser processadas por um serviço de IA de terceiros (Google Gemini). Assuntos que precisam de uma pessoa são encaminhados à equipe. Não envie senhas, documentos nem dados pessoais.</p>
+            <p className="mt-3 text-[11px] text-zinc-500">A Duda é uma assistente virtual com IA e responde com base nas regras oficiais e nos seus dados do jogo. As mensagens podem ser processadas por um serviço de IA de terceiros (Google Gemini). Assuntos que precisam de uma pessoa são encaminhados à equipe. Não envie senhas, documentos nem dados pessoais. Veja a <Link href="/politica-de-privacidade" className="underline hover:text-yellow-500">Política de Privacidade</Link> e os <Link href="/termos-de-uso" className="underline hover:text-yellow-500">Termos de Uso</Link>.</p>
           </>
         )}
       </div>

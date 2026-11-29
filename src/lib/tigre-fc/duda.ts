@@ -283,6 +283,23 @@ export async function montarResumo() {
   return { texto, curto };
 }
 
+// ── Faxina ────────────────────────────────────────────────────────────────
+/** Remove a simulação de teste (uma única vez) e aplica os prazos de guarda da Política de Privacidade (1×/dia). */
+async function faxina() {
+  if (kvDisponivel && !(await kv(['GET', 'tfc:faxina:simulacao-v1']).catch(() => '1'))) {
+    const { apagarSimulacao } = await import('./simulacao');
+    const r = await apagarSimulacao();
+    await kv(['SET', 'tfc:faxina:simulacao-v1', new Date().toISOString()]);
+    await registrar(`Duda apagou a simulação de teste: ${r.partidas} partida(s) e ${r.bots} bot(s).`);
+  }
+  if (await aCada('duda-faxina', 24 * 3600)) {
+    // Atendimento: 12 meses · alertas resolvidos: 90 dias · avisos do sino: 180 dias
+    await sql(`DELETE FROM tfc_suporte WHERE criado_em < now() - interval '12 months'`);
+    await sql(`DELETE FROM tfc_alertas WHERE resolvido_em < now() - interval '90 days'`);
+    await sql(`DELETE FROM tfc_avisos WHERE criado_em < now() - interval '180 days'`);
+  }
+}
+
 // ── Orquestração ──────────────────────────────────────────────────────────
 export async function rodarDuda(o: { forcar?: boolean } = {}) {
   if (!o.forcar && !(await aCada('duda', 4 * 60))) return null;
@@ -293,6 +310,8 @@ export async function rodarDuda(o: { forcar?: boolean } = {}) {
   const { alertas, correcoes } = await vigiar(agora);
   const sinc = await sincronizarAlertas(alertas);
   await boletins(await partidasDaVigia(), agora).catch((e) => registrar(`Duda boletins: ${(e as Error).message}`));
+
+  await faxina().catch((e) => registrar(`Duda faxina: ${(e as Error).message}`));
 
   const horaSP = Number(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false }));
   if (horaSP >= 9 && (await aCada(`duda-resumo:${diaSP()}`, 26 * 3600))) {

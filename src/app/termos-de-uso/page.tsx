@@ -3,10 +3,10 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Termos de Uso | Portal O Novorizontino',
-  description: 'Termos de Uso do Portal O Novorizontino. Conheça as regras e condições para utilização do portal e do jogo TigreFC.',
+  description: 'Termos de Uso do Portal O Novorizontino. Conheça as regras e condições para utilização do portal e do jogo Tigre FC.',
   openGraph: {
     title: 'Termos de Uso | Portal O Novorizontino',
-    description: 'Regras e condições para utilização do portal e do jogo TigreFC.',
+    description: 'Regras e condições para utilização do portal e do jogo Tigre FC.',
     url: 'https://www.onovorizontino.com.br/termos-de-uso',
     type: 'website',
   },
@@ -39,8 +39,8 @@ Nossos serviços incluem: cobertura jornalística esportiva, análises táticas,
 • Reproduzir, copiar ou redistribuir conteúdo do portal sem autorização e sem mencionar a fonte.
 • Usar robôs, scrapers ou qualquer tecnologia automatizada para coletar dados do portal sem autorização prévia por escrito.
 • Tentar comprometer a segurança, integridade ou disponibilidade do portal.
-• Publicar conteúdo difamatório, ofensivo, discriminatório ou ilegal nos comentários ou no chat do TigreFC.
-• Criar múltiplas contas no TigreFC para manipular rankings.`,
+• Publicar conteúdo difamatório, ofensivo, discriminatório ou ilegal nos comentários, no apelido, na foto de perfil, no nome de ligas ou no atendimento do Tigre FC.
+• Criar múltiplas contas, usar robôs ou explorar falhas do Tigre FC para manipular pontos, XP, duelos ou rankings.`,
   },
   {
     titulo: '4. Propriedade Intelectual',
@@ -51,60 +51,80 @@ A reprodução parcial de conteúdos é permitida desde que: (i) haja clara atri
 Marcas, nomes e emblemas do Grêmio Novorizontino são de propriedade do clube e utilizados apenas para fins jornalísticos e informativos.`,
   },
   {
-    titulo: '5. TigreFC — Jogo de Simulação Esportiva',
-    conteudo: `O TigreFC é um jogo de simulação esportiva (fantasy football) sem qualquer modalidade de apostas ou envolvimento de dinheiro real. Trata-se exclusivamente de entretenimento digital.
+    titulo: '5. Tigre FC — Jogo de Simulação Esportiva',
+    conteudo: `O Tigre FC é um jogo gratuito de simulação esportiva (fantasy football), sem qualquer modalidade de aposta ou envolvimento de dinheiro real. Trata-se exclusivamente de entretenimento digital.
 
-Ao participar do TigreFC, você concorda que:
+Ao participar do Tigre FC, você concorda que:
 
-• O jogo não envolve apostas, sorteios ou qualquer forma de jogo de azar regulado.
-• Os pontos e rankings são de caráter simbólico e não possuem valor monetário.
-• Sua conta pode ser suspensa caso sejam identificadas violações aos presentes termos (ex.: múltiplas contas, manipulação de resultados).
-• O portal se reserva o direito de alterar regras, formatos e pontuações do jogo a qualquer momento, com comunicação prévia sempre que possível.
-• Dados de escalação e desempenho no jogo podem ser exibidos publicamente no ranking e no perfil de usuário.`,
+• O jogo não envolve apostas, sorteios ou qualquer forma de jogo de azar. Não é possível comprar pontos, XP ou vantagens.
+• Pontos, XP, níveis, patentes, troféus e rankings têm caráter simbólico e não possuem valor monetário, nem podem ser trocados por dinheiro.
+• Os pontos são calculados automaticamente a partir de dados oficiais das partidas fornecidos por terceiros e podem ser recalculados quando as estatísticas forem revisadas. Em caso de erro, o portal pode corrigir pontos e rankings a qualquer momento, inclusive retroativamente.
+• A escalação trava no horário de início de cada partida. Instabilidades de internet, do seu aparelho ou do serviço não dão direito a alterar a escalação depois da trava.
+• Duelos 1×1 e ligas entre amigos são disputas recreativas entre os próprios jogadores, sem prêmio oferecido pelo portal.
+• Sua conta pode ser suspensa ou excluída caso sejam identificadas violações a estes termos (ex.: múltiplas contas, manipulação de resultados, conteúdo ofensivo).
+• O portal pode alterar regras, formatos e pontuações do jogo, com comunicação prévia sempre que possível. As regras vigentes ficam na página "Como jogar".
+• Seu apelido, foto, cidade, nível, patente, troféus, pontos e posição podem ser exibidos publicamente nos rankings, ligas, duelos e cards de compartilhamento.`,
   },
   {
-    titulo: '6. Contas de Usuário',
-    conteudo: `Para utilizar o TigreFC, você deve criar uma conta usando autenticação Google. Você é responsável por:
+    titulo: '6. Premiações e ligas patrocinadas',
+    conteudo: `O Tigre FC não oferece prêmios em dinheiro. Qualquer premiação, ação promocional ou liga patrocinada por marca parceira só valerá se for anunciada oficialmente no portal com regulamento próprio, que trará as condições de participação, critérios, prazos e as autorizações legais aplicáveis. Na ausência de regulamento publicado, não há prêmio.
+
+Marcas, logotipos e nomes de patrocinadores exibidos no jogo pertencem aos respectivos titulares. A presença de um patrocinador não significa que ele tenha acesso aos seus dados pessoais (veja a Política de Privacidade).`,
+  },
+  {
+    titulo: '7. Atendimento automatizado (Duda)',
+    conteudo: `O atendimento "Fale com a gente" do Tigre FC é feito pela Duda, assistente virtual com inteligência artificial, que responde automaticamente com base nas regras oficiais do jogo e nos dados do seu jogo. Assuntos que precisam de uma pessoa são encaminhados à equipe.
+
+Ao usar o atendimento, você reconhece que:
+
+• As respostas automáticas são informativas, podem conter erros e não substituem as regras oficiais publicadas em "Como jogar" nem o cálculo de pontos do sistema, que prevalecem em caso de divergência.
+• A Duda não altera pontos, contas, rankings ou regras, e nenhuma resposta automática constitui promessa de prêmio, correção ou compensação.
+• Mensagens podem ser processadas por serviço de inteligência artificial de terceiros, conforme a Política de Privacidade.
+• É vedado usar o atendimento para enviar conteúdo ofensivo, spam ou tentar manipular a assistente virtual.`,
+  },
+  {
+    titulo: '8. Contas de Usuário',
+    conteudo: `Para utilizar o Tigre FC, você deve entrar com uma conta Google. O Tigre FC não é direcionado a menores de 13 anos; adolescentes devem jogar com o conhecimento de seus pais ou responsáveis. Você é responsável por:
 
 • Manter a confidencialidade de sua conta.
 • Todas as atividades realizadas sob sua conta.
 • Notificar-nos imediatamente sobre qualquer uso não autorizado.
 
-Reservamo-nos o direito de suspender ou encerrar contas que violem estes termos, sem aviso prévio em casos de infração grave.`,
+Você pode excluir sua conta e seus dados a qualquer momento em Tigre FC → Perfil → "Excluir minha conta e meus dados". Reservamo-nos o direito de suspender ou encerrar contas que violem estes termos, sem aviso prévio em casos de infração grave.`,
   },
   {
-    titulo: '7. Comentários e Interações',
-    conteudo: `O portal oferece sistema de comentários nas notícias e chat no TigreFC. Ao utilizar essas funcionalidades, você concorda em não publicar:
+    titulo: '9. Comentários e Interações',
+    conteudo: `O portal oferece comentários nas notícias e, no Tigre FC, apelidos, fotos de perfil, nomes de ligas e o atendimento "Fale com a gente". Ao utilizar essas funcionalidades, você concorda em não publicar:
 
 • Conteúdo ofensivo, discriminatório, racista, misógino ou homofóbico.
 • Spam, publicidade não solicitada ou links maliciosos.
 • Informações falsas ou difamatórias sobre pessoas ou entidades.
 • Conteúdo que viole direitos de terceiros.
 
-Moderamos os comentários e podemos remover conteúdo que viole estas diretrizes sem aviso prévio.`,
+Moderamos esses conteúdos e podemos remover o que viole estas diretrizes, sem aviso prévio. Outros jogadores podem denunciar perfis; quando um perfil recebe várias denúncias, o apelido e a foto são trocados automaticamente pelos padrões do jogo.`,
   },
   {
-    titulo: '8. Publicidade',
+    titulo: '10. Publicidade',
     conteudo: `O portal é financiado em parte por publicidade, incluindo anúncios veiculados pelo Google AdSense. Os anúncios exibidos são fornecidos por terceiros e não representam endosso do portal aos produtos ou serviços anunciados.
 
 Conteúdos patrocinados e publi-editoriais são sempre claramente identificados como tal, em separado do jornalismo editorial.`,
   },
   {
-    titulo: '9. Isenção de Responsabilidade',
+    titulo: '11. Isenção de Responsabilidade',
     conteudo: `O portal se esforça para garantir a precisão das informações publicadas, mas não garante a completude ou exatidão de todos os conteúdos, especialmente aqueles relacionados a escalações, estatísticas e informações de partidas em tempo real.
 
-O portal não se responsabiliza por: decisões tomadas com base em informações publicadas; indisponibilidade temporária do serviço; conteúdo de sites externos vinculados; ou danos resultantes do uso ou impossibilidade de uso dos serviços.`,
+O portal não se responsabiliza por: decisões tomadas com base em informações publicadas; indisponibilidade temporária do serviço ou de fontes de dados de terceiros; atrasos ou falhas na entrega de notificações; conteúdo de sites externos vinculados; ou danos resultantes do uso ou impossibilidade de uso dos serviços.`,
   },
   {
-    titulo: '10. Modificações nos Termos',
+    titulo: '12. Modificações nos Termos',
     conteudo: `Reservamo-nos o direito de modificar estes Termos de Uso a qualquer momento. Alterações significativas serão comunicadas por meio de aviso em destaque no portal. O uso continuado do portal após as alterações constitui aceitação dos novos termos.`,
   },
   {
-    titulo: '11. Lei Aplicável e Foro',
+    titulo: '13. Lei Aplicável e Foro',
     conteudo: `Estes Termos de Uso são regidos pelas leis da República Federativa do Brasil. Fica eleito o foro da Comarca de Novo Horizonte – SP como competente para dirimir quaisquer controvérsias decorrentes destes termos, com renúncia expressa a qualquer outro, por mais privilegiado que seja.`,
   },
   {
-    titulo: '12. Contato',
+    titulo: '14. Contato',
     conteudo: `Para dúvidas, sugestões ou notificações relacionadas a estes Termos de Uso:
 
 • E-mail: comoquefazmarketing@gmail.com
@@ -113,7 +133,7 @@ O portal não se responsabiliza por: decisões tomadas com base em informações
 ];
 
 export default function TermosDeUsoPage() {
-  const dataAtualizacao = '04 de maio de 2026';
+  const dataAtualizacao = '29 de novembro de 2026';
 
   return (
     <main
