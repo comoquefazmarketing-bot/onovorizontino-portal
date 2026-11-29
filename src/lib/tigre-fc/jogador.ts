@@ -130,6 +130,16 @@ export async function rankingXp(limite = 50) {
   });
 }
 
+/** Posição do próprio torcedor no ranking de XP (para destacar "você" fora do top). */
+export async function minhaPosicaoXp(id: string) {
+  if (!kvDisponivel) return null;
+  const [rank, score, meta, total] = (await kvPipeline([['ZREVRANK', K_RANK_XP, id], ['ZSCORE', K_RANK_XP, id], ['HGET', K_PERFIS, id], ['ZCARD', K_RANK_XP]])) as [number | null, string | null, string | null, number];
+  if (rank === null || rank === undefined || score === null) return { posicao: null, total: Number(total ?? 0) };
+  const m = meta ? (JSON.parse(meta) as { n?: string; a?: string | null; ap?: boolean }) : {};
+  const xp = Number(score); const nv = nivelDe(xp);
+  return { posicao: Number(rank) + 1, total: Number(total ?? 0), id, nome: m.ap ? (m.n ?? 'Torcedor') : primeiroNome(m.n ?? 'Torcedor'), avatar: m.a ?? null, xp, nivel: nv.nivel, patente: patenteDe(nv.nivel).nome };
+}
+
 /** No ranking público mostra só primeiro nome + inicial (LGPD). */
 function primeiroNome(n: string) {
   const p = n.trim().split(/\s+/);

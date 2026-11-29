@@ -1,5 +1,6 @@
 // Tigre FC 2027 — Pré-temporada: elenco confirmado, Time dos Sonhos e Mercado da Torcida.
 // Funciona sem banco: elenco vem de src/data/tigre-fc-2027.ts; votos usam Redis (KV) quando configurado.
+import PlacarTorcida from '@/components/tigre-fc/jogador/PlacarTorcida';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Footer from '@/components/layout/Footer';
@@ -55,6 +56,7 @@ export default function TigreFC2027Page() {
         <div data-tutorial="jogador"><BarraJogador /></div>
         <ContagemJogo />
         <CardQuemE />
+        <PlacarTorcida variante="hub" />
         <TutorialTigreFc />
         <AbrirNoTopo />
 
