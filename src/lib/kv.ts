@@ -1,8 +1,8 @@
 // Cliente mínimo para Redis via REST (Upstash / Vercel KV), sem dependências.
-// Variáveis aceitas: KV_REST_API_URL + KV_REST_API_TOKEN  ou  UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN.
+// Variáveis aceitas (integração Upstash da Vercel): prefixo KV_, UPSTASH_REDIS_ ou STORAGE_.
 
-const URL   = process.env.KV_REST_API_URL   ?? process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
+const URL   = process.env.KV_REST_API_URL   ?? process.env.UPSTASH_REDIS_REST_URL   ?? process.env.STORAGE_REST_API_URL   ?? process.env.STORAGE_KV_REST_API_URL;
+const TOKEN = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.STORAGE_REST_API_TOKEN ?? process.env.STORAGE_KV_REST_API_TOKEN;
 
 export const kvDisponivel = Boolean(URL && TOKEN);
 
