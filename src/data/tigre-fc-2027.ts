@@ -31,7 +31,8 @@ export const TECNICO_2027 = {
 
 const F = '/tigre-fc/atletas';
 
-// Elenco campeão da Série B 2026 (ficha final contra o Criciúma + base do clube), sem quem já saiu
+// Elenco conforme a página oficial do clube (gremionovorizontino.com.br/elenco, 28/11/2026), 36 atletas.
+// Sem quem já saiu
 // (Dantas → Athletico-PR em jul/26; Mayk → Remo em mar/26). Contratos conforme base do portal (abr/26)
 // e anúncios de renovação de nov/26. Atualize o status à medida que o clube anunciar renovações e saídas.
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
@@ -47,30 +48,27 @@ export const ELENCO_2027: Atleta2027[] = [
   // Laterais
   a('madson', 'Madson', 'LAT', undefined, 'renovado', '2027-12', { detalhe: 'Lateral-direito', foto: '' }),
   a('sander', 'Sander', 'LAT', 5, 'renovado', '2027-12', { detalhe: 'Lateral-esquerdo' }),
-  a('maykon-jesus', 'Maykon Jesus', 'LAT', 66, 'definir', '2026-12'),
+  a('maykon-jesus', 'Maykon Jesus', 'LAT', 66, 'definir', '2026-12', { detalhe: 'Lateral-esquerdo' }),
   a('lora', 'Jhilmar Lora', 'LAT', 24, 'definir', '2026-12', { detalhe: 'Lateral-direito' }),
   a('arthur-barbosa', 'Arthur Barbosa', 'LAT', undefined, 'definir', '2026-12', { detalhe: 'Lateral-direito' }),
-  a('castrillon', 'Nilson Castrillón', 'LAT', 20, 'definir', '2026-11'),
   // Zagueiros
   a('patrick', 'Patrick', 'ZAG', 4, 'contrato', '2027-12'),
   a('eduardo-brock', 'Eduardo Brock', 'ZAG', 14, 'contrato', '2027-12'),
-  a('alemao', 'Kauan Alemão', 'ZAG', 21, 'contrato', '2028-12'),
   a('carlinhos', 'Carlinhos', 'ZAG', 3, 'definir', '2026-12'),
   a('ivan-alvarino', 'Iván Alvariño', 'ZAG', 22, 'definir', '2026-12'),
   a('gabriel-bahia', 'Gabriel Bahia', 'ZAG', 26, 'definir', '2026-12'),
   a('renato-palm', 'Renato Palm', 'ZAG', 33, 'definir', '2026-11'),
   // Volantes
   a('luis-oyama', 'Luís Oyama', 'VOL', 6, 'renovado', '2027-12'),
+  a('juninho', 'Juninho', 'VOL', 50, 'contrato', '2028-12', { detalhe: 'Volante · gol do título' }),
   a('leo-naldi', 'Léo Naldi', 'VOL', 18, 'definir', '2026-12'),
-  a('luiz-gabriel', 'Luiz Gabriel', 'VOL', 23, 'definir', '2026-12'),
+  a('miguel-contiero', 'Miguel Contiero', 'VOL', undefined, 'definir', '2026-12'),
   a('marlon', 'Marlon', 'VOL', 28, 'definir', '2026-11'),
   // Meias
-  a('juninho', 'Juninho', 'MEI', 50, 'contrato', '2028-12', { detalhe: 'Gol do título' }),
   a('diego-galo', 'Diego Galo', 'MEI', 19, 'contrato', '2028-12'),
   a('tavinho', 'Tavinho', 'MEI', 15, 'contrato', '2028-12', { detalhe: 'Meia-atacante' }),
   a('romulo', 'Rômulo', 'MEI', 10, 'definir', '2026-12', { detalhe: 'Meia-atacante · Seleção da Série B' }),
   a('matheus-bianqui', 'Matheus Bianqui', 'MEI', 17, 'definir', '2026-12'),
-  a('christian-ortiz', 'Christian Ortíz', 'MEI', undefined, 'definir', '2026-11', { foto: '' }),
   a('hector-bianchi', 'Hector', 'MEI', 35, 'definir', '2026-12'),
   // Atacantes
   a('helio-borges', 'Hélio Borges', 'ATA', 41, 'contrato', '2027-12'),
