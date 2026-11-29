@@ -146,7 +146,7 @@ export default function TigreFCShowcase() {
                   <div key={i} style={{ width:28, height:28, borderRadius:'50%', background:`${c}25`, border:`2px solid ${c}`, marginLeft:i>0?-8:0, display:'flex', alignItems:'center', justifyContent:'center', fontSize:12 }}>🐯</div>
                 ))}
               </div>
-              <span style={{ fontSize:12, color:'#555' }}><strong style={{ color:'#fff' }}>{count}</strong> torcedores escalando agora</span>
+              <span style={{ fontSize:12, color:'#555' }}><strong style={{ color:'#fff' }}>Pré-temporada aberta</strong> · monte o seu e compartilhe</span>
             </div>
           </div>
 
@@ -203,7 +203,7 @@ export default function TigreFCShowcase() {
             { v:'🏆',   l:'Campeão Série B 2026',  c:'#F5C400' },
             { v:'A',    l:'Série A 2027',          c:'#60a5fa' },
             { v:'JAN',  l:'Nova temporada no Paulistão', c:'#4ade80' },
-            { v:'0',    l:'Custo para jogar (R$)', c:'#f87171' },
+            { v:'GRÁTIS', l:'Para jogar',          c:'#f87171' },
           ].map((s,i) => (
             <div key={i} style={{ textAlign:'center', padding:'10px 0', borderRight:i<3?'1px solid #111':'none' }}>
               <div style={{ fontSize:26, fontWeight:900, color:s.c, lineHeight:1, fontStyle:'italic' }}>{s.v}</div>
