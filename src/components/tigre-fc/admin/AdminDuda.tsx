@@ -6,7 +6,7 @@ import { ELENCO_2027 } from '@/data/tigre-fc-2027';
 type Alerta = { chave: string; nivel: 'critico' | 'atencao' | 'info'; texto: string; acao?: string | null; desde?: string; em?: string };
 type Msg = { id: number; texto: string; resposta: string | null; respondidoPor: string | null; status: string; categoria: string | null; avaliacao: number | null; criadoEm: string; quem: string | null; resumo: string | null; prioridade: string | null };
 type Painel = {
-  config: { ia: boolean; whatsapp: boolean; push: boolean; redis: boolean };
+  config: { ia: boolean; provedor?: string | null; whatsapp: boolean; push: boolean; redis: boolean };
   alertas: Alerta[]; resolvidos: Alerta[];
   ultimo: { t: string; correcoes: string[]; respondidas: number } | null;
   resumo: { t: string; texto: string } | null;
@@ -58,7 +58,7 @@ export default function AdminDuda({ avisar }: { avisar: (ok: boolean, t: string)
       {p && (
         <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-black uppercase tracking-widest">
           {([['ia', 'IA nas respostas'], ['whatsapp', 'WhatsApp'], ['push', 'Notificações'], ['redis', 'Redis']] as const).map(([k, r]) => (
-            <span key={k} className={`rounded-md border px-2 py-1 ${p.config[k] ? 'border-green-500/40 text-green-300' : 'border-white/15 text-zinc-500'}`}>{p.config[k] ? '●' : '○'} {r}</span>
+            <span key={k} className={`rounded-md border px-2 py-1 ${p.config[k] ? 'border-green-500/40 text-green-300' : 'border-white/15 text-zinc-500'}`}>{p.config[k] ? '●' : '○'} {r}{k === 'ia' && p.config.provedor ? ` (${p.config.provedor})` : ''}</span>
           ))}
           {p.ultimo && <span className="rounded-md border border-white/10 px-2 py-1 text-zinc-400">Última ronda {fmt(p.ultimo.t)}</span>}
         </div>

@@ -51,7 +51,7 @@ limites e cache.
 - Duda (agente de operação e suporte, roda junto com a automação): `duda.ts` (vigia com alertas em `tfc_alertas`
   que abrem e fecham sozinhos, auto-correção, boletins pré/pós-jogo, resumo diário ao admin), `suporte.ts`
   ("Fale com a gente" em `/tigre-fc/ajuda`, tabela `tfc_suporte`; regras geradas das constantes; assuntos
-  sensíveis nunca passam pela IA), `ia.ts` (Claude via API, opcional, teto diário) e `whatsapp.ts` (Evolution API, opcional).
+  sensíveis nunca passam pela IA), `ia.ts` (Gemini com faixa grátis ou Claude, opcional, teto diário) e `whatsapp.ts` (Evolution API, opcional).
 - Simulação com bots (admin): `simulacao.ts`; partidas/ligas com `simulacao = true` e usuários com `bot = true`
   ficam fora de XP, conquistas, rankings reais e da contagem regressiva.
 
@@ -132,7 +132,8 @@ DATABASE_URL           # Neon (Tigre FC 2027)
 UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN  # (ou KV_REST_API_*) ranking e limites
 AUTH_GOOGLE_ID / AUTH_GOOGLE_SECRET / AUTH_SECRET  # login do Tigre FC; AUTH_SECRET também gera as chaves de push
 TIGRE_FC_ADMINS        # e-mails de admin do Tigre FC (recebem os alertas da Duda)
-ANTHROPIC_API_KEY      # Opcional: respostas da Duda escritas pela IA (ANTHROPIC_MODEL, IA_LIMITE_DIA=400)
+GEMINI_API_KEY         # Opcional: respostas da Duda escritas pela IA (Google AI Studio, faixa grátis; GEMINI_MODEL, IA_LIMITE_DIA=400)
+ANTHROPIC_API_KEY      # Opcional, pago: alternativa ao Gemini (usada só sem GEMINI_API_KEY)
 EVOLUTION_API_URL / EVOLUTION_API_KEY / EVOLUTION_INSTANCE / DUDA_WHATSAPP  # Opcional: alertas no WhatsApp
 ```
 

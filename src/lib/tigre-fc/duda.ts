@@ -14,7 +14,7 @@ import { aCada, registrar, mapearAtleta, salvarAlias, normNome, carregarAliases 
 import { listarPartidas, type Partida } from './rodada';
 import { salvarAvisos } from './social';
 import { pushDisponivel } from './push';
-import { iaDisponivel, perguntarJson } from './ia';
+import { iaDisponivel, provedorIa, perguntarJson } from './ia';
 import { whatsappDisponivel, enviarWhatsapp } from './whatsapp';
 import { responderPendentes, ROTULO_CATEGORIA, type Categoria } from './suporte';
 import { diaSP } from './progresso';
@@ -123,7 +123,7 @@ export async function vigiar(agora = Date.now()): Promise<{ alertas: Alerta[]; c
   if (!fontes.length) alertas.push({ chave: 'sem-fonte', nivel: 'critico', texto: 'Nenhuma fonte de dados ativa (ESPN desligada): horários, escalação oficial e pontos não vão sair sozinhos.', acao: 'Remova ESPN_DESLIGADO na Vercel.' });
   if (!kvDisponivel) alertas.push({ chave: 'sem-redis', nivel: 'critico', texto: 'Redis (Upstash) não configurado: ranking, travas da automação e limites ficam sem funcionar direito.', acao: 'Conecte o Upstash na Vercel.' });
   if (!pushDisponivel) alertas.push({ chave: 'sem-push', nivel: 'info', texto: 'Notificações no celular desligadas (AUTH_SECRET curto ou ausente).' });
-  if (!iaDisponivel) alertas.push({ chave: 'sem-ia', nivel: 'info', texto: 'IA não configurada: a Duda responde com respostas prontas.', acao: 'Cole ANTHROPIC_API_KEY na Vercel para respostas escritas pela IA.' });
+  if (!iaDisponivel) alertas.push({ chave: 'sem-ia', nivel: 'info', texto: 'IA não configurada: a Duda responde com respostas prontas.', acao: 'Crie uma chave grátis no Google AI Studio (aistudio.google.com → Get API key) e cole como GEMINI_API_KEY na Vercel.' });
 
   const partidas = await partidasDaVigia();
   for (const p of partidas) {
@@ -318,7 +318,7 @@ export async function painelDuda() {
   const recentes = await sql(`SELECT id FROM tfc_partidas WHERE NOT simulacao AND inicio > now() - interval '5 days' AND inicio < now()`);
   for (const r of recentes) for (const c of await naoMapeados(r.id!)) pend.push({ partida: r.id!, ...c });
   return {
-    config: { ia: iaDisponivel, whatsapp: whatsappDisponivel, push: pushDisponivel, redis: kvDisponivel },
+    config: { ia: iaDisponivel, provedor: provedorIa, whatsapp: whatsappDisponivel, push: pushDisponivel, redis: kvDisponivel },
     alertas: alertas.map((a) => ({ chave: a.chave, nivel: a.nivel, texto: a.texto, acao: a.acao, desde: a.criado_em })),
     resolvidos: resolvidos.map((a) => ({ chave: a.chave, nivel: a.nivel, texto: a.texto, em: a.resolvido_em })),
     ultimo, resumo, pendentesElenco: pend,
