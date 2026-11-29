@@ -8,7 +8,7 @@ import { supabase } from '@/lib/supabase';
 
 function autorizado(req: NextRequest): boolean {
   const secret = process.env.AGENTS_SECRET;
-  if (!secret) return true;
+  if (!secret) return false; // sem segredo configurado = desligado
   return req.headers.get('authorization')?.replace('Bearer ', '') === secret;
 }
 

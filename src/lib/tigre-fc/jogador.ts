@@ -210,3 +210,15 @@ export async function lerAvatar(usuarioId: string) {
   const [l] = await sql(`SELECT mime, dados FROM tfc_avatares WHERE usuario_id = $1`, [usuarioId]);
   return l ? { mime: l.mime!, dados: Buffer.from(l.dados!, 'base64') } : null;
 }
+
+/** LGPD: apaga o torcedor e tudo ligado a ele (escalações, XP, ligas, palpites, foto) e o tira do ranking. */
+export async function excluirConta(usuarioId: string) {
+  await garantirSchema();
+  // Ligas que ele criou passam para o membro mais antigo (ou somem se ficarem vazias).
+  await sql(`UPDATE tfc_ligas l SET dono_id = (
+               SELECT m.usuario_id FROM tfc_liga_membros m WHERE m.liga_id = l.id AND m.usuario_id <> $1 ORDER BY m.entrou_em LIMIT 1)
+             WHERE l.dono_id = $1`, [usuarioId]).catch(() => undefined);
+  await sql(`DELETE FROM tfc_usuarios WHERE id = $1`, [usuarioId]);
+  await sql(`DELETE FROM tfc_ligas l WHERE l.tipo = 'privada' AND NOT EXISTS (SELECT 1 FROM tfc_liga_membros m WHERE m.liga_id = l.id)`).catch(() => undefined);
+  if (kvDisponivel) { try { await kvPipeline([['ZREM', K_RANK_XP, usuarioId], ['HDEL', K_PERFIS, usuarioId]]); } catch { /* ranking se reconstrói */ } }
+}

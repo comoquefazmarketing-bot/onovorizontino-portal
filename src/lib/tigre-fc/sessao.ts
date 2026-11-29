@@ -46,7 +46,9 @@ export const opcoesCookie = (maxAge: number) => ({
 export function origemDe(req: NextRequest): string {
   const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? req.nextUrl.host;
   const proto = req.headers.get('x-forwarded-proto') ?? (host.startsWith('localhost') ? 'http' : 'https');
-  return `${proto}://${host}`;
+  const o = `${proto}://${host}`;
+  // Host forjado nunca vira destino de redirecionamento nem de busca interna.
+  return origemPermitida(o) ? o : (process.env.AUTH_URL_PRINCIPAL ?? 'https://www.onovorizontino.com.br');
 }
 
 const ORIGENS_OK = [

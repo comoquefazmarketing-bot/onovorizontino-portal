@@ -1,6 +1,7 @@
 // Vem ou Não Vem? — GET: boatos + ranking Faro de Mercado. POST { acao: 'palpitar' } (torcedor)
 // e { acao: 'criar' | 'resolver' } (admin).
 import { NextRequest, NextResponse } from 'next/server';
+import { dentroDoLimite } from '@/lib/seguranca';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import { listarBoatos, palpitar, criarBoato, resolverBoato, rankingFaro } from '@/lib/tigre-fc/boatos';
 
@@ -22,6 +23,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const s = lerSessao(req);
   if (!s) return NextResponse.json({ ok: false, motivo: 'Entre com o Google para cravar seu palpite.' }, { status: 401 });
+  if (!(await dentroDoLimite(`boatos:${s.uid}`, 60, 3600))) return NextResponse.json({ ok: false, motivo: 'Muitas tentativas. Espere um pouco e tente de novo.' }, { status: 429 });
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return NextResponse.json({ ok: false }, { status: 400 }); }
   try {

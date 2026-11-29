@@ -33,7 +33,7 @@ const serviceHeaders = {
 
 function autorizado(req: NextRequest): boolean {
   const secret = process.env.AGENTS_SECRET;
-  if (!secret) return true;
+  if (!secret) return false; // sem segredo configurado = desligado
   const bearer  = req.headers.get('authorization')?.replace('Bearer ', '');
   const xSecret = req.headers.get('x-webhook-secret');
   return bearer === secret || xSecret === secret;

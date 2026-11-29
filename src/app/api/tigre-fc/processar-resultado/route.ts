@@ -47,7 +47,8 @@ function findPlayerId(name: string): number | null {
 
 // ─── Auth dupla: admin manual ou cron ─────────────────────────────────────────
 function autorizado(req: NextRequest): boolean {
-  const adminSecret = process.env.TIGRE_FC_ADMIN_SECRET ?? process.env.ADMIN_SECRET ?? 'tigre2026';
+  if (!(process.env.TIGRE_FC_ADMIN_SECRET ?? process.env.ADMIN_SECRET ?? process.env.CRON_SECRET)) return false;
+  const adminSecret = process.env.TIGRE_FC_ADMIN_SECRET ?? process.env.ADMIN_SECRET ?? '';
   const cronSecret  = process.env.CRON_SECRET;
   const xAdmin = req.headers.get('x-admin-secret');
   const bearer  = req.headers.get('authorization')?.replace('Bearer ', '');

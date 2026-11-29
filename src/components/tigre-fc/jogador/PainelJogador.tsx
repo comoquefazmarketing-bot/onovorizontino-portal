@@ -169,6 +169,14 @@ export default function PainelJogador() {
       <form action="/api/auth/sair" method="post" className="mt-8 text-center">
         <button className="text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-white">Sair da conta</button>
       </form>
+      <p className="mt-6 text-center">
+        <button type="button" className="text-[11px] text-zinc-700 underline hover:text-red-400" onClick={async () => {
+          const c = window.prompt('Isso apaga sua conta, XP, escalações, ligas e palpites para sempre. Digite EXCLUIR para confirmar.');
+          if (c !== 'EXCLUIR') return;
+          const r = await fetch('/api/tigre-fc/conta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ confirmar: c }) });
+          if (r.ok) window.location.href = '/tigre-fc'; else window.alert('Não foi possível excluir agora. Tente de novo.');
+        }}>Excluir minha conta e meus dados</button>
+      </p>
     </Caixa>
   );
 }

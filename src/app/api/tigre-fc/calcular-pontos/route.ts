@@ -10,7 +10,7 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!   // service_role: bypass RLS
 );
 
-const ADMIN_SECRET = process.env.TIGRE_FC_ADMIN_SECRET ?? 'tigre2026';
+const ADMIN_SECRET = process.env.TIGRE_FC_ADMIN_SECRET ?? '';
 
 // ─── Tabela de pontos (referência canônica) ──────────────────────────────────
 export const PONTOS = {
@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
   const body: RequestBody = await req.json();
 
   // Auth do admin
-  if (body.secret !== ADMIN_SECRET) {
+  if (!ADMIN_SECRET || ADMIN_SECRET.length < 16 || body.secret !== ADMIN_SECRET) {
     return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
   }
 

@@ -1,6 +1,7 @@
 // Edita apelido e foto do torcedor logado.
 // avatar: "google" | "pronto:<id>" | data URL (webp/jpeg/png, já reduzida a 256 px no navegador, até ~120 KB).
 import { NextRequest, NextResponse } from 'next/server';
+import { dentroDoLimite } from '@/lib/seguranca';
 import { lerSessao } from '@/lib/tigre-fc/sessao';
 import { atualizarPerfil, validarApelido, AVATARES_PRONTOS, CIDADES } from '@/lib/tigre-fc/jogador';
 
@@ -10,6 +11,7 @@ const MAX_BYTES = 120 * 1024;
 export async function POST(req: NextRequest) {
   const s = lerSessao(req);
   if (!s) return NextResponse.json({ ok: false, motivo: 'Entre de novo para editar o perfil.' }, { status: 401 });
+  if (!(await dentroDoLimite(`perfil:${s.uid}`, 20, 3600))) return NextResponse.json({ ok: false, motivo: 'Muitas tentativas. Espere um pouco e tente de novo.' }, { status: 429 });
   let body: { apelido?: string; avatar?: string; cidade?: string };
   try { body = await req.json(); } catch { return NextResponse.json({ ok: false }, { status: 400 }); }
 

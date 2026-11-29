@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 
 import ComentariosNoticia from '@/components/comentarios/ComentariosNoticia';
 import LeituraXp from '@/components/tigre-fc/jogador/LeituraXp';
+import { htmlSeguro, jsonLdSeguro } from '@/lib/html-seguro';
 
 const SITE_NAME = 'Portal O Novorizontino';
 const ORG_ID    = 'https://www.onovorizontino.com.br/#organization';
@@ -205,11 +206,11 @@ export default async function NoticiaSlugPage({ params }: Props) {
       {/* ── JSON-LD injetado no <head> via RSC ── */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdArticle) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLdArticle) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLdBreadcrumb) }}
       />
 
       {/* ── Breadcrumb visual ──────────────────────────────────── */}
@@ -286,7 +287,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
             prose-a:text-[#F5C400] prose-a:no-underline hover:prose-a:underline
             prose-blockquote:border-[#F5C400] prose-blockquote:text-zinc-300
             prose-img:rounded-xl"
-          dangerouslySetInnerHTML={{ __html: post.conteudo ?? '' }}
+          dangerouslySetInnerHTML={{ __html: htmlSeguro(post.conteudo) }}
         />
         <LeituraXp slug={post.slug} />
 

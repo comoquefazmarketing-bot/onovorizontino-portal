@@ -11,6 +11,7 @@ const ERROS: Record<string, string> = {
   google: 'O Google não respondeu. Tente de novo em instantes.',
   banco: 'Nosso servidor não respondeu. Tente de novo em instantes.',
   bloqueado: 'Esta conta está bloqueada no Tigre FC.',
+  'muitas-tentativas': 'Muitas tentativas de login seguidas. Espere alguns minutos.',
 };
 
 const VANTAGENS = [

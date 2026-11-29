@@ -6,8 +6,34 @@ const SUPA_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 // Pontuação que costuma grudar em links colados de WhatsApp/Instagram: "/tigre-fc." "/tigre-fc)" "/tigre-fc,"
 const SUJEIRA_FINAL = /[.,;:!?)\]}>'"»]+$/;
 
+// Origens que podem enviar POST/PUT/DELETE com o cookie do torcedor.
+const ORIGENS_OK = [
+  /^https:\/\/(www\.)?onovorizontino\.com\.br$/,
+  /^https:\/\/onovorizontino-portal-[a-z0-9-]+\.vercel\.app$/,
+  /^http:\/\/localhost:\d+$/,
+];
+// Rotas chamadas servidor-a-servidor (protegidas por segredo próprio, sem cookie).
+const SERVIDOR_A_SERVIDOR = /^\/api\/(agents|webhook|cron|voxsports|admin\/limpar-posts|tigre-fc\/(cron-processar|calcular-pontos|processar-resultado))(\/|$)/;
+
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  if (pathname.startsWith('/api/')) {
+    const altera = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
+    if (altera && !SERVIDOR_A_SERVIDOR.test(pathname)) {
+      const origem = req.headers.get('origin');
+      // Navegadores sempre mandam Origin em POST/PUT/DELETE; se vier de outro site, barra (CSRF).
+      if (origem && !ORIGENS_OK.some((r) => r.test(origem)) && origem !== req.nextUrl.origin) {
+        return NextResponse.json({ ok: false, motivo: 'origem-nao-permitida' }, { status: 403 });
+      }
+      if (req.headers.get('sec-fetch-site') === 'cross-site') {
+        return NextResponse.json({ ok: false, motivo: 'origem-nao-permitida' }, { status: 403 });
+      }
+    }
+    const res = NextResponse.next();
+    res.headers.set('X-Robots-Tag', 'noindex');
+    return res;
+  }
 
   if (pathname.length > 1 && SUJEIRA_FINAL.test(pathname) && !/\.[a-z0-9]{2,5}$/i.test(pathname)) {
     const url = req.nextUrl.clone();
@@ -31,7 +57,7 @@ export async function proxy(req: NextRequest) {
           // Cache de 5 minutos no Edge para não bater o DB em toda requisição
           next: { revalidate: 300 },
           // Banco fora do ar não pode travar a abertura da matéria
-          signal: AbortSignal.timeout(1200),
+          signal: AbortSignal.timeout(500),
         },
       );
 
@@ -57,5 +83,5 @@ export async function proxy(req: NextRequest) {
 
 export const config = {
   // Todas as páginas, menos arquivos estáticos e internos do Next
-  matcher: ['/((?!_next/|api/|favicon|assets/|img/|tigre-fc/atletas/).*)'],
+  matcher: ['/((?!_next/|favicon|assets/|img/|tigre-fc/atletas/|tigre-fc/avatares/).*)'],
 };

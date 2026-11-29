@@ -15,7 +15,7 @@ export const revalidate = 0;
 
 function autorizado(req: NextRequest): boolean {
   const secret = process.env.AGENTS_SECRET ?? process.env.CRON_SECRET;
-  if (!secret) return true;
+  if (!secret) return false; // sem segredo configurado = desligado
   const bearer  = req.headers.get('authorization')?.replace('Bearer ', '');
   const xCron   = req.headers.get('x-cron-secret');
   return bearer === secret || xCron === secret;

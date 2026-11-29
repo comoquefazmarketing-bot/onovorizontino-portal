@@ -4,6 +4,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { ELENCO_2027 } from '@/data/tigre-fc-2027';
 import { lerSessao } from '@/lib/tigre-fc/sessao';
 import { darXp } from '@/lib/tigre-fc/jogador';
+import { dentroDoLimite, idCliente } from '@/lib/seguranca';
+import { kvPipeline, kvDisponivel } from '@/lib/kv';
 import { diaSP } from '@/lib/tigre-fc/progresso';
 import { numeroDoDia, jogadorDoDesafio, comparar, MAX_TENTATIVAS, proximoDesafio } from '@/lib/tigre-fc/quem-e';
 
@@ -15,6 +17,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  if (!(await dentroDoLimite(`quem:${idCliente(req)}`, 40, 600))) {
+    return NextResponse.json({ ok: false, motivo: 'muitas-tentativas' }, { status: 429 });
+  }
   let b: { palpite?: string; tentativa?: number; numero?: number };
   try { b = await req.json(); } catch { return NextResponse.json({ ok: false }, { status: 400 }); }
   const n = numeroDoDia();
@@ -27,14 +32,22 @@ export async function POST(req: NextRequest) {
   const acertou = palpite.id === alvo.id;
   const fim = acertou || tentativa >= MAX_TENTATIVAS;
   let xp = 0;
-  if (acertou) {
-    const s = lerSessao(req);
-    if (s) {
-      try {
-        xp += (await darXp(s.uid, 'tigre_do_dia', String(n))).ganho;
-        if (tentativa <= 3) xp += (await darXp(s.uid, 'tigre_do_dia_rapido', String(n))).ganho;
-      } catch { /* XP é bônus; o jogo segue */ }
-    }
+  const s = lerSessao(req);
+  // Antitrapaça: para quem está logado, as tentativas são contadas no servidor (não dá para "chutar"
+  // os 35 nomes pela API e dizer que acertou de primeira).
+  let tentativaReal = tentativa;
+  if (s && kvDisponivel) {
+    try {
+      const k = `tfc27:quem:${n}:${s.uid}`;
+      const [, total] = (await kvPipeline([['SADD', k, palpite.id], ['SCARD', k], ['EXPIRE', k, 172800]])) as [number, number];
+      tentativaReal = Number(total);
+    } catch { /* sem Redis: vale o número informado */ }
+  }
+  if (acertou && s && tentativaReal <= MAX_TENTATIVAS) {
+    try {
+      xp += (await darXp(s.uid, 'tigre_do_dia', String(n))).ganho;
+      if (tentativaReal <= 3) xp += (await darXp(s.uid, 'tigre_do_dia_rapido', String(n))).ganho;
+    } catch { /* XP é bônus; o jogo segue */ }
   }
   return NextResponse.json({
     ok: true, acertou, comparacao: comparar(palpite, alvo), xp,

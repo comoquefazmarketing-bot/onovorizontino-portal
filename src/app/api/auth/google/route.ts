@@ -1,6 +1,7 @@
 // Inicia o login com Google. O "state" é assinado e carrega a origem (domínio oficial, preview ou localhost)
 // e a página de volta; um nonce em cookie na origem impede login forjado (CSRF).
 import { NextRequest, NextResponse } from 'next/server';
+import { dentroDoLimite, idCliente } from '@/lib/seguranca';
 import { assinar, aleatorio, authConfigurado, callbackGoogle, COOKIE_NONCE, opcoesCookie, origemDe, voltaSegura } from '@/lib/tigre-fc/sessao';
 
 export const dynamic = 'force-dynamic';
@@ -9,6 +10,7 @@ export async function GET(req: NextRequest) {
   const origem = origemDe(req);
   const volta = voltaSegura(req.nextUrl.searchParams.get('volta'));
   if (!authConfigurado) return NextResponse.redirect(`${origem}/tigre-fc/entrar?erro=config`);
+  if (!(await dentroDoLimite(`login:${idCliente(req)}`, 20, 600))) return NextResponse.redirect(`${origem}/tigre-fc/entrar?erro=muitas-tentativas`);
 
   const nonce = aleatorio();
   const state = assinar({ o: origem, v: volta, n: nonce, exp: Math.floor(Date.now() / 1000) + 600 });

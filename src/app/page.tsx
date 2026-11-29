@@ -9,6 +9,7 @@ import TigreFCShowcase  from '@/components/sections/TigreFCShowcase';
 import NovaEraFuria     from '@/components/sections/NovaEraFuria';
 import Footer        from '@/components/layout/Footer';
 import PartidaEncontrada from '@/components/home/PartidaEncontrada';
+import { jsonLdSeguro } from '@/lib/html-seguro';
 
 /* ── Metadata estática da home ──────────────────────────────────────────── */
 export const metadata: Metadata = {
@@ -160,7 +161,7 @@ export default async function Home() {
       {/* JSON-LD — injetado no <head> via script */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLd) }}
       />
 
 

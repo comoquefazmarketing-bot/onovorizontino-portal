@@ -1,5 +1,6 @@
 // Rodada da vez: partida, minha escalação (GET) e salvar escalação (PUT, travada no início do jogo).
 import { NextRequest, NextResponse } from 'next/server';
+import { dentroDoLimite } from '@/lib/seguranca';
 import { lerSessao } from '@/lib/tigre-fc/sessao';
 import {
   partidaDaVez, buscarPartida, buscarEscalacao, salvarEscalacao, validarEscalacao, contarEscalacoes, resultadoDoUsuario,
@@ -31,6 +32,7 @@ export async function GET(req: NextRequest) {
 export async function PUT(req: NextRequest) {
   const s = lerSessao(req);
   if (!s) return NextResponse.json({ ok: false, motivo: 'Entre com o Google para salvar a escalação.' }, { status: 401 });
+  if (!(await dentroDoLimite(`rodada:${s.uid}`, 60, 3600))) return NextResponse.json({ ok: false, motivo: 'Muitas tentativas. Espere um pouco e tente de novo.' }, { status: 429 });
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return NextResponse.json({ ok: false }, { status: 400 }); }
   const v = validarEscalacao(body as never);

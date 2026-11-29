@@ -51,7 +51,7 @@ Seis agentes nomeados exportados de `src/lib/agents/index.ts` como `Equipe`:
 | `bruno` | `DealerAgent` | Retenção — detecta usuários inativos, gera push notifications |
 | `rafael` | `RafaelAgent` | Relatórios semanais de métricas |
 
-Cada agente tem uma rota de API correspondente em `src/app/api/agents/[agent]/route.ts`. Rotas protegidas pelas variáveis de ambiente `AGENTS_SECRET` ou `WEBHOOK_SECRET` (se definidas; ausentes = abertas).
+Cada agente tem uma rota de API correspondente em `src/app/api/agents/[agent]/route.ts`. Rotas protegidas pelas variáveis de ambiente `AGENTS_SECRET` ou `WEBHOOK_SECRET`. Sem a variável, a rota fica desligada (falha fechada). Ver docs/SEGURANCA.md.
 
 ### Constantes de pontuação do Tigre FC (fonte canônica)
 
@@ -106,7 +106,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY
 AGENTS_SECRET          # Opcional: protege as rotas de API dos agentes
 WEBHOOK_SECRET         # Opcional: alternativa ao AGENTS_SECRET
-TIGRE_FC_ADMIN_SECRET  # Protege /api/tigre-fc/calcular-pontos (padrão: "tigre2026")
+TIGRE_FC_ADMIN_SECRET  # Protege rotas legadas de admin (mín. 16 caracteres; sem ele, ficam desligadas)
 ```
 
 ### Domínios de imagem do Next.js

@@ -20,7 +20,7 @@ export const revalidate = 0;
 
 function autorizado(req: NextRequest): boolean {
   const secret  = process.env.WEBHOOK_SECRET ?? process.env.AGENTS_SECRET;
-  if (!secret) return true; // sem secret configurado → aberto (não recomendado em prod)
+  if (!secret) return false; // sem segredo configurado = desligado
   const bearer = req.headers.get('authorization')?.replace('Bearer ', '');
   const xSecret = req.headers.get('x-webhook-secret');
   return bearer === secret || xSecret === secret;

@@ -1,5 +1,6 @@
 // Ligas do torcedor. GET: minhas ligas + patrocinadas. POST { acao: 'criar' | 'entrar', ... }.
 import { NextRequest, NextResponse } from 'next/server';
+import { dentroDoLimite } from '@/lib/seguranca';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import { minhasLigas, ligasPatrocinadas, criarLiga, entrarNaLiga } from '@/lib/tigre-fc/rodada';
 import { validarApelido, buscarUsuario } from '@/lib/tigre-fc/jogador';
@@ -30,6 +31,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const s = lerSessao(req);
   if (!s) return NextResponse.json({ ok: false, motivo: 'Entre com o Google para jogar em ligas.' }, { status: 401 });
+  if (!(await dentroDoLimite(`ligas:${s.uid}`, 30, 3600))) return NextResponse.json({ ok: false, motivo: 'Muitas tentativas. Espere um pouco e tente de novo.' }, { status: 429 });
   let b: { acao?: string; nome?: string; escudo?: string; codigo?: string };
   try { b = await req.json(); } catch { return NextResponse.json({ ok: false }, { status: 400 }); }
   try {
