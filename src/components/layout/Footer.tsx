@@ -10,7 +10,7 @@ export default function Footer() {
           <h3 className="text-yellow-500 font-black italic text-3xl uppercase leading-none">O Novorizontino</h3>
           <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-[0.3em] mt-2">A Voz do Tigre do Vale</p>
           <p className="text-zinc-700 text-xs mt-4 leading-relaxed">
-            Jornalismo digital independente dedicado ao Grêmio Novorizontino. Fundado em 2021.
+            Jornalismo digital independente dedicado ao FURIA Novorizontino (antigo Grêmio Novorizontino). Fundado em 2021.
             <br />CNPJ 43.945.464/0001-83
           </p>
           <div className="flex flex-wrap justify-center md:justify-start gap-x-4 gap-y-2 mt-5">

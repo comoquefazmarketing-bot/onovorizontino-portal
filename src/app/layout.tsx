@@ -19,7 +19,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: 'O Novorizontino',
-  description: 'Mídia independente do torcedor do Novorizontino',
+  description: 'Mídia independente do torcedor do FURIA Novorizontino',
   manifest: '/manifest.json',
   icons: { icon: '/img/icone-192.png', apple: '/apple-touch-icon.png' },
   appleWebApp: {

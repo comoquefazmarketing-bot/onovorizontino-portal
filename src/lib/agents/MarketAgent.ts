@@ -117,7 +117,7 @@ function interpolate(template: string, ctx: GameContext): string {
   return template
     .replace(/{temp}/g,      String(ctx.temperatura ?? '??'))
     .replace(/{placar}/g,    placar)
-    .replace(/{mandante}/g,  ctx.mandante  ?? 'Novorizontino')
+    .replace(/{mandante}/g,  ctx.mandante  ?? 'FURIA Novorizontino')
     .replace(/{visitante}/g, ctx.visitante ?? 'Adversário')
     .replace(/{jogador}/g,   ctx.jogador   ?? 'O camisa 10')
     .replace(/{minuto}/g,    String(ctx.minuto ?? '??'));

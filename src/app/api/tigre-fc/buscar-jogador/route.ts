@@ -42,7 +42,7 @@ export async function GET(req: NextRequest) {
   const nq = normalizar(q);
   const locais: ResultadoJogador[] = ELENCO_2027
     .filter((a) => normalizar(a.nome).includes(nq))
-    .map((a) => ({ id: `elenco-${a.id}`, nome: a.nome, clube: 'Novorizontino', posicao: a.posicao, nacionalidade: undefined, foto: a.foto, fonte: 'elenco' }));
+    .map((a) => ({ id: `elenco-${a.id}`, nome: a.nome, clube: 'FURIA Novorizontino', posicao: a.posicao, nacionalidade: undefined, foto: a.foto, fonte: 'elenco' }));
 
   let externos: ResultadoJogador[] = [];
   let externa: string = EXTERNA ? 'sem-resultado' : 'desligada';

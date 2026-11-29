@@ -26,6 +26,7 @@ const ESCUDO_NOVORIZONTINO = `${STORAGE_BASE}/Escudo%20Novorizontino.png`;
 const LOGOS_FALLBACK: Record<string, string> = {
   'novorizontino': ESCUDO_NOVORIZONTINO,
   'gremio-novorizontino': ESCUDO_NOVORIZONTINO,
+  'furia-novorizontino': ESCUDO_NOVORIZONTINO,
   'sao-bernardo': `${STORAGE_BASE}/ESCUDO%20SAO%20BERNARDO.png`,
   'nautico':      `${STORAGE_BASE}/escudo-nautico.png`,
   'ponte-preta':  `${STORAGE_BASE}/escudo-ponte-preta.png`,
@@ -62,7 +63,7 @@ async function fetchLogos(): Promise<Record<string, string>> {
 }
 
 const NOMES: Record<string, string> = {
-  'novorizontino': 'NOVORIZONTINO', 'gremio-novorizontino': 'NOVORIZONTINO', 'avai': 'AVAÍ',
+  'novorizontino': 'FURIA NOVORIZONTINO', 'gremio-novorizontino': 'FURIA NOVORIZONTINO', 'furia-novorizontino': 'FURIA NOVORIZONTINO', 'avai': 'AVAÍ',
   'criciuma': 'CRICIÚMA', 'vila-nova': 'VILA NOVA', 'ponte-preta': 'PONTE PRETA',
   'athletico-pr': 'ATHLETICO', 'goias': 'GOIÁS', 'coritiba': 'CORITIBA', 'cuiaba': 'CUIABÁ',
   'chapecoense': 'CHAPECOENSE', 'paysandu': 'PAYSANDU', 'remo': 'REMO', 'amazonas': 'AMAZONAS',

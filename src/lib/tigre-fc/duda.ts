@@ -57,7 +57,7 @@ export function sugerirSemIa(c: Cand): string | null {
 async function sugerirComIa(c: Cand): Promise<string | null> {
   const lista = ELENCO_2027.map((a) => `${a.id} | ${a.nome} | camisa ${a.numero ?? '-'} | ${a.posicao}`).join('\n');
   const r = await perguntarJson<{ id?: string | null; confianca?: number }>(
-    'Você associa nomes de jogadores vindos de uma API de estatísticas ao elenco oficial do Grêmio Novorizontino. Responda só JSON {"id": "<id do elenco ou null>", "confianca": 0 a 1}. Se não tiver certeza, id null.',
+    'Você associa nomes de jogadores vindos de uma API de estatísticas ao elenco oficial do FURIA Novorizontino (antigo Grêmio Novorizontino). Responda só JSON {"id": "<id do elenco ou null>", "confianca": 0 a 1}. Se não tiver certeza, id null.',
     `Nome na API: "${c.nome.replace(/"/g, '')}"${c.numero ? `, camisa ${c.numero}` : ''}.\nElenco (id | nome | camisa | posição):\n${lista}`,
     { maxTokens: 80, timeoutMs: 10000 });
   if (!r?.id || (r.confianca ?? 0) < 0.85) return null;
@@ -129,7 +129,7 @@ export async function vigiar(agora = Date.now()): Promise<{ alertas: Alerta[]; c
   for (const p of partidas) {
     const t = new Date(p.inicio).getTime();
     const falta = t - agora;
-    const nome = `Novorizontino × ${p.adversario}`;
+    const nome = `FURIA Novorizontino × ${p.adversario}`;
 
     // Antes do jogo: horário e vínculo com a ESPN
     if (p.status === 'agendada' && falta > 0 && falta < 48 * H) {
@@ -220,7 +220,7 @@ export async function sincronizarAlertas(lista: Alerta[]) {
 async function boletins(partidas: PartidaV[], agora: number) {
   for (const p of partidas) {
     const t = new Date(p.inicio).getTime();
-    const nome = `Novorizontino × ${p.adversario}`;
+    const nome = `FURIA Novorizontino × ${p.adversario}`;
     if (p.status === 'agendada' && t - agora > 0 && t - agora < 3 * H && (await aCada(`duda-prejogo:${p.id}`, 12 * 3600))) {
       const [c] = await sql(`SELECT count(*) AS n FROM tfc_escalacoes WHERE partida_id = $1`, [p.id]);
       const checks = [

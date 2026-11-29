@@ -43,7 +43,7 @@ export default function AdminAutomacao({ avisar }: { avisar: (ok: boolean, t: st
           {!teste.jogadores?.length ? <p className={teste.ok ? 'text-zinc-300' : 'text-red-300'}>{teste.motivo ?? 'Sem dados.'}{teste.time ? ` (time ESPN ${teste.time})` : ''}</p> : (
             <>
               <p className="text-sm text-zinc-200">
-                <b>Teste ESPN OK</b> · último jogo: Novorizontino {teste.placarNov} × {teste.placarAdv} {teste.rival} · {teste.data ? new Date(teste.data).toLocaleDateString('pt-BR') : ''} · {teste.liga}
+                <b>Teste ESPN OK</b> · último jogo: Tigre {teste.placarNov} × {teste.placarAdv} {teste.rival} · {teste.data ? new Date(teste.data).toLocaleDateString('pt-BR') : ''} · {teste.liga}
                 {teste.formacao ? ` · ${teste.formacao}` : ''}{teste.aproximados ? ` · ${teste.aproximados} minuto(s) aproximado(s)` : ''}
               </p>
               <div className="mt-2 overflow-x-auto">

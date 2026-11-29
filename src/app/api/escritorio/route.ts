@@ -31,7 +31,7 @@ async function adminOuNulo() {
 // ─── Mapa de nomes e lógica de contexto ──────────────────────────────────────
 
 const NOMES_EXIB: Record<string, string> = {
-  'novorizontino': 'Novorizontino', 'gremio-novorizontino': 'Novorizontino',
+  'novorizontino': 'FURIA Novorizontino', 'gremio-novorizontino': 'FURIA Novorizontino', 'furia-novorizontino': 'FURIA Novorizontino',
   'chapecoense': 'Chapecoense', 'avai': 'Avaí', 'botafogo-sp': 'Botafogo-SP',
   'america-mg': 'América-MG', 'ceara': 'Ceará', 'criciuma': 'Criciúma',
   'cuiaba': 'Cuiabá', 'crb': 'CRB', 'sport': 'Sport', 'londrina': 'Londrina',

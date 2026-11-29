@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Escudo from '@/components/tigre-fc/Escudo';
 import { TABELA_PAULISTAO_2027, PAULISTAO_2027, TAG_PAULISTA_LABEL, SERIE_A_2027, SITUACAO_LABEL, ATUALIZADO_EM } from '@/data/tigre-fc-2027';
+import { CLUBE } from '@/data/clube';
 
 const COR_TAG = { casa: 'text-yellow-400', grande: 'text-red-400', interior: 'text-zinc-400', subiu: 'text-green-400' } as const;
 
@@ -33,7 +34,7 @@ export default function Adversarios() {
                   </span>
                   <Escudo nome={j.adversario} tamanho={40} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-black uppercase">{j.mando === 'casa' ? `Novorizontino x ${j.adversario}` : `${j.adversario} x Novorizontino`}</span>
+                    <span className="block truncate font-black uppercase">{j.mando === 'casa' ? `${CLUBE} x ${j.adversario}` : `${j.adversario} x ${CLUBE}`}</span>
                     <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500">{j.rodada}ª rodada · {j.mando === 'casa' ? 'Jorjão' : 'fora'}</span>
                   </span>
                   <a href="/tigre-fc/escalar" className="shrink-0 text-[10px] font-black uppercase tracking-widest text-yellow-500">Escalar →</a>
@@ -65,7 +66,7 @@ export default function Adversarios() {
           </p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
             {SERIE_A_2027.map((c) => (
-              <div key={c.nome} className={`rounded-xl border px-3 py-3 ${c.nome === 'Novorizontino' ? 'border-yellow-500 bg-yellow-500/10' : 'border-white/10 bg-white/[.03]'}`}>
+              <div key={c.nome} className={`rounded-xl border px-3 py-3 ${c.nome === CLUBE ? 'border-yellow-500 bg-yellow-500/10' : 'border-white/10 bg-white/[.03]'}`}>
                 <Escudo nome={c.nome} tamanho={36} className="mb-2" />
                 <div className="text-sm font-black uppercase leading-tight">{c.nome}</div>
                 <div className={`mt-1 text-[10px] font-bold ${c.situacao === 'subiu' ? 'text-green-400' : c.situacao === 'garantido' ? 'text-zinc-500' : 'text-orange-400'}`}>

@@ -63,7 +63,7 @@ export default function TigreFCSobre() {
             Escale, crave e <span className="text-yellow-500">prove que manja</span>
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-zinc-400">
-            O fantasy oficial da torcida do Novorizontino. A cada jogo você escala o Tigre, palpita o placar e soma pontos com o que acontece em campo.
+            O fantasy da torcida do FURIA Novorizontino. A cada jogo você escala o Tigre, palpita o placar e soma pontos com o que acontece em campo.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/tigre-fc/escalar" className="rounded-xl bg-yellow-500 px-6 py-4 text-[11px] font-black uppercase tracking-widest text-black hover:bg-white">Escalar agora</Link>

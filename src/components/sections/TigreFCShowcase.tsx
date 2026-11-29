@@ -80,7 +80,7 @@ export default function TigreFCShowcase() {
             {/* Steps */}
             <div style={{ display:'flex', flexDirection:'column', gap:8, marginBottom:32 }}>
               {[
-                { n:'01', l:'MONTE SUA ESCALAÇÃO', s:'Escolha os 11 entre os jogadores do Novorizontino', c:'#F5C400' },
+                { n:'01', l:'MONTE SUA ESCALAÇÃO', s:'Escolha os 11 entre os jogadores do FURIA Novorizontino', c:'#F5C400' },
                 { n:'02', l:'MARQUE PONTOS',        s:'Gols, assistências, capitão e herói valem pontos',  c:'#60a5fa' },
                 { n:'03', l:'SUBA NO RANKING',      s:'Dispute rodada a rodada com os melhores torcedores', c:'#4ade80' },
               ].map((s,i) => (

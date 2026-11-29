@@ -65,7 +65,7 @@ export default function VemOuNaoVem() {
         <header className="text-center">
           <p className="text-[10px] font-black uppercase tracking-[0.45em] text-yellow-500">Mercado do Tigre 2027</p>
           <h1 className="mt-2 text-4xl font-black uppercase italic leading-none tracking-tighter md:text-6xl">Vem ou <span className="text-yellow-500">não vem?</span></h1>
-          <p className="mx-auto mt-3 max-w-md text-sm text-zinc-400">Os boatos do mercado do Novorizontino, sempre com a fonte. Crave o seu palpite: acertou, ganha <b className="text-yellow-400">+25 XP</b> quando o negócio fechar ou cair.</p>
+          <p className="mx-auto mt-3 max-w-md text-sm text-zinc-400">Os boatos do mercado do FURIA Novorizontino, sempre com a fonte. Crave o seu palpite: acertou, ganha <b className="text-yellow-400">+25 XP</b> quando o negócio fechar ou cair.</p>
           <div className="mt-4 flex justify-center gap-4 text-[11px] font-black uppercase tracking-widest">
             <Link href="/tigre-fc#mercado" className="text-zinc-400 hover:text-yellow-500">🗳️ Pedir reforço dos sonhos →</Link>
           </div>

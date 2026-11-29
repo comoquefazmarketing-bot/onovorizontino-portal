@@ -32,7 +32,7 @@ export interface Postagem {
 // ─── Mapas de apoio ───────────────────────────────────────────────────────────
 
 const NOMES: Record<string, string> = {
-  'novorizontino': 'Novorizontino', 'gremio-novorizontino': 'Novorizontino',
+  'novorizontino': 'FURIA Novorizontino', 'gremio-novorizontino': 'FURIA Novorizontino', 'furia-novorizontino': 'FURIA Novorizontino',
   'avai': 'Avaí', 'criciuma': 'Criciúma', 'botafogo-sp': 'Botafogo-SP',
   'america-mg': 'América-MG', 'goias': 'Goiás', 'sport': 'Sport',
   'cuiaba': 'Cuiabá', 'crb': 'CRB', 'athletic': 'Athletic', 'athletic-mg': 'Athletic',
@@ -98,7 +98,7 @@ function imagemCapa(jogo: JogoResultado): string | null {
 // ─── Lógica de resultado ──────────────────────────────────────────────────────
 
 function isNovorizontino(slug: string): boolean {
-  return slug === 'novorizontino' || slug === 'gremio-novorizontino';
+  return slug === 'novorizontino' || slug === 'gremio-novorizontino' || slug === 'furia-novorizontino';
 }
 
 function resultado(jogo: JogoResultado): 'vitória' | 'derrota' | 'empate' {

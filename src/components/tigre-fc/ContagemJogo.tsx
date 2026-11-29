@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Escudo from './Escudo';
+import { CLUBE } from '@/data/clube';
 
 type Partida = {
   id: string; competicao: string; rodada: number; adversario: string; mando: 'casa' | 'fora'; inicio: string;
@@ -31,7 +32,7 @@ export default function ContagemJogo({ variante = 'faixa' }: { variante?: 'faixa
   const aoVivo = falta <= 0 && agora < inicio + 115 * 60_000 && p.status !== 'processada';
   const depois = !aoVivo && falta <= 0;
   const casa = p.mando === 'casa';
-  const mandante = casa ? 'Novorizontino' : p.adversario, visitante = casa ? p.adversario : 'Novorizontino';
+  const mandante = casa ? CLUBE : p.adversario, visitante = casa ? p.adversario : CLUBE;
   const d = Math.floor(Math.max(0, falta) / 86400000), h = Math.floor(Math.max(0, falta) / 3600000) % 24;
   const m = Math.floor(Math.max(0, falta) / 60000) % 60, s = Math.floor(Math.max(0, falta) / 1000) % 60;
   const dataTxt = new Date(p.inicio).toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', timeZone: 'America/Sao_Paulo' });

@@ -27,8 +27,8 @@ export function regrasDoJogo(): string {
   const xp = Object.values(ACOES).map((a) => `${a.rotulo}: +${a.xp} XP${a.limiteDia ? ` (até ${a.limiteDia}×/dia)` : ''}`).join('; ');
   const patentes = [...PATENTES].reverse().map((x) => `${x.nome} (nível ${x.min}+)`).join(', ');
   return [
-    'O Tigre FC é o fantasy gratuito do Grêmio Novorizontino no portal O Novorizontino. Não envolve dinheiro nem apostas; é recreativo.',
-    'Cada partida do Novorizontino é uma rodada. O torcedor escala 11 jogadores do elenco numa formação, escolhe capitão (pontos ×2), herói da rodada, até 5 reservas e crava o placar.',
+    'O Tigre FC é o fantasy gratuito da torcida do FURIA Novorizontino (antigo Grêmio Novorizontino; o novo nome vale a partir de 2027, pela parceria com a FURIA) no portal O Novorizontino. Não envolve dinheiro nem apostas; é recreativo.',
+    'Cada partida do FURIA Novorizontino é uma rodada. O torcedor escala 11 jogadores do elenco numa formação, escolhe capitão (pontos ×2), herói da rodada, até 5 reservas e crava o placar.',
     'A escalação trava no horário de início do jogo; depois disso não dá para mudar. Dá para editar quantas vezes quiser antes da trava.',
     `Pontos dos jogadores: gol +${p.GOL}, assistência +${p.ASSIST}, titular com 60+ minutos +${p.TITULAR_60MIN}, reserva que entrou +${p.RESERVA_ENTROU}, goleiro/zagueiro/lateral sem gol sofrido com 60+ minutos +${p.SEM_GOL_SOFRIDO}, amarelo ${p.CARTAO_AMARELO}, vermelho ${p.CARTAO_VERMELHO}. Capitão conta em dobro.`,
     `Palpite: placar exato +${p.PLACAR_EXATO} ou resultado certo (vitória/empate/derrota) +${p.RESULTADO_CERTO}. Herói: +${p.HEROI} se ele for o craque da rodada (maior pontuação de scout).`,
@@ -60,7 +60,7 @@ const INTENCOES: Intencao[] = [
   { re: /\b(notifica|push|alerta)/, categoria: 'duvida',
     resposta: 'Para receber notificações, toque no sino 🔔 (ou vá em Perfil) e em "Ativar notificações". No iPhone elas só funcionam com o site salvo na Tela de Início: no Safari, Compartilhar → Adicionar à Tela de Início, e abra o Tigre FC por esse ícone.' },
   { re: /\b(capit)/, categoria: 'duvida', resposta: 'O capitão pontua em dobro: tudo o que ele fizer na partida (gol, assistência, cartão…) conta ×2. Escolha na tela de escalação antes do apito inicial.' },
-  { re: /\b(heroi)/, categoria: 'duvida', resposta: `O herói é sua aposta no craque da rodada. Se ele for o jogador com mais pontos de scout do Novorizontino na partida, você ganha +${p.HEROI}.` },
+  { re: /\b(heroi)/, categoria: 'duvida', resposta: `O herói é sua aposta no craque da rodada. Se ele for o jogador com mais pontos de scout do FURIA Novorizontino na partida, você ganha +${p.HEROI}.` },
   { re: /\b(trav|horario|prazo|ate que horas|editar|mudar (a |minha )?escala)/, categoria: 'duvida',
     resposta: 'Você pode montar e mudar sua escalação quantas vezes quiser até o horário de início do jogo. No apito inicial ela trava e não dá mais para alterar.' },
   { re: /\b(liga)/, categoria: 'duvida', resposta: `Para entrar numa liga, use o código do convite em Ligas. Para criar a sua, é preciso chegar ao nível ${NIVEL_CRIAR_LIGA} (o XP vem de escalar, check-in diário, mini-jogos e duelos).` },
@@ -108,7 +108,7 @@ async function contextoDoTorcedor(usuarioId: string) {
   const [prox] = await sql(
     `SELECT p.id, p.adversario, p.inicio, EXISTS (SELECT 1 FROM tfc_escalacoes e WHERE e.partida_id = p.id AND e.usuario_id = $1) AS escalou
      FROM tfc_partidas p WHERE NOT p.simulacao AND p.status <> 'processada' AND p.inicio > now() ORDER BY p.inicio LIMIT 1`, [usuarioId]);
-  if (prox) linhas.push(`Próximo jogo: Novorizontino × ${prox.adversario} em ${new Date(prox.inicio!).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' })} (trava nesse horário). ${prox.escalou === 't' ? 'Já escalou.' : 'Ainda não escalou.'}`);
+  if (prox) linhas.push(`Próximo jogo: FURIA Novorizontino × ${prox.adversario} em ${new Date(prox.inicio!).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' })} (trava nesse horário). ${prox.escalou === 't' ? 'Já escalou.' : 'Ainda não escalou.'}`);
 
   const ultimas = await sql(
     `SELECT p.id, p.adversario, p.competicao, p.placar_nov, p.placar_adv, p.auto_status, p.processado_em
@@ -116,7 +116,7 @@ async function contextoDoTorcedor(usuarioId: string) {
   for (const pa of ultimas) {
     const evs = await sql(
       `SELECT tipo, atleta_id, pontos FROM tfc_pontos_eventos WHERE usuario_id = $1 AND partida_id = $2 AND tipo NOT LIKE 'MARCA_%'`, [usuarioId, pa.id]);
-    const cab = `Rodada ${nomeCompeticao(pa.competicao!)} · Novorizontino ${pa.placar_nov}×${pa.placar_adv} ${pa.adversario}${pa.auto_status === 'parcial' ? ' (estatísticas parciais, em revisão)' : ''}`;
+    const cab = `Rodada ${nomeCompeticao(pa.competicao!)} · FURIA Novorizontino ${pa.placar_nov}×${pa.placar_adv} ${pa.adversario}${pa.auto_status === 'parcial' ? ' (estatísticas parciais, em revisão)' : ''}`;
     if (!evs.length) { linhas.push(`${cab}: o torcedor não escalou nesta rodada.`); continue; }
     const total = evs.reduce((s, e) => s + Number(e.pontos), 0);
     const det = evs.filter((e) => e.tipo !== 'PARTICIPOU')
@@ -131,7 +131,7 @@ async function contextoDoTorcedor(usuarioId: string) {
 // ── Resposta ──────────────────────────────────────────────────────────────
 type RespostaIa = { categoria?: string; prioridade?: string; resposta?: string; escalar?: boolean; resumo?: string };
 
-const SISTEMA = (regras: string, contexto: string) => `Você é a Duda, assistente virtual do Tigre FC, o fantasy do Grêmio Novorizontino no portal O Novorizontino.
+const SISTEMA = (regras: string, contexto: string) => `Você é a Duda, assistente virtual do Tigre FC, o fantasy da torcida do FURIA Novorizontino (antigo Grêmio Novorizontino) no portal O Novorizontino.
 Responda torcedores em português do Brasil, com simpatia de torcida e frases curtas (no máximo 5 frases). Sem gírias ofensivas.
 
 REGRAS OFICIAIS DO JOGO (única fonte de verdade sobre regras):

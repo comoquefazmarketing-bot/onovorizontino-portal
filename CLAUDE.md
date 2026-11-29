@@ -15,11 +15,16 @@ Não há testes automatizados. Verifique as alterações rodando `dev` e testand
 
 ## Visão Geral da Arquitetura
 
-**Portal O Novorizontino** é um portal de notícias para torcedores do Grêmio Novorizontino (clube de futebol brasileiro), construído com Next.js 16 App Router, React 19, TypeScript 5, Tailwind CSS 4 e Supabase.
+**Portal O Novorizontino** é um portal de notícias para torcedores do FURIA Novorizontino (antigo Grêmio Novorizontino; novo nome a partir de 2027, pela parceria com a FURIA), construído com Next.js 16 App Router, React 19, TypeScript 5, Tailwind CSS 4 e Supabase.
 
 O projeto tem dois pilares principais:
 1. **Portal de notícias** — artigos buscados do Supabase (tabela `postagens`), com conteúdo gerado por IA via sistema de agentes.
 2. **Tigre FC** — jogo de fantasy football (`/tigre-fc`) onde torcedores montam escalações, apostam no placar e competem num ranking. Sem dinheiro envolvido; puramente recreativo.
+
+### Nome do clube
+
+Use `CLUBE` de `src/data/clube.ts` ("FURIA Novorizontino") para o time atual. Textos históricos (Série B 2026,
+notícias antigas) mantêm o nome da época; o portal continua "O Novorizontino".
 
 ### Clientes Supabase — dois clientes distintos
 

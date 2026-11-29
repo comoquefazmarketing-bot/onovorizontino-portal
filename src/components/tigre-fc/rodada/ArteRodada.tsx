@@ -2,6 +2,7 @@
 // Arte 1080×1920 (story) do resultado da rodada no Tigre FC: pontos, posição, capitão, palpite e provocação.
 // Renderizada fora da tela só para virar imagem. Só usa imagens do próprio site (o iPhone não captura as de fora).
 import { forwardRef } from 'react';
+import { CLUBE } from '@/data/clube';
 
 const OURO = '#F5C400';
 
@@ -27,8 +28,8 @@ function Variacao({ g }: { g: NonNullable<DadosArteRodada['geral']> }) {
 
 const ArteRodada = forwardRef<HTMLDivElement, { d: DadosArteRodada }>(function ArteRodada({ d }, ref) {
   const fonte = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-  const mandante = d.casa ? 'Novorizontino' : d.adversario;
-  const visitante = d.casa ? d.adversario : 'Novorizontino';
+  const mandante = d.casa ? CLUBE : d.adversario;
+  const visitante = d.casa ? d.adversario : CLUBE;
   const gm = d.casa ? d.placarNov : d.placarAdv, gv = d.casa ? d.placarAdv : d.placarNov;
   const cravou = d.palpite && d.palpite.nov === d.placarNov && d.palpite.adv === d.placarAdv;
   const sinal = (a: number, b: number) => Math.sign(a - b);

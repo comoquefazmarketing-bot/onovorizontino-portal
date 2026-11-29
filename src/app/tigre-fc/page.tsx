@@ -20,12 +20,12 @@ import {
 export const metadata: Metadata = {
   title: 'Tigre FC 2027 — Monte o Time dos Sonhos do Novorizontino | O Novorizontino',
   description:
-    'Pré-temporada do Tigre FC: veja quem está garantido no Novorizontino para 2027, monte seu time dos sonhos para a Série A e vote nos reforços que a torcida quer.',
+    'Pré-temporada do Tigre FC: veja quem está garantido no FURIA Novorizontino para 2027, monte seu time dos sonhos para a Série A e vote nos reforços que a torcida quer.',
   alternates: { canonical: 'https://www.onovorizontino.com.br/tigre-fc' },
   robots: { index: true, follow: true },
   openGraph: {
     title: 'Tigre FC 2027 — Monte o Time dos Sonhos',
-    description: 'Quem o Novorizontino deve contratar para a Série A? Monte seu time e vote.',
+    description: 'Quem o FURIA Novorizontino deve contratar para a Série A? Monte seu time e vote.',
     url: 'https://www.onovorizontino.com.br/tigre-fc',
     images: [{ url: 'https://www.onovorizontino.com.br/tigre-fc/novorizontino-furia.webp', width: 1280, height: 720 }],
     locale: 'pt_BR', type: 'website',

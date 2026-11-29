@@ -14,6 +14,7 @@ import { capturarPng } from '@/lib/tigre-fc/captura';
 import ArteRodada, { type DadosArteRodada } from './ArteRodada';
 import ArteEscalacao, { type DadosArteEscalacao } from './ArteEscalacao';
 import DuelosDaRodada from '../duelo/DuelosDaRodada';
+import { CLUBE } from '@/data/clube';
 
 type Partida = {
   id: string; competicao: string; rodada: number; adversario: string; mando: 'casa' | 'fora'; inicio: string;
@@ -226,14 +227,14 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
         </div>
 
         <div className="relative mt-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
-          {[casa ? 'Novorizontino' : partida.adversario, casa ? partida.adversario : 'Novorizontino'].map((time, k) => (
+          {[casa ? CLUBE : partida.adversario, casa ? partida.adversario : CLUBE].map((time, k) => (
             <div key={time} className={`flex min-w-0 flex-col items-center text-center ${k === 1 ? 'order-3' : ''}`}>
               <div className="relative">
-                <div aria-hidden className={`absolute inset-0 -m-3 rounded-full blur-xl ${time === 'Novorizontino' ? 'bg-yellow-500/30' : 'bg-white/10'}`} />
+                <div aria-hidden className={`absolute inset-0 -m-3 rounded-full blur-xl ${time === CLUBE ? 'bg-yellow-500/30' : 'bg-white/10'}`} />
                 <Escudo nome={time} tamanho={84} className="relative drop-shadow-[0_8px_16px_rgba(0,0,0,.7)]" />
               </div>
-              <p className="mt-3 w-full truncate text-[clamp(.8rem,3.6vw,1.35rem)] font-black uppercase italic leading-none tracking-tight">{time}</p>
-              <p className={`mt-1 text-[9px] font-black uppercase tracking-[0.3em] ${time === 'Novorizontino' ? 'text-yellow-500' : 'text-zinc-500'}`}>{k === 0 ? 'Mandante' : 'Visitante'}</p>
+              <p className="mt-3 line-clamp-2 w-full text-[clamp(.8rem,3.6vw,1.35rem)] font-black uppercase italic leading-[.95] tracking-tight [overflow-wrap:anywhere]">{time}</p>
+              <p className={`mt-1 text-[9px] font-black uppercase tracking-[0.3em] ${time === CLUBE ? 'text-yellow-500' : 'text-zinc-500'}`}>{k === 0 ? 'Mandante' : 'Visitante'}</p>
             </div>
           ))}
           <div className="order-2 flex flex-col items-center px-1">
@@ -349,10 +350,10 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
               <span className="text-sm font-black uppercase">Palpite de placar</span>
               <p className="text-xs text-zinc-500">Placar exato +15 · resultado certo +5</p>
               <div className="mt-3 flex items-center justify-center gap-3">
-                <Placar rotulo={casa ? 'Novorizontino' : partida.adversario} valor={casa ? est.nov : est.adv} editavel={editavel}
+                <Placar rotulo={casa ? CLUBE : partida.adversario} valor={casa ? est.nov : est.adv} editavel={editavel}
                   mudar={(v) => setEst((e) => (casa ? { ...e, nov: v } : { ...e, adv: v }))} />
                 <span className="text-2xl font-black text-zinc-600">×</span>
-                <Placar rotulo={casa ? partida.adversario : 'Novorizontino'} valor={casa ? est.adv : est.nov} editavel={editavel}
+                <Placar rotulo={casa ? partida.adversario : CLUBE} valor={casa ? est.adv : est.nov} editavel={editavel}
                   mudar={(v) => setEst((e) => (casa ? { ...e, adv: v } : { ...e, nov: v }))} />
               </div>
             </div>

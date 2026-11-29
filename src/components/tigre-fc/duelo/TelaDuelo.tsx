@@ -9,6 +9,7 @@ import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
 import Escudo from '@/components/tigre-fc/Escudo';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 import type { Duelo, Lado } from '@/lib/tigre-fc/duelos';
+import { CLUBE } from '@/data/clube';
 
 const corte = (c: number) => `polygon(${c}px 0,100% 0,100% calc(100% - ${c}px),calc(100% - ${c}px) 100%,0 100%,0 ${c}px)`;
 const HEX = 'polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)';
@@ -113,9 +114,9 @@ export default function TelaDuelo({ codigo }: { codigo: string }) {
           </div>
 
           <div className="mt-4 flex items-center justify-center gap-2 text-[11px] font-black uppercase tracking-widest text-zinc-300">
-            <Escudo nome={casa ? 'Novorizontino' : duelo.partida.adversario} tamanho={26} />
-            Rodada {duelo.partida.rodada} · {casa ? 'Novorizontino' : duelo.partida.adversario} × {casa ? duelo.partida.adversario : 'Novorizontino'}
-            <Escudo nome={casa ? duelo.partida.adversario : 'Novorizontino'} tamanho={26} />
+            <Escudo nome={casa ? CLUBE : duelo.partida.adversario} tamanho={26} />
+            Rodada {duelo.partida.rodada} · {casa ? CLUBE : duelo.partida.adversario} × {casa ? duelo.partida.adversario : CLUBE}
+            <Escudo nome={casa ? duelo.partida.adversario : CLUBE} tamanho={26} />
           </div>
           <p className="mt-1 text-center text-[10px] font-bold uppercase tracking-widest text-zinc-500">{quando}</p>
 

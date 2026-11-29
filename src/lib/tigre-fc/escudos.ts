@@ -7,6 +7,8 @@ export const slugClube = (nome: string) =>
 /** Arquivos locais que têm prioridade sobre a busca (slug → caminho em /public). */
 export const LOCAIS: Record<string, string> = {
   novorizontino: '/img/escudo-novorizontino.png',
+  'furia-novorizontino': '/img/escudo-novorizontino.png',
+  'gremio-novorizontino': '/img/escudo-novorizontino.png',
 };
 
 /** Como cada clube se chama na TheSportsDB + pista de cidade para desempatar homônimos. */

@@ -47,7 +47,7 @@ export default function Ligas() {
         <div className="relative mx-auto max-w-3xl px-6 py-12 text-center">
           <p className="text-[10px] font-black uppercase tracking-[0.45em] text-yellow-500">Tigre FC 2027</p>
           <h1 className="mt-3 text-4xl font-black uppercase italic tracking-tighter md:text-5xl">Ligas</h1>
-          <p className="mx-auto mt-3 max-w-lg text-zinc-400">Crie a liga da sua turma, mande o convite no WhatsApp e veja quem entende mais de Novorizontino.</p>
+          <p className="mx-auto mt-3 max-w-lg text-zinc-400">Crie a liga da sua turma, mande o convite no WhatsApp e veja quem entende mais do Tigre.</p>
         </div>
       </section>
 

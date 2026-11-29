@@ -3,7 +3,7 @@ import QuemEoTigre from '@/components/tigre-fc/quem-e/QuemEoTigre';
 
 export const metadata: Metadata = {
   title: 'Quem é o Tigre? · Desafio diário | Tigre FC',
-  description: 'Descubra o jogador do Novorizontino do dia em até 6 chutes. Novo desafio todo dia à meia-noite.',
+  description: 'Descubra o jogador do FURIA Novorizontino do dia em até 6 chutes. Novo desafio todo dia à meia-noite.',
   openGraph: {
     title: 'Quem é o Tigre? 🐯 Desafio diário',
     description: 'Será que você acerta o jogador do dia em até 6 chutes?',

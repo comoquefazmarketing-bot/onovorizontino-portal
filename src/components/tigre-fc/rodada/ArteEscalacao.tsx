@@ -8,6 +8,7 @@ import { SombrasHolofote, BrilhoHolofote, TorresHolofote } from '../pre-temporad
 import { projetar } from '@/lib/tigre-fc/perspectiva';
 import type { SlotCampo } from '../pre-temporada/Campo3D';
 import type { Atleta2027 } from '@/data/tigre-fc-2027';
+import { CLUBE } from '@/data/clube';
 
 export type DadosArteEscalacao = {
   competicao: string; rodada: number; adversario: string; casa: boolean; formacao: string;
@@ -43,8 +44,8 @@ function Chip({ rotulo, valor, cor = CLARO }: { rotulo: string; valor: string; c
 }
 
 const ArteEscalacao = forwardRef<HTMLDivElement, { d: DadosArteEscalacao }>(function ArteEscalacao({ d }, ref) {
-  const mandante = d.casa ? 'Novorizontino' : d.adversario;
-  const visitante = d.casa ? d.adversario : 'Novorizontino';
+  const mandante = d.casa ? CLUBE : d.adversario;
+  const visitante = d.casa ? d.adversario : CLUBE;
   const pm = d.casa ? d.palpite.nov : d.palpite.adv, pv = d.casa ? d.palpite.adv : d.palpite.nov;
   const nomeDe = (id: string | null) => d.slots.find((s) => s.id === id)?.atleta?.nome ?? '—';
   const avatarLocal = d.avatar && d.avatar.startsWith('/') ? d.avatar : null;

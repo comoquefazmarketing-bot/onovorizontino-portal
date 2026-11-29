@@ -17,7 +17,7 @@ import PlacarTorcida from '@/components/tigre-fc/jogador/PlacarTorcida';
 export const metadata: Metadata = {
   title: 'O Novorizontino — A mídia independente do torcedor aurinegro',
   description:
-    'Notícias, análises, escalações e o Tigre FC — o fantasy game da torcida do Novorizontino. Cobertura independente do campeão da Série B 2026 rumo à Série A 2027.',
+    'Notícias, análises, escalações e o Tigre FC — o fantasy game da torcida do FURIA Novorizontino. Cobertura independente do campeão da Série B 2026 rumo à Série A 2027.',
   metadataBase: new URL('https://www.onovorizontino.com.br'),
   alternates: {
     canonical: 'https://www.onovorizontino.com.br',
@@ -81,7 +81,7 @@ const jsonLd = {
       '@id': 'https://www.onovorizontino.com.br/#website',
       url: 'https://www.onovorizontino.com.br',
       name: 'O Novorizontino',
-      description: 'Mídia independente do torcedor do Novorizontino',
+      description: 'Mídia independente do torcedor do FURIA Novorizontino',
       publisher: { '@id': 'https://www.onovorizontino.com.br/#organization' },
       inLanguage: 'pt-BR',
       potentialAction: {

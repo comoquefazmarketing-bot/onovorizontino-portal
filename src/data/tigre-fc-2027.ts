@@ -1,3 +1,4 @@
+import { CLUBE } from '@/data/clube';
 // Tigre FC — Temporada 2027 (pré-temporada)
 // Dados editoriais mantidos no código enquanto o novo banco não está no ar.
 // Para incluir um reforço anunciado: adicione um item em ELENCO_2027 com status 'reforco'.
@@ -144,7 +145,7 @@ export type SituacaoSerieA = 'subiu' | 'playoff' | 'risco' | 'garantido';
 export interface ClubeSerieA { nome: string; uf: string; situacao: SituacaoSerieA }
 
 export const SERIE_A_2027: ClubeSerieA[] = [
-  { nome: 'Novorizontino',    uf: 'SP', situacao: 'subiu' },
+  { nome: CLUBE,    uf: 'SP', situacao: 'subiu' },
   { nome: 'Juventude',        uf: 'RS', situacao: 'subiu' },
   { nome: 'Vila Nova',        uf: 'GO', situacao: 'subiu' },
   { nome: 'Fortaleza',        uf: 'CE', situacao: 'playoff' },
@@ -181,7 +182,7 @@ export type TagPaulista = 'grande' | 'interior' | 'subiu' | 'casa';
 export interface ClubePaulista { nome: string; cidade: string; tag: TagPaulista }
 
 export const PAULISTAO_2027: ClubePaulista[] = [
-  { nome: 'Novorizontino',       cidade: 'Novo Horizonte',        tag: 'casa' },
+  { nome: CLUBE,       cidade: 'Novo Horizonte',        tag: 'casa' },
   { nome: 'Corinthians',         cidade: 'São Paulo',             tag: 'grande' },
   { nome: 'Palmeiras',           cidade: 'São Paulo',             tag: 'grande' },
   { nome: 'Santos',              cidade: 'Santos',                tag: 'grande' },
@@ -199,7 +200,7 @@ export const PAULISTAO_2027: ClubePaulista[] = [
   { nome: 'Ferroviária',         cidade: 'Araraquara',            tag: 'subiu' },
 ];
 
-/** Jogos do Novorizontino na 1ª fase do Paulistão 2027 (tabela da FPF de 25/11/2026). Horários e estádios: a FPF ainda vai divulgar. */
+/** Jogos do Tigre na 1ª fase do Paulistão 2027 (tabela da FPF de 25/11/2026). Horários e estádios: a FPF ainda vai divulgar. */
 export interface JogoTabela { rodada: number; data: string; diaSemana: string; adversario: string; mando: 'casa' | 'fora' }
 export const TABELA_PAULISTAO_2027: JogoTabela[] = [
   { rodada: 1, data: '2027-01-10', diaSemana: 'dom', adversario: 'Corinthians',         mando: 'fora' },
@@ -220,7 +221,7 @@ export const TAG_PAULISTA_LABEL: Record<TagPaulista, string> = {
 
 /** Clubes de origem aceitos no Mercado da Torcida. */
 export const CLUBES_ORIGEM = [
-  ...SERIE_A_2027.filter((c) => c.nome !== 'Novorizontino').map((c) => c.nome),
+  ...SERIE_A_2027.filter((c) => c.nome !== CLUBE).map((c) => c.nome),
   ...PAULISTAO_2027.filter((c) => !SERIE_A_2027.some((a) => a.nome === c.nome) && c.nome !== 'Red Bull Bragantino').map((c) => c.nome),
   'Clube da Série B', 'Futebol do exterior', 'Sem clube', 'Outro',
 ];

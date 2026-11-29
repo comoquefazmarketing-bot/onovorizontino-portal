@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: 'O Portal O Novorizontino é o principal veículo de jornalismo digital independente dedicado à cobertura do Grêmio Novorizontino. Conheça nossa história, missão e equipe.',
   openGraph: {
     title: 'Sobre | Portal O Novorizontino',
-    description: 'O principal veículo de cobertura independente do Grêmio Novorizontino.',
+    description: 'O principal veículo de cobertura independente do FURIA Novorizontino (antigo Grêmio Novorizontino).',
     url: 'https://www.onovorizontino.com.br/sobre',
     type: 'website',
   },
@@ -90,7 +90,7 @@ export default function SobrePage() {
 
           <p className="fade-3 text-zinc-400 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
             Somos o principal veículo de comunicação digital dedicado exclusivamente ao{' '}
-            <strong className="text-white">Grêmio Novorizontino</strong> — o Tigre do Vale, campeão da Série B 2026 e estreante na Série A em 2027.
+            <strong className="text-white">FURIA Novorizontino</strong> (antigo Grêmio Novorizontino) — o Tigre do Vale, campeão da Série B 2026 e estreante na Série A em 2027.
           </p>
         </div>
       </header>

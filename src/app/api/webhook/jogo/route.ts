@@ -101,7 +101,7 @@ function detectarEvento(
 
 function slugParaNome(slug: string): string {
   const mapa: Record<string, string> = {
-    'novorizontino': 'Novorizontino', 'gremio-novorizontino': 'Novorizontino',
+    'novorizontino': 'FURIA Novorizontino', 'gremio-novorizontino': 'FURIA Novorizontino', 'furia-novorizontino': 'FURIA Novorizontino',
     'avai': 'Avaí', 'criciuma': 'Criciúma', 'botafogo-sp': 'Botafogo-SP',
     'america-mg': 'América-MG', 'atletico-mg': 'Atlético-MG', 'goias': 'Goiás',
     'sport': 'Sport', 'cuiaba': 'Cuiabá', 'crb': 'CRB', 'athletic': 'Athletic',
