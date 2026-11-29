@@ -13,7 +13,7 @@ const ORIGENS_OK = [
   /^http:\/\/localhost:\d+$/,
 ];
 // Rotas chamadas servidor-a-servidor (protegidas por segredo próprio, sem cookie).
-const SERVIDOR_A_SERVIDOR = /^\/api\/(agents|webhook|cron|voxsports|admin\/limpar-posts|tigre-fc\/(cron-processar|calcular-pontos|processar-resultado))(\/|$)/;
+const SERVIDOR_A_SERVIDOR = /^\/api\/(agents|webhook|cron|voxsports|admin\/limpar-posts|tigre-fc\/cron-processar)(\/|$)/;
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;

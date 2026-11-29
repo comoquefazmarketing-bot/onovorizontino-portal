@@ -33,10 +33,23 @@ O projeto tem dois pilares principais:
 
 - `postagens` — artigos de notícias (`status`, `titulo`, `slug`, `categoria`, `imagem_capa`, `conteudo`, `autor_ia`)
 - `jogos` — calendário de partidas (`rodada`, `competicao`, `mandante_slug`, `visitante_slug`, `placar_*`, `finalizado`, `data_hora`)
-- `tigre_fc_usuarios` — usuários do fantasy vinculados por `google_id` (Google OAuth)
-- `tigre_fc_escalacoes` — escalação por usuário por partida (`formacao`, `capitao_id`, `heroi_id`, `palpite_*`)
-- `tigre_fc_scouts_jogadores` — estatísticas por jogador por partida (gols, assistências, minutos, cartões)
-- `tigre_fc_pontuacoes` — resultados de pontuação calculados; populado pela RPC do Supabase `processar_jogo_completo`
+
+As tabelas `tigre_fc_*` do Supabase são da temporada 2026 (arquivo em `/tigre-fc/temporada-2026`).
+
+### Tigre FC 2027 (Neon Postgres + Upstash Redis)
+
+O jogo atual não usa Supabase. Banco Neon via HTTP em `src/lib/db.ts` (`DATABASE_URL`); o schema é criado
+de forma idempotente por `garantirSchema()`. Redis (Upstash REST) em `src/lib/kv.ts` para ranking de XP,
+limites e cache.
+
+- Tabelas `tfc_*`: usuários, XP (`tfc_xp_eventos`), partidas, escalações, scouts, eventos de pontos,
+  ligas, conquistas, divisões, boatos, avisos (`tfc_avisos`), duelos (`tfc_duelos`), notificações (`tfc_push`).
+- Regras puras: `src/lib/tigre-fc/progresso.ts` (XP, níveis, patentes e divisões I/II/III, missões) e
+  `src/lib/tigre-fc/pontuacao.ts` (pontuação, conquistas, divisões de fim de competição).
+- Rodadas e rankings: `rodada.ts` · social/avisos: `social.ts` · duelos 1×1: `duelos.ts` · push: `push.ts`
+  · automação (ESPN, a cada 10 min pelo GitHub Actions): `automacao.ts` + `fontes.ts`.
+- Simulação com bots (admin): `simulacao.ts`; partidas/ligas com `simulacao = true` e usuários com `bot = true`
+  ficam fora de XP, conquistas, rankings reais e da contagem regressiva.
 
 ### Sistema de agentes de IA (`src/lib/agents/`)
 
@@ -55,7 +68,7 @@ Cada agente tem uma rota de API correspondente em `src/app/api/agents/[agent]/ro
 
 ### Constantes de pontuação do Tigre FC (fonte canônica)
 
-Definidas em `src/app/api/tigre-fc/calcular-pontos/route.ts`:
+Definidas em `src/lib/tigre-fc/pontuacao.ts` (`PONTOS`):
 
 ```
 GOL: 8 | ASSIST: 5 | TITULAR_60MIN: 2 | SEM_GOL_SOFRIDO: 5
@@ -63,24 +76,27 @@ PLACAR_EXATO: 15 | RESULTADO_CERTO: 5 | HEROI: 10 | RESERVA_ENTROU: 3
 CARTAO_AMARELO: -2 | CARTAO_VERMELHO: -5
 ```
 
-O cálculo de pontos é disparado server-side via POST `/api/tigre-fc/calcular-pontos` (protegido por `TIGRE_FC_ADMIN_SECRET`), que chama a RPC do Supabase `processar_jogo_completo`.
+Mais: capitão ×2, leitura de jogo (+1 por titular, +3 formação, +15 com os 11). Os pontos saem em
+`processarPartida()` (`rodada.ts`), chamada pela automação depois do jogo ou pelo admin; ela também gera
+os avisos, fecha os duelos e manda as notificações.
 
 ### Convenções de diretório de componentes
 
 ```
 src/components/
-  layout/        # Chrome global: PortalHeader, Footer, Ticker, Navbar, LgpdBanner
-  home/          # Específicos da home: HomeHero, EscalacaoPopup, HomeNewsGrid
-  tigre-fc/      # Toda a UI do jogo fantasy: seletor de escalação, chat, ranking, perfil
-  sections/      # Seções reutilizáveis: CTCarousel, Manifesto, ProximoDuelo
-  ads/           # Banners de anúncio (Google AdSense)
-  videos/        # TVNovorizontino, MainShortsSection
-  widgets/       # NovorizontinoWidget (embed externo de calendário)
+  layout/        # Chrome global: PortalHeader, Footer, HomeNewsGrid
+  shell/         # AppShell e barra inferior do app
+  home/          # Específicos da home
+  portal/        # Peças do portal de notícias
+  sections/      # Seções da home: Manifesto, CTSection, TigreFCShowcase, NovaEraFuria
+  ads/           # Banners de anúncio (Google AdSense; hoje fora do ar)
+  tigre-fc/      # O jogo: jogador/ (perfil, ranking, emblemas), rodada/ (escalação, cards), ligas/,
+                 # duelo/, subida/ (comemoração de nível), pre-temporada/ (campo 3D, cards), admin/
 ```
 
-**Arquivos legados — não usar.** A raiz de `src/components/` contém arquivos soltos que são versões antigas dos componentes canônicos nos subdiretórios acima:
-`BannerComercial.tsx`, `BannerMaster.tsx`, `Footer.tsx`, `Header.tsx`, `HomeHero.tsx`, `MatchCard.tsx`, `Navbar.tsx`, `NewsCard.tsx`, `NewsGrid.tsx`, `Sidebar.tsx`.
-Todo código novo deve importar sempre dos subdiretórios (`layout/`, `home/`, etc.), nunca desses arquivos na raiz.
+Em 29/11/2026 o código antigo sem uso (componentes soltos da raiz, UI da temporada 2026, hooks e rotas da era
+Supabase/SofaScore) foi removido; o histórico do git guarda tudo. Antes de criar componente novo, procure um
+equivalente nessas pastas.
 
 ### Roteamento
 
@@ -96,7 +112,8 @@ Todo código novo deve importar sempre dos subdiretórios (`layout/`, `home/`, e
 
 ### Fluxo de autenticação
 
-A autenticação usa Google OAuth via Supabase Auth. Após o login, uma linha em `tigre_fc_usuarios` é criada/buscada usando `google_id = user.id`. Client components usam `supabase.auth.getUser()` de `src/lib/supabase.ts`.
+Tigre FC 2027: Google OAuth próprio em `src/lib/tigre-fc/sessao.ts` (cookie `tfc_sessao` assinado com HMAC;
+admins por e-mail em `TIGRE_FC_ADMINS`). O Supabase Auth só aparece no arquivo da temporada 2026.
 
 ### Variáveis de ambiente necessárias
 
@@ -106,7 +123,11 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY
 AGENTS_SECRET          # Opcional: protege as rotas de API dos agentes
 WEBHOOK_SECRET         # Opcional: alternativa ao AGENTS_SECRET
-TIGRE_FC_ADMIN_SECRET  # Protege rotas legadas de admin (mín. 16 caracteres; sem ele, ficam desligadas)
+TIGRE_FC_ADMIN_SECRET  # Protege rotas de admin do portal (limpeza de posts; mín. 16 caracteres)
+DATABASE_URL           # Neon (Tigre FC 2027)
+UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN  # (ou KV_REST_API_*) ranking e limites
+AUTH_GOOGLE_ID / AUTH_GOOGLE_SECRET / AUTH_SECRET  # login do Tigre FC; AUTH_SECRET também gera as chaves de push
+TIGRE_FC_ADMINS        # e-mails de admin do Tigre FC
 ```
 
 ### Domínios de imagem do Next.js
