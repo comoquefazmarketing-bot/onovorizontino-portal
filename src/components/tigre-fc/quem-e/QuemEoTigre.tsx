@@ -7,6 +7,7 @@ import { ELENCO_2027, POSICAO_LABEL, type Posicao } from '@/data/tigre-fc-2027';
 import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 import ArteStory from './ArteStory';
+import { capturarPng } from '@/lib/tigre-fc/captura';
 
 type Estado = 'certo' | 'perto' | 'errado';
 type Comparacao = {
@@ -120,11 +121,7 @@ export default function QuemEoTigre() {
     if (!arteRef.current || !jogo) return;
     setGerando(true); setAviso(null);
     try {
-      const { toPng } = await import('html-to-image');
-      const base = { pixelRatio: 1, width: 1080, height: 1920, backgroundColor: '#000' };
-      let url: string;
-      try { url = await toPng(arteRef.current, { ...base, cacheBust: true }); }
-      catch { url = await toPng(arteRef.current, { ...base, skipFonts: true }); }
+      const url = await capturarPng(arteRef.current, { width: 1080, height: 1920, backgroundColor: '#000' });
       const nome = `quem-e-o-tigre-${jogo.numero}.png`;
       const blob = await (await fetch(url)).blob();
       const file = new File([blob], nome, { type: 'image/png' });

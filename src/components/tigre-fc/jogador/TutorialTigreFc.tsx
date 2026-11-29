@@ -23,7 +23,7 @@ const PASSOS: Passo[] = [
     dica: 'Compartilhe a arte do seu time e ganhe +20 XP.' },
   { alvo: '#mercado', icone: '🔎', titulo: 'Mercado da Torcida',
     texto: 'Procure qualquer jogador no Olheiro e peça a contratação. O ranking mostra os reforços mais pedidos pela torcida.',
-    dica: 'Cada pedido vale +10 XP (até 3 por dia).' },
+    dica: 'Ali também tem o Vem ou Não Vem?: crave se os boatos do mercado vão se confirmar e ganhe +25 XP por acerto.' },
   { alvo: '#adversarios', icone: '⚔️', titulo: 'Conheça os rivais',
     texto: 'Os adversários do Paulistão e da primeira Série A da história do clube, com quem é clássico e quem subiu junto.' },
   { alvo: 'nav[aria-label="Navegação rápida"] a[href="/tigre-fc/escalar"]', icone: '🎯', titulo: 'Escalação da rodada',
@@ -36,7 +36,7 @@ const PASSOS: Passo[] = [
     dica: 'Ligas e escalação ficam no seu perfil, junto com as missões da semana (baú de +100 XP).' },
 ];
 
-const CHAVE = 'tfc27:tutorial:v3';
+const CHAVE = 'tfc27:tutorial:v4';
 const MARGEM = 10;
 
 type Caixa = { top: number; left: number; width: number; height: number };

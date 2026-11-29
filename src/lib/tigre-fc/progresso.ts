@@ -2,7 +2,7 @@
 // Fonte: docs/TIGRE-FC-ARQUITETURA-GAME.md §2.
 
 export type Acao = 'primeiro_login' | 'login_diario' | 'voto_mercado' | 'time_sonhos' | 'leitura' | 'bau_semanal'
-  | 'escalou_rodada' | 'sequencia_5' | 'cravou_placar' | 'leitura_perfeita' | 'tigre_do_dia' | 'tigre_do_dia_rapido';
+  | 'escalou_rodada' | 'sequencia_5' | 'cravou_placar' | 'leitura_perfeita' | 'tigre_do_dia' | 'tigre_do_dia_rapido' | 'boato_palpite' | 'boato_acerto';
 
 export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: string }> = {
   primeiro_login: { xp: 50, rotulo: 'Boas-vindas ao Tigre FC' },
@@ -17,6 +17,8 @@ export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: strin
   leitura_perfeita: { xp: 80, rotulo: 'Leitura perfeita (11/11)' },
   tigre_do_dia:   { xp: 30, rotulo: 'Acertou o Quem é o Tigre?' },
   tigre_do_dia_rapido: { xp: 20, rotulo: 'Bônus: Tigre do dia em até 3 chutes' },
+  boato_palpite:  { xp: 5, limiteDia: 5, rotulo: 'Palpite no Vem ou Não Vem?' },
+  boato_acerto:   { xp: 25, rotulo: 'Acertou um boato do mercado' },
 };
 
 /** Ações que o navegador pode reportar (as outras só o servidor concede). */
@@ -73,6 +75,7 @@ const CATALOGO: Missao[] = [
   { id: 'votar3',    titulo: 'Vote em 3 reforços no Mercado da Torcida', acao: 'voto_mercado', meta: 3, link: '/tigre-fc#mercado',         cta: 'Votar' },
   { id: 'sonhos1',   titulo: 'Monte e compartilhe o seu Time dos Sonhos', acao: 'time_sonhos',  meta: 1, link: '/tigre-fc#time-dos-sonhos', cta: 'Montar' },
   { id: 'ler3',      titulo: 'Leia 3 matérias do portal até o fim',      acao: 'leitura',      meta: 3, link: '/noticias',                 cta: 'Ler' },
+  { id: 'boatos3',   titulo: 'Dê palpite em 3 boatos do Vem ou Não Vem?', acao: 'boato_palpite', meta: 3, link: '/tigre-fc/vem-ou-nao-vem', cta: 'Palpitar' },
   { id: 'quem3',     titulo: 'Acerte o Quem é o Tigre? em 3 dias',      acao: 'tigre_do_dia', meta: 3, link: '/tigre-fc/quem-e',          cta: 'Jogar' },
   { id: 'presenca4', titulo: 'Faça check-in em 4 dias da semana',         acao: 'login_diario', meta: 4, link: '/tigre-fc/perfil',          cta: 'Ver' },
 ];

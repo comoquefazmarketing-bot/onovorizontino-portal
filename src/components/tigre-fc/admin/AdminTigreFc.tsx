@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ELENCO_2027, FORMACOES, PAULISTAO_2027, SERIE_A_2027, POSICAO_LABEL } from '@/data/tigre-fc-2027';
 import { COMPETICOES, nomeCompeticao, type Scout } from '@/lib/tigre-fc/pontuacao';
+import AdminBoatos from './AdminBoatos';
 
 type Partida = {
   id: string; competicao: string; rodada: number; adversario: string; mando: string; inicio: string; status: string;
@@ -74,6 +75,7 @@ export default function AdminTigreFc() {
       </section>
 
       <LigaPatrocinada avisar={avisar} />
+      <AdminBoatos avisar={avisar} />
       <Ferramentas avisar={avisar} />
     </Tela>
   );

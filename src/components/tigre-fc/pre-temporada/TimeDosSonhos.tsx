@@ -7,6 +7,7 @@ import SeletorFifa, { type Escolha } from './SeletorFifa';
 import PosterTime from './PosterTime';
 import { ELENCO_2027, FORMACOES, TECNICO_2027, type Posicao } from '@/data/tigre-fc-2027';
 import { ganharXp } from '@/lib/tigre-fc/xp-cliente';
+import { capturarPng } from '@/lib/tigre-fc/captura';
 
 interface Estado {
   formacao: string;
@@ -122,12 +123,8 @@ export default function TimeDosSonhos() {
   }
 
   async function gerarImagem(): Promise<string> {
-    const { toPng } = await import('html-to-image');
     const no = posterRef.current ?? capturaRef.current!;
-    const base = { pixelRatio: 1, width: 1080, height: 1350, backgroundColor: '#05090d' };
-    // 1ª tentativa completa; se a incorporação de fontes falhar, tenta de novo sem fontes externas
-    try { return await toPng(no, { ...base, cacheBust: true }); }
-    catch { return await toPng(no, { ...base, skipFonts: true }); }
+    return capturarPng(no, { width: 1080, height: 1350, backgroundColor: '#05090d' });
   }
 
   function baixar(dataUrl: string, nome: string) {

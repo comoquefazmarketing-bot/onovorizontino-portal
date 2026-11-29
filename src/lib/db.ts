@@ -137,6 +137,15 @@ export function garantirSchema(): Promise<void> {
           PRIMARY KEY (usuario_id, competicao))` },
       // Banco de reservas (até 5) na escalação da rodada
       { query: `ALTER TABLE tfc_escalacoes ADD COLUMN IF NOT EXISTS reservas text NOT NULL DEFAULT ''` },
+      // ── Vem ou Não Vem? (boatos do mercado) ──
+      { query: `CREATE TABLE IF NOT EXISTS tfc_boatos (
+          id uuid PRIMARY KEY DEFAULT gen_random_uuid(), jogador text NOT NULL, posicao text NOT NULL, clube text NOT NULL,
+          fonte_nome text NOT NULL, fonte_url text, foto text, prazo timestamptz,
+          status text NOT NULL DEFAULT 'aberto', criado_em timestamptz NOT NULL DEFAULT now(), resolvido_em timestamptz)` },
+      { query: `CREATE TABLE IF NOT EXISTS tfc_boato_palpites (
+          boato_id uuid NOT NULL REFERENCES tfc_boatos(id) ON DELETE CASCADE,
+          usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          vem boolean NOT NULL, criado_em timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (boato_id, usuario_id))` },
     ]).then(() => undefined).catch((e) => { schemaPronto = null; throw e; });
   }
   return schemaPronto;

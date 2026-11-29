@@ -152,6 +152,9 @@ export default function TigreFC2027Page() {
             <div>
               <div className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em] mb-2">Mercado da Torcida</div>
               <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter">Quem você quer no Jorjão?</h2>
+              <a href="/tigre-fc/vem-ou-nao-vem" className="mt-4 inline-flex items-center gap-3 rounded-2xl border border-green-500/40 bg-green-500/10 px-4 py-3 text-sm font-black uppercase italic text-green-300 hover:bg-green-500/20">
+                📡 Vem ou não vem? Crave os boatos do mercado →
+              </a>
             </div>
             {/* Espaço comercial — cota de patrocínio do Mercado */}
             <a href={`${WHATS}?text=${encodeURIComponent('Quero apresentar o Mercado da Torcida do Tigre FC')}`} target="_blank" rel="noopener noreferrer"

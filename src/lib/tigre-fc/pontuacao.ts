@@ -116,6 +116,7 @@ export const CONQUISTAS: { id: string; icone: string; nome: string; texto: strin
   { id: 'presenca', icone: '🔥', nome: 'Presença de elenco', texto: 'Escalou em 10 rodadas.' },
   { id: 'cartola', icone: '🏆', nome: 'Cartola da torcida', texto: 'Criou uma liga com 10 ou mais membros.' },
   { id: 'mercado_aberto', icone: '🗳️', nome: 'Mercado aberto', texto: 'Pediu 10 reforços no Mercado da Torcida.' },
+  { id: 'faro_de_mercado', icone: '📡', nome: 'Faro de mercado', texto: 'Acertou 5 boatos no Vem ou Não Vem?.' },
 ];
 
 // ── Divisões (fim de competição, por percentil) ────────────────────────────
