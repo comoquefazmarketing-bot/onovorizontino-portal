@@ -12,6 +12,9 @@ const PASSOS: Passo[] = [
   { alvo: '[data-tutorial="jogador"]', icone: '⚡', titulo: 'Seu perfil de jogador',
     texto: 'Entre com o Google e cada ação no portal vira XP. O XP sobe seu nível e sua patente, de Filhote até Imortal.',
     dica: 'Só de entrar você já ganha 50 XP de boas-vindas.' },
+  { alvo: '[data-tutorial="quem-e"]', icone: '🧩', titulo: 'Quem é o Tigre?',
+    texto: 'Todo dia um jogador misterioso do elenco. Você tem 6 chutes e a foto vai ficando nítida a cada erro. As pistas coloridas mostram se você chegou perto.',
+    dica: 'Acertou? Poste o story no Instagram e desafie os amigos. Vale +30 XP por dia.' },
   { alvo: '#elenco', icone: '🃏', titulo: 'Elenco 2027',
     texto: 'Os cards são os jogadores garantidos para a temporada. O selo mostra até quando vai o contrato de cada um.',
     dica: 'Os cards pretos com os escudos são vagas abertas: reforços que ainda vão chegar.' },
@@ -33,7 +36,7 @@ const PASSOS: Passo[] = [
     dica: 'Ligas e escalação ficam no seu perfil, junto com as missões da semana (baú de +100 XP).' },
 ];
 
-const CHAVE = 'tfc27:tutorial:v2';
+const CHAVE = 'tfc27:tutorial:v3';
 const MARGEM = 10;
 
 type Caixa = { top: number; left: number; width: number; height: number };

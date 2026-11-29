@@ -300,3 +300,8 @@ html { scroll-padding-top: calc(var(--shell-top) + 12px); }
 
 /* Âncoras não ficam escondidas atrás do header fixo */
 main section[id] { scroll-margin-top: var(--shell-top, 64px); }
+
+/* Quem é o Tigre? — pista vira como carta */
+@keyframes tfc-pista-vira { from { transform: rotateX(90deg); opacity: .2; } to { transform: rotateX(0); opacity: 1; } }
+.tfc-pista { animation: tfc-pista-vira .45s cubic-bezier(.2, 1.1, .4, 1) both; }
+@media (prefers-reduced-motion: reduce) { .tfc-pista { animation: none; } }

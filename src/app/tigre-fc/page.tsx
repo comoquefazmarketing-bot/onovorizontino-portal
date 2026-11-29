@@ -9,6 +9,7 @@ import MercadoTorcida from '@/components/tigre-fc/pre-temporada/MercadoTorcida';
 import Adversarios from '@/components/tigre-fc/pre-temporada/Adversarios';
 import BarraJogador from '@/components/tigre-fc/jogador/BarraJogador';
 import AbrirNoTopo from '@/components/tigre-fc/jogador/AbrirNoTopo';
+import CardQuemE from '@/components/tigre-fc/quem-e/CardQuemE';
 import TutorialTigreFc, { BotaoComoJogar } from '@/components/tigre-fc/jogador/TutorialTigreFc';
 import {
   ELENCO_2027, VAGAS_ABERTAS, TECNICO_2027, ATUALIZADO_EM,
@@ -51,6 +52,7 @@ export default function TigreFC2027Page() {
     <>
       <main className="min-h-screen bg-black text-white">
         <div data-tutorial="jogador"><BarraJogador /></div>
+        <CardQuemE />
         <TutorialTigreFc />
         <AbrirNoTopo />
 
