@@ -34,18 +34,33 @@ export function mapearAtleta(r: Ref): string | null {
   if (!n) return null;
   const exato = INDICE.find((a) => a.nomes.includes(n));
   if (exato) return exato.id;
+  // Fora do nome exato, camisa diferente desclassifica (ex.: "Mayk #77" ≠ "Maykon Jesus #66").
+  const numeroOk = (a: (typeof INDICE)[number]) => !r.numero || !a.numero || a.numero === r.numero;
   const partes = n.split(' ');
   const ultimo = partes[partes.length - 1];
-  // "J. Lora" / "L. Oyama": inicial + sobrenome
-  const abreviado = partes.length >= 2 && partes[0].length === 1
-    ? INDICE.filter((a) => a.nomes.some((x) => x.endsWith(` ${ultimo}`) && x.startsWith(partes[0])))
-    : [];
-  if (abreviado.length === 1) return abreviado[0].id;
-  const porUltimo = INDICE.filter((a) => a.nomes.some((x) => x.split(' ').includes(ultimo)));
-  if (porUltimo.length === 1) return porUltimo[0].id;
-  const contem = INDICE.filter((a) => a.nomes.some((x) => x.length > 3 && (n.includes(x) || x.includes(n))));
-  if (contem.length === 1) return contem[0].id;
-  if (r.numero) { const porNumero = INDICE.filter((a) => a.numero === r.numero); if (porNumero.length === 1) return porNumero[0].id; }
+  const tokens = (x: string) => x.split(' ');
+  const unico = (lista: typeof INDICE) => (lista.length === 1 ? lista[0].id : null);
+  // "J. Lora" / "L. Oyama": inicial + sobrenome (palavra inteira)
+  if (partes.length >= 2 && partes[0].length === 1) {
+    const r1 = unico(INDICE.filter((a) => numeroOk(a) && a.nomes.some((x) => tokens(x).includes(ultimo) && x.startsWith(partes[0]))));
+    if (r1) return r1;
+  }
+  // Sobrenome (palavra inteira, 3+ letras) que só um atleta tem
+  if (ultimo.length >= 3) {
+    const r2 = unico(INDICE.filter((a) => numeroOk(a) && a.nomes.some((x) => tokens(x).includes(ultimo))));
+    if (r2) return r2;
+  }
+  // Todas as palavras de um nome contidas no outro (palavras inteiras): "Rômulo Simão" ↔ "Rômulo"
+  const r3 = unico(INDICE.filter((a) => numeroOk(a) && a.nomes.some((x) => {
+    const tx = tokens(x).filter((t) => t.length >= 3), tn = partes.filter((t) => t.length >= 3);
+    return tx.length > 0 && tn.length > 0 && (tx.every((t) => tn.includes(t)) || tn.every((t) => tx.includes(t)));
+  })));
+  if (r3) return r3;
+  // Último recurso: camisa única no elenco + primeira palavra igual
+  if (r.numero) {
+    const r4 = unico(INDICE.filter((a) => a.numero === r.numero && a.nomes.some((x) => tokens(x)[0] === partes[0])));
+    if (r4) return r4;
+  }
   return null;
 }
 
