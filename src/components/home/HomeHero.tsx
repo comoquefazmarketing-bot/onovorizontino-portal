@@ -17,6 +17,7 @@ interface Post {
   imagem_capa: string | null;
   resumo_ia: string | null;
   criado_em: string;
+  foco?: string;
 }
 
 async function fetchHeroPost(): Promise<Post | null> {
@@ -58,6 +59,8 @@ export default async function HomeHero() {
         priority
         sizes="100vw"
         className="object-cover"
+        // Sem foco definido, privilegia a parte de cima (rostos) em vez do centro
+        style={{ objectPosition: post?.foco ?? 'center 25%' }}
         placeholder={post?.imagem_capa ? 'empty' : 'blur'}
         blurDataURL={post?.imagem_capa ? undefined : FALLBACK_BLUR}
       />
@@ -67,22 +70,12 @@ export default async function HomeHero() {
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent pointer-events-none" />
 
       {/* Conteúdo */}
-      <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-12">
+      <div className="absolute inset-0 flex flex-col justify-end p-6 sm:justify-between md:p-12">
 
-        {/* Topo: logo-selo + label */}
-        <div className="flex items-center gap-4">
-          <Link href="/" aria-label="Página inicial O Novorizontino">
-            <img
-              src="/assets/logos/LOGO - O NOVORIZONTINO.png"
-              alt="O Novorizontino"
-              className="h-10 md:h-14 w-auto object-contain drop-shadow-[0_0_20px_rgba(245,196,0,0.4)] transition-opacity hover:opacity-80"
-            />
-          </Link>
-          <span className="hidden sm:block h-5 w-px bg-white/20" />
-          <span className="hidden sm:block font-body text-[10px] font-black uppercase tracking-[0.4em] text-white/50">
-            Portal da torcida
-          </span>
-        </div>
+        {/* Selo (o logo já está no cabeçalho do portal) */}
+        <span className="hidden sm:block font-body text-[10px] font-black uppercase tracking-[0.4em] text-white/50">
+          Portal da torcida
+        </span>
 
         {/* Rodapé: conteúdo editorial */}
         {post ? (

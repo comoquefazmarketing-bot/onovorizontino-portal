@@ -13,6 +13,8 @@ export interface MateriaEstatica {
   conteudo: string;
   autor_ia: string;
   imagem_capa: string | null;
+  /** Onde está o assunto da foto (CSS object-position). No celular a capa é cortada; isto mantém o rosto à vista. */
+  foco?: string;
   criado_em: string;
   fonte_nome: string;
   fonte_url: string;
@@ -166,6 +168,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     conteudo: ALVARINO.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/ivan-alvarino-despedida.webp',
+    foco: '74% 18%',
     criado_em: '2026-11-28T23:30:00-03:00',
     fonte_nome: 'Instagram de Iván Alvariño (@a.ivanalvarino)',
     fonte_url: 'https://www.instagram.com/a.ivanalvarino/',

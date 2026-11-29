@@ -12,7 +12,7 @@ const LOGO_TIGRE    = '/img/tigre-fc-logo.png';
 const PLAYERS = [
   { name: 'JORDI',        short: 'JORDI',  pos: 'GOL', num: 93, ovr: 90, rar: 'toty'   as const, foto: `${A}/jordi.webp`         },
   { name: 'LUÍS OYAMA',   short: 'OYAMA',  pos: 'VOL', num: 6,  ovr: 84, rar: 'gold'   as const, foto: `${A}/luis-oyama.webp`    },
-  { name: 'SANDER',       short: 'SANDER', pos: 'LAT', num: 5,  ovr: 82, rar: 'gold'   as const, foto: `${A}/sander.jpg`         },
+  { name: 'SANDER',       short: 'SANDER', pos: 'LAT', num: 5,  ovr: 82, rar: 'gold'   as const, foto: `${A}/sander.webp`         },
   { name: 'RÔMULO',       short: 'RÔMULO', pos: 'MEI', num: 10, ovr: 85, rar: 'gold'   as const, foto: `${A}/romulo.webp`        },
   { name: 'JUNINHO',      short: 'JNH',    pos: 'MEI', num: 50, ovr: 80, rar: 'purple' as const, foto: `${A}/juninho.webp`       },
   { name: 'PATRICK',      short: 'PATRICK',pos: 'ZAG', num: 4,  ovr: 79, rar: 'purple' as const, foto: `${A}/patrick.webp`       },
@@ -87,7 +87,7 @@ export default function TigreFCShowcase() {
         <div style={{ position:'absolute', inset:0, background:'radial-gradient(ellipse 130% 90% at 60% 55%, #0a1a0a 0%, #040d04 45%, #030303 100%)' }} />
         <div style={{ position:'absolute', inset:0, background:'radial-gradient(ellipse 60% 70% at 50% 50%, transparent 30%, #030303 100%)' }} />
 
-        <div style={{ position:'relative', zIndex:2, maxWidth:1240, margin:'0 auto', padding:'48px 24px 56px', display:'grid', gridTemplateColumns:'1fr 1fr', gap:40, alignItems:'center' }}>
+        <div className="sc-hero-grid" style={{ position:'relative', zIndex:2, maxWidth:1240, margin:'0 auto', padding:'48px 24px 56px', display:'grid', gridTemplateColumns:'1fr 1fr', gap:40, alignItems:'center' }}>
 
           {/* ── COLUNA ESQUERDA ─────────────────────────────────────────── */}
           <div style={{ opacity:visible?1:0, animation:visible?'sc-up .7s ease both':'none' }}>
@@ -151,10 +151,10 @@ export default function TigreFCShowcase() {
           </div>
 
           {/* ── COLUNA DIREITA ───────────────────────────────────────────── */}
-          <div style={{ position:'relative', display:'flex', alignItems:'center', justifyContent:'center', gap:32, opacity:visible?1:0, animation:visible?'sc-up .8s ease .2s both':'none' }}>
+          <div className="sc-direita" style={{ position:'relative', display:'flex', alignItems:'center', justifyContent:'center', gap:32, opacity:visible?1:0, animation:visible?'sc-up .8s ease .2s both':'none' }}>
 
             {/* Imagem da escalação */}
-            <div style={{ position:'relative', width:'55%', flexShrink:0 }}>
+            <div className="sc-escalacao" style={{ position:'relative', width:'55%', flexShrink:0 }}>
               <img
                 src={ESCALACAO_IMG}
                 alt="Escalação Tigre FC 4-2-3-1"
@@ -198,7 +198,7 @@ export default function TigreFCShowcase() {
 
       {/* ── STATS BAR ──────────────────────────────────────────────────────── */}
       <div style={{ background:'#070707', borderTop:'1px solid #111', borderBottom:'1px solid #111' }}>
-        <div style={{ maxWidth:1240, margin:'0 auto', padding:'18px 24px', display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:0 }}>
+        <div className="sc-stats" style={{ maxWidth:1240, margin:'0 auto', padding:'18px 24px', display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:0 }}>
           {[
             { v:'🏆',   l:'Campeão Série B 2026',  c:'#F5C400' },
             { v:'A',    l:'Série A 2027',          c:'#60a5fa' },
@@ -228,7 +228,9 @@ export default function TigreFCShowcase() {
       <style>{`
         @media (max-width:768px) {
           .sc-hero-grid { grid-template-columns:1fr!important; }
-          .sc-stats      { grid-template-columns:repeat(2,1fr)!important; }
+          .sc-stats      { grid-template-columns:repeat(2,1fr)!important; row-gap:16px!important; }
+          .sc-direita    { flex-direction:column!important; gap:24px!important; }
+          .sc-escalacao  { width:80%!important; max-width:340px; }
         }
       `}</style>
     </section>

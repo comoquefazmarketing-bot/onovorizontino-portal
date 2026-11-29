@@ -28,7 +28,7 @@ export default function NovaEraFuria() {
         {/* Selo */}
         <div className="flex items-center justify-center gap-3">
           <span className="h-px w-10 bg-yellow-500" />
-          <span className="text-[10px] font-black uppercase tracking-[0.45em] text-yellow-500">Nova era · Temporada 2027</span>
+          <span className="whitespace-nowrap text-[10px] font-black uppercase tracking-[0.25em] text-yellow-500 sm:tracking-[0.45em]">Nova era · Temporada 2027</span>
           <span className="h-px w-10 bg-yellow-500" />
         </div>
 
