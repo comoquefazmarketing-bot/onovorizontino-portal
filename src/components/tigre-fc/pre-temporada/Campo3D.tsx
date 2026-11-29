@@ -38,12 +38,14 @@ function deslocamentoPorSetor(formacao?: string): Record<string, number> {
   for (const k of setores) {
     const doSetor = base.filter((s) => (SETOR[s.posicao] ?? 2) === k);
     const meio = doSetor.reduce((t, s) => t + s.y, 0) / doSetor.length;
-    const alvo = 8 + (setores.length > 1 ? setores.indexOf(k) / (setores.length - 1) : 0.5) * 86;
+    // Curva < 1: abre mais espaço do meio para a frente (o fundo do campo é mais "achatado" pela perspectiva)
+    const t = setores.length > 1 ? setores.indexOf(k) / (setores.length - 1) : 0.5;
+    const alvo = 1 + Math.pow(t, 0.82) * 93;
     for (const s of doSetor) out[s.id] = alvo - meio;
   }
   return out;
 }
-const limitarY = (y: number) => Math.min(97, Math.max(3, y));
+const limitarY = (y: number) => Math.min(97, Math.max(0, y));
 
 const LIMIAR_TOQUE = 6;     // px: abaixo disso é toque, não arraste
 const RAIO_TROCA = 9;       // unidades de campo para trocar de lugar com outro card
