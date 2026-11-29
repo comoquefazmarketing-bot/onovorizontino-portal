@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { POSICAO_LABEL, type Posicao } from '@/data/tigre-fc-2027';
 import OlheiroSonho from './OlheiroSonho';
+import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 
 interface Item { nome: string; posicao: string; clube: string; votos: number; foto?: string }
 interface Pedido { nome: string; posicao: Posicao; clube: string; foto?: string }
@@ -51,7 +52,7 @@ export default function MercadoTorcida() {
       else if (d.motivo === 'dados-invalidos') setMsg('Confira o nome do jogador (só letras, até 40 caracteres).');
       else if (d.motivo === 'limite-diario') setMsg('Você chegou ao limite de pedidos de hoje. Volte amanhã!');
       else if (d.repetido) setMsg('Você já pediu esse jogador hoje.');
-      else if (r.ok) { setMsg(`Pedido registrado: ${p.nome}!`); setRodada((n) => n + 1); }
+      else if (r.ok) { setMsg(`Pedido registrado: ${p.nome}!`); setRodada((n) => n + 1); if (d.xp) mostrarXp(d.xp); }
       else setMsg('Não deu certo agora. Tente de novo.');
     } catch { setMsg('Sem conexão. O pedido ficou salvo neste aparelho.'); }
     setEnviando(false);

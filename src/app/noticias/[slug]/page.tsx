@@ -5,6 +5,7 @@ import { getMateriaEstatica } from '@/data/materias-estaticas';
 import type { Metadata } from 'next';
 
 import ComentariosNoticia from '@/components/comentarios/ComentariosNoticia';
+import LeituraXp from '@/components/tigre-fc/jogador/LeituraXp';
 
 const SITE_NAME = 'Portal O Novorizontino';
 const ORG_ID    = 'https://www.onovorizontino.com.br/#organization';
@@ -287,6 +288,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
             prose-img:rounded-xl"
           dangerouslySetInnerHTML={{ __html: post.conteudo ?? '' }}
         />
+        <LeituraXp slug={post.slug} />
 
         {post.fonte_nome && (
           <div className="mt-10 pt-6 border-t border-white/5 text-xs text-zinc-600 font-bold uppercase tracking-widest">

@@ -5,6 +5,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createHash } from 'crypto';
 import { kv, kvPipeline, kvDisponivel } from '@/lib/kv';
 import { CLUBES_ORIGEM, type Posicao } from '@/data/tigre-fc-2027';
+import { lerSessao } from '@/lib/tigre-fc/sessao';
+import { darXp } from '@/lib/tigre-fc/jogador';
 
 export const dynamic = 'force-dynamic';
 
@@ -87,7 +89,10 @@ export async function POST(req: NextRequest) {
       ['INCR', 'tfc27:mercado:total'],
     ])) as [string];
 
-    return NextResponse.json({ ok: true, votos: Number(votos) });
+    // Torcedor logado ganha XP pelo voto (até 3 por dia, 1 por reforço).
+    const sessao = lerSessao(req);
+    const xp = sessao ? await darXp(sessao.uid, 'voto_mercado', `${dia}:${chave}`).catch(() => null) : null;
+    return NextResponse.json({ ok: true, votos: Number(votos), xp: xp?.ganho ?? 0 });
   } catch {
     return NextResponse.json({ ok: false, motivo: 'erro' }, { status: 500 });
   }

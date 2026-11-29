@@ -6,6 +6,7 @@ import Campo3D, { type SlotCampo } from './Campo3D';
 import SeletorFifa, { type Escolha } from './SeletorFifa';
 import PosterTime from './PosterTime';
 import { ELENCO_2027, FORMACOES, TECNICO_2027, type Posicao } from '@/data/tigre-fc-2027';
+import { ganharXp } from '@/lib/tigre-fc/xp-cliente';
 
 interface Estado {
   formacao: string;
@@ -152,10 +153,10 @@ export default function TimeDosSonhos() {
       const nav = navigator as Navigator & { canShare?: (d: unknown) => boolean };
       if (nav.canShare?.({ files: [file] })) {
         await nav.share({ files: [file], title: 'Meu Time dos Sonhos — Tigre FC 2027', text: 'Monte o seu em onovorizontino.com.br/tigre-fc' });
-        setAviso('Time compartilhado! 🐯');
+        setAviso('Time compartilhado! 🐯'); ganharXp('time_sonhos');
       } else {
         baixar(dataUrl, nome);
-        setAviso('Imagem salva. Agora é só postar!');
+        setAviso('Imagem salva. Agora é só postar!'); ganharXp('time_sonhos');
       }
     } catch (e) {
       // Cancelou o compartilhamento ou o navegador bloqueou: entrega o arquivo mesmo assim

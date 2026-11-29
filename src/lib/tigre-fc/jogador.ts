@@ -1,0 +1,151 @@
+// Serviço do jogador do Tigre FC: cadastro, XP (ledger idempotente), missões e ranking de XP.
+// Postgres (Neon) é a fonte da verdade; o Redis guarda o ranking e pode ser reconstruído a qualquer momento.
+import { sql, garantirSchema, type Linha } from '@/lib/db';
+import { kvPipeline, kvDisponivel } from '@/lib/kv';
+import {
+  ACOES, type Acao, diaSP, inicioDoDiaSP, semanaSP, missoesDaSemana, nivelDe, patenteDe,
+} from './progresso';
+
+export const K_RANK_XP = 'tfc27:xp:rank';
+export const K_PERFIS = 'tfc27:xp:perfis';
+
+export type Usuario = { id: string; nome: string; apelido: string | null; avatar: string | null; email: string | null; xp: number; criadoEm: string };
+
+const paraUsuario = (l: Linha): Usuario => ({
+  id: l.id!, nome: l.nome ?? 'Torcedor', apelido: l.apelido, avatar: l.avatar_url, email: l.email,
+  xp: Number(l.xp_total ?? 0), criadoEm: l.criado_em ?? '',
+});
+
+async function espelharRanking(u: Pick<Usuario, 'id' | 'nome' | 'apelido' | 'avatar' | 'xp'>) {
+  if (!kvDisponivel) return;
+  try {
+    await kvPipeline([
+      ['ZADD', K_RANK_XP, u.xp, u.id], // valor absoluto: reaplicar é inofensivo
+      ['HSET', K_PERFIS, u.id, JSON.stringify({ n: u.apelido || u.nome, a: u.avatar })],
+    ]);
+  } catch { /* ranking é cache; o Postgres continua certo */ }
+}
+
+/** Cria ou atualiza o torcedor a partir do perfil do Google. */
+export async function entrarComGoogle(g: { sub: string; email?: string; name?: string; picture?: string }) {
+  await garantirSchema();
+  const [l] = await sql(
+    `INSERT INTO tfc_usuarios (google_sub, email, nome, avatar_url)
+     VALUES ($1, $2, $3, $4)
+     ON CONFLICT (google_sub) DO UPDATE
+       SET email = EXCLUDED.email, nome = EXCLUDED.nome, avatar_url = EXCLUDED.avatar_url, ultimo_acesso = now()
+     RETURNING *, (xmax = 0) AS novo`,
+    [g.sub, g.email ?? null, (g.name ?? 'Torcedor').slice(0, 60), g.picture ?? null],
+  );
+  const u = paraUsuario(l);
+  if (l.banido === 't') throw new Error('banido');
+  if (l.novo === 't') await darXp(u.id, 'primeiro_login', '1');
+  else await espelharRanking(u);
+  return u;
+}
+
+export async function buscarUsuario(id: string): Promise<Usuario | null> {
+  await garantirSchema();
+  const [l] = await sql(`SELECT * FROM tfc_usuarios WHERE id = $1 AND NOT banido`, [id]);
+  return l ? paraUsuario(l) : null;
+}
+
+/**
+ * Concede XP uma única vez por (usuário, ação, ref). Respeita o limite diário da ação.
+ * Retorna o XP ganho (0 se repetido ou no limite).
+ */
+export async function darXp(usuarioId: string, acao: Acao, ref: string): Promise<{ ganho: number; total: number | null }> {
+  const def = ACOES[acao];
+  await garantirSchema();
+  if (def.limiteDia) {
+    const [c] = await sql(
+      `SELECT count(*) AS n FROM tfc_xp_eventos WHERE usuario_id = $1 AND acao = $2 AND criado_em >= $3::timestamptz`,
+      [usuarioId, acao, inicioDoDiaSP(diaSP())],
+    );
+    if (Number(c?.n ?? 0) >= def.limiteDia) return { ganho: 0, total: null };
+  }
+  const [r] = await sql(
+    `WITH ins AS (
+       INSERT INTO tfc_xp_eventos (usuario_id, acao, ref, xp) VALUES ($1, $2, $3, $4)
+       ON CONFLICT DO NOTHING RETURNING xp)
+     UPDATE tfc_usuarios SET xp_total = xp_total + COALESCE((SELECT xp FROM ins), 0)
+     WHERE id = $1
+     RETURNING id, nome, apelido, avatar_url, xp_total, (SELECT xp FROM ins) AS ganho`,
+    [usuarioId, acao, ref.slice(0, 160), def.xp],
+  );
+  if (!r) return { ganho: 0, total: null };
+  const ganho = Number(r.ganho ?? 0);
+  const total = Number(r.xp_total); // RETURNING do UPDATE já traz o total somado
+  if (ganho) await espelharRanking({ id: r.id!, nome: r.nome ?? '', apelido: r.apelido, avatar: r.avatar_url, xp: total });
+  return { ganho, total };
+}
+
+/** Painel do jogador: nível, patente, missões da semana (concede o baú quando completas). */
+export async function painel(u: Usuario) {
+  await darXp(u.id, 'login_diario', diaSP());
+  const semana = semanaSP();
+  const missoes = missoesDaSemana(semana.num);
+  const contagens = await sql(
+    `SELECT acao, count(*) AS n FROM tfc_xp_eventos WHERE usuario_id = $1 AND criado_em >= $2::timestamptz GROUP BY acao`,
+    [u.id, semana.inicio],
+  );
+  const por = Object.fromEntries(contagens.map((c) => [c.acao, Number(c.n)]));
+  const progresso = missoes.map((m) => ({ ...m, feito: Math.min(m.meta, por[m.acao] ?? 0), completa: (por[m.acao] ?? 0) >= m.meta }));
+  let bau = (por.bau_semanal ?? 0) > 0;
+  if (!bau && progresso.every((m) => m.completa)) bau = (await darXp(u.id, 'bau_semanal', semana.id)).ganho > 0;
+
+  const atual = (await buscarUsuario(u.id)) ?? u;
+  const nv = nivelDe(atual.xp);
+  const historico = await sql(
+    `SELECT acao, xp, criado_em FROM tfc_xp_eventos WHERE usuario_id = $1 ORDER BY criado_em DESC LIMIT 12`, [u.id],
+  );
+  let posicao: number | null = null, jogadores: number | null = null;
+  if (kvDisponivel) {
+    try {
+      const [rk, tot] = (await kvPipeline([['ZREVRANK', K_RANK_XP, u.id], ['ZCARD', K_RANK_XP]])) as [number | null, number];
+      posicao = rk === null ? null : Number(rk) + 1; jogadores = Number(tot);
+    } catch { /* sem ranking agora */ }
+  }
+  return {
+    usuario: { id: atual.id, nome: atual.apelido || atual.nome, avatar: atual.avatar, desde: atual.criadoEm },
+    xp: atual.xp, ...nv, patente: patenteDe(nv.nivel),
+    semana: { id: semana.id, fim: semana.fim, missoes: progresso, bauResgatado: bau, bauXp: ACOES.bau_semanal.xp },
+    ranking: { posicao, jogadores },
+    historico: historico.map((h) => ({ rotulo: ACOES[h.acao as Acao]?.rotulo ?? h.acao, xp: Number(h.xp), quando: h.criado_em })),
+  };
+}
+
+export async function rankingXp(limite = 50) {
+  if (!kvDisponivel) return [];
+  const flat = (await kvPipeline([['ZREVRANGE', K_RANK_XP, 0, limite - 1, 'WITHSCORES']]))[0] as string[];
+  const ids: string[] = []; const xps: number[] = [];
+  for (let i = 0; i < flat.length; i += 2) { ids.push(flat[i]); xps.push(Number(flat[i + 1])); }
+  const metas = ids.length ? ((await kvPipeline([['HMGET', K_PERFIS, ...ids]]))[0] as (string | null)[]) : [];
+  return ids.map((id, i) => {
+    const m = metas[i] ? (JSON.parse(metas[i] as string) as { n?: string; a?: string | null }) : {};
+    const nv = nivelDe(xps[i]);
+    return { posicao: i + 1, id, nome: primeiroNome(m.n ?? 'Torcedor'), avatar: m.a ?? null, xp: xps[i], nivel: nv.nivel, patente: patenteDe(nv.nivel).nome };
+  });
+}
+
+/** No ranking público mostra só primeiro nome + inicial (LGPD). */
+function primeiroNome(n: string) {
+  const p = n.trim().split(/\s+/);
+  return p.length > 1 ? `${p[0]} ${p[p.length - 1][0]}.` : p[0];
+}
+
+/** Reconstrói o ranking de XP do zero a partir do Postgres. */
+export async function reconstruirRanking() {
+  await garantirSchema();
+  const linhas = await sql(`SELECT id, nome, apelido, avatar_url, xp_total FROM tfc_usuarios WHERE NOT banido`);
+  if (!kvDisponivel) return 0;
+  await kvPipeline([['DEL', K_RANK_XP]]);
+  for (let i = 0; i < linhas.length; i += 200) {
+    const lote = linhas.slice(i, i + 200);
+    await kvPipeline(lote.flatMap((l) => [
+      ['ZADD', K_RANK_XP, Number(l.xp_total), l.id!],
+      ['HSET', K_PERFIS, l.id!, JSON.stringify({ n: l.apelido || l.nome, a: l.avatar_url })],
+    ]));
+  }
+  return linhas.length;
+}

@@ -7,6 +7,7 @@ import CardFifa from '@/components/tigre-fc/pre-temporada/CardFifa';
 import TimeDosSonhos from '@/components/tigre-fc/pre-temporada/TimeDosSonhos';
 import MercadoTorcida from '@/components/tigre-fc/pre-temporada/MercadoTorcida';
 import Adversarios from '@/components/tigre-fc/pre-temporada/Adversarios';
+import BarraJogador from '@/components/tigre-fc/jogador/BarraJogador';
 import {
   ELENCO_2027, VAGAS_ABERTAS, TECNICO_2027, ATUALIZADO_EM,
 } from '@/data/tigre-fc-2027';
@@ -47,6 +48,7 @@ export default function TigreFC2027Page() {
   return (
     <>
       <main className="min-h-screen bg-black text-white">
+        <BarraJogador />
 
         {/* HERO */}
         <section className="relative overflow-hidden border-b border-white/10">

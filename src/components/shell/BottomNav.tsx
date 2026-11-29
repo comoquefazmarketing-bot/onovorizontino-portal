@@ -23,7 +23,7 @@ const ITENS: Item[] = [
     icon: () => null, // botão central destacado
   },
   {
-    href: '/tigre-fc#mercado', label: 'Ranking', match: (p, h) => p === '/tigre-fc' && h === '#mercado',
+    href: '/tigre-fc/ranking', label: 'Ranking', match: (p) => p.startsWith('/tigre-fc/ranking'),
     icon: (a) => (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={stroke(a)} strokeWidth="2" strokeLinecap="round"><path d="M8 21V11M12 21V5M16 21v-7" /></svg>),
   },
   {
