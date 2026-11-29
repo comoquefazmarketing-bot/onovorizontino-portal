@@ -289,3 +289,4 @@ html { scroll-padding-top: calc(var(--shell-top) + 12px); }
   font-weight: 900; font-style: italic; text-transform: uppercase; color: #fff; quotes: none;
 }
 .materia .m-citacao::before, .materia .m-citacao::after { content: none; }
+.tfc-adv { animation: tfc-sobe .35s ease both; }

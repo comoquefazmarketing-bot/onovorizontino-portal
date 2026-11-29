@@ -118,22 +118,46 @@ export default function TimeDosSonhos() {
       : 'Time completo com o elenco 2027!');
   }
 
+  async function gerarImagem(): Promise<string> {
+    const { toPng } = await import('html-to-image');
+    const no = capturaRef.current!;
+    const base = { pixelRatio: 2, backgroundColor: '#050505' };
+    // 1ª tentativa completa; se a incorporação de fontes falhar, tenta de novo sem fontes externas
+    try { return await toPng(no, { ...base, cacheBust: true }); }
+    catch { return await toPng(no, { ...base, skipFonts: true }); }
+  }
+
+  function baixar(dataUrl: string, nome: string) {
+    const a = document.createElement('a'); a.href = dataUrl; a.download = nome;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
   async function compartilhar() {
     if (!capturaRef.current) return;
     setGerando(true); setAviso(null);
+    const nome = 'meu-time-dos-sonhos-tigre-fc-2027.png';
+    let dataUrl: string;
     try {
-      const { toPng } = await import('html-to-image');
-      const dataUrl = await toPng(capturaRef.current, { pixelRatio: 2, cacheBust: true, backgroundColor: '#050505' });
+      dataUrl = await gerarImagem();
+    } catch {
+      setGerando(false);
+      setAviso('Não foi possível gerar a imagem agora. Tente de novo.');
+      return;
+    }
+    try {
       const blob = await (await fetch(dataUrl)).blob();
-      const file = new File([blob], 'meu-time-dos-sonhos-tigre-fc-2027.png', { type: 'image/png' });
+      const file = new File([blob], nome, { type: 'image/png' });
       const nav = navigator as Navigator & { canShare?: (d: unknown) => boolean };
       if (nav.canShare?.({ files: [file] })) {
         await nav.share({ files: [file], title: 'Meu Time dos Sonhos — Tigre FC 2027', text: 'Monte o seu em onovorizontino.com.br/tigre-fc' });
+        setAviso('Time compartilhado! 🐯');
       } else {
-        const a = document.createElement('a'); a.href = dataUrl; a.download = file.name; a.click();
+        baixar(dataUrl, nome);
+        setAviso('Imagem salva. Agora é só postar!');
       }
-    } catch {
-      setAviso('Não foi possível gerar a imagem agora. Tente de novo.');
+    } catch (e) {
+      // Cancelou o compartilhamento ou o navegador bloqueou: entrega o arquivo mesmo assim
+      if ((e as Error)?.name !== 'AbortError') { baixar(dataUrl, nome); setAviso('Imagem salva. Agora é só postar!'); }
     } finally { setGerando(false); }
   }
 

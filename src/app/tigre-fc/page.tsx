@@ -6,8 +6,9 @@ import Footer from '@/components/layout/Footer';
 import CardFifa from '@/components/tigre-fc/pre-temporada/CardFifa';
 import TimeDosSonhos from '@/components/tigre-fc/pre-temporada/TimeDosSonhos';
 import MercadoTorcida from '@/components/tigre-fc/pre-temporada/MercadoTorcida';
+import Adversarios from '@/components/tigre-fc/pre-temporada/Adversarios';
 import {
-  ELENCO_2027, VAGAS_ABERTAS, TECNICO_2027, SERIE_A_2027, SITUACAO_LABEL, ATUALIZADO_EM,
+  ELENCO_2027, VAGAS_ABERTAS, TECNICO_2027, ATUALIZADO_EM,
 } from '@/data/tigre-fc-2027';
 
 export const metadata: Metadata = {
@@ -42,7 +43,6 @@ const ROADMAP = [
 ];
 
 export default function TigreFC2027Page() {
-  const garantidos = SERIE_A_2027.filter((c) => c.situacao !== 'garantido');
 
   return (
     <>
@@ -152,26 +152,12 @@ export default function TigreFC2027Page() {
           <MercadoTorcida />
         </section>
 
-        {/* SÉRIE A 2027 */}
-        <section className="border-t border-white/10 bg-[#070707]" id="serie-a">
+        {/* ADVERSÁRIOS 2027 */}
+        <section className="border-t border-white/10 bg-[#070707]" id="adversarios">
           <div className="max-w-7xl mx-auto px-6 py-16">
-            <div className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em] mb-2">Brasileirão Série A 2027</div>
-            <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter mb-3">Os adversários do Tigre</h2>
-            <p className="text-zinc-400 mb-8 max-w-2xl">
-              Remo e Chapecoense já caíram. Mais dois rebaixados saem da última rodada da Série A 2026, e a quarta vaga
-              do acesso sai entre Fortaleza e Criciúma.
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-              {SERIE_A_2027.map((c) => (
-                <div key={c.nome} className={`border px-3 py-3 ${c.nome === 'Novorizontino' ? 'border-yellow-500 bg-yellow-500/10' : 'border-white/10 bg-zinc-950'}`}>
-                  <div className="font-black uppercase text-sm leading-tight">{c.nome}</div>
-                  <div className={`text-[10px] font-bold mt-1 ${c.situacao === 'subiu' ? 'text-green-400' : c.situacao === 'garantido' ? 'text-zinc-500' : 'text-orange-400'}`}>
-                    {c.uf} · {SITUACAO_LABEL[c.situacao]}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="text-zinc-600 text-xs mt-4">{garantidos.length} clubes com situação em aberto ou recém-promovidos. Situação em {ATUALIZADO_EM}.</p>
+            <div className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em] mb-2">Temporada 2027</div>
+            <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter mb-6">Os adversários do Tigre</h2>
+            <Adversarios />
           </div>
         </section>
 

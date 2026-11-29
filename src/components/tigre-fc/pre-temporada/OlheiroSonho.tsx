@@ -10,9 +10,19 @@ export interface Contratado { nome: string; clube: string; posicao: Posicao; fot
 
 interface Resultado { id: string; nome: string; clube: string; posicao: Posicao; nacionalidade?: string; foto?: string; fonte: 'elenco' | 'thesportsdb' }
 
-interface Props { posicao: Posicao; inicial?: { nome: string; clube: string } | null; onConfirmar: (c: Contratado) => void }
+interface Props {
+  /** Posição do slot do campo. Sem posição (Mercado), usa a do jogador encontrado. */
+  posicao?: Posicao;
+  inicial?: { nome: string; clube: string } | null;
+  onConfirmar: (c: Contratado) => void;
+  textoConfirmar?: string;
+  rotulo?: string;
+}
 
-export default function OlheiroSonho({ posicao, inicial, onConfirmar }: Props) {
+const POSICOES = Object.keys(POSICAO_LABEL) as Posicao[];
+
+export default function OlheiroSonho({ posicao, inicial, onConfirmar, textoConfirmar = '⚡ Levar para o campo', rotulo }: Props) {
+  const [posManual, setPosManual] = useState<Posicao>(posicao ?? 'ATA');
   const [q, setQ] = useState(inicial?.nome ?? '');
   const [buscando, setBuscando] = useState(false);
   const [resultados, setResultados] = useState<Resultado[] | null>(null);
@@ -37,15 +47,15 @@ export default function OlheiroSonho({ posicao, inicial, onConfirmar }: Props) {
   }, [q]);
 
   if (revelando) {
-    return <Revelacao contratado={revelando} onLevar={() => onConfirmar(revelando)} onVoltar={() => setRevelando(null)} />;
+    return <Revelacao contratado={revelando} textoConfirmar={textoConfirmar} onLevar={() => onConfirmar(revelando)} onVoltar={() => setRevelando(null)} />;
   }
 
   return (
-    <div className="flex-1 overflow-y-auto px-4 py-4">
+    <div className="flex-1 overflow-y-auto px-4 py-4" data-olheiro>
       {/* Radar */}
       <div className="relative overflow-hidden rounded-2xl border border-indigo-400/30 bg-[radial-gradient(circle_at_50%_120%,rgba(99,102,241,.25),transparent_60%)] p-4">
         <div className="mb-2 flex items-center justify-between">
-          <span className="text-[10px] font-black uppercase tracking-[0.35em] text-indigo-300">Olheiro · {POSICAO_LABEL[posicao]}</span>
+          <span className="text-[10px] font-black uppercase tracking-[0.35em] text-indigo-300">{rotulo ?? `Olheiro · ${posicao ? POSICAO_LABEL[posicao] : 'Mercado'}`}</span>
           <span className="text-[10px] font-bold text-zinc-500">{buscando ? 'Rastreando…' : resultados ? `${resultados.length} encontrados` : 'Digite 3 letras'}</span>
         </div>
         <div className="relative">
@@ -62,7 +72,7 @@ export default function OlheiroSonho({ posicao, inicial, onConfirmar }: Props) {
           {resultados.map((r, i) => (
             <div key={r.id} className="olheiro-resultado flex flex-col items-center" style={{ animationDelay: `${i * 0.05}s` }}>
               <CardFifa tamanho="menu" sonho={{ nome: r.nome, clube: r.clube, posicao: r.posicao, foto: r.foto }}
-                onClick={() => setRevelando({ nome: r.nome, clube: r.clube, posicao, foto: r.foto, nacionalidade: r.nacionalidade })} />
+                onClick={() => setRevelando({ nome: r.nome, clube: r.clube, posicao: posicao ?? r.posicao, foto: r.foto, nacionalidade: r.nacionalidade })} />
               <span className="mt-1 text-[9px] font-bold uppercase text-zinc-500">{r.fonte === 'elenco' ? 'Elenco atual' : POSICAO_LABEL[r.posicao]}</span>
             </div>
           ))}
@@ -78,11 +88,17 @@ export default function OlheiroSonho({ posicao, inicial, onConfirmar }: Props) {
             </button>
           ) : (
             <div className="space-y-3">
+              {!posicao && (
+                <select value={posManual} onChange={(e) => setPosManual(e.target.value as Posicao)}
+                  className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-white outline-none focus:border-indigo-400">
+                  {POSICOES.map((p) => <option key={p} value={p}>{POSICAO_LABEL[p]}</option>)}
+                </select>
+              )}
               <select value={clubeManual} onChange={(e) => setClubeManual(e.target.value)}
                 className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-white outline-none focus:border-indigo-400">
                 {CLUBES_ORIGEM.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
-              <button type="button" onClick={() => setRevelando({ nome: q.trim(), clube: clubeManual, posicao })}
+              <button type="button" onClick={() => setRevelando({ nome: q.trim(), clube: clubeManual, posicao: posicao ?? posManual })}
                 className="w-full rounded-xl bg-indigo-500 py-3 text-xs font-black uppercase tracking-widest text-white">
                 Revelar card
               </button>
@@ -97,7 +113,7 @@ export default function OlheiroSonho({ posicao, inicial, onConfirmar }: Props) {
 }
 
 /* ── Revelação estilo walkout ─────────────────────────────────────────── */
-function Revelacao({ contratado, onLevar, onVoltar }: { contratado: Contratado; onLevar: () => void; onVoltar: () => void }) {
+function Revelacao({ contratado, textoConfirmar, onLevar, onVoltar }: { contratado: Contratado; textoConfirmar: string; onLevar: () => void; onVoltar: () => void }) {
   const [etapa, setEtapa] = useState(0); // 0 bandeira · 1 posição · 2 clube · 3 card
   const etapas = [
     contratado.nacionalidade ?? 'Reforço',
@@ -136,7 +152,7 @@ function Revelacao({ contratado, onLevar, onVoltar }: { contratado: Contratado; 
           <div className="relative mt-5 flex w-full max-w-xs flex-col gap-2">
             <button type="button" onClick={onLevar}
               className="rounded-xl bg-gradient-to-b from-indigo-400 to-indigo-600 py-4 text-sm font-black uppercase tracking-widest text-white shadow-[0_0_28px_rgba(129,140,248,.6)] active:scale-[.98]">
-              ⚡ Levar para o campo
+              {textoConfirmar}
             </button>
             <button type="button" onClick={onVoltar} className="py-2 text-[10px] font-black uppercase tracking-widest text-zinc-500">Escolher outro</button>
           </div>

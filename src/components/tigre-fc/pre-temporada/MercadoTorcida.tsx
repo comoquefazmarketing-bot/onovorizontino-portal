@@ -1,23 +1,21 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import { CLUBES_ORIGEM, POSICAO_LABEL, type Posicao } from '@/data/tigre-fc-2027';
+import { POSICAO_LABEL, type Posicao } from '@/data/tigre-fc-2027';
+import OlheiroSonho from './OlheiroSonho';
 
 interface Item { nome: string; posicao: string; clube: string; votos: number; foto?: string }
-interface Pedido { nome: string; posicao: Posicao; clube: string }
+interface Pedido { nome: string; posicao: Posicao; clube: string; foto?: string }
 
-const POSICOES = Object.keys(POSICAO_LABEL) as Posicao[];
 const MEUS = 'tfc27:meus-pedidos';
 
 export default function MercadoTorcida() {
   const [ativo, setAtivo] = useState<boolean | null>(null);
   const [ranking, setRanking] = useState<Item[]>([]);
   const [total, setTotal] = useState(0);
-  const [nome, setNome] = useState('');
-  const [posicao, setPosicao] = useState<Posicao>('ATA');
-  const [clube, setClube] = useState(CLUBES_ORIGEM[0]);
   const [enviando, setEnviando] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [meus, setMeus] = useState<Pedido[]>([]);
+  const [rodada, setRodada] = useState(0); // reinicia o olheiro depois de cada pedido
 
   const carregar = useCallback(async () => {
     try {
@@ -53,7 +51,7 @@ export default function MercadoTorcida() {
       else if (d.motivo === 'dados-invalidos') setMsg('Confira o nome do jogador (só letras, até 40 caracteres).');
       else if (d.motivo === 'limite-diario') setMsg('Você chegou ao limite de pedidos de hoje. Volte amanhã!');
       else if (d.repetido) setMsg('Você já pediu esse jogador hoje.');
-      else if (r.ok) { setMsg(`Pedido registrado: ${p.nome}!`); setNome(''); }
+      else if (r.ok) { setMsg(`Pedido registrado: ${p.nome}!`); setRodada((n) => n + 1); }
       else setMsg('Não deu certo agora. Tente de novo.');
     } catch { setMsg('Sem conexão. O pedido ficou salvo neste aparelho.'); }
     setEnviando(false);
@@ -65,29 +63,17 @@ export default function MercadoTorcida() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
-      {/* Formulário */}
-      <form className="rounded-2xl border border-white/10 bg-white/[.03] backdrop-blur p-6 space-y-4"
-        onSubmit={(e) => { e.preventDefault(); if (nome.trim().length >= 2) votar({ nome: nome.trim(), posicao, clube }); }}>
-        <div className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.3em]">Quem o Tigre deve contratar?</div>
-        <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={40} placeholder="Nome do jogador" required
-          className="w-full bg-black border border-white/15 px-4 py-3 text-white font-bold outline-none focus:border-yellow-500" />
-        <div className="grid grid-cols-2 gap-3">
-          <select value={posicao} onChange={(e) => setPosicao(e.target.value as Posicao)}
-            className="bg-black border border-white/15 px-3 py-3 text-white outline-none focus:border-yellow-500">
-            {POSICOES.map((p) => <option key={p} value={p}>{POSICAO_LABEL[p]}</option>)}
-          </select>
-          <select value={clube} onChange={(e) => setClube(e.target.value)}
-            className="bg-black border border-white/15 px-3 py-3 text-white outline-none focus:border-yellow-500">
-            {CLUBES_ORIGEM.map((c) => <option key={c} value={c}>{c}</option>)}
-          </select>
+      {/* Olheiro: busca com foto + revelação, e o pedido vai para o ranking */}
+      <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[.03] backdrop-blur">
+        <div className="px-6 pt-6 text-yellow-500 text-[10px] font-black uppercase tracking-[0.3em]">Quem o Tigre deve contratar?</div>
+        <div className="flex min-h-[360px] flex-col">
+          <OlheiroSonho key={rodada} rotulo="Olheiro · Mercado da Torcida" textoConfirmar={enviando ? 'Enviando…' : '🗳️ Pedir esse reforço'}
+            onConfirmar={(c) => votar({ nome: c.nome, posicao: c.posicao, clube: c.clube, foto: c.foto })} />
         </div>
-        <button type="submit" disabled={enviando || nome.trim().length < 2}
-          className="w-full bg-yellow-500 hover:bg-white disabled:opacity-40 text-black font-black uppercase tracking-widest text-xs py-4 transition-colors">
-          {enviando ? 'Enviando…' : '🗳️ Pedir esse reforço'}
-        </button>
+        <div className="space-y-3 px-6 pb-6">
         {msg && <p className="text-sm text-yellow-400">{msg}</p>}
         <p className="text-zinc-600 text-[11px] leading-relaxed">
-          Votação da torcida, sem ligação com negociações do clube. Nomes aparecem no ranking depois de alguns pedidos.
+          Nomes aparecem no ranking depois de alguns pedidos.
         </p>
 
         {meus.length > 0 && (
@@ -102,7 +88,8 @@ export default function MercadoTorcida() {
             </div>
           </div>
         )}
-      </form>
+        </div>
+      </div>
 
       {/* Ranking */}
       <div className="rounded-2xl border border-white/10 bg-white/[.03] backdrop-blur p-6">

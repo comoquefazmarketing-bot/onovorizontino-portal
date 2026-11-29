@@ -176,8 +176,36 @@ export const SITUACAO_LABEL: Record<SituacaoSerieA, string> = {
   garantido: 'Garantido',
 };
 
+/* ── Paulistão 2027 (16 clubes; Juventus e Ferroviária subiram da A2) ──── */
+export type TagPaulista = 'grande' | 'interior' | 'subiu' | 'casa';
+export interface ClubePaulista { nome: string; cidade: string; tag: TagPaulista }
+
+export const PAULISTAO_2027: ClubePaulista[] = [
+  { nome: 'Novorizontino',       cidade: 'Novo Horizonte',        tag: 'casa' },
+  { nome: 'Corinthians',         cidade: 'São Paulo',             tag: 'grande' },
+  { nome: 'Palmeiras',           cidade: 'São Paulo',             tag: 'grande' },
+  { nome: 'Santos',              cidade: 'Santos',                tag: 'grande' },
+  { nome: 'São Paulo',           cidade: 'São Paulo',             tag: 'grande' },
+  { nome: 'Red Bull Bragantino', cidade: 'Bragança Paulista',     tag: 'interior' },
+  { nome: 'Mirassol',            cidade: 'Mirassol',              tag: 'interior' },
+  { nome: 'Botafogo-SP',         cidade: 'Ribeirão Preto',        tag: 'interior' },
+  { nome: 'Guarani',             cidade: 'Campinas',              tag: 'interior' },
+  { nome: 'Noroeste',            cidade: 'Bauru',                 tag: 'interior' },
+  { nome: 'Capivariano',         cidade: 'Capivari',              tag: 'interior' },
+  { nome: 'Primavera',           cidade: 'Indaiatuba',            tag: 'interior' },
+  { nome: 'São Bernardo',        cidade: 'São Bernardo do Campo', tag: 'interior' },
+  { nome: 'Portuguesa',          cidade: 'São Paulo',             tag: 'interior' },
+  { nome: 'Juventus',            cidade: 'São Paulo',             tag: 'subiu' },
+  { nome: 'Ferroviária',         cidade: 'Araraquara',            tag: 'subiu' },
+];
+
+export const TAG_PAULISTA_LABEL: Record<TagPaulista, string> = {
+  casa: 'É nóis', grande: 'Grande da capital', interior: 'Interior', subiu: 'Subiu da A2',
+};
+
 /** Clubes de origem aceitos no Mercado da Torcida. */
 export const CLUBES_ORIGEM = [
   ...SERIE_A_2027.filter((c) => c.nome !== 'Novorizontino').map((c) => c.nome),
+  ...PAULISTAO_2027.filter((c) => !SERIE_A_2027.some((a) => a.nome === c.nome) && c.nome !== 'Red Bull Bragantino').map((c) => c.nome),
   'Clube da Série B', 'Futebol do exterior', 'Sem clube', 'Outro',
 ];
