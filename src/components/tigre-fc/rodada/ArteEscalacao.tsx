@@ -4,6 +4,7 @@
 // Renderizada fora da tela só para virar imagem. Só imagens do próprio site (o iPhone não captura as de fora).
 import { forwardRef } from 'react';
 import CardFifa from '../pre-temporada/CardFifa';
+import { SombrasHolofote, BrilhoHolofote, TorresHolofote } from '../pre-temporada/Holofotes';
 import { projetar } from '@/lib/tigre-fc/perspectiva';
 import type { SlotCampo } from '../pre-temporada/Campo3D';
 import type { Atleta2027 } from '@/data/tigre-fc-2027';
@@ -99,6 +100,7 @@ const ArteEscalacao = forwardRef<HTMLDivElement, { d: DadosArteEscalacao }>(func
       <div style={{ position: 'absolute', left: CX, top: CY, width: CW, height: CH, overflow: 'hidden', clipPath: corte(28), border: `2px solid ${OURO}` }}>
         <img src="/tigre-fc/arena-tigre-fc.webp" alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 62%' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(5,9,13,.35), rgba(5,9,13,0) 22%, rgba(5,9,13,0) 78%, rgba(5,9,13,.6))' }} />
+        <TorresHolofote />
         {d.slots.slice().sort((a, b) => yDe(a) - yDe(b)).map((s) => {
           const q = projetar(s.x, yDe(s));
           const top = 19 + ((q.top - 32) / 60) * 72;
@@ -106,8 +108,11 @@ const ArteEscalacao = forwardRef<HTMLDivElement, { d: DadosArteEscalacao }>(func
           const heroi = d.heroi === s.id;
           return (
             <div key={s.id} style={{ position: 'absolute', left: `${q.left}%`, top: `${top}%`, transform: `translate(-50%,-55%) scale(${esc})`, transformOrigin: '50% 55%', zIndex: q.z }}>
-              <div style={{ position: 'absolute', left: '50%', bottom: -8, width: 110, height: 18, transform: 'translateX(-50%)', borderRadius: '50%', background: 'rgba(0,0,0,.55)', filter: 'blur(4px)' }} />
-              <CardFifa paraImagem tamanho="vitrine" atleta={s.atleta} capitao={d.capitao === s.id} selecionado={d.capitao === s.id || heroi} />
+              <SombrasHolofote w={150} x={s.x} />
+              <div style={{ position: 'relative' }}>
+                <CardFifa paraImagem tamanho="vitrine" atleta={s.atleta} capitao={d.capitao === s.id} selecionado={d.capitao === s.id || heroi} />
+                <BrilhoHolofote raio={16} />
+              </div>
               {heroi && (
                 <div style={{ position: 'absolute', top: -22, left: '50%', marginLeft: -22, width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(140deg,#e0f2fe,#38bdf8)', color: '#04121c', border: '3px solid #04121c', boxShadow: '0 0 18px rgba(56,189,248,.9)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, fontWeight: 900 }}>★</div>
               )}

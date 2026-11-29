@@ -4,6 +4,7 @@
 // Os cards encolhem com a distância e podem ser arrastados; soltar sobre outro jogador troca os dois.
 import { useEffect, useRef, useState } from 'react';
 import CardFifa from './CardFifa';
+import { SombrasHolofote, BrilhoHolofote, TorresHolofote } from './Holofotes';
 import { projetar, desprojetar } from '@/lib/tigre-fc/perspectiva';
 import type { Atleta2027, Posicao } from '@/data/tigre-fc-2027';
 
@@ -93,6 +94,7 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
         style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(0,0,0,.35) 100%)' }} />
       <div className="pointer-events-none absolute -top-10 left-[6%] h-40 w-40 rounded-full bg-yellow-100/10 blur-3xl" />
       <div className="pointer-events-none absolute -top-10 right-[6%] h-40 w-40 rounded-full bg-yellow-100/10 blur-3xl" />
+      <TorresHolofote />
 
       {/* Jogadores */}
       {slots.map((s) => {
@@ -110,10 +112,13 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
               transition: emArraste ? 'none' : 'left .35s cubic-bezier(.2,.9,.3,1.1), top .35s cubic-bezier(.2,.9,.3,1.1), transform .35s',
               cursor: emArraste ? 'grabbing' : 'grab', touchAction: 'none',
             }}>
-            {/* Sombra no gramado */}
-            <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[50%] bg-black/50 blur-[3px]" style={{ bottom: -5, width: 44, height: 9 }} />
-            <CardFifa tamanho="campo" atleta={s.atleta} sonho={s.sonho} capitao={capitao === s.id}
-              selecionado={selecionado === s.id} arrastando={emArraste} />
+            {/* Sombras dos holofotes no gramado */}
+            {!emArraste && !vazio && <SombrasHolofote w={56} x={pos.x} />}
+            <div className="relative">
+              <CardFifa tamanho="campo" atleta={s.atleta} sonho={s.sonho} capitao={capitao === s.id}
+                selecionado={selecionado === s.id} arrastando={emArraste} />
+              {!vazio && <BrilhoHolofote raio={9} />}
+            </div>
             {vazio && <div className="pointer-events-none mt-1 text-center text-[9px] font-black text-white/80 drop-shadow">{s.posicao}</div>}
             {s.sonho && <div className="pointer-events-none absolute -inset-1 rounded-xl sonho-aura" />}
           </div>
