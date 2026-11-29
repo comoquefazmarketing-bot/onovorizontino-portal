@@ -42,12 +42,14 @@ export const ELENCO_2027: Atleta2027[] = [
   a('jordi', 'Jordi', 'GOL', 93, 'contrato', '2027-12'),
   a('cesar-augusto', 'César', 'GOL', 31, 'contrato', '2027-12'),
   a('joao-scapin', 'João Scapin', 'GOL', 12, 'definir', '2026-12'),
-  a('lucas', 'Lucas', 'GOL', 1, 'definir', '2026-12', { foto: '' }),
+  a('lucas-ribeiro', 'Lucas Ribeiro', 'GOL', 1, 'definir', '2026-12'),
+  a('paulo-henrique', 'Paulo Henrique', 'GOL', undefined, 'definir', '2026-12'),
   // Laterais
   a('madson', 'Madson', 'LAT', undefined, 'renovado', '2027-12', { detalhe: 'Lateral-direito', foto: '' }),
   a('sander', 'Sander', 'LAT', 5, 'renovado', '2027-12', { detalhe: 'Lateral-esquerdo' }),
   a('maykon-jesus', 'Maykon Jesus', 'LAT', 66, 'definir', '2026-12'),
-  a('lora', 'Jhilmar Lora', 'LAT', 24, 'definir', '2026-12'),
+  a('lora', 'Jhilmar Lora', 'LAT', 24, 'definir', '2026-12', { detalhe: 'Lateral-direito' }),
+  a('arthur-barbosa', 'Arthur Barbosa', 'LAT', undefined, 'definir', '2026-12', { detalhe: 'Lateral-direito' }),
   a('castrillon', 'Nilson Castrillón', 'LAT', 20, 'definir', '2026-11'),
   // Zagueiros
   a('patrick', 'Patrick', 'ZAG', 4, 'contrato', '2027-12'),
@@ -65,10 +67,11 @@ export const ELENCO_2027: Atleta2027[] = [
   // Meias
   a('juninho', 'Juninho', 'MEI', 50, 'contrato', '2028-12', { detalhe: 'Gol do título' }),
   a('diego-galo', 'Diego Galo', 'MEI', 19, 'contrato', '2028-12'),
-  a('tavinho', 'Tavinho', 'MEI', 15, 'contrato', '2028-12'),
-  a('romulo', 'Rômulo', 'MEI', 10, 'definir', '2026-12', { detalhe: 'Seleção da Série B' }),
+  a('tavinho', 'Tavinho', 'MEI', 15, 'contrato', '2028-12', { detalhe: 'Meia-atacante' }),
+  a('romulo', 'Rômulo', 'MEI', 10, 'definir', '2026-12', { detalhe: 'Meia-atacante · Seleção da Série B' }),
   a('matheus-bianqui', 'Matheus Bianqui', 'MEI', 17, 'definir', '2026-12'),
-  a('christian-ortiz', 'Christian Ortíz', 'MEI', 8, 'definir', '2026-11', { foto: '' }),
+  a('christian-ortiz', 'Christian Ortíz', 'MEI', undefined, 'definir', '2026-11', { foto: '' }),
+  a('hector-bianchi', 'Hector', 'MEI', 35, 'definir', '2026-12'),
   // Atacantes
   a('helio-borges', 'Hélio Borges', 'ATA', 41, 'contrato', '2027-12'),
   a('robson', 'Robson', 'ATA', 11, 'definir', '2026-12'),
@@ -79,7 +82,7 @@ export const ELENCO_2027: Atleta2027[] = [
   a('diego-mathias', 'Diego Mathias', 'ATA', 27, 'definir', '2026-12'),
   a('jardiel', 'Jardiel', 'ATA', 40, 'definir', '2026-12'),
   a('nicolas-careca', 'Nicolas Careca', 'ATA', 30, 'definir', '2026-11'),
-  a('hector-bianchi', 'Hector Bianchi', 'ATA', 35, 'definir', '2026-12'),
+  a('titi-ortiz', 'Titi Ortiz', 'ATA', 8, 'definir', '2026-12'),
 ];
 
 /** Quantos cards "reforço a anunciar" mostrar no elenco (o clube trabalha para fechar o grupo). */
