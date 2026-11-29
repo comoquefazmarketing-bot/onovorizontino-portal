@@ -1,76 +1,91 @@
-// Server Component — faixa editorial "Nova Era": título da Série B, acesso e parceria com a FURIA.
-// Cobertura independente: não usa escudo nem marca da FURIA (marca e comunicação do clube são geridas por ela).
+// Server Component — destaque "Nova era": a parceria FURIA × Novorizontino como o grande evento da home.
+// Usa as artes de escudos fornecidas pelo portal (public/tigre-fc/novorizontino-furia*.png).
 import Link from 'next/link';
 
 const MARCOS = [
-  { data: '07.11.2026', titulo: 'Acesso inédito', texto: 'Virada por 2 a 1 sobre o Fortaleza no Jorjão garante o Tigre na Série A.' },
-  { data: '14.11.2026', titulo: 'Campeão da Série B', texto: '1 a 0 sobre o Criciúma, fora de casa, e a taça vem para Novo Horizonte.' },
-  { data: '26.11.2026', titulo: 'Parceria com a FURIA', texto: 'Clube anuncia acordo e passa a se chamar FURIA Novorizontino em 2027.' },
+  { data: '07.11', ano: '2026', titulo: 'Acesso inédito', texto: 'Virada por 2 a 1 sobre o Fortaleza no Jorjão.' },
+  { data: '14.11', ano: '2026', titulo: 'Campeão da Série B', texto: '1 a 0 no Criciúma e a taça vem para Novo Horizonte.' },
+  { data: '26.11', ano: '2026', titulo: 'Parceria com a FURIA', texto: 'O clube passa a se chamar FURIA Novorizontino.' },
+  { data: 'JAN', ano: '2027', titulo: 'Estreia do novo nome', texto: 'Paulistão, e depois a primeira Série A da história.' },
+];
+
+const DIVISAO = [
+  { quem: 'Novorizontino', o_que: 'Futebol: elenco, comissão técnica e departamento de futebol' },
+  { quem: 'FURIA', o_que: 'Marca, marketing, patrocínios, comunicação, conteúdo e comercial' },
 ];
 
 export default function NovaEraFuria() {
   return (
-    <section className="relative w-full overflow-hidden bg-black border-y border-white/10">
-      <div className="absolute top-0 left-0 right-0 h-[3px] bg-yellow-500" />
+    <section className="relative w-full overflow-hidden bg-black">
+      {/* Fundo: camisa aurinegra com a pantera, escurecida */}
+      <img src="/tigre-fc/novorizontino-furia-camisa.webp" alt="" aria-hidden loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover opacity-30" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black via-black/70 to-black" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(245,196,0,.18),transparent_60%)]" />
+      <div className="absolute inset-x-0 top-0 h-[3px] bg-yellow-500" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-        {/* Texto principal */}
-        <div>
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-[2px] bg-yellow-500" />
-            <span className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em]">
-              Nova era · Temporada 2027
-            </span>
-          </div>
-
-          <h2
-            className="font-black uppercase italic leading-none tracking-tighter text-white mb-6"
-            style={{ fontSize: 'clamp(2.6rem, 6vw, 5.5rem)' }}
-          >
-            FURIA<br />
-            <span className="text-yellow-500">NOVORIZONTINO.</span>
-          </h2>
-
-          <p className="text-zinc-300 text-lg leading-relaxed mb-4 max-w-xl">
-            Campeão da Série B e garantido na elite, o Grêmio Novorizontino anunciou parceria com a FURIA.
-            O clube estreia com o novo nome em janeiro, no Campeonato Paulista.
-          </p>
-          <p className="text-zinc-500 leading-relaxed mb-8 max-w-xl">
-            A gestão do futebol continua com a diretoria atual. A FURIA assume marca, marketing,
-            patrocínios, comunicação, conteúdo e desenvolvimento comercial.
-          </p>
-
-          <Link
-            href="/noticias/novorizontino-anuncia-parceria-furia-novo-nome-2027"
-            className="group inline-flex items-center gap-3 w-fit"
-          >
-            <div className="bg-yellow-500 group-hover:bg-white transition-colors px-6 py-3 flex items-center gap-3">
-              <span className="text-black text-[11px] font-black uppercase tracking-widest">
-                Entenda a parceria
-              </span>
-              <span className="text-black font-black transition-transform group-hover:translate-x-1 duration-300">→</span>
-            </div>
-          </Link>
+      <div className="relative mx-auto max-w-6xl px-5 py-16 md:py-24">
+        {/* Selo */}
+        <div className="flex items-center justify-center gap-3">
+          <span className="h-px w-10 bg-yellow-500" />
+          <span className="text-[10px] font-black uppercase tracking-[0.45em] text-yellow-500">Nova era · Temporada 2027</span>
+          <span className="h-px w-10 bg-yellow-500" />
         </div>
 
-        {/* Linha do tempo */}
-        <ol className="space-y-4" aria-label="Marcos de novembro de 2026">
-          {MARCOS.map((m) => (
-            <li key={m.data} className="border border-white/10 bg-zinc-950 p-5 flex gap-5 items-start">
-              <span className="text-yellow-500 text-[10px] font-black uppercase tracking-widest whitespace-nowrap pt-1">
-                {m.data}
-              </span>
-              <div>
-                <p className="text-white font-black uppercase italic text-xl leading-tight">{m.titulo}</p>
-                <p className="text-zinc-400 text-sm leading-relaxed mt-1">{m.texto}</p>
+        {/* Escudos frente a frente */}
+        <div className="mx-auto mt-8 max-w-xl overflow-hidden rounded-2xl border border-white/10 shadow-[0_0_60px_rgba(245,196,0,.15)]">
+          <img src="/tigre-fc/novorizontino-furia.webp" alt="Escudos do Grêmio Novorizontino e da FURIA" loading="lazy"
+            className="block w-full" />
+        </div>
+
+        {/* Título: quebra em duas linhas, nunca estoura a largura */}
+        <h2 className="mt-8 text-center font-black uppercase italic leading-[0.9] tracking-tighter text-white"
+          style={{ fontSize: 'clamp(2.4rem, 7.5vw, 6rem)' }}>
+          FURIA<br /><span className="text-yellow-500">Novorizontino</span>
+        </h2>
+        <p className="mx-auto mt-5 max-w-2xl text-center text-lg leading-relaxed text-zinc-300">
+          Campeão da Série B e garantido na elite, o Grêmio Novorizontino anunciou parceria com a FURIA, organização brasileira
+          conhecida mundialmente nos esports. O novo nome estreia em janeiro, no Paulistão.
+        </p>
+
+        {/* Quem cuida do quê */}
+        <div className="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2">
+          {DIVISAO.map((d) => (
+            <div key={d.quem} className={`rounded-2xl border p-5 backdrop-blur ${d.quem === 'FURIA' ? 'border-white/25 bg-white/[.06]' : 'border-yellow-500/30 bg-yellow-500/[.06]'}`}>
+              <div className={`text-[10px] font-black uppercase tracking-[0.3em] ${d.quem === 'FURIA' ? 'text-white' : 'text-yellow-500'}`}>{d.quem}</div>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-300">{d.o_que}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Linha do tempo horizontal */}
+        <ol className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Marcos da nova era">
+          {MARCOS.map((m, i) => (
+            <li key={m.titulo} className="relative rounded-2xl border border-white/10 bg-zinc-950/80 p-5">
+              <div className="flex items-baseline gap-2">
+                <span className="text-2xl font-black italic text-yellow-500">{m.data}</span>
+                <span className="text-[10px] font-bold text-zinc-500">{m.ano}</span>
+                <span className="ml-auto text-[10px] font-black text-white/20">0{i + 1}</span>
               </div>
+              <p className="mt-2 text-lg font-black uppercase italic leading-tight text-white">{m.titulo}</p>
+              <p className="mt-1 text-sm leading-relaxed text-zinc-400">{m.texto}</p>
             </li>
           ))}
         </ol>
+
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <Link href="/noticias/novorizontino-anuncia-parceria-furia-novo-nome-2027"
+            className="bg-yellow-500 px-6 py-4 text-[11px] font-black uppercase tracking-widest text-black transition-colors hover:bg-white">
+            Entenda a parceria →
+          </Link>
+          <Link href="/noticias/novorizontino-campeao-serie-b-2026-acesso-serie-a"
+            className="border border-white/20 px-6 py-4 text-[11px] font-black uppercase tracking-widest text-white transition-colors hover:border-yellow-500">
+            Relembre o título
+          </Link>
+        </div>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-yellow-500" />
+      <div className="absolute inset-x-0 bottom-0 h-[3px] bg-yellow-500" />
     </section>
   );
 }

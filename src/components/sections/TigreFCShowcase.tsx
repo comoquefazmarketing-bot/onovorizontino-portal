@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 const A = '/tigre-fc/atletas';
 
-const ESCALACAO_IMG = '/tigre-fc/novorizontino-furia.png';
+const ESCALACAO_IMG = '/tigre-fc/novorizontino-furia.webp';
 const LOGO_TIGRE    = '/img/tigre-fc-logo.png';
 
 /* ── Elenco 2027: atletas com contrato até o fim de 2027 ou renovados ─────── */

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: 'Tigre FC 2027 — Monte o Time dos Sonhos',
     description: 'Quem o Novorizontino deve contratar para a Série A? Monte seu time e vote.',
     url: 'https://www.onovorizontino.com.br/tigre-fc',
-    images: [{ url: 'https://www.onovorizontino.com.br/tigre-fc/novorizontino-furia.png', width: 1280, height: 720 }],
+    images: [{ url: 'https://www.onovorizontino.com.br/tigre-fc/novorizontino-furia.webp', width: 1280, height: 720 }],
     locale: 'pt_BR', type: 'website',
   },
 };
@@ -50,7 +50,7 @@ export default function TigreFC2027Page() {
 
         {/* HERO */}
         <section className="relative overflow-hidden border-b border-white/10">
-          <img src="/tigre-fc/novorizontino-furia.png" alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+          <img src="/tigre-fc/novorizontino-furia.webp" alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/30" />
           <div className="relative max-w-7xl mx-auto px-6 py-20">
             <div className="flex items-center gap-3 mb-6">
