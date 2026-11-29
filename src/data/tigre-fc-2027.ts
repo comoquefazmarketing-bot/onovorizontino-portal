@@ -46,7 +46,7 @@ export const ELENCO_2027: Atleta2027[] = [
   a('lucas-ribeiro', 'Lucas Ribeiro', 'GOL', 1, 'definir', '2026-12'),
   a('paulo-henrique', 'Paulo Henrique', 'GOL', undefined, 'definir', '2026-12'),
   // Laterais
-  a('madson', 'Madson', 'LAT', undefined, 'renovado', '2027-12', { detalhe: 'Lateral-direito', foto: '' }),
+  a('madson', 'Madson', 'LAT', undefined, 'renovado', '2027-12', { detalhe: 'Lateral-direito' }),
   a('sander', 'Sander', 'LAT', 5, 'renovado', '2027-12', { detalhe: 'Lateral-esquerdo' }),
   a('maykon-jesus', 'Maykon Jesus', 'LAT', 66, 'definir', '2026-12', { detalhe: 'Lateral-esquerdo' }),
   a('lora', 'Jhilmar Lora', 'LAT', 24, 'definir', '2026-12', { detalhe: 'Lateral-direito' }),
@@ -73,7 +73,7 @@ export const ELENCO_2027: Atleta2027[] = [
   // Atacantes
   a('helio-borges', 'Hélio Borges', 'ATA', 41, 'contrato', '2027-12'),
   a('robson', 'Robson', 'ATA', 11, 'definir', '2026-12'),
-  a('reidiney', 'Reidiney', 'ATA', undefined, 'definir', '2026-12', { foto: '' }),
+  a('reidiney', 'Reidiney', 'ATA', undefined, 'definir', '2026-12'),
   a('carlao', 'Carlão', 'ATA', 9, 'definir', '2026-11'),
   a('ronald-barcellos', 'Ronald Barcellos', 'ATA', 7, 'definir', '2026-11'),
   a('vinicius-paiva', 'Vinícius Paiva', 'ATA', 16, 'definir', '2026-12'),
