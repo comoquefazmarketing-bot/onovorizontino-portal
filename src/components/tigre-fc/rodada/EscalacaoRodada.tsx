@@ -346,8 +346,8 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
               <CompartilharEscalacao texto={textoDesafio} arte={{
                 competicao: nomeCompeticao(partida.competicao), rodada: partida.rodada, adversario: partida.adversario, casa: partida.mando === 'casa',
                 formacao: est.formacao, palpite: { nov: est.nov, adv: est.adv },
-                titulares: slots.map((sl) => ({ nome: sl.atleta?.nome ?? '', foto: sl.atleta?.foto ?? null, posicao: sl.posicao, x: sl.x, y: sl.y, capitao: sl.id === est.capitao, heroi: sl.id === est.heroi })),
-                banco: est.reservas.filter(Boolean).map((id) => ({ nome: ATLETA[id]?.nome ?? '', foto: ATLETA[id]?.foto ?? null })),
+                slots, capitao: est.capitao, heroi: est.heroi,
+                banco: est.reservas.filter(Boolean).map((id) => ATLETA[id]).filter(Boolean),
                 nome: dados.eu?.nome ?? 'Torcedor', avatar: dados.eu?.avatar ?? null,
               }} />
             )}
