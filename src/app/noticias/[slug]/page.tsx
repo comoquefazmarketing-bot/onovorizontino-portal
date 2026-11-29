@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { getMateriaEstatica } from '@/data/materias-estaticas';
 import type { Metadata } from 'next';
 
 import VoltarNoticias from '@/components/layout/VoltarNoticias';
@@ -19,7 +20,7 @@ const SUPA_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 const SITE_URL = 'https://www.onovorizontino.com.br';
 
 const FALLBACK_IMAGE =
-  'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png';
+  '/img/garra-logo.png';
 
 const headers = {
   apikey: SUPA_ANON,
@@ -32,6 +33,16 @@ interface Props {
 }
 
 async function getPost(slug: string) {
+  const estatica = getMateriaEstatica(slug);
+  if (estatica) return estatica;
+  try {
+    return await getPostBanco(slug);
+  } catch {
+    return null;
+  }
+}
+
+async function getPostBanco(slug: string) {
   const url = `${SUPA_URL}/rest/v1/postagens?slug=eq.${encodeURIComponent(
     slug,
   )}&select=id,titulo,slug,categoria,imagem_capa,criado_em,conteudo,resumo_ia,autor_ia,fonte_nome,fonte_url&limit=1`;
@@ -44,8 +55,13 @@ async function getRelacionadas(slug: string) {
   const url = `${SUPA_URL}/rest/v1/postagens?status=eq.published&slug=neq.${encodeURIComponent(
     slug,
   )}&select=id,titulo,slug,imagem_capa,categoria,criado_em&order=criado_em.desc&limit=3`;
-  const res = await fetch(url, { headers, next: { revalidate: 60 } });
-  return await res.json();
+  try {
+    const res = await fetch(url, { headers, next: { revalidate: 60 } });
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
 }
 
 // ─────────────────────────────────────────────────────────────

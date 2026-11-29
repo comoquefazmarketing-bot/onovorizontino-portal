@@ -3,12 +3,13 @@ import React from 'react';
 
 export default function Ticker() {
   const frases = [
-    "O ACESSO É QUESTÃO DE HONRA!",
+    "O TIGRE É SÉRIE A!",
     "O MAIOR DA 017!",
     "SANGUE AURINEGRO!",
     "DE TORCEDOR PRA TORCEDOR!",
+    "2027: FURIA NOVORIZONTINO NA ELITE!",
     "RUGIDO QUE ECOA EM TODO O BRASIL!",
-    "SUBIR NÃO É OPÇÃO, É REPARAÇÃO!",
+    "CAMPEÃO DA SÉRIE B 2026!",
     "PORTAL O NOVORIZONTINO: A FORÇA DO INTERIOR!"
   ];
   

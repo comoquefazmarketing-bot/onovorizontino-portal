@@ -15,8 +15,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 // ─── Assets ──────────────────────────────────────────────────────────────────
 
-const ESCUDO_TIGRE = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/ESCUDOS/novorizontino.png';
-const PATA_LOGO    = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png';
+const ESCUDO_TIGRE = '/img/escudo-novorizontino.png';
+const PATA_LOGO    = '/img/garra-logo.png';
 
 // ─── Formações ───────────────────────────────────────────────────────────────
 

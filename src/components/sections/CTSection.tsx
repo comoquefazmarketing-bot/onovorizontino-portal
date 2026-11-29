@@ -29,21 +29,21 @@ export default function CTSection() {
             <p className="text-zinc-300 text-base leading-relaxed mb-4 max-w-lg">
               Inaugurado em 2023, o Centro de Treinamento do Novorizontino é um dos mais
               modernos do interior paulista. Campos padrão FIFA, academia de alta performance,
-              piscina semiolímpica e vestiários de elite — tudo construído para levar o Tigre à Série A.
+              piscina semiolímpica e vestiários de elite — a estrutura que ajudou a levar o Tigre à Série A.
             </p>
 
             <p className="text-zinc-500 text-sm leading-relaxed mb-8 max-w-lg">
-              Aqui nasce a disciplina que transforma sonho em resultado. A estrutura já é de primeira divisão.
-              O acesso é questão de tempo.
+              Aqui nasce a disciplina que transforma sonho em resultado. A estrutura já era de primeira divisão.
+              Agora o time também é.
             </p>
 
             <Link
-              href="/noticias/o-acesso-e-questao-de-honra-2026"
+              href="/noticias/novorizontino-campeao-serie-b-2026-acesso-serie-a"
               className="group inline-flex items-center gap-3 w-fit"
             >
               <div className="bg-yellow-500 group-hover:bg-white transition-colors px-6 py-3 flex items-center gap-3">
                 <span className="text-black text-[11px] font-black uppercase tracking-widest">
-                  Ver a estrutura completa
+                  Ler sobre o acesso
                 </span>
                 <span className="text-black font-black group-hover:translate-x-1 transition-transform duration-300">→</span>
               </div>

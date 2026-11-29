@@ -8,7 +8,7 @@
 
 import React from 'react';
 
-const PATA_LOGO = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png';
+const PATA_LOGO = '/img/garra-logo.png';
 
 // Cores de borda por posição — usadas nos player slots
 export const POS_CORES: Record<string, string> = {

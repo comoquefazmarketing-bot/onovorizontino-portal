@@ -12,7 +12,7 @@ const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 );
 
-const LOGO = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/tigre-fc-logo.png';
+const LOGO = '/img/tigre-fc-logo.png';
 
 const BADGE_INFO: Record<string,{emoji:string;label:string;desc:string}> = {
   craque_rodada:  { emoji:'🏆', label:'Craque da Rodada',    desc:'Maior pontuação em uma rodada' },

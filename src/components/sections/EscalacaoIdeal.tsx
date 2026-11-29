@@ -27,7 +27,7 @@ export default function EscalacaoIdeal() {
       fontFamily: "'Barlow Condensed', system-ui, sans-serif",
     }}>
       <img
-        src="https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png"
+        src="/img/garra-logo.png"
         alt="Tigre FC"
         style={{ width: 64, height: 64, objectFit: 'contain', opacity: 0.9 }}
       />

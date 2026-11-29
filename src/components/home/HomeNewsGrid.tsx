@@ -46,7 +46,7 @@ export default function NewsGrid() {
             <div className="relative aspect-video overflow-hidden rounded-xl bg-zinc-900 border border-white/5">
               <Image 
                 /* CORREÇÃO: Usando 'imagem_url' que é o campo real da sua tabela */
-                src={item.imagem_url || 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png'} 
+                src={item.imagem_url || '/img/garra-logo.png'} 
                 alt={item.titulo} 
                 fill 
                 sizes="(max-width: 768px) 50vw, 25vw"

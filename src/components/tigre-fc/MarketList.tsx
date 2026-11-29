@@ -124,7 +124,7 @@ export default function MarketList({
                     style={{ objectPosition: '20% center' }} // Foca no rosto (lado esquerdo da imagem)
                     onError={(e) => {
                       const target = e.target as HTMLImageElement;
-                      target.src = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/Escudo%20Novorizontino.png';
+                      target.src = '/img/escudo-novorizontino.png';
                       target.style.opacity = '0.3';
                       target.style.padding = '8px';
                       target.style.objectFit = 'contain';

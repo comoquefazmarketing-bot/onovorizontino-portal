@@ -41,7 +41,7 @@ export default function Navbar() {
               className="flex items-center gap-2 bg-yellow-500 hover:bg-white text-black text-[10px] font-black px-3 py-2 rounded-full uppercase tracking-tighter transition-all hover:scale-105"
             >
               <img
-                src="https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/tigre-fc-logo.png"
+                src="/img/tigre-fc-logo.png"
                 alt="Tigre FC"
                 width={16}
                 height={16}

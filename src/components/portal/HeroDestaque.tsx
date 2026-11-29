@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { timeAgo, catBadgeClass } from '@/lib/portal/format';
 
-const FALLBACK = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png';
+const FALLBACK = '/img/garra-logo.png';
 
 interface Post {
   id: string;

@@ -27,7 +27,7 @@ import TigreFCPerfilPublico from '@/components/tigre-fc/TigreFCPerfilPublico';
 
 // ─── Constantes ───────────────────────────────────────────────────────────────
 
-const TIGRE_LOGO = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/tigre-fc-logo.png';
+const TIGRE_LOGO = '/img/tigre-fc-logo.png';
 
 // ─── Animação padrão de entrada ───────────────────────────────────────────────
 

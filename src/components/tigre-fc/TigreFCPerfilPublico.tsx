@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { createBrowserClient } from '@supabase/ssr';
 
-const PATA = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png';
+const PATA = '/img/garra-logo.png';
 
 type Player = {
   id: number;

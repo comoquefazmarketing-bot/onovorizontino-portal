@@ -6,7 +6,7 @@ import TigreFCPerfilPublico from '@/components/tigre-fc/TigreFCPerfilPublico';
 import TigreFCChat from '@/components/tigre-fc/TigreFCChat';
 import JumbotronJogo from '@/components/tigre-fc/JumbotronJogo';
 
-const PATA_LOGO = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/GARRA%20LOGO.png';
+const PATA_LOGO = '/img/garra-logo.png';
 
 export default function TigreFCPage() {
   const [mounted, setMounted] = useState(false);
@@ -97,7 +97,7 @@ export default function TigreFCPage() {
         <h1 className="text-7xl md:text-8xl font-black italic uppercase tracking-[-2px]">
           TIGRE <span className="text-[#F5C400]">FC</span>
         </h1>
-        <p className="text-xl text-white/60 mt-3">O jogo oficial da torcida do Novorizontino</p>
+        <p className="text-xl text-white/60 mt-3">O fantasy game da torcida do Novorizontino</p>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 space-y-12">

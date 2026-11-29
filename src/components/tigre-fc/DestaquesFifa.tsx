@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 
 // ── Config de Imagens ───────────────────────────────────────────────────────
-const ESCUDO = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal/Escudo%20Novorizontino.png';
+const ESCUDO = '/img/escudo-novorizontino.png';
 const STORAGE_BASE = 'https://whoglnpvqjbaczgnebbn.supabase.co/storage/v1/object/public/imagens-portal';
 
 // caminho da silhueta FUT (viewBox 300x430) — usado na moldura

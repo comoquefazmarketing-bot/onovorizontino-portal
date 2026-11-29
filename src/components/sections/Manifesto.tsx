@@ -36,40 +36,41 @@ export default function Manifesto() {
           className="font-black uppercase italic leading-none tracking-tighter text-white mb-6"
           style={{ fontSize: 'clamp(3rem, 8vw, 7rem)', maxWidth: '800px' }}
         >
-          O ACESSO É<br />
-          <span className="text-yellow-500">QUESTÃO</span><br />
-          DE HONRA.
+          ERA QUESTÃO<br />
+          DE HONRA.<br />
+          <span className="text-yellow-500">CUMPRIMOS.</span>
         </h2>
 
         {/* Texto do manifesto */}
         <div className="max-w-2xl space-y-4 mb-10">
           <p className="text-zinc-300 text-lg leading-relaxed font-medium">
             Novo Horizonte é uma cidade de 40 mil habitantes que aprendeu a sonhar grande.
-            Nas esquinas, nos bares, nas calçadas — o Tigre do Vale não é apenas um clube.
-            É o pulsar de uma comunidade inteira.
+            Depois de três temporadas batendo na trave, o Tigre do Vale venceu o Fortaleza
+            de virada no Jorjão, em 7 de novembro, e garantiu o acesso inédito à Série A.
           </p>
           <p className="text-zinc-400 leading-relaxed">
-            Três anos consecutivos lutando pelo acesso. Três anos de "quase". 
-            A frustração acumulada não é desânimo — é o combustível de uma cidade 
-            que não aceita ser pequena. <strong className="text-white">2026 é o ano da reparação histórica.</strong>
+            Uma semana depois, o 1 a 0 sobre o Criciúma confirmou o que a cidade já sabia:
+            <strong className="text-white"> o Novorizontino sobe como campeão da Série B 2026.</strong>{' '}
+            Em 2027, o clube estreia na elite do Brasileirão e entra em campo com um novo nome:
+            FURIA Novorizontino.
           </p>
         </div>
 
         {/* Frase de impacto */}
         <blockquote className="border-l-4 border-yellow-500 pl-6 mb-10">
           <p className="text-white text-2xl md:text-3xl font-black italic uppercase leading-tight">
-            "Subir não é opção.<br />É reparação."
+            "Prometemos reparação.<br />Entregamos a taça."
           </p>
         </blockquote>
 
         {/* CTA */}
         <Link
-          href="/noticias/o-acesso-e-questao-de-honra-2026"
+          href="/noticias/novorizontino-campeao-serie-b-2026-acesso-serie-a"
           className="group inline-flex items-center gap-3 w-fit"
         >
           <div className="bg-yellow-500 group-hover:bg-white transition-colors px-6 py-3 flex items-center gap-3">
             <span className="text-black text-[11px] font-black uppercase tracking-widest">
-              Ler o Manifesto Completo
+              Relembre a campanha do título
             </span>
             <span className="text-black font-black transition-transform group-hover:translate-x-1 duration-300">→</span>
           </div>
@@ -82,7 +83,7 @@ export default function Manifesto() {
             <span className="w-3 h-3 bg-black border border-yellow-500 rounded-full" />
           </div>
           <span className="text-zinc-600 text-[9px] font-black uppercase tracking-widest">
-            Grêmio Novorizontino · Série B 2026 · De torcedor pra torcedor
+            Campeão da Série B 2026 · Série A 2027 · De torcedor pra torcedor
           </span>
         </div>
 

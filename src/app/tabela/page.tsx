@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Classificação Série B 2026 | Grêmio Novorizontino',
+  title: 'Classificação final Série B 2026 — Novorizontino campeão | O Novorizontino',
   description: 'Tabela de classificação atualizada da Série B 2026 do Campeonato Brasileiro. Acompanhe a posição do Grêmio Novorizontino, pontos, jogos e saldo de gols.',
 };
 
@@ -30,7 +30,7 @@ export default function TabelaPage() {
             SÉRIE B <span className="text-yellow-500">2026</span>
           </h1>
           <p className="text-zinc-400 mt-3 text-sm">
-            Classificação atualizada em tempo real — Tigre do Vale rumo à Série A
+            Novorizontino campeão — Tigre do Vale garantido na Série A 2027
           </p>
         </div>
       </div>
@@ -45,9 +45,9 @@ export default function TabelaPage() {
             <span className="text-zinc-500 text-[9px] uppercase tracking-widest">Grêmio Novorizontino</span>
           </div>
           <div className="bg-zinc-900 border border-zinc-800 p-4 text-center">
-            <span className="text-yellow-500 font-black text-3xl block">🎯</span>
-            <span className="text-white font-black text-sm uppercase italic mt-1 block">Meta 2026</span>
-            <span className="text-zinc-500 text-[9px] uppercase tracking-widest">Acesso à Série A</span>
+            <span className="text-yellow-500 font-black text-3xl block">🏆</span>
+            <span className="text-white font-black text-sm uppercase italic mt-1 block">Campeão 2026</span>
+            <span className="text-zinc-500 text-[9px] uppercase tracking-widest">Série A em 2027</span>
           </div>
           <div className="bg-zinc-900 border border-zinc-800 p-4 text-center">
             <span className="text-yellow-500 font-black text-3xl block">📍</span>
