@@ -6,7 +6,8 @@ import { ELENCO_2027, type Posicao } from '@/data/tigre-fc-2027';
 
 export const revalidate = 86400;
 
-const CHAVE = process.env.THESPORTSDB_KEY ?? '3'; // chave pública de testes; use a sua (Patreon) em produção
+// Chave própria (Patreon) em THESPORTSDB_KEY; sem ela, tenta as chaves públicas de teste
+const CHAVES = [process.env.THESPORTSDB_KEY, '123', '3'].filter(Boolean) as string[];
 const EXTERNA = process.env.BUSCA_JOGADOR_EXTERNA !== 'off';
 
 export interface ResultadoJogador {
@@ -44,34 +45,39 @@ export async function GET(req: NextRequest) {
     .map((a) => ({ id: `elenco-${a.id}`, nome: a.nome, clube: 'Novorizontino', posicao: a.posicao, nacionalidade: undefined, foto: a.foto, fonte: 'elenco' }));
 
   let externos: ResultadoJogador[] = [];
+  let externa: string = EXTERNA ? 'sem-resultado' : 'desligada';
   if (EXTERNA) {
-    try {
-      const r = await fetch(`https://www.thesportsdb.com/api/v1/json/${CHAVE}/searchplayers.php?p=${encodeURIComponent(q)}`, {
-        next: { revalidate: 86400 },
-      });
-      if (r.ok) {
+    for (const chave of CHAVES) {
+      try {
+        const r = await fetch(`https://www.thesportsdb.com/api/v1/json/${chave}/searchplayers.php?p=${encodeURIComponent(q)}`, {
+          next: { revalidate: 86400 },
+          headers: { 'User-Agent': 'onovorizontino.com.br (Tigre FC)' },
+          signal: AbortSignal.timeout(4000),
+        });
+        if (!r.ok) { externa = `http-${r.status}`; continue; }
         const d = (await r.json()) as { player?: Record<string, string | null>[] | null };
-        externos = (d.player ?? [])
-          .filter((p) => (p.strSport ?? '') === 'Soccer' && p.strStatus !== 'Retired')
-          .slice(0, 10)
-          .map((p) => {
-            const img = p.strCutout || p.strRender || p.strThumb || '';
-            return {
-              id: `tsdb-${p.idPlayer}`,
-              nome: p.strPlayer ?? q,
-              clube: p.strTeam && p.strTeam !== '_Retired Soccer' ? p.strTeam : 'Sem clube',
-              posicao: mapearPosicao(p.strPosition ?? undefined),
-              nacionalidade: p.strNationality ?? undefined,
-              foto: img ? `/api/tigre-fc/foto?u=${encodeURIComponent(img)}` : undefined,
-              fonte: 'thesportsdb' as const,
-            };
-          });
-      }
-    } catch { /* sem busca externa: segue com o elenco */ }
+        const lista = (d.player ?? []).filter((p) => (p.strSport ?? '') === 'Soccer' && p.strStatus !== 'Retired');
+        if (!lista.length) { externa = 'sem-resultado'; continue; }
+        externa = 'ok';
+        externos = lista.slice(0, 10).map((p) => {
+          const img = p.strCutout || p.strRender || p.strThumb || '';
+          return {
+            id: `tsdb-${p.idPlayer}`,
+            nome: p.strPlayer ?? q,
+            clube: p.strTeam && p.strTeam !== '_Retired Soccer' ? p.strTeam : 'Sem clube',
+            posicao: mapearPosicao(p.strPosition ?? undefined),
+            nacionalidade: p.strNationality ?? undefined,
+            foto: img ? `/api/tigre-fc/foto?u=${encodeURIComponent(img)}` : undefined,
+            fonte: 'thesportsdb' as const,
+          };
+        });
+        break;
+      } catch (e) { externa = `erro-${(e as Error)?.name ?? 'rede'}`; }
+    }
   }
 
   // Remove duplicados do Novorizontino que também vieram da base externa
   const nomesLocais = new Set(locais.map((l) => normalizar(l.nome)));
   const resultados = [...locais, ...externos.filter((e) => !(nomesLocais.has(normalizar(e.nome)) && /novorizontino/i.test(e.clube)))];
-  return NextResponse.json({ resultados });
+  return NextResponse.json({ resultados, externa });
 }
