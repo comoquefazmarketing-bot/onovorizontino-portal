@@ -141,6 +141,7 @@ export function garantirSchema(): Promise<void> {
       { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS horario_confirmado boolean NOT NULL DEFAULT true` },
       // ── Automação (API-Football) ──
       { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS api_fixture_id integer` },
+      { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS fonte_evento text` },
       { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS auto_status text` },
       { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS auto_em timestamptz` },
       { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS auto_passadas integer NOT NULL DEFAULT 0` },

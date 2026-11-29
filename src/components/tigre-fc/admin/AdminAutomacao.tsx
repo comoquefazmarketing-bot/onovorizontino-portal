@@ -3,7 +3,7 @@
 // jogadores que a API trouxe com nome diferente do elenco (para cadastrar o apelido).
 import { useCallback, useEffect, useState } from 'react';
 
-type Status = { apiConfigurada: boolean; chamadasHoje: number; teto: number; teamId: string | null; log: { t: string; msg: string }[]; naoMapeados: Record<string, string[]> };
+type Status = { fontes: string[]; apiConfigurada: boolean; chamadasHoje: number; teto: number; teamId: string | null; log: { t: string; msg: string }[]; naoMapeados: Record<string, string[]> };
 
 export default function AdminAutomacao({ avisar }: { avisar: (ok: boolean, t: string) => void }) {
   const [s, setS] = useState<Status | null>(null);
@@ -15,7 +15,7 @@ export default function AdminAutomacao({ avisar }: { avisar: (ok: boolean, t: st
     setRodando(true);
     try {
       const r = await fetch('/api/tigre-fc/auto', { method: 'POST' }).then((x) => x.json());
-      avisar(r.ok !== false, r.motivo === 'sem-chave-api' ? 'Automação parcial: falta a chave da API-Football na Vercel.' : `Automação rodou: ${(r.feito ?? []).join(', ') || r.motivo}.`);
+      avisar(r.ok !== false, r.motivo === 'sem-fonte' ? 'Nenhuma fonte de dados ativa.' : `Automação rodou: ${(r.feito ?? []).join(', ') || r.motivo}.`);
       carregar();
     } catch { avisar(false, 'Falhou.'); }
     setRodando(false);
@@ -30,12 +30,12 @@ export default function AdminAutomacao({ avisar }: { avisar: (ok: boolean, t: st
       {s && (
         <>
           <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
-            <li className="rounded-xl border border-white/10 p-3">Fonte de dados: <b className={s.apiConfigurada ? 'text-green-400' : 'text-orange-400'}>{s.apiConfigurada ? 'ligada' : 'sem chave'}</b></li>
+            <li className="rounded-xl border border-white/10 p-3">Fontes: <b className={s.fontes.length ? 'text-green-400' : 'text-orange-400'}>{s.fontes.length ? s.fontes.map((f) => (f === 'sofascore' ? 'SofaScore' : 'API-Football')).join(' → ') : 'nenhuma'}</b></li>
             <li className="rounded-xl border border-white/10 p-3">API hoje: <b>{s.chamadasHoje}/{s.teto}</b> chamadas</li>
             <li className="rounded-xl border border-white/10 p-3">Novorizontino na API: <b>{s.teamId ?? '—'}</b></li>
           </ul>
           {!s.apiConfigurada && (
-            <p className="mt-3 text-xs text-orange-300">Sem a chave <code>API_FOOTBALL_KEY</code> na Vercel, só o encerramento de boatos por prazo roda sozinho. Horários, escalação e pontos ficam manuais.</p>
+            <p className="mt-3 text-xs text-zinc-400">Rodando só com o SofaScore. Se ele bloquear o servidor (aparece &quot;SofaScore 403&quot; nas ações), crie a chave grátis <code>API_FOOTBALL_KEY</code> na Vercel para ter reserva. Boatos só fecham sozinhos como &quot;veio&quot; com a API-Football.</p>
           )}
           {Object.keys(s.naoMapeados).length > 0 && (
             <div className="mt-3 rounded-xl border border-orange-500/40 bg-orange-500/5 p-3 text-xs">
