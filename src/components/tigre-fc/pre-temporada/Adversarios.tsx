@@ -1,6 +1,7 @@
 'use client';
 // Adversários 2027 em abas: Paulistão (estreia em janeiro) e Série A.
 import { useState } from 'react';
+import Escudo from '@/components/tigre-fc/Escudo';
 import { TABELA_PAULISTAO_2027, PAULISTAO_2027, TAG_PAULISTA_LABEL, SERIE_A_2027, SITUACAO_LABEL, ATUALIZADO_EM } from '@/data/tigre-fc-2027';
 
 const COR_TAG = { casa: 'text-yellow-400', grande: 'text-red-400', interior: 'text-zinc-400', subiu: 'text-green-400' } as const;
@@ -30,6 +31,7 @@ export default function Adversarios() {
                     <b className="block text-xl font-black italic leading-none">{d}/{m}</b>
                     <span className="text-[10px] font-black uppercase text-zinc-500">{j.diaSemana}</span>
                   </span>
+                  <Escudo nome={j.adversario} tamanho={40} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-black uppercase">{j.mando === 'casa' ? `Novorizontino x ${j.adversario}` : `${j.adversario} x Novorizontino`}</span>
                     <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500">{j.rodada}ª rodada · {j.mando === 'casa' ? 'Jorjão' : 'fora'}</span>
@@ -47,6 +49,7 @@ export default function Adversarios() {
                 className={`tfc-adv relative overflow-hidden rounded-xl border px-4 py-4 ${c.tag === 'casa' ? 'border-yellow-500 bg-yellow-500/10' : 'border-white/10 bg-white/[.03]'}`}
                 style={{ animationDelay: `${i * 0.03}s` }}>
                 {c.tag !== 'casa' && <span className="absolute right-3 top-3 text-[10px] font-black italic text-white/20">VS</span>}
+                <Escudo nome={c.nome} tamanho={44} className="mb-2" />
                 <div className="font-black uppercase leading-tight">{c.nome}</div>
                 <div className="mt-1 text-[11px] text-zinc-500">{c.cidade}</div>
                 <div className={`mt-2 text-[10px] font-black uppercase tracking-wider ${COR_TAG[c.tag]}`}>{TAG_PAULISTA_LABEL[c.tag]}</div>
@@ -63,6 +66,7 @@ export default function Adversarios() {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
             {SERIE_A_2027.map((c) => (
               <div key={c.nome} className={`rounded-xl border px-3 py-3 ${c.nome === 'Novorizontino' ? 'border-yellow-500 bg-yellow-500/10' : 'border-white/10 bg-white/[.03]'}`}>
+                <Escudo nome={c.nome} tamanho={36} className="mb-2" />
                 <div className="text-sm font-black uppercase leading-tight">{c.nome}</div>
                 <div className={`mt-1 text-[10px] font-bold ${c.situacao === 'subiu' ? 'text-green-400' : c.situacao === 'garantido' ? 'text-zinc-500' : 'text-orange-400'}`}>
                   {c.uf} · {SITUACAO_LABEL[c.situacao]}

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import Campo3D, { type SlotCampo } from '@/components/tigre-fc/pre-temporada/Campo3D';
 import SeletorFifa from '@/components/tigre-fc/pre-temporada/SeletorFifa';
 import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
+import Escudo from '@/components/tigre-fc/Escudo';
 import { ELENCO_2027, FORMACOES, type Posicao } from '@/data/tigre-fc-2027';
 import { nomeCompeticao, ROTULO_EVENTO, MAX_RESERVAS } from '@/lib/tigre-fc/pontuacao';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
@@ -201,6 +202,10 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
       <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900 via-black to-zinc-950 p-5 md:p-7">
         <p className="text-[10px] font-black uppercase tracking-[0.35em] text-yellow-500">{nomeCompeticao(partida.competicao)} · Rodada {partida.rodada}</p>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span className="flex items-center gap-2" aria-hidden>
+            <Escudo nome={casa ? 'Novorizontino' : partida.adversario} tamanho={52} />
+            <Escudo nome={casa ? partida.adversario : 'Novorizontino'} tamanho={52} />
+          </span>
           <h1 className="text-2xl font-black uppercase italic leading-tight md:text-4xl">
             {casa ? 'Novorizontino' : partida.adversario}
             <span className="mx-3 text-yellow-500">{processada ? `${casa ? partida.placarNov : partida.placarAdv} × ${casa ? partida.placarAdv : partida.placarNov}` : '×'}</span>
