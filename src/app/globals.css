@@ -297,3 +297,6 @@ html { scroll-padding-top: calc(var(--shell-top) + 12px); }
 @keyframes tfc-holofote-pulsa { 0%, 100% { border-color: rgb(250 204 21); } 50% { border-color: rgb(253 230 138); } }
 .tfc-holofote { animation: tfc-holofote-pulsa 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .tfc-cartao-tutorial, .tfc-holofote { animation: none; } }
+
+/* Âncoras não ficam escondidas atrás do header fixo */
+main section[id] { scroll-margin-top: var(--shell-top, 64px); }

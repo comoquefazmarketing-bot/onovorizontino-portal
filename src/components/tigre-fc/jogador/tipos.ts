@@ -1,6 +1,6 @@
 export type Painel = {
   logado: true; admin?: boolean; erro?: string;
-  usuario: { id: string; nome: string; avatar: string | null; desde: string };
+  usuario: { id: string; nome: string; apelido: string | null; nomeGoogle: string; avatar: string | null; avatarGoogle: string | null; desde: string };
   xp: number; nivel: number; xpNoNivel: number; xpParaProximo: number; pct: number;
   patente: { nome: string; raridade: 'prata' | 'ouro' | 'neon' | 'lenda'; cor: string };
   semana: { id: string; fim: string; bauResgatado: boolean; bauXp: number;

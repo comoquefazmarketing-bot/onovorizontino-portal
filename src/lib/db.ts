@@ -81,6 +81,14 @@ export function garantirSchema(): Promise<void> {
           criado_em timestamptz NOT NULL DEFAULT now(),
           UNIQUE (usuario_id, acao, ref))` },
       { query: `CREATE INDEX IF NOT EXISTS tfc_xp_eventos_usuario_data ON tfc_xp_eventos (usuario_id, criado_em)` },
+      // Perfil editável: foto do Google guardada à parte, para o login não sobrescrever a escolhida.
+      { query: `ALTER TABLE tfc_usuarios ADD COLUMN IF NOT EXISTS avatar_google text` },
+      { query: `ALTER TABLE tfc_usuarios ADD COLUMN IF NOT EXISTS avatar_personalizado boolean NOT NULL DEFAULT false` },
+      { query: `UPDATE tfc_usuarios SET avatar_google = avatar_url WHERE avatar_google IS NULL AND NOT avatar_personalizado` },
+      { query: `CREATE UNIQUE INDEX IF NOT EXISTS tfc_usuarios_apelido_unico ON tfc_usuarios (lower(apelido)) WHERE apelido IS NOT NULL` },
+      { query: `CREATE TABLE IF NOT EXISTS tfc_avatares (
+          usuario_id uuid PRIMARY KEY REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          mime text NOT NULL, dados text NOT NULL, atualizado_em timestamptz NOT NULL DEFAULT now())` },
     ]).then(() => undefined).catch((e) => { schemaPronto = null; throw e; });
   }
   return schemaPronto;

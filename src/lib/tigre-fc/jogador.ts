@@ -9,10 +9,10 @@ import {
 export const K_RANK_XP = 'tfc27:xp:rank';
 export const K_PERFIS = 'tfc27:xp:perfis';
 
-export type Usuario = { id: string; nome: string; apelido: string | null; avatar: string | null; email: string | null; xp: number; criadoEm: string };
+export type Usuario = { id: string; nome: string; apelido: string | null; avatar: string | null; avatarGoogle?: string | null; email: string | null; xp: number; criadoEm: string };
 
 const paraUsuario = (l: Linha): Usuario => ({
-  id: l.id!, nome: l.nome ?? 'Torcedor', apelido: l.apelido, avatar: l.avatar_url, email: l.email,
+  id: l.id!, nome: l.nome ?? 'Torcedor', apelido: l.apelido, avatar: l.avatar_url, avatarGoogle: l.avatar_google, email: l.email,
   xp: Number(l.xp_total ?? 0), criadoEm: l.criado_em ?? '',
 });
 
@@ -21,7 +21,7 @@ async function espelharRanking(u: Pick<Usuario, 'id' | 'nome' | 'apelido' | 'ava
   try {
     await kvPipeline([
       ['ZADD', K_RANK_XP, u.xp, u.id], // valor absoluto: reaplicar é inofensivo
-      ['HSET', K_PERFIS, u.id, JSON.stringify({ n: u.apelido || u.nome, a: u.avatar })],
+      ['HSET', K_PERFIS, u.id, JSON.stringify({ n: u.apelido || u.nome, a: u.avatar, ap: Boolean(u.apelido) })],
     ]);
   } catch { /* ranking é cache; o Postgres continua certo */ }
 }
@@ -30,10 +30,12 @@ async function espelharRanking(u: Pick<Usuario, 'id' | 'nome' | 'apelido' | 'ava
 export async function entrarComGoogle(g: { sub: string; email?: string; name?: string; picture?: string }) {
   await garantirSchema();
   const [l] = await sql(
-    `INSERT INTO tfc_usuarios (google_sub, email, nome, avatar_url)
-     VALUES ($1, $2, $3, $4)
+    `INSERT INTO tfc_usuarios (google_sub, email, nome, avatar_url, avatar_google)
+     VALUES ($1, $2, $3, $4, $4)
      ON CONFLICT (google_sub) DO UPDATE
-       SET email = EXCLUDED.email, nome = EXCLUDED.nome, avatar_url = EXCLUDED.avatar_url, ultimo_acesso = now()
+       SET email = EXCLUDED.email, nome = EXCLUDED.nome, avatar_google = EXCLUDED.avatar_google,
+           avatar_url = CASE WHEN tfc_usuarios.avatar_personalizado THEN tfc_usuarios.avatar_url ELSE EXCLUDED.avatar_url END,
+           ultimo_acesso = now()
      RETURNING *, (xmax = 0) AS novo`,
     [g.sub, g.email ?? null, (g.name ?? 'Torcedor').slice(0, 60), g.picture ?? null],
   );
@@ -107,7 +109,7 @@ export async function painel(u: Usuario) {
     } catch { /* sem ranking agora */ }
   }
   return {
-    usuario: { id: atual.id, nome: atual.apelido || atual.nome, avatar: atual.avatar, desde: atual.criadoEm },
+    usuario: { id: atual.id, nome: atual.apelido || atual.nome, apelido: atual.apelido, nomeGoogle: atual.nome, avatar: atual.avatar, avatarGoogle: atual.avatarGoogle ?? null, desde: atual.criadoEm },
     xp: atual.xp, ...nv, patente: patenteDe(nv.nivel),
     semana: { id: semana.id, fim: semana.fim, missoes: progresso, bauResgatado: bau, bauXp: ACOES.bau_semanal.xp },
     ranking: { posicao, jogadores },
@@ -122,9 +124,9 @@ export async function rankingXp(limite = 50) {
   for (let i = 0; i < flat.length; i += 2) { ids.push(flat[i]); xps.push(Number(flat[i + 1])); }
   const metas = ids.length ? ((await kvPipeline([['HMGET', K_PERFIS, ...ids]]))[0] as (string | null)[]) : [];
   return ids.map((id, i) => {
-    const m = metas[i] ? (JSON.parse(metas[i] as string) as { n?: string; a?: string | null }) : {};
+    const m = metas[i] ? (JSON.parse(metas[i] as string) as { n?: string; a?: string | null; ap?: boolean }) : {};
     const nv = nivelDe(xps[i]);
-    return { posicao: i + 1, id, nome: primeiroNome(m.n ?? 'Torcedor'), avatar: m.a ?? null, xp: xps[i], nivel: nv.nivel, patente: patenteDe(nv.nivel).nome };
+    return { posicao: i + 1, id, nome: m.ap ? (m.n ?? 'Torcedor') : primeiroNome(m.n ?? 'Torcedor'), avatar: m.a ?? null, xp: xps[i], nivel: nv.nivel, patente: patenteDe(nv.nivel).nome };
   });
 }
 
@@ -144,8 +146,60 @@ export async function reconstruirRanking() {
     const lote = linhas.slice(i, i + 200);
     await kvPipeline(lote.flatMap((l) => [
       ['ZADD', K_RANK_XP, Number(l.xp_total), l.id!],
-      ['HSET', K_PERFIS, l.id!, JSON.stringify({ n: l.apelido || l.nome, a: l.avatar_url })],
+      ['HSET', K_PERFIS, l.id!, JSON.stringify({ n: l.apelido || l.nome, a: l.avatar_url, ap: Boolean(l.apelido) })],
     ]));
   }
   return linhas.length;
+}
+
+// ── Edição de perfil ───────────────────────────────────────────────────────
+export const AVATARES_PRONTOS = ['garra-ouro', 'garra-amarela', 'garra-listrada', 'garra-neon', 'garra-branca', 'garra-fogo'];
+
+const PALAVRAS_PROIBIDAS = ['porra', 'caralho', 'buceta', 'puta', 'viado', 'arrombad', 'cuzao', 'merda', 'fdp', 'pqp', 'nazi', 'hitler', 'admin', 'moderador', 'onovorizontino', 'furia'];
+
+export function validarApelido(bruto: string): { ok: true; apelido: string } | { ok: false; motivo: string } {
+  const apelido = bruto.replace(/\s+/g, ' ').trim();
+  if (apelido.length < 3 || apelido.length > 20) return { ok: false, motivo: 'O apelido precisa ter de 3 a 20 caracteres.' };
+  if (!/^[\p{L}\d][\p{L}\d _.-]*$/u.test(apelido)) return { ok: false, motivo: 'Use só letras, números, espaço, ponto, traço ou _.' };
+  const limpo = apelido.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '')
+    .replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's');
+  if (PALAVRAS_PROIBIDAS.some((p) => limpo.includes(p))) return { ok: false, motivo: 'Esse apelido não é permitido. Escolha outro.' };
+  return { ok: true, apelido };
+}
+
+type MudancaAvatar = { tipo: 'google' } | { tipo: 'pronto'; id: string } | { tipo: 'foto'; mime: string; dados: string };
+
+export async function atualizarPerfil(usuarioId: string, mud: { apelido?: string; avatar?: MudancaAvatar }) {
+  await garantirSchema();
+  if (mud.apelido !== undefined) {
+    try {
+      await sql(`UPDATE tfc_usuarios SET apelido = $2 WHERE id = $1`, [usuarioId, mud.apelido]);
+    } catch (e) {
+      if (/unique|duplicate/i.test((e as Error).message)) return { ok: false as const, motivo: 'Esse apelido já está em uso. Tente outro.' };
+      throw e;
+    }
+  }
+  if (mud.avatar) {
+    const a = mud.avatar;
+    if (a.tipo === 'google') {
+      await sql(`UPDATE tfc_usuarios SET avatar_url = COALESCE(avatar_google, avatar_url), avatar_personalizado = false WHERE id = $1`, [usuarioId]);
+    } else if (a.tipo === 'pronto') {
+      await sql(`UPDATE tfc_usuarios SET avatar_url = $2, avatar_personalizado = true WHERE id = $1`, [usuarioId, `/tigre-fc/avatares/${a.id}.webp`]);
+    } else {
+      await sql(`INSERT INTO tfc_avatares (usuario_id, mime, dados) VALUES ($1, $2, $3)
+                 ON CONFLICT (usuario_id) DO UPDATE SET mime = EXCLUDED.mime, dados = EXCLUDED.dados, atualizado_em = now()`,
+        [usuarioId, a.mime, a.dados]);
+      await sql(`UPDATE tfc_usuarios SET avatar_url = $2, avatar_personalizado = true WHERE id = $1`,
+        [usuarioId, `/api/tigre-fc/avatar/${usuarioId}?v=${Date.now().toString(36)}`]);
+    }
+  }
+  const u = await buscarUsuario(usuarioId);
+  if (u) await espelharRanking(u);
+  return { ok: true as const, usuario: u };
+}
+
+export async function lerAvatar(usuarioId: string) {
+  await garantirSchema();
+  const [l] = await sql(`SELECT mime, dados FROM tfc_avatares WHERE usuario_id = $1`, [usuarioId]);
+  return l ? { mime: l.mime!, dados: Buffer.from(l.dados!, 'base64') } : null;
 }

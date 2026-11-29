@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Avatar from './Avatar';
+import EditarPerfil from './EditarPerfil';
 import BotaoGoogle from './BotaoGoogle';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 import type { RespostaEu } from './tipos';
@@ -13,6 +14,8 @@ const fmtData = (iso: string | null) =>
 export default function PainelJogador() {
   const [eu, setEu] = useState<RespostaEu | null>(null);
   const [falhou, setFalhou] = useState(false);
+  const [editando, setEditando] = useState(false);
+  const [versao, setVersao] = useState(0);
 
   useEffect(() => {
     fetch('/api/tigre-fc/eu', { cache: 'no-store' })
@@ -25,7 +28,7 @@ export default function PainelJogador() {
         }
       })
       .catch(() => setFalhou(true));
-  }, []);
+  }, [versao]);
 
   if (falhou) return <Caixa><p className="text-zinc-400">Não foi possível carregar seu perfil agora.</p></Caixa>;
   if (!eu) return <Caixa><div className="h-64 animate-pulse rounded-3xl bg-white/5" /></Caixa>;
@@ -58,6 +61,10 @@ export default function PainelJogador() {
             <p className="text-[10px] font-black uppercase tracking-[0.4em]" style={{ color: eu.patente.cor }}>{eu.patente.nome}</p>
             <h1 className="mt-1 truncate text-3xl font-black uppercase italic tracking-tighter md:text-4xl">{eu.usuario.nome}</h1>
             <p className="mt-1 text-xs text-zinc-500">No Tigre FC desde {fmtData(eu.usuario.desde)}</p>
+            <button type="button" onClick={() => setEditando(true)}
+              className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-zinc-200 hover:border-yellow-500 hover:text-yellow-500">
+              ✏️ Editar apelido e foto
+            </button>
           </div>
           <div className="flex gap-3">
             <Stat rotulo="Nível" valor={String(eu.nivel)} destaque />
@@ -113,6 +120,8 @@ export default function PainelJogador() {
           ))}
         </ul>
       </section>
+
+      {editando && <EditarPerfil eu={eu} onFechar={() => setEditando(false)} onSalvo={() => { setEditando(false); setVersao((v) => v + 1); }} />}
 
       <form action="/api/auth/sair" method="post" className="mt-8 text-center">
         <button className="text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-white">Sair da conta</button>
