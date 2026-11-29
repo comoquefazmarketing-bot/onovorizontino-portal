@@ -72,7 +72,7 @@ export default function TigreFCPage() {
     <main className="min-h-screen bg-[#050505] text-white pb-20">
 
       {/* ── Barra de retorno ao portal — topo ── */}
-      <div className="sticky top-0 z-50 bg-[#050505]/95 backdrop-blur border-b border-white/5">
+      <div className="sticky top-[var(--shell-top)] z-40 bg-[#050505]/95 backdrop-blur border-b border-white/5">
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <a href="/" className="flex items-center gap-2 text-[#F5C400] font-black text-xs uppercase tracking-widest hover:brightness-110 transition-all group">
             <span className="transition-transform group-hover:-translate-x-1">←</span>

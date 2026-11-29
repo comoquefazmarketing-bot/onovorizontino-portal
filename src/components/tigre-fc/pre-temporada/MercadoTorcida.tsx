@@ -66,7 +66,7 @@ export default function MercadoTorcida() {
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
       {/* Formulário */}
-      <form className="border border-white/10 bg-zinc-950 p-6 space-y-4"
+      <form className="rounded-2xl border border-white/10 bg-white/[.03] backdrop-blur p-6 space-y-4"
         onSubmit={(e) => { e.preventDefault(); if (nome.trim().length >= 2) votar({ nome: nome.trim(), posicao, clube }); }}>
         <div className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.3em]">Quem o Tigre deve contratar?</div>
         <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={40} placeholder="Nome do jogador" required
@@ -105,7 +105,7 @@ export default function MercadoTorcida() {
       </form>
 
       {/* Ranking */}
-      <div className="border border-white/10 bg-zinc-950 p-6">
+      <div className="rounded-2xl border border-white/10 bg-white/[.03] backdrop-blur p-6">
         <div className="flex items-baseline justify-between mb-5">
           <div className="text-white font-black uppercase italic text-2xl">Mais pedidos</div>
           {ativo && <div className="text-zinc-500 text-xs font-bold">{total} pedidos</div>}

@@ -1,6 +1,5 @@
 // Server Component — home do portal
 import type { Metadata } from 'next';
-import PortalHeader  from '@/components/layout/PortalHeader';
 import HomeHero      from '@/components/home/HomeHero';
 import HomeNewsGrid  from '@/components/layout/HomeNewsGrid';
 import ProximoJogo, { type JogoData } from '@/components/portal/ProximoJogo';
@@ -163,7 +162,6 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <PortalHeader />
 
       <main className="min-h-screen bg-bg">
         <ProximoJogo jogo={jogo} />

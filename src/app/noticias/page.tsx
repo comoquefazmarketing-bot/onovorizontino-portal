@@ -84,7 +84,7 @@ export default async function NoticiasPage({
       </div>
 
       {/* Filtros + busca */}
-      <div className="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-zinc-800 py-3 px-4">
+      <div className="sticky top-[var(--shell-top)] z-40 bg-black/90 backdrop-blur-md border-b border-zinc-800 py-3 px-4">
         <div className="max-w-7xl mx-auto flex items-center gap-3">
           {/* Categorias — scroll horizontal */}
           <div className="flex gap-3 overflow-x-auto no-scrollbar flex-1 min-w-0">

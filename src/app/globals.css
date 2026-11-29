@@ -153,3 +153,41 @@
   0%   { background-position: -200% center; }
   100% { background-position:  200% center; }
 }
+
+/* ── Shell global ───────────────────────────────────────────────────────
+   --shell-top: altura do header fixo (barras sticky internas ficam abaixo dele)
+   --shell-bottom: espaço da toolbar inferior do celular                      */
+:root {
+  --shell-top: 64px;
+  --shell-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+.shell-conteudo { padding-bottom: var(--shell-bottom); }
+@media (min-width: 768px) {
+  :root { --shell-bottom: 0px; }
+}
+/* Âncoras (#mercado, #time-dos-sonhos) não ficam escondidas atrás do header */
+html { scroll-padding-top: calc(var(--shell-top) + 12px); }
+
+/* ── Tigre FC: cards de vidro/neon e campo 3D ─────────────────────────── */
+.card-fifa-reflexo {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.22) 45%, transparent 58%);
+  transform: translateX(-120%); transition: transform .8s ease;
+}
+.card-fifa:hover .card-fifa-reflexo,
+.card-fifa[data-ativo='true'] .card-fifa-reflexo { transform: translateX(120%); }
+.card-fifa[data-ativo='true'] { animation: card-fifa-pulso 2.2s ease-in-out infinite; }
+@keyframes card-fifa-pulso { 50% { filter: brightness(1.12) saturate(1.15); } }
+.card-fifa:active { transform: scale(.97); }
+
+@keyframes tfc-pop { 0% { transform: translate(-50%,-50%) scale(.4); opacity: 0 } 70% { transform: translate(-50%,-50%) scale(1.08) } 100% { transform: translate(-50%,-50%) scale(1); opacity: 1 } }
+.tfc-pop { animation: tfc-pop .35s cubic-bezier(.2,.9,.3,1.3) both; }
+@keyframes tfc-pulso-slot { 50% { box-shadow: 0 0 0 6px rgba(245,196,0,.0), 0 0 18px rgba(245,196,0,.55); } }
+.tfc-slot-alvo { animation: tfc-pulso-slot 1s ease-in-out infinite; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .card-fifa[data-ativo='true'], .tfc-pop, .tfc-slot-alvo { animation: none; }
+}
+@keyframes tfc-sobe { from { transform: translateY(40px); opacity: 0 } to { transform: none; opacity: 1 } }
+.tfc-gaveta { animation: tfc-sobe .28s cubic-bezier(.2,.9,.3,1) both; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

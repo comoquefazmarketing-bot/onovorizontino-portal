@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 const NAV_LINKS = [
   { label: 'Notícias',  href: '/noticias' },
@@ -45,9 +45,36 @@ function IconClose() {
   );
 }
 
+/** Rota "pai" usada quando não há histórico para voltar (link aberto direto do WhatsApp, por ex.). */
+function rotaPai(pathname: string) {
+  const partes = pathname.split('/').filter(Boolean);
+  if (partes.length <= 1) return '/';
+  return '/' + partes.slice(0, -1).join('/');
+}
+
+function IconBack() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+      stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M15 18l-6-6 6-6" />
+    </svg>
+  );
+}
+
 export default function PortalHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? '/';
+  const router = useRouter();
+  const mostrarVoltar = pathname !== '/';
+
+  function voltar() {
+    const veioDoPortal =
+      typeof document !== 'undefined' &&
+      document.referrer.startsWith(window.location.origin) &&
+      window.history.length > 1;
+    if (veioDoPortal) router.back();
+    else router.push(rotaPai(pathname));
+  }
 
   // Fecha drawer ao navegar
   useEffect(() => { setMobileOpen(false); }, [pathname]);
@@ -74,16 +101,24 @@ export default function PortalHeader() {
   const linkActive = 'text-gold border-b-2 border-gold pb-0';
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gold/15 bg-bg/95 backdrop-blur supports-[backdrop-filter]:bg-bg/80">
+    <header data-shell-header className="sticky top-0 z-50 w-full border-b border-gold/15 bg-bg/95 backdrop-blur supports-[backdrop-filter]:bg-bg/80">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
 
-        {/* LOGO */}
-        <Link href="/" aria-label="Portal O Novorizontino — Home"
-          className="flex items-center gap-2 rounded transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
-          <Image src="/assets/logos/LOGO - O NOVORIZONTINO.png"
-            alt="Portal O Novorizontino" width={140} height={40}
-            className="h-9 w-auto sm:h-10" priority />
-        </Link>
+        {/* VOLTAR + LOGO */}
+        <div className="flex min-w-0 items-center gap-1">
+          {mostrarVoltar && (
+            <button type="button" onClick={voltar} aria-label="Voltar"
+              className="-ml-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-gold transition-colors hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+              <IconBack />
+            </button>
+          )}
+          <Link href="/" aria-label="Portal O Novorizontino — Home"
+            className="flex items-center gap-2 rounded transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <Image src="/assets/logos/LOGO - O NOVORIZONTINO.png"
+              alt="Portal O Novorizontino" width={140} height={40}
+              className="h-9 w-auto sm:h-10" priority />
+          </Link>
+        </div>
 
         {/* DESKTOP NAV */}
         <nav className="hidden items-center gap-0.5 md:flex" aria-label="Navegação principal">

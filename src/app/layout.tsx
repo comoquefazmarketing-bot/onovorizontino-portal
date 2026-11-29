@@ -1,6 +1,7 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { Barlow_Condensed, Inter } from 'next/font/google';
+import AppShell from '@/components/shell/AppShell';
 
 const barlow = Barlow_Condensed({
   subsets: ['latin'],
@@ -31,6 +32,7 @@ export const viewport: Viewport = {
   themeColor: '#F5C400',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -42,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body className="bg-bg font-body antialiased">
-        {children}
+        <AppShell>{children}</AppShell>
         <script dangerouslySetInnerHTML={{ __html: `
           if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {

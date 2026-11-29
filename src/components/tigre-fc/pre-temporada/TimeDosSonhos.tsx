@@ -1,24 +1,26 @@
 'use client';
+// Time dos Sonhos — campo 3D com jogadores arrastáveis, menu de escolha estilo EA FC,
+// auto-escalar, capitão, progresso animado e exportação da imagem para compartilhar.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import CardAtleta from './CardAtleta';
-import {
-  ELENCO_2027, FORMACOES, POSICAO_LABEL, CLUBES_ORIGEM, TECNICO_2027,
-  type Atleta2027, type Posicao,
-} from '@/data/tigre-fc-2027';
-
-type Escolha =
-  | { tipo: 'elenco'; id: string }
-  | { tipo: 'sonho'; nome: string; clube: string; posicao: Posicao };
+import Campo3D, { type SlotCampo } from './Campo3D';
+import SeletorFifa, { type Escolha } from './SeletorFifa';
+import { ELENCO_2027, FORMACOES, TECNICO_2027, type Posicao } from '@/data/tigre-fc-2027';
 
 interface Estado {
   formacao: string;
   escolhas: Record<string, Escolha>;
   capitao: string | null;
   nomeTime: string;
+  ajustes: Record<string, { x: number; y: number }>; // posições arrastadas pelo torcedor
 }
 
 const STORAGE = 'tfc27:time-dos-sonhos';
-const VAZIO: Estado = { formacao: '4-3-3', escolhas: {}, capitao: null, nomeTime: '' };
+const VAZIO: Estado = { formacao: '4-3-3', escolhas: {}, capitao: null, nomeTime: '', ajustes: {} };
+
+// Posições próximas aceitas pelo auto-escalar quando falta gente na posição exata
+const VIZINHAS: Record<Posicao, Posicao[]> = {
+  GOL: [], ZAG: ['VOL'], LAT: ['ZAG'], VOL: ['MEI', 'ZAG'], MEI: ['VOL', 'ATA'], ATA: ['MEI'],
+};
 
 function carregar(): Estado {
   try {
@@ -33,7 +35,8 @@ export default function TimeDosSonhos() {
   const [slotAberto, setSlotAberto] = useState<string | null>(null);
   const [gerando, setGerando] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
-  const campoRef = useRef<HTMLDivElement>(null);
+  const capturaRef = useRef<HTMLDivElement>(null);
+  const completoAntes = useRef(false);
 
   useEffect(() => { setEstado(carregar()); setPronto(true); }, []);
   useEffect(() => {
@@ -41,20 +44,41 @@ export default function TimeDosSonhos() {
     try { localStorage.setItem(STORAGE, JSON.stringify(estado)); } catch { /* sem storage */ }
   }, [estado, pronto]);
 
-  const slots = FORMACOES[estado.formacao];
+  const base = FORMACOES[estado.formacao];
   const idsUsados = useMemo(
     () => new Set((Object.values(estado.escolhas) as Escolha[]).flatMap((e) => (e.tipo === 'elenco' ? [e.id] : []))),
     [estado.escolhas],
   );
-  const preenchidos = slots.filter((s) => estado.escolhas[s.id]).length;
-  const sonhos = slots.map((s) => estado.escolhas[s.id]).filter((e): e is Extract<Escolha, { tipo: 'sonho' }> => e?.tipo === 'sonho');
+
+  const slots: SlotCampo[] = base.map((s) => {
+    const e = estado.escolhas[s.id];
+    const aj = estado.ajustes[s.id];
+    return {
+      id: s.id, posicao: s.posicao, x: aj?.x ?? s.x, y: aj?.y ?? s.y,
+      atleta: e?.tipo === 'elenco' ? ELENCO_2027.find((a) => a.id === e.id) ?? null : null,
+      sonho: e?.tipo === 'sonho' ? e : null,
+    };
+  });
+
+  const preenchidos = slots.filter((s) => s.atleta || s.sonho).length;
+  const sonhos = (Object.values(estado.escolhas) as Escolha[]).filter((e): e is Extract<Escolha, { tipo: 'sonho' }> => e.tipo === 'sonho');
+
+  // Comemoração ao fechar os 11
+  useEffect(() => {
+    if (!pronto) return;
+    const completo = preenchidos === 11;
+    if (completo && !completoAntes.current) {
+      import('canvas-confetti').then((m) => m.default({ particleCount: 140, spread: 75, origin: { y: 0.7 }, colors: ['#F5C400', '#ffffff', '#000000'] })).catch(() => {});
+      setAviso('Time completo! Escolha o capitão e compartilhe.');
+    }
+    completoAntes.current = completo;
+  }, [preenchidos, pronto]);
 
   function trocarFormacao(f: string) {
-    // mantém escolhas de slots com o mesmo id
     setEstado((e) => {
       const validos = new Set(FORMACOES[f].map((s) => s.id));
       const escolhas = Object.fromEntries(Object.entries(e.escolhas).filter(([k]) => validos.has(k)));
-      return { ...e, formacao: f, escolhas, capitao: e.capitao && validos.has(e.capitao) ? e.capitao : null };
+      return { ...e, formacao: f, escolhas, ajustes: {}, capitao: e.capitao && validos.has(e.capitao) ? e.capitao : null };
     });
   }
 
@@ -62,17 +86,44 @@ export default function TimeDosSonhos() {
     setEstado((e) => {
       const escolhas = { ...e.escolhas };
       if (escolha) escolhas[slotId] = escolha; else delete escolhas[slotId];
-      return { ...e, escolhas, capitao: escolha ? e.capitao : e.capitao === slotId ? null : e.capitao };
+      return { ...e, escolhas, capitao: !escolha && e.capitao === slotId ? null : e.capitao };
     });
     setSlotAberto(null);
   }
 
+  function trocar(a: string, b: string) {
+    setEstado((e) => {
+      const escolhas = { ...e.escolhas };
+      const ea = escolhas[a], eb = escolhas[b];
+      if (eb) escolhas[a] = eb; else delete escolhas[a];
+      if (ea) escolhas[b] = ea; else delete escolhas[b];
+      const capitao = e.capitao === a ? b : e.capitao === b ? a : e.capitao;
+      return { ...e, escolhas, capitao };
+    });
+  }
+
+  function autoEscalar() {
+    const escolhas = { ...estado.escolhas };
+    const usados = new Set((Object.values(escolhas) as Escolha[]).flatMap((x) => (x.tipo === 'elenco' ? [x.id] : [])));
+    const livre = (p: Posicao) => ELENCO_2027.find((a) => a.posicao === p && !usados.has(a.id));
+    for (const s of FORMACOES[estado.formacao]) {
+      if (escolhas[s.id]) continue;
+      const a = livre(s.posicao) ?? VIZINHAS[s.posicao].map(livre).find(Boolean);
+      if (a) { escolhas[s.id] = { tipo: 'elenco', id: a.id }; usados.add(a.id); }
+    }
+    const faltam = FORMACOES[estado.formacao].filter((s) => !escolhas[s.id]).length;
+    setEstado({ ...estado, escolhas });
+    setAviso(faltam
+      ? `Escalamos quem está garantido. Faltam ${faltam} posição(ões): crie os reforços dos sonhos.`
+      : 'Time completo com o elenco 2027!');
+  }
+
   async function compartilhar() {
-    if (!campoRef.current) return;
+    if (!capturaRef.current) return;
     setGerando(true); setAviso(null);
     try {
       const { toPng } = await import('html-to-image');
-      const dataUrl = await toPng(campoRef.current, { pixelRatio: 2, cacheBust: true, backgroundColor: '#050505' });
+      const dataUrl = await toPng(capturaRef.current, { pixelRatio: 2, cacheBust: true, backgroundColor: '#050505' });
       const blob = await (await fetch(dataUrl)).blob();
       const file = new File([blob], 'meu-time-dos-sonhos-tigre-fc-2027.png', { type: 'image/png' });
       const nav = navigator as Navigator & { canShare?: (d: unknown) => boolean };
@@ -106,103 +157,98 @@ export default function TimeDosSonhos() {
     window.dispatchEvent(new Event('tfc27:mercado-atualizado'));
   }
 
-  const slotAtual = slots.find((s) => s.id === slotAberto) ?? null;
+  const slotAtual = base.find((s) => s.id === slotAberto) ?? null;
+  const pct = (preenchidos / 11) * 100;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8 items-start">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
 
-      {/* CAMPO (é isso que vira imagem) */}
-      <div>
-        <div className="flex flex-wrap gap-2 mb-4">
-          {Object.keys(FORMACOES).map((f) => (
-            <button key={f} type="button" onClick={() => trocarFormacao(f)}
-              className={`px-4 py-2 text-xs font-black uppercase tracking-widest border transition-colors ${estado.formacao === f ? 'bg-yellow-500 text-black border-yellow-500' : 'border-white/15 text-zinc-300 hover:border-yellow-500'}`}>
-              {f}
-            </button>
-          ))}
+      <div className="min-w-0">
+        {/* Status do mercado + formações */}
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-2 rounded-full border border-green-400/40 bg-green-400/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-green-300">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-green-400" /> Mercado aberto · pré-temporada
+          </span>
+          <div className="no-scrollbar ml-auto flex gap-1.5 overflow-x-auto">
+            {Object.keys(FORMACOES).map((f) => (
+              <button key={f} type="button" onClick={() => trocarFormacao(f)}
+                className={`shrink-0 rounded-full border px-3 py-2 text-[11px] font-black transition-all ${estado.formacao === f ? 'border-yellow-500 bg-yellow-500 text-black shadow-[0_0_14px_rgba(245,196,0,.45)]' : 'border-white/15 text-zinc-300'}`}>
+                {f}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div ref={campoRef} style={{ background: '#050505', padding: 16, borderRadius: 18 }}>
-          <div className="flex items-center justify-between mb-3 px-1">
-            <div>
-              <div style={{ color: '#F5C400', fontSize: 10, fontWeight: 900, letterSpacing: 3 }}>TIGRE FC · TEMPORADA 2027</div>
-              <div style={{ color: '#fff', fontSize: 22, fontWeight: 900, fontStyle: 'italic', textTransform: 'uppercase', lineHeight: 1 }}>
-                {estado.nomeTime || 'Meu Time dos Sonhos'}
-              </div>
+        {/* Área capturada na imagem */}
+        <div ref={capturaRef} className="rounded-2xl bg-[#050505] p-3">
+          <div className="mb-2 flex items-center justify-between px-1">
+            <div className="min-w-0">
+              <div className="text-[10px] font-black tracking-[0.3em] text-yellow-500">TIGRE FC · TEMPORADA 2027</div>
+              <div className="truncate text-xl font-black uppercase italic leading-none text-white sm:text-2xl">{estado.nomeTime || 'Meu Time dos Sonhos'}</div>
             </div>
-            <img src="/img/tigre-fc-logo.png" alt="Tigre FC" style={{ width: 52, height: 52, objectFit: 'contain' }} />
+            <img src="/img/tigre-fc-logo.png" alt="Tigre FC" className="h-12 w-12 object-contain" />
           </div>
 
-          <div style={{
-            position: 'relative', width: '100%', aspectRatio: '3 / 4', borderRadius: 14, overflow: 'hidden',
-            background: 'repeating-linear-gradient(0deg,#0f3d1f 0 8%,#124a26 8% 16%)', border: '2px solid rgba(255,255,255,.25)',
-          }}>
-            {/* Linhas do campo */}
-            <div style={{ position: 'absolute', left: '50%', top: '50%', width: '28%', aspectRatio: '1', border: '2px solid rgba(255,255,255,.25)', borderRadius: '50%', transform: 'translate(-50%,-50%)' }} />
-            <div style={{ position: 'absolute', left: 0, right: 0, top: '50%', borderTop: '2px solid rgba(255,255,255,.25)' }} />
-            <div style={{ position: 'absolute', left: '22%', right: '22%', bottom: 0, height: '15%', border: '2px solid rgba(255,255,255,.25)', borderBottom: 'none' }} />
-            <div style={{ position: 'absolute', left: '22%', right: '22%', top: 0, height: '15%', border: '2px solid rgba(255,255,255,.25)', borderTop: 'none' }} />
+          <Campo3D slots={slots} capitao={estado.capitao} selecionado={slotAberto}
+            onTocar={(id) => setSlotAberto(id)}
+            onMover={(id, p) => setEstado((e) => ({ ...e, ajustes: { ...e.ajustes, [id]: p } }))}
+            onTrocar={trocar} />
 
-            {slots.map((s) => {
-              const e = estado.escolhas[s.id];
-              const atleta = e?.tipo === 'elenco' ? ELENCO_2027.find((a) => a.id === e.id) ?? null : null;
-              const sonho = e?.tipo === 'sonho' ? e : null;
-              return (
-                <div key={s.id} style={{ position: 'absolute', left: `${s.x}%`, top: `${s.y}%`, transform: 'translate(-50%,-50%)', textAlign: 'center' }}>
-                  <CardAtleta tamanho="mini" atleta={atleta} sonho={sonho} capitao={estado.capitao === s.id} onClick={() => setSlotAberto(s.id)} />
-                  {!e && <div style={{ color: 'rgba(255,255,255,.7)', fontSize: 8, fontWeight: 900, marginTop: 2 }}>{s.posicao}</div>}
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center justify-between mt-3 px-1" style={{ fontSize: 10, color: '#888', fontWeight: 700 }}>
+          <div className="mt-2 flex items-center justify-between px-1 text-[10px] font-bold text-zinc-500">
             <span>Técnico: {TECNICO_2027.nome}</span>
-            <span style={{ color: '#F5C400' }}>onovorizontino.com.br/tigre-fc</span>
+            <span className="text-yellow-500">onovorizontino.com.br/tigre-fc</span>
           </div>
         </div>
       </div>
 
-      {/* PAINEL */}
-      <div className="space-y-5">
+      {/* Painel de ações */}
+      <div className="space-y-4">
+        <div className="rounded-2xl border border-white/10 bg-white/[.03] p-4 backdrop-blur">
+          <div className="flex items-baseline justify-between">
+            <span className="text-sm font-black uppercase text-white">Escalados</span>
+            <span className="text-2xl font-black italic text-yellow-500">{preenchidos}<span className="text-base text-zinc-500">/11</span></span>
+          </div>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+            <div className="h-full rounded-full bg-gradient-to-r from-yellow-600 via-yellow-400 to-yellow-200 shadow-[0_0_12px_rgba(245,196,0,.7)] transition-all duration-500" style={{ width: `${pct}%` }} />
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-zinc-500">
+            Toque numa posição para escalar. Arraste um card para ajustar a posição ou solte sobre outro para trocar.
+          </p>
+        </div>
+
+        <button type="button" onClick={autoEscalar} disabled={preenchidos === 11}
+          className="w-full rounded-xl border border-yellow-500/50 bg-yellow-500/10 py-4 text-xs font-black uppercase tracking-widest text-yellow-400 transition-transform active:scale-[.98] disabled:opacity-30">
+          ⚡ Auto-escalar com o elenco 2027
+        </button>
+
         <label className="block">
           <span className="text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">Nome do seu time</span>
           <input value={estado.nomeTime} maxLength={28} placeholder="Ex.: Tigre Demolidor"
             onChange={(ev) => setEstado((e) => ({ ...e, nomeTime: ev.target.value }))}
-            className="mt-2 w-full bg-zinc-950 border border-white/15 px-4 py-3 text-white font-bold focus:border-yellow-500 outline-none" />
+            className="mt-2 w-full rounded-xl border border-white/15 bg-zinc-950 px-4 py-3 font-bold text-white outline-none focus:border-yellow-500" />
         </label>
 
-        <div className="border border-white/10 bg-zinc-950 p-4">
-          <div className="flex justify-between text-sm font-black uppercase text-white">
-            <span>Escalados</span><span className="text-yellow-500">{preenchidos}/11</span>
-          </div>
-          <div className="h-1.5 bg-white/10 mt-2"><div className="h-full bg-yellow-500 transition-all" style={{ width: `${(preenchidos / 11) * 100}%` }} /></div>
-          <p className="text-zinc-500 text-xs mt-3 leading-relaxed">
-            Toque em uma posição no campo. Use quem já está garantido para 2027 ou crie um card com o reforço dos seus sonhos.
-            Toque de novo num jogador escalado para torná-lo capitão.
-          </p>
-        </div>
-
         <button type="button" onClick={compartilhar} disabled={gerando || preenchidos === 0}
-          className="w-full bg-yellow-500 hover:bg-white disabled:opacity-40 text-black font-black uppercase tracking-widest text-xs py-4 transition-colors">
-          {gerando ? 'Gerando imagem…' : '📲 Compartilhar meu time'}
+          className="w-full rounded-xl bg-yellow-500 py-4 text-xs font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] transition-transform active:scale-[.98] disabled:opacity-40">
+          {gerando ? 'Gerando imagem…' : '📲 Salvar e compartilhar'}
         </button>
 
         <button type="button" onClick={enviarSonhos} disabled={!sonhos.length}
-          className="w-full border border-blue-400/60 text-blue-300 hover:bg-blue-500/10 disabled:opacity-30 font-black uppercase tracking-widest text-xs py-4 transition-colors">
-          🗳️ Enviar meus {sonhos.length || ''} reforços para a votação
+          className="w-full rounded-xl border border-indigo-400/60 py-4 text-xs font-black uppercase tracking-widest text-indigo-300 transition-transform active:scale-[.98] disabled:opacity-30">
+          🗳️ Enviar {sonhos.length || ''} reforço(s) para a votação
         </button>
 
         <button type="button" onClick={() => setEstado({ ...VAZIO, formacao: estado.formacao })}
-          className="w-full text-zinc-600 hover:text-zinc-300 text-[10px] font-black uppercase tracking-widest py-2">
+          className="w-full py-2 text-[10px] font-black uppercase tracking-widest text-zinc-600 hover:text-zinc-300">
           Limpar escalação
         </button>
 
-        {aviso && <p className="text-sm text-yellow-400 border border-yellow-500/30 bg-yellow-500/5 p-3">{aviso}</p>}
+        {aviso && <p className="rounded-xl border border-yellow-500/30 bg-yellow-500/5 p-3 text-sm text-yellow-400" role="status">{aviso}</p>}
+        <p className="text-[11px] text-zinc-600">Seu time fica salvo neste aparelho automaticamente.</p>
       </div>
 
       {slotAtual && (
-        <SeletorSlot
+        <GavetaComTrava
           posicao={slotAtual.posicao}
           atual={estado.escolhas[slotAtual.id] ?? null}
           capitao={estado.capitao === slotAtual.id}
@@ -216,76 +262,12 @@ export default function TimeDosSonhos() {
   );
 }
 
-/* ── Modal de escolha ───────────────────────────────────────────────────── */
-function SeletorSlot({ posicao, atual, capitao, idsUsados, onFechar, onEscolher, onCapitao }: {
-  posicao: Posicao; atual: Escolha | null; capitao: boolean; idsUsados: Set<string>;
-  onFechar: () => void; onEscolher: (e: Escolha | null) => void; onCapitao: () => void;
-}) {
-  const [nome, setNome] = useState(atual?.tipo === 'sonho' ? atual.nome : '');
-  const [clube, setClube] = useState(atual?.tipo === 'sonho' ? atual.clube : CLUBES_ORIGEM[0]);
-  const disponiveis = ELENCO_2027.filter((a) => !idsUsados.has(a.id) || (atual?.tipo === 'elenco' && atual.id === a.id));
-  const daPosicao = disponiveis.filter((a) => a.posicao === posicao);
-  const outros = disponiveis.filter((a) => a.posicao !== posicao);
-  const nomeOk = nome.trim().length >= 2;
-
-  return (
-    <div className="fixed inset-0 z-[2000] bg-black/80 flex items-end sm:items-center justify-center p-0 sm:p-6" onClick={onFechar}>
-      <div className="w-full sm:max-w-2xl max-h-[88vh] overflow-y-auto bg-zinc-950 border border-white/10" onClick={(e) => e.stopPropagation()}>
-        <div className="sticky top-0 bg-zinc-950 border-b border-white/10 px-5 py-4 flex items-center justify-between">
-          <div>
-            <div className="text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">Escolher</div>
-            <div className="text-white font-black uppercase italic text-xl">{POSICAO_LABEL[posicao]}</div>
-          </div>
-          <button type="button" onClick={onFechar} className="text-zinc-400 hover:text-white text-2xl leading-none" aria-label="Fechar">×</button>
-        </div>
-
-        <div className="p-5 space-y-6">
-          {atual && (
-            <div className="flex gap-2">
-              <button type="button" onClick={onCapitao} disabled={capitao}
-                className="flex-1 bg-yellow-500 disabled:opacity-40 text-black font-black uppercase text-xs py-3">
-                {capitao ? 'Já é o capitão' : 'Tornar capitão'}
-              </button>
-              <button type="button" onClick={() => onEscolher(null)}
-                className="flex-1 border border-white/15 text-zinc-300 font-black uppercase text-xs py-3">Remover</button>
-            </div>
-          )}
-
-          {/* Contratação dos sonhos */}
-          <div className="border border-blue-400/40 bg-blue-500/5 p-4">
-            <div className="text-blue-300 text-[10px] font-black uppercase tracking-[0.3em] mb-3">Contratação dos sonhos</div>
-            <div className="grid grid-cols-1 sm:grid-cols-[1fr_200px] gap-2">
-              <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={40} placeholder="Nome do jogador"
-                className="bg-black border border-white/15 px-3 py-3 text-white font-bold outline-none focus:border-blue-400" />
-              <select value={clube} onChange={(e) => setClube(e.target.value)}
-                className="bg-black border border-white/15 px-3 py-3 text-white outline-none focus:border-blue-400">
-                {CLUBES_ORIGEM.map((c) => <option key={c} value={c}>{c}</option>)}
-              </select>
-            </div>
-            <button type="button" disabled={!nomeOk}
-              onClick={() => onEscolher({ tipo: 'sonho', nome: nome.trim(), clube, posicao })}
-              className="mt-3 w-full bg-blue-500 disabled:opacity-30 text-white font-black uppercase text-xs py-3">
-              Colocar no time
-            </button>
-            <p className="text-zinc-500 text-[11px] mt-2">Escolha da torcida. Não representa negociação real do clube.</p>
-          </div>
-
-          <Lista titulo={`Elenco 2027 · ${POSICAO_LABEL[posicao]}`} atletas={daPosicao} onEscolher={(a) => onEscolher({ tipo: 'elenco', id: a.id })} />
-          <Lista titulo="Outras posições" atletas={outros} onEscolher={(a) => onEscolher({ tipo: 'elenco', id: a.id })} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Lista({ titulo, atletas, onEscolher }: { titulo: string; atletas: Atleta2027[]; onEscolher: (a: Atleta2027) => void }) {
-  if (!atletas.length) return null;
-  return (
-    <div>
-      <div className="text-zinc-400 text-[10px] font-black uppercase tracking-[0.3em] mb-3">{titulo}</div>
-      <div className="flex flex-wrap gap-3">
-        {atletas.map((a) => <CardAtleta key={a.id} atleta={a} onClick={() => onEscolher(a)} />)}
-      </div>
-    </div>
-  );
+// Trava o scroll da página enquanto a gaveta está aberta
+function GavetaComTrava(props: React.ComponentProps<typeof SeletorFifa>) {
+  useEffect(() => {
+    const antes = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = antes; };
+  }, []);
+  return <SeletorFifa {...props} />;
 }

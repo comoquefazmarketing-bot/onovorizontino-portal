@@ -2,9 +2,8 @@
 // Funciona sem banco: elenco vem de src/data/tigre-fc-2027.ts; votos usam Redis (KV) quando configurado.
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import PortalHeader from '@/components/layout/PortalHeader';
 import Footer from '@/components/layout/Footer';
-import CardAtleta from '@/components/tigre-fc/pre-temporada/CardAtleta';
+import CardFifa from '@/components/tigre-fc/pre-temporada/CardFifa';
 import TimeDosSonhos from '@/components/tigre-fc/pre-temporada/TimeDosSonhos';
 import MercadoTorcida from '@/components/tigre-fc/pre-temporada/MercadoTorcida';
 import {
@@ -40,7 +39,6 @@ export default function TigreFC2027Page() {
 
   return (
     <>
-      <PortalHeader />
       <main className="min-h-screen bg-black text-white">
 
         {/* HERO */}
@@ -86,9 +84,9 @@ export default function TigreFC2027Page() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-4">
-            {ELENCO_2027.map((a) => <CardAtleta key={a.id} atleta={a} />)}
-            {Array.from({ length: VAGAS_ABERTAS }).map((_, i) => <CardAtleta key={`vaga-${i}`} />)}
+          <div className="grid grid-cols-2 justify-items-center gap-4 min-[420px]:grid-cols-3 sm:flex sm:flex-wrap">
+            {ELENCO_2027.map((a) => <CardFifa key={a.id} atleta={a} />)}
+            {Array.from({ length: VAGAS_ABERTAS }).map((_, i) => <CardFifa key={`vaga-${i}`} />)}
           </div>
         </section>
 
