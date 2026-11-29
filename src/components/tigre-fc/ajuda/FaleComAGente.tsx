@@ -2,6 +2,7 @@
 // "Fale com a gente": perguntas rápidas + conversa com a Duda (assistente virtual, respostas na hora).
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import AvatarDuda from './AvatarDuda';
 
 type Msg = { id: number; texto: string; resposta: string | null; respondidoPor: string | null; status: string; avaliacao: number | null; criadoEm: string; respondidoEm: string | null };
 
@@ -68,7 +69,7 @@ export default function FaleComAGente() {
         <div className="relative overflow-hidden border border-yellow-500/30 bg-[#07080a] p-4 sm:p-6" style={{ clipPath: corte(22) }}>
           <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[.07]" style={{ backgroundImage: 'repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 4px)' }} />
           <div className="relative flex items-center gap-4">
-            <span className="relative flex h-16 w-16 shrink-0 items-center justify-center bg-yellow-500 text-3xl text-black" style={{ clipPath: 'polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)' }}>🐯</span>
+            <AvatarDuda tamanho={72} className="shrink-0" />
             <div className="min-w-0">
               <p className="text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">Fale com a gente</p>
               <h1 className="text-[clamp(1.7rem,8vw,2.6rem)] font-black uppercase italic leading-[.9] tracking-tight">Duda · Suporte</h1>
