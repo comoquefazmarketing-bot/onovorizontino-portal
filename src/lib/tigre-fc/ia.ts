@@ -8,7 +8,8 @@ import { kvPipeline, kvDisponivel } from '@/lib/kv';
 import { diaSP } from './progresso';
 
 const limpa = (v: string | undefined) => (v ?? '').trim().replace(/^["']|["']$/g, '');
-const GEMINI = limpa(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY);
+const GEMINI = limpa(process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GEMINI_KEY
+  || process.env.GOOGLE_GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY);
 const CLAUDE = limpa(process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY || process.env.ANTHROPIC_KEY || process.env.CLAUDE_KEY);
 const MODELOS_GEMINI = [...new Set([limpa(process.env.GEMINI_MODEL), 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash'].filter(Boolean))];
 const MODELO_CLAUDE = process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5';
