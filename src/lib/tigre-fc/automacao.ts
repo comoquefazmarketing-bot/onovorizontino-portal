@@ -65,8 +65,9 @@ async function guardarNaoMapeados(partidaId: string, nomes: string[]) {
 }
 
 // ── 1. Calendário: horário, estádio e id do jogo em cada fonte (a cada 3 h) ─
-async function sincronizarCalendario(fontes: Fonte[], partidas: PartidaAuto[]) {
-  if (!(await aCada('calendario', 3 * 3600))) return;
+async function sincronizarCalendario(fontes: Fonte[], partidas: PartidaAuto[], forcar = false) {
+  // O intervalo é por combinação de fontes: ligar uma fonte nova sincroniza na hora. O admin pode forçar.
+  if (!forcar && !(await aCada(`calendario:${fontes.map((f) => f.nome).join('+')}`, 3 * 3600))) return;
   const horarioFeito = new Set<string>();
   for (const fonte of fontes) {
     let jogos: JogoFonte[];
@@ -207,7 +208,7 @@ export async function rodarAutomacao(origem: string) {
       try { refs = e?.fonte_evento ? JSON.parse(e.fonte_evento) : {}; } catch { /* vazio */ }
       return { ...p, refs, autoStatus: e?.auto_status ?? null, autoEm: e?.auto_em ?? null, passadas: Number(e?.auto_passadas ?? 0) };
     });
-    await sincronizarCalendario(fontes, partidas).then(() => feito.push('calendario')).catch((e) => registrar(`Calendário: ${(e as Error).message}`));
+    await sincronizarCalendario(fontes, partidas, origem === 'admin').then(() => feito.push('calendario')).catch((e) => registrar(`Calendário: ${(e as Error).message}`));
     for (const p of partidas) {
       await sincronizarEscalacao(fontes, p).catch((e) => registrar(`Escalação ${p.adversario}: ${(e as Error).message}`));
       await sincronizarResultado(fontes, p).catch((e) => registrar(`Resultado ${p.adversario}: ${(e as Error).message}`));
