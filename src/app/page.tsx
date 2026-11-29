@@ -112,13 +112,13 @@ async function fetchProximoJogo(): Promise<JogoData | null> {
 
     let res = await fetch(
       `${base}&data_hora=gte.${encodeURIComponent(cutoff)}&order=data_hora.asc&limit=1`,
-      { headers: HEADERS, next: { revalidate: 60 } },
+      { headers: HEADERS, next: { revalidate: 60 }, signal: AbortSignal.timeout(2500) },
     );
     let jogos: any[] = await res.json();
 
     if (!jogos?.length) {
       res = await fetch(`${base}&order=data_hora.asc&limit=1`, {
-        headers: HEADERS, next: { revalidate: 60 },
+        headers: HEADERS, next: { revalidate: 60 }, signal: AbortSignal.timeout(2500),
       });
       jogos = await res.json();
     }
@@ -130,7 +130,7 @@ async function fetchProximoJogo(): Promise<JogoData | null> {
       .filter(Boolean).map((s: string) => `"${s}"`).join(',');
     const timesRes = await fetch(
       `${SUPA_URL}/rest/v1/times_serie_b?select=slug,nome,escudo_url&slug=in.(${slugs})`,
-      { headers: HEADERS, next: { revalidate: 3600 } },
+      { headers: HEADERS, next: { revalidate: 3600 }, signal: AbortSignal.timeout(2500) },
     );
     const times: any[] = await timesRes.json();
     const bySlug: Record<string, any> = Object.fromEntries((times ?? []).map(t => [t.slug, t]));

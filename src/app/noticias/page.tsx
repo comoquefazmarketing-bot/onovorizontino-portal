@@ -38,7 +38,7 @@ export default async function NoticiasPage({
 
   let postagens: any[] = [];
   try {
-    const res = await fetch(url, {
+    const res = await fetch(url, { signal: AbortSignal.timeout(2500),
       headers: {
         apikey:        SUPA_ANON,
         Authorization: `Bearer ${SUPA_ANON}`,

@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           Authorization: `Bearer ${SUPA_KEY}`,
         },
         next: { revalidate: 3600 },
+        signal: AbortSignal.timeout(2500),
       },
     );
     const data: { slug: string; criado_em: string }[] = await res.json();

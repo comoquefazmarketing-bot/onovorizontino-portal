@@ -34,7 +34,7 @@ async function fetchPosts(): Promise<Post[]> {
       + `&limit=10`
       + `&offset=1`;
 
-    const res = await fetch(url, {
+    const res = await fetch(url, { signal: AbortSignal.timeout(2500),
       headers: HEADERS,
       next: { revalidate: 60 },
     });

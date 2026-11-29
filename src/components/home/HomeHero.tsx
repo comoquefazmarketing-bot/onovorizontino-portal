@@ -26,7 +26,7 @@ async function fetchHeroPost(): Promise<Post | null> {
       + `&status=eq.published`
       + `&order=criado_em.desc.nullslast`
       + `&limit=1`;
-    const res = await fetch(url, {
+    const res = await fetch(url, { signal: AbortSignal.timeout(2500),
       headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}` },
       next: { revalidate: 60 },
     });

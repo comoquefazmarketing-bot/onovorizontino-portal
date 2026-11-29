@@ -44,6 +44,7 @@ async function fetchLogos(): Promise<Record<string, string>> {
     const res = await fetch(`${SUPA_REST}/times_serie_b?select=slug,escudo_url`, {
       headers: { apikey: SUPA_ANON, Authorization: `Bearer ${SUPA_ANON}` },
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(2500),
     });
     const rows: { slug: string; escudo_url: string }[] = await res.json();
     _logosCache = { ...LOGOS_FALLBACK };

@@ -45,7 +45,7 @@ async function getPostBanco(slug: string) {
   const url = `${SUPA_URL}/rest/v1/postagens?slug=eq.${encodeURIComponent(
     slug,
   )}&select=id,titulo,slug,categoria,imagem_capa,criado_em,conteudo,resumo_ia,autor_ia,fonte_nome,fonte_url&limit=1`;
-  const res = await fetch(url, { headers, next: { revalidate: 60 } });
+  const res = await fetch(url, { signal: AbortSignal.timeout(2500), headers, next: { revalidate: 60 } });
   const data = await res.json();
   return data?.[0] ?? null;
 }
@@ -55,7 +55,7 @@ async function getRelacionadas(slug: string) {
     slug,
   )}&select=id,titulo,slug,imagem_capa,categoria,criado_em&order=criado_em.desc&limit=3`;
   try {
-    const res = await fetch(url, { headers, next: { revalidate: 60 } });
+    const res = await fetch(url, { signal: AbortSignal.timeout(2500), headers, next: { revalidate: 60 } });
     const data = await res.json();
     return Array.isArray(data) ? data : [];
   } catch {
