@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: 'O Novorizontino',
   description: 'Mídia independente do torcedor do Novorizontino',
   manifest: '/manifest.json',
+  icons: { icon: '/img/icone-192.png', apple: '/apple-touch-icon.png' },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',

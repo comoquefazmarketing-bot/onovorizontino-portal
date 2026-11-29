@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import EmblemaPatente from './EmblemaPatente';
+import AtivarNotificacoes from '../AtivarNotificacoes';
 import { PATENTES, xpDoNivel, rotuloPatente } from '@/lib/tigre-fc/progresso';
 import EditarPerfil from './EditarPerfil';
 import BotaoGoogle from './BotaoGoogle';
@@ -127,6 +128,8 @@ export default function PainelJogador() {
           </Link>
         ))}
       </nav>
+
+      <div className="mt-3 border border-white/10 bg-[#07080a]" style={{ clipPath: corte(14) }}><AtivarNotificacoes /></div>
 
       {/* Desafios da semana */}
       <Bloco titulo="Desafios da semana" extra={`até ${fmtData(`${eu.semana.fim}T12:00:00-03:00`)}`}>

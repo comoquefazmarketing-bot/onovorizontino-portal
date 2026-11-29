@@ -175,6 +175,11 @@ export function garantirSchema(): Promise<void> {
       { query: `CREATE INDEX IF NOT EXISTS tfc_duelos_partida ON tfc_duelos (partida_id, status)` },
       { query: `CREATE INDEX IF NOT EXISTS tfc_duelos_desafiante ON tfc_duelos (desafiante_id)` },
       { query: `CREATE INDEX IF NOT EXISTS tfc_duelos_desafiado ON tfc_duelos (desafiado_id)` },
+      // ── Notificação no celular (Web Push) ──
+      { query: `CREATE TABLE IF NOT EXISTS tfc_push (
+          endpoint text PRIMARY KEY, usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          p256dh text, auth text, criado_em timestamptz NOT NULL DEFAULT now(), ultimo_envio timestamptz)` },
+      { query: `CREATE INDEX IF NOT EXISTS tfc_push_usuario ON tfc_push (usuario_id)` },
       // ── Avisos sociais (ultrapassagens, rodada fechada) ──
       { query: `CREATE TABLE IF NOT EXISTS tfc_avisos (
           id bigserial PRIMARY KEY, usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,

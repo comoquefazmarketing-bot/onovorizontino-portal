@@ -5,6 +5,7 @@ import { kvPipeline, kvDisponivel } from '@/lib/kv';
 import { K_RANK_XP, K_PERFIS } from './jogador';
 import { nomeCompeticao } from './pontuacao';
 import { diaSP } from './progresso';
+import { notificar } from './push';
 
 /** passou/passaram: até 2 nomes (os mais próximos de você); nPassou/nPassaram: total. */
 export type Mudanca = { passou: string[]; passaram: string[]; nPassou: number; nPassaram: number; posicao: number; posicaoAntes: number };
@@ -82,16 +83,28 @@ const pgArr = (xs: (string | number)[]) =>
 export async function salvarAvisos(lista: NovoAviso[]) {
   if (!lista.length) return 0;
   await garantirSchema();
+  const novos = new Set<string>();
   for (let i = 0; i < lista.length; i += 1000) {
     const f = lista.slice(i, i + 1000);
-    await sql(
+    const r = await sql(
       `INSERT INTO tfc_avisos (usuario_id, chave, icone, texto, link)
        SELECT * FROM unnest($1::uuid[], $2::text[], $3::text[], $4::text[], $5::text[])
-       ON CONFLICT (usuario_id, chave) DO UPDATE SET texto = EXCLUDED.texto, icone = EXCLUDED.icone, link = EXCLUDED.link`,
+       ON CONFLICT (usuario_id, chave) DO UPDATE SET texto = EXCLUDED.texto, icone = EXCLUDED.icone, link = EXCLUDED.link
+       RETURNING usuario_id, (xmax = 0) AS novo`,
       [pgArr(f.map((x) => x.usuario)), pgArr(f.map((x) => x.chave)), pgArr(f.map((x) => x.icone)),
         pgArr(f.map((x) => x.texto)), pgArr(f.map((x) => x.link ?? ''))]);
+    for (const l of r) if (l.novo === 't') novos.add(l.usuario_id!);
   }
+  // Notificação no celular só para aviso novo (reprocessar uma rodada não notifica de novo)
+  if (novos.size) await notificar([...novos]).catch(() => 0);
   return lista.length;
+}
+
+/** O aviso que a notificação mostra: o último não lido (ou o último). */
+export async function ultimoAviso(usuarioId: string) {
+  await garantirSchema();
+  const [l] = await sql(`SELECT icone, texto, link FROM tfc_avisos WHERE usuario_id = $1 ORDER BY lido, criado_em DESC, id DESC LIMIT 1`, [usuarioId]);
+  return l ? { icone: l.icone ?? '🐯', texto: l.texto!, link: l.link || null } : null;
 }
 
 export async function listarAvisos(usuarioId: string) {

@@ -3,6 +3,7 @@
 // Conta os não lidos ao abrir a página; ao abrir o painel, lista e marca tudo como lido.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import AtivarNotificacoes from './AtivarNotificacoes';
 
 type Aviso = { id: string; icone: string; texto: string; link: string | null; quando: string; lido: boolean };
 
@@ -74,6 +75,7 @@ export default function Avisos() {
             <p className="text-[10px] font-black uppercase tracking-[0.35em] text-yellow-500">Avisos</p>
             <button type="button" onClick={() => setAberto(false)} className="text-xs font-black uppercase tracking-widest text-zinc-500 hover:text-white">Fechar</button>
           </div>
+          <div className="border-b border-white/10"><AtivarNotificacoes compacto /></div>
           <div className="max-h-[65vh] overflow-y-auto">
             {!lista && <div className="m-4 h-20 animate-pulse rounded-xl bg-white/5" />}
             {lista && !lista.length && (

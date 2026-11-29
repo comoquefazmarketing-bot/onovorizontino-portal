@@ -5,7 +5,7 @@ import { sql, garantirSchema } from '@/lib/db';
 import { kv, kvPipeline, kvDisponivel } from '@/lib/kv';
 import { ELENCO_2027, FORMACOES } from '@/data/tigre-fc-2027';
 import { fontesAtivas, type Fonte, type JogoFonte } from './fontes';
-import { avisosDoRankingXp } from './social';
+import { avisosDoRankingXp, salvarAvisos } from './social';
 import { listarPartidas, salvarResultado, processarPartida, travarPartidasIniciadas, type Partida } from './rodada';
 import { resolverBoato } from './boatos';
 import { diaSP } from './progresso';
@@ -199,6 +199,25 @@ async function sincronizarBoatos(fontes: Fonte[]) {
 // ── Orquestração ────────────────────────────────────────────────────────────
 let rodandoAqui = false;
 
+/** "Faltam 2h": uma vez por partida, entre 2h15 e 1h45 antes do início. */
+async function lembretesDeTrava() {
+  const agora = Date.now();
+  const alvo = (await listarPartidas()).filter((p) => !p.travada && new Date(p.inicio).getTime() - agora <= 135 * MIN && new Date(p.inicio).getTime() - agora > 105 * MIN);
+  let total = 0;
+  for (const p of alvo) {
+    if (!(await aCada(`lembrete:${p.id}`, 6 * 3600))) continue;
+    const quem = await sql(
+      `SELECT DISTINCT pu.usuario_id FROM tfc_push pu JOIN tfc_usuarios u ON u.id = pu.usuario_id AND NOT u.banido AND NOT u.bot
+       WHERE NOT EXISTS (SELECT 1 FROM tfc_escalacoes e WHERE e.usuario_id = pu.usuario_id AND e.partida_id = $1)`, [p.id]);
+    if (!quem.length) continue;
+    total += await salvarAvisos(quem.map((q) => ({
+      usuario: q.usuario_id!, chave: `lembrete:${p.id}`, icone: '⏰', link: `/tigre-fc/escalar?partida=${encodeURIComponent(p.id)}`,
+      texto: `Faltam 2h para travar a escalação contra o ${p.adversario}. Monta seu time antes do apito!`,
+    })));
+  }
+  return total;
+}
+
 export async function rodarAutomacao(origem: string) {
   if (rodandoAqui) return { ok: true, motivo: 'em-andamento' };
   // Disparo por visita: no máximo 1× por minuto no site inteiro (o resto das visitas não custa nada).
@@ -213,6 +232,9 @@ export async function rodarAutomacao(origem: string) {
     await travarPartidasIniciadas().catch(() => 0);
     const fontes = fontesAtivas();
     await sincronizarBoatos(fontes).then(() => feito.push('boatos')).catch((e) => registrar(`Boatos: ${(e as Error).message}`));
+    // Lembrete ~2 h antes da trava para quem ativou a notificação e ainda não escalou
+    await lembretesDeTrava().then((n) => { if (n) { feito.push('lembretes'); registrar(`Lembrete de escalação enviado a ${n} torcedor(es).`); } })
+      .catch((e) => registrar(`Lembretes: ${(e as Error).message}`));
     // Pré-temporada: quem passou quem no ranking de XP, 1× por dia
     if (await aCada('social-xp', 24 * 3600)) {
       await avisosDoRankingXp().then((n) => { feito.push('social'); if (n) registrar(`Avisos de ranking: ${n}`); }).catch((e) => registrar(`Avisos: ${(e as Error).message}`));
