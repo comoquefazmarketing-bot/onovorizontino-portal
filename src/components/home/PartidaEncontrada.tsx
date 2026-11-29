@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 const CHAVE = 'tfc27:partida-encontrada';
-const ESPERA_MS = 2200;      // tempo na home antes de "encontrar a partida"
+const ESPERA_MS = 1200;      // tempo na home antes de "encontrar a partida"
 const TEMPO_ACEITE = 15;     // segundos no cronômetro
 const SILENCIO_DIAS = 2;     // depois de recusar, não insiste por X dias
 
@@ -29,7 +29,9 @@ export default function PartidaEncontrada() {
   useEffect(() => {
     let silencio = 0;
     try { silencio = Number(localStorage.getItem(CHAVE) ?? 0); } catch { /* */ }
-    if (Date.now() < silencio) { setFase('fila'); return; }
+    // ?partida=1 força o popup (útil para testar e para links de campanha)
+    const forcar = new URLSearchParams(window.location.search).has('partida');
+    if (!forcar && Date.now() < silencio) { setFase('fila'); return; }
     const t = setTimeout(() => setFase('aberto'), ESPERA_MS);
     return () => clearTimeout(t);
   }, []);

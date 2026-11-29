@@ -46,7 +46,8 @@ function Escudo({ url, alt }: { url: string | null; alt: string }) {
 }
 
 /* ─── CTA Tigre FC — quando não há jogo ativo ──────────────────────────── */
-function TigreFCCta() {
+// Mantido para uso futuro (ex.: banner em outras páginas)
+export function TigreFCCta() {
   return (
     <section className="relative w-full overflow-hidden bg-[#070707]">
       {/* Linha decorativa topo */}
@@ -138,7 +139,8 @@ export default function ProximoJogo({ jogo }: { jogo: JogoData | null }) {
   const isLive = kickoffPassed && !jogo?.finalizado;
   const temPlacar = jogo?.placar_mandante != null && jogo?.placar_visitante != null;
 
-  if (!jogo) return <TigreFCCta />;
+  // Sem jogo ativo, a chamada do Tigre FC é o popup "Partida encontrada" (components/home/PartidaEncontrada)
+  if (!jogo) return null;
 
   return (
     <div className={`w-full border-b ${isLive ? 'border-live/30 bg-live/5' : 'border-gold/15 bg-panel'}`}>
