@@ -7,19 +7,21 @@ import Campo3D, { type SlotCampo } from '@/components/tigre-fc/pre-temporada/Cam
 import SeletorFifa from '@/components/tigre-fc/pre-temporada/SeletorFifa';
 import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
 import { ELENCO_2027, FORMACOES, type Posicao } from '@/data/tigre-fc-2027';
-import { nomeCompeticao, ROTULO_EVENTO } from '@/lib/tigre-fc/pontuacao';
+import { nomeCompeticao, ROTULO_EVENTO, MAX_RESERVAS } from '@/lib/tigre-fc/pontuacao';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 
 type Partida = {
   id: string; competicao: string; rodada: number; adversario: string; mando: 'casa' | 'fora'; inicio: string;
   status: string; placarNov: number | null; placarAdv: number | null; formacaoOficial: string | null; titularesOficiais: string[]; travada: boolean;
 };
-type Minha = { formacao: string; atletas: string[]; capitaoId: string; heroiId: string; palpiteNov: number; palpiteAdv: number; salvaEm: string };
+type Minha = { formacao: string; atletas: string[]; reservas?: string[]; capitaoId: string; heroiId: string; palpiteNov: number; palpiteAdv: number; salvaEm: string };
 type Resultado = { total: number; posicao: number | null; participantes: number | null; eventos: { tipo: string; atletaId: string | null; pontos: number }[] };
 type Resposta = { partida: Partida | null; logado?: boolean; minha?: Minha | null; participantes?: number; resultado?: Resultado | null; erro?: string };
 
-type Estado = { formacao: string; escolhas: Record<string, string>; capitao: string | null; heroi: string | null; nov: number; adv: number };
-const VAZIO: Estado = { formacao: '4-3-3', escolhas: {}, capitao: null, heroi: null, nov: 1, adv: 0 };
+type Estado = { formacao: string; escolhas: Record<string, string>; reservas: string[]; capitao: string | null; heroi: string | null; nov: number; adv: number };
+const BANCO_VAZIO = Array.from({ length: MAX_RESERVAS }, () => '');
+const VAZIO: Estado = { formacao: '4-3-3', escolhas: {}, reservas: BANCO_VAZIO, capitao: null, heroi: null, nov: 1, adv: 0 };
+const completarBanco = (r: string[] | undefined) => [...(r ?? []), ...BANCO_VAZIO].slice(0, MAX_RESERVAS);
 
 const VIZINHAS: Record<Posicao, Posicao[]> = { GOL: [], ZAG: ['VOL'], LAT: ['ZAG'], VOL: ['MEI', 'ZAG'], MEI: ['VOL', 'ATA'], ATA: ['MEI'] };
 const ATLETA = Object.fromEntries(ELENCO_2027.map((a) => [a.id, a]));
@@ -29,7 +31,7 @@ function deMinha(m: Minha): Estado {
   const escolhas: Record<string, string> = {};
   slots.forEach((s, i) => { if (m.atletas[i]) escolhas[s.id] = m.atletas[i]; });
   const slotDe = (id: string) => slots.find((_, i) => m.atletas[i] === id)?.id ?? null;
-  return { formacao: m.formacao, escolhas, capitao: slotDe(m.capitaoId), heroi: slotDe(m.heroiId), nov: m.palpiteNov, adv: m.palpiteAdv };
+  return { formacao: m.formacao, escolhas, reservas: completarBanco(m.reservas), capitao: slotDe(m.capitaoId), heroi: slotDe(m.heroiId), nov: m.palpiteNov, adv: m.palpiteAdv };
 }
 
 const fmtData = (iso: string) => new Date(iso).toLocaleString('pt-BR', {
@@ -55,6 +57,7 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
   const [est, setEst] = useState<Estado>(VAZIO);
   const [ajustes, setAjustes] = useState<Record<string, { x: number; y: number }>>({});
   const [slotAberto, setSlotAberto] = useState<string | null>(null);
+  const [bancoAberto, setBancoAberto] = useState<number | null>(null);
   const [salvando, setSalvando] = useState(false);
   const [aviso, setAviso] = useState<{ tipo: 'ok' | 'erro'; texto: string } | null>(null);
 
@@ -68,7 +71,7 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
       if (d.partida) {
         if (d.minha) setEst(deMinha(d.minha));
         else {
-          try { const raw = localStorage.getItem(chaveRascunho(d.partida.id)); if (raw) setEst({ ...VAZIO, ...JSON.parse(raw) }); } catch { /* sem storage */ }
+          try { const raw = localStorage.getItem(chaveRascunho(d.partida.id)); if (raw) { const e = { ...VAZIO, ...JSON.parse(raw) }; setEst({ ...e, reservas: completarBanco(e.reservas) }); } } catch { /* sem storage */ }
         }
       }
     } catch { setDados({ partida: null, erro: 'rede' }); }
@@ -91,7 +94,8 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
     atleta: est.escolhas[s.id] ? ATLETA[est.escolhas[s.id]] ?? null : null, sonho: null,
   }));
   const preenchidos = slots.filter((s) => s.atleta).length;
-  const idsUsados = useMemo(() => new Set(Object.values(est.escolhas)), [est.escolhas]);
+  const idsUsados = useMemo(() => new Set([...Object.values(est.escolhas), ...est.reservas.filter(Boolean)]), [est.escolhas, est.reservas]);
+  const noBanco = est.reservas.filter(Boolean).length;
   const pronto = preenchidos === 11 && est.capitao && est.heroi;
 
   function trocarFormacao(f: string) {
@@ -117,7 +121,19 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
       const a = livre(s.posicao) ?? VIZINHAS[s.posicao].map(livre).find(Boolean);
       if (a) { escolhas[s.id] = a.id; usados.add(a.id); }
     }
-    setEst({ ...est, escolhas });
+    // Banco: completa com quem sobrou, variando as posições (ataque e meio primeiro, que mais entram)
+    const ordem: Posicao[] = ['ATA', 'MEI', 'VOL', 'LAT', 'ZAG', 'ATA', 'MEI', 'GOL'];
+    const reservas = [...est.reservas];
+    for (const usado of reservas) if (usado) usados.add(usado);
+    let k = 0;
+    for (let i = 0; i < reservas.length; i++) {
+      if (reservas[i]) continue;
+      let a: (typeof ELENCO_2027)[number] | undefined;
+      for (let t = 0; t < ordem.length && !a; t++) a = livre(ordem[(k + t) % ordem.length]);
+      k++;
+      if (a) { reservas[i] = a.id; usados.add(a.id); }
+    }
+    setEst({ ...est, escolhas, reservas });
   }
 
   function trocar(a: string, b: string) {
@@ -138,7 +154,7 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
       const r = await fetch('/api/tigre-fc/rodada', {
         method: 'PUT', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          partidaId: partida.id, formacao: est.formacao, atletas: base.map((s) => est.escolhas[s.id]),
+          partidaId: partida.id, formacao: est.formacao, atletas: base.map((s) => est.escolhas[s.id]), reservas: est.reservas.filter(Boolean),
           capitaoId: est.escolhas[est.capitao!], heroiId: est.escolhas[est.heroi!], palpiteNov: est.nov, palpiteAdv: est.adv,
         }),
       });
@@ -232,6 +248,32 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
                 onMover={(id, p) => editavel && setAjustes((a) => ({ ...a, [id]: p }))}
                 onTrocar={(a, b) => editavel && trocar(a, b)} />
             </div>
+
+            {/* Banco de reservas */}
+            <div className="mt-3 rounded-2xl border border-white/10 bg-white/[.03] p-3">
+              <div className="flex items-baseline justify-between px-1">
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">Banco · {noBanco}/{MAX_RESERVAS}</span>
+                <span className="text-[10px] text-zinc-500">Reserva que entrar em campo pontua</span>
+              </div>
+              <ul className="mt-2 grid grid-cols-5 gap-2">
+                {est.reservas.map((id, i) => {
+                  const a = id ? ATLETA[id] : null;
+                  return (
+                    <li key={i}>
+                      <button type="button" disabled={!editavel} onClick={() => setBancoAberto(i)} aria-label={a ? `Reserva ${i + 1}: ${a.nome}` : `Escolher reserva ${i + 1}`}
+                        className={`flex aspect-[3/4] w-full flex-col items-center justify-end overflow-hidden rounded-xl border text-center transition-colors ${a ? 'border-white/20 bg-zinc-900' : 'border-dashed border-white/20 hover:border-yellow-500'} disabled:cursor-default`}>
+                        {a ? (
+                          <>
+                            <img src={a.foto ?? `/tigre-fc/atletas/${a.id}.webp`} alt="" className="h-full w-full object-cover object-left-top" loading="lazy" />
+                            <span className="w-full truncate bg-black/80 px-1 py-1 text-[9px] font-black uppercase">{a.nome}</span>
+                          </>
+                        ) : <span className="mb-auto mt-auto text-2xl text-zinc-600">+</span>}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
 
           <div className="space-y-4">
@@ -243,6 +285,7 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
               <ul className="mt-3 space-y-2 text-sm">
                 <Item ok={preenchidos === 11} texto="11 jogadores do elenco" />
                 <Item ok={Boolean(est.capitao)} texto={est.capitao ? `Capitão: ${ATLETA[est.escolhas[est.capitao]]?.nome ?? '—'} (pontos ×2)` : 'Capitão: toque num jogador → Capitão'} />
+                <Item ok={noBanco === MAX_RESERVAS} texto={`Banco: ${noBanco}/${MAX_RESERVAS} reservas (pontuam se entrarem)`} />
                 <Item ok={Boolean(est.heroi)} texto={est.heroi ? `Herói: ${ATLETA[est.escolhas[est.heroi]]?.nome ?? '—'} (+10 se for o craque)` : 'Herói: toque num jogador → Herói'} />
               </ul>
             </div>
@@ -275,10 +318,25 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
             {aviso && <p role="status" className={`rounded-xl border p-3 text-sm ${aviso.tipo === 'ok' ? 'border-green-400/40 bg-green-400/10 text-green-200' : 'border-red-400/40 bg-red-500/10 text-red-200'}`}>{aviso.texto}</p>}
             <p className="text-[11px] leading-relaxed text-zinc-600">
               Leitura de jogo: +1 por titular que você acertar, +3 pela formação e +15 se acertar os 11.
+              Reservas: quem entrar em campo soma os próprios pontos (+3 por entrar, mais gols, assistências e cartões).
             </p>
           </div>
         </div>
       )}
+
+      {bancoAberto !== null && editavel && (() => {
+        const i = bancoAberto;
+        const atualId = est.reservas[i];
+        return (
+          <SeletorFifa somenteElenco posicao={atualId ? ATLETA[atualId]?.posicao ?? 'ATA' : 'ATA'} filtroInicial="TODOS" rotuloSlot={`Reserva ${i + 1}`}
+            atual={atualId ? { tipo: 'elenco', id: atualId } : null} capitao={false} idsUsados={idsUsados}
+            onFechar={() => setBancoAberto(null)}
+            onEscolher={(esc) => {
+              setEst((e) => { const reservas = [...e.reservas]; reservas[i] = esc && esc.tipo === 'elenco' ? esc.id : ''; return { ...e, reservas }; });
+              setBancoAberto(null);
+            }} />
+        );
+      })()}
 
       {slotAberto && editavel && (() => {
         const s = base.find((x) => x.id === slotAberto)!;

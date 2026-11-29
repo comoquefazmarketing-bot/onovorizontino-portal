@@ -135,6 +135,8 @@ export function garantirSchema(): Promise<void> {
           usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE, competicao text NOT NULL,
           divisao text NOT NULL, posicao integer NOT NULL, percentil numeric NOT NULL,
           PRIMARY KEY (usuario_id, competicao))` },
+      // Banco de reservas (até 5) na escalação da rodada
+      { query: `ALTER TABLE tfc_escalacoes ADD COLUMN IF NOT EXISTS reservas text NOT NULL DEFAULT ''` },
     ]).then(() => undefined).catch((e) => { schemaPronto = null; throw e; });
   }
   return schemaPronto;

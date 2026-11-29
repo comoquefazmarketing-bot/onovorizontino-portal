@@ -21,7 +21,11 @@ export type PartidaResultado = {
 
 export type EscalacaoUsuario = {
   formacao: string; atletas: string[]; capitaoId: string; heroiId: string; palpiteNov: number; palpiteAdv: number;
+  /** Banco de até 5 reservas: cada um que entrar em campo soma os próprios scouts (inclui +3 por ter entrado). */
+  reservas?: string[];
 };
+
+export const MAX_RESERVAS = 5;
 
 /** tipo + atleta (ou '') + pontos. Eventos com 0 pontos servem de marcador (participação, conquistas). */
 export type EventoPontos = { tipo: string; atletaId: string; pontos: number };
@@ -64,6 +68,13 @@ export function calcularEscalacao(
     }
   }
 
+  for (const id of esc.reservas ?? []) {
+    const s = scouts.get(id);
+    if (!s || s.minutos <= 0) continue;
+    const p = pontosAtleta(s, posicoes[id], r.placarAdv);
+    if (p !== 0) ev.push({ tipo: 'RESERVA', atletaId: id, pontos: p });
+  }
+
   if (esc.palpiteNov === r.placarNov && esc.palpiteAdv === r.placarAdv) ev.push({ tipo: 'PLACAR_EXATO', atletaId: '', pontos: PONTOS.PLACAR_EXATO });
   else if (sinal(esc.palpiteNov, esc.palpiteAdv) === sinal(r.placarNov, r.placarAdv)) ev.push({ tipo: 'RESULTADO_CERTO', atletaId: '', pontos: PONTOS.RESULTADO_CERTO });
 
@@ -80,7 +91,7 @@ export function calcularEscalacao(
 }
 
 export const ROTULO_EVENTO: Record<string, string> = {
-  ATLETA: 'Scouts dos jogadores', CAPITAO: 'Bônus do capitão (×2)', PLACAR_EXATO: 'Placar exato',
+  ATLETA: 'Scouts dos jogadores', RESERVA: 'Reservas que entraram em campo', CAPITAO: 'Bônus do capitão (×2)', PLACAR_EXATO: 'Placar exato',
   RESULTADO_CERTO: 'Resultado certo', HEROI: 'Herói da rodada', LEITURA_TITULARES: 'Titulares acertados',
   LEITURA_FORMACAO: 'Formação acertada', LEITURA_PERFEITA: 'Leitura perfeita (11/11)',
 };

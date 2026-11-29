@@ -361,7 +361,7 @@ Um painel `/admin/tigre-fc/metricas` reúne esses números num PDF mensal de med
 
 ## 8. Decisões em aberto
 
-- **Banco de reservas:** 3 reservas (pontuam `RESERVA_ENTROU` se entrarem) ou só os 11? *Sugestão: 3, porque mais decisões geram menos empate.*
+- ~~**Banco de reservas**~~ **Decidido (29/11):** 5 reservas. Cada reserva escolhido que entrar em campo soma os próprios scouts (inclui `RESERVA_ENTROU` +3). Capitão e herói só entre os 11.
 - **Capitão ×2 em pontos negativos?** *Sugestão: sim, o risco faz parte.*
 - **Copa do Brasil 2027** entra como competição separada ou soma ao geral da temporada? *Sugestão: separada, com ranking próprio, e um "Geral 2027" que soma tudo.*
 - Prêmios para o top da temporada: depende do §5.

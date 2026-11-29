@@ -3,7 +3,7 @@
 import { sql, sqlTransacao, garantirSchema, type Linha } from '@/lib/db';
 import { ELENCO_2027, FORMACOES, type Posicao } from '@/data/tigre-fc-2027';
 import {
-  calcularEscalacao, craquesDaRodada, DIVISOES, type EscalacaoUsuario, type EventoPontos, type Scout,
+  calcularEscalacao, craquesDaRodada, DIVISOES, MAX_RESERVAS, type EscalacaoUsuario, type EventoPontos, type Scout,
 } from './pontuacao';
 import { darXp, reconstruirRanking } from './jogador';
 
@@ -88,9 +88,13 @@ export function validarEscalacao(e: Partial<EntradaEscalacao>): { ok: true; esc:
   if (!atletas.every((id) => IDS_ELENCO.has(id))) return { ok: false, motivo: 'Só vale jogador do elenco atual.' };
   if (!e.capitaoId || !atletas.includes(e.capitaoId)) return { ok: false, motivo: 'Escolha o capitão entre os 11.' };
   if (!e.heroiId || !atletas.includes(e.heroiId)) return { ok: false, motivo: 'Escolha o herói entre os 11.' };
+  const reservas = (Array.isArray(e.reservas) ? e.reservas.map(String) : []).filter(Boolean);
+  if (reservas.length > MAX_RESERVAS) return { ok: false, motivo: `O banco tem no máximo ${MAX_RESERVAS} reservas.` };
+  if (new Set(reservas).size !== reservas.length || reservas.some((id) => atletas.includes(id))) return { ok: false, motivo: 'Um reserva não pode repetir nem estar entre os 11.' };
+  if (!reservas.every((id) => IDS_ELENCO.has(id))) return { ok: false, motivo: 'Só vale reserva do elenco atual.' };
   const pn = Number(e.palpiteNov), pa = Number(e.palpiteAdv);
   if (!Number.isInteger(pn) || !Number.isInteger(pa) || pn < 0 || pa < 0 || pn > 15 || pa > 15) return { ok: false, motivo: 'Palpite de placar inválido.' };
-  return { ok: true, esc: { formacao: e.formacao, atletas, capitaoId: e.capitaoId, heroiId: e.heroiId, palpiteNov: pn, palpiteAdv: pa } };
+  return { ok: true, esc: { formacao: e.formacao, atletas, reservas, capitaoId: e.capitaoId, heroiId: e.heroiId, palpiteNov: pn, palpiteAdv: pa } };
 }
 
 export async function buscarEscalacao(usuarioId: string, partidaId: string): Promise<(EntradaEscalacao & { salvaEm: string }) | null> {
@@ -98,7 +102,8 @@ export async function buscarEscalacao(usuarioId: string, partidaId: string): Pro
   const [l] = await sql(`SELECT * FROM tfc_escalacoes WHERE usuario_id = $1 AND partida_id = $2`, [usuarioId, partidaId]);
   if (!l) return null;
   return {
-    formacao: l.formacao!, atletas: l.atletas!.split(','), capitaoId: l.capitao_id!, heroiId: l.heroi_id!,
+    formacao: l.formacao!, atletas: l.atletas!.split(','), reservas: (l.reservas ?? '').split(',').filter(Boolean),
+    capitaoId: l.capitao_id!, heroiId: l.heroi_id!,
     palpiteNov: Number(l.palpite_nov), palpiteAdv: Number(l.palpite_adv), salvaEm: l.salva_em!,
   };
 }
@@ -108,13 +113,13 @@ export async function salvarEscalacao(usuarioId: string, partidaId: string, esc:
   if (!p) return { ok: false as const, motivo: 'Partida não encontrada.' };
   // Trava pelo relógio do servidor, dentro da própria query (nada depende do relógio do aparelho).
   const r = await sql(
-    `INSERT INTO tfc_escalacoes (usuario_id, partida_id, formacao, atletas, capitao_id, heroi_id, palpite_nov, palpite_adv)
-     SELECT $1, $2, $3, $4, $5, $6, $7, $8 FROM tfc_partidas WHERE id = $2 AND status = 'agendada' AND inicio > now()
-     ON CONFLICT (usuario_id, partida_id) DO UPDATE SET formacao = EXCLUDED.formacao, atletas = EXCLUDED.atletas,
+    `INSERT INTO tfc_escalacoes (usuario_id, partida_id, formacao, atletas, capitao_id, heroi_id, palpite_nov, palpite_adv, reservas)
+     SELECT $1, $2, $3, $4, $5, $6, $7, $8, $9 FROM tfc_partidas WHERE id = $2 AND status = 'agendada' AND inicio > now()
+     ON CONFLICT (usuario_id, partida_id) DO UPDATE SET formacao = EXCLUDED.formacao, atletas = EXCLUDED.atletas, reservas = EXCLUDED.reservas,
        capitao_id = EXCLUDED.capitao_id, heroi_id = EXCLUDED.heroi_id, palpite_nov = EXCLUDED.palpite_nov,
        palpite_adv = EXCLUDED.palpite_adv, salva_em = now()
      RETURNING (xmax = 0) AS nova`,
-    [usuarioId, partidaId, esc.formacao, esc.atletas.join(','), esc.capitaoId, esc.heroiId, esc.palpiteNov, esc.palpiteAdv]);
+    [usuarioId, partidaId, esc.formacao, esc.atletas.join(','), esc.capitaoId, esc.heroiId, esc.palpiteNov, esc.palpiteAdv, (esc.reservas ?? []).join(',')]);
   if (!r.length) return { ok: false as const, motivo: 'A escalação desta partida já está travada.' };
 
   let xp = 0;
@@ -176,7 +181,8 @@ export async function processarPartida(partidaId: string) {
   const totais: number[] = [];
   for (const l of escs) {
     const evs = calcularEscalacao({
-      formacao: l.formacao!, atletas: l.atletas!.split(','), capitaoId: l.capitao_id!, heroiId: l.heroi_id!,
+      formacao: l.formacao!, atletas: l.atletas!.split(','), reservas: (l.reservas ?? '').split(',').filter(Boolean),
+      capitaoId: l.capitao_id!, heroiId: l.heroi_id!,
       palpiteNov: Number(l.palpite_nov), palpiteAdv: Number(l.palpite_adv),
     }, resultado, mapa, POSICOES, craques);
     totais.push(evs.reduce((s, e) => s + e.pontos, 0));
