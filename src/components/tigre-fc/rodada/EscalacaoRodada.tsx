@@ -53,12 +53,12 @@ function Contagem({ ate }: { ate: string }) {
   const falta = Math.max(0, new Date(ate).getTime() - agora);
   const d = Math.floor(falta / 86400000), h = Math.floor(falta / 3600000) % 24, m = Math.floor(falta / 60000) % 60, s = Math.floor(falta / 1000) % 60;
   const cel = (v: number, r: string) => (
-    <span className="flex min-w-[52px] flex-col items-center rounded-xl border border-white/10 bg-black/60 px-2 py-2">
+    <span className="flex min-w-[56px] flex-col items-center rounded-lg border border-yellow-500/30 bg-gradient-to-b from-zinc-900 to-black px-2 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,.08)]">
       <b className="text-2xl font-black italic tabular-nums text-white">{String(v).padStart(2, '0')}</b>
       <span className="text-[9px] font-black uppercase tracking-widest text-zinc-500">{r}</span>
     </span>
   );
-  return <div className="flex gap-2">{d > 0 && cel(d, 'dias')}{cel(h, 'h')}{cel(m, 'min')}{cel(s, 's')}</div>;
+  return <div className="flex items-center gap-1.5">{d > 0 && cel(d, 'dias')}{cel(h, 'h')}<b className="text-yellow-500">:</b>{cel(m, 'min')}<b className="text-yellow-500">:</b>{cel(s, 's')}</div>;
 }
 
 export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
@@ -209,39 +209,64 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
 
   return (
     <Caixa>
-      {/* Cabeçalho da partida */}
-      <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900 via-black to-zinc-950 p-5 md:p-7">
-        <p className="text-[10px] font-black uppercase tracking-[0.35em] text-yellow-500">{nomeCompeticao(partida.competicao)} · Rodada {partida.rodada}</p>
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="flex items-center gap-2" aria-hidden>
-            <Escudo nome={casa ? 'Novorizontino' : partida.adversario} tamanho={52} />
-            <Escudo nome={casa ? partida.adversario : 'Novorizontino'} tamanho={52} />
+      {/* Cabeçalho da partida: tela de confronto de game (escudo × escudo, VS ou placar no meio) */}
+      <section className="relative overflow-hidden rounded-3xl border border-yellow-500/25 bg-black p-4 md:p-7">
+        {/* metades: Tigre em amarelo, adversário em cinza, cortadas na diagonal */}
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: casa
+          ? 'linear-gradient(105deg, rgba(245,196,0,.22) 0%, rgba(245,196,0,.06) 47%, rgba(255,255,255,.05) 53%, rgba(255,255,255,.02) 100%)'
+          : 'linear-gradient(105deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,.02) 47%, rgba(245,196,0,.06) 53%, rgba(245,196,0,.22) 100%)' }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40" style={{ background: 'repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 4px)' }} />
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-full w-px -translate-x-1/2 rotate-[15deg] bg-gradient-to-b from-transparent via-yellow-500/50 to-transparent" />
+
+        <div className="relative flex justify-center">
+          <span className="rounded-md border border-yellow-500/50 bg-black/70 px-3 py-1 text-[10px] font-black uppercase tracking-[0.3em] text-yellow-400">
+            {nomeCompeticao(partida.competicao)} · Rodada {partida.rodada}
           </span>
-          <h1 className="min-w-0 max-w-full break-words pr-2 text-[clamp(1.15rem,5.6vw,2.25rem)] font-black uppercase italic leading-tight">
-            {casa ? 'Novorizontino' : partida.adversario}
-            <span className="mx-3 text-yellow-500">{processada ? `${casa ? partida.placarNov : partida.placarAdv} × ${casa ? partida.placarAdv : partida.placarNov}` : '×'}</span>
-            {casa ? partida.adversario : 'Novorizontino'}
-          </h1>
         </div>
-        <p className="mt-2 text-sm text-zinc-400">
+
+        <div className="relative mt-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+          {[casa ? 'Novorizontino' : partida.adversario, casa ? partida.adversario : 'Novorizontino'].map((time, k) => (
+            <div key={time} className={`flex min-w-0 flex-col items-center text-center ${k === 1 ? 'order-3' : ''}`}>
+              <div className="relative">
+                <div aria-hidden className={`absolute inset-0 -m-3 rounded-full blur-xl ${time === 'Novorizontino' ? 'bg-yellow-500/30' : 'bg-white/10'}`} />
+                <Escudo nome={time} tamanho={84} className="relative drop-shadow-[0_8px_16px_rgba(0,0,0,.7)]" />
+              </div>
+              <p className="mt-3 w-full truncate text-[clamp(.8rem,3.6vw,1.35rem)] font-black uppercase italic leading-none tracking-tight">{time}</p>
+              <p className={`mt-1 text-[9px] font-black uppercase tracking-[0.3em] ${time === 'Novorizontino' ? 'text-yellow-500' : 'text-zinc-500'}`}>{k === 0 ? 'Mandante' : 'Visitante'}</p>
+            </div>
+          ))}
+          <div className="order-2 flex flex-col items-center px-1">
+            {processada ? (
+              <p className="text-[clamp(2rem,10vw,3.5rem)] font-black italic leading-none tabular-nums">
+                {casa ? partida.placarNov : partida.placarAdv}<span className="mx-1 text-yellow-500">×</span>{casa ? partida.placarAdv : partida.placarNov}
+              </p>
+            ) : (
+              <p className="text-[clamp(2.2rem,11vw,4rem)] font-black italic leading-none text-yellow-400 [text-shadow:0_0_24px_rgba(245,196,0,.7)]">VS</p>
+            )}
+            <p className="mt-2 rounded bg-white/5 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-zinc-400">{processada ? 'Encerrado' : partida.travada ? 'Em jogo' : 'Pré-jogo'}</p>
+          </div>
+        </div>
+
+        <p className="relative mt-4 text-center text-xs text-zinc-400">
           {partida.horarioConfirmado === false
             ? new Date(partida.inicio).toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', timeZone: 'America/Sao_Paulo' })
             : fmtData(partida.inicio)}
-          {' · '}{partida.local ?? (casa ? 'Jorjão' : 'Fora de casa')} · {dados.participantes ?? 0} torcedores escalaram
+          {' · '}{partida.local ?? (casa ? 'Jorjão' : 'Fora de casa')}
+          {' · '}<b className="text-white">{dados.participantes ?? 0}</b> escalaram
         </p>
         {partida.horarioConfirmado === false && (
-          <p className="mt-2 inline-flex rounded-full border border-orange-400/40 bg-orange-500/10 px-3 py-1.5 text-[11px] font-bold text-orange-200">
+          <p className="relative mx-auto mt-3 flex w-fit rounded-full border border-orange-400/40 bg-orange-500/10 px-3 py-1.5 text-center text-[11px] font-bold text-orange-200">
             ⏰ Horário a definir pela FPF · por segurança, a escalação trava às 11h do dia do jogo
           </p>
         )}
         {editavel && (
-          <div className="mt-5 flex flex-wrap items-center gap-4">
-            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-500">Trava em</span>
+          <div className="relative mt-4 flex flex-col items-center gap-2">
+            <span className="text-[10px] font-black uppercase tracking-[0.35em] text-yellow-500">⏱ Escalação trava em</span>
             <Contagem ate={partida.inicio} />
           </div>
         )}
         {!editavel && !processada && (
-          <p className="mt-4 inline-flex rounded-full border border-red-400/40 bg-red-500/10 px-4 py-2 text-xs font-black uppercase tracking-widest text-red-300">
+          <p className="relative mx-auto mt-4 flex w-fit rounded-full border border-red-400/40 bg-red-500/10 px-4 py-2 text-xs font-black uppercase tracking-widest text-red-300">
             🔒 Escalação travada · os pontos saem depois do jogo
           </p>
         )}
