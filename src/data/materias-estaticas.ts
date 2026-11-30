@@ -341,7 +341,7 @@ const COLETIVA_AO_VIVO = `
 `;
 
 const REPERCUSSAO_COLETIVA = `
-<p class="m-credito">Fontes: TV FURIA Novorizontino, Terra, ESPN, CBN Ribeirão, Brazil Journal, Sport Insider, Beira do Campo e perfis públicos no X</p>
+<p class="m-credito">Fontes: assessoria de imprensa do FURIA Novorizontino, TV FURIA Novorizontino, Terra, ESPN, CBN Ribeirão, Brazil Journal, Sport Insider, Beira do Campo e perfis públicos no X</p>
 
 <p>A primeira coletiva do <strong>FURIA Novorizontino</strong>, na sede da Federação Paulista, terminou com uma notícia de campo: <strong>Enderson Moreira fica</strong>. Quatro dias depois do anúncio da parceria, o termômetro segue alto. A imprensa nacional quer entender o negócio, as redes respondem com números grandes e a conversa se divide entre empolgação e desconfiança.</p>
 
@@ -356,21 +356,32 @@ const REPERCUSSAO_COLETIVA = `
 <p>Por videoconferência, o técnico confirmou que assinou até o fim de 2027. Ele disse que se sente mais motivado porque o alcance do clube vai ser maior com a parceria, lembrou o título da Série B e a final do Paulistão e garantiu que o grupo está pronto para enfrentar os grandes na Série A.</p>
 
 <blockquote class="m-citacao">Juntos vamos alcançar níveis maiores.</blockquote>
-<p>A frase do treinador foi registrada pelo Terra. Os outros pontos da coletiva ainda estão sendo repercutidos, e o portal atualiza esta matéria conforme as informações forem confirmadas.</p>
+<p>A frase do treinador foi registrada pelo Terra.</p>
+
+<h2>O que o clube oficializou</h2>
+<p>O evento na sede da FPF reuniu cerca de 100 convidados, entre investidores, executivos, criadores de conteúdo e imprensa. Falaram Sandro Cabrera, conselheiro de administração da SAF; André Akkari, CEO da TMG, holding dona da FURIA; o diretor-presidente Genilson Rocha; os investidores Roberto de Biasi e Jorge de Biasi Filho; o diretor executivo Edgard Montemor; e Cris Guedes, cofundador da FURIA.</p>
+<ul>
+  <li><b>Quem faz o quê:</b> a FURIA cuida de marca, marketing, patrocínios, comunicação, produção de conteúdo e área comercial. O futebol segue com a estrutura do Novorizontino.</li>
+  <li><b>A casa é o Jorjão:</b> todos os jogos como mandante em 2027 serão em Novo Horizonte. Sandro Cabrera descartou mudar o mando nesta temporada.</li>
+  <li><b>O objetivo:</b> levar a marca Novorizontino mais longe, no Brasil e fora dele, sem mexer no padrão esportivo do clube.</li>
+  <li><b>Os mascotes:</b> o Tigre e o Furico, a pantera da FURIA, trocaram de camisa na foto oficial.</li>
+</ul>
+<blockquote class="m-citacao">Os jogos serão mandados em Novo Horizonte.</blockquote>
+<p>A garantia, de Sandro Cabrera, está no comunicado oficial do clube.</p>
 
 <h2>O termômetro da imprensa</h2>
 <ol class="m-linha">
   <li><time>Negócio</time><div><b>Opção de compra</b>Brazil Journal e Sport Insider mostraram que o contrato dá à FURIA uma opção de compra da SAF, hoje da família de Biasi, com intermediação do Itaú BBA. André Akkari, CEO da holding dona da FURIA, disse que o grupo quer virar sócio de verdade.</div></li>
   <li><time>Neymar</time><div><b>Embaixador, não dono</b>O nome do atacante puxou as manchetes, mas, segundo o ge, ele não faz parte do quadro societário da FURIA nem da administração. O vínculo dele é com o time da Kings League.</div></li>
   <li><time>Bastidor</time><div><b>O Botafogo-SP disse não</b>A ESPN e a CBN Ribeirão revelaram que a FURIA procurou o Botafogo de Ribeirão Preto em 2025. O clube recusou porque não aceitava mudar nome e uniforme.</div></li>
-  <li><time>Estádio</time><div><b>Pacaembu no radar</b>Jogos pontuais na capital estão em estudo, com o Jorjão como casa. Até agora, não há partida confirmada no Pacaembu.</div></li>
+  <li><time>Estádio</time><div><b>Pacaembu: especulação encerrada</b>A ideia de jogos na capital circulou durante a semana. Na coletiva, o clube cortou o assunto: em 2027, todos os jogos como mandante serão no Jorjão.</div></li>
 </ol>
 
 <h2>O termômetro das redes</h2>
 <div class="m-duo">
   <div class="m-painel">
     <h3>O que esquentou</h3>
-    <p>O vídeo do anúncio no perfil da FURIA passou de 880 mil visualizações no X. Segundo o perfil DataFut, o clube ganhou mais de 20 mil seguidores desde o início da parceria. A ideia de jogos no Pacaembu animou parte da comunidade da FURIA, que já fala em lotar o estádio e pede uma camisa especial.</p>
+    <p>O vídeo do anúncio no perfil da FURIA passou de 880 mil visualizações no X. Segundo o perfil DataFut, o clube ganhou mais de 20 mil seguidores desde o início da parceria. Antes da coletiva, a ideia de jogos no Pacaembu animou parte da comunidade da FURIA, e muita gente pediu uma camisa especial.</p>
   </div>
   <div class="m-painel">
     <h3>O que dividiu</h3>
@@ -382,30 +393,30 @@ const REPERCUSSAO_COLETIVA = `
 <div class="m-chips">
   <span>Imprensa nacional: quente</span><span>Redes: quentes, com muita zoeira</span><span class="m-urgente">Ainda sem resposta: escudo, uniforme e valores</span>
 </div>
-<p>A temperatura é de <strong>curiosidade alta e confiança em construção</strong>. Fora de Novo Horizonte, o assunto é o negócio e o nome de Neymar. Para quem é do Tigre, a coletiva trouxe o que mais importa agora: a comissão técnica do acesso está mantida para a Série A. O desafio da FURIA, apontado até por analistas do mercado, é transformar seguidor de rede social em torcedor de arquibancada. Escudo, uniforme e valores do contrato seguem sem confirmação pública até a publicação desta matéria.</p>
+<p>A temperatura é de <strong>curiosidade alta e confiança em construção</strong>. Fora de Novo Horizonte, o assunto é o negócio e o nome de Neymar. Para quem é do Tigre, a coletiva trouxe o que mais importa agora: a comissão técnica do acesso está mantida para a Série A, e o Jorjão segue como casa em todos os jogos. O desafio da FURIA, apontado até por analistas do mercado, é transformar seguidor de rede social em torcedor de arquibancada. Escudo, uniforme e valores do contrato seguem sem confirmação pública até a publicação desta matéria.</p>
 
 <p>Perdeu a coletiva? <a href="/noticias/coletiva-furia-novorizontino-ao-vivo">Assista à íntegra aqui no portal</a>. Leia também como foi o <a href="/noticias/novorizontino-anuncia-parceria-furia-novo-nome-2027">anúncio da parceria</a> e o <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço dos contratos para 2027</a>.</p>
 
 <div class="m-painel m-painel-nota">
   <h3>Sobre esta matéria</h3>
-  <p>Análise do Portal O Novorizontino com base na coletiva transmitida pela TV FURIA Novorizontino e em reportagens de Terra, ESPN, CBN Ribeirão, Brazil Journal, Sport Insider e Beira do Campo, publicadas até as 15h de 30 de novembro de 2026. Os números das redes são os exibidos publicamente no X. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA.</p>
+  <p>Análise do Portal O Novorizontino com base na coletiva transmitida pela TV FURIA Novorizontino e em reportagens de Terra, ESPN, CBN Ribeirão, Brazil Journal, Sport Insider e Beira do Campo, publicadas até as 15h de 30 de novembro de 2026, e no comunicado oficial do clube, publicado no mesmo dia. Os números das redes são os exibidos publicamente no X. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA.</p>
 </div>
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
   {
     id: 'estatica-repercussao-coletiva-furia-novorizontino',
-    titulo: 'Termômetro: Enderson fica, e a parceria com a FURIA segue quente na mídia e nas redes',
+    titulo: 'Termômetro: Enderson fica, Jorjão segue casa, e a parceria com a FURIA ferve na mídia e nas redes',
     slug: 'repercussao-coletiva-furia-novorizontino',
     categoria: 'Análise',
-    resumo_ia: 'A primeira coletiva do FURIA Novorizontino confirmou Enderson Moreira até o fim de 2027. Veja como a imprensa e as redes reagiram à parceria e o que ainda falta saber.',
+    resumo_ia: 'A primeira coletiva do FURIA Novorizontino confirmou Enderson Moreira para 2027 e todos os jogos em casa no Jorjão. Veja o que o clube oficializou, como a imprensa e as redes reagiram e o que ainda falta saber.',
     conteudo: REPERCUSSAO_COLETIVA.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/novorizontino-furia-parceria.webp',
     credito_capa: 'Escudos: FURIA Novorizontino e FURIA · marcas de seus titulares',
     criado_em: '2026-11-30T15:30:00-03:00',
-    fonte_nome: 'Terra',
-    fonte_url: 'https://www.terra.com.br/esportes/futebol/brasileiro-serie-a/com-contrato-renovado-para-2027-enderson-moreira-comemora-nova-parceira-da-furia-com-novorizontino-juntos-vamos-alcancar-niveis-maiores,a4fcce72def1a32aa38e66349fa0bdaf64br5f5d.html',
+    fonte_nome: 'Assessoria de imprensa FURIA Novorizontino',
+    fonte_url: 'https://www.gremionovorizontino.com.br/2026/11/30/furia-novorizontino-oficializa-parceria-apresenta-projeto-para-2027-anuncia-renovacao-com-o-tecnico-enderson-moreira/',
   },
   {
     id: 'estatica-coletiva-furia-novorizontino-ao-vivo',
