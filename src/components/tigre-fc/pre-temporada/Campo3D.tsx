@@ -128,7 +128,7 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
         const vazio = !s.atleta && !s.sonho;
         return (
           <div key={s.id}
-            onPointerDown={(e) => down(e, s.id)} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { arraste.current = null; setVivo(null); }}
+            data-arrastar onPointerDown={(e) => down(e, s.id)} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { arraste.current = null; setVivo(null); }}
             className={`absolute ${alvoAtual === s.id ? 'tfc-slot-alvo' : ''}`}
             style={{
               left: `${q.left}%`, top: `${q.top}%`, zIndex: emArraste ? 200 : q.z,

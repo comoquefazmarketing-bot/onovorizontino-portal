@@ -27,7 +27,7 @@ export default function BotaoDuda() {
   const extra = p.startsWith('/tigre-fc/ranking') ? 72 : 0;
 
   return (
-    <div className="pointer-events-none fixed right-3 z-[55] flex max-w-[calc(100vw-24px)] items-end gap-2 sm:right-5"
+    <div data-livre className="pointer-events-none fixed right-3 z-[55] flex max-w-[calc(100vw-24px)] items-end gap-2 sm:right-5"
       style={{ bottom: `calc(var(--shell-bottom, 0px) + ${16 + extra}px)` }}>
       {balao && (
         <button type="button" onClick={() => setBalao(false)}

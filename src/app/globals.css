@@ -382,3 +382,12 @@ html, body { overflow-x: clip; max-width: 100%; }
 .materia .m-tier-lenda-fim { --tier: #F5C400; }
 .materia .m-tier-lenda-fim img { filter: grayscale(1) sepia(.35) brightness(.6); }
 .materia .m-carimbo-ouro { border-color: #F5C400 !important; color: #F5C400 !important; font-size: .9rem !important; white-space: nowrap; }
+
+/* Portão de login do Tigre FC */
+@keyframes tfc-portao-fundo { from { opacity: 0; } }
+@keyframes tfc-portao-sobe { from { opacity: 0; transform: translateY(40px) scale(.96); } }
+@keyframes tfc-portao-pulsa { 50% { opacity: .55; transform: translateX(-50%) scale(1.15); } }
+.tfc-portao { animation: tfc-portao-fundo .25s ease both; }
+.tfc-portao-caixa { animation: tfc-portao-sobe .4s cubic-bezier(.2, 1.2, .4, 1) both; }
+.tfc-portao-brilho { animation: tfc-portao-pulsa 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .tfc-portao, .tfc-portao-caixa, .tfc-portao-brilho { animation: none; } }

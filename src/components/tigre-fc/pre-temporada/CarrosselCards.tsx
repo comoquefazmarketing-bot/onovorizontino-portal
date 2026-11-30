@@ -124,7 +124,7 @@ export default function CarrosselCards({ ids = DESTAQUES }: { ids?: string[] }) 
   const at = atletas[frente];
 
   return (
-    <div className="w-full select-none">
+    <div data-livre className="w-full select-none">
       <div ref={caixa} className="relative mx-auto w-full overflow-hidden" style={{ height: CARD_H + 60, touchAction: 'pan-y', cursor: 'grab',
         maskImage: 'linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent)', WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent)' }}
         onPointerDown={(e) => inicio(e.clientX)}
