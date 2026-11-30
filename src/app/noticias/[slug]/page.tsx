@@ -9,6 +9,7 @@ import LeituraXp from '@/components/tigre-fc/jogador/LeituraXp';
 import MateriaFx from '@/components/portal/MateriaFx';
 import CapaResponsiva from '@/components/portal/CapaResponsiva';
 import CompartilharMateria from '@/components/portal/CompartilharMateria';
+import VideoYoutube from '@/components/portal/VideoYoutube';
 import { htmlSeguro, jsonLdSeguro } from '@/lib/html-seguro';
 
 const SITE_NAME = 'Portal O Novorizontino';
@@ -277,6 +278,10 @@ export default async function NoticiaSlugPage({ params }: Props) {
           <p className="text-zinc-300 text-lg leading-relaxed border-l-4 border-[#F5C400] pl-5 mb-10 font-medium">
             {post.resumo_ia}
           </p>
+        )}
+
+        {'video_youtube' in post && post.video_youtube && (
+          <VideoYoutube id={post.video_youtube} titulo={post.titulo} aoVivo={Boolean(post.video_ao_vivo)} />
         )}
 
         <div

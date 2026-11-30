@@ -17,6 +17,10 @@ export interface MateriaEstatica {
   foco?: string;
   /** Capa vertical para o celular (o topo da matéria é alto e estreito; uma capa larga vira um zoom). */
   capa_mobile?: string;
+  /** Código do vídeo do YouTube (11 caracteres), mostrado no topo do texto. */
+  video_youtube?: string;
+  /** Marca o vídeo como transmissão ao vivo (selo vermelho). */
+  video_ao_vivo?: boolean;
   criado_em: string;
   fonte_nome: string;
   fonte_url: string;
@@ -305,7 +309,51 @@ const CARAVANA_KINGS_CUP = `
 </div>
 `;
 
+const COLETIVA_AO_VIVO = `
+<p class="m-credito">Transmissão: TV FURIA Novorizontino</p>
+
+<p>Chegou o dia. A partir do <strong>meio-dia desta segunda-feira (30)</strong>, o clube faz a <strong>primeira coletiva de imprensa como FURIA Novorizontino</strong>, com transmissão ao vivo e com imagens no canal oficial do clube no YouTube. Dá para acompanhar tudo aqui no portal, no player acima.</p>
+
+<div class="m-stats">
+  <div><b>12</b><span>horas: começa a coletiva</span></div>
+  <div><b>1</b><span>primeira coletiva com o novo nome</span></div>
+  <div><b>41</b><span>dias até a estreia no Paulistão</span></div>
+</div>
+
+<h2>Por que essa coletiva importa</h2>
+<p>A parceria com a FURIA foi anunciada em novembro e muda até o nome do clube a partir de 2027. Esta é a primeira vez que o FURIA Novorizontino fala com a imprensa com a nova identidade, a pouco mais de um mês da estreia no Paulistão, contra o Corinthians, no dia 10 de janeiro, e da primeira Série A da história do clube.</p>
+
+<h2>O que a torcida quer ouvir</h2>
+<ul>
+  <li><b>O projeto da parceria:</b> o que muda no dia a dia do clube com a FURIA.</li>
+  <li><b>O elenco de 2027:</b> renovações, saídas e os primeiros reforços para a Série A.</li>
+  <li><b>A torcida:</b> como fica a relação com o Jorjão e com a comunidade da FURIA.</li>
+</ul>
+
+<p>O portal acompanha a coletiva e publica os principais pontos logo depois. Enquanto isso, veja o <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço dos contratos para 2027</a> e como foi o <a href="/noticias/novorizontino-anuncia-parceria-furia-novo-nome-2027">anúncio da parceria</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>Transmissão oficial do canal TV FURIA Novorizontino no YouTube. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-coletiva-furia-novorizontino-ao-vivo',
+    titulo: 'Ao vivo: a primeira coletiva do FURIA Novorizontino',
+    slug: 'coletiva-furia-novorizontino-ao-vivo',
+    categoria: 'Ao vivo',
+    resumo_ia: 'A partir das 12h, o clube faz a primeira coletiva de imprensa com o novo nome. Acompanhe a transmissão oficial aqui no portal.',
+    conteudo: COLETIVA_AO_VIVO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/novorizontino-furia-parceria.webp',
+    criado_em: '2026-11-30T11:30:00-03:00',
+    video_youtube: 'mMcECzxdMJA',
+    video_ao_vivo: true,
+    fonte_nome: 'TV FURIA Novorizontino (YouTube)',
+    fonte_url: 'https://www.youtube.com/watch?v=mMcECzxdMJA',
+  },
   {
     id: 'estatica-caravana-kings-cup-furia',
     titulo: 'Capítulo 1: a torcida do Tigre pega a estrada para empurrar a FURIA na Kings Cup',
