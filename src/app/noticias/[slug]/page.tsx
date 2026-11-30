@@ -7,6 +7,7 @@ import type { Metadata } from 'next';
 import ComentariosNoticia from '@/components/comentarios/ComentariosNoticia';
 import LeituraXp from '@/components/tigre-fc/jogador/LeituraXp';
 import MateriaFx from '@/components/portal/MateriaFx';
+import CapaResponsiva from '@/components/portal/CapaResponsiva';
 import { htmlSeguro, jsonLdSeguro } from '@/lib/html-seguro';
 
 const SITE_NAME = 'Portal O Novorizontino';
@@ -236,15 +237,12 @@ export default async function NoticiaSlugPage({ params }: Props) {
 
       {/* Hero cinematográfico — foto do tema em tela cheia, título sobreposto */}
       <header className="relative w-full overflow-hidden bg-[#050505]" style={{ minHeight: 'min(78vh, 640px)' }}>
-        <Image
+        <CapaResponsiva
           src={post.imagem_capa || FALLBACK_IMAGE}
+          mobile={'capa_mobile' in post ? post.capa_mobile : null}
           alt={post.titulo}
-          fill
-          priority
-          unoptimized={Boolean(post.imagem_capa && /^https?:/.test(post.imagem_capa))}
-          className="object-cover"
-          style={{ objectPosition: 'center 22%' }}
-          sizes="100vw"
+          foco={'foco' in post && post.foco ? post.foco : 'center 22%'}
+          externa={Boolean(post.imagem_capa && /^https?:/.test(post.imagem_capa))}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/55 to-[#050505]/10" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/70 via-transparent to-transparent" />

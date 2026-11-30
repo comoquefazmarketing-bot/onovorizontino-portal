@@ -1,8 +1,8 @@
 // Server Component — hero editorial com matéria mais recente
-import Image from 'next/image';
 import Link from 'next/link';
 import { timeAgo, catBadgeClass } from '@/lib/portal/format';
 import { materiaEstaticaMaisRecente } from '@/data/materias-estaticas';
+import CapaResponsiva from '@/components/portal/CapaResponsiva';
 
 const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPA_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -18,6 +18,7 @@ interface Post {
   resumo_ia: string | null;
   criado_em: string;
   foco?: string;
+  capa_mobile?: string;
 }
 
 async function fetchHeroPost(): Promise<Post | null> {
@@ -52,17 +53,14 @@ export default async function HomeHero() {
     <section className="relative w-full overflow-hidden" style={{ height: 'clamp(420px, 65vh, 720px)' }}>
 
       {/* Imagem de fundo */}
-      <Image
+      {/* Sem foco definido, privilegia a parte de cima (rostos) em vez do centro */}
+      <CapaResponsiva
         src={post?.imagem_capa || FALLBACK}
+        mobile={post?.capa_mobile}
         alt={post?.titulo ?? 'O Novorizontino'}
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover"
-        // Sem foco definido, privilegia a parte de cima (rostos) em vez do centro
-        style={{ objectPosition: post?.foco ?? 'center 25%' }}
-        placeholder={post?.imagem_capa ? 'empty' : 'blur'}
-        blurDataURL={post?.imagem_capa ? undefined : FALLBACK_BLUR}
+        foco={post?.foco}
+        externa={Boolean(post?.imagem_capa && /^https?:/.test(post.imagem_capa))}
+        placeholderBlur={post?.imagem_capa ? undefined : FALLBACK_BLUR}
       />
 
       {/* Gradientes */}
