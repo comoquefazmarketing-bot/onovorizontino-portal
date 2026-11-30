@@ -323,7 +323,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
       </div>
 
       {/* Comentários */}
-      <ComentariosNoticia postagemId={post.id} />
+      <ComentariosNoticia slug={post.slug} />
 
       {/* Relacionadas */}
       {relacionadas?.length > 0 && (

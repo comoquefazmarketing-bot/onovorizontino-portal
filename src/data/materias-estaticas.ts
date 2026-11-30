@@ -263,7 +263,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     conteudo: BALANCO_CONTRATOS.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/balanco-contratos-elenco-2027.webp',
-    foco: '76% 40%',
+    foco: '50% 28%',
     criado_em: '2026-11-29T21:30:00-03:00',
     fonte_nome: 'Grêmio Novorizontino, NSC Total, Esporte News Mundo, Tribuna de Jundiaí e Um Dois Esportes',
     fonte_url: 'https://www.nsctotal.com.br/esportes/novorizontino-anuncia-primeiro-reforco-para-a-disputa-da-serie-a-de-2027',

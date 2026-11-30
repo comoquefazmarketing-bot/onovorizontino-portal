@@ -79,7 +79,7 @@ export default function PoliticaPrivacidadePage() {
             Durante o jogo guardamos: apelido, foto e cidade que você escolher; escalações, palpites, pontos, XP, nível, patente, troféus e posição nos rankings; ligas e duelos dos quais participa; respostas nos mini-jogos; e registros técnicos de acesso (data e hora), usados para segurança e para evitar fraudes, como contas múltiplas.
           </p>
           <p>
-            <strong className="text-white">O que é público:</strong> seu apelido (ou primeiro nome e inicial do sobrenome, se não tiver apelido), foto, cidade, nível, patente, troféus, pontos e posição nos rankings podem ser vistos por outros jogadores. <strong className="text-white">Seu e-mail nunca é exibido.</strong>
+            <strong className="text-white">O que é público:</strong> seu apelido (ou primeiro nome e inicial do sobrenome, se não tiver apelido), foto, cidade, nível, patente, troféus, pontos e posição nos rankings podem ser vistos por outros jogadores. Os comentários que você publica nas matérias ficam visíveis para qualquer visitante, junto com seu apelido, foto e patente, e são apagados se você excluir a conta. <strong className="text-white">Seu e-mail nunca é exibido.</strong>
           </p>
           <p>
             <strong className="text-white">Excluir a conta:</strong> você pode apagar sua conta e os dados do jogo a qualquer momento em <em>Tigre FC → Perfil → Excluir minha conta e meus dados</em>. A exclusão é definitiva.

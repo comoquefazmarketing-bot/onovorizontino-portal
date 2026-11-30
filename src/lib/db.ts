@@ -194,6 +194,18 @@ export function garantirSchema(): Promise<void> {
           avaliacao smallint, criado_em timestamptz NOT NULL DEFAULT now(), respondido_em timestamptz)` },
       { query: `CREATE INDEX IF NOT EXISTS tfc_suporte_usuario ON tfc_suporte (usuario_id, criado_em DESC)` },
       { query: `CREATE INDEX IF NOT EXISTS tfc_suporte_status ON tfc_suporte (status, criado_em)` },
+      // ── Comentários das matérias (o Bate-Bola da Torcida; antes no Supabase) ──
+      { query: `CREATE TABLE IF NOT EXISTS tfc_comentarios (
+          id bigserial PRIMARY KEY, slug text NOT NULL,
+          usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          parent_id bigint REFERENCES tfc_comentarios(id) ON DELETE CASCADE,
+          texto text NOT NULL, status text NOT NULL DEFAULT 'ok', denuncias integer NOT NULL DEFAULT 0,
+          criado_em timestamptz NOT NULL DEFAULT now())` },
+      { query: `CREATE INDEX IF NOT EXISTS tfc_comentarios_slug ON tfc_comentarios (slug, criado_em)` },
+      { query: `CREATE TABLE IF NOT EXISTS tfc_comentario_denuncias (
+          comentario_id bigint NOT NULL REFERENCES tfc_comentarios(id) ON DELETE CASCADE,
+          usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          criado_em timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (comentario_id, usuario_id))` },
       { query: `CREATE TABLE IF NOT EXISTS tfc_alertas (
           chave text PRIMARY KEY, nivel text NOT NULL, texto text NOT NULL, acao text,
           ocorrencias integer NOT NULL DEFAULT 1, criado_em timestamptz NOT NULL DEFAULT now(),
