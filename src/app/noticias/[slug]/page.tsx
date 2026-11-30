@@ -8,6 +8,7 @@ import ComentariosNoticia from '@/components/comentarios/ComentariosNoticia';
 import LeituraXp from '@/components/tigre-fc/jogador/LeituraXp';
 import MateriaFx from '@/components/portal/MateriaFx';
 import CapaResponsiva from '@/components/portal/CapaResponsiva';
+import CompartilharMateria from '@/components/portal/CompartilharMateria';
 import { htmlSeguro, jsonLdSeguro } from '@/lib/html-seguro';
 
 const SITE_NAME = 'Portal O Novorizontino';
@@ -82,7 +83,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const articleUrl = `${SITE_URL}/noticias/${post.slug}`;
-  const imageUrl = post.imagem_capa || FALLBACK_IMAGE;
+  // Prévia de link (WhatsApp, Instagram, Facebook): JPG 1200×630, que todos mostram. As capas das matérias do portal
+  // em /img/materias/ têm a versão "-og.jpg" ao lado (gerar junto ao publicar uma matéria nova).
+  const ogLocal = post.imagem_capa && /^\/img\/materias\/[^/]+\.(webp|png|jpe?g)$/.test(post.imagem_capa)
+    ? post.imagem_capa.replace(/\.(webp|png|jpe?g)$/, '-og.jpg') : null;
+  const imageUrl = ogLocal ?? (post.imagem_capa || FALLBACK_IMAGE);
   const description =
     post.resumo_ia ?? 'Cobertura completa do Grêmio Novorizontino — O Tigre do Vale.';
 
@@ -107,10 +112,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: imageUrl,
-          width: 1200,
-          height: 630,
+          ...(ogLocal ? { width: 1200, height: 630, type: 'image/jpeg' } : {}),
           alt: post.titulo,
-          type: 'image/png',
         },
       ],
     },
@@ -290,6 +293,16 @@ export default async function NoticiaSlugPage({ params }: Props) {
         />
         <MateriaFx />
         <LeituraXp slug={post.slug} />
+
+        <div className="mt-6">
+          <CompartilharMateria
+            titulo={post.titulo}
+            categoria={post.categoria ?? 'Notícias'}
+            url={`${SITE_URL}/noticias/${post.slug}`}
+            capa={post.imagem_capa || FALLBACK_IMAGE}
+            capaMobile={'capa_mobile' in post ? post.capa_mobile : null}
+          />
+        </div>
 
         {post.fonte_nome && (
           <div className="mt-10 pt-6 border-t border-white/5 text-xs text-zinc-600 font-bold uppercase tracking-widest">
