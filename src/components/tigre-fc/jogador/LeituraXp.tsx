@@ -2,6 +2,7 @@
 // XP de leitura: a matéria conta quando o torcedor chega ao fim do texto e já passou 20 s na página.
 // Chegou ao fim uma vez, está valendo: pode seguir rolando até os comentários que o XP cai quando completar o tempo.
 // No fim da matéria aparece um card mostrando a situação (faltando tempo, +XP, já contada, limite do dia, entrar).
+import { registrarEvento } from '@/lib/analytics';
 import { useEffect, useRef, useState } from 'react';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 
@@ -25,6 +26,7 @@ export default function LeituraXp({ slug }: { slug: string }) {
     const conceder = async () => {
       if (feito || !vivo) return;
       feito = true; clearInterval(tique);
+      registrarEvento('leitura_completa', { materia: slug });
       const r = await fetch('/api/tigre-fc/xp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'leitura', ref: slug }) })
         .then((x) => x.json()).catch(() => null) as { ok?: boolean; ganho?: number; motivo?: string } | null;
       if (!vivo) return;

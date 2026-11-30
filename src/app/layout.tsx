@@ -2,6 +2,7 @@ import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { Barlow_Condensed, Inter } from 'next/font/google';
 import AppShell from '@/components/shell/AppShell';
+import GoogleAnalytics from '@/components/shell/GoogleAnalytics';
 
 const barlow = Barlow_Condensed({
   subsets: ['latin'],
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="bg-bg font-body antialiased">
         <AppShell>{children}</AppShell>
+        <GoogleAnalytics />
         <script dangerouslySetInnerHTML={{ __html: `
           if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
