@@ -76,7 +76,7 @@ export default function PoliticaPrivacidadePage() {
             Para jogar o Tigre FC você entra com sua <strong className="text-white">conta Google</strong>. Recebemos do Google apenas seu <strong className="text-white">nome, e-mail, foto de perfil</strong> e um identificador da conta. Não recebemos nem armazenamos sua senha.
           </p>
           <p>
-            Durante o jogo guardamos: apelido, foto e cidade que você escolher; escalações, palpites, pontos, XP, nível, patente, troféus e posição nos rankings; ligas e duelos dos quais participa; respostas nos mini-jogos; e registros técnicos de acesso (data e hora), usados para segurança e para evitar fraudes, como contas múltiplas.
+            Durante o jogo guardamos: apelido, foto e cidade que você escolher; escalações, palpites, pontos, XP, nível, patente, troféus e posição nos rankings; ligas e duelos dos quais participa; respostas nos mini-jogos; o que você monta no aparelho com a conta conectada (Time dos Sonhos, progresso do Quem é o Tigre e pedidos do Mercado), para você não perder ao trocar de celular; e registros técnicos de acesso (data e hora), usados para segurança e para evitar fraudes, como contas múltiplas.
           </p>
           <p>
             <strong className="text-white">O que é público:</strong> seu apelido (ou primeiro nome e inicial do sobrenome, se não tiver apelido), foto, cidade, nível, patente, troféus, pontos e posição nos rankings podem ser vistos por outros jogadores. Os comentários que você publica nas matérias ficam visíveis para qualquer visitante, junto com seu apelido, foto e patente, e são apagados se você excluir a conta. <strong className="text-white">Seu e-mail nunca é exibido.</strong>

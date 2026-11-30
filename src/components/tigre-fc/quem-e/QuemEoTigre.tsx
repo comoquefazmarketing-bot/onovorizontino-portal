@@ -66,6 +66,16 @@ export default function QuemEoTigre() {
 
   useEffect(() => { if (jogo) gravar(chave(jogo.numero), jogo); }, [jogo]);
 
+  // Save na nuvem trouxe o progresso de outro aparelho
+  useEffect(() => {
+    const h = () => {
+      if (info) setJogo(ler<Jogo>(chave(info.numero), { numero: info.numero, chutes: [], fim: null, revelado: null }));
+      setStats(ler<Stats>('tfc27:quem-e:stats', STATS0));
+    };
+    window.addEventListener('tfc27:nuvem', h);
+    return () => window.removeEventListener('tfc27:nuvem', h);
+  }, [info]);
+
   const usados = useMemo(() => new Set(jogo?.chutes.map((c) => c.id) ?? []), [jogo]);
   const sugestoes = useMemo(() => {
     const q = busca.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();

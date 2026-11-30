@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import TigreFcNav from '@/components/tigre-fc/TigreFcNav';
 import SubidaDeNivel from '@/components/tigre-fc/subida/SubidaDeNivel';
 import BotaoDuda from '@/components/tigre-fc/ajuda/BotaoDuda';
+import SincronizarNuvem from '@/components/tigre-fc/SincronizarNuvem';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
@@ -15,6 +16,7 @@ export default function TigreFcLayout({ children }: { children: ReactNode }) {
       {children}
       <BotaoDuda />
       <SubidaDeNivel />
+      <SincronizarNuvem />
     </>
   );
 }

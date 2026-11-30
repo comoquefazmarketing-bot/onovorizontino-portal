@@ -30,8 +30,10 @@ export default function MercadoTorcida() {
     carregar();
     try { setMeus(JSON.parse(localStorage.getItem(MEUS) ?? '[]')); } catch { /* */ }
     const h = () => carregar();
+    const nuvem = () => { try { setMeus(JSON.parse(localStorage.getItem(MEUS) ?? '[]')); } catch { /* */ } };
     window.addEventListener('tfc27:mercado-atualizado', h);
-    return () => window.removeEventListener('tfc27:mercado-atualizado', h);
+    window.addEventListener('tfc27:nuvem', nuvem);
+    return () => { window.removeEventListener('tfc27:mercado-atualizado', h); window.removeEventListener('tfc27:nuvem', nuvem); };
   }, [carregar]);
 
   function guardarLocal(p: Pedido) {

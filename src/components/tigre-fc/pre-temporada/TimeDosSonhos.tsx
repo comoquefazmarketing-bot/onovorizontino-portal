@@ -8,6 +8,7 @@ import PosterTime from './PosterTime';
 import { ELENCO_2027, FORMACOES, TECNICO_2027, type Posicao } from '@/data/tigre-fc-2027';
 import { ganharXp } from '@/lib/tigre-fc/xp-cliente';
 import { capturarPng } from '@/lib/tigre-fc/captura';
+import SalvoNaConta from '../SalvoNaConta';
 
 interface Estado {
   formacao: string;
@@ -43,6 +44,12 @@ export default function TimeDosSonhos() {
   const completoAntes = useRef(false);
 
   useEffect(() => { setEstado(carregar()); setPronto(true); }, []);
+  // Save na nuvem trouxe o time salvo na conta (outro aparelho)
+  useEffect(() => {
+    const h = (e: Event) => { if ((e as CustomEvent<string[]>).detail?.includes(STORAGE)) setEstado(carregar()); };
+    window.addEventListener('tfc27:nuvem', h);
+    return () => window.removeEventListener('tfc27:nuvem', h);
+  }, []);
   useEffect(() => {
     if (!pronto) return;
     try { localStorage.setItem(STORAGE, JSON.stringify(estado)); } catch { /* sem storage */ }
@@ -193,6 +200,7 @@ export default function TimeDosSonhos() {
           <span className="inline-flex items-center gap-2 rounded-full border border-green-400/40 bg-green-400/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-green-300">
             <span className="h-2 w-2 animate-pulse rounded-full bg-green-400" /> Mercado aberto · pré-temporada
           </span>
+          <SalvoNaConta />
           <div className="no-scrollbar ml-auto flex gap-1.5 overflow-x-auto">
             {Object.keys(FORMACOES).map((f) => (
               <button key={f} type="button" onClick={() => trocarFormacao(f)}
