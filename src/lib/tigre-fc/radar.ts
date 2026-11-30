@@ -1,0 +1,172 @@
+// Radar da Redação: agente que varre a internet atrás de notícias e possíveis furos sobre o FURIA Novorizontino.
+// Lê feeds públicos (Google Notícias e o site do clube), guarda só título, link, fonte e um resumo próprio,
+// classifica com a IA (ou por palavras-chave, sem IA) e avisa o admin dos furos e do que é quente.
+// Nunca publica nada: o admin decide e pode pedir um rascunho de nota, que cita a fonte.
+import { createHash } from 'node:crypto';
+import { sql, garantirSchema } from '@/lib/db';
+import { perguntarJson, iaDisponivel } from './ia';
+
+export const CATEGORIAS_RADAR = ['oficial', 'mercado', 'jogo', 'bastidores', 'boato', 'outro'] as const;
+export type CategoriaRadar = typeof CATEGORIAS_RADAR[number];
+
+const GN = (q: string) => `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
+export const FONTES_RADAR = [
+  { nome: 'Google Notícias', url: GN('"FURIA Novorizontino" when:7d') },
+  { nome: 'Google Notícias', url: GN('Novorizontino when:2d') },
+  { nome: 'Google Notícias', url: GN('Novorizontino (contratação OR reforço OR acerta OR negocia OR interesse OR renova OR saída) when:7d') },
+  { nome: 'Site do clube', url: 'https://www.gremionovorizontino.com.br/feed/', oficial: true },
+];
+
+export type ItemFeed = { titulo: string; link: string; fonte: string; publicadoEm: Date | null; oficial: boolean };
+
+const ENT: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+const desentidade = (s: string) => s
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+  .replace(/&(#\d+|#x[0-9a-f]+|\w+);/gi, (m, e: string) => e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : ENT[e.toLowerCase()] ?? m)
+  .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const tag = (xml: string, t: string) => { const m = xml.match(new RegExp(`<${t}\\b[^>]*>([\\s\\S]*?)</${t}>`, 'i')); return m ? desentidade(m[1]) : ''; };
+
+/** Lê um RSS (Google Notícias ou WordPress) sem dependências. */
+export function lerFeed(xml: string, fontePadrao: string, oficial = false): ItemFeed[] {
+  const itens = xml.match(/<item\b[\s\S]*?<\/item>/gi) ?? [];
+  return itens.slice(0, 40).map((it) => {
+    let titulo = tag(it, 'title');
+    const fonte = tag(it, 'source') || fontePadrao;
+    if (fonte && titulo.endsWith(` - ${fonte}`)) titulo = titulo.slice(0, -(fonte.length + 3));
+    const link = tag(it, 'link');
+    const d = Date.parse(tag(it, 'pubDate'));
+    return { titulo: titulo.slice(0, 240), link: link.slice(0, 600), fonte: fonte.slice(0, 80), publicadoEm: Number.isFinite(d) ? new Date(d) : null, oficial };
+  }).filter((i) => i.titulo && /^https:\/\//.test(i.link));
+}
+
+const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+// A mesma notícia costuma vir com títulos um pouco diferentes: ignora o nome do clube e palavras soltas
+const VAZIAS = new Set(['furia', 'gremio', 'novorizontino', 'tigre', 'o', 'a', 'os', 'as', 'de', 'do', 'da', 'dos', 'das', 'e', 'em', 'no', 'na', 'para', 'pra', 'com', 'um', 'uma']);
+const chaveDe = (titulo: string) => createHash('sha1').update(norm(titulo).split(' ').filter((w) => !VAZIAS.has(w)).join(' ').slice(0, 80)).digest('hex').slice(0, 20);
+
+const SOBRE_O_CLUBE = /novorizontino|tigre do vale|jorjao|enderson moreira|furia nov/;
+const FURO = /\b(acerta|acertou|negocia|negociacao|interesse|sondad|proposta|perto de|proximo de|alvo|deve deixar|pode deixar|encaminha|em conversas|estaria|bastidores)\b/;
+const OFICIAL = /\b(anuncia|anunciou|oficializa|oficial|confirma|confirmou|apresenta|renova|renovou|assina)\b/;
+const MERCADO = /\b(contrat|reforco|renov|saida|emprest|transfer|rescis|acerta|negocia|proposta|interesse)\w*/;
+const JOGO = /\b(x|vence|empata|perde|gol|escalac|rodada|paulistao|serie a|copa do brasil|classifica)\b/;
+
+/** Classificação sem IA, por palavras-chave. */
+export function classificarSemIa(i: ItemFeed): { relevante: boolean; categoria: CategoriaRadar; prioridade: number; furo: boolean; resumo: string } {
+  const t = norm(i.titulo);
+  const relevante = SOBRE_O_CLUBE.test(t) || i.oficial;
+  const furo = !i.oficial && FURO.test(t);
+  const categoria: CategoriaRadar = i.oficial || OFICIAL.test(t) ? 'oficial' : furo ? 'boato' : MERCADO.test(t) ? 'mercado' : JOGO.test(t) ? 'jogo' : 'outro';
+  const prioridade = !relevante ? 1 : furo ? 4 : categoria === 'oficial' || categoria === 'mercado' ? 3 : 2;
+  return { relevante, categoria, prioridade, furo, resumo: '' };
+}
+
+const SISTEMA = `Você é o Radar da Redação do Portal O Novorizontino, um portal independente da torcida do FURIA Novorizontino (antigo Grêmio Novorizontino, clube de Novo Horizonte/SP, na Série A de 2027 e no Paulistão).
+Recebe manchetes de notícias e classifica cada uma. Use só o que está na manchete e na fonte; não invente fatos.
+- relevante: true só se a notícia é sobre o clube, seus jogadores, comissão, diretoria, torcida ou um jogo dele.
+- categoria: "oficial" (anúncio do clube ou confirmado), "mercado" (contratação, renovação, saída já noticiada), "jogo" (partida, escalação, resultado, tabela), "bastidores" (diretoria, finanças, parceria FURIA, estádio), "boato" (especulação ainda não confirmada), "outro".
+- furo: true se parece informação nova e ainda não oficial (negociação, interesse, acerto encaminhado, bastidor exclusivo). Notícia do site do clube nunca é furo.
+- prioridade de 1 a 5: 5 = muito importante para a torcida agora (saída/chegada de titular, técnico, furo forte); 1 = irrelevante.
+- resumo: uma frase sua, de até 160 caracteres, em português, sem copiar a manchete palavra por palavra.
+Responda só JSON: {"itens":[{"n":1,"relevante":true,"categoria":"mercado","furo":false,"prioridade":3,"resumo":"..."}]}`;
+
+type Class = { n: number; relevante: boolean; categoria: string; furo: boolean; prioridade: number; resumo: string };
+
+export type NovoRadar = { id: string; titulo: string; fonte: string; link: string; categoria: CategoriaRadar; prioridade: number; furo: boolean; resumo: string };
+
+/** Busca os feeds, guarda o que é novo e devolve os itens novos já classificados. */
+export async function varrerRadar(): Promise<{ lidos: number; novos: NovoRadar[]; falhas: string[] }> {
+  await garantirSchema();
+  const falhas: string[] = [];
+  const lotes = await Promise.all(FONTES_RADAR.map(async (f) => {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
+    try {
+      const r = await fetch(f.url, { signal: ctl.signal, cache: 'no-store', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; RadarONovorizontino/1.0; +https://www.onovorizontino.com.br)' } });
+      if (!r.ok) { falhas.push(`${f.nome} (${r.status})`); return []; }
+      return lerFeed(await r.text(), f.nome, Boolean(f.oficial));
+    } catch { falhas.push(`${f.nome} (sem resposta)`); return []; }
+    finally { clearTimeout(t); }
+  }));
+
+  const limite = Date.now() - 7 * 864e5;
+  const vistos = new Map<string, ItemFeed>();
+  for (const it of lotes.flat()) {
+    if (it.publicadoEm && it.publicadoEm.getTime() < limite) continue;
+    const k = chaveDe(it.titulo);
+    if (!vistos.has(k) || it.oficial) vistos.set(k, it);
+  }
+  const ids = [...vistos.keys()];
+  if (!ids.length) return { lidos: 0, novos: [], falhas };
+  const ja = new Set((await sql(`SELECT id FROM tfc_radar WHERE id IN (${ids.map((_, i) => `$${i + 1}`).join(',')})`, ids)).map((l) => l.id!));
+  const novosBrutos = ids.filter((k) => !ja.has(k)).slice(0, 20).map((k) => ({ id: k, ...vistos.get(k)! }));
+  if (!novosBrutos.length) return { lidos: ids.length, novos: [], falhas };
+
+  // Classificação: IA em lote (uma chamada), com reserva por palavras-chave
+  let porIa: Map<number, Class> | null = null;
+  if (iaDisponivel) {
+    const lista = novosBrutos.map((i, n) => `${n + 1}. [${i.fonte}${i.oficial ? ' · site oficial' : ''}] ${i.titulo}`).join('\n');
+    const r = await perguntarJson<{ itens: Class[] }>(SISTEMA, `Manchetes:\n${lista}`, { maxTokens: 1800, timeoutMs: 20000 });
+    if (r?.itens?.length) porIa = new Map(r.itens.map((c) => [Number(c.n), c]));
+  }
+
+  const novos: NovoRadar[] = [];
+  for (const [n, i] of novosBrutos.entries()) {
+    const base = classificarSemIa(i);
+    const c = porIa?.get(n + 1);
+    const categoria = (c && (CATEGORIAS_RADAR as readonly string[]).includes(c.categoria) ? c.categoria : base.categoria) as CategoriaRadar;
+    const relevante = c ? Boolean(c.relevante) : base.relevante;
+    const furo = !i.oficial && (c ? Boolean(c.furo) : base.furo);
+    const prioridade = Math.max(1, Math.min(5, Math.round(c ? Number(c.prioridade) || base.prioridade : base.prioridade)));
+    const resumo = String(c?.resumo ?? '').replace(/\s+/g, ' ').trim().slice(0, 200);
+    await sql(
+      `INSERT INTO tfc_radar (id, titulo, link, fonte, oficial, publicado_em, categoria, prioridade, furo, relevante, resumo, por_ia)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT (id) DO NOTHING`,
+      [i.id, i.titulo, i.link, i.fonte, i.oficial, i.publicadoEm?.toISOString() ?? null, categoria, prioridade, furo, relevante, resumo || null, Boolean(c)]);
+    if (relevante) novos.push({ id: i.id, titulo: i.titulo, fonte: i.fonte, link: i.link, categoria, prioridade, furo, resumo });
+  }
+  return { lidos: ids.length, novos, falhas };
+}
+
+export async function listarRadar(filtro: 'novos' | 'furos' | 'todos' = 'novos') {
+  await garantirSchema();
+  const onde = filtro === 'furos' ? `AND furo AND status <> 'descartado'` : filtro === 'novos' ? `AND status = 'novo'` : '';
+  const l = await sql(
+    `SELECT id, titulo, link, fonte, oficial, publicado_em, encontrado_em, categoria, prioridade, furo, resumo, status, rascunho
+       FROM tfc_radar WHERE relevante ${onde}
+      ORDER BY (status = 'novo') DESC, furo DESC, prioridade DESC, COALESCE(publicado_em, encontrado_em) DESC LIMIT 60`);
+  return l.map((x) => ({
+    id: x.id!, titulo: x.titulo!, link: x.link!, fonte: x.fonte!, oficial: x.oficial === 't' || x.oficial === 'true',
+    publicadoEm: x.publicado_em, encontradoEm: x.encontrado_em!, categoria: x.categoria as CategoriaRadar,
+    prioridade: Number(x.prioridade), furo: x.furo === 't' || x.furo === 'true', resumo: x.resumo, status: x.status!,
+    rascunho: x.rascunho ? (JSON.parse(x.rascunho) as { titulo: string; texto: string }) : null,
+  }));
+}
+
+export async function marcarRadar(id: string, status: 'visto' | 'descartado' | 'novo') {
+  await garantirSchema();
+  await sql(`UPDATE tfc_radar SET status = $2 WHERE id = $1`, [id, status]);
+}
+
+const SISTEMA_RASCUNHO = `Você escreve notas curtas para o Portal O Novorizontino, portal independente da torcida do FURIA Novorizontino.
+Escreva em português do Brasil, tom jornalístico e próximo da torcida, sem exagero.
+Use SOMENTE as informações dadas (manchete, fonte, resumo). Não invente números, datas, valores, falas ou detalhes.
+Sempre atribua a informação à fonte ("segundo o ge", "de acordo com o site do clube").
+Se não for anúncio oficial, deixe claro que a informação ainda não foi confirmada pelo clube.
+Não copie a manchete palavra por palavra. Termine dizendo que o portal acompanha o caso.
+Responda só JSON: {"titulo":"título próprio, até 90 caracteres","texto":"2 ou 3 parágrafos curtos separados por \\n\\n"}`;
+
+/** Rascunho de nota (nunca publicado sozinho). */
+export async function rascunhoRadar(id: string) {
+  await garantirSchema();
+  const [x] = await sql(`SELECT titulo, fonte, resumo, oficial, categoria FROM tfc_radar WHERE id = $1`, [id]);
+  if (!x) return { ok: false, motivo: 'Item não encontrado.' };
+  if (!iaDisponivel) return { ok: false, motivo: 'Sem IA configurada para escrever o rascunho.' };
+  const r = await perguntarJson<{ titulo: string; texto: string }>(SISTEMA_RASCUNHO,
+    `Manchete: ${x.titulo}\nFonte: ${x.fonte}${x.oficial === 't' ? ' (site oficial do clube)' : ''}\nCategoria: ${x.categoria}\nResumo: ${x.resumo ?? '(sem resumo)'}`,
+    { maxTokens: 900, timeoutMs: 20000 });
+  if (!r?.titulo || !r?.texto) return { ok: false, motivo: 'A IA não respondeu agora. Tente de novo em instantes.' };
+  const rascunho = { titulo: String(r.titulo).slice(0, 120), texto: String(r.texto).slice(0, 3000) };
+  await sql(`UPDATE tfc_radar SET rascunho = $2, status = 'visto' WHERE id = $1`, [id, JSON.stringify(rascunho)]);
+  return { ok: true, rascunho };
+}
+
+export const limparRadar = () => sql(`DELETE FROM tfc_radar WHERE encontrado_em < now() - interval '120 days'`);

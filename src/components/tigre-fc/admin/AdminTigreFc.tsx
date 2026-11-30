@@ -10,6 +10,7 @@ import AdminAutomacao from './AdminAutomacao';
 import AdminSimulacao from './AdminSimulacao';
 import AdminEscudos from './AdminEscudos';
 import AdminDuda from './AdminDuda';
+import AdminRadar from './AdminRadar';
 
 type Partida = {
   id: string; competicao: string; rodada: number; adversario: string; mando: string; inicio: string; status: string;
@@ -59,6 +60,7 @@ export default function AdminTigreFc() {
       {msg && <p role="status" className={`mt-4 rounded-xl border p-3 text-sm ${msg.ok ? 'border-green-400/40 bg-green-500/10 text-green-200' : 'border-red-400/40 bg-red-500/10 text-red-200'}`}>{msg.t}</p>}
 
       <AdminDuda avisar={avisar} />
+      <AdminRadar avisar={avisar} />
       <AdminAutomacao avisar={avisar} />
       <AdminSimulacao avisar={avisar} />
 

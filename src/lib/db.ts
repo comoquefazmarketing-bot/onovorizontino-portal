@@ -216,6 +216,14 @@ export function garantirSchema(): Promise<void> {
           chave text PRIMARY KEY, tipo text NOT NULL, pagina text NOT NULL, detalhe text NOT NULL,
           largura integer, contagem integer NOT NULL DEFAULT 1,
           primeiro_em timestamptz NOT NULL DEFAULT now(), ultimo_em timestamptz NOT NULL DEFAULT now())` },
+      // ── Radar da Redação: notícias e possíveis furos sobre o clube (título, link, fonte e resumo próprio) ──
+      { query: `CREATE TABLE IF NOT EXISTS tfc_radar (
+          id text PRIMARY KEY, titulo text NOT NULL, link text NOT NULL, fonte text NOT NULL,
+          oficial boolean NOT NULL DEFAULT false, publicado_em timestamptz, encontrado_em timestamptz NOT NULL DEFAULT now(),
+          categoria text NOT NULL DEFAULT 'outro', prioridade smallint NOT NULL DEFAULT 1, furo boolean NOT NULL DEFAULT false,
+          relevante boolean NOT NULL DEFAULT true, resumo text, por_ia boolean NOT NULL DEFAULT false,
+          status text NOT NULL DEFAULT 'novo', rascunho text)` },
+      { query: `CREATE INDEX IF NOT EXISTS tfc_radar_lista ON tfc_radar (relevante, status, encontrado_em DESC)` },
       { query: `CREATE TABLE IF NOT EXISTS tfc_alertas (
           chave text PRIMARY KEY, nivel text NOT NULL, texto text NOT NULL, acao text,
           ocorrencias integer NOT NULL DEFAULT 1, criado_em timestamptz NOT NULL DEFAULT now(),

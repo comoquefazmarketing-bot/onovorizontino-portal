@@ -19,6 +19,7 @@ import { whatsappDisponivel, enviarWhatsapp } from './whatsapp';
 import { responderPendentes, ROTULO_CATEGORIA, type Categoria } from './suporte';
 import { diaSP } from './progresso';
 import { alertasDosRelatos, saudeDoSite, limparRelatos } from './sentinela';
+import { varrerRadar, limparRadar } from './radar';
 
 const MIN = 60_000, H = 3_600_000;
 export type Nivel = 'critico' | 'atencao' | 'info';
@@ -303,6 +304,7 @@ async function faxina() {
     await sql(`DELETE FROM tfc_alertas WHERE resolvido_em < now() - interval '90 days'`);
     await sql(`DELETE FROM tfc_avisos WHERE criado_em < now() - interval '180 days'`);
     await limparRelatos();
+    await limparRadar();
   }
 }
 
@@ -318,6 +320,19 @@ export async function rodarDuda(o: { forcar?: boolean } = {}) {
   await boletins(await partidasDaVigia(), agora).catch((e) => registrar(`Duda boletins: ${(e as Error).message}`));
 
   await faxina().catch((e) => registrar(`Duda faxina: ${(e as Error).message}`));
+
+  // Radar da Redação: a cada ~10 min varre as notícias e avisa os furos e o que é quente (no máximo 4 avisos por vez)
+  if (await aCada('radar', 9 * 60)) {
+    try {
+      const r = await varrerRadar();
+      const quentes = r.novos.filter((n) => n.furo || n.prioridade >= 4).sort((a, b) => Number(b.furo) - Number(a.furo) || b.prioridade - a.prioridade).slice(0, 4);
+      for (const n of quentes) {
+        const rotulo = n.furo ? 'Possível furo' : n.categoria === 'oficial' ? 'Oficial' : 'Notícia quente';
+        await avisarResponsavel(`radar:${n.id}`, `📡 ${rotulo}: ${n.titulo} (${n.fonte})`,
+          `📡 *Radar · ${rotulo}*\n${n.titulo}\n_${n.fonte}_${n.resumo ? `\n${n.resumo}` : ''}\n${n.link}`, '📡');
+      }
+    } catch (e) { await registrar(`Radar: ${(e as Error).message}`); }
+  }
 
   const horaSP = Number(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false }));
   if (horaSP >= 9 && (await aCada(`duda-resumo:${diaSP()}`, 26 * 3600))) {

@@ -57,6 +57,9 @@ limites e cache.
   que abrem e fecham sozinhos, auto-correção, boletins pré/pós-jogo, resumo diário ao admin), `suporte.ts`
   ("Fale com a gente" em `/tigre-fc/ajuda`, tabela `tfc_suporte`; regras geradas das constantes; assuntos
   sensíveis nunca passam pela IA), `ia.ts` (Gemini com faixa grátis ou Claude, opcional, teto diário) e `whatsapp.ts` (Evolution API, opcional).
+- Radar da Redação: `radar.ts` (Google Notícias + site do clube a cada ~10 min, dentro da rotina da Duda; classifica com a IA,
+  avisa furos e notícias quentes ao admin, gera rascunho de nota que cita a fonte; nunca publica sozinho; tabela `tfc_radar`).
+  Sentinela: `sentinela.ts` + `components/shell/Sentinela.tsx` (layout vazando, erros, imagens e páginas fora do ar viram alertas da Duda).
 - Simulação com bots (admin): `simulacao.ts`; partidas/ligas com `simulacao = true` e usuários com `bot = true`
   ficam fora de XP, conquistas, rankings reais e da contagem regressiva.
 
