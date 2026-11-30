@@ -17,6 +17,8 @@ export interface MateriaEstatica {
   foco?: string;
   /** Capa vertical para o celular (o topo da matéria é alto e estreito; uma capa larga vira um zoom). */
   capa_mobile?: string;
+  /** Crédito da imagem de capa (autor ou fonte). Aparece na capa e nas artes de compartilhar. */
+  credito_capa?: string;
   /** Código do vídeo do YouTube (11 caracteres), mostrado no topo do texto. */
   video_youtube?: string;
   /** Marca o vídeo como transmissão ao vivo (selo vermelho). */
@@ -348,6 +350,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     conteudo: COLETIVA_AO_VIVO.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/novorizontino-furia-parceria.webp',
+    credito_capa: 'Escudos: FURIA Novorizontino e FURIA · marcas de seus titulares',
     criado_em: '2026-11-30T11:30:00-03:00',
     video_youtube: 'mMcECzxdMJA',
     video_ao_vivo: true,
@@ -363,6 +366,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     conteudo: CARAVANA_KINGS_CUP.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/caravana-kings-cup-furia-novorizontino.webp',
+    credito_capa: 'Arte: divulgação da caravana',
     foco: '50% 22%',
     capa_mobile: '/img/materias/caravana-kings-cup-furia-novorizontino-mobile.webp',
     criado_em: '2026-11-30T08:00:00-03:00',
@@ -378,6 +382,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     conteudo: BALANCO_CONTRATOS.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/balanco-contratos-elenco-2027.webp',
+    credito_capa: 'Arte: Portal O Novorizontino · fotos dos atletas: divulgação do clube',
     foco: '50% 28%',
     criado_em: '2026-11-29T21:30:00-03:00',
     fonte_nome: 'Grêmio Novorizontino, NSC Total, Esporte News Mundo, Tribuna de Jundiaí e Um Dois Esportes',
@@ -392,6 +397,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     conteudo: ALVARINO.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/ivan-alvarino-despedida.webp',
+    credito_capa: 'Foto: arquivo do Portal O Novorizontino',
     foco: '74% 18%',
     criado_em: '2026-11-28T23:30:00-03:00',
     fonte_nome: 'Instagram de Iván Alvariño (@a.ivanalvarino)',
@@ -406,6 +412,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     conteudo: TITULO_SERIE_B.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/novorizontino-campeao-serie-b-2026.webp',
+    credito_capa: 'Taça do Brasileirão Série B · CBF/Divulgação',
     criado_em: '2026-11-28T20:00:00-03:00',
     fonte_nome: 'Grêmio Novorizontino, Flashscore, O Liberal e Revista Oeste',
     fonte_url: 'https://www.gremionovorizontino.com.br/2026/11/15/campeao-novorizontino-vence-o-criciuma-fecha-a-serie-b-em-primeiro-lugar-e-levanta-a-taca-inedita/',
@@ -419,6 +426,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     conteudo: FURIA.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/novorizontino-furia-parceria.webp',
+    credito_capa: 'Escudos: Grêmio Novorizontino e FURIA · marcas de seus titulares',
     criado_em: '2026-11-28T20:01:00-03:00',
     fonte_nome: 'Brazil Journal, Exame e Gazeta Esportiva',
     fonte_url: 'https://braziljournal.com/o-gremio-novorizontino-subiu-a-serie-a-a-furia-vai-junto',

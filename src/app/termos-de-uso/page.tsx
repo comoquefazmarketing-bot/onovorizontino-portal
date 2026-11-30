@@ -48,7 +48,7 @@ Nossos serviços incluem: cobertura jornalística esportiva, análises táticas,
 
 A reprodução parcial de conteúdos é permitida desde que: (i) haja clara atribuição ao Portal O Novorizontino como fonte; (ii) seja incluído link direto para o conteúdo original; (iii) a reprodução não seja de caráter comercial sem autorização prévia.
 
-Marcas, nomes e emblemas do Grêmio Novorizontino são de propriedade do clube e utilizados apenas para fins jornalísticos e informativos.`,
+Marcas, nomes e emblemas do FURIA Novorizontino (antigo Grêmio Novorizontino), da FURIA e dos demais clubes são de propriedade de seus titulares e utilizados apenas para fins jornalísticos e informativos. Fotos, artes e vídeos de terceiros são creditados aos autores. Créditos e pedidos de correção ou retirada: www.onovorizontino.com.br/creditos-e-direitos-de-imagem.`,
   },
   {
     titulo: '5. Tigre FC — Jogo de Simulação Esportiva',

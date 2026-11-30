@@ -26,6 +26,9 @@ export default function Footer() {
             <Link href="/termos-de-uso" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
               Termos de Uso
             </Link>
+            <Link href="/creditos-e-direitos-de-imagem" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+              Créditos e imagens
+            </Link>
           </div>
         </div>
 
@@ -51,6 +54,10 @@ export default function Footer() {
           <p className="text-zinc-700 text-[8px] uppercase tracking-tighter mt-1">Novo Horizonte, SP — Brasil</p>
         </div>
       </div>
+      <p className="max-w-4xl mx-auto mt-12 pt-6 border-t border-white/5 text-center text-zinc-600 text-[10px] leading-relaxed">
+        Portal independente da torcida, sem vínculo oficial com o clube ou com a FURIA. Nomes, escudos e marcas do FURIA Novorizontino, da FURIA e dos demais clubes pertencem aos seus titulares e aparecem só para fins informativos. Fotos, artes e vídeos de terceiros são creditados aos seus autores.{' '}
+        <Link href="/creditos-e-direitos-de-imagem" className="text-zinc-400 underline hover:text-yellow-500">Créditos, direitos de imagem e pedidos de retirada</Link>.
+      </p>
     </footer>
   );
 }

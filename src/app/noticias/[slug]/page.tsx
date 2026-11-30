@@ -248,6 +248,11 @@ export default async function NoticiaSlugPage({ params }: Props) {
           foco={'foco' in post && post.foco ? post.foco : 'center 22%'}
           externa={Boolean(post.imagem_capa && /^https?:/.test(post.imagem_capa))}
         />
+        {'credito_capa' in post && post.credito_capa && (
+          <p className="absolute right-3 top-3 z-20 max-w-[70%] rounded bg-black/60 px-2 py-1 text-right text-[10px] font-bold leading-tight text-zinc-300 backdrop-blur-sm">
+            {post.credito_capa}
+          </p>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/55 to-[#050505]/10" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/70 via-transparent to-transparent" />
         <div className="absolute inset-x-0 top-0 h-[3px] bg-[#F5C400]" />
@@ -306,6 +311,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
             url={`${SITE_URL}/noticias/${post.slug}`}
             capa={post.imagem_capa || FALLBACK_IMAGE}
             capaMobile={'capa_mobile' in post ? post.capa_mobile : null}
+            credito={'credito_capa' in post ? post.credito_capa : null}
           />
         </div>
 

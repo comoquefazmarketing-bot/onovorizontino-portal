@@ -8,8 +8,8 @@ import { capturarPng } from '@/lib/tigre-fc/captura';
 type Formato = 'story' | 'feed';
 const TAM: Record<Formato, { w: number; h: number }> = { story: { w: 1080, h: 1920 }, feed: { w: 1080, h: 1350 } };
 
-export default function CompartilharMateria({ titulo, categoria, url, capa, capaMobile, compacto }: {
-  titulo: string; categoria: string; url: string; capa: string; capaMobile?: string | null; compacto?: boolean;
+export default function CompartilharMateria({ titulo, categoria, url, capa, capaMobile, credito, compacto }: {
+  titulo: string; categoria: string; url: string; capa: string; capaMobile?: string | null; credito?: string | null; compacto?: boolean;
 }) {
   const arte = useRef<HTMLDivElement>(null);
   const [formato, setFormato] = useState<Formato | null>(null);
@@ -90,7 +90,7 @@ export default function CompartilharMateria({ titulo, categoria, url, capa, capa
       {/* Arte de compartilhar (fora da tela, no tamanho real) */}
       {formato && (
         <div aria-hidden="true" style={{ position: 'fixed', left: -20000, top: 0, pointerEvents: 'none' }}>
-          <ArteMateria ref={arte} formato={formato} titulo={titulo} categoria={categoria}
+          <ArteMateria ref={arte} formato={formato} titulo={titulo} categoria={categoria} credito={credito}
             capa={formato === 'story' && capaMobile ? capaMobile : capa} vertical={formato === 'story' && Boolean(capaMobile)} />
         </div>
       )}
@@ -104,8 +104,8 @@ function Icone({ d, cheio }: { d: string; cheio?: boolean }) {
   );
 }
 
-function ArteMateria({ ref, formato, titulo, categoria, capa, vertical }: {
-  ref: React.Ref<HTMLDivElement>; formato: Formato; titulo: string; categoria: string; capa: string; vertical: boolean;
+function ArteMateria({ ref, formato, titulo, categoria, capa, vertical, credito }: {
+  ref: React.Ref<HTMLDivElement>; formato: Formato; titulo: string; categoria: string; capa: string; vertical: boolean; credito?: string | null;
 }) {
   const { w, h } = TAM[formato];
   const story = formato === 'story';
@@ -120,6 +120,7 @@ function ArteMateria({ ref, formato, titulo, categoria, capa, vertical }: {
       <img src={capa} alt="" style={{ position: 'absolute', left: 0, top: 0, width: w, height: fotoH, objectFit: 'cover', objectPosition: vertical ? 'center top' : 'center 30%' }} />
       <div style={{ position: 'absolute', left: 0, right: 0, top: fotoH - 420, height: 420, background: 'linear-gradient(180deg, rgba(5,5,5,0) 0%, #050505 92%)' }} />
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 12, background: '#F5C400' }} />
+      {credito && <div style={{ position: 'absolute', right: 28, top: 30, maxWidth: w * 0.7, textAlign: 'right', fontSize: 22, fontWeight: 700, color: '#d4d4d8', background: 'rgba(0,0,0,.6)', padding: '6px 12px', borderRadius: 6 }}>{credito}</div>}
       <div style={{ position: 'absolute', left: 72, right: 72, top: topoTitulo, display: 'flex', flexDirection: 'column', gap: story ? 34 : 26 }}>
         <span style={{ alignSelf: 'flex-start', background: '#F5C400', color: '#000', fontWeight: 900, fontStyle: 'italic', fontSize: story ? 34 : 28, letterSpacing: 4, padding: '10px 22px', textTransform: 'uppercase' }}>{categoria}</span>
         <div style={{ fontWeight: 900, fontStyle: 'italic', fontSize: tam, lineHeight: 1.02, letterSpacing: -1.5, textTransform: 'uppercase' }}>{titulo}</div>

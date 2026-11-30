@@ -39,6 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/sobre`,                        lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/politica-de-privacidade`,      lastModified: new Date(), changeFrequency: 'monthly', priority: 0.3 },
     { url: `${BASE}/termos-de-uso`,                lastModified: new Date(), changeFrequency: 'monthly', priority: 0.3 },
+    { url: `${BASE}/creditos-e-direitos-de-imagem`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.3 },
     { url: `${BASE}/expediente-portal-o-novorizontino`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.4 },
   ];
 
