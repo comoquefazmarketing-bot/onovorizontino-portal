@@ -379,3 +379,6 @@ html, body { overflow-x: clip; max-width: 100%; }
   .materia .m-barra i::after, .materia .m-tier-lenda .m-card-selo, .materia .m-chips > span.m-urgente { animation: none; }
   .materia .m-card { transition: none; }
 }
+.materia .m-tier-lenda-fim { --tier: #F5C400; }
+.materia .m-tier-lenda-fim img { filter: grayscale(1) sepia(.35) brightness(.6); }
+.materia .m-carimbo-ouro { border-color: #F5C400 !important; color: #F5C400 !important; font-size: .9rem !important; white-space: nowrap; }

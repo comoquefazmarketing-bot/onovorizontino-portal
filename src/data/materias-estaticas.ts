@@ -164,16 +164,16 @@ const BALANCO_CONTRATOS = `
 <p>Campeão da Série B e com estreia marcada na elite, o Tigre começou a montar o elenco de 2027. A torcida quer saber quem continua do grupo que fez história, e o Portal O Novorizontino reuniu tudo o que já está confirmado: <strong>quem fica, quem saiu e até quando vai cada contrato</strong>.</p>
 
 <div class="m-hud">
-  <div class="m-hud-top"><span>Elenco 2027 · janela aberta</span><span><b>11</b> de 35 garantidos</span></div>
-  <div class="m-barra"><i style="width: 31%"></i></div>
+  <div class="m-hud-top"><span>Elenco 2027 · janela aberta</span><span><b>11</b> de 34 garantidos</span></div>
+  <div class="m-barra"><i style="width: 32%"></i></div>
   <div class="m-hud-leg"><span>Com contrato em 2027</span><span>A definir</span></div>
 </div>
 
 <div class="m-stats">
   <div><b>11</b><span>com contrato em 2027</span></div>
   <div><b>2</b><span>renovações anunciadas</span></div>
-  <div><b>24</b><span>situação a definir</span></div>
-  <div><b>1</b><span>saída do grupo campeão</span></div>
+  <div><b>23</b><span>situação a definir</span></div>
+  <div><b>2</b><span>saídas do grupo campeão</span></div>
 </div>
 
 <h2>Quem já está garantido</h2>
@@ -198,6 +198,7 @@ const BALANCO_CONTRATOS = `
   <li><time>23.11</time><div><b>Sander renova</b>O lateral-esquerdo de 36 anos, titular na reta final da Série B, foi o primeiro nome confirmado para Brasileirão, Paulistão e Copa do Brasil de 2027.</div></li>
   <li><time>23.11</time><div><b>Madson fica</b>No mesmo dia, o clube anunciou a renovação do lateral-direito, peça importante na conquista da Série B.</div></li>
   <li><time>NOV.26</time><div><b>Enderson segue</b>O técnico acertou a renovação até o fim de 2027 e comanda o Tigre na primeira Série A da história.</div></li>
+  <li><time>25.11</time><div><b>Renato Palm se aposenta</b>Aos 35 anos, o zagueiro pendura as chuteiras depois de 21 anos de carreira, com o título da Série B como despedida.</div></li>
   <li><time>28.11</time><div><b>Iván se despede</b>Emprestado pelo Remo, o zagueiro argentino anunciou que não segue em 2027.</div></li>
 </ol>
 
@@ -208,7 +209,7 @@ const BALANCO_CONTRATOS = `
 <div class="m-chips">
   <span>João Scapin · GOL</span><span>Lucas Ribeiro · GOL</span><span>Paulo Henrique · GOL</span>
   <span>Maykon Jesus · LAT</span><span>Jhilmar Lora · LAT</span><span>Arthur Barbosa · LAT</span>
-  <span>Carlinhos · ZAG</span><span>Gabriel Bahia · ZAG</span><span class="m-urgente">Renato Palm · ZAG</span>
+  <span>Carlinhos · ZAG</span><span>Gabriel Bahia · ZAG</span>
 </div>
 <p class="m-chips-titulo">Meio-campo</p>
 <div class="m-chips">
@@ -235,9 +236,10 @@ const BALANCO_CONTRATOS = `
 </div>
 
 <h2>Quem saiu</h2>
-<p>Do grupo campeão, só Iván Alvariño se despediu até agora. Durante a temporada, outros dois nomes deixaram o clube: o atacante <b>Dantas</b>, negociado com o Athletico-PR em julho, e o lateral <b>Mayk</b>, que foi para o Remo em março.</p>
+<p>Do grupo campeão, duas despedidas até agora: o zagueiro <b>Renato Palm</b>, que anunciou a aposentadoria aos 35 anos, e <b>Iván Alvariño</b>, que encerrou o empréstimo e não segue em 2027. Durante a temporada, outros dois nomes deixaram o clube: o atacante <b>Dantas</b>, negociado com o Athletico-PR em julho, e o lateral <b>Mayk</b>, que foi para o Remo em março.</p>
 
 <div class="m-cards">
+  <div class="m-card m-tier-saiu m-tier-lenda-fim"><img src="/tigre-fc/atletas/renato-palm.webp" alt="Renato Palm"><span class="m-card-pos">ZAG</span><span class="m-carimbo m-carimbo-ouro">FIM DE CARREIRA</span><b>Renato Palm</b><em>Aposentadoria</em></div>
   <div class="m-card m-tier-saiu"><img src="/img/materias/ivan-alvarino-despedida.webp" alt="Iván Alvariño" style="object-position: 74% 18%"><span class="m-card-pos">ZAG</span><span class="m-carimbo">SAIU</span><b>Iván Alvariño</b><em>Fim do empréstimo</em></div>
 </div>
 
@@ -257,7 +259,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     titulo: 'Quem fica, quem sai: o balanço dos contratos do Tigre para 2027',
     slug: 'balanco-contratos-elenco-novorizontino-2027',
     categoria: 'Mercado',
-    resumo_ia: 'Onze jogadores do elenco campeão já têm contrato para 2027, Sander e Madson renovaram e Iván Alvariño se despediu. Veja até quando vai cada vínculo e quem ainda vai ser definido.',
+    resumo_ia: 'Onze jogadores do elenco campeão já têm contrato para 2027, Sander e Madson renovaram, Renato Palm se aposentou e Iván Alvariño se despediu. Veja até quando vai cada vínculo e quem ainda vai ser definido.',
     conteudo: BALANCO_CONTRATOS.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/balanco-contratos-elenco-2027.webp',

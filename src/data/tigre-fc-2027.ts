@@ -22,7 +22,7 @@ export interface Atleta2027 {
   contratoAte: string;       // AAAA-MM
 }
 
-export const ATUALIZADO_EM = '28/11/2026, 23h';
+export const ATUALIZADO_EM = '29/11/2026, 21h';
 
 export const TECNICO_2027 = {
   nome: 'Enderson Moreira',
@@ -32,8 +32,8 @@ export const TECNICO_2027 = {
 
 const F = '/tigre-fc/atletas';
 
-// Elenco conforme a página oficial do clube (gremionovorizontino.com.br/elenco, 28/11/2026), 36 atletas.
-// Iván Alvariño anunciou a saída em 28/11/2026. Sem quem já saiu
+// Elenco conforme a página oficial do clube (gremionovorizontino.com.br/elenco, 28/11/2026), 36 atletas (34 após as saídas de Iván e Renato Palm).
+// Iván Alvariño anunciou a saída em 28/11/2026 e Renato Palm, a aposentadoria em 25/11/2026. Sem quem já saiu
 // (Dantas → Athletico-PR em jul/26; Mayk → Remo em mar/26). Contratos conforme base do portal (abr/26)
 // e anúncios de renovação de nov/26. Atualize o status à medida que o clube anunciar renovações e saídas.
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
@@ -57,7 +57,6 @@ export const ELENCO_2027: Atleta2027[] = [
   a('eduardo-brock', 'Eduardo Brock', 'ZAG', 14, 'contrato', '2027-12'),
   a('carlinhos', 'Carlinhos', 'ZAG', 3, 'definir', '2026-12'),
   a('gabriel-bahia', 'Gabriel Bahia', 'ZAG', 26, 'definir', '2026-12'),
-  a('renato-palm', 'Renato Palm', 'ZAG', 33, 'definir', '2026-11'),
   // Volantes
   a('luis-oyama', 'Luís Oyama', 'VOL', 6, 'renovado', '2027-12'),
   a('juninho', 'Juninho', 'VOL', 50, 'contrato', '2028-12', { detalhe: 'Volante · gol do título' }),
