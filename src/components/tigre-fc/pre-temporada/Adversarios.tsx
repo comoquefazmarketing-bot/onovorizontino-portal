@@ -23,21 +23,29 @@ export default function Adversarios() {
             casa, e o Jorjão recebe a torcida já no dia 13, contra o Capivariano.
           </p>
           <h3 className="mb-3 text-sm font-black uppercase tracking-widest text-yellow-500">Tabela do Tigre · 1ª fase</h3>
-          <ol className="mb-8 grid gap-2 sm:grid-cols-2">
+          <ol className="mb-8 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2">
             {TABELA_PAULISTAO_2027.map((j) => {
               const [, m, d] = j.data.split('-');
               return (
-                <li key={j.rodada} className={`flex items-center gap-4 rounded-xl border px-4 py-3 ${j.mando === 'casa' ? 'border-yellow-500/40 bg-yellow-500/[.06]' : 'border-white/10 bg-white/[.03]'}`}>
-                  <span className="w-12 shrink-0 text-center">
+                <li key={j.rodada} className={`flex min-w-0 items-center gap-3 rounded-xl border px-3 py-3 sm:gap-4 sm:px-4 ${j.mando === 'casa' ? 'border-yellow-500/40 bg-yellow-500/[.06]' : 'border-white/10 bg-white/[.03]'}`}>
+                  <span className="w-11 shrink-0 text-center">
                     <b className="block text-xl font-black italic leading-none">{d}/{m}</b>
                     <span className="text-[10px] font-black uppercase text-zinc-500">{j.diaSemana}</span>
                   </span>
-                  <Escudo nome={j.adversario} tamanho={40} />
+                  <Escudo nome={j.adversario} tamanho={36} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-black uppercase">{j.mando === 'casa' ? `${CLUBE} x ${j.adversario}` : `${j.adversario} x ${CLUBE}`}</span>
-                    <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500">{j.rodada}ª rodada · {j.mando === 'casa' ? 'Jorjão' : 'fora'}</span>
+                    <span className="sr-only">{j.mando === 'casa' ? `${CLUBE} x ${j.adversario}` : `${j.adversario} x ${CLUBE}`}</span>
+                    <span aria-hidden="true" className="flex items-center gap-2">
+                      <span className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-black uppercase tracking-widest ${j.mando === 'casa' ? 'bg-yellow-500 text-black' : 'bg-white/10 text-zinc-300'}`}>{j.mando === 'casa' ? 'Jorjão' : 'Fora'}</span>
+                      <span className="whitespace-nowrap text-[10px] font-black uppercase tracking-widest text-zinc-500">{j.rodada}ª rodada</span>
+                    </span>
+                    <span aria-hidden="true" className="mt-1 block text-[15px] font-black uppercase leading-tight [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden sm:text-base">{j.adversario}</span>
                   </span>
-                  <a href="/tigre-fc/escalar" className="shrink-0 text-[10px] font-black uppercase tracking-widest text-yellow-500">Escalar →</a>
+                  <a href="/tigre-fc/escalar" aria-label={`Escalar para o jogo contra ${j.adversario}`}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-yellow-500/40 text-yellow-500 sm:h-auto sm:w-auto sm:rounded-none sm:border-0 sm:py-3 sm:pl-1 sm:text-[10px] sm:font-black sm:uppercase sm:tracking-widest">
+                    <span className="hidden sm:inline">Escalar →</span>
+                    <svg className="sm:hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </a>
                 </li>
               );
             })}
