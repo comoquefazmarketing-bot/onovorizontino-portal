@@ -1,8 +1,10 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 
-// Número de registro MTE ainda em processo — altere aqui quando sair o registro final
-const REGISTRO_MTE = 'em processo — Solicitação SRP202241/2026';
+// Registro profissional definitivo (MTE 0100721/SP, 29/06/2026): dados em src/data/expediente.ts
+import { JORNALISTA_RESPONSAVEL as JR } from '@/data/expediente';
+
+const REGISTRO_MTE = `${JR.registro} · registrado em ${JR.registradoEm}`;
 
 export const metadata: Metadata = {
   title: 'Expediente | Portal O Novorizontino',
@@ -31,7 +33,7 @@ const EQUIPE: Membro[] = [
     nomeRegistro: 'Felipe Tadeu da Motta',
     cargo:        'Editor-Chefe, Jornalista & Desenvolvedor',
     registro:     REGISTRO_MTE,
-    bio:          'Responsável pela linha editorial, produção de conteúdo e desenvolvimento técnico da plataforma. Cobre o Grêmio Novorizontino desde 2026 com foco em jornalismo digital independente.',
+    bio:          'Responsável pela linha editorial, produção de conteúdo e desenvolvimento técnico da plataforma. Jornalista com registro profissional no Ministério do Trabalho e Emprego, cobre o FURIA Novorizontino (antigo Grêmio Novorizontino) com foco em jornalismo digital independente.',
     emoji:        '✍️',
     areas:        ['Jornalismo Esportivo', 'Desenvolvimento Web', 'Gestão Editorial'],
   },

@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
+import { JORNALISTA_RESPONSAVEL as JR } from '@/data/expediente';
 
 export default function Footer() {
   return (
@@ -49,7 +50,8 @@ export default function Footer() {
 
         <div className="md:text-right">
           <p className="text-yellow-500 font-black italic text-lg uppercase leading-none">Felipe Makarios</p>
-          <p className="text-zinc-500 text-[9px] font-bold uppercase tracking-widest mt-1">Founder & Lead Developer</p>
+          <p className="text-zinc-500 text-[9px] font-bold uppercase tracking-widest mt-1">Jornalista responsável · Founder</p>
+          <p className="text-zinc-500 text-[9px] font-bold uppercase tracking-widest mt-1">Registro Profissional MTE {JR.registro}</p>
           <p className="text-zinc-600 text-[8px] mt-4 uppercase tracking-tighter">© {new Date().getFullYear()} Portal O Novorizontino</p>
           <p className="text-zinc-700 text-[8px] uppercase tracking-tighter mt-1">Novo Horizonte, SP — Brasil</p>
         </div>

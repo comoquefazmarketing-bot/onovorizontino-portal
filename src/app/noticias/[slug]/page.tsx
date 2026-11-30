@@ -10,6 +10,7 @@ import MateriaFx from '@/components/portal/MateriaFx';
 import CapaResponsiva from '@/components/portal/CapaResponsiva';
 import CompartilharMateria from '@/components/portal/CompartilharMateria';
 import VideoYoutube from '@/components/portal/VideoYoutube';
+import { LINHA_JORNALISTA } from '@/data/expediente';
 import { htmlSeguro, jsonLdSeguro } from '@/lib/html-seguro';
 
 const SITE_NAME = 'Portal O Novorizontino';
@@ -332,6 +333,11 @@ export default async function NoticiaSlugPage({ params }: Props) {
             )}
           </div>
         )}
+
+        <p className={`${post.fonte_nome ? 'mt-3' : 'mt-10 pt-6 border-t border-white/5'} text-[11px] text-zinc-600 font-bold uppercase tracking-widest`}>
+          {LINHA_JORNALISTA} ·{' '}
+          <Link href="/expediente-portal-o-novorizontino" className="text-zinc-500 hover:text-[#F5C400]">Expediente</Link>
+        </p>
 
         <div className="mt-12">
           <Link

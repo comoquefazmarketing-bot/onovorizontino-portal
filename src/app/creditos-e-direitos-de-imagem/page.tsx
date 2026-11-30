@@ -18,7 +18,9 @@ const SECOES = [
     titulo: '1. Nosso compromisso',
     conteudo: `O Portal O Novorizontino é um veículo independente da torcida. Toda imagem que não é produção própria aparece com o crédito do autor ou da fonte, e é usada só para informar: nunca para vender produto nem para sugerir que o clube, a FURIA ou os atletas patrocinam o portal.
 
-Se você é dono de uma imagem ou marca publicada aqui e quer corrigir o crédito ou pedir a retirada, veja o item 6: atendemos rápido.`,
+Se você é dono de uma imagem ou marca publicada aqui e quer corrigir o crédito ou pedir a retirada, veja o item 6: atendemos rápido.
+
+Jornalista responsável: Felipe Makarios (Felipe Tadeu da Motta), Registro Profissional MTE 0100721/SP.`,
   },
   {
     titulo: '2. De onde vêm as imagens',
