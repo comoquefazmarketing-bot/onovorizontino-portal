@@ -18,6 +18,7 @@ import { iaDisponivel, provedorIa, perguntarJson } from './ia';
 import { whatsappDisponivel, enviarWhatsapp } from './whatsapp';
 import { responderPendentes, ROTULO_CATEGORIA, type Categoria } from './suporte';
 import { diaSP } from './progresso';
+import { alertasDosRelatos, saudeDoSite, limparRelatos } from './sentinela';
 
 const MIN = 60_000, H = 3_600_000;
 export type Nivel = 'critico' | 'atencao' | 'info';
@@ -186,6 +187,10 @@ export async function vigiar(agora = Date.now()): Promise<{ alertas: Alerta[]; c
   if (Number(sup?.travadas ?? 0) > 0) alertas.push({ chave: 'suporte-travado', nivel: 'atencao', texto: `${sup!.travadas} mensagem(ns) de torcedor sem resposta há mais de 30 min.`, acao: 'Responda no painel da Duda.' });
   if (Number(sup?.esc ?? 0) > 0) alertas.push({ chave: 'suporte-escalado', nivel: 'info', texto: `${sup!.esc} mensagem(ns) já respondida(s) automaticamente e marcada(s) para você conferir quando puder.` });
 
+  // Sentinela: páginas fora do ar, login, Supabase antigo e o que o celular dos torcedores relata
+  try { alertas.push(...(await saudeDoSite())); } catch { /* não derruba a vigia */ }
+  try { alertas.push(...(await alertasDosRelatos())); } catch { /* idem */ }
+
   return { alertas, correcoes };
 }
 
@@ -297,6 +302,7 @@ async function faxina() {
     await sql(`DELETE FROM tfc_suporte WHERE criado_em < now() - interval '12 months'`);
     await sql(`DELETE FROM tfc_alertas WHERE resolvido_em < now() - interval '90 days'`);
     await sql(`DELETE FROM tfc_avisos WHERE criado_em < now() - interval '180 days'`);
+    await limparRelatos();
   }
 }
 

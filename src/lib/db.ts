@@ -211,6 +211,11 @@ export function garantirSchema(): Promise<void> {
           comentario_id bigint NOT NULL REFERENCES tfc_comentarios(id) ON DELETE CASCADE,
           usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
           criado_em timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (comentario_id, usuario_id))` },
+      // ── Sentinela: o que o navegador do torcedor relata (layout vazando, erro de script, imagem quebrada) ──
+      { query: `CREATE TABLE IF NOT EXISTS tfc_sentinela (
+          chave text PRIMARY KEY, tipo text NOT NULL, pagina text NOT NULL, detalhe text NOT NULL,
+          largura integer, contagem integer NOT NULL DEFAULT 1,
+          primeiro_em timestamptz NOT NULL DEFAULT now(), ultimo_em timestamptz NOT NULL DEFAULT now())` },
       { query: `CREATE TABLE IF NOT EXISTS tfc_alertas (
           chave text PRIMARY KEY, nivel text NOT NULL, texto text NOT NULL, acao text,
           ocorrencias integer NOT NULL DEFAULT 1, criado_em timestamptz NOT NULL DEFAULT now(),

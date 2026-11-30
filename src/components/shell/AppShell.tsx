@@ -5,6 +5,7 @@
 import { usePathname } from 'next/navigation';
 import PortalHeader from '@/components/layout/PortalHeader';
 import BottomNav from './BottomNav';
+import Sentinela from './Sentinela';
 
 // Áreas internas que têm interface própria
 const SEM_SHELL = ['/admin', '/escritorio'];
@@ -19,6 +20,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <PortalHeader />
       <div className="shell-conteudo">{children}</div>
       <BottomNav />
+      <Sentinela />
     </>
   );
 }
