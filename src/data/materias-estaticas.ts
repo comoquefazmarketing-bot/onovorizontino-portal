@@ -158,7 +158,114 @@ const ALVARINO = `
 <p>O próximo destino do zagueiro ainda não foi divulgado. No Tigre FC, o jogo do portal, o elenco já foi atualizado: a vaga na zaga está aberta no <a href="/tigre-fc#time-dos-sonhos">Time dos Sonhos</a>, e a torcida pode pedir um substituto no <a href="/tigre-fc#mercado">Mercado da Torcida</a>.</p>
 `;
 
+const BALANCO_CONTRATOS = `
+<p class="m-credito">Arte: Tigre FC · Portal O Novorizontino</p>
+
+<p>Campeão da Série B e com estreia marcada na elite, o Tigre começou a montar o elenco de 2027. A torcida quer saber quem continua do grupo que fez história, e o Portal O Novorizontino reuniu tudo o que já está confirmado: <strong>quem fica, quem saiu e até quando vai cada contrato</strong>.</p>
+
+<div class="m-hud">
+  <div class="m-hud-top"><span>Elenco 2027 · janela aberta</span><span><b>11</b> de 35 garantidos</span></div>
+  <div class="m-barra"><i style="width: 31%"></i></div>
+  <div class="m-hud-leg"><span>Com contrato em 2027</span><span>A definir</span></div>
+</div>
+
+<div class="m-stats">
+  <div><b>11</b><span>com contrato em 2027</span></div>
+  <div><b>2</b><span>renovações anunciadas</span></div>
+  <div><b>24</b><span>situação a definir</span></div>
+  <div><b>1</b><span>saída do grupo campeão</span></div>
+</div>
+
+<h2>Quem já está garantido</h2>
+<p>Onze jogadores do elenco campeão têm vínculo para a próxima temporada. Os cards dourados vão além: Juninho, autor do gol do título, Diego Galo e Tavinho têm contrato até o fim de 2028. Os verdes acabaram de renovar.</p>
+
+<div class="m-cards">
+  <div class="m-card m-tier-lenda"><img src="/tigre-fc/atletas/juninho.webp" alt="Juninho"><span class="m-card-pos">VOL</span><span class="m-card-selo">Até 2028</span><b>Juninho</b><em>Gol do título</em></div>
+  <div class="m-card m-tier-lenda"><img src="/tigre-fc/atletas/diego-galo.webp" alt="Diego Galo"><span class="m-card-pos">MEI</span><span class="m-card-selo">Até 2028</span><b>Diego Galo</b><em>Meia</em></div>
+  <div class="m-card m-tier-lenda"><img src="/tigre-fc/atletas/tavinho.webp" alt="Tavinho"><span class="m-card-pos">MEI</span><span class="m-card-selo">Até 2028</span><b>Tavinho</b><em>Meia-atacante</em></div>
+  <div class="m-card m-tier-renovou"><img src="/tigre-fc/atletas/madson.webp" alt="Madson"><span class="m-card-pos">LAT</span><span class="m-card-selo">Renovou</span><b>Madson</b><em>Até dez/2027</em></div>
+  <div class="m-card m-tier-renovou"><img src="/tigre-fc/atletas/sander.webp" alt="Sander"><span class="m-card-pos">LAT</span><span class="m-card-selo">Renovou</span><b>Sander</b><em>Até dez/2027</em></div>
+  <div class="m-card"><img src="/tigre-fc/atletas/jordi.webp" alt="Jordi"><span class="m-card-pos">GOL</span><span class="m-card-selo">Até 2027</span><b>Jordi</b><em>Goleiro</em></div>
+  <div class="m-card"><img src="/tigre-fc/atletas/cesar-augusto.webp" alt="César"><span class="m-card-pos">GOL</span><span class="m-card-selo">Até 2027</span><b>César</b><em>Goleiro</em></div>
+  <div class="m-card"><img src="/tigre-fc/atletas/patrick.webp" alt="Patrick"><span class="m-card-pos">ZAG</span><span class="m-card-selo">Até 2027</span><b>Patrick</b><em>Zagueiro</em></div>
+  <div class="m-card"><img src="/tigre-fc/atletas/eduardo-brock.webp" alt="Eduardo Brock"><span class="m-card-pos">ZAG</span><span class="m-card-selo">Até 2027</span><b>Eduardo Brock</b><em>Zagueiro</em></div>
+  <div class="m-card"><img src="/tigre-fc/atletas/luis-oyama.webp" alt="Luís Oyama"><span class="m-card-pos">VOL</span><span class="m-card-selo">Até 2027</span><b>Luís Oyama</b><em>Volante</em></div>
+  <div class="m-card"><img src="/tigre-fc/atletas/helio-borges.webp" alt="Hélio Borges"><span class="m-card-pos">ATA</span><span class="m-card-selo">Até 2027</span><b>Hélio Borges</b><em>Atacante</em></div>
+</div>
+
+<h2>As movimentações de novembro</h2>
+<ol class="m-linha">
+  <li><time>23.11</time><div><b>Sander renova</b>O lateral-esquerdo de 36 anos, titular na reta final da Série B, foi o primeiro nome confirmado para Brasileirão, Paulistão e Copa do Brasil de 2027.</div></li>
+  <li><time>23.11</time><div><b>Madson fica</b>No mesmo dia, o clube anunciou a renovação do lateral-direito, peça importante na conquista da Série B.</div></li>
+  <li><time>NOV.26</time><div><b>Enderson segue</b>O técnico acertou a renovação até o fim de 2027 e comanda o Tigre na primeira Série A da história.</div></li>
+  <li><time>28.11</time><div><b>Iván se despede</b>Emprestado pelo Remo, o zagueiro argentino anunciou que não segue em 2027.</div></li>
+</ol>
+
+<h2>Quem ainda vai ser definido</h2>
+<p>A maior parte do grupo tem contrato até o fim de 2026. Nenhuma dispensa foi anunciada até aqui: a diretoria ainda vai decidir, caso a caso, quem renova. Os nomes em vermelho têm o prazo mais curto: pela base de contratos do portal, o vínculo vai só até novembro de 2026.</p>
+
+<p class="m-chips-titulo">Defesa</p>
+<div class="m-chips">
+  <span>João Scapin · GOL</span><span>Lucas Ribeiro · GOL</span><span>Paulo Henrique · GOL</span>
+  <span>Maykon Jesus · LAT</span><span>Jhilmar Lora · LAT</span><span>Arthur Barbosa · LAT</span>
+  <span>Carlinhos · ZAG</span><span>Gabriel Bahia · ZAG</span><span class="m-urgente">Renato Palm · ZAG</span>
+</div>
+<p class="m-chips-titulo">Meio-campo</p>
+<div class="m-chips">
+  <span>Léo Naldi · VOL</span><span>Miguel Contiero · VOL</span><span class="m-urgente">Marlon · VOL</span>
+  <span>Rômulo · MEI</span><span>Matheus Bianqui · MEI</span><span>Hector · MEI</span>
+</div>
+<p class="m-chips-titulo">Ataque</p>
+<div class="m-chips">
+  <span>Robson · ATA</span><span>Reidiney · ATA</span><span class="m-urgente">Carlão · ATA</span>
+  <span class="m-urgente">Ronald Barcellos · ATA</span><span>Vinícius Paiva · ATA</span><span>Diego Mathias · ATA</span>
+  <span>Jardiel · ATA</span><span class="m-urgente">Nicolas Careca · ATA</span><span>Titi Ortiz · ATA</span>
+</div>
+
+<h2>Os casos que dependem de outros clubes</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Rômulo</h3>
+    <p>O camisa 10, que entrou na seleção da Série B, pertence ao <b>Palmeiras</b>, que tem 70% dos direitos econômicos. O clube paulista busca uma definição para o futuro do meia e, por enquanto, não fala em novo empréstimo.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Matheus Bianqui</h3>
+    <p>Um dos jogadores mais regulares da campanha, o meia pertence ao <b>Coritiba</b> e está emprestado até o fim de 2026. Para ficar, depende de um novo acordo entre os clubes.</p>
+  </div>
+</div>
+
+<h2>Quem saiu</h2>
+<p>Do grupo campeão, só Iván Alvariño se despediu até agora. Durante a temporada, outros dois nomes deixaram o clube: o atacante <b>Dantas</b>, negociado com o Athletico-PR em julho, e o lateral <b>Mayk</b>, que foi para o Remo em março.</p>
+
+<div class="m-cards">
+  <div class="m-card m-tier-saiu"><img src="/img/materias/ivan-alvarino-despedida.webp" alt="Iván Alvariño" style="object-position: 74% 18%"><span class="m-card-pos">ZAG</span><span class="m-carimbo">SAIU</span><b>Iván Alvariño</b><em>Fim do empréstimo</em></div>
+</div>
+
+<blockquote class="m-citacao">Quem subiu o Tigre merece respeito. A gente atualiza cada renovação assim que o clube anunciar.</blockquote>
+
+<p>O elenco também está atualizado no Tigre FC, o jogo do portal: os cards mostram até quando vai o contrato de cada jogador e quem já renovou. Monte o seu time na <a href="/tigre-fc">pré-temporada</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>Informações reunidas até 29 de novembro de 2026, a partir dos anúncios do clube, da imprensa esportiva e da base de contratos do Portal O Novorizontino. O portal é independente e não tem vínculo com o clube nem com a FURIA.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-balanco-contratos-elenco-2027',
+    titulo: 'Quem fica, quem sai: o balanço dos contratos do Tigre para 2027',
+    slug: 'balanco-contratos-elenco-novorizontino-2027',
+    categoria: 'Mercado',
+    resumo_ia: 'Onze jogadores do elenco campeão já têm contrato para 2027, Sander e Madson renovaram e Iván Alvariño se despediu. Veja até quando vai cada vínculo e quem ainda vai ser definido.',
+    conteudo: BALANCO_CONTRATOS.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/balanco-contratos-elenco-2027.webp',
+    foco: '76% 40%',
+    criado_em: '2026-11-29T21:30:00-03:00',
+    fonte_nome: 'Grêmio Novorizontino, NSC Total, Esporte News Mundo, Tribuna de Jundiaí e Um Dois Esportes',
+    fonte_url: 'https://www.nsctotal.com.br/esportes/novorizontino-anuncia-primeiro-reforco-para-a-disputa-da-serie-a-de-2027',
+  },
   {
     id: 'estatica-ivan-alvarino-se-despede-do-novorizontino',
     titulo: 'Obrigado, Iván: Alvariño se despede do Novorizontino depois do ano do título',

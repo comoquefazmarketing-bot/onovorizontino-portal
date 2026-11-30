@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 
 import ComentariosNoticia from '@/components/comentarios/ComentariosNoticia';
 import LeituraXp from '@/components/tigre-fc/jogador/LeituraXp';
+import MateriaFx from '@/components/portal/MateriaFx';
 import { htmlSeguro, jsonLdSeguro } from '@/lib/html-seguro';
 
 const SITE_NAME = 'Portal O Novorizontino';
@@ -289,6 +290,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
             prose-img:rounded-xl"
           dangerouslySetInnerHTML={{ __html: htmlSeguro(post.conteudo) }}
         />
+        <MateriaFx />
         <LeituraXp slug={post.slug} />
 
         {post.fonte_nome && (

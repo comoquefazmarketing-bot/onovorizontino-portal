@@ -310,3 +310,72 @@ main section[id] { scroll-margin-top: var(--shell-top, 64px); }
    clip (e não hidden) para não quebrar elementos sticky. */
 html, body { overflow-x: clip; max-width: 100%; }
 @supports not (overflow: clip) { html, body { overflow-x: hidden; } }
+
+/* ── Matérias com efeitos de game (.m-fx é ligado pelo MateriaFx) ─────────── */
+.materia.m-fx > *, .materia.m-fx .m-cards > *, .materia.m-fx .m-stats > div, .materia.m-fx .m-linha > li, .materia.m-fx .m-chips > * {
+  opacity: 0; transform: translateY(26px) scale(.98);
+  transition: opacity .6s ease, transform .7s cubic-bezier(.2, 1.1, .3, 1);
+  transition-delay: calc(var(--m-i, 0) * 70ms);
+}
+.materia.m-fx .m-in { opacity: 1 !important; transform: none !important; }
+.materia.m-fx .m-cards > .m-in { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important; }
+.materia.m-fx > h2 { clip-path: inset(0 100% 0 0); transform: skewX(-8deg); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1), transform .7s ease, opacity .3s; }
+.materia.m-fx > h2.m-in { clip-path: inset(0 0 0 0); }
+.materia > h2 { position: relative; padding-bottom: 10px; }
+.materia > h2::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 64px; background: linear-gradient(90deg, #F5C400, transparent); }
+.materia.m-fx > h2::after { width: 0; transition: width .8s .35s ease; }
+.materia.m-fx > h2.m-in::after { width: 96px; }
+
+/* Barra de progresso do elenco */
+.materia .m-hud { margin: 30px 0; padding: 18px 20px; border-radius: 18px; border: 1px solid rgba(245,196,0,.3); background: linear-gradient(160deg, rgba(245,196,0,.10), rgba(0,0,0,.35)); }
+.materia .m-hud-top { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; color: #a1a1aa; }
+.materia .m-hud-top b { color: #F5C400; }
+.materia .m-barra { position: relative; margin: 12px 0 10px; height: 14px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+.materia .m-barra i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: linear-gradient(90deg, #b88f00, #F5C400 70%, #fff6c2); box-shadow: 0 0 18px rgba(245,196,0,.6); transform-origin: left; overflow: hidden; }
+.materia .m-barra i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); animation: m-brilho 2.4s ease-in-out infinite; }
+.materia.m-fx .m-hud .m-barra i { transform: scaleX(0); transition: transform 1.4s .3s cubic-bezier(.2, .9, .2, 1); }
+.materia.m-fx .m-hud.m-in .m-barra i { transform: scaleX(1); }
+.materia .m-hud-leg { display: flex; gap: 18px; font-size: 12px; font-weight: 700; color: #d4d4d8; }
+.materia .m-hud-leg span::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: #F5C400; }
+.materia .m-hud-leg span + span::before { background: rgba(255,255,255,.25); }
+@keyframes m-brilho { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
+
+/* Cards de jogador */
+.materia .m-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 26px 0; }
+.materia .m-card {
+  --tier: #c0c6d0; position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; isolation: isolate;
+  border: 2px solid var(--tier); background: linear-gradient(170deg, #26262b, #0b0b0d);
+  box-shadow: 0 14px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.6) inset;
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out, box-shadow .3s;
+  touch-action: pan-y;
+}
+.materia .m-card:hover { box-shadow: 0 20px 40px rgba(0,0,0,.6), 0 0 26px color-mix(in srgb, var(--tier) 45%, transparent); }
+.materia .m-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; margin: 0 !important; border-radius: 0 !important; z-index: -1; }
+.materia .m-card::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.92) 88%); }
+.materia .m-card::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at var(--gx, 30%) 0%, rgba(255,255,255,.28), transparent 55%); mix-blend-mode: overlay; }
+.materia .m-card > span, .materia .m-card > b, .materia .m-card > em { position: absolute; z-index: 1; }
+.materia .m-card-pos { top: 9px; left: 8px; padding: 2px 7px; border-radius: 6px; background: rgba(0,0,0,.78); font-size: 11px; font-weight: 900; font-style: italic; color: #fff; letter-spacing: .06em; }
+.materia .m-card-selo { top: 10px; right: 8px; padding: 3px 8px; border-radius: 99px; font-size: 9px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: #000; background: var(--tier); }
+.materia .m-card > b { left: 10px; right: 10px; bottom: 26px; color: #fff; font-size: 1.05rem; font-weight: 900; font-style: italic; text-transform: uppercase; line-height: 1.05; }
+.materia .m-card > em { left: 10px; right: 10px; bottom: 9px; font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--tier); }
+.materia .m-tier-lenda { --tier: #F5C400; }
+.materia .m-tier-lenda .m-card-selo { background: linear-gradient(90deg, #F5C400, #fff3a6, #F5C400); background-size: 200% 100%; animation: m-holo 3s linear infinite; }
+.materia .m-tier-renovou { --tier: #34d399; }
+.materia .m-tier-saiu { --tier: #71717a; }
+.materia .m-tier-saiu img { filter: grayscale(1) brightness(.55); }
+.materia .m-carimbo { top: 42%; left: 50%; z-index: 3 !important; transform: translate(-50%, -50%) rotate(-14deg); padding: 4px 14px; border: 3px solid #ef4444; border-radius: 8px; color: #ef4444; font-size: 1.4rem; font-weight: 900; letter-spacing: .12em; background: rgba(0,0,0,.35); }
+@keyframes m-holo { to { background-position: 200% 0; } }
+
+/* Chips de quem está a definir */
+.materia .m-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 26px; }
+.materia .m-chips > span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 10px; font-size: .85rem; font-weight: 800; color: #e4e4e7; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+.materia .m-chips > span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #a1a1aa; }
+.materia .m-chips > span.m-urgente { border-color: rgba(239,68,68,.6); color: #fff; animation: m-alerta 1.8s ease-in-out infinite; }
+.materia .m-chips > span.m-urgente::before { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+.materia .m-chips-titulo { margin: 22px 0 0 !important; font-size: 11px !important; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; color: #F5C400 !important; }
+@keyframes m-alerta { 50% { box-shadow: 0 0 0 4px rgba(239,68,68,.15); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .materia .m-barra i::after, .materia .m-tier-lenda .m-card-selo, .materia .m-chips > span.m-urgente { animation: none; }
+  .materia .m-card { transition: none; }
+}
