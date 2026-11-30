@@ -3,7 +3,29 @@ import { NextRequest, NextResponse } from 'next/server';
 import { dentroDoLimite } from '@/lib/seguranca';
 import { lerSessao } from '@/lib/tigre-fc/sessao';
 import { darXp } from '@/lib/tigre-fc/jogador';
+import { sql, garantirSchema } from '@/lib/db';
+import { ACOES, inicioDoDiaSP } from '@/lib/tigre-fc/progresso';
 import { ACOES_CLIENTE, diaSP, type Acao } from '@/lib/tigre-fc/progresso';
+
+const slugOk = (v: string | null | undefined) => /^[a-z0-9-]{3,140}$/.test(v ?? '');
+
+/** Situação da leitura de uma matéria: já contou? quantas hoje? */
+async function situacaoLeitura(uid: string, slug: string) {
+  await garantirSchema();
+  const [r] = await sql(
+    `SELECT count(*) FILTER (WHERE ref = $2) AS ja, count(*) FILTER (WHERE criado_em >= $3::timestamptz) AS hoje
+       FROM tfc_xp_eventos WHERE usuario_id = $1 AND acao = 'leitura'`, [uid, slug, inicioDoDiaSP(diaSP())]);
+  return { ja: Number(r?.ja ?? 0) > 0, hoje: Number(r?.hoje ?? 0), limite: ACOES.leitura.limiteDia ?? 5, xp: ACOES.leitura.xp };
+}
+
+export async function GET(req: NextRequest) {
+  const slug = req.nextUrl.searchParams.get('leitura');
+  if (!slugOk(slug)) return NextResponse.json({ ok: false }, { status: 400 });
+  const s = lerSessao(req);
+  if (!s) return NextResponse.json({ ok: true, logado: false, xp: ACOES.leitura.xp });
+  try { return NextResponse.json({ ok: true, logado: true, ...(await situacaoLeitura(s.uid, slug!)) }, { headers: { 'Cache-Control': 'private, no-store' } }); }
+  catch { return NextResponse.json({ ok: false, logado: true }, { status: 503 }); }
+}
 
 export const dynamic = 'force-dynamic';
 
@@ -18,11 +40,15 @@ export async function POST(req: NextRequest) {
 
   let ref = diaSP();
   if (acao === 'leitura') {
-    if (!/^[a-z0-9-]{3,140}$/.test(body.ref ?? '')) return NextResponse.json({ ok: false }, { status: 400 });
+    if (!slugOk(body.ref)) return NextResponse.json({ ok: false }, { status: 400 });
     ref = body.ref!;
   }
   try {
     const r = await darXp(s.uid, acao, ref);
+    if (!r.ganho && acao === 'leitura') {
+      const st = await situacaoLeitura(s.uid, ref).catch(() => null);
+      return NextResponse.json({ ok: true, ...r, motivo: st?.ja ? 'ja' : 'limite' });
+    }
     return NextResponse.json({ ok: true, ...r });
   } catch {
     return NextResponse.json({ ok: false, motivo: 'indisponivel' }, { status: 503 });
