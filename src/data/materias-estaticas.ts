@@ -314,25 +314,25 @@ const CARAVANA_KINGS_CUP = `
 const COLETIVA_AO_VIVO = `
 <p class="m-credito">Transmissão: TV FURIA Novorizontino</p>
 
-<p>Chegou o dia. A partir do <strong>meio-dia desta segunda-feira (30)</strong>, o clube faz a <strong>primeira coletiva de imprensa como FURIA Novorizontino</strong>, com transmissão ao vivo e com imagens no canal oficial do clube no YouTube. Dá para acompanhar tudo aqui no portal, no player acima.</p>
+<p>A <strong>primeira coletiva de imprensa como FURIA Novorizontino</strong> foi transmitida ao vivo nesta segunda-feira (30), da sede da Federação Paulista, pelo canal oficial do clube no YouTube. A íntegra está no player acima. Veja a <a href="/noticias/repercussao-coletiva-furia-novorizontino">repercussão na mídia e nas redes</a>.</p>
 
 <div class="m-stats">
-  <div><b>12</b><span>horas: começa a coletiva</span></div>
-  <div><b>1</b><span>primeira coletiva com o novo nome</span></div>
+  <div><b>1ª</b><span>coletiva com o novo nome</span></div>
+  <div><b>2027</b><span>contrato de Enderson renovado</span></div>
   <div><b>41</b><span>dias até a estreia no Paulistão</span></div>
 </div>
 
-<h2>Por que essa coletiva importa</h2>
-<p>A parceria com a FURIA foi anunciada em novembro e muda até o nome do clube a partir de 2027. Esta é a primeira vez que o FURIA Novorizontino fala com a imprensa com a nova identidade, a pouco mais de um mês da estreia no Paulistão, contra o Corinthians, no dia 10 de janeiro, e da primeira Série A da história do clube.</p>
+<h2>Por que essa coletiva importou</h2>
+<p>A parceria com a FURIA foi anunciada em novembro e muda até o nome do clube a partir de 2027. Foi a primeira vez que o FURIA Novorizontino falou com a imprensa com a nova identidade, a pouco mais de um mês da estreia no Paulistão, contra o Corinthians, no dia 10 de janeiro, e da primeira Série A da história do clube.</p>
 
-<h2>O que a torcida quer ouvir</h2>
+<h2>O que a torcida queria ouvir</h2>
 <ul>
   <li><b>O projeto da parceria:</b> o que muda no dia a dia do clube com a FURIA.</li>
   <li><b>O elenco de 2027:</b> renovações, saídas e os primeiros reforços para a Série A.</li>
   <li><b>A torcida:</b> como fica a relação com o Jorjão e com a comunidade da FURIA.</li>
 </ul>
 
-<p>O portal acompanha a coletiva e publica os principais pontos logo depois. Enquanto isso, veja o <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço dos contratos para 2027</a> e como foi o <a href="/noticias/novorizontino-anuncia-parceria-furia-novo-nome-2027">anúncio da parceria</a>.</p>
+<p>Veja também o <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço dos contratos para 2027</a> e como foi o <a href="/noticias/novorizontino-anuncia-parceria-furia-novo-nome-2027">anúncio da parceria</a>.</p>
 
 <div class="m-painel m-painel-nota">
   <h3>Sobre esta matéria</h3>
@@ -340,20 +340,86 @@ const COLETIVA_AO_VIVO = `
 </div>
 `;
 
+const REPERCUSSAO_COLETIVA = `
+<p class="m-credito">Fontes: TV FURIA Novorizontino, Terra, ESPN, CBN Ribeirão, Brazil Journal, Sport Insider, Beira do Campo e perfis públicos no X</p>
+
+<p>A primeira coletiva do <strong>FURIA Novorizontino</strong>, na sede da Federação Paulista, terminou com uma notícia de campo: <strong>Enderson Moreira fica</strong>. Quatro dias depois do anúncio da parceria, o termômetro segue alto. A imprensa nacional quer entender o negócio, as redes respondem com números grandes e a conversa se divide entre empolgação e desconfiança.</p>
+
+<div class="m-stats">
+  <div><b>~900 mil</b><span>visualizações do vídeo do anúncio da FURIA no X</span></div>
+  <div><b>+20 mil</b><span>novos seguidores do clube desde a parceria</span></div>
+  <div><b>2027</b><span>até quando vai o contrato de Enderson</span></div>
+  <div><b>41</b><span>dias até a estreia contra o Corinthians</span></div>
+</div>
+
+<h2>O recado da coletiva: Enderson fica</h2>
+<p>Por videoconferência, o técnico confirmou que assinou até o fim de 2027. Ele disse que se sente mais motivado porque o alcance do clube vai ser maior com a parceria, lembrou o título da Série B e a final do Paulistão e garantiu que o grupo está pronto para enfrentar os grandes na Série A.</p>
+
+<blockquote class="m-citacao">Juntos vamos alcançar níveis maiores.</blockquote>
+<p>A frase do treinador foi registrada pelo Terra. Os outros pontos da coletiva ainda estão sendo repercutidos, e o portal atualiza esta matéria conforme as informações forem confirmadas.</p>
+
+<h2>O termômetro da imprensa</h2>
+<ol class="m-linha">
+  <li><time>Negócio</time><div><b>Opção de compra</b>Brazil Journal e Sport Insider mostraram que o contrato dá à FURIA uma opção de compra da SAF, hoje da família de Biasi, com intermediação do Itaú BBA. André Akkari, CEO da holding dona da FURIA, disse que o grupo quer virar sócio de verdade.</div></li>
+  <li><time>Neymar</time><div><b>Embaixador, não dono</b>O nome do atacante puxou as manchetes, mas, segundo o ge, ele não faz parte do quadro societário da FURIA nem da administração. O vínculo dele é com o time da Kings League.</div></li>
+  <li><time>Bastidor</time><div><b>O Botafogo-SP disse não</b>A ESPN e a CBN Ribeirão revelaram que a FURIA procurou o Botafogo de Ribeirão Preto em 2025. O clube recusou porque não aceitava mudar nome e uniforme.</div></li>
+  <li><time>Estádio</time><div><b>Pacaembu no radar</b>Jogos pontuais na capital estão em estudo, com o Jorjão como casa. Até agora, não há partida confirmada no Pacaembu.</div></li>
+</ol>
+
+<h2>O termômetro das redes</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que esquentou</h3>
+    <p>O vídeo do anúncio no perfil da FURIA passou de 880 mil visualizações no X. Segundo o perfil DataFut, o clube ganhou mais de 20 mil seguidores desde o início da parceria. A ideia de jogos no Pacaembu animou parte da comunidade da FURIA, que já fala em lotar o estádio e pede uma camisa especial.</p>
+  </div>
+  <div class="m-painel">
+    <h3>O que dividiu</h3>
+    <p>A troca de nome virou alvo de zoeira, principalmente de torcedores de outros clubes, com piadas de rebaixamento e críticas à mudança de identidade. Também apareceram defensores lembrando que o Tigre chega à Série A por mérito de campo.</p>
+  </div>
+</div>
+
+<h2>A leitura do portal</h2>
+<div class="m-chips">
+  <span>Imprensa nacional: quente</span><span>Redes: quentes, com muita zoeira</span><span class="m-urgente">Ainda sem resposta: escudo, uniforme e valores</span>
+</div>
+<p>A temperatura é de <strong>curiosidade alta e confiança em construção</strong>. Fora de Novo Horizonte, o assunto é o negócio e o nome de Neymar. Para quem é do Tigre, a coletiva trouxe o que mais importa agora: a comissão técnica do acesso está mantida para a Série A. O desafio da FURIA, apontado até por analistas do mercado, é transformar seguidor de rede social em torcedor de arquibancada. Escudo, uniforme e valores do contrato seguem sem confirmação pública até a publicação desta matéria.</p>
+
+<p>Perdeu a coletiva? <a href="/noticias/coletiva-furia-novorizontino-ao-vivo">Assista à íntegra aqui no portal</a>. Leia também como foi o <a href="/noticias/novorizontino-anuncia-parceria-furia-novo-nome-2027">anúncio da parceria</a> e o <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço dos contratos para 2027</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>Análise do Portal O Novorizontino com base na coletiva transmitida pela TV FURIA Novorizontino e em reportagens de Terra, ESPN, CBN Ribeirão, Brazil Journal, Sport Insider e Beira do Campo, publicadas até as 15h de 30 de novembro de 2026. Os números das redes são os exibidos publicamente no X. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
   {
+    id: 'estatica-repercussao-coletiva-furia-novorizontino',
+    titulo: 'Termômetro: Enderson fica, e a parceria com a FURIA segue quente na mídia e nas redes',
+    slug: 'repercussao-coletiva-furia-novorizontino',
+    categoria: 'Análise',
+    resumo_ia: 'A primeira coletiva do FURIA Novorizontino confirmou Enderson Moreira até o fim de 2027. Veja como a imprensa e as redes reagiram à parceria e o que ainda falta saber.',
+    conteudo: REPERCUSSAO_COLETIVA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/novorizontino-furia-parceria.webp',
+    credito_capa: 'Escudos: FURIA Novorizontino e FURIA · marcas de seus titulares',
+    criado_em: '2026-11-30T15:30:00-03:00',
+    fonte_nome: 'Terra',
+    fonte_url: 'https://www.terra.com.br/esportes/futebol/brasileiro-serie-a/com-contrato-renovado-para-2027-enderson-moreira-comemora-nova-parceira-da-furia-com-novorizontino-juntos-vamos-alcancar-niveis-maiores,a4fcce72def1a32aa38e66349fa0bdaf64br5f5d.html',
+  },
+  {
     id: 'estatica-coletiva-furia-novorizontino-ao-vivo',
-    titulo: 'Ao vivo: a primeira coletiva do FURIA Novorizontino',
+    titulo: 'Assista: a primeira coletiva do FURIA Novorizontino',
     slug: 'coletiva-furia-novorizontino-ao-vivo',
-    categoria: 'Ao vivo',
-    resumo_ia: 'A partir das 12h, o clube faz a primeira coletiva de imprensa com o novo nome. Acompanhe a transmissão oficial aqui no portal.',
+    categoria: 'Coletiva',
+    resumo_ia: 'A íntegra da primeira coletiva de imprensa com o novo nome, na sede da Federação Paulista, pela transmissão oficial do clube.',
     conteudo: COLETIVA_AO_VIVO.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/novorizontino-furia-parceria.webp',
     credito_capa: 'Escudos: FURIA Novorizontino e FURIA · marcas de seus titulares',
     criado_em: '2026-11-30T11:30:00-03:00',
     video_youtube: 'mMcECzxdMJA',
-    video_ao_vivo: true,
+    video_ao_vivo: false,
     fonte_nome: 'TV FURIA Novorizontino (YouTube)',
     fonte_url: 'https://www.youtube.com/watch?v=mMcECzxdMJA',
   },
