@@ -245,6 +245,9 @@ html { scroll-padding-top: calc(var(--shell-top) + 12px); }
 /* ── Matérias: blocos visuais (.m-*) usados no HTML das postagens ───────── */
 .materia .m-credito { font-size: 11px; color: #71717a; text-transform: uppercase; letter-spacing: .12em; margin: -8px 0 28px; }
 .materia .m-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 32px 0; }
+/* 4 números: 2×2 no celular (evita 3 + 1 sozinho), 4 em linha no computador */
+.materia .m-stats:has(> div:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .materia .m-stats:has(> div:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .materia .m-stats > div {
   position: relative; overflow: hidden; border: 1px solid rgba(245,196,0,.25); border-radius: 16px; padding: 18px 14px;
   background: linear-gradient(160deg, rgba(245,196,0,.10), rgba(255,255,255,.02)); backdrop-filter: blur(8px);
@@ -319,8 +322,11 @@ html, body { overflow-x: clip; max-width: 100%; }
 }
 .materia.m-fx .m-in { opacity: 1 !important; transform: none !important; }
 .materia.m-fx .m-cards > .m-in { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important; }
-.materia.m-fx > h2 { clip-path: inset(0 100% 0 0); transform: skewX(-8deg); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1), transform .7s ease, opacity .3s; }
-.materia.m-fx > h2.m-in { clip-path: inset(0 0 0 0); }
+/* O corte só anima depois que o título entra na tela: começar com clip-path fechado faz o IntersectionObserver
+   achar que o título não está visível, e ele nunca aparece. */
+.materia.m-fx > h2 { transform: skewX(-8deg); transition: transform .7s ease, opacity .3s; }
+.materia.m-fx > h2.m-in { animation: m-corte .7s cubic-bezier(.7, 0, .2, 1) both; }
+@keyframes m-corte { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .materia > h2 { position: relative; padding-bottom: 10px; }
 .materia > h2::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 64px; background: linear-gradient(90deg, #F5C400, transparent); }
 .materia.m-fx > h2::after { width: 0; transition: width .8s .35s ease; }

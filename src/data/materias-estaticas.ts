@@ -253,7 +253,87 @@ const BALANCO_CONTRATOS = `
 </div>
 `;
 
+const CARAVANA_KINGS_CUP = `
+<p class="m-credito">Arte: divulgação da caravana · Capítulo 1 da parceria</p>
+
+<p>Hoje a parceria entre o Novorizontino e a FURIA sai do papel e vai para a arquibancada. Pela primeira vez, a torcida de Novo Horizonte pega a estrada para empurrar a <strong>FURIA FC</strong> na <strong>Kings Cup</strong>, na Trident Arena. É o primeiro encontro das duas torcidas, que a partir de 2027 vestem a mesma camisa: o <strong>FURIA Novorizontino</strong>.</p>
+
+<div class="m-stats">
+  <div><b>1</b><span>primeira caravana da parceria</span></div>
+  <div><b>6</b><span>horas de estrada até a Trident</span></div>
+  <div><b>2</b><span>jogos possíveis no mesmo dia</span></div>
+  <div><b>1</b><span>taça para defender</span></div>
+</div>
+
+<h2>O que está em jogo</h2>
+<p>A FURIA FC chega como <strong>atual campeã da Kings Cup</strong>: levantou a taça em 2025 depois de empatar com a G3X e vencer nos shootouts. Agora joga pelo bi, e a torcida de Novo Horizonte vai estar lá para ver de perto.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>18h · Semifinal</h3>
+    <p><b>Podpah Funkbol × FURIA FC</b><br>O primeiro jogo da noite. Ganhou, está na final.</p>
+  </div>
+  <div class="m-painel">
+    <h3>21h · Final</h3>
+    <p>Se a FURIA passar, encara quem vencer <b>Dendele × LOUD</b>, a outra semifinal, com a taça em disputa.</p>
+  </div>
+</div>
+
+<h2>O dia da caravana, hora a hora</h2>
+<ol class="m-linha">
+  <li><time>07H00</time><div><b>Concentração no Jorjão</b>O ponto de encontro é o Estádio Jorge Ismael de Biasi, em Novo Horizonte. Chegue cedo para a conferência de embarque.</div></li>
+  <li><time>08H00</time><div><b>O ônibus sai</b>A procura foi tanta que a organização conseguiu um ônibus maior e abriu uma cota extra de vagas.</div></li>
+  <li><time>14H00</time><div><b>Chegada à Trident Arena</b>Previsão de chegada no início da tarde, com tempo de sobra para a festa antes da bola rolar.</div></li>
+  <li><time>18H00</time><div><b>Semifinal</b>Podpah Funkbol × FURIA FC, com a torcida do Tigre na arquibancada.</div></li>
+  <li><time>21H00</time><div><b>Final, se a FURIA passar</b>A decisão da Kings Cup, valendo o bi.</div></li>
+  <li><time>22H30</time><div><b>Volta para casa</b>Saída da Trident entre 22h30 e 23h, com desembarque no Jorjão.</div></li>
+</ol>
+
+<h2>Como vai ser a festa</h2>
+<p>Vai ter <strong>churrasco, fogos e batuque</strong>. A Dezorganizada leva a bateria, e quem tiver instrumento pode entrar na roda. O pedido da organização é lotar a Trident de preto e amarelo: quem tem a camisa do Novorizontino vai com ela; quem não tem, vai de preto ou amarelo, as cores que agora as duas torcidas dividem.</p>
+
+<blockquote class="m-citacao">Bora lotar a Trident de preto e furioso!</blockquote>
+
+<h2>Checklist de quem vai</h2>
+<div class="m-chips">
+  <span class="m-urgente">Documento com foto (obrigatório)</span>
+  <span>Camisa do Novorizontino</span>
+  <span>Ou roupa preta ou amarela</span>
+  <span>Instrumento, se tiver</span>
+  <span>Chegar às 7h no Jorjão</span>
+</div>
+
+<div class="m-painel m-painel-nota">
+  <h3>Não perca o ônibus</h3>
+  <p>O documento de identidade com foto é <b>obrigatório para todos</b>, e os horários de embarque e desembarque precisam ser respeitados. Quem se inscreveu confere o nome na lista final enviada pela organização no grupo da caravana.</p>
+</div>
+
+<h2>Por que hoje é diferente</h2>
+<p>A parceria foi anunciada em novembro e muda até o nome do clube a partir de 2027. Mas parceria de verdade se constrói na arquibancada. A torcida do Tigre, acostumada a lotar o Jorjão, agora leva o mesmo grito para outro palco, ao lado da comunidade da FURIA. É o primeiro capítulo de uma história que o Portal O Novorizontino vai contar de perto.</p>
+
+<p>O portal acompanha a caravana e volta com o resultado e as imagens da torcida depois dos jogos. Leia também como foi o <a href="/noticias/novorizontino-anuncia-parceria-furia-novo-nome-2027">anúncio da parceria com a FURIA</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>Informações da organização da caravana e da tabela da Kings Cup, atualizadas em 30 de novembro de 2026. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-caravana-kings-cup-furia',
+    titulo: 'Capítulo 1: a torcida do Tigre pega a estrada para empurrar a FURIA na Kings Cup',
+    slug: 'caravana-novo-horizonte-kings-cup-furia',
+    categoria: 'Torcida',
+    resumo_ia: 'Hoje a primeira caravana da parceria sai do Jorjão rumo à Trident Arena. A FURIA FC, atual campeã, pega o Podpah Funkbol às 18h e pode decidir o bi às 21h. Veja os horários, a festa e o checklist.',
+    conteudo: CARAVANA_KINGS_CUP.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/caravana-kings-cup-furia-novorizontino.webp',
+    foco: '50% 22%',
+    criado_em: '2026-11-30T08:00:00-03:00',
+    fonte_nome: 'Organização da caravana e Kings League Brazil',
+    fonte_url: 'https://kingsleague.pro/',
+  },
   {
     id: 'estatica-balanco-contratos-elenco-2027',
     titulo: 'Quem fica, quem sai: o balanço dos contratos do Tigre para 2027',
