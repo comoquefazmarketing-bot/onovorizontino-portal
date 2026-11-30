@@ -69,7 +69,9 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
       data-ativo={ativo && !paraImagem ? 'true' : 'false'}
       style={{
         width: d.w, height: d.h, borderRadius: d.r, padding: rar === 'vazio' ? 1 : 2, flexShrink: 0, position: 'relative',
-        background: R.borda, cursor: onClick ? 'pointer' : 'default', touchAction: 'none',
+        background: R.borda, cursor: onClick ? 'pointer' : 'default',
+        // Só o mini-card do campo bloqueia o gesto (é arrastado); nos outros o dedo rola a fileira normalmente
+        touchAction: mini ? 'none' : 'manipulation',
         // Na imagem de compartilhar o iPhone desenha box-shadow como retângulo: quem usa paraImagem põe o brilho por fora.
         boxShadow: paraImagem ? undefined : ativo
           ? `0 0 0 1px rgba(255,255,255,.25), 0 0 ${mini ? 14 : 26}px ${R.brilho}, 0 ${mini ? 6 : 14}px ${mini ? 14 : 30}px rgba(0,0,0,.6)`

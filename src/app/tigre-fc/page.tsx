@@ -123,7 +123,7 @@ export default function TigreFC2027Page() {
                     <h3 className="text-xl font-black uppercase italic">{setor.titulo}</h3>
                     <span className="text-xs font-bold text-zinc-500">{atletas.length} atletas</span>
                   </div>
-                  <div className="no-scrollbar -mx-6 flex gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+                  <div data-livre className="no-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto overscroll-x-contain px-6 pb-2 [-webkit-overflow-scrolling:touch] sm:mx-0 sm:snap-none sm:flex-wrap sm:overflow-visible sm:px-0 [&>*]:snap-start">
                     {atletas.map((a) => <CardFifa key={a.id} atleta={a} />)}
                   </div>
                 </div>
@@ -134,7 +134,7 @@ export default function TigreFC2027Page() {
                 <h3 className="text-xl font-black uppercase italic">Reforços 2027</h3>
                 <span className="text-xs font-bold text-zinc-500">a anunciar</span>
               </div>
-              <div className="no-scrollbar -mx-6 flex gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+              <div data-livre className="no-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto overscroll-x-contain px-6 pb-2 [-webkit-overflow-scrolling:touch] sm:mx-0 sm:snap-none sm:flex-wrap sm:overflow-visible sm:px-0 [&>*]:snap-start">
                 {Array.from({ length: VAGAS_ABERTAS }).map((_, i) => <CardFifa key={`vaga-${i}`} />)}
               </div>
             </div>
