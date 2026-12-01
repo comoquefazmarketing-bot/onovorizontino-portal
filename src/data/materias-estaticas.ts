@@ -449,7 +449,64 @@ const MERCADO_CARLAO_CARECA = `
 </div>
 `;
 
+const CHECAGEM_PATRICK_REINALDO_BOLASIE = `
+<p class="m-credito">Checagem: Portal O Novorizontino · Fontes consultadas: ge, Terra, oGol, TMC, Mix Vale e perfis públicos no X</p>
+
+<p>Desde o dia 27 de novembro, circula nas redes que o FURIA Novorizontino já fechou com <strong>Patrick de Paula</strong>, <strong>Reinaldo</strong> e <strong>Yannick Bolasie</strong> para 2027. O portal checou a origem da informação e a situação de cada jogador. <strong>Até agora, nenhuma das três contratações foi confirmada</strong>, e a notícia nasceu num único perfil de torcida.</p>
+
+<div class="m-chips">
+  <span class="m-urgente">Patrick de Paula · não confirmado</span><span class="m-urgente">Reinaldo · não confirmado</span><span class="m-urgente">Bolasie · não confirmado</span>
+</div>
+
+<h2>De onde veio</h2>
+<ol class="m-linha">
+  <li><time>27/11</time><div><b>O post de origem</b>O perfil Central Novorizontino, no X, publica como "informação exclusiva" que o clube fechou com os três. O perfil se apresenta como página de notícias, entretenimento e zoeiras da torcida, e indica que a página oficial do clube é outra.</div></li>
+  <li><time>28/11</time><div><b>As réplicas</b>O site TMC reproduz a lista, mas atribui a informação à Central Novorizontino, sem apuração própria. Outros sites e perfis copiam o texto, alguns com o mesmo erro de digitação do post original.</div></li>
+  <li><time>01/12</time><div><b>Ainda sem anúncio</b>O clube não anunciou nenhum dos três. A primeira coletiva do FURIA Novorizontino, em 30 de novembro, não tratou de reforços, e nenhum grande veículo publicou apuração própria confirmando os acertos.</div></li>
+</ol>
+
+<h2>O que se sabe de cada nome</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Patrick de Paula</h3>
+    <p>O volante de 27 anos, ex-Palmeiras e Botafogo, assinou com o Sport em agosto com contrato até o fim da temporada. Em 26 de novembro, um dia antes do boato, disse ao ge que tem vontade de renovar e ficar no Sport em 2027, e que deixa a negociação com a diretoria.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Reinaldo</h3>
+    <p>O lateral-esquerdo de 36 anos é um dos símbolos do Mirassol, com contrato até o fim de 2026. Não há declaração dele nem do Mirassol sobre uma saída para o Novorizontino.</p>
+  </div>
+</div>
+<div class="m-painel">
+  <h3>Yannick Bolasie</h3>
+  <p>O atacante congolês de 37 anos rescindiu com a Chapecoense e está livre no mercado, segundo o Terra, ainda sem destino definido para 2027. O nome dele já tinha sido ligado ao Novorizontino em 2024, quando deixou o Criciúma, mas a negociação não foi adiante.</p>
+</div>
+
+<h2>O veredito</h2>
+<p><strong>Não confirmado.</strong> A informação vem de uma única fonte não oficial e foi replicada sem checagem. Ela não é impossível: os três terminam contrato e poderiam chegar sem custo. Mas, até a publicação desta matéria, não há anúncio do clube, nem confirmação dos jogadores ou dos clubes atuais, nem apuração de veículo que tenha ouvido as partes.</p>
+<p>Notícias confirmadas do mercado do Tigre: <a href="/noticias/mercado-carlao-nicolas-careca-ceara">Carlão e Nicolas Careca encaminhados com o Ceará</a> e o <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço dos contratos para 2027</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta checagem</h3>
+  <p>Checagem feita até as 18h30 de 1º de dezembro de 2026. Se o clube anunciar algum dos três, o portal atualiza esta matéria e publica a notícia na hora.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-checagem-patrick-reinaldo-bolasie',
+    titulo: 'Checagem: Patrick de Paula, Reinaldo e Bolasie no Tigre? Ainda não há confirmação',
+    slug: 'checagem-patrick-de-paula-reinaldo-bolasie-novorizontino',
+    categoria: 'Checagem',
+    resumo_ia: 'A lista de reforços que viralizou nas redes nasceu num perfil de torcida e não tem confirmação do clube. Veja de onde veio o boato e a situação de cada jogador.',
+    conteudo: CHECAGEM_PATRICK_REINALDO_BOLASIE.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/checagem-patrick-reinaldo-bolasie.webp',
+    capa_mobile: '/img/materias/checagem-patrick-reinaldo-bolasie-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-01T18:45:00-03:00',
+    fonte_nome: 'ge, via Mix Vale',
+    fonte_url: 'https://www.mixvale.com.br/2026/11/26/patrick-de-paula-manifesta-desejo-de-permanecer-no-sport-em-2027-e-deixa-decisao-com-a-diretoria',
+  },
   {
     id: 'estatica-mercado-carlao-nicolas-careca-ceara',
     titulo: 'Mercado: Carlão e Nicolas Careca, campeões pelo Tigre, encaminham ida para o Ceará',
