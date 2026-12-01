@@ -2,28 +2,19 @@
 // GA4 com consentimento (LGPD): o script só carrega depois que o leitor aceita os cookies de medição.
 import Script from 'next/script';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { GA_ID, CHAVE_CONSENTIMENTO } from '@/lib/analytics';
-
-type Gtag = (...args: unknown[]) => void;
 
 function lerEscolha(): 'sim' | 'nao' | null {
   try { const v = localStorage.getItem(CHAVE_CONSENTIMENTO); return v === 'sim' || v === 'nao' ? v : null; } catch { return null; }
 }
 
 export default function GoogleAnalytics() {
-  const pathname = usePathname();
   const [escolha, setEscolha] = useState<'sim' | 'nao' | null | 'carregando'>('carregando');
 
   useEffect(() => { setEscolha(lerEscolha()); }, []);
 
-  // page_view a cada troca de página (App Router não recarrega a página)
-  useEffect(() => {
-    if (escolha !== 'sim' || !GA_ID) return;
-    const gtag = (window as unknown as { gtag?: Gtag }).gtag;
-    if (typeof gtag === 'function') gtag('event', 'page_view', { page_path: pathname, page_location: window.location.href, page_title: document.title });
-  }, [pathname, escolha]);
+  // As trocas de página (App Router) são contadas pela medição otimizada do GA4 (histórico do navegador).
 
   if (!GA_ID) return null;
 
@@ -42,8 +33,7 @@ export default function GoogleAnalytics() {
             function gtag(){dataLayer.push(arguments);}
             window.gtag = gtag;
             gtag('js', new Date());
-            gtag('config', '${GA_ID}', { send_page_view: false, anonymize_ip: true });
-            gtag('event', 'page_view', { page_path: location.pathname, page_location: location.href, page_title: document.title });
+            gtag('config', '${GA_ID}');
           `}</Script>
         </>
       )}

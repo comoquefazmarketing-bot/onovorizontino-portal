@@ -1,6 +1,6 @@
 // Google Analytics 4 do portal. O ID de medição (G-XXXXXXXXXX) não é segredo: fica no HTML de qualquer site.
 // Defina NEXT_PUBLIC_GA_ID na Vercel ou preencha GA_ID_PADRAO. Vazio = Analytics desligado.
-const GA_ID_PADRAO = '';
+const GA_ID_PADRAO = 'G-YC3V6DB85J'; // propriedade "O Novorizontino" (Google tag GTM-PKR477RB)
 export const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || GA_ID_PADRAO).trim();
 export const CHAVE_CONSENTIMENTO = 'on_cookies_medicao'; // 'sim' | 'nao'
 
