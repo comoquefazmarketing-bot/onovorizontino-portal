@@ -32,8 +32,8 @@ export const TECNICO_2027 = {
 
 const F = '/tigre-fc/atletas';
 
-// Elenco conforme a página oficial do clube (gremionovorizontino.com.br/elenco, 28/11/2026), 36 atletas (34 após as saídas de Iván e Renato Palm).
-// Iván Alvariño anunciou a saída em 28/11/2026 e Renato Palm, a aposentadoria em 25/11/2026. Sem quem já saiu
+// Elenco conforme a página oficial do clube (gremionovorizontino.com.br/elenco, 28/11/2026), 36 atletas (33 após as saídas de Iván, Renato Palm e Marlon).
+// Marlon se despediu em 01/12/2026, Iván Alvariño anunciou a saída em 28/11/2026 e Renato Palm, a aposentadoria em 25/11/2026. Sem quem já saiu
 // (Dantas → Athletico-PR em jul/26; Mayk → Remo em mar/26). Contratos conforme base do portal (abr/26)
 // e anúncios de renovação de nov/26. Atualize o status à medida que o clube anunciar renovações e saídas.
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
@@ -62,7 +62,6 @@ export const ELENCO_2027: Atleta2027[] = [
   a('juninho', 'Juninho', 'VOL', 50, 'contrato', '2028-12', { detalhe: 'Volante · gol do título' }),
   a('leo-naldi', 'Léo Naldi', 'VOL', 18, 'definir', '2026-12'),
   a('miguel-contiero', 'Miguel Contiero', 'VOL', undefined, 'definir', '2026-12'),
-  a('marlon', 'Marlon', 'VOL', 28, 'definir', '2026-11'),
   // Meias
   a('diego-galo', 'Diego Galo', 'MEI', 19, 'contrato', '2028-12'),
   a('tavinho', 'Tavinho', 'MEI', 15, 'contrato', '2028-12', { detalhe: 'Meia-atacante' }),

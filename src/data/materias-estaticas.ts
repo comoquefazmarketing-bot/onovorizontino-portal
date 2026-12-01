@@ -491,7 +491,56 @@ const CHECAGEM_PATRICK_REINALDO_BOLASIE = `
 </div>
 `;
 
+const MARLON_DESPEDIDA = `
+<p class="m-credito">Fontes: Esperança FM (Novo Horizonte), oGol e Futebol Interior · Arte: Portal O Novorizontino</p>
+
+<p>Fim de ciclo para um dos jogadores mais identificados com o Tigre. <strong>Marlon Prezotti</strong> se despediu do FURIA Novorizontino depois de quatro temporadas, segundo a Esperança FM, de Novo Horizonte. O contrato do meio-campista, de 36 anos, terminou em novembro, e ele não segue para 2027.</p>
+
+<div class="m-stats">
+  <div><b>4</b><span>temporadas com a camisa do Tigre</span></div>
+  <div><b>137</b><span>jogos pelo Novorizontino, segundo o oGol</span></div>
+  <div><b>8</b><span>gols marcados pelo clube</span></div>
+  <div><b>36</b><span>anos, com estreia profissional em 2009</span></div>
+</div>
+
+<h2>A trajetória no Tigre</h2>
+<ol class="m-linha">
+  <li><time>Dez/2022</time><div><b>A chegada</b>Depois de passagens por Fortaleza, Ceará e Juventude, Marlon chega a Novo Horizonte para a temporada de 2023.</div></li>
+  <li><time>2023</time><div><b>De volta à elite paulista</b>Faz 48 jogos na temporada e participa do acesso que levou o Tigre de volta à primeira divisão do Paulistão.</div></li>
+  <li><time>2024</time><div><b>Noite no Morumbis</b>Está na campanha da classificação histórica diante do São Paulo, no Morumbis, e completa 49 jogos no ano.</div></li>
+  <li><time>Jul/2025</time><div><b>A lesão</b>Rompe o ligamento cruzado do joelho num jogo contra o CRB e fica fora até o fim da temporada. Mesmo assim, o clube renova o contrato dele para 2026.</div></li>
+  <li><time>2026</time><div><b>Campeão da Série B</b>De volta aos gramados, faz parte do grupo que conquista o título inédito da Série B e o primeiro acesso do clube à Série A.</div></li>
+</ol>
+
+<h2>Liderança além dos números</h2>
+<p>Mais do que os jogos e os gols, Marlon deixa a marca de liderança dentro do elenco e de identificação com Novo Horizonte. A recuperação da lesão grave aos 35 anos e o retorno a tempo de fazer parte do título fecham a passagem dele pelo Tigre com uma história que a torcida não vai esquecer.</p>
+
+<blockquote class="m-citacao">Obrigado, Marlon.</blockquote>
+
+<p>Veja quem fica e quem sai no <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço dos contratos para 2027</a> e a <a href="/noticias/ivan-alvarino-se-despede-do-novorizontino">despedida de Iván Alvariño</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>A despedida foi publicada pela Esperança FM em 1º de dezembro de 2026. Os números são do oGol, somando as temporadas de 2023 a 2026. O portal atualiza esta matéria se o clube divulgar novas informações.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-marlon-despedida',
+    titulo: 'Fim de ciclo: Marlon se despede do FURIA Novorizontino após quatro temporadas',
+    slug: 'marlon-se-despede-do-novorizontino',
+    categoria: 'Mercado',
+    resumo_ia: 'O meio-campista Marlon Prezotti deixa o Tigre depois de quatro temporadas, do acesso à elite paulista ao título da Série B. Relembre a trajetória.',
+    conteudo: MARLON_DESPEDIDA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/marlon-despedida.webp',
+    capa_mobile: '/img/materias/marlon-despedida-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-01T19:30:00-03:00',
+    fonte_nome: 'Esperança FM',
+    fonte_url: 'https://www.instagram.com/esperancafm/',
+  },
   {
     id: 'estatica-checagem-patrick-reinaldo-bolasie',
     titulo: 'Checagem: Patrick de Paula, Reinaldo e Bolasie no Tigre? Ainda não há confirmação',
