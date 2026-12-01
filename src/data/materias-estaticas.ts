@@ -403,7 +403,68 @@ const REPERCUSSAO_COLETIVA = `
 </div>
 `;
 
+const MERCADO_CARLAO_CARECA = `
+<p class="m-credito">Fontes: Esportes O POVO, Diário do Nordeste, Meu Vozão e Canal do Vozão · Arte: Portal O Novorizontino</p>
+
+<p>O mercado da bola chegou ao Tigre. <strong>Carlão e Nicolas Careca</strong>, dois atacantes do elenco campeão da Série B, estão encaminhados com o <strong>Ceará</strong> para 2027, segundo a imprensa de Fortaleza. Os dois terminaram o vínculo com o Novorizontino em novembro e chegariam sem custo de transferência. Até a publicação desta matéria, nenhum dos clubes tinha confirmado oficialmente os acertos.</p>
+
+<div class="m-stats">
+  <div><b>2</b><span>atacantes do elenco campeão a caminho do Ceará</span></div>
+  <div><b>34</b><span>anos de Carlão, o camisa 9</span></div>
+  <div><b>2</b><span>acessos seguidos de Nicolas Careca: Coritiba e Tigre</span></div>
+  <div><b>15/12</b><span>reapresentação do elenco do Ceará</span></div>
+</div>
+
+<h2>Os dois casos</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Carlão</h3>
+    <p>O centroavante de 34 anos foi o mais recente nome encaminhado pelo Ceará, segundo o Esportes O POVO desta terça-feira (1º). Pelo levantamento do Canal do Vozão, ele disputou 48 jogos na temporada, com 10 gols e 2 assistências, e fez parte da campanha do título da Série B.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Nicolas Careca</h3>
+    <p>O atacante de 29 anos foi o primeiro do Tigre a aparecer na lista do Ceará. O Esportes O POVO e o Diário do Nordeste trataram a negociação como encaminhada, ainda sem assinatura, e com aval do novo técnico do Ceará, Alex de Souza. Nicolas emendou dois acessos seguidos à Série A: pelo Coritiba em 2025 e pelo Novorizontino em 2026.</p>
+  </div>
+</div>
+
+<h2>Em que pé está</h2>
+<ol class="m-linha">
+  <li><time>29/11</time><div><b>Nicolas Careca na lista</b>O Esportes O POVO publica que o Ceará tem cinco reforços encaminhados para 2027, entre eles o atacante do Tigre, livre no mercado após o fim do contrato.</div></li>
+  <li><time>30/11</time><div><b>Carlão entra na pauta</b>Veículos de Fortaleza passam a citar o centroavante como reforço encaminhado. O Meu Vozão lista os dois atacantes como acertados.</div></li>
+  <li><time>01/12</time><div><b>Ainda sem anúncio</b>O Esportes O POVO confirma Carlão encaminhado. Nem o Ceará nem o Novorizontino anunciaram os acertos até agora.</div></li>
+</ol>
+
+<h2>O que muda no ataque do Tigre</h2>
+<p>As duas saídas abrem espaço no setor que mais rodou na Série B. Para a Série A, o Tigre já tem <strong>Hélio Borges</strong> com contrato até o fim de 2027, e a situação de outros atacantes, como Robson, Reidiney, Vinícius Paiva, Diego Mathias, Jardiel e Titi Ortiz, ainda vai ser definida. Na coletiva desta segunda-feira, o clube confirmou que o futebol segue com a estrutura do Novorizontino, e é dela que devem sair as reposições.</p>
+
+<div class="m-chips">
+  <span class="m-urgente">Carlão · encaminhado com o Ceará</span><span class="m-urgente">Nicolas Careca · encaminhado com o Ceará</span><span>Hélio Borges · contrato até dez/2027</span>
+</div>
+
+<p>Veja como está cada contrato no <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço do elenco para 2027</a> e o que saiu da <a href="/noticias/repercussao-coletiva-furia-novorizontino">primeira coletiva do FURIA Novorizontino</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>As negociações foram noticiadas pela imprensa do Ceará e não tinham confirmação oficial dos clubes até as 14h de 1º de dezembro de 2026. O portal atualiza esta matéria quando houver anúncio. Os números de Carlão são do levantamento do Canal do Vozão, reproduzido pelo URB News.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-mercado-carlao-nicolas-careca-ceara',
+    titulo: 'Mercado: Carlão e Nicolas Careca, campeões pelo Tigre, encaminham ida para o Ceará',
+    slug: 'mercado-carlao-nicolas-careca-ceara',
+    categoria: 'Mercado',
+    resumo_ia: 'Os dois atacantes do elenco campeão da Série B estão encaminhados com o Ceará para 2027, segundo a imprensa de Fortaleza. Ainda não há anúncio oficial.',
+    conteudo: MERCADO_CARLAO_CARECA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/mercado-carlao-nicolas-careca-ceara.webp',
+    capa_mobile: '/img/materias/mercado-carlao-nicolas-careca-ceara-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-01T14:15:00-03:00',
+    fonte_nome: 'Esportes O POVO',
+    fonte_url: 'https://mais.opovo.com.br/jornal/esportes/2026/12/01/ceara-encaminha-mais-tres-contratacoes-para-temporada-de-2027.html',
+  },
   {
     id: 'estatica-repercussao-coletiva-furia-novorizontino',
     titulo: 'Termômetro: Enderson fica, Jorjão segue casa, e a parceria com a FURIA ferve na mídia e nas redes',
