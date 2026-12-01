@@ -525,7 +525,74 @@ const MARLON_DESPEDIDA = `
 </div>
 `;
 
+const ROMULO_FUTURO = `
+<p class="m-credito">Fontes: ESPN, Terra, Netflu, 365Scores, The Football, Bolavip, Tribuna de Jundiaí e Portal do Palestra · Arte: Portal O Novorizontino</p>
+
+<p>O camisa 10 do acesso pode não estar no Tigre na Série A. <strong>Rômulo</strong>, autor de 18 gols e 13 assistências em 2026, tem o empréstimo ao Novorizontino terminando no fim de dezembro. O <strong>Palmeiras</strong>, dono da maior parte dos direitos, não conta com ele para 2027 e quer vendê-lo. Enquanto isso, o <strong>Fluminense</strong> já fez sondagens, e o Tigre quer mantê-lo, mas esbarra no preço.</p>
+
+<div class="m-stats">
+  <div><b>18</b><span>gols em 49 jogos pelo Tigre em 2026</span></div>
+  <div><b>13</b><span>assistências na temporada</span></div>
+  <div><b>70%</b><span>dos direitos são do Palmeiras; o Tigre tem 30%</span></div>
+  <div><b>US$ 5 mi</b><span>pedidos pelo Palmeiras, cerca de R$ 25 milhões</span></div>
+</div>
+
+<h2>Por que o Tigre pode perder o Rômulo</h2>
+<ol class="m-linha">
+  <li><time>Fev/2024</time><div><b>A venda</b>Revelado pelo Novorizontino, Rômulo vai para o Palmeiras, que compra 70% dos direitos. O Tigre fica com os outros 30%.</div></li>
+  <li><time>2025</time><div><b>Sem espaço no Palmeiras</b>Com poucos jogos no Verdão, ele é emprestado ao Ceará e, em agosto, volta ao Novorizontino por empréstimo até o fim de 2026.</div></li>
+  <li><time>Set/2026</time><div><b>Recusa à Rússia</b>Segundo a ESPN, o Palmeiras aprovou uma oferta de cerca de US$ 4 milhões do futebol russo, mas o jogador preferiu continuar no Brasil.</div></li>
+  <li><time>Nov/2026</time><div><b>Campeão e na vitrine</b>Com o título da Série B, o Palmeiras confirma que não conta com ele em 2027, fixa o preço em US$ 5 milhões e praticamente descarta um novo empréstimo.</div></li>
+  <li><time>Dez/2026</time><div><b>O empréstimo acaba</b>Rômulo se reapresenta ao Palmeiras e entra no mercado na janela de dezembro e janeiro.</div></li>
+</ol>
+
+<h2>Quem está de olho</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Fluminense</h3>
+    <p>Segundo a ESPN, o clube carioca sondou a situação do meia, mas ainda não fez proposta oficial. O interesse tem relação com o fim do ciclo de <strong>Paulo Henrique Ganso</strong>, cujo contrato termina em dezembro sem acordo de renovação: Rômulo é visto como uma reposição para a criação. O preço alto é o obstáculo, porque o Flu planeja gastar menos em 2027.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Outros interessados</h3>
+    <p>O Botafogo também monitora o jogador, segundo o Portal do Palestra, e o Bragantino aparece entre os interessados, segundo o Netflu. Nenhuma negociação avançou até agora.</p>
+  </div>
+</div>
+
+<h2>E o Tigre?</h2>
+<p>O Novorizontino quer manter o seu camisa 10 na Série A, mas não tem como pagar o valor pedido pelo Palmeiras, segundo o The Football. A saída seria um acordo em outras bases. Os 30% dos direitos que o Tigre manteve dão ao clube uma parte de qualquer venda futura, o que pode pesar na conversa. Outro ponto é a relação entre os dois clubes, que o próprio Novorizontino descreve como de parceria, inclusive na base.</p>
+<p>A chegada da FURIA, que assume a área comercial em 2027, também entra na conta. A parceria não muda quem decide o futebol, mas a nova capacidade de atrair patrocínios pode influenciar o que o clube consegue oferecer. Por enquanto, isso é uma pergunta em aberto, não um fato.</p>
+
+<div class="m-chips">
+  <span class="m-urgente">Empréstimo termina em dezembro</span><span>Palmeiras quer vender em definitivo</span><span>Fluminense: sondagem, sem proposta</span>
+</div>
+
+<h2>O que está em jogo</h2>
+<p>Rômulo foi o jogador mais decisivo da temporada do acesso, com 31 participações diretas em gols, entre o vice do Paulistão e o título da Série B. Perder o camisa 10 sem uma reposição à altura seria o maior desfalque do Tigre para a estreia na elite. Junto com as saídas de Marlon, Carlão e Nicolas Careca, o caso mostra o tamanho da reformulação que o clube tem pela frente.</p>
+
+<p>Leia também: <a href="/noticias/mercado-carlao-nicolas-careca-ceara">Carlão e Nicolas Careca encaminhados com o Ceará</a>, <a href="/noticias/marlon-se-despede-do-novorizontino">a despedida de Marlon</a> e o <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço dos contratos para 2027</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>Levantamento com base em reportagens publicadas até 1º de dezembro de 2026. Os números de Rômulo em 2026 são os divulgados por Netflu e 365Scores. Não há negociação oficial anunciada por nenhum dos clubes. O portal atualiza esta matéria quando houver definição.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-romulo-futuro',
+    titulo: 'Rômulo fica? Fluminense de olho, Palmeiras quer US$ 5 milhões e o Tigre pode perder o camisa 10 do acesso',
+    slug: 'romulo-futuro-novorizontino-palmeiras-fluminense',
+    categoria: 'Mercado',
+    resumo_ia: 'O empréstimo do destaque do acesso termina em dezembro. O Palmeiras quer vendê-lo, o Fluminense sondou e o Novorizontino quer mantê-lo, mas esbarra no preço. Entenda o caso.',
+    conteudo: ROMULO_FUTURO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/romulo-futuro.webp',
+    capa_mobile: '/img/materias/romulo-futuro-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-01T21:30:00-03:00',
+    fonte_nome: 'The Football',
+    fonte_url: 'https://thefootball.com.br/protagonista-no-acesso-do-novorizontino-romulo-se-valoriza-e-palmeiras-estipula-preco-para-venda-em-definitivo/',
+  },
   {
     id: 'estatica-marlon-despedida',
     titulo: 'Fim de ciclo: Marlon se despede do FURIA Novorizontino após quatro temporadas',
