@@ -24,6 +24,16 @@ export interface MateriaEstatica {
   /** Marca o vídeo como transmissão ao vivo (selo vermelho). */
   video_ao_vivo?: boolean;
   criado_em: string;
+  /** Data da última atualização relevante (vira dateModified para o Google). */
+  atualizado_em?: string;
+  /** Título para o Google (até ~60 caracteres). Sem ele, vale o título da matéria. */
+  titulo_seo?: string;
+  /** Descrição para o Google (até ~155 caracteres). Sem ela, vale o resumo. */
+  descricao_seo?: string;
+  /** Termos que as pessoas buscam (keywords e dados estruturados). */
+  palavras_chave?: string[];
+  /** Perguntas e respostas que já aparecem no texto da matéria (dados estruturados FAQPage). */
+  faq?: { pergunta: string; resposta: string }[];
   fonte_nome: string;
   fonte_url: string;
 }
@@ -577,7 +587,95 @@ const ROMULO_FUTURO = `
 </div>
 `;
 
+const VERDADE_OU_BOATO = `
+<p class="m-credito">Checagem: Portal O Novorizontino · Fontes: comunicado oficial do clube, ESPN, Terra, ge, Sport Insider, Brazil Journal, Esportes O POVO e Diário do Nordeste</p>
+
+<p>Desde que o Grêmio Novorizontino anunciou a parceria com a FURIA e a mudança de nome para <strong>FURIA Novorizontino</strong> em 2027, as redes se encheram de teorias: Neymar dono do clube, jogos no Pacaembu, a FURIA comprando a SAF, reforços já fechados. O portal checou as 10 teorias mais repetidas sobre o futuro do Tigre e mostra, com fonte, o que é <strong>verdade</strong>, o que é <strong>boato</strong> e o que ainda está <strong>em aberto</strong>.</p>
+
+<div class="m-stats">
+  <div><b>5</b><span>teorias falsas ou descartadas</span></div>
+  <div><b>2</b><span>verdadeiras ou encaminhadas</span></div>
+  <div><b>2</b><span>ainda em aberto</span></div>
+  <div><b>1</b><span>boato sem nenhuma confirmação</span></div>
+</div>
+
+<h2>1. Neymar é dono do FURIA Novorizontino?</h2>
+<div class="m-chips"><span class="m-urgente">Falso</span></div>
+<p>Não. Neymar é embaixador da FURIA e presidente do time da marca na Kings League, mas não é sócio do projeto. A própria assessoria do jogador esclareceu que ele é <a href="https://www.terra.com.br/esportes/futebol/furia-novorizontino-clube-recem-promovido-a-serie-a-do-brasileirao-ganha-novo-nome,42f9ec0a2a9e76391cc85e35a16d43aebfmwt33p.html" target="_blank" rel="noopener">apenas patrocinado e embaixador da marca, sem vínculo societário</a>, segundo o Terra. O ge também informou que ele não integra o quadro societário da FURIA nem tem função administrativa.</p>
+
+<h2>2. A FURIA vai mandar no futebol do Tigre?</h2>
+<div class="m-chips"><span class="m-urgente">Falso</span></div>
+<p>Não. Pelo acordo oficializado na coletiva de 30 de novembro, a FURIA cuida de marca, marketing, patrocínios, comunicação, produção de conteúdo e área comercial. A gestão esportiva, com elenco, comissão técnica e base, continua com a estrutura do Novorizontino. Veja <a href="/noticias/repercussao-coletiva-furia-novorizontino">o que o clube oficializou na coletiva</a>.</p>
+
+<h2>3. A FURIA vai comprar o Novorizontino?</h2>
+<div class="m-chips"><span>Pode acontecer</span></div>
+<p>É possível. O contrato entre a FURIA e os atuais donos da SAF, a família de Biasi, prevê uma <strong>opção de compra</strong> que pode ser exercida no futuro, segundo reportagem do <a href="https://sportinsider.com.br/reportagem/parceria-com-opcao-de-compra-o-negocio-por-tras-do-furia-novorizontino/" target="_blank" rel="noopener">Sport Insider</a>. A negociação teve intermediação do Itaú BBA. Ao Brazil Journal, André Akkari, CEO da holding dona da FURIA, disse que o grupo quer ser sócio de verdade. Por enquanto, é uma opção, não uma compra.</p>
+
+<h2>4. O Tigre foi a segunda opção da FURIA?</h2>
+<div class="m-chips"><span>Verdade</span></div>
+<p>Sim, segundo a <a href="https://www.espn.com.br/futebol/serie-b/artigo/_/id/17569444/clube-serie-b-procurado-furia-antes-novorizontino-recusou-proposta-temos-compromisso" target="_blank" rel="noopener">ESPN</a>. A FURIA conversou antes com o Botafogo de Ribeirão Preto, que não aceitou mudar o nome e o uniforme e encerrou as tratativas. O Novorizontino topou o projeto, incluindo o novo nome.</p>
+
+<h2>5. O FURIA Novorizontino vai jogar no Pacaembu?</h2>
+<div class="m-chips"><span class="m-urgente">Descartado em 2027</span></div>
+<p>Não em 2027. A ideia de levar jogos à capital circulou depois do anúncio, mas, na coletiva, o conselheiro da SAF Sandro Cabrera garantiu que todos os jogos como mandante serão em Novo Horizonte, no Estádio Jorge Ismael de Biasi, o Jorjão. Segundo o Antihype, a sugestão do Pacaembu partiu de Akkari, que reconheceu que a decisão é do departamento de futebol.</p>
+
+<h2>6. Enderson Moreira vai sair?</h2>
+<div class="m-chips"><span class="m-urgente">Falso</span></div>
+<p>Não. O técnico do título da Série B confirmou na própria coletiva, por videoconferência, que renovou até o fim de 2027, segundo o <a href="https://www.terra.com.br/esportes/futebol/brasileiro-serie-a/com-contrato-renovado-para-2027-enderson-moreira-comemora-nova-parceira-da-furia-com-novorizontino-juntos-vamos-alcancar-niveis-maiores,a4fcce72def1a32aa38e66349fa0bdaf64br5f5d.html" target="_blank" rel="noopener">Terra</a>.</p>
+
+<h2>7. Rômulo fica no Novorizontino em 2027?</h2>
+<div class="m-chips"><span>Em aberto</span></div>
+<p>Ainda não há definição. O empréstimo do camisa 10, autor de 18 gols e 13 assistências em 2026, termina em dezembro. O Palmeiras, dono de 70% dos direitos, não conta com ele e pede cerca de US$ 5 milhões. O Fluminense sondou, sem proposta oficial, e o Tigre quer mantê-lo, mas esbarra no preço. Entenda <a href="/noticias/romulo-futuro-novorizontino-palmeiras-fluminense">o caso Rômulo em detalhes</a>.</p>
+
+<h2>8. Carlão e Nicolas Careca vão para o Ceará?</h2>
+<div class="m-chips"><span>Encaminhado</span></div>
+<p>Sim, segundo a imprensa de Fortaleza. O Esportes O POVO e o Diário do Nordeste noticiaram os dois atacantes do elenco campeão como reforços encaminhados do Ceará para 2027. Os contratos deles com o Tigre terminaram em novembro, mas ainda não há anúncio oficial. Leia <a href="/noticias/mercado-carlao-nicolas-careca-ceara">a matéria completa</a>.</p>
+
+<h2>9. Patrick de Paula, Reinaldo e Bolasie já fecharam com o Tigre?</h2>
+<div class="m-chips"><span class="m-urgente">Não confirmado</span></div>
+<p>Não há confirmação. A lista nasceu em 27 de novembro num perfil de torcida no X e foi replicada sem apuração própria. Patrick de Paula disse que quer renovar com o Sport, Reinaldo tem contrato com o Mirassol até o fim de 2026 e Bolasie segue sem clube definido. Veja <a href="/noticias/checagem-patrick-de-paula-reinaldo-bolasie-novorizontino">a checagem completa</a>.</p>
+
+<h2>10. O preto e amarelo vai acabar?</h2>
+<div class="m-chips"><span class="m-urgente">Falso</span></div>
+<p>Não. A camisa do FURIA Novorizontino continua preta e amarela, com a marca da FURIA e referências ao Novorizontino, segundo o <a href="https://braziljournal.com/o-gremio-novorizontino-subiu-a-serie-a-a-furia-vai-junto" target="_blank" rel="noopener">Brazil Journal</a>. No anúncio, o clube também disse que a parceria não altera a identidade do Tigre. O que ainda não foi revelado é o desenho final do escudo e do uniforme de 2027.</p>
+
+<h2>Resumo: o que já se sabe sobre o FURIA Novorizontino</h2>
+<p>O nome muda em janeiro de 2027, na estreia do Paulistão contra o Corinthians. A FURIA assume a parte comercial e de marca, o futebol segue com a estrutura do clube, Enderson Moreira fica e o Jorjão continua sendo a casa do Tigre. No mercado, Marlon já se despediu, Carlão e Nicolas Careca estão encaminhados com o Ceará e o futuro de Rômulo depende do Palmeiras. Para acompanhar o elenco, veja o <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço dos contratos para 2027</a> e a <a href="/noticias/marlon-se-despede-do-novorizontino">despedida de Marlon</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta checagem</h3>
+  <p>Checagem feita com informações publicadas até 2 de dezembro de 2026. Cada teoria recebe um selo: falso, verdade, encaminhado, em aberto, pode acontecer, descartado ou não confirmado. Quando houver anúncio oficial, o portal atualiza esta matéria.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-verdade-ou-boato-10-teorias',
+    titulo: 'FURIA Novorizontino: verdade ou boato? Checamos 10 teorias sobre o futuro do Tigre',
+    slug: 'furia-novorizontino-verdade-ou-boato-10-teorias',
+    categoria: 'Checagem',
+    resumo_ia: 'Neymar dono do clube, jogos no Pacaembu, a FURIA comprando a SAF, o futuro de Rômulo: o portal checou, com fonte, as 10 teorias mais repetidas sobre o FURIA Novorizontino.',
+    titulo_seo: 'FURIA Novorizontino: verdade ou boato? 10 teorias checadas',
+    descricao_seo: 'Neymar dono do Tigre? Jogo no Pacaembu? FURIA vai comprar a SAF? Rômulo fica? Checamos 10 teorias sobre o futuro do FURIA Novorizontino, com fontes.',
+    palavras_chave: ['FURIA Novorizontino', 'Novorizontino 2027', 'Neymar Novorizontino', 'Novorizontino Pacaembu', 'Rômulo Novorizontino', 'SAF Novorizontino', 'mercado da bola Novorizontino', 'Enderson Moreira'],
+    faq: [
+      { pergunta: "Neymar é dono do FURIA Novorizontino?", resposta: "Não. Neymar é embaixador da FURIA e não tem vínculo societário com o projeto, segundo a assessoria do jogador." },
+      { pergunta: "A FURIA vai mandar no futebol do Novorizontino?", resposta: "Não. A FURIA cuida de marca, marketing, patrocínios e comunicação. O futebol segue com a estrutura do Novorizontino." },
+      { pergunta: "A FURIA vai comprar o Novorizontino?", resposta: "É possível. O contrato com os donos da SAF prevê uma opção de compra que pode ser exercida no futuro." },
+      { pergunta: "O FURIA Novorizontino vai jogar no Pacaembu?", resposta: "Não em 2027. O clube garantiu que todos os jogos como mandante serão no Jorjão, em Novo Horizonte." },
+      { pergunta: "Enderson Moreira continua no Novorizontino?", resposta: "Sim. O técnico renovou o contrato até o fim de 2027." },
+      { pergunta: "Rômulo fica no Novorizontino em 2027?", resposta: "Ainda não há definição. O empréstimo termina em dezembro e o Palmeiras, dono de 70% dos direitos, quer vendê-lo." },
+      { pergunta: "Quando o Novorizontino passa a se chamar FURIA Novorizontino?", resposta: "Em janeiro de 2027, na estreia do Campeonato Paulista contra o Corinthians." },
+    ],
+    conteudo: VERDADE_OU_BOATO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/verdade-ou-boato-10-teorias.webp',
+    capa_mobile: '/img/materias/verdade-ou-boato-10-teorias-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-02T21:45:00-03:00',
+    fonte_nome: 'Comunicado oficial do FURIA Novorizontino',
+    fonte_url: 'https://www.gremionovorizontino.com.br/2026/11/30/furia-novorizontino-oficializa-parceria-apresenta-projeto-para-2027-anuncia-renovacao-com-o-tecnico-enderson-moreira/',
+  },
   {
     id: 'estatica-romulo-futuro',
     titulo: 'Rômulo fica? Fluminense de olho, Palmeiras quer US$ 5 milhões e o Tigre pode perder o camisa 10 do acesso',
@@ -746,6 +844,19 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
 
 export function getMateriaEstatica(slug: string): MateriaEstatica | null {
   return MATERIAS_ESTATICAS.find((m) => m.slug === slug) ?? null;
+}
+
+/** Outras matérias para o "Leia também": mesma categoria primeiro, depois as mais recentes. */
+export function materiasRelacionadas(slug: string, limite = 3): MateriaEstatica[] {
+  const atual = getMateriaEstatica(slug);
+  return [...MATERIAS_ESTATICAS]
+    .filter((m) => m.slug !== slug)
+    .sort((a, b) => {
+      const ca = atual && a.categoria === atual.categoria ? 1 : 0;
+      const cb = atual && b.categoria === atual.categoria ? 1 : 0;
+      return cb - ca || b.criado_em.localeCompare(a.criado_em);
+    })
+    .slice(0, limite);
 }
 
 /** Matéria estática mais recente (usada como manchete quando for mais nova que a do banco). */

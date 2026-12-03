@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getMateriaEstatica } from '@/data/materias-estaticas';
+import { getMateriaEstatica, materiasRelacionadas, type MateriaEstatica } from '@/data/materias-estaticas';
 import type { Metadata } from 'next';
 
 import ComentariosNoticia from '@/components/comentarios/ComentariosNoticia';
@@ -58,6 +58,9 @@ async function getPostBanco(slug: string) {
 }
 
 async function getRelacionadas(slug: string) {
+  // O banco antigo está fora do ar: as matérias do portal vêm de materias-estaticas.ts.
+  const locais = materiasRelacionadas(slug);
+  if (locais.length) return locais;
   const url = `${SUPA_URL}/rest/v1/postagens?status=eq.published&slug=neq.${encodeURIComponent(
     slug,
   )}&select=id,titulo,slug,imagem_capa,categoria,criado_em&order=criado_em.desc&limit=3`;
@@ -90,12 +93,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogLocal = post.imagem_capa && /^\/img\/materias\/[^/]+\.(webp|png|jpe?g)$/.test(post.imagem_capa)
     ? post.imagem_capa.replace(/\.(webp|png|jpe?g)$/, '-og.jpg') : null;
   const imageUrl = ogLocal ?? (post.imagem_capa || FALLBACK_IMAGE);
+  const seo = post as Partial<MateriaEstatica>;
   const description =
-    post.resumo_ia ?? 'Cobertura completa do Grêmio Novorizontino — O Tigre do Vale.';
+    seo.descricao_seo ?? post.resumo_ia ?? 'Cobertura completa do Grêmio Novorizontino — O Tigre do Vale.';
 
   return {
-    title: `${post.titulo} | Portal O Novorizontino`,
+    title: `${seo.titulo_seo ?? post.titulo} | Portal O Novorizontino`,
     description,
+    ...(seo.palavras_chave?.length ? { keywords: seo.palavras_chave } : {}),
     metadataBase: new URL(SITE_URL),
     alternates: {
       canonical: articleUrl,
@@ -109,6 +114,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.titulo,
       description,
       publishedTime: post.criado_em,
+      ...(seo.atualizado_em ? { modifiedTime: seo.atualizado_em } : {}),
       authors: post.autor_ia ? [post.autor_ia] : undefined,
       section: post.categoria ?? 'Notícias',
       images: [
@@ -154,19 +160,23 @@ export default async function NoticiaSlugPage({ params }: Props) {
      Sinaliza ao Google que esta página é jornalismo com autor
      institucional — contorna a detecção de "conteúdo de baixo valor".
   ──────────────────────────────────────────────────────────────── */
+  const seo = post as Partial<MateriaEstatica>;
+  const ogLd = post.imagem_capa && /^\/img\/materias\/[^/]+\.(webp|png|jpe?g)$/.test(post.imagem_capa)
+    ? `${SITE_URL}${post.imagem_capa.replace(/\.(webp|png|jpe?g)$/, '-og.jpg')}` : null;
   const jsonLdArticle = {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
     '@id': articleUrl,
     headline: post.titulo,
     name: post.titulo,
-    description: post.resumo_ia ?? '',
+    description: seo.descricao_seo ?? post.resumo_ia ?? '',
     url: articleUrl,
     datePublished: dataISO,
-    dateModified: dataISO,
+    dateModified: seo.atualizado_em ?? dataISO,
+    ...(seo.palavras_chave?.length ? { keywords: seo.palavras_chave.join(', ') } : {}),
     image: {
       '@type': 'ImageObject',
-      url: imageUrl,
+      url: ogLd ?? imageUrl,
       width: 1200,
       height: 630,
     },
@@ -196,6 +206,19 @@ export default async function NoticiaSlugPage({ params }: Props) {
     isAccessibleForFree: true,
   };
 
+  /* ── JSON-LD: FAQPage (só quando a matéria traz as perguntas no próprio texto) ── */
+  const jsonLdFaq = seo.faq?.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: seo.faq.map((q) => ({
+          '@type': 'Question',
+          name: q.pergunta,
+          acceptedAnswer: { '@type': 'Answer', text: q.resposta },
+        })),
+      }
+    : null;
+
   /* ── JSON-LD: BreadcrumbList ─────────────────────────────────── */
   const jsonLdBreadcrumb = {
     '@context': 'https://schema.org',
@@ -219,6 +242,12 @@ export default async function NoticiaSlugPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLdBreadcrumb) }}
       />
+      {jsonLdFaq && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLdFaq) }}
+        />
+      )}
 
       {/* ── Breadcrumb visual ──────────────────────────────────── */}
       <nav
@@ -363,7 +392,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {relacionadas.map((rel: any) => (
                 <Link
-                  key={rel.id}
+                  key={rel.id ?? rel.slug}
                   href={`/noticias/${rel.slug}`}
                   className="group flex flex-col bg-zinc-900/50 border border-white/5 hover:border-[#F5C400]/30 rounded-xl overflow-hidden transition-all duration-300"
                 >
