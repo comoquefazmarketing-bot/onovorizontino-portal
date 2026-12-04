@@ -688,7 +688,62 @@ const CESAR_MARTINS_NH = `
 </div>
 `;
 
+const HEREDA_NOVORIZONTINO = `
+<p class="m-credito">Fontes: jornalista Lucas Rossafa, Lance, CRB e NE45 · Arte: Portal O Novorizontino</p>
+
+<p>O FURIA Novorizontino acertou a contratação do lateral-direito <strong>Hereda</strong>, de 28 anos, para a temporada de 2027, segundo o jornalista <strong>Lucas Rossafa</strong>, que cobre o mercado da Série B. O jogador estava no CRB, de Alagoas, e chegaria ao fim do contrato com o clube em dezembro. Seria o primeiro reforço do Tigre para a estreia na Série A. Até a publicação desta matéria, o Novorizontino não tinha anunciado a contratação.</p>
+
+<div class="m-stats">
+  <div><b>28</b><span>anos, lateral-direito</span></div>
+  <div><b>3</b><span>gols pelo CRB em 2026</span></div>
+  <div><b>7</b><span>assistências na temporada</span></div>
+  <div><b>10</b><span>participações em gols, a melhor marca da carreira</span></div>
+</div>
+
+<h2>Quem é Hereda</h2>
+<p>Diogo Hereda da Silva foi formado nas bases de Vasco e Fluminense e se firmou no Náutico, onde fez mais de 100 jogos entre 2017 e 2022. No CRB desde 2023, foi bicampeão alagoano, passou a temporada de 2025 emprestado ao Sport, na Série A, e voltou a Maceió em 2026. Segundo o Lance, viveu em 2026 a temporada mais produtiva da carreira no ataque, com três gols e sete assistências em 47 jogos.</p>
+
+<h2>Por que faz sentido para o Tigre</h2>
+<p>A lateral direita é uma das posições que o Novorizontino precisa resolver para 2027: o contrato de Raí Ramos com o clube vai até o fim de 2026. Hereda é um lateral de apoio, que participa da construção das jogadas, e já tem experiência de Série A pelo Sport. Como estava em fim de contrato, a chegada não deve envolver custo de transferência.</p>
+
+<div class="m-chips">
+  <span>Segundo Lucas Rossafa</span><span class="m-urgente">Sem anúncio oficial do clube</span><span>Contrato com o CRB até dez/2026</span>
+</div>
+
+<h2>Quem é a fonte</h2>
+<p>Lucas Rossafa é jornalista da Jovem Pan News Campinas e acompanha de perto o mercado dos clubes do interior paulista. Ele antecipou, por exemplo, a contratação do centroavante Carlão pelo Novorizontino e a ida de Waguininho para o Criciúma, ambas confirmadas depois.</p>
+
+<p>Acompanhe o mercado do Tigre: <a href="/noticias/furia-novorizontino-verdade-ou-boato-10-teorias">verdade ou boato, as teorias checadas</a>, <a href="/noticias/romulo-futuro-novorizontino-palmeiras-fluminense">o futuro de Rômulo</a> e o <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço dos contratos para 2027</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>A contratação foi informada pelo jornalista Lucas Rossafa e ainda não foi anunciada pelo Novorizontino nem pelo CRB. Os números de Hereda em 2026 são do Lance. O portal atualiza esta matéria quando houver anúncio oficial.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-hereda-novorizontino',
+    titulo: 'Hereda no Tigre: lateral-direito do CRB acerta com o FURIA Novorizontino, segundo jornalista',
+    slug: 'hereda-acerta-com-furia-novorizontino-2027',
+    categoria: 'Mercado',
+    resumo_ia: 'O lateral-direito de 28 anos, que teve a melhor temporada da carreira pelo CRB, seria o primeiro reforço do Tigre para a Série A de 2027. Ainda não há anúncio oficial.',
+    titulo_seo: 'Hereda no Novorizontino: lateral do CRB acerta para 2027',
+    descricao_seo: 'Hereda, lateral-direito do CRB, acertou com o FURIA Novorizontino para 2027, segundo o jornalista Lucas Rossafa. Veja números e o que se sabe.',
+    palavras_chave: ['Hereda', 'Hereda Novorizontino', 'Hereda CRB', 'reforço Novorizontino 2027', 'FURIA Novorizontino', 'mercado da bola Novorizontino'],
+    faq: [
+      { pergunta: 'Hereda fechou com o Novorizontino?', resposta: 'Segundo o jornalista Lucas Rossafa, sim, para 2027. O clube ainda não anunciou oficialmente.' },
+      { pergunta: 'Quais os números de Hereda em 2026?', resposta: 'Três gols e sete assistências em 47 jogos pelo CRB, segundo o Lance.' },
+    ],
+    conteudo: HEREDA_NOVORIZONTINO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/hereda-novorizontino.webp',
+    capa_mobile: '/img/materias/hereda-novorizontino-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-04T14:30:00-03:00',
+    fonte_nome: 'Lucas Rossafa',
+    fonte_url: 'https://x.com/lucas_rossafa',
+  },
   {
     id: 'estatica-cesar-martins-novo-horizonte',
     titulo: 'César Martins voltou? Ex-zagueiro do Tigre aparece na festa de Natal, mas está fechado com o Vila Nova',
