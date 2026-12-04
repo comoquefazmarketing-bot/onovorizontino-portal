@@ -649,7 +649,7 @@ const VERDADE_OU_BOATO = `
 `;
 
 const CESAR_MARTINS_NH = `
-<p class="m-credito">Apuração: Portal O Novorizontino, com observação do jornalista Felipe Makarios na festa de Natal do clube · Fontes: O Popular, ESPN, 4oito e Wikipedia</p>
+<p class="m-credito">Apuração: Portal O Novorizontino, com observação do jornalista Felipe Makarios na festa de Natal do clube · Fontes: O Popular, ESPN, 4oito e Wikipedia · Foto de capa: Gustavo Ribeiro / Novorizontino</p>
 
 <p>Quem esteve na festa de Natal do <strong>FURIA Novorizontino</strong>, na noite de quinta-feira (3), em Novo Horizonte, viu um rosto conhecido da torcida: o zagueiro <strong>César Martins</strong>, que defendeu o Tigre de 2023 a 2025. O jornalista Felipe Makarios, responsável pelo portal, estava no evento e viu o jogador. A presença levantou a pergunta nas conversas: o zagueiro estaria voltando? <strong>A resposta é não.</strong> No mesmo dia, ele foi anunciado como reforço do Vila Nova para 2027.</p>
 
@@ -696,6 +696,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     categoria: 'Mercado',
     resumo_ia: 'O zagueiro, que defendeu o Novorizontino de 2023 a 2025, foi visto na festa de Natal do clube em Novo Horizonte. No mesmo dia, foi anunciado pelo Vila Nova para 2027.',
     titulo_seo: 'César Martins voltou ao Novorizontino? O que se sabe',
+    foco: '45% 30%',
     descricao_seo: 'César Martins foi visto na festa de Natal do FURIA Novorizontino, mas o ex-zagueiro do Tigre acabou de assinar com o Vila Nova para 2027. Entenda.',
     palavras_chave: ['César Martins', 'César Martins Novorizontino', 'César Martins Vila Nova', 'FURIA Novorizontino', 'Novorizontino 2027', 'mercado da bola Novorizontino'],
     faq: [
@@ -707,7 +708,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/cesar-martins-novo-horizonte.webp',
     capa_mobile: '/img/materias/cesar-martins-novo-horizonte-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Gustavo Ribeiro / Novorizontino',
     criado_em: '2026-12-04T08:00:00-03:00',
     fonte_nome: 'O Popular',
     fonte_url: 'https://opopular.com.br/esporte/vila-nova-contrata-zagueiro-cesar-martins-ex-criciuma-1.3487898',
