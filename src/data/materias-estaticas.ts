@@ -648,7 +648,70 @@ const VERDADE_OU_BOATO = `
 </div>
 `;
 
+const CESAR_MARTINS_NH = `
+<p class="m-credito">Apuração: Portal O Novorizontino, com observação do jornalista Felipe Makarios na festa de Natal do clube · Fontes: O Popular, ESPN, 4oito e Wikipedia</p>
+
+<p>Quem esteve na festa de Natal do <strong>FURIA Novorizontino</strong>, na noite de quinta-feira (3), em Novo Horizonte, viu um rosto conhecido da torcida: o zagueiro <strong>César Martins</strong>, que defendeu o Tigre de 2023 a 2025. O jornalista Felipe Makarios, responsável pelo portal, estava no evento e viu o jogador. A presença levantou a pergunta nas conversas: o zagueiro estaria voltando? <strong>A resposta é não.</strong> No mesmo dia, ele foi anunciado como reforço do Vila Nova para 2027.</p>
+
+<div class="m-chips">
+  <span>Visto em Novo Horizonte · 03/12</span><span class="m-urgente">Fechado com o Vila Nova</span><span>Sem negociação com o Tigre</span>
+</div>
+
+<h2>O que se sabe: César Martins assinou com o Vila Nova</h2>
+<p>O Vila Nova, de Goiânia, anunciou a contratação definitiva do zagueiro de 33 anos, com contrato de uma temporada, segundo o jornal <a href="https://opopular.com.br/esporte/vila-nova-contrata-zagueiro-cesar-martins-ex-criciuma-1.3487898" target="_blank" rel="noopener">O Popular</a>. Ele é um dos primeiros reforços do clube goiano, que também garantiu vaga na Série A de 2027. Até a publicação desta matéria, não havia nenhuma informação sobre negociação com o Novorizontino.</p>
+
+<h2>Por que ele estava em Novo Horizonte?</h2>
+<p>O clube e o jogador não comentaram a visita. A explicação mais provável é a ligação que ele mantém com o Tigre, onde jogou por três temporadas e foi um dos líderes do elenco. Ex-jogadores costumam rever companheiros e funcionários no fim de ano, e a festa de Natal reuniu boa parte da família do clube. O portal não apurou nenhum outro motivo, e esta matéria não especula sobre isso.</p>
+
+<h2>A passagem de César Martins pelo Tigre</h2>
+<div class="m-stats">
+  <div><b>78</b><span>jogos pelo Novorizontino</span></div>
+  <div><b>9</b><span>gols marcados como zagueiro</span></div>
+  <div><b>3</b><span>temporadas: 2023, 2024 e 2025</span></div>
+  <div><b>1,90 m</b><span>de altura, forte no jogo aéreo</span></div>
+</div>
+<ol class="m-linha">
+  <li><time>2023</time><div><b>A chegada</b>Depois de rodar por Benfica, Flamengo e clubes de Portugal, chega do Bolívar e vira titular na Série B, com 5 gols no ano.</div></li>
+  <li><time>2024-25</time><div><b>Pilar da defesa</b>Titular absoluto nas campanhas que bateram na trave do acesso. Em 2025, a ESPN o apontava como um dos pilares da defesa menos vazada da Série B.</div></li>
+  <li><time>2026</time><div><b>Criciúma</b>Sem renovar com o Tigre, joga a Série B pelo Criciúma, com 37 partidas. O clube catarinense perde a vaga no mata-mata do acesso e não renova com ele, segundo o blog Enio Biz, do 4oito.</div></li>
+  <li><time>Dez/2026</time><div><b>Vila Nova</b>É anunciado pelo Vila Nova para 2027, no mesmo dia em que aparece na festa do Tigre.</div></li>
+</ol>
+
+<h2>O detalhe que a torcida não esquece</h2>
+<p>César Martins saiu de Novo Horizonte um ano antes do título. O Tigre que ele ajudou a construir, com duas campanhas que ficaram perto do acesso, finalmente subiu em 2026, já sem ele. A visita na festa de fim de ano mostra que a ligação com o clube continua, mesmo com o próximo capítulo da carreira em Goiânia.</p>
+
+<p>Leia também: <a href="/noticias/furia-novorizontino-verdade-ou-boato-10-teorias">verdade ou boato: 10 teorias sobre o futuro do Tigre</a> e o <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço dos contratos para 2027</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>A presença do jogador na festa foi observada pessoalmente pelo jornalista do portal na noite de 3 de dezembro de 2026. A contratação pelo Vila Nova foi publicada pela imprensa de Goiás no mesmo dia. Os números da passagem pelo Novorizontino são da Wikipedia. Se o clube ou o jogador comentarem a visita, o portal atualiza esta matéria.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-cesar-martins-novo-horizonte',
+    titulo: 'César Martins voltou? Ex-zagueiro do Tigre aparece na festa de Natal, mas está fechado com o Vila Nova',
+    slug: 'cesar-martins-visto-novo-horizonte-vila-nova',
+    categoria: 'Mercado',
+    resumo_ia: 'O zagueiro, que defendeu o Novorizontino de 2023 a 2025, foi visto na festa de Natal do clube em Novo Horizonte. No mesmo dia, foi anunciado pelo Vila Nova para 2027.',
+    titulo_seo: 'César Martins voltou ao Novorizontino? O que se sabe',
+    descricao_seo: 'César Martins foi visto na festa de Natal do FURIA Novorizontino, mas o ex-zagueiro do Tigre acabou de assinar com o Vila Nova para 2027. Entenda.',
+    palavras_chave: ['César Martins', 'César Martins Novorizontino', 'César Martins Vila Nova', 'FURIA Novorizontino', 'Novorizontino 2027', 'mercado da bola Novorizontino'],
+    faq: [
+      { pergunta: 'César Martins voltou ao Novorizontino?', resposta: 'Não. Ele foi visto na festa de Natal do clube, mas foi anunciado pelo Vila Nova para 2027, com contrato de uma temporada.' },
+      { pergunta: 'Para qual time César Martins vai em 2027?', resposta: 'Vila Nova, de Goiânia, que também disputa a Série A em 2027.' },
+      { pergunta: 'Quantos jogos César Martins fez pelo Novorizontino?', resposta: 'Foram 78 jogos e 9 gols entre 2023 e 2025.' },
+    ],
+    conteudo: CESAR_MARTINS_NH.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/cesar-martins-novo-horizonte.webp',
+    capa_mobile: '/img/materias/cesar-martins-novo-horizonte-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-04T08:00:00-03:00',
+    fonte_nome: 'O Popular',
+    fonte_url: 'https://opopular.com.br/esporte/vila-nova-contrata-zagueiro-cesar-martins-ex-criciuma-1.3487898',
+  },
   {
     id: 'estatica-verdade-ou-boato-10-teorias',
     titulo: 'FURIA Novorizontino: verdade ou boato? Checamos 10 teorias sobre o futuro do Tigre',
