@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ELENCO_2027, POSICAO_LABEL, type Atleta2027 } from '@/data/tigre-fc-2027';
 import CardFifa from './CardFifa';
 
-const DESTAQUES = ['jordi', 'sander', 'madson', 'patrick', 'eduardo-brock', 'luis-oyama', 'juninho', 'romulo', 'diego-galo', 'tavinho', 'helio-borges', 'robson'];
+const DESTAQUES = ['jordi', 'sander', 'madson', 'patrick', 'eduardo-brock', 'luis-oyama', 'juninho', 'romulo', 'diego-galo', 'tavinho', 'robson'];
 
 const CARD_W = 150, CARD_H = 206; // tamanho "vitrine" do CardFifa
 

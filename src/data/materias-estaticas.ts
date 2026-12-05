@@ -177,6 +177,8 @@ const ALVARINO = `
 `;
 
 const BALANCO_CONTRATOS = `
+<div class="m-painel m-painel-nota"><h3>Atualização · 5 de dezembro</h3><p>Segundo a revista Placar, a diretoria confirmou 10 saídas: Alvariño, Nicolas Careca, Hélio Borges, Carlinhos, Diego Mathias, Maykon Jesus, Carlão, Vinícius Paiva, Titi Ortiz e Jhilmar Lora. Marlon também se despediu. <a href="/noticias/novorizontino-confirma-saida-de-10-jogadores">Veja a lista completa</a>.</p></div>
+
 <p class="m-credito">Arte: Tigre FC · Portal O Novorizontino</p>
 
 <p>Campeão da Série B e com estreia marcada na elite, o Tigre começou a montar o elenco de 2027. A torcida quer saber quem continua do grupo que fez história, e o Portal O Novorizontino reuniu tudo o que já está confirmado: <strong>quem fica, quem saiu e até quando vai cada contrato</strong>.</p>
@@ -445,10 +447,10 @@ const MERCADO_CARLAO_CARECA = `
 </ol>
 
 <h2>O que muda no ataque do Tigre</h2>
-<p>As duas saídas abrem espaço no setor que mais rodou na Série B. Para a Série A, o Tigre já tem <strong>Hélio Borges</strong> com contrato até o fim de 2027, e a situação de outros atacantes, como Robson, Reidiney, Vinícius Paiva, Diego Mathias, Jardiel e Titi Ortiz, ainda vai ser definida. Na coletiva desta segunda-feira, o clube confirmou que o futebol segue com a estrutura do Novorizontino, e é dela que devem sair as reposições.</p>
+<p><strong>Atualização de 5 de dezembro:</strong> segundo a revista Placar, a diretoria do Novorizontino confirmou as saídas de Carlão e Nicolas Careca, dentro de uma lista de 10 jogadores que deixam o clube. Hélio Borges, que tinha contrato até 2027, também sai, rumo ao Santa Cruz. Veja <a href="/noticias/novorizontino-confirma-saida-de-10-jogadores">a lista completa das saídas</a>.</p>
 
 <div class="m-chips">
-  <span class="m-urgente">Carlão · encaminhado com o Ceará</span><span class="m-urgente">Nicolas Careca · encaminhado com o Ceará</span><span>Hélio Borges · contrato até dez/2027</span>
+  <span class="m-urgente">Carlão · saída confirmada</span><span class="m-urgente">Nicolas Careca · saída confirmada, rumo ao Ceará</span><span class="m-urgente">Hélio Borges · rumo ao Santa Cruz</span>
 </div>
 
 <p>Veja como está cada contrato no <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço do elenco para 2027</a> e o que saiu da <a href="/noticias/repercussao-coletiva-furia-novorizontino">primeira coletiva do FURIA Novorizontino</a>.</p>
@@ -689,9 +691,9 @@ const CESAR_MARTINS_NH = `
 `;
 
 const HEREDA_NOVORIZONTINO = `
-<p class="m-credito">Fontes: jornalista Lucas Rossafa, Lance, CRB e NE45 · Arte: Portal O Novorizontino</p>
+<p class="m-credito">Fontes: revista Placar, jornalista Lucas Rossafa, Lance, CRB e NE45 · Arte: Portal O Novorizontino</p>
 
-<p>O FURIA Novorizontino acertou a contratação do lateral-direito <strong>Hereda</strong>, de 28 anos, para a temporada de 2027, segundo o jornalista <strong>Lucas Rossafa</strong>, que cobre o mercado da Série B. O jogador estava no CRB, de Alagoas, e chegaria ao fim do contrato com o clube em dezembro. Seria o primeiro reforço do Tigre para a estreia na Série A. Até a publicação desta matéria, o Novorizontino não tinha anunciado a contratação.</p>
+<p>O FURIA Novorizontino está perto de fechar com o lateral-direito <strong>Hereda</strong>, de 28 anos, para a temporada de 2027. A negociação foi antecipada pelo jornalista <strong>Lucas Rossafa</strong>, segundo o perfil Vox Sports, e a revista <strong>Placar</strong> informou neste sábado (5) que o acerto está próximo de ser concluído. O jogador estava no CRB, de Alagoas, e chega ao fim do contrato em dezembro. Seria o primeiro reforço do Tigre para a estreia na Série A. Até a publicação desta matéria, o clube não tinha anunciado a contratação.</p>
 
 <div class="m-stats">
   <div><b>28</b><span>anos, lateral-direito</span></div>
@@ -704,35 +706,110 @@ const HEREDA_NOVORIZONTINO = `
 <p>Diogo Hereda da Silva foi formado nas bases de Vasco e Fluminense e se firmou no Náutico, onde fez mais de 100 jogos entre 2017 e 2022. No CRB desde 2023, foi bicampeão alagoano, passou a temporada de 2025 emprestado ao Sport, na Série A, e voltou a Maceió em 2026. Segundo o Lance, viveu em 2026 a temporada mais produtiva da carreira no ataque, com três gols e sete assistências em 47 jogos.</p>
 
 <h2>Por que faz sentido para o Tigre</h2>
-<p>A lateral direita é uma das posições que o Novorizontino precisa resolver para 2027: o contrato de Raí Ramos com o clube vai até o fim de 2026. Hereda é um lateral de apoio, que participa da construção das jogadas, e já tem experiência de Série A pelo Sport. Como estava em fim de contrato, a chegada não deve envolver custo de transferência.</p>
+<p>A lateral direita é uma das posições que o Novorizontino precisa resolver para 2027: Alvariño e Jhilmar Lora estão entre as 10 saídas confirmadas pela diretoria, segundo a Placar, e o contrato de Raí Ramos com o clube vai até o fim de 2026. Hereda é um lateral de apoio, que participa da construção das jogadas, e já tem experiência de Série A pelo Sport. Como estava em fim de contrato, a chegada não deve envolver custo de transferência.</p>
 
 <div class="m-chips">
-  <span>Segundo Lucas Rossafa</span><span class="m-urgente">Sem anúncio oficial do clube</span><span>Contrato com o CRB até dez/2026</span>
+  <span>Negociação avançada, segundo Placar e Lucas Rossafa</span><span class="m-urgente">Sem anúncio oficial do clube</span><span>Contrato com o CRB até dez/2026</span>
 </div>
 
-<h2>Quem é a fonte</h2>
-<p>Lucas Rossafa é jornalista da Jovem Pan News Campinas e acompanha de perto o mercado dos clubes do interior paulista. Ele antecipou, por exemplo, a contratação do centroavante Carlão pelo Novorizontino e a ida de Waguininho para o Criciúma, ambas confirmadas depois.</p>
+<h2>Quem trouxe a informação</h2>
+<p>Lucas Rossafa é jornalista da Jovem Pan News Campinas e acompanha de perto o mercado dos clubes do interior paulista. Ele antecipou, por exemplo, a contratação do centroavante Carlão pelo Novorizontino e a ida de Waguininho para o Criciúma, ambas confirmadas depois. A Placar é uma das revistas esportivas mais tradicionais do país.</p>
 
 <p>Acompanhe o mercado do Tigre: <a href="/noticias/furia-novorizontino-verdade-ou-boato-10-teorias">verdade ou boato, as teorias checadas</a>, <a href="/noticias/romulo-futuro-novorizontino-palmeiras-fluminense">o futuro de Rômulo</a> e o <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço dos contratos para 2027</a>.</p>
 
 <div class="m-painel m-painel-nota">
   <h3>Sobre esta matéria</h3>
-  <p>A contratação foi informada pelo jornalista Lucas Rossafa e ainda não foi anunciada pelo Novorizontino nem pelo CRB. Os números de Hereda em 2026 são do Lance. O portal atualiza esta matéria quando houver anúncio oficial.</p>
+  <p>A negociação foi informada pelo jornalista Lucas Rossafa e pela revista Placar, que a trata como próxima de ser concluída. Ainda não foi anunciada pelo Novorizontino nem pelo CRB. Os números de Hereda em 2026 são do Lance. O portal atualiza esta matéria quando houver anúncio oficial.</p>
+</div>
+`;
+
+const SAIDAS_10 = `
+<p class="m-credito">Fonte: revista Placar · Arte: Portal O Novorizontino</p>
+
+<p>A reformulação do elenco campeão da Série B começou de vez. A diretoria do <strong>FURIA Novorizontino</strong> confirmou a saída de <strong>10 jogadores</strong> para 2027, segundo a revista <a href="https://placar.com.br/mercado-da-bola/campeao-da-serie-b-novorizontino-confirma-saida-de-dez-jogadores/" target="_blank" rel="noopener">Placar</a>, publicada neste sábado (5). A lista tem seis atacantes, entre eles Hélio Borges, que tinha contrato até 2027, e Carlão e Nicolas Careca, já encaminhados com o Ceará.</p>
+
+<div class="m-stats">
+  <div><b>10</b><span>saídas confirmadas pela diretoria</span></div>
+  <div><b>6</b><span>atacantes deixam o elenco</span></div>
+  <div><b>3</b><span>empréstimos que terminaram</span></div>
+  <div><b>5</b><span>sem destino divulgado</span></div>
+</div>
+
+<h2>Quem sai e para onde</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Com destino definido</h3>
+    <ul>
+      <li><b>Alvariño</b>, lateral: acertou com o Botafogo-SP.</li>
+      <li><b>Nicolas Careca</b>, atacante: vai para o Ceará.</li>
+      <li><b>Hélio Borges</b>, atacante: vai para o Santa Cruz.</li>
+      <li><b>Carlinhos</b>, zagueiro: fim do empréstimo, volta ao Noroeste.</li>
+      <li><b>Diego Mathias</b>, atacante: fim do empréstimo, volta ao Noroeste.</li>
+      <li><b>Maykon Jesus</b>, lateral-esquerdo: fim do empréstimo, volta ao Atlético-MG.</li>
+    </ul>
+  </div>
+  <div class="m-painel">
+    <h3>Sem destino divulgado</h3>
+    <ul>
+      <li><b>Carlão</b>, atacante: reserva imediato de Robson, com seis gols em 2026. A imprensa cearense o aponta como reforço encaminhado do Ceará.</li>
+      <li><b>Vinícius Paiva</b>, atacante: titular frequente pela ponta esquerda.</li>
+      <li><b>Titi Ortiz</b>, atacante: marcou o gol de empate no 2 a 2 com o Vila Nova.</li>
+      <li><b>Jhilmar Lora</b>, lateral-direito.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>O que muda no elenco</h2>
+<p>O ataque é o setor mais mexido. Com seis saídas, ficam no grupo Robson, Reidiney, Ronald Barcellos e Jardiel, e o futuro de Rômulo, camisa 10 do acesso, depende do Palmeiras, dono de 70% dos direitos. Nas laterais, saem Alvariño, Jhilmar Lora e Maykon Jesus, o que ajuda a explicar a negociação com o lateral-direito <a href="/noticias/hereda-acerta-com-furia-novorizontino-2027">Hereda, do CRB</a>, que a Placar trata como próxima de ser concluída.</p>
+<p>Somadas às despedidas de <a href="/noticias/marlon-se-despede-do-novorizontino">Marlon</a> e de Iván Alvariño e à aposentadoria de Renato Palm, as saídas mostram o tamanho da renovação que o Tigre faz para a estreia na Série A. Enderson Moreira segue no comando e terá até 10 de janeiro, estreia do Paulistão contra o Corinthians, para montar o novo grupo.</p>
+
+<div class="m-chips">
+  <span class="m-urgente">10 saídas confirmadas</span><span>Hereda: negociação avançada</span><span>Rômulo: futuro em aberto</span>
+</div>
+
+<p>Leia também: <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">o balanço dos contratos para 2027</a>, <a href="/noticias/romulo-futuro-novorizontino-palmeiras-fluminense">o caso Rômulo</a> e <a href="/noticias/furia-novorizontino-verdade-ou-boato-10-teorias">verdade ou boato: as teorias sobre o futuro do Tigre</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>As saídas foram confirmadas pela diretoria do Novorizontino à revista Placar, em reportagem de 5 de dezembro de 2026. As posições de alguns jogadores foram completadas com a base de dados do portal. O portal atualiza esta matéria a cada nova saída ou contratação anunciada.</p>
 </div>
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
   {
+    id: 'estatica-novorizontino-10-saidas',
+    titulo: 'Reformulação: Novorizontino confirma saída de 10 jogadores do elenco campeão da Série B',
+    slug: 'novorizontino-confirma-saida-de-10-jogadores',
+    categoria: 'Mercado',
+    resumo_ia: 'Hélio Borges, Carlão, Nicolas Careca, Maykon Jesus e mais seis jogadores deixam o FURIA Novorizontino, segundo a Placar. Veja a lista, os destinos e o que muda no elenco para a Série A.',
+    titulo_seo: 'Novorizontino confirma 10 saídas: veja a lista e os destinos',
+    descricao_seo: 'Hélio Borges, Carlão, Nicolas Careca, Maykon Jesus e mais seis deixam o FURIA Novorizontino. Veja quem sai, para onde e o que muda no elenco para 2027.',
+    palavras_chave: ['Novorizontino saídas', 'FURIA Novorizontino', 'elenco Novorizontino 2027', 'Hélio Borges Santa Cruz', 'Carlão Novorizontino', 'Nicolas Careca Ceará', 'Maykon Jesus', 'mercado da bola Novorizontino'],
+    faq: [
+      { pergunta: 'Quais jogadores saíram do Novorizontino?', resposta: 'Alvariño, Nicolas Careca, Hélio Borges, Carlinhos, Diego Mathias, Maykon Jesus, Carlão, Vinícius Paiva, Titi Ortiz e Jhilmar Lora, segundo a Placar.' },
+      { pergunta: 'Para onde vai Hélio Borges?', resposta: 'Para o Santa Cruz, segundo a Placar.' },
+      { pergunta: 'O Novorizontino já contratou alguém para 2027?', resposta: 'O lateral-direito Hereda, do CRB, está com negociação avançada, mas ainda não foi anunciado.' },
+    ],
+    conteudo: SAIDAS_10.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/novorizontino-10-saidas.webp',
+    capa_mobile: '/img/materias/novorizontino-10-saidas-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-05T20:45:00-03:00',
+    fonte_nome: 'Placar',
+    fonte_url: 'https://placar.com.br/mercado-da-bola/campeao-da-serie-b-novorizontino-confirma-saida-de-dez-jogadores/',
+  },
+  {
     id: 'estatica-hereda-novorizontino',
-    titulo: 'Hereda no Tigre: lateral-direito do CRB acerta com o FURIA Novorizontino, segundo jornalista',
+    titulo: 'Hereda no Tigre: lateral-direito do CRB está perto de fechar com o FURIA Novorizontino',
     slug: 'hereda-acerta-com-furia-novorizontino-2027',
     categoria: 'Mercado',
     resumo_ia: 'O lateral-direito de 28 anos, que teve a melhor temporada da carreira pelo CRB, seria o primeiro reforço do Tigre para a Série A de 2027. Ainda não há anúncio oficial.',
-    titulo_seo: 'Hereda no Novorizontino: lateral do CRB acerta para 2027',
-    descricao_seo: 'Hereda, lateral-direito do CRB, acertou com o FURIA Novorizontino para 2027, segundo o jornalista Lucas Rossafa. Veja números e o que se sabe.',
+    titulo_seo: 'Hereda no Novorizontino: lateral do CRB perto de fechar',
+    descricao_seo: 'Hereda, lateral-direito do CRB, está perto de fechar com o FURIA Novorizontino para 2027, segundo a Placar e o jornalista Lucas Rossafa. Veja os números.',
     palavras_chave: ['Hereda', 'Hereda Novorizontino', 'Hereda CRB', 'reforço Novorizontino 2027', 'FURIA Novorizontino', 'mercado da bola Novorizontino'],
     faq: [
-      { pergunta: 'Hereda fechou com o Novorizontino?', resposta: 'Segundo o jornalista Lucas Rossafa, sim, para 2027. O clube ainda não anunciou oficialmente.' },
+      { pergunta: 'Hereda fechou com o Novorizontino?', resposta: 'A negociação está avançada, segundo a revista Placar e o jornalista Lucas Rossafa. O clube ainda não anunciou oficialmente.' },
       { pergunta: 'Quais os números de Hereda em 2026?', resposta: 'Três gols e sete assistências em 47 jogos pelo CRB, segundo o Lance.' },
     ],
     conteudo: HEREDA_NOVORIZONTINO.trim(),
@@ -740,9 +817,9 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/hereda-novorizontino.webp',
     capa_mobile: '/img/materias/hereda-novorizontino-mobile.webp',
     credito_capa: 'Arte: Portal O Novorizontino',
-    criado_em: '2026-12-04T14:30:00-03:00',
-    fonte_nome: 'Lucas Rossafa',
-    fonte_url: 'https://x.com/lucas_rossafa',
+    criado_em: '2026-12-05T20:30:00-03:00',
+    fonte_nome: 'Placar',
+    fonte_url: 'https://placar.com.br/mercado-da-bola/campeao-da-serie-b-novorizontino-confirma-saida-de-dez-jogadores/',
   },
   {
     id: 'estatica-cesar-martins-novo-horizonte',
@@ -844,6 +921,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     id: 'estatica-mercado-carlao-nicolas-careca-ceara',
     titulo: 'Mercado: Carlão e Nicolas Careca, campeões pelo Tigre, encaminham ida para o Ceará',
     slug: 'mercado-carlao-nicolas-careca-ceara',
+    atualizado_em: '2026-12-05T20:30:00-03:00',
     categoria: 'Mercado',
     resumo_ia: 'Os dois atacantes do elenco campeão da Série B estão encaminhados com o Ceará para 2027, segundo a imprensa de Fortaleza. Ainda não há anúncio oficial.',
     conteudo: MERCADO_CARLAO_CARECA.trim(),
@@ -905,6 +983,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     id: 'estatica-balanco-contratos-elenco-2027',
     titulo: 'Quem fica, quem sai: o balanço dos contratos do Tigre para 2027',
     slug: 'balanco-contratos-elenco-novorizontino-2027',
+    atualizado_em: '2026-12-05T20:30:00-03:00',
     categoria: 'Mercado',
     resumo_ia: 'Onze jogadores do elenco campeão já têm contrato para 2027, Sander e Madson renovaram, Renato Palm se aposentou e Iván Alvariño se despediu. Veja até quando vai cada vínculo e quem ainda vai ser definido.',
     conteudo: BALANCO_CONTRATOS.trim(),

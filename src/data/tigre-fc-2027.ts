@@ -33,7 +33,8 @@ export const TECNICO_2027 = {
 const F = '/tigre-fc/atletas';
 
 // Elenco conforme a página oficial do clube (gremionovorizontino.com.br/elenco, 28/11/2026), 36 atletas (33 após as saídas de Iván, Renato Palm e Marlon).
-// Marlon se despediu em 01/12/2026, Iván Alvariño anunciou a saída em 28/11/2026 e Renato Palm, a aposentadoria em 25/11/2026. Sem quem já saiu
+// Em 05/12/2026 a diretoria confirmou 10 saídas (Placar): Alvariño, Nicolas Careca, Hélio Borges, Carlinhos,
+// Diego Mathias, Maykon Jesus, Carlão, Vinícius Paiva, Titi Ortiz e Jhilmar Lora. Marlon se despediu em 01/12/2026, Iván Alvariño anunciou a saída em 28/11/2026 e Renato Palm, a aposentadoria em 25/11/2026. Sem quem já saiu
 // (Dantas → Athletico-PR em jul/26; Mayk → Remo em mar/26). Contratos conforme base do portal (abr/26)
 // e anúncios de renovação de nov/26. Atualize o status à medida que o clube anunciar renovações e saídas.
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
@@ -49,13 +50,10 @@ export const ELENCO_2027: Atleta2027[] = [
   // Laterais
   a('madson', 'Madson', 'LAT', undefined, 'renovado', '2027-12', { detalhe: 'Lateral-direito' }),
   a('sander', 'Sander', 'LAT', 5, 'renovado', '2027-12', { detalhe: 'Lateral-esquerdo' }),
-  a('maykon-jesus', 'Maykon Jesus', 'LAT', 66, 'definir', '2026-12', { detalhe: 'Lateral-esquerdo' }),
-  a('lora', 'Jhilmar Lora', 'LAT', 24, 'definir', '2026-12', { detalhe: 'Lateral-direito' }),
   a('arthur-barbosa', 'Arthur Barbosa', 'LAT', undefined, 'definir', '2026-12', { detalhe: 'Lateral-direito' }),
   // Zagueiros
   a('patrick', 'Patrick', 'ZAG', 4, 'contrato', '2027-12'),
   a('eduardo-brock', 'Eduardo Brock', 'ZAG', 14, 'contrato', '2027-12'),
-  a('carlinhos', 'Carlinhos', 'ZAG', 3, 'definir', '2026-12'),
   a('gabriel-bahia', 'Gabriel Bahia', 'ZAG', 26, 'definir', '2026-12'),
   // Volantes
   a('luis-oyama', 'Luís Oyama', 'VOL', 6, 'renovado', '2027-12'),
@@ -69,16 +67,10 @@ export const ELENCO_2027: Atleta2027[] = [
   a('matheus-bianqui', 'Matheus Bianqui', 'MEI', 17, 'definir', '2026-12'),
   a('hector-bianchi', 'Hector', 'MEI', 35, 'definir', '2026-12'),
   // Atacantes
-  a('helio-borges', 'Hélio Borges', 'ATA', 41, 'contrato', '2027-12'),
   a('robson', 'Robson', 'ATA', 11, 'definir', '2026-12'),
   a('reidiney', 'Reidiney', 'ATA', undefined, 'definir', '2026-12'),
-  a('carlao', 'Carlão', 'ATA', 9, 'definir', '2026-11'),
   a('ronald-barcellos', 'Ronald Barcellos', 'ATA', 7, 'definir', '2026-11'),
-  a('vinicius-paiva', 'Vinícius Paiva', 'ATA', 16, 'definir', '2026-12'),
-  a('diego-mathias', 'Diego Mathias', 'ATA', 27, 'definir', '2026-12'),
   a('jardiel', 'Jardiel', 'ATA', 40, 'definir', '2026-12'),
-  a('nicolas-careca', 'Nicolas Careca', 'ATA', 30, 'definir', '2026-11'),
-  a('titi-ortiz', 'Titi Ortiz', 'ATA', 8, 'definir', '2026-12'),
 ];
 
 /** Quantos cards "reforço a anunciar" mostrar no elenco (o clube trabalha para fechar o grupo). */
