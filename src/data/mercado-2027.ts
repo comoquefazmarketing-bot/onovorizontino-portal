@@ -1,0 +1,57 @@
+// Placar do Mercado 2027 — chegadas, saídas e negociações do FURIA Novorizontino.
+// Atualize aqui a cada novidade: o painel da home e a página /mercado leem este arquivo.
+// Regra editorial: só entra o que tem fonte. "status" diz o grau de confirmação.
+
+export type TipoMovimento = 'chegada' | 'saida' | 'negociacao';
+export type StatusMovimento =
+  | 'oficial'          // anunciado pelo clube
+  | 'diretoria'        // confirmado pela diretoria à imprensa
+  | 'encaminhado'      // apurado por veículo sério, sem anúncio
+  | 'negociacao'       // conversa em andamento
+  | 'aberto'           // futuro indefinido
+  | 'aposentadoria';
+
+export interface Movimento {
+  nome: string;
+  posicao: string;
+  tipo: TipoMovimento;
+  status: StatusMovimento;
+  /** Para onde vai (saída) ou de onde vem (chegada/negociação). */
+  clube?: string;
+  detalhe?: string;
+  fonte: string;
+  /** Matéria do portal sobre o caso. */
+  materia?: string;
+  data: string; // AAAA-MM-DD da informação
+}
+
+export const MERCADO_ATUALIZADO_EM = '2026-12-05';
+
+export const MERCADO_2027: Movimento[] = [
+  // ── Em negociação / em aberto
+  { nome: 'Hereda', posicao: 'Lateral-direito', tipo: 'negociacao', status: 'negociacao', clube: 'CRB', detalhe: 'Negociação avançada', fonte: 'Placar e Lucas Rossafa', materia: 'hereda-acerta-com-furia-novorizontino-2027', data: '2026-12-05' },
+  { nome: 'Rômulo', posicao: 'Meia-atacante', tipo: 'negociacao', status: 'aberto', detalhe: 'Do Palmeiras; empréstimo termina em dezembro', fonte: 'ESPN e The Football', materia: 'romulo-futuro-novorizontino-palmeiras-fluminense', data: '2026-12-01' },
+
+  // ── Saídas
+  { nome: 'Nicolas Careca', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', clube: 'Ceará', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
+  { nome: 'Hélio Borges', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', clube: 'Santa Cruz', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
+  { nome: 'Carlão', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', detalhe: 'Encaminhado com o Ceará, segundo a imprensa cearense', fonte: 'Placar', materia: 'mercado-carlao-nicolas-careca-ceara', data: '2026-12-05' },
+  { nome: 'Alvariño', posicao: 'Defensor', tipo: 'saida', status: 'diretoria', clube: 'Botafogo-SP', fonte: 'Placar', materia: 'ivan-alvarino-se-despede-do-novorizontino', data: '2026-12-05' },
+  { nome: 'Carlinhos', posicao: 'Zagueiro', tipo: 'saida', status: 'diretoria', clube: 'Noroeste', detalhe: 'Fim de empréstimo', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
+  { nome: 'Diego Mathias', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', clube: 'Noroeste', detalhe: 'Fim de empréstimo', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
+  { nome: 'Maykon Jesus', posicao: 'Lateral-esquerdo', tipo: 'saida', status: 'diretoria', clube: 'Atlético-MG', detalhe: 'Fim de empréstimo', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
+  { nome: 'Vinícius Paiva', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
+  { nome: 'Titi Ortiz', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
+  { nome: 'Jhilmar Lora', posicao: 'Lateral-direito', tipo: 'saida', status: 'diretoria', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
+  { nome: 'Marlon', posicao: 'Meio-campista', tipo: 'saida', status: 'encaminhado', detalhe: 'Fim de ciclo após quatro temporadas', fonte: 'Esperança FM', materia: 'marlon-se-despede-do-novorizontino', data: '2026-12-01' },
+  { nome: 'Renato Palm', posicao: 'Zagueiro', tipo: 'saida', status: 'aposentadoria', detalhe: 'Encerrou a carreira', fonte: 'Anúncio do jogador', materia: 'balanco-contratos-elenco-novorizontino-2027', data: '2026-11-25' },
+];
+
+export const ROTULO_STATUS: Record<StatusMovimento, string> = {
+  oficial: 'Oficial',
+  diretoria: 'Confirmado',
+  encaminhado: 'Confirmado',
+  negociacao: 'Em negociação',
+  aberto: 'Em aberto',
+  aposentadoria: 'Aposentadoria',
+};

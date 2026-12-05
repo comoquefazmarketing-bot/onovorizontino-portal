@@ -12,6 +12,7 @@ import PartidaEncontrada from '@/components/home/PartidaEncontrada';
 import { jsonLdSeguro } from '@/lib/html-seguro';
 import ContagemJogo from '@/components/tigre-fc/ContagemJogo';
 import PlacarTorcida from '@/components/tigre-fc/jogador/PlacarTorcida';
+import PlacarMercado from '@/components/portal/PlacarMercado';
 
 /* ── Metadata estática da home ──────────────────────────────────────────── */
 export const metadata: Metadata = {
@@ -171,6 +172,7 @@ export default async function Home() {
         <ContagemJogo />
         <ProximoJogo jogo={jogo} />
         <HomeHero />
+        <PlacarMercado />
         <PlacarTorcida variante="home" />
         <NovaEraFuria />
         <HomeNewsGrid />
