@@ -416,6 +416,7 @@ const REPERCUSSAO_COLETIVA = `
 `;
 
 const MERCADO_CARLAO_CARECA = `
+<div class="m-painel m-painel-nota"><h3>Atualização · 5 de dezembro</h3><p>Segundo a revista Placar, a diretoria confirmou as saídas de Carlão e Nicolas Careca, numa lista de 10 jogadores que deixam o clube. Hélio Borges, citado abaixo com contrato até 2027, também sai, rumo ao Santa Cruz. <a href="/noticias/novorizontino-confirma-saida-de-10-jogadores">Veja a matéria das 10 saídas</a>.</p></div>
 <p class="m-credito">Fontes: Esportes O POVO, Diário do Nordeste, Meu Vozão e Canal do Vozão · Arte: Portal O Novorizontino</p>
 
 <p>O mercado da bola chegou ao Tigre. <strong>Carlão e Nicolas Careca</strong>, dois atacantes do elenco campeão da Série B, estão encaminhados com o <strong>Ceará</strong> para 2027, segundo a imprensa de Fortaleza. Os dois terminaram o vínculo com o Novorizontino em novembro e chegariam sem custo de transferência. Até a publicação desta matéria, nenhum dos clubes tinha confirmado oficialmente os acertos.</p>
@@ -447,10 +448,10 @@ const MERCADO_CARLAO_CARECA = `
 </ol>
 
 <h2>O que muda no ataque do Tigre</h2>
-<p><strong>Atualização de 5 de dezembro:</strong> segundo a revista Placar, a diretoria do Novorizontino confirmou as saídas de Carlão e Nicolas Careca, dentro de uma lista de 10 jogadores que deixam o clube. Hélio Borges, que tinha contrato até 2027, também sai, rumo ao Santa Cruz. Veja <a href="/noticias/novorizontino-confirma-saida-de-10-jogadores">a lista completa das saídas</a>.</p>
+<p>As duas saídas abrem espaço no setor que mais rodou na Série B. Para a Série A, o Tigre já tem <strong>Hélio Borges</strong> com contrato até o fim de 2027, e a situação de outros atacantes, como Robson, Reidiney, Vinícius Paiva, Diego Mathias, Jardiel e Titi Ortiz, ainda vai ser definida. Na coletiva desta segunda-feira, o clube confirmou que o futebol segue com a estrutura do Novorizontino, e é dela que devem sair as reposições.</p>
 
 <div class="m-chips">
-  <span class="m-urgente">Carlão · saída confirmada</span><span class="m-urgente">Nicolas Careca · saída confirmada, rumo ao Ceará</span><span class="m-urgente">Hélio Borges · rumo ao Santa Cruz</span>
+  <span class="m-urgente">Carlão · encaminhado com o Ceará</span><span class="m-urgente">Nicolas Careca · encaminhado com o Ceará</span><span>Hélio Borges · contrato até dez/2027</span>
 </div>
 
 <p>Veja como está cada contrato no <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">balanço do elenco para 2027</a> e o que saiu da <a href="/noticias/repercussao-coletiva-furia-novorizontino">primeira coletiva do FURIA Novorizontino</a>.</p>
