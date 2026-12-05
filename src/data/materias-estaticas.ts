@@ -177,7 +177,6 @@ const ALVARINO = `
 `;
 
 const BALANCO_CONTRATOS = `
-<div class="m-painel m-painel-nota"><h3>Atualização · 5 de dezembro</h3><p>Segundo a revista Placar, a diretoria confirmou 10 saídas: Alvariño, Nicolas Careca, Hélio Borges, Carlinhos, Diego Mathias, Maykon Jesus, Carlão, Vinícius Paiva, Titi Ortiz e Jhilmar Lora. Marlon também se despediu. <a href="/noticias/novorizontino-confirma-saida-de-10-jogadores">Veja a lista completa</a>.</p></div>
 
 <p class="m-credito">Arte: Tigre FC · Portal O Novorizontino</p>
 
@@ -416,7 +415,6 @@ const REPERCUSSAO_COLETIVA = `
 `;
 
 const MERCADO_CARLAO_CARECA = `
-<div class="m-painel m-painel-nota"><h3>Atualização · 5 de dezembro</h3><p>Segundo a revista Placar, a diretoria confirmou as saídas de Carlão e Nicolas Careca, numa lista de 10 jogadores que deixam o clube. Hélio Borges, citado abaixo com contrato até 2027, também sai, rumo ao Santa Cruz. <a href="/noticias/novorizontino-confirma-saida-de-10-jogadores">Veja a matéria das 10 saídas</a>.</p></div>
 <p class="m-credito">Fontes: Esportes O POVO, Diário do Nordeste, Meu Vozão e Canal do Vozão · Arte: Portal O Novorizontino</p>
 
 <p>O mercado da bola chegou ao Tigre. <strong>Carlão e Nicolas Careca</strong>, dois atacantes do elenco campeão da Série B, estão encaminhados com o <strong>Ceará</strong> para 2027, segundo a imprensa de Fortaleza. Os dois terminaram o vínculo com o Novorizontino em novembro e chegariam sem custo de transferência. Até a publicação desta matéria, nenhum dos clubes tinha confirmado oficialmente os acertos.</p>
@@ -922,7 +920,6 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     id: 'estatica-mercado-carlao-nicolas-careca-ceara',
     titulo: 'Mercado: Carlão e Nicolas Careca, campeões pelo Tigre, encaminham ida para o Ceará',
     slug: 'mercado-carlao-nicolas-careca-ceara',
-    atualizado_em: '2026-12-05T20:30:00-03:00',
     categoria: 'Mercado',
     resumo_ia: 'Os dois atacantes do elenco campeão da Série B estão encaminhados com o Ceará para 2027, segundo a imprensa de Fortaleza. Ainda não há anúncio oficial.',
     conteudo: MERCADO_CARLAO_CARECA.trim(),
@@ -984,7 +981,6 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     id: 'estatica-balanco-contratos-elenco-2027',
     titulo: 'Quem fica, quem sai: o balanço dos contratos do Tigre para 2027',
     slug: 'balanco-contratos-elenco-novorizontino-2027',
-    atualizado_em: '2026-12-05T20:30:00-03:00',
     categoria: 'Mercado',
     resumo_ia: 'Onze jogadores do elenco campeão já têm contrato para 2027, Sander e Madson renovaram, Renato Palm se aposentou e Iván Alvariño se despediu. Veja até quando vai cada vínculo e quem ainda vai ser definido.',
     conteudo: BALANCO_CONTRATOS.trim(),
