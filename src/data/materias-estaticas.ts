@@ -774,10 +774,10 @@ const SAIDAS_10 = `
 </div>
 `;
 
-const SERGIO_ROSA_REFORCOS = `
+const MARCIO_FLORES_REFORCOS = `
 <p class="m-credito">Entrevista exclusiva ao Portal O Novorizontino · Arte: Portal O Novorizontino</p>
 
-<p>O <strong>FURIA Novorizontino</strong> trabalha com <strong>pelo menos dez reforços</strong> para 2027, em todos os setores do campo. A informação foi passada ao Portal O Novorizontino por <strong>Sérgio Rosa</strong>, assessor executivo do clube, em entrevista exclusiva neste sábado (5). Segundo ele, parte desses jogadores já tem pré-contrato assinado e outra parte ainda está em negociação.</p>
+<p>O <strong>FURIA Novorizontino</strong> trabalha com <strong>pelo menos dez reforços</strong> para 2027, em todos os setores do campo. A informação foi passada ao Portal O Novorizontino por <strong>Marcio Flores</strong>, assessor executivo do clube, em entrevista exclusiva neste sábado (5). Segundo ele, parte desses jogadores já tem pré-contrato assinado e outra parte ainda está em negociação.</p>
 
 <div class="m-stats">
   <div><b>10+</b><span>reforços programados pela diretoria</span></div>
@@ -787,11 +787,11 @@ const SERGIO_ROSA_REFORCOS = `
 </div>
 
 <h2>Pré-contratos e negociações</h2>
-<p>Sérgio Rosa contou que o planejamento contempla todos os setores, da defesa ao ataque. Alguns nomes já estão garantidos por pré-contrato, o acordo que vale a partir do fim do vínculo atual do jogador, enquanto outros seguem em conversa. O dirigente não revelou nomes, e o clube ainda não anunciou nenhuma contratação para 2027.</p>
+<p>Marcio Flores contou que o planejamento contempla todos os setores, da defesa ao ataque. Alguns nomes já estão garantidos por pré-contrato, o acordo que vale a partir do fim do vínculo atual do jogador, enquanto outros seguem em conversa. O dirigente não revelou nomes, e o clube ainda não anunciou nenhuma contratação para 2027.</p>
 <p>O número bate com o tamanho da reformulação. Até aqui, o Tigre confirmou <a href="/noticias/novorizontino-confirma-saida-de-10-jogadores">dez saídas</a>, além das despedidas de <a href="/noticias/marlon-se-despede-do-novorizontino">Marlon</a> e da aposentadoria de Renato Palm. O caso mais adiantado conhecido publicamente é o do lateral-direito <a href="/noticias/hereda-acerta-com-furia-novorizontino-2027">Hereda, do CRB</a>, que a imprensa trata como negociação avançada.</p>
 
 <h2>Um "nome", mas pensando no vestiário</h2>
-<p>A diretoria também quer trazer um jogador de <strong>"nome"</strong>, um reforço de peso para a primeira Série A da história do clube. Mas, segundo Sérgio Rosa, a escolha passa pelo vestiário: o grupo do acesso é visto como um dos trunfos do Tigre, e quem chegar precisa vir para somar, não para desequilibrar o ambiente.</p>
+<p>A diretoria também quer trazer um jogador de <strong>"nome"</strong>, um reforço de peso para a primeira Série A da história do clube. Mas, segundo Marcio Flores, a escolha passa pelo vestiário: o grupo do acesso é visto como um dos trunfos do Tigre, e quem chegar precisa vir para somar, não para desequilibrar o ambiente.</p>
 <p>O assessor resumiu o momento dizendo que o clube segue firme na montagem de uma equipe competitiva para as três competições de 2027: <strong>Paulistão, Série A do Brasileirão e Copa do Brasil</strong>.</p>
 
 <div class="m-duo">
@@ -824,26 +824,26 @@ const SERGIO_ROSA_REFORCOS = `
 
 <div class="m-painel m-painel-nota">
   <h3>Sobre esta matéria</h3>
-  <p>As informações foram dadas por Sérgio Rosa, assessor executivo do FURIA Novorizontino, em entrevista ao jornalista Felipe Makarios, do Portal O Novorizontino, em 5 de dezembro de 2026. As falas do dirigente estão reproduzidas de forma indireta.</p>
+  <p>As informações foram dadas por Marcio Flores, assessor executivo do FURIA Novorizontino, em entrevista ao jornalista Felipe Makarios, do Portal O Novorizontino, em 5 de dezembro de 2026. As falas do dirigente estão reproduzidas de forma indireta.</p>
 </div>
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
   {
-    id: 'estatica-sergio-rosa-reforcos',
-    titulo: 'Exclusivo: FURIA Novorizontino programa pelo menos dez reforços para 2027, diz Sérgio Rosa',
-    slug: 'exclusivo-sergio-rosa-novorizontino-dez-reforcos-2027',
+    id: 'estatica-marcio-flores-reforcos',
+    titulo: 'Exclusivo: FURIA Novorizontino programa pelo menos dez reforços para 2027, diz Marcio Flores',
+    slug: 'exclusivo-marcio-flores-novorizontino-dez-reforcos-2027',
     categoria: 'Mercado',
     resumo_ia: 'Em entrevista ao portal, o assessor executivo do clube contou que há reforços com pré-contrato e outros em negociação, em todos os setores, e que a diretoria quer um jogador de "nome" sem perder o vestiário.',
     titulo_seo: 'Novorizontino programa 10 reforços para 2027, diz dirigente',
-    descricao_seo: 'Exclusivo: Sérgio Rosa, assessor executivo do FURIA Novorizontino, diz que o clube programa ao menos dez reforços, alguns com pré-contrato, e quer um jogador de nome.',
-    palavras_chave: ['reforços Novorizontino 2027', 'Novorizontino contratações', 'Sérgio Rosa Novorizontino', 'FURIA Novorizontino', 'mercado da bola Novorizontino', 'Novorizontino Série A 2027'],
+    descricao_seo: 'Exclusivo: Marcio Flores, assessor executivo do FURIA Novorizontino, diz que o clube programa ao menos dez reforços, alguns com pré-contrato, e quer um jogador de nome.',
+    palavras_chave: ['reforços Novorizontino 2027', 'Novorizontino contratações', 'Marcio Flores Novorizontino', 'FURIA Novorizontino', 'mercado da bola Novorizontino', 'Novorizontino Série A 2027'],
     faq: [
-      { pergunta: 'Quantos reforços o Novorizontino vai contratar para 2027?', resposta: 'Pelo menos dez, em todos os setores, segundo Sérgio Rosa, assessor executivo do clube, em entrevista ao Portal O Novorizontino.' },
-      { pergunta: 'O Novorizontino já tem reforços garantidos?', resposta: 'Segundo Sérgio Rosa, alguns jogadores já assinaram pré-contrato e outros estão em negociação. O clube ainda não anunciou nomes.' },
+      { pergunta: 'Quantos reforços o Novorizontino vai contratar para 2027?', resposta: 'Pelo menos dez, em todos os setores, segundo Marcio Flores, assessor executivo do clube, em entrevista ao Portal O Novorizontino.' },
+      { pergunta: 'O Novorizontino já tem reforços garantidos?', resposta: 'Segundo Marcio Flores, alguns jogadores já assinaram pré-contrato e outros estão em negociação. O clube ainda não anunciou nomes.' },
       { pergunta: 'Quais competições o Novorizontino disputa em 2027?', resposta: 'Paulistão, Série A do Brasileirão e Copa do Brasil.' },
     ],
-    conteudo: SERGIO_ROSA_REFORCOS.trim(),
+    conteudo: MARCIO_FLORES_REFORCOS.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/novorizontino-dez-reforcos.webp',
     capa_mobile: '/img/materias/novorizontino-dez-reforcos-mobile.webp',

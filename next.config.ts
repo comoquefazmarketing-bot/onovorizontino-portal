@@ -17,6 +17,12 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
 
+  async redirects() {
+    return [
+      { source: '/noticias/exclusivo-sergio-rosa-novorizontino-dez-reforcos-2027', destination: '/noticias/exclusivo-marcio-flores-novorizontino-dez-reforcos-2027', permanent: true },
+    ];
+  },
+
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'placehold.co' },
