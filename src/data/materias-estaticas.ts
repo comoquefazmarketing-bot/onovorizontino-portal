@@ -774,7 +774,82 @@ const SAIDAS_10 = `
 </div>
 `;
 
+const SERGIO_ROSA_REFORCOS = `
+<p class="m-credito">Entrevista exclusiva ao Portal O Novorizontino · Arte: Portal O Novorizontino</p>
+
+<p>O <strong>FURIA Novorizontino</strong> trabalha com <strong>pelo menos dez reforços</strong> para 2027, em todos os setores do campo. A informação foi passada ao Portal O Novorizontino por <strong>Sérgio Rosa</strong>, assessor executivo do clube, em entrevista exclusiva neste sábado (5). Segundo ele, parte desses jogadores já tem pré-contrato assinado e outra parte ainda está em negociação.</p>
+
+<div class="m-stats">
+  <div><b>10+</b><span>reforços programados pela diretoria</span></div>
+  <div><b>3</b><span>competições em 2027</span></div>
+  <div><b>12</b><span>saídas já confirmadas</span></div>
+  <div><b>0</b><span>reforços anunciados até agora</span></div>
+</div>
+
+<h2>Pré-contratos e negociações</h2>
+<p>Sérgio Rosa contou que o planejamento contempla todos os setores, da defesa ao ataque. Alguns nomes já estão garantidos por pré-contrato, o acordo que vale a partir do fim do vínculo atual do jogador, enquanto outros seguem em conversa. O dirigente não revelou nomes, e o clube ainda não anunciou nenhuma contratação para 2027.</p>
+<p>O número bate com o tamanho da reformulação. Até aqui, o Tigre confirmou <a href="/noticias/novorizontino-confirma-saida-de-10-jogadores">dez saídas</a>, além das despedidas de <a href="/noticias/marlon-se-despede-do-novorizontino">Marlon</a> e da aposentadoria de Renato Palm. O caso mais adiantado conhecido publicamente é o do lateral-direito <a href="/noticias/hereda-acerta-com-furia-novorizontino-2027">Hereda, do CRB</a>, que a imprensa trata como negociação avançada.</p>
+
+<h2>Um "nome", mas pensando no vestiário</h2>
+<p>A diretoria também quer trazer um jogador de <strong>"nome"</strong>, um reforço de peso para a primeira Série A da história do clube. Mas, segundo Sérgio Rosa, a escolha passa pelo vestiário: o grupo do acesso é visto como um dos trunfos do Tigre, e quem chegar precisa vir para somar, não para desequilibrar o ambiente.</p>
+<p>O assessor resumiu o momento dizendo que o clube segue firme na montagem de uma equipe competitiva para as três competições de 2027: <strong>Paulistão, Série A do Brasileirão e Copa do Brasil</strong>.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que já se sabe</h3>
+    <ul>
+      <li>Pelo menos dez reforços programados, em todos os setores.</li>
+      <li>Parte já tem pré-contrato; parte está em negociação.</li>
+      <li>Há intenção de trazer um jogador de "nome".</li>
+    </ul>
+  </div>
+  <div class="m-painel">
+    <h3>O que ainda falta</h3>
+    <ul>
+      <li>Os nomes dos reforços, que o clube não divulgou.</li>
+      <li>O primeiro anúncio oficial.</li>
+      <li>Quem seria o jogador de "nome".</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Calendário apertado</h2>
+<p>O tempo é curto. O Paulistão começa em 10 de janeiro, contra o Corinthians, em Itaquera, e Enderson Moreira terá pouco mais de um mês para integrar os novos nomes ao grupo que fica. Acompanhe cada chegada e cada saída no <a href="/mercado">Placar do Mercado</a> do portal.</p>
+
+<div class="m-chips">
+  <span class="m-urgente">Exclusivo</span><span>10+ reforços programados</span><span>Pré-contratos assinados</span><span>Um "nome" na mira</span>
+</div>
+
+<p>Leia também: <a href="/noticias/novorizontino-confirma-saida-de-10-jogadores">as 10 saídas confirmadas</a>, <a href="/noticias/hereda-acerta-com-furia-novorizontino-2027">o caso Hereda</a> e <a href="/noticias/furia-novorizontino-verdade-ou-boato-10-teorias">verdade ou boato: as teorias sobre o futuro do Tigre</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>As informações foram dadas por Sérgio Rosa, assessor executivo do FURIA Novorizontino, em entrevista ao jornalista Felipe Makarios, do Portal O Novorizontino, em 5 de dezembro de 2026. As falas do dirigente estão reproduzidas de forma indireta.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-sergio-rosa-reforcos',
+    titulo: 'Exclusivo: FURIA Novorizontino programa pelo menos dez reforços para 2027, diz Sérgio Rosa',
+    slug: 'exclusivo-sergio-rosa-novorizontino-dez-reforcos-2027',
+    categoria: 'Mercado',
+    resumo_ia: 'Em entrevista ao portal, o assessor executivo do clube contou que há reforços com pré-contrato e outros em negociação, em todos os setores, e que a diretoria quer um jogador de "nome" sem perder o vestiário.',
+    titulo_seo: 'Novorizontino programa 10 reforços para 2027, diz dirigente',
+    descricao_seo: 'Exclusivo: Sérgio Rosa, assessor executivo do FURIA Novorizontino, diz que o clube programa ao menos dez reforços, alguns com pré-contrato, e quer um jogador de nome.',
+    palavras_chave: ['reforços Novorizontino 2027', 'Novorizontino contratações', 'Sérgio Rosa Novorizontino', 'FURIA Novorizontino', 'mercado da bola Novorizontino', 'Novorizontino Série A 2027'],
+    faq: [
+      { pergunta: 'Quantos reforços o Novorizontino vai contratar para 2027?', resposta: 'Pelo menos dez, em todos os setores, segundo Sérgio Rosa, assessor executivo do clube, em entrevista ao Portal O Novorizontino.' },
+      { pergunta: 'O Novorizontino já tem reforços garantidos?', resposta: 'Segundo Sérgio Rosa, alguns jogadores já assinaram pré-contrato e outros estão em negociação. O clube ainda não anunciou nomes.' },
+      { pergunta: 'Quais competições o Novorizontino disputa em 2027?', resposta: 'Paulistão, Série A do Brasileirão e Copa do Brasil.' },
+    ],
+    conteudo: SERGIO_ROSA_REFORCOS.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/novorizontino-dez-reforcos.webp',
+    capa_mobile: '/img/materias/novorizontino-dez-reforcos-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-05T21:55:00-03:00',
+  },
   {
     id: 'estatica-novorizontino-10-saidas',
     titulo: 'Reformulação: Novorizontino confirma saída de 10 jogadores do elenco campeão da Série B',

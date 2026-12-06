@@ -27,6 +27,9 @@ export interface Movimento {
 
 export const MERCADO_ATUALIZADO_EM = '2026-12-05';
 
+/** Projeção da diretoria, mostrada enquanto não há chegadas anunciadas. */
+export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez reforços, alguns já com pré-contrato, segundo o assessor executivo Sérgio Rosa ao portal.', materia: 'exclusivo-sergio-rosa-novorizontino-dez-reforcos-2027' };
+
 export const MERCADO_2027: Movimento[] = [
   // ── Em negociação / em aberto
   { nome: 'Hereda', posicao: 'Lateral-direito', tipo: 'negociacao', status: 'negociacao', clube: 'CRB', detalhe: 'Negociação avançada', fonte: 'Placar e Lucas Rossafa', materia: 'hereda-acerta-com-furia-novorizontino-2027', data: '2026-12-05' },

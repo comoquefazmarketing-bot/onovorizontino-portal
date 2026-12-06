@@ -1,7 +1,7 @@
 // Server Component — "Placar do Mercado": chegadas × saídas do FURIA Novorizontino para 2027.
 // Lê src/data/mercado-2027.ts. variante "home" mostra um resumo; "pagina" mostra tudo.
 import Link from 'next/link';
-import { MERCADO_2027, MERCADO_ATUALIZADO_EM, ROTULO_STATUS, type Movimento } from '@/data/mercado-2027';
+import { MERCADO_2027, MERCADO_ATUALIZADO_EM, MERCADO_PROJECAO, ROTULO_STATUS, type Movimento } from '@/data/mercado-2027';
 
 const corStatus: Record<Movimento['status'], string> = {
   oficial: 'border-emerald-400/40 bg-emerald-400/10 text-emerald-300',
@@ -81,7 +81,13 @@ export default function PlacarMercado({ variante = 'home' }: { variante?: 'home'
             {chegadas.length ? (
               <ul className="mt-1 divide-y divide-white/5">{chegadas.slice(0, limite).map((m) => <Linha key={m.nome} m={m} />)}</ul>
             ) : (
-              <p className="px-2 py-6 text-sm leading-relaxed text-zinc-400">Nenhum reforço anunciado ainda. O primeiro nome deve sair em breve.</p>
+              <div className="px-2 py-5">
+                <p className="text-sm leading-relaxed text-zinc-400">Nenhum reforço anunciado ainda.</p>
+                <Link href={`/noticias/${MERCADO_PROJECAO.materia}`} className="mt-3 block rounded-lg border border-emerald-400/20 bg-emerald-400/5 p-3 text-sm leading-relaxed text-zinc-200 hover:bg-emerald-400/10">
+                  <span className="mb-1 block text-[9px] font-black uppercase tracking-widest text-emerald-300">Exclusivo</span>
+                  {MERCADO_PROJECAO.texto}
+                </Link>
+              </div>
             )}
           </div>
           <div className="rounded-2xl border border-yellow-500/25 bg-panel p-4">
