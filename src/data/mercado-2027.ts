@@ -58,3 +58,29 @@ export const ROTULO_STATUS: Record<StatusMovimento, string> = {
   aberto: 'Em aberto',
   aposentadoria: 'Aposentadoria',
 };
+
+// ── Especulações e nomes citados
+// Aba separada do placar: nomes que circularam (imprensa, redes, torcida) SEM confirmação.
+// Sempre diga de onde veio o nome e o que o portal apurou. Nunca trate como contratação.
+export interface Especulacao {
+  id: string;            // a-z0-9- (usado na votação da torcida)
+  nome: string;
+  posicao: string;
+  origem: string;        // onde o nome surgiu
+  apuracao: string;      // o que o portal apurou
+  materia?: string;
+  data: string;
+}
+
+export const ESPECULACOES_2027: Especulacao[] = [
+  { id: 'patrick-de-paula', nome: 'Patrick de Paula', posicao: 'Meio-campista', origem: 'Perfil de torcida nas redes', apuracao: 'Sem confirmação do clube ou da imprensa', materia: 'checagem-patrick-de-paula-reinaldo-bolasie-novorizontino', data: '2026-12-02' },
+  { id: 'reinaldo', nome: 'Reinaldo', posicao: 'Lateral-esquerdo', origem: 'Perfil de torcida nas redes', apuracao: 'Sem confirmação do clube ou da imprensa', materia: 'checagem-patrick-de-paula-reinaldo-bolasie-novorizontino', data: '2026-12-02' },
+  { id: 'bolasie', nome: 'Bolasie', posicao: 'Atacante', origem: 'Perfil de torcida nas redes', apuracao: 'Sem confirmação do clube ou da imprensa', materia: 'checagem-patrick-de-paula-reinaldo-bolasie-novorizontino', data: '2026-12-02' },
+];
+
+/** Card do "mistério" na aba de especulações. Apague ou troque quando o nome for revelado. */
+export const MISTERIO_MERCADO = {
+  titulo: 'Quem é o jogador de "nome"?',
+  texto: 'A diretoria quer trazer um reforço de peso, mas sem mexer no vestiário, segundo o assessor executivo Marcio Flores ao portal. Quem você traria?',
+  materia: 'exclusivo-marcio-flores-novorizontino-dez-reforcos-2027',
+};

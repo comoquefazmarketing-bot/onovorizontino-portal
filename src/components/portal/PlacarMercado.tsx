@@ -1,7 +1,9 @@
 // Server Component — "Placar do Mercado": chegadas × saídas do FURIA Novorizontino para 2027.
 // Lê src/data/mercado-2027.ts. variante "home" mostra um resumo; "pagina" mostra tudo.
 import Link from 'next/link';
-import { MERCADO_2027, MERCADO_ATUALIZADO_EM, MERCADO_PROJECAO, ROTULO_STATUS, type Movimento } from '@/data/mercado-2027';
+import AbasMercado from './AbasMercado';
+import EspeculacoesMercado from './EspeculacoesMercado';
+import { ESPECULACOES_2027, MISTERIO_MERCADO, MERCADO_2027, MERCADO_ATUALIZADO_EM, MERCADO_PROJECAO, ROTULO_STATUS, type Movimento } from '@/data/mercado-2027';
 
 const corStatus: Record<Movimento['status'], string> = {
   oficial: 'border-emerald-400/40 bg-emerald-400/10 text-emerald-300',
@@ -75,7 +77,11 @@ export default function PlacarMercado({ variante = 'home' }: { variante?: 'home'
           {negociacoes.length} {negociacoes.length === 1 ? 'caso' : 'casos'} em negociação ou em aberto · atualizado em {dataCurta(MERCADO_ATUALIZADO_EM)}
         </p>
 
-        <div className="mt-10 grid grid-cols-1 items-start gap-4 md:grid-cols-3">
+        <AbasMercado
+          totalEspeculacoes={ESPECULACOES_2027.length}
+          especulacoes={<EspeculacoesMercado itens={ESPECULACOES_2027} misterio={MISTERIO_MERCADO} />}
+          mercado={
+        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-3">
           <div className="rounded-2xl border border-emerald-400/20 bg-panel p-4">
             <h3 className="px-2 text-[11px] font-black uppercase tracking-[0.25em] text-emerald-300">Chegadas</h3>
             {chegadas.length ? (
@@ -104,6 +110,8 @@ export default function PlacarMercado({ variante = 'home' }: { variante?: 'home'
             )}
           </div>
         </div>
+          }
+        />
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           {variante === 'home' && (
@@ -114,7 +122,7 @@ export default function PlacarMercado({ variante = 'home' }: { variante?: 'home'
         </div>
         <p className="mx-auto mt-4 max-w-2xl text-center text-[11px] leading-relaxed text-zinc-500">
           Só entra no placar o que tem fonte: anúncio do clube, confirmação da diretoria à imprensa ou apuração de veículo. "Confirmado" = saída confirmada pela diretoria ou pelo jogador.
-          Boatos sem confirmação ficam de fora.
+          Boatos não entram na contagem: aparecem só na aba Especulações, identificados como tal.
         </p>
       </div>
     </section>
