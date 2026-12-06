@@ -828,7 +828,51 @@ const MARCIO_FLORES_REFORCOS = `
 </div>
 `;
 
+const OPINIAO_TORCIDA = `
+<p class="m-credito">Opinião · Felipe Makarios, jornalista responsável pelo Portal O Novorizontino</p>
+
+<p>Nesta semana, um grupo de torcedores, comunicadores e criadores de conteúdo foi recebido na sede da FURIA, em São Paulo, para conhecer e debater as ideias do novo uniforme do Novorizontino. Bastou a notícia circular para a torcida se dividir. Teve quem comemorasse, teve quem perguntasse "por que ele e não eu?" e teve quem diminuísse os convidados, chamando de "blogueiro" e "torcedor virtual" quem não está em todos os jogos.</p>
+<p>Vou ser sincero: eu não fui convidado, e confesso que queria estar lá. Todo mundo que ama o Tigre queria. Por isso entendo a frustração. O que não dá para aceitar é transformar esse sentimento em régua para medir quem torce mais.</p>
+
+<h2>Torcida é um corpo só</h2>
+<p>O que seria do braço sem a mão? Da cabeça sem o pescoço? Uma torcida funciona do mesmo jeito. Quem está no Jorjão faça chuva ou faça sol, e viaja para os jogos fora, é o coração batendo forte. Quem narra, comenta e entrevista no rádio é a voz. E quem cria conteúdo leva o nome do Novorizontino para lugares onde o clube nunca tinha chegado. Nenhuma dessas partes é melhor que a outra, e sem qualquer uma delas o corpo não anda.</p>
+<p>Falo também por mim: vou ao estádio, crio conteúdo, participo de rádios e dou entrevistas. Faço tudo isso pelo mesmo motivo de quem sobe a arquibancada todo domingo: fortalecer o nosso time.</p>
+
+<blockquote class="m-citacao">Ninguém é dono do Tigre. A camisa é a mesma para todo mundo.</blockquote>
+
+<h2>O Tigre mudou de tamanho</h2>
+<p>O Novorizontino que disputa a Série A em 2027 não é mais só de Novo Horizonte. A parceria com a FURIA existe justamente para isso: apresentar o clube a milhões de pessoas que nunca ouviram falar dele. Muitas vão conhecer o Tigre por um vídeo, um post ou uma matéria. Algumas vão virar sócias, comprar camisa e, um dia, encher o estádio. Quem hoje é chamado de "torcedor virtual" pode ser o vizinho de cadeira de amanhã.</p>
+<p>E a reunião deu resultado. Uma das convidadas sugeriu uma ideia que, segundo quem esteve lá, vai contribuir de forma significativa para o novo manto. Ou seja: quem foi não foi só passear. Foi representar a torcida inteira, e voltou com a nossa voz dentro da camisa que vamos vestir em 2027. Haverá outras ocasiões, com outros convidados e outros papéis. Oportunidade não vai faltar para quem quer somar.</p>
+
+<h2>Ninguém é maior que ninguém</h2>
+<p>Ir a todos os jogos faz de alguém um torcedor presente, e isso merece respeito. Mas não faz ninguém maior que ninguém. O Novorizontino nasceu pequeno e chegou à elite porque muita gente, de muitos jeitos, empurrou junto.</p>
+<p>No ano mais importante da nossa história, o adversário está do outro lado do campo, não do nosso lado da arquibancada. Menos ciúme, mais Tigre.</p>
+
+<p>Leia também: <a href="/noticias/exclusivo-marcio-flores-novorizontino-dez-reforcos-2027">Exclusivo: o Tigre programa pelo menos dez reforços para 2027</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta coluna</h3>
+  <p>Texto de opinião. As ideias aqui são do autor, Felipe Makarios, jornalista responsável pelo Portal O Novorizontino.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-opiniao-torcida-furia',
+    titulo: 'Arquibancada, rádio e redes: na era FURIA, todo torcedor do Tigre joga junto',
+    slug: 'opiniao-torcida-novorizontino-era-furia-todos-jogam-junto',
+    categoria: 'Opinião',
+    resumo_ia: 'A visita de torcedores e criadores de conteúdo à sede da FURIA para discutir o novo uniforme dividiu a torcida. Mas ninguém é dono do Tigre: cada torcedor tem seu papel.',
+    titulo_seo: 'Torcida do Novorizontino na era FURIA: todos jogam junto',
+    descricao_seo: 'Coluna: a visita de torcedores à sede da FURIA para debater o novo uniforme dividiu a torcida do Novorizontino. Arquibancada, rádio e redes jogam do mesmo lado.',
+    palavras_chave: ['torcida Novorizontino', 'FURIA Novorizontino', 'novo uniforme Novorizontino 2027', 'torcedores Novorizontino', 'opinião Novorizontino'],
+    conteudo: OPINIAO_TORCIDA.trim(),
+    autor_ia: 'Felipe Makarios',
+    imagem_capa: '/img/materias/opiniao-torcida-furia.webp',
+    capa_mobile: '/img/materias/opiniao-torcida-furia-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-06T20:30:00-03:00',
+  },
   {
     id: 'estatica-marcio-flores-reforcos',
     titulo: 'Exclusivo: FURIA Novorizontino programa pelo menos dez reforços para 2027, diz Marcio Flores',
