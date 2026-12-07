@@ -856,7 +856,77 @@ const OPINIAO_TORCIDA = `
 </div>
 `;
 
+const TEASER_UNIFORME = `
+<p class="m-credito">Arte: Portal O Novorizontino · Com informações das redes oficiais do clube</p>
+
+<p>O novo uniforme do <strong>FURIA Novorizontino</strong> ainda não foi apresentado, mas a contagem para o lançamento já começou. Nesta segunda-feira (7), o perfil oficial do clube no Instagram, com 287 mil seguidores, trocou a foto de perfil por um close de tecido em listras amarelas e pretas, sem mostrar a camisa inteira. Em seguida, publicou um vídeo em que a nova camisa aparece no jogo de luz e sombra, só a silhueta, sem revelar os detalhes.</p>
+
+<div class="m-stats">
+  <div><b>287 mil</b><span>seguidores no perfil oficial</span></div>
+  <div><b>10/01</b><span>estreia da era FURIA, no Paulistão</span></div>
+  <div><b>1º</b><span>uniforme da história do clube na Série A</span></div>
+</div>
+
+<h2>Marketing antes do lançamento</h2>
+<p>A estratégia é conhecida no futebol e nos esportes eletrônicos, área de origem da FURIA: mostrar pouco para gerar curiosidade e fazer a torcida especular antes do anúncio oficial. Desde a parceria, a FURIA cuida da marca, do marketing, da comunicação e dos produtos do clube, e o novo manto é a primeira grande peça dessa nova fase.</p>
+<p>Nas publicações recentes, o perfil oficial também mostrou a pantera, símbolo da FURIA, bordada sobre listras amarelas e pretas, o que reforça a combinação entre a identidade tradicional do Tigre e a marca da parceira. Mas como será a camisa por inteiro, com escudo, gola, patrocinadores e fornecedora, o clube ainda não revelou.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que já apareceu</h3>
+    <ul>
+      <li>Foto de perfil com tecido listrado amarelo e preto.</li>
+      <li>Vídeo com a silhueta da camisa, na luz e sombra.</li>
+      <li>A pantera da FURIA bordada sobre listras do Tigre.</li>
+    </ul>
+  </div>
+  <div class="m-painel">
+    <h3>O que ainda falta saber</h3>
+    <ul>
+      <li>A data do lançamento oficial.</li>
+      <li>O desenho completo da camisa e do escudo.</li>
+      <li>Fornecedora, patrocinadores e preço.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>A torcida no processo</h2>
+<p>Torcedores e criadores de conteúdo foram recebidos na sede da FURIA, em São Paulo, para conhecer e debater as ideias do novo uniforme, e uma das convidadas deu uma sugestão que, segundo quem esteve lá, vai contribuir para o novo manto. A visita gerou debate entre os torcedores, como o portal tratou na coluna <a href="/noticias/opiniao-torcida-novorizontino-era-furia-todos-jogam-junto">"na era FURIA, todo torcedor do Tigre joga junto"</a>.</p>
+<p>A estreia da nova identidade está marcada para <strong>10 de janeiro de 2027</strong>, contra o Corinthians, na abertura do Paulistão. A tendência é que a camisa seja apresentada antes disso, mas o clube ainda não confirmou a data.</p>
+
+<div class="m-chips">
+  <span class="m-urgente">Novo manto vem aí</span><span>Silhueta revelada</span><span>Lançamento sem data</span>
+</div>
+
+<p>Leia também: <a href="/noticias/exclusivo-marcio-flores-novorizontino-dez-reforcos-2027">Exclusivo: o Tigre programa pelo menos dez reforços para 2027</a> e acompanhe o <a href="/mercado">Placar do Mercado</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>As informações vêm das publicações do perfil oficial do FURIA Novorizontino no Instagram em 7 de dezembro de 2026. O portal não reproduz as imagens do clube; a capa é uma arte própria. O lançamento oficial será noticiado em nova matéria.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-teaser-novo-uniforme',
+    titulo: 'Novo manto vem aí: FURIA Novorizontino troca foto de perfil e mostra só a silhueta da camisa de 2027',
+    slug: 'furia-novorizontino-novo-uniforme-2027-teaser',
+    categoria: 'Clube',
+    resumo_ia: 'O perfil oficial trocou a foto por um close de tecido listrado e publicou um vídeo com a nova camisa na luz e sombra. É o aquecimento para o lançamento do primeiro uniforme da era FURIA.',
+    titulo_seo: 'Novo uniforme do FURIA Novorizontino 2027: clube faz suspense',
+    descricao_seo: 'FURIA Novorizontino troca a foto de perfil e mostra só a silhueta da nova camisa para 2027. Veja o que já apareceu e o que falta saber do lançamento.',
+    palavras_chave: ['novo uniforme Novorizontino', 'camisa Novorizontino 2027', 'FURIA Novorizontino camisa', 'novo manto Novorizontino', 'uniforme FURIA Novorizontino', 'lançamento camisa Novorizontino'],
+    faq: [
+      { pergunta: 'Quando será lançado o novo uniforme do FURIA Novorizontino?', resposta: 'O clube ainda não divulgou a data. A estreia da nova identidade está marcada para 10 de janeiro de 2027, contra o Corinthians, no Paulistão.' },
+      { pergunta: 'Como é a nova camisa do Novorizontino?', resposta: 'Até agora o clube mostrou apenas um close do tecido listrado amarelo e preto e a silhueta da camisa em um vídeo de luz e sombra, sem revelar os detalhes.' },
+    ],
+    conteudo: TEASER_UNIFORME.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/novo-uniforme-teaser.webp',
+    capa_mobile: '/img/materias/novo-uniforme-teaser-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-07T19:05:00-03:00',
+  },
   {
     id: 'estatica-opiniao-torcida-furia',
     titulo: 'Arquibancada, rádio e redes: na era FURIA, todo torcedor do Tigre joga junto',
