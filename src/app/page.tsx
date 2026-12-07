@@ -13,6 +13,7 @@ import { jsonLdSeguro } from '@/lib/html-seguro';
 import ContagemJogo from '@/components/tigre-fc/ContagemJogo';
 import PlacarTorcida from '@/components/tigre-fc/jogador/PlacarTorcida';
 import PlacarMercado from '@/components/portal/PlacarMercado';
+import CarrosselReels from '@/components/portal/CarrosselReels';
 
 /* ── Metadata estática da home ──────────────────────────────────────────── */
 export const metadata: Metadata = {
@@ -176,6 +177,7 @@ export default async function Home() {
         <PlacarTorcida variante="home" />
         <NovaEraFuria />
         <HomeNewsGrid />
+        <CarrosselReels />
         <TigreFCShowcase />
         <Manifesto />
         <CTSection />
