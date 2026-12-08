@@ -906,7 +906,79 @@ const TEASER_UNIFORME = `
 </div>
 `;
 
+const YAGO_FELIPE = `
+<p class="m-credito">Arte: Portal O Novorizontino · Com informações do ogol</p>
+
+<p>O FURIA Novorizontino tem mais um nome encaminhado para a primeira Série A da sua história. Segundo o portal <strong>ogol</strong>, o clube acertou os detalhes com o meia <strong>Yago Felipe</strong>, de 31 anos, que deixou a Chapecoense. Ele seria, ao lado do lateral-direito <a href="/noticias/hereda-acerta-com-furia-novorizontino-2027">Hereda, ex-CRB</a>, um dos dois primeiros reforços do Tigre para 2027. O clube ainda não fez anúncio oficial.</p>
+
+<div class="m-stats">
+  <div><b>31</b><span>anos</span></div>
+  <div><b>MEI</b><span>meio-campista central</span></div>
+  <div><b>13</b><span>jogos pela Chape no 2º semestre</span></div>
+  <div><b>Livre</b><span>vínculo com a Chape encerrado</span></div>
+</div>
+
+<h2>Livre no mercado</h2>
+<p>A Chapecoense oficializou o fim do vínculo com o jogador. Yago Felipe chegou ao clube catarinense no segundo semestre, depois de começar o ano no Sport, e fez 13 partidas. Ele virou peça importante no time, mas não conseguiu evitar o rebaixamento. Como o contrato terminava no fim de 2026 e ele decidiu não renovar, o meia pode assinar sem custo de transferência.</p>
+
+<h2>Quem é Yago Felipe</h2>
+<p>Nascido em Limoeiro do Norte, no Ceará, Yago Felipe foi revelado pelo Figueirense e tem bastante rodagem na Série A. Passou por Vitória, Goiás, Fluminense e Bahia, que o comprou do Fluminense em 2023. Em 2025, defendeu o Mirassol por empréstimo na campanha histórica do clube do interior paulista na elite. É um meio-campista de força e marcação, que também chega ao ataque.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Por que faz sentido</h3>
+    <ul>
+      <li>Experiência de Série A, o que o elenco do acesso ainda não tem.</li>
+      <li>Chega sem custo de transferência.</li>
+      <li>Repõe a saída de Marlon no meio-campo.</li>
+    </ul>
+  </div>
+  <div class="m-painel">
+    <h3>O que falta</h3>
+    <ul>
+      <li>Anúncio oficial do clube.</li>
+      <li>Tempo de contrato.</li>
+      <li>Confirmação do próprio jogador.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>O planejamento da diretoria</h2>
+<p>A movimentação confirma o que o assessor executivo Marcio Flores contou ao portal: o clube trabalha com <a href="/noticias/exclusivo-marcio-flores-novorizontino-dez-reforcos-2027">pelo menos dez reforços</a>, em todos os setores, alguns já com pré-contrato. O elenco se reapresenta no dia 16 de dezembro, e a estreia no Paulistão será em 10 de janeiro, contra o Corinthians.</p>
+
+<div class="m-chips">
+  <span class="m-urgente">Encaminhado</span><span>Meio-campo</span><span>Ex-Chapecoense</span><span>Sem anúncio oficial</span>
+</div>
+
+<p>Acompanhe cada chegada e cada saída no <a href="/mercado">Placar do Mercado</a>. E vote na aba Especulações: você quer ou não quer?</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>A informação de que o clube encaminhou a contratação é do portal ogol. O FURIA Novorizontino não confirmou nem anunciou o jogador até a publicação. O fim do vínculo com a Chapecoense foi oficializado pelo clube catarinense.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-yago-felipe-encaminhado',
+    titulo: 'Yago Felipe no Tigre? Meia ex-Chapecoense é encaminhado pelo FURIA Novorizontino',
+    slug: 'yago-felipe-furia-novorizontino-2027',
+    categoria: 'Mercado',
+    resumo_ia: 'Segundo o ogol, o meia de 31 anos, que deixou a Chapecoense, deve ser um dos primeiros reforços do Tigre para a Série A, ao lado do lateral Hereda. Ainda não há anúncio oficial.',
+    titulo_seo: 'Yago Felipe no Novorizontino: meia é encaminhado para 2027',
+    descricao_seo: 'Meia Yago Felipe, ex-Chapecoense, Bahia e Fluminense, é encaminhado pelo FURIA Novorizontino para a Série A 2027, segundo o ogol. Veja quem é e o que falta.',
+    palavras_chave: ['Yago Felipe Novorizontino', 'Yago Felipe', 'reforço Novorizontino 2027', 'FURIA Novorizontino reforços', 'Novorizontino contratações', 'mercado da bola Novorizontino'],
+    faq: [
+      { pergunta: 'Yago Felipe vai jogar no Novorizontino?', resposta: 'Segundo o portal ogol, o FURIA Novorizontino encaminhou a contratação do meia para 2027. O clube ainda não anunciou oficialmente.' },
+      { pergunta: 'Onde Yago Felipe jogou?', resposta: 'Revelado pelo Figueirense, passou por Vitória, Goiás, Fluminense, Bahia, Mirassol, Sport e Chapecoense, de onde saiu no fim de 2026.' },
+    ],
+    conteudo: YAGO_FELIPE.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/yago-felipe-encaminhado.webp',
+    capa_mobile: '/img/materias/yago-felipe-encaminhado-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-08T19:20:00-03:00',
+  },
   {
     id: 'estatica-teaser-novo-uniforme',
     titulo: 'Novo manto vem aí: FURIA Novorizontino troca foto de perfil e mostra só a silhueta da camisa de 2027',

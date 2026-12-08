@@ -25,13 +25,14 @@ export interface Movimento {
   data: string; // AAAA-MM-DD da informação
 }
 
-export const MERCADO_ATUALIZADO_EM = '2026-12-05';
+export const MERCADO_ATUALIZADO_EM = '2026-12-08';
 
 /** Projeção da diretoria, mostrada enquanto não há chegadas anunciadas. */
 export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez reforços, alguns já com pré-contrato, segundo o assessor executivo Marcio Flores ao portal.', materia: 'exclusivo-marcio-flores-novorizontino-dez-reforcos-2027' };
 
 export const MERCADO_2027: Movimento[] = [
   // ── Em negociação / em aberto
+  { nome: 'Yago Felipe', posicao: 'Meio-campista', tipo: 'negociacao', status: 'negociacao', clube: 'Chapecoense', detalhe: 'Encaminhado; livre no mercado', fonte: 'ogol', materia: 'yago-felipe-furia-novorizontino-2027', data: '2026-12-08' },
   { nome: 'Hereda', posicao: 'Lateral-direito', tipo: 'negociacao', status: 'negociacao', clube: 'CRB', detalhe: 'Negociação avançada', fonte: 'Placar e Lucas Rossafa', materia: 'hereda-acerta-com-furia-novorizontino-2027', data: '2026-12-05' },
   { nome: 'Rômulo', posicao: 'Meia-atacante', tipo: 'negociacao', status: 'aberto', detalhe: 'Do Palmeiras; empréstimo termina em dezembro', fonte: 'ESPN e The Football', materia: 'romulo-futuro-novorizontino-palmeiras-fluminense', data: '2026-12-01' },
 
