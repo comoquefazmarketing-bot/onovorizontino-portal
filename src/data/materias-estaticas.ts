@@ -958,7 +958,62 @@ const YAGO_FELIPE = `
 </div>
 `;
 
+const NATAL_ILUMINADO = `
+<p class="m-credito">Arte: Portal O Novorizontino · Com informações da assessoria do FURIA Novorizontino e da Usina Estiva</p>
+
+<p>O Jorjão virou cidade do Papai Noel. A <strong>5ª edição do Natal Iluminado</strong>, realizada na quinta-feira (3), transformou o estádio Dr. Jorge Ismael de Biasi em um "Vilarejo de Noel" e reuniu <strong>mais de 6 mil pessoas</strong> de Novo Horizonte e região, segundo o clube. O evento é organizado pela Usina São José da Estiva, ligada ao Ecossistema Copersucar, em parceria com o FURIA Novorizontino.</p>
+
+<div class="m-stats">
+  <div><b>6 mil+</b><span>pessoas no Jorjão</span></div>
+  <div><b>5ª</b><span>edição do Natal Iluminado</span></div>
+  <div><b>62</b><span>anos da Usina Estiva em Novo Horizonte</span></div>
+</div>
+
+<h2>Papai Noel chegou pelas nuvens</h2>
+<p>A programação teve praça de alimentação com sorvete, batata frita, pipoca, cachorro-quente e algodão-doce, além de parque de diversões para crianças e adolescentes. A Cia Criativa apresentou um espetáculo com personagens, cenas e músicas natalinas. O ponto alto foi a chegada do Papai Noel, "descendo das nuvens", seguida de queima de fogos.</p>
+<p>No encerramento, as crianças de até 10 anos ganharam presentes, um saquinho de doces e uma réplica da <strong>medalha de campeão da Série B</strong>, uma lembrança do título conquistado pelo Tigre em 2026.</p>
+
+<div class="m-painel">
+  <h3>Quem esteve à frente</h3>
+  <ul>
+    <li><strong>Genilson da Rocha Santos</strong>, presidente do clube, destacou o cuidado na preparação da noite e três valores: gratidão a Deus, união e esperança.</li>
+    <li><strong>Roberto Holland</strong>, superintendente-geral da Usina Estiva, lembrou os 62 anos da empresa na cidade, gerando empregos e movimentando a economia local.</li>
+    <li><strong>Nilson José Andreotti</strong>, do Conselho Fiscal do clube, disse que o evento melhora a cada ano e agradeceu aos trabalhadores.</li>
+    <li><strong>Rose Guerra</strong>, gerente de RH e Comunicação Social, pediu que as famílias cultivem laços de amor, amizade e união.</li>
+  </ul>
+</div>
+
+<h2>Festa que virou notícia</h2>
+<p>Foi justamente nessa festa que o portal flagrou um rosto conhecido: o zagueiro <a href="/noticias/cesar-martins-visto-novo-horizonte-vila-nova">César Martins, visto em Novo Horizonte</a> dias depois de acertar com o Vila Nova. A noite também marcou a despedida de 2026 em casa, antes da reapresentação do elenco, no dia 16 de dezembro, e da estreia da era FURIA, em 10 de janeiro, contra o Corinthians.</p>
+<p>O evento teve apoio de Kodilar Alimentos, Bebidas Poty e Açúcar Santa Isabel.</p>
+
+<div class="m-chips">
+  <span class="m-urgente">Natal Iluminado</span><span>Jorjão</span><span>6 mil pessoas</span><span>Novo Horizonte</span>
+</div>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>Informações do comunicado publicado pelo FURIA Novorizontino em 8 de dezembro de 2026, com a assessoria de imprensa da Usina Estiva. As falas dos dirigentes estão reproduzidas de forma indireta.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-natal-iluminado-2026',
+    titulo: 'Natal Iluminado: Jorjão vira Vilarejo de Noel e reúne mais de 6 mil pessoas',
+    slug: 'natal-iluminado-jorjao-2026-vilarejo-de-noel',
+    categoria: 'Clube',
+    resumo_ia: 'A 5ª edição do evento da Usina Estiva com o FURIA Novorizontino teve Papai Noel descendo das nuvens, fogos e réplica da medalha de campeão da Série B para as crianças.',
+    titulo_seo: 'Natal Iluminado no Jorjão reúne 6 mil pessoas em Novo Horizonte',
+    descricao_seo: '5ª edição do Natal Iluminado transforma o estádio do FURIA Novorizontino em Vilarejo de Noel, com Papai Noel, fogos e presentes para as crianças de Novo Horizonte.',
+    palavras_chave: ['Natal Iluminado Novo Horizonte', 'Natal Iluminado Jorjão', 'Vilarejo de Noel', 'Usina Estiva Natal', 'FURIA Novorizontino Natal', 'Novo Horizonte Natal 2026'],
+    conteudo: NATAL_ILUMINADO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/natal-iluminado-2026.webp',
+    capa_mobile: '/img/materias/natal-iluminado-2026-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-08T19:55:00-03:00',
+  },
   {
     id: 'estatica-yago-felipe-encaminhado',
     titulo: 'Yago Felipe no Tigre? Meia ex-Chapecoense é encaminhado pelo FURIA Novorizontino',
