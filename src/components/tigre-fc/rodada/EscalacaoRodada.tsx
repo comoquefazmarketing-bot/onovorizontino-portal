@@ -434,7 +434,7 @@ async function compartilharArte(el: HTMLElement, arquivo: string, titulo: string
     const nav = navigator as Navigator & { canShare?: (d: unknown) => boolean };
     if (nav.canShare?.({ files: [file] })) { await nav.share({ files: [file], title: titulo, text: texto }); return null; }
     const a = document.createElement('a'); a.href = url; a.download = arquivo; document.body.appendChild(a); a.click(); a.remove();
-    return 'Card salvo! Poste no story e marque @onovorizontino.';
+    return 'Card salvo! Poste no story e marque @o_novorizontino.';
   } catch (e) {
     return (e as Error)?.name === 'AbortError' ? null : 'Não consegui gerar a imagem agora. Tente de novo.';
   }

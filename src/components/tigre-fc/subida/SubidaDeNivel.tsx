@@ -82,7 +82,7 @@ function Tela({ s, onFechar }: { s: Subida; onFechar: () => void }) {
       const file = new File([blob], 'tigre-fc-nova-patente.png', { type: 'image/png' });
       const nav = navigator as Navigator & { canShare?: (d: unknown) => boolean };
       if (nav.canShare?.({ files: [file] })) await nav.share({ files: [file], title: 'Nova patente no Tigre FC', text: `Subi para ${s.patente} no Tigre FC! Bora me alcançar? https://www.onovorizontino.com.br/tigre-fc` });
-      else { const a = document.createElement('a'); a.href = url; a.download = 'tigre-fc-nova-patente.png'; a.click(); setMsg('Card salvo! Poste no story e marque @onovorizontino.'); }
+      else { const a = document.createElement('a'); a.href = url; a.download = 'tigre-fc-nova-patente.png'; a.click(); setMsg('Card salvo! Poste no story e marque @o_novorizontino.'); }
     } catch (e) { if ((e as Error)?.name !== 'AbortError') setMsg('Não consegui gerar o card agora.'); }
     setGerando(false);
   }

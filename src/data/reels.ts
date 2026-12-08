@@ -9,7 +9,7 @@ export interface ReelInsta {
   materia?: string;    // slug da matéria relacionada no portal
 }
 
-export const PERFIL_PORTAL = 'onovorizontino';
+export const PERFIL_PORTAL = 'o_novorizontino';
 
 export const REELS: ReelInsta[] = [
   { id: 'DgqWP3wpHGc', titulo: 'O suspense do novo manto', perfil: 'oficialnovorizontino', materia: 'furia-novorizontino-novo-uniforme-2027-teaser' },

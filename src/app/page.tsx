@@ -70,7 +70,7 @@ const jsonLd = {
         '@type': 'ImageObject',
         url: 'https://www.onovorizontino.com.br/assets/logos/LOGO - O NOVORIZONTINO.png',
       },
-      sameAs: ['https://www.instagram.com/onovorizontino'],
+      sameAs: ['https://www.instagram.com/o_novorizontino'],
       contactPoint: {
         '@type': 'ContactPoint',
         email: 'comoquefazmarketing@gmail.com',

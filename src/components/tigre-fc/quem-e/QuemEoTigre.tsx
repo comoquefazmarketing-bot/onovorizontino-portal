@@ -140,7 +140,7 @@ export default function QuemEoTigre() {
         await nav.share({ files: [file], title: `Quem é o Tigre? #${jogo.numero}`, text: 'Jogue em onovorizontino.com.br/tigre-fc/quem-e' });
       } else {
         const a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
-        setAviso('Story salvo! Poste no Instagram e marque @onovorizontino.');
+        setAviso('Story salvo! Poste no Instagram e marque @o_novorizontino.');
       }
     } catch (e) {
       if ((e as Error)?.name !== 'AbortError') setAviso('Não consegui gerar a imagem agora. Tente de novo.');

@@ -51,7 +51,7 @@ export default function VemOuNaoVem() {
       const file = new File([await (await fetch(url)).blob()], `vem-ou-nao-vem-${b.jogador}.png`, { type: 'image/png' });
       const nav = navigator as Navigator & { canShare?: (x: unknown) => boolean };
       if (nav.canShare?.({ files: [file] })) await nav.share({ files: [file], text: 'Vem ou não vem? Crave o seu em onovorizontino.com.br/tigre-fc/vem-ou-nao-vem' });
-      else { const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setAviso('Story salvo! Poste e marque @onovorizontino.'); }
+      else { const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setAviso('Story salvo! Poste e marque @o_novorizontino.'); }
     } catch (e) { if ((e as Error)?.name !== 'AbortError') setAviso('Não consegui gerar o story agora.'); }
   }
 

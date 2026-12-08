@@ -76,7 +76,7 @@ export default function CarrosselReels() {
         </div>
 
         <div className="mt-6 text-center">
-          <a href="https://www.instagram.com/onovorizontino/" target="_blank" rel="noopener"
+          <a href="https://www.instagram.com/o_novorizontino/" target="_blank" rel="noopener"
             onClick={() => registrarEvento('reels_seguir_insta')}
             className="inline-block bg-yellow-500 px-6 py-4 text-[11px] font-black uppercase tracking-widest text-black transition-colors hover:bg-white">
             Siga o portal no Instagram →
