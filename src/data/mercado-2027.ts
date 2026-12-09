@@ -32,6 +32,7 @@ export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez re
 
 export const MERCADO_2027: Movimento[] = [
   // ── Em negociação / em aberto
+  { nome: 'Marcelo Hermes', posicao: 'Lateral-esquerdo', tipo: 'negociacao', status: 'negociacao', clube: 'Criciúma', detalhe: 'Encaminhado', fonte: 'Lance e Itatiaia', materia: 'marcelo-hermes-furia-novorizontino-2027', data: '2026-12-08' },
   { nome: 'Yago Felipe', posicao: 'Meio-campista', tipo: 'negociacao', status: 'negociacao', clube: 'Chapecoense', detalhe: 'Encaminhado; livre no mercado', fonte: 'ogol', materia: 'yago-felipe-furia-novorizontino-2027', data: '2026-12-08' },
   { nome: 'Hereda', posicao: 'Lateral-direito', tipo: 'negociacao', status: 'negociacao', clube: 'CRB', detalhe: 'Negociação avançada', fonte: 'Placar e Lucas Rossafa', materia: 'hereda-acerta-com-furia-novorizontino-2027', data: '2026-12-05' },
   { nome: 'Rômulo', posicao: 'Meia-atacante', tipo: 'negociacao', status: 'aberto', detalhe: 'Do Palmeiras; empréstimo termina em dezembro', fonte: 'ESPN e The Football', materia: 'romulo-futuro-novorizontino-palmeiras-fluminense', data: '2026-12-01' },

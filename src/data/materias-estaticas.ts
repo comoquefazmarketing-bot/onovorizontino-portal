@@ -997,7 +997,80 @@ const NATAL_ILUMINADO = `
 </div>
 `;
 
+const MARCELO_HERMES = `
+<p class="m-credito">Arte: Portal O Novorizontino · Com informações de Lance, Itatiaia e imprensa de Criciúma</p>
+
+<p>O FURIA Novorizontino encaminhou a contratação do lateral-esquerdo <strong>Marcelo Hermes</strong>, de 31 anos, para a primeira Série A da sua história. A informação foi publicada nesta terça-feira (8) pelo <strong>Lance</strong> e pela <strong>Itatiaia</strong>, e a imprensa de Criciúma também fala em acerto encaminhado. O clube ainda não fez anúncio oficial.</p>
+
+<div class="m-stats">
+  <div><b>31</b><span>anos</span></div>
+  <div><b>224</b><span>jogos pelo Criciúma</span></div>
+  <div><b>18 · 26</b><span>gols e assistências no Criciúma</span></div>
+  <div><b>49/51</b><span>jogos como titular em 2026</span></div>
+</div>
+
+<h2>Ídolo recente do Criciúma</h2>
+<p>Marcelo Hermes se despediu do Criciúma nos últimos dias, depois de cinco temporadas no clube catarinense, com uma passagem curta por empréstimo ao Juventude, na Série A de 2025. Em 2026, entre Catarinense e Série B, ele disputou 51 partidas, 49 delas como titular. Foi peça importante nos títulos catarinenses do Criciúma.</p>
+<p>O torcedor do Tigre conhece bem o lateral: ele estava em campo na vitória do Criciúma por 1 a 0 no Jorjão, em julho, pela Série B.</p>
+
+<h2>Rodado na elite e na Europa</h2>
+<p>Canhoto, nascido em Sarandi (RS), Marcelo Hermes foi revelado pelo Grêmio e jogou em Portugal, pelo Benfica, campeão português em 2017, e pelo Marítimo. No Brasil, passou por Cruzeiro, onde conquistou a Copa do Brasil de 2018, Goiás, Ponte Preta, Criciúma e Juventude.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Por que faz sentido</h3>
+    <ul>
+      <li>Experiência de Série A e de Europa.</li>
+      <li>Titular absoluto em 2026, com 49 jogos começando.</li>
+      <li>Lateral que chega ao ataque: 26 assistências no Criciúma.</li>
+    </ul>
+  </div>
+  <div class="m-painel">
+    <h3>O que falta</h3>
+    <ul>
+      <li>Anúncio oficial do clube.</li>
+      <li>Tempo de contrato.</li>
+      <li>Como fica a disputa com Sander, renovado até 2027.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>O mercado do Tigre</h2>
+<p>Marcelo Hermes se junta a <a href="/noticias/hereda-acerta-com-furia-novorizontino-2027">Hereda</a> e <a href="/noticias/yago-felipe-furia-novorizontino-2027">Yago Felipe</a> na lista de nomes encaminhados para 2027. O movimento confirma o que o assessor executivo Marcio Flores contou ao portal: o clube trabalha com <a href="/noticias/exclusivo-marcio-flores-novorizontino-dez-reforcos-2027">pelo menos dez reforços</a>. O elenco se reapresenta em 16 de dezembro.</p>
+
+<div class="m-chips">
+  <span class="m-urgente">Encaminhado</span><span>Lateral-esquerdo</span><span>Ex-Criciúma</span><span>Sem anúncio oficial</span>
+</div>
+
+<p>Acompanhe tudo no <a href="/mercado">Placar do Mercado</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>A negociação foi noticiada como encaminhada pelo Lance e pela Itatiaia em 8 de dezembro de 2026, e também pela imprensa de Criciúma. O FURIA Novorizontino não anunciou o jogador até a publicação.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-marcelo-hermes-encaminhado',
+    titulo: 'Marcelo Hermes no Tigre: lateral ex-Criciúma é encaminhado pelo FURIA Novorizontino',
+    slug: 'marcelo-hermes-furia-novorizontino-2027',
+    categoria: 'Mercado',
+    resumo_ia: 'Segundo Lance e Itatiaia, o lateral-esquerdo de 31 anos, ex-Grêmio, Benfica e Cruzeiro, deixou o Criciúma e deve reforçar o Tigre na Série A. Ainda não há anúncio oficial.',
+    titulo_seo: 'Marcelo Hermes no Novorizontino: lateral é encaminhado para 2027',
+    descricao_seo: 'Lateral-esquerdo Marcelo Hermes, ex-Criciúma, Cruzeiro e Benfica, é encaminhado pelo FURIA Novorizontino para a Série A 2027, segundo Lance e Itatiaia.',
+    palavras_chave: ['Marcelo Hermes Novorizontino', 'Marcelo Hermes', 'reforço Novorizontino 2027', 'lateral-esquerdo Novorizontino', 'FURIA Novorizontino reforços', 'mercado da bola Novorizontino'],
+    faq: [
+      { pergunta: 'Marcelo Hermes vai jogar no Novorizontino?', resposta: 'Segundo Lance e Itatiaia, o FURIA Novorizontino encaminhou a contratação do lateral para 2027. O clube ainda não anunciou oficialmente.' },
+      { pergunta: 'Onde Marcelo Hermes jogou?', resposta: 'Revelado pelo Grêmio, passou por Benfica, Marítimo, Cruzeiro, Goiás, Ponte Preta, Juventude e Criciúma, onde fez 224 jogos.' },
+    ],
+    conteudo: MARCELO_HERMES.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/marcelo-hermes-encaminhado.webp',
+    capa_mobile: '/img/materias/marcelo-hermes-encaminhado-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-08T22:25:00-03:00',
+  },
   {
     id: 'estatica-natal-iluminado-2026',
     titulo: 'Natal Iluminado: Jorjão vira Vilarejo de Noel e reúne mais de 6 mil pessoas',
