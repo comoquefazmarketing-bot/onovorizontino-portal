@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { Barlow_Condensed, Inter } from 'next/font/google';
 import AppShell from '@/components/shell/AppShell';
 import GoogleAnalytics from '@/components/shell/GoogleAnalytics';
+import Script from 'next/script';
 
 const barlow = Barlow_Condensed({
   subsets: ['latin'],
@@ -48,6 +49,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-bg font-body antialiased">
         <AppShell>{children}</AppShell>
         <GoogleAnalytics />
+        {/* Vercel Web Analytics: conta visitas sem cookies (ativado no painel da Vercel). Script oficial, sem pacote npm. */}
+        <Script id="vercel-va" strategy="afterInteractive">{`window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };`}</Script>
+        <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
         <script dangerouslySetInnerHTML={{ __html: `
           if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
