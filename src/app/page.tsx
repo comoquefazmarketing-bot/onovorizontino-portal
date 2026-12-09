@@ -15,6 +15,9 @@ import PlacarTorcida from '@/components/tigre-fc/jogador/PlacarTorcida';
 import PlacarMercado from '@/components/portal/PlacarMercado';
 import CarrosselReels from '@/components/portal/CarrosselReels';
 
+// Revalida a cada 60 s: matérias agendadas entram na home sozinhas no horário marcado.
+export const revalidate = 60;
+
 /* ── Metadata estática da home ──────────────────────────────────────────── */
 export const metadata: Metadata = {
   title: 'O Novorizontino — A mídia independente do torcedor aurinegro',

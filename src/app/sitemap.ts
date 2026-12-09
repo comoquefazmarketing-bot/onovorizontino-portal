@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { MATERIAS_ESTATICAS } from '@/data/materias-estaticas';
+import { materiasPublicadas } from '@/data/materias-estaticas';
 
 const BASE = 'https://www.onovorizontino.com.br';
 const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -46,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // Matérias do portal (o banco antigo está fora do ar; elas vivem em materias-estaticas.ts).
-  const materias: MetadataRoute.Sitemap = MATERIAS_ESTATICAS.map((m) => ({
+  const materias: MetadataRoute.Sitemap = materiasPublicadas().map((m) => ({
     url: `${BASE}/noticias/${m.slug}`,
     lastModified: new Date(m.atualizado_em ?? m.criado_em),
     changeFrequency: 'daily' as const,

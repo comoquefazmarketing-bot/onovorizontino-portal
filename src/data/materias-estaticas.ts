@@ -1050,7 +1050,235 @@ const MARCELO_HERMES = `
 </div>
 `;
 
+const MONTEMOR_ENDERSON = `
+<p class="m-credito">Arte: Portal O Novorizontino · Com informações do CNN Esportes S/A</p>
+
+<p>O FURIA Novorizontino sobe para a Série A com um medo conhecido no futebol brasileiro: o "efeito ioiô", de subir num ano e cair no seguinte. Para o executivo de futebol <strong>Edgard Montemor</strong>, a primeira defesa contra isso já foi feita, e não tem nada a ver com contratação: foi segurar <strong>Enderson Moreira</strong>.</p>
+<p>"A manutenção dele foi um ganho enorme", disse Montemor ao <strong>CNN Esportes S/A</strong> de domingo (6). Sem o técnico, segundo o executivo, o clube teria que começar do zero justamente no momento mais importante da sua história.</p>
+
+<div class="m-stats">
+  <div><b>200+</b><span>jogos de Enderson na Série A</span></div>
+  <div><b>1º</b><span>Brasileirão da história do clube</span></div>
+  <div><b>16/12</b><span>reapresentação do elenco</span></div>
+</div>
+
+<h2>O argumento da experiência</h2>
+<p>Montemor apoiou a decisão num número: Enderson tem mais de 200 jogos dirigindo times na Série A. Para um elenco que nunca disputou a elite, ter no banco alguém que conhece o ritmo, os adversários e a pressão da primeira divisão é a diferença entre se adaptar rápido ou aprender apanhando.</p>
+<p>A renovação também preserva o trabalho que levou o Tigre ao título da Série B: o modelo de jogo, a comissão técnica e a relação com o grupo que fica.</p>
+
+<blockquote class="m-citacao">"O problema principal é financeiro." Edgard Montemor, sobre por que tantos clubes que sobem voltam à Série B</blockquote>
+
+<h2>O verdadeiro inimigo, segundo o executivo</h2>
+<p>A parte mais curiosa da entrevista é que Montemor discorda de uma ideia comum: a de que manter a base do acesso é o que derruba os clubes que sobem. Para ele, o problema principal dos que voltam à Série B é a gestão financeira, não o elenco.</p>
+<p>A frase ganha peso quando se olha para os números do próprio clube. O Tigre fechou 2025 com receita recorde e, mesmo assim, no vermelho, e a parceria com a FURIA chegou justamente para reforçar o lado comercial. O portal vai mostrar esses números em detalhe nos próximos dias.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que a diretoria já fez</h3>
+    <ul>
+      <li>Renovou com Enderson Moreira.</li>
+      <li>Renovou com Sander e Luís Oyama.</li>
+      <li>Encaminhou Hereda, Yago Felipe e Marcelo Hermes.</li>
+    </ul>
+  </div>
+  <div class="m-painel">
+    <h3>O que vem pela frente</h3>
+    <ul>
+      <li>Pelo menos dez reforços, segundo o clube.</li>
+      <li>Reapresentação em 16 de dezembro.</li>
+      <li>Estreia contra o Corinthians, em 10 de janeiro.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="m-chips">
+  <span class="m-urgente">Série A 2027</span><span>Enderson Moreira</span><span>Edgard Montemor</span><span>Efeito ioiô</span>
+</div>
+
+<p>Leia também: <a href="/noticias/exclusivo-marcio-flores-novorizontino-dez-reforcos-2027">o planejamento de dez reforços</a> e o <a href="/mercado">Placar do Mercado</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>As falas de Edgard Montemor foram dadas ao programa CNN Esportes S/A, exibido em 6 de dezembro de 2026, conforme reprodução do Sim Notícias.</p>
+</div>
+`;
+
+const DANTAS_VENDA = `
+<p class="m-credito">Arte: Portal O Novorizontino · Com informações da Rádio TMC, via UmDois Esportes</p>
+
+<p>Enquanto monta o elenco para a Série A, o FURIA Novorizontino pode receber um reforço que não entra em campo: dinheiro. O <strong>Athletico-PR</strong> encaminhou a compra em definitivo do zagueiro <strong>Dantas</strong>, revelado para o futebol profissional no Tigre e emprestado ao Furacão desde julho. A operação gira em torno de <strong>2,5 milhões de euros</strong>, cerca de R$ 15,5 milhões, segundo a jornalista Monique Vilela, da Rádio TMC. Nenhum dos clubes anunciou o negócio.</p>
+
+<div class="m-stats">
+  <div><b>€ 2,5 mi</b><span>valor da compra, segundo a Rádio TMC</span></div>
+  <div><b>4 anos</b><span>de contrato no Athletico</span></div>
+  <div><b>22</b><span>anos</span></div>
+  <div><b>R$ 17,1 mi</b><span>o que o Tigre faturou vendendo atletas em 2025</span></div>
+</div>
+
+<h2>Da reserva ao destaque do Paulistão</h2>
+<p>Dantas chegou ao Novorizontino em 2024, depois da base do Vasco, e virou titular. No Paulistão de 2026, ficou entre os melhores zagueiros da competição e atraiu Vasco, Santos, Athletico e até a Udinese, da Itália. O Tigre chegou a pedir algo perto de R$ 15 milhões e preferia vender a emprestar.</p>
+<p>O acordo saiu em julho: empréstimo ao Athletico até o fim de 2026, com cláusula de compra. No Furacão, Dantas fez 8 jogos, 6 como titular, e convenceu.</p>
+
+<h2>Quanto isso pesa no caixa do Tigre</h2>
+<p>Para entender o tamanho da venda, basta olhar o balanço: em 2025, o clube arrecadou R$ 17,1 milhões com negociações de atletas. Uma venda de cerca de R$ 15,5 milhões, sozinha, ficaria perto desse total. A parte que cabe ao Novorizontino depende do percentual dos direitos que o clube mantém, que não foi divulgado.</p>
+<p>O Athletico também tem outro jovem do Tigre: o zagueiro <strong>Kauan Alemão</strong>, emprestado até o fim do ano, igualmente com opção de compra.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que se sabe</h3>
+    <ul>
+      <li>Athletico encaminhou a compra definitiva.</li>
+      <li>Valor perto de 2,5 milhões de euros.</li>
+      <li>Contrato de quatro anos.</li>
+    </ul>
+  </div>
+  <div class="m-painel">
+    <h3>O que falta</h3>
+    <ul>
+      <li>Anúncio oficial dos clubes.</li>
+      <li>Percentual que fica com o Tigre.</li>
+      <li>Forma de pagamento.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="m-chips">
+  <span class="m-urgente">Venda encaminhada</span><span>Dantas</span><span>Athletico-PR</span><span>Caixa do Tigre</span>
+</div>
+
+<p>Leia também: <a href="/noticias/edgard-montemor-enderson-efeito-ioio-novorizontino">por que o Tigre segurou Enderson</a> e acompanhe o <a href="/mercado">Placar do Mercado</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>O encaminhamento da compra e o valor foram informados pela jornalista Monique Vilela, da Rádio TMC, conforme o UmDois Esportes, em 25 de novembro de 2026. O valor de vendas de atletas em 2025 consta das demonstrações contábeis do Grêmio Novorizontino S.A.F. Os clubes não anunciaram a transferência até a publicação.</p>
+</div>
+`;
+
+const BALANCO_2025 = `
+<p class="m-credito">Arte: Portal O Novorizontino · Fonte: demonstrações contábeis auditadas do Grêmio Novorizontino S.A.F. de 2025</p>
+
+<p>O balanço que o FURIA Novorizontino entregou à Federação Paulista mostra um clube que nunca ganhou tanto dinheiro e, ainda assim, continua no vermelho. O portal leu as demonstrações contábeis auditadas de 2025 de ponta a ponta. O dado que mais chama atenção está na folha: <strong>o Tigre pagou mais em direito de imagem do que em salário</strong>.</p>
+
+<div class="m-stats">
+  <div><b>R$ 69,5 mi</b><span>receita bruta em 2025 (+73%)</span></div>
+  <div><b>R$ 25,3 mi</b><span>prejuízo no ano</span></div>
+  <div><b>R$ 23,3 mi</b><span>em direito de imagem</span></div>
+  <div><b>R$ 145,2 mi</b><span>em empréstimos dos sócios</span></div>
+</div>
+
+<h2>Imagem maior que salário</h2>
+<p>Em 2025, o clube registrou R$ 18 milhões em custos com pessoal e <strong>R$ 23,3 milhões em direito de imagem</strong>. Ou seja, para cada R$ 1 pago em carteira, foram cerca de R$ 1,29 em imagem. Somadas, as duas linhas chegam a R$ 41,3 milhões, quase 60% de toda a receita bruta do ano.</p>
+<p>O direito de imagem é legal e comum no futebol brasileiro: o clube paga o atleta pelo uso do nome e da imagem, por contrato civil, e esse valor tem tratamento tributário e trabalhista diferente do salário. A Lei Geral do Esporte limita a imagem a 50% da remuneração de cada atleta, e a Lei Pelé fala em 40%; especialistas divergem sobre qual regra prevalece. No total do clube, a imagem representa 56% da soma das duas linhas. Mas o limite vale contrato a contrato, a linha pode incluir a comissão técnica e o balanço não detalha valores individuais. Por isso, o número mostra uma escolha de gestão, não uma irregularidade.</p>
+
+<h2>Receita recorde, puxada pela TV</h2>
+<p>A receita bruta saltou de R$ 40,2 milhões em 2024 para R$ 69,5 milhões em 2025. O motor foi a televisão: os direitos de transmissão foram de R$ 9,9 milhões para R$ 37 milhões, quase quatro vezes mais.</p>
+
+<div class="m-painel">
+  <h3>De onde veio o dinheiro em 2025</h3>
+  <ul>
+    <li><strong>Direitos de transmissão:</strong> R$ 37,0 milhões (R$ 9,9 milhões em 2024)</li>
+    <li><strong>Venda de atletas:</strong> R$ 17,1 milhões (R$ 14,2 milhões)</li>
+    <li><strong>Patrocínio:</strong> R$ 5,9 milhões (R$ 3,6 milhões)</li>
+    <li><strong>Bilheteria:</strong> R$ 3,4 milhões (R$ 3,55 milhões, a única linha que caiu)</li>
+    <li><strong>Timemania:</strong> R$ 2,6 milhões (zero em 2024)</li>
+    <li><strong>Publicidade:</strong> R$ 1,1 milhão (R$ 6,2 milhões)</li>
+  </ul>
+</div>
+
+<p>Dois números explicam por que a FURIA entrou no negócio. O patrocínio, de R$ 5,9 milhões, representa menos de 9% da receita. E a bilheteria caiu mesmo num ano de campanha forte. Marca, patrocínio e público são justamente as áreas que a FURIA assumiu.</p>
+
+<h2>Os sócios pagam a conta</h2>
+<p>Os custos operacionais subiram para R$ 73,8 milhões, acima da receita líquida de R$ 67,6 milhões. Resultado: prejuízo de <strong>R$ 25,3 milhões</strong> em 2025, depois de R$ 22,7 milhões em 2024.</p>
+<p>Quem cobre a diferença são os próprios donos, por meio de empréstimos. Em 2025, entraram mais R$ 33,4 milhões, e a dívida com partes relacionadas chegou a <strong>R$ 145,2 milhões</strong>, corrigida pelo CDI. Não é doação: é dívida de longo prazo do clube com os sócios. Segundo reportagem da Band, os aportes da família Biasi passam pela empresa I-9 Sports.</p>
+<p>A mesma I-9 Sports aparece em outra nota do balanço: é ela quem aluga ao clube o estádio e o centro de treinamento. Em 2025, a despesa de aluguel foi de R$ 3,95 milhões, e o clube fechou o ano devendo R$ 12,2 milhões em aluguéis à empresa.</p>
+
+<blockquote class="m-citacao">Patrimônio líquido negativo de R$ 147,6 milhões</blockquote>
+
+<h2>O alerta do auditor</h2>
+<p>A auditoria, feita pela Unity Auditores Independentes, incluiu um parágrafo de ênfase sobre incerteza na continuidade das operações. Na prática, o auditor registra que o clube depende dos empréstimos dos sócios para pagar as contas. É um alerta comum em SAFs bancadas pelos donos, mas mostra o tamanho da dependência.</p>
+<p>Há também um sinal positivo: o clube terminou 2025 com R$ 12,2 milhões a receber por contratos, principalmente de vendas de atletas. A <a href="/noticias/dantas-athletico-compra-novorizontino-caixa">venda encaminhada do zagueiro Dantas ao Athletico</a> pode reforçar essa conta.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que o balanço mostra</h3>
+    <ul>
+      <li>Receita recorde, puxada pela TV da Série B.</li>
+      <li>Imagem maior que salário na folha.</li>
+      <li>Prejuízo coberto por empréstimo dos sócios.</li>
+    </ul>
+  </div>
+  <div class="m-painel">
+    <h3>O que muda com a Série A e a FURIA</h3>
+    <ul>
+      <li>A cota de TV da elite é muito maior.</li>
+      <li>A FURIA assume patrocínio e marca.</li>
+      <li>A FURIA tem opção de compra da SAF.</li>
+    </ul>
+  </div>
+</div>
+
+<p>Leia também: <a href="/noticias/edgard-montemor-enderson-efeito-ioio-novorizontino">"O problema principal é financeiro", diz o executivo Edgard Montemor</a>.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>Os números vêm das demonstrações contábeis auditadas do Grêmio Novorizontino S.A.F. referentes a 2025, publicadas no site da Federação Paulista de Futebol, com parecer da Unity Auditores Independentes datado de 29 de abril de 2026. Os valores foram arredondados. O FURIA Novorizontino foi procurado pelo portal para comentar os números.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-balanco-2025-imagem-salario',
+    titulo: 'Raio-X do balanço: Tigre pagou mais em direito de imagem do que em salário em 2025',
+    slug: 'balanco-novorizontino-2025-direito-de-imagem-prejuizo',
+    categoria: 'Clube',
+    resumo_ia: 'O portal leu as demonstrações auditadas da SAF: receita recorde de R$ 69,5 milhões, prejuízo de R$ 25,3 milhões, R$ 23,3 milhões em imagem contra R$ 18 milhões em salários e R$ 145 milhões em empréstimos dos sócios.',
+    titulo_seo: 'Balanço do Novorizontino 2025: receita, prejuízo e direito de imagem',
+    descricao_seo: 'Raio-X do balanço auditado do Novorizontino em 2025: receita de R$ 69,5 milhões, prejuízo de R$ 25,3 milhões e direito de imagem maior que salário.',
+    palavras_chave: ['balanço Novorizontino', 'Novorizontino SAF finanças', 'Novorizontino prejuízo 2025', 'receita Novorizontino', 'FURIA Novorizontino dinheiro', 'direito de imagem Novorizontino'],
+    faq: [
+      { pergunta: 'Quanto o Novorizontino faturou em 2025?', resposta: 'A receita bruta foi de R$ 69,5 milhões, contra R$ 40,2 milhões em 2024, segundo as demonstrações contábeis auditadas da SAF.' },
+      { pergunta: 'O Novorizontino deu lucro em 2025?', resposta: 'Não. O clube teve prejuízo de R$ 25,3 milhões, coberto por empréstimos dos sócios, que somavam R$ 145,2 milhões no fim do ano.' },
+      { pergunta: 'Quanto o Novorizontino gastou com direito de imagem?', resposta: 'R$ 23,3 milhões em 2025, mais do que os R$ 18 milhões em custos com pessoal.' },
+    ],
+    conteudo: BALANCO_2025.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/balanco-2025.webp',
+    capa_mobile: '/img/materias/balanco-2025-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-10T08:00:00-03:00',
+  },
+  {
+    id: 'estatica-dantas-venda-athletico',
+    titulo: 'Dinheiro no caixa: Athletico encaminha compra de Dantas e Tigre pode lucrar cerca de R$ 15 milhões',
+    slug: 'dantas-athletico-compra-novorizontino-caixa',
+    categoria: 'Mercado',
+    resumo_ia: 'Segundo a Rádio TMC, o Furacão encaminhou a compra definitiva do zagueiro revelado pelo Tigre por cerca de 2,5 milhões de euros. A venda, sozinha, ficaria perto de tudo o que o clube faturou com atletas em 2025.',
+    titulo_seo: 'Dantas no Athletico: venda pode render cerca de R$ 15 mi ao Novorizontino',
+    descricao_seo: 'Athletico encaminha compra definitiva do zagueiro Dantas, do Novorizontino, por cerca de 2,5 milhões de euros, segundo a Rádio TMC. Veja o impacto no caixa do Tigre.',
+    palavras_chave: ['Dantas Athletico', 'Dantas Novorizontino', 'venda Dantas', 'Novorizontino venda jogador', 'Athletico compra Dantas', 'mercado da bola Novorizontino'],
+    conteudo: DANTAS_VENDA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/dantas-venda.webp',
+    capa_mobile: '/img/materias/dantas-venda-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-09T17:00:00-03:00',
+  },
+  {
+    id: 'estatica-montemor-enderson-ioio',
+    titulo: '"O problema principal é financeiro": executivo explica por que o Tigre segurou Enderson',
+    slug: 'edgard-montemor-enderson-efeito-ioio-novorizontino',
+    categoria: 'Clube',
+    resumo_ia: 'Na CNN, Edgard Montemor chamou a renovação de Enderson Moreira de "ganho enorme" e disse que o que derruba os clubes que sobem é o dinheiro, não a manutenção do elenco.',
+    titulo_seo: 'Novorizontino: por que o clube manteve Enderson Moreira na Série A',
+    descricao_seo: 'Edgard Montemor, executivo do FURIA Novorizontino, explica a renovação de Enderson Moreira e diz que o problema dos clubes que sobem é financeiro.',
+    palavras_chave: ['Enderson Moreira Novorizontino', 'Edgard Montemor', 'Novorizontino Série A 2027', 'efeito ioiô', 'FURIA Novorizontino técnico'],
+    conteudo: MONTEMOR_ENDERSON.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/montemor-enderson.webp',
+    capa_mobile: '/img/materias/montemor-enderson-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-09T08:00:00-03:00',
+  },
   {
     id: 'estatica-marcelo-hermes-encaminhado',
     titulo: 'Marcelo Hermes no Tigre: lateral ex-Criciúma é encaminhado pelo FURIA Novorizontino',
@@ -1426,14 +1654,23 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
   },
 ];
 
+/** Agendamento: matéria com criado_em no futuro fica fora do ar até o horário (as páginas revalidam a cada 60 s). */
+export function estaPublicada(m: MateriaEstatica, agora = Date.now()): boolean {
+  return new Date(m.criado_em).getTime() <= agora;
+}
+export function materiasPublicadas(): MateriaEstatica[] {
+  const agora = Date.now();
+  return MATERIAS_ESTATICAS.filter((m) => estaPublicada(m, agora));
+}
+
 export function getMateriaEstatica(slug: string): MateriaEstatica | null {
-  return MATERIAS_ESTATICAS.find((m) => m.slug === slug) ?? null;
+  return materiasPublicadas().find((m) => m.slug === slug) ?? null;
 }
 
 /** Outras matérias para o "Leia também": mesma categoria primeiro, depois as mais recentes. */
 export function materiasRelacionadas(slug: string, limite = 3): MateriaEstatica[] {
   const atual = getMateriaEstatica(slug);
-  return [...MATERIAS_ESTATICAS]
+  return [...materiasPublicadas()]
     .filter((m) => m.slug !== slug)
     .sort((a, b) => {
       const ca = atual && a.categoria === atual.categoria ? 1 : 0;
@@ -1445,5 +1682,5 @@ export function materiasRelacionadas(slug: string, limite = 3): MateriaEstatica[
 
 /** Matéria estática mais recente (usada como manchete quando for mais nova que a do banco). */
 export function materiaEstaticaMaisRecente(): MateriaEstatica | null {
-  return [...MATERIAS_ESTATICAS].sort((a, b) => b.criado_em.localeCompare(a.criado_em))[0] ?? null;
+  return [...materiasPublicadas()].sort((a, b) => b.criado_em.localeCompare(a.criado_em))[0] ?? null;
 }

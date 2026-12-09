@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import BuscaNoticia from '@/components/portal/BuscaNoticia';
-import { MATERIAS_ESTATICAS } from '@/data/materias-estaticas';
+import { materiasPublicadas } from '@/data/materias-estaticas';
 
 export const revalidate = 60;
 
@@ -52,7 +52,7 @@ export default async function NoticiasPage({
   }
 
   // Matérias publicadas no código entram na lista mesmo se o banco estiver fora
-  const estaticas = MATERIAS_ESTATICAS.filter((m) =>
+  const estaticas = materiasPublicadas().filter((m) =>
     (!categoria || categoria === 'Todas' || m.categoria === categoria) &&
     (!query || m.titulo.toLowerCase().includes(query.toLowerCase())),
   );
