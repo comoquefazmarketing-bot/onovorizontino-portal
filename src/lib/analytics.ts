@@ -2,6 +2,8 @@
 // Defina NEXT_PUBLIC_GA_ID na Vercel ou preencha GA_ID_PADRAO. Vazio = Analytics desligado.
 const GA_ID_PADRAO = 'G-J10P2E3X5X'; // propriedade "O Novorizontino" (conta Como Que Faz)
 export const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || GA_ID_PADRAO).trim();
+// Propriedades extras que recebem os mesmos dados (G-YC3V6DB85J = propriedade "Felipe", com o histórico desde 30/11).
+export const GA_IDS_EXTRAS = ['G-YC3V6DB85J'].filter((id) => id && id !== GA_ID);
 export const CHAVE_CONSENTIMENTO = 'on_cookies_medicao'; // 'sim' | 'nao'
 
 type Gtag = (...args: unknown[]) => void;

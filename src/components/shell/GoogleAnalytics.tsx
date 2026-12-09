@@ -3,7 +3,7 @@
 import Script from 'next/script';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { GA_ID, CHAVE_CONSENTIMENTO } from '@/lib/analytics';
+import { GA_ID, GA_IDS_EXTRAS, CHAVE_CONSENTIMENTO } from '@/lib/analytics';
 
 function lerEscolha(): 'sim' | 'nao' | null {
   try { const v = localStorage.getItem(CHAVE_CONSENTIMENTO); return v === 'sim' || v === 'nao' ? v : null; } catch { return null; }
@@ -33,7 +33,7 @@ export default function GoogleAnalytics() {
             function gtag(){dataLayer.push(arguments);}
             window.gtag = gtag;
             gtag('js', new Date());
-            gtag('config', '${GA_ID}');
+            gtag('config', '${GA_ID}');${GA_IDS_EXTRAS.map((id) => `\n            gtag('config', '${id}');`).join('')}
           `}</Script>
         </>
       )}
