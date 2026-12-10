@@ -1257,7 +1257,7 @@ const CAMISA_2027 = `
   <li><b>O desenho final:</b> ainda não se sabe quais ideias do grupo entraram no uniforme.</li>
 </ul>
 
-<p>A estreia do Tigre na Série A é no dia 10 de janeiro, contra o Corinthians. O Portal O Novorizontino vai acompanhar a apresentação dos uniformes.</p>
+<p>A estreia do Tigre na temporada é no dia 10 de janeiro, contra o Corinthians, na Neo Química Arena, pelo Paulistão. O Portal O Novorizontino vai acompanhar a apresentação dos uniformes.</p>
 `;
 
 const MERCADO_1012 = `
