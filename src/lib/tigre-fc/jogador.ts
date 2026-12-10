@@ -165,16 +165,41 @@ export async function reconstruirRanking() {
 // ── Edição de perfil ───────────────────────────────────────────────────────
 export const AVATARES_PRONTOS = ['garra-ouro', 'garra-amarela', 'garra-listrada', 'garra-neon', 'garra-branca', 'garra-fogo'];
 
-const PALAVRAS_PROIBIDAS = ['porra', 'caralho', 'buceta', 'puta', 'viado', 'arrombad', 'cuzao', 'merda', 'fdp', 'pqp', 'nazi', 'hitler', 'admin', 'moderador', 'onovorizontino', 'furia'];
+const PALAVRAS_PROIBIDAS = ['porra', 'caralho', 'buceta', 'puta', 'viado', 'arrombad', 'cuzao', 'merda', 'fdp', 'pqp', 'nazi', 'hitler', 'admin', 'moderador'];
+// Nomes reservados (marcas e cara de perfil oficial): ficam guardados para o clube e a FURIA, se aderirem ao projeto.
+// Só admin cria liga com eles. Pega variações: acento, espaço, ponto, leetspeak ("fur1a") e troca de letra ("fvria", "furya").
+const NOMES_RESERVADOS = ['furia', 'fvria', 'furya', 'onovorizontino', 'oficial', 'akkari'];
+
+function normalizarNome(t: string) {
+  return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '')
+    .replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't')
+    .replace(/(.)\1+/g, '$1'); // "fuuuria" → "furia"
+}
+
+const contem = (t: string, lista: string[]) => { const n = normalizarNome(t); return lista.some((p) => n.includes(p.replace(/(.)\1+/g, '$1'))); };
+
+/** O texto usa um nome reservado (FURIA, Novorizontino, "oficial"...)? */
+export function usaNomeReservado(t: string) {
+  return contem(t, NOMES_RESERVADOS);
+}
 
 export function validarApelido(bruto: string): { ok: true; apelido: string } | { ok: false; motivo: string } {
   const apelido = bruto.replace(/\s+/g, ' ').trim();
   if (apelido.length < 3 || apelido.length > 20) return { ok: false, motivo: 'O apelido precisa ter de 3 a 20 caracteres.' };
   if (!/^[\p{L}\d][\p{L}\d _.-]*$/u.test(apelido)) return { ok: false, motivo: 'Use só letras, números, espaço, ponto, traço ou _.' };
-  const limpo = apelido.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '')
-    .replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's');
-  if (PALAVRAS_PROIBIDAS.some((p) => limpo.includes(p))) return { ok: false, motivo: 'Esse apelido não é permitido. Escolha outro.' };
+  if (contem(apelido, PALAVRAS_PROIBIDAS)) return { ok: false, motivo: 'Esse apelido não é permitido. Escolha outro.' };
+  if (usaNomeReservado(apelido)) return { ok: false, motivo: 'Esse apelido usa um nome reservado. Escolha outro.' };
   return { ok: true, apelido };
+}
+
+/** Nome de liga: confere o nome inteiro. Nomes reservados só para admin. */
+export function validarNomeLiga(bruto: string, admin = false): { ok: true; nome: string } | { ok: false; motivo: string } {
+  const nome = bruto.replace(/\s+/g, ' ').trim();
+  if (nome.length < 3 || nome.length > 30) return { ok: false, motivo: 'O nome da liga precisa ter de 3 a 30 caracteres.' };
+  if (!/^[\p{L}\d][\p{L}\d _.'!-]*$/u.test(nome)) return { ok: false, motivo: 'Use só letras, números, espaço e pontuação simples.' };
+  if (contem(nome, PALAVRAS_PROIBIDAS)) return { ok: false, motivo: 'Esse nome não é permitido. Escolha outro.' };
+  if (!admin && usaNomeReservado(nome)) return { ok: false, motivo: 'Esse nome é reservado. Escolha outro.' };
+  return { ok: true, nome };
 }
 
 type MudancaAvatar = { tipo: 'google' } | { tipo: 'pronto'; id: string } | { tipo: 'foto'; mime: string; dados: string };

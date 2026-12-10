@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { dentroDoLimite } from '@/lib/seguranca';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import { minhasLigas, ligasPatrocinadas, criarLiga, entrarNaLiga } from '@/lib/tigre-fc/rodada';
-import { validarApelido, buscarUsuario } from '@/lib/tigre-fc/jogador';
+import { validarNomeLiga, buscarUsuario } from '@/lib/tigre-fc/jogador';
 import { requisitoCriarLiga, NIVEL_CRIAR_LIGA } from '@/lib/tigre-fc/progresso';
 
 const NIVEL_MIN = Math.max(1, Number(process.env.TIGRE_FC_NIVEL_LIGA) || NIVEL_CRIAR_LIGA);
@@ -40,11 +40,9 @@ export async function POST(req: NextRequest) {
       if (!rq.liberado) {
         return NextResponse.json({ ok: false, motivo: `Para criar liga é preciso chegar ao nível ${rq.nivelMin}. Faltam ${rq.xpFalta} XP. Enquanto isso, você pode entrar na liga de um amigo pelo código.` }, { status: 403 });
       }
-      const nome = (b.nome ?? '').replace(/\s+/g, ' ').trim();
-      if (nome.length < 3 || nome.length > 30) return NextResponse.json({ ok: false, motivo: 'O nome da liga precisa ter de 3 a 30 caracteres.' }, { status: 400 });
-      const v = validarApelido(nome.slice(0, 20));
-      if (!v.ok && !/caracteres/.test(v.motivo)) return NextResponse.json({ ok: false, motivo: 'Esse nome não é permitido. Escolha outro.' }, { status: 400 });
-      const r = await criarLiga(s.uid, { nome, escudo: b.escudo ?? 'garra-ouro' });
+      const v = validarNomeLiga(b.nome ?? '', ehAdmin(s.email));
+      if (v.ok === false) return NextResponse.json({ ok: false, motivo: v.motivo }, { status: 400 });
+      const r = await criarLiga(s.uid, { nome: v.nome, escudo: b.escudo ?? 'garra-ouro' });
       return NextResponse.json(r, { status: r.ok ? 200 : 409 });
     }
     if (b.acao === 'entrar') {
