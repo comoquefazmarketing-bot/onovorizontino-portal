@@ -5,6 +5,7 @@ import SubidaDeNivel from '@/components/tigre-fc/subida/SubidaDeNivel';
 import BotaoDuda from '@/components/tigre-fc/ajuda/BotaoDuda';
 import SincronizarNuvem from '@/components/tigre-fc/SincronizarNuvem';
 import PortaoLogin from '@/components/tigre-fc/PortaoLogin';
+import CreditosTigreFc from '@/components/tigre-fc/CreditosTigreFc';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
@@ -15,6 +16,7 @@ export default function TigreFcLayout({ children }: { children: ReactNode }) {
     <>
       <TigreFcNav />
       {children}
+      <CreditosTigreFc />
       <BotaoDuda />
       <SubidaDeNivel />
       <SincronizarNuvem />

@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Créditos e direitos de imagem | Portal O Novorizontino',
-  description: 'De onde vêm as imagens do Portal O Novorizontino e do Tigre FC, de quem são as marcas e como pedir correção de crédito ou retirada.',
+  description: 'De onde vêm as imagens, os dados e as informações do Portal O Novorizontino e do Tigre FC, de quem são as marcas e como pedir correção ou retirada.',
   alternates: { canonical: 'https://www.onovorizontino.com.br/creditos-e-direitos-de-imagem' },
   openGraph: {
     title: 'Créditos e direitos de imagem | Portal O Novorizontino',
@@ -13,12 +13,12 @@ export const metadata: Metadata = {
   },
 };
 
-const SECOES = [
+const SECOES: { id?: string; titulo: string; conteudo: string }[] = [
   {
     titulo: '1. Nosso compromisso',
     conteudo: `O Portal O Novorizontino é um veículo independente da torcida. Toda imagem que não é produção própria aparece com o crédito do autor ou da fonte, e é usada só para informar: nunca para vender produto nem para sugerir que o clube, a FURIA ou os atletas patrocinam o portal.
 
-Se você é dono de uma imagem ou marca publicada aqui e quer corrigir o crédito ou pedir a retirada, veja o item 6: atendemos rápido.
+Se você é dono de uma imagem ou marca publicada aqui e quer corrigir o crédito ou pedir a retirada, veja o item 7: atendemos rápido.
 
 Jornalista responsável: Felipe Makarios (Felipe Tadeu da Motta), Registro Profissional MTE 0100721/SP.`,
   },
@@ -39,17 +39,31 @@ O crédito aparece junto da imagem: na capa da matéria, no texto e nas artes de
 Usamos essas marcas apenas para identificar os times em notícias, tabelas, placares e no jogo da torcida, sem conotação comercial, como permite a Lei de Propriedade Industrial (Lei 9.279/1996, art. 132, IV). O portal não é oficial e não tem vínculo com o clube nem com a FURIA.`,
   },
   {
-    titulo: '4. Fotos dos atletas no Tigre FC',
-    conteudo: `Os cards do Tigre FC usam fotos oficiais de divulgação dos atletas, com fins de entretenimento da torcida, num jogo gratuito e sem apostas. Os direitos de imagem continuam dos atletas e do clube.
+    id: 'tigre-fc',
+    titulo: '4. Fotos, escudo e dados no Tigre FC',
+    conteudo: `O Tigre FC é um jogo gratuito, sem apostas e sem dinheiro envolvido, feito pelo portal para a torcida. Não é oficial e não tem vínculo com o FURIA Novorizontino nem com a FURIA.
+
+• Fotos dos atletas e da comissão técnica: fotos oficiais de divulgação publicadas pelo clube na página de elenco do site oficial (gremionovorizontino.com.br/elenco). Os direitos de imagem continuam dos atletas, do clube e dos fotógrafos.
+• Escudo do FURIA Novorizontino e marca FURIA: pertencem aos titulares e aparecem só para identificar o time (ver item 3).
+• Lista do elenco, números e posições: página oficial do clube, conferida a cada mudança.
+• Placar, gols, cartões, substituições e minutos jogados, usados na pontuação: dados públicos da ESPN.
+• Avatares, cards, arena e demais artes do jogo: produção própria.
 
 Qualquer pedido do clube, da FURIA, de um atleta ou de seu representante sobre o uso da imagem é atendido prontamente, inclusive com a troca da foto por uma silhueta.`,
   },
   {
-    titulo: '5. Fotógrafos e criadores',
+    titulo: '5. Fontes de informação',
+    conteudo: `• Notícias: apuração própria, com entrevistas e documentos. Quando a informação vem de outro veículo, do clube ou de rede social, a fonte é citada no texto e, sempre que possível, com link.
+• O radar de notícias que ajuda a redação acompanha o Google Notícias e o site oficial do clube. Ele só sugere pautas: nada é publicado sem revisão do jornalista responsável, e a nota sempre cita a fonte original.
+• Rumores de mercado são tratados como rumores: com a fonte identificada e nunca apresentados como fato.
+• Assistentes de IA ajudam na revisão, na organização de dados, em resumos de resultado gerados a partir dos dados da partida e no atendimento do Tigre FC (a "Duda"). As matérias apuradas e assinadas são do jornalista responsável.`,
+  },
+  {
+    titulo: '6. Fotógrafos e criadores',
     conteudo: `Respeitamos o direito do autor de ter o nome indicado na obra (Lei 9.610/1998). Se você fez uma foto ou arte publicada aqui e o crédito está faltando ou errado, fale com a gente que corrigimos.`,
   },
   {
-    titulo: '6. Como pedir correção ou retirada',
+    titulo: '7. Como pedir correção ou retirada',
     conteudo: `Mande um e-mail para comoquefazmarketing@gmail.com ou uma mensagem no WhatsApp (17) 98803-1679 com:
 • o link da página;
 • qual imagem ou marca;
@@ -58,13 +72,13 @@ Qualquer pedido do clube, da FURIA, de um atleta ou de seu representante sobre o
 Respondemos em até 48 horas. Em pedidos de retirada feitos pelo titular, a imagem sai do ar enquanto o caso é analisado.`,
   },
   {
-    titulo: '7. Uso do nosso conteúdo',
+    titulo: '8. Uso do nosso conteúdo',
     conteudo: `Textos, artes e cards produzidos pelo portal podem ser compartilhados com crédito ao Portal O Novorizontino e link para a matéria original. As regras completas estão nos Termos de Uso.`,
   },
 ];
 
 export default function CreditosPage() {
-  const dataAtualizacao = '30 de novembro de 2026';
+  const dataAtualizacao = '9 de dezembro de 2026';
 
   return (
     <main
@@ -119,7 +133,7 @@ export default function CreditosPage() {
         </p>
 
         {SECOES.map((secao) => (
-          <section key={secao.titulo}>
+          <section key={secao.titulo} id={secao.id} className="scroll-mt-24">
             <h2 className="text-xl md:text-2xl font-black italic uppercase tracking-tight text-yellow-500 mb-4 flex items-center gap-3">
               <span className="w-1 h-6 bg-yellow-500 rounded-full flex-shrink-0" />
               {secao.titulo}
