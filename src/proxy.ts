@@ -1,8 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const SUPA_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-
 // Pontuação que costuma grudar em links colados de WhatsApp/Instagram: "/tigre-fc." "/tigre-fc)" "/tigre-fc,"
 const SUJEIRA_FINAL = /[.,;:!?)\]}>'"»]+$/;
 
@@ -15,10 +12,17 @@ const ORIGENS_OK = [
 // Rotas chamadas servidor-a-servidor (protegidas por segredo próprio, sem cookie).
 const SERVIDOR_A_SERVIDOR = /^\/api\/(agents|webhook|cron|voxsports|admin\/limpar-posts|tigre-fc\/cron-processar)(\/|$)/;
 
-export async function proxy(req: NextRequest) {
+// Rotas da era Supabase (banco desativado): ficam desligadas. O código segue no repositório e no histórico do git.
+// Para religar uma, tire-a desta lista. Ver docs/SEGURANCA.md.
+const LEGADO_DESLIGADO = /^\/api\/(agents|webhook\/jogo|voxsports|escritorio|cron\/sync-jogos|cron\/processar-rodada|admin\/limpar-posts|admin\/auditoria-posts)(\/|$)/;
+
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   if (pathname.startsWith('/api/')) {
+    if (LEGADO_DESLIGADO.test(pathname)) {
+      return NextResponse.json({ ok: false, motivo: 'rota-desligada' }, { status: 410, headers: { 'X-Robots-Tag': 'noindex' } });
+    }
     const altera = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
     if (altera && !SERVIDOR_A_SERVIDOR.test(pathname)) {
       const origem = req.headers.get('origin');
@@ -39,43 +43,6 @@ export async function proxy(req: NextRequest) {
     const url = req.nextUrl.clone();
     url.pathname = pathname.replace(SUJEIRA_FINAL, '') || '/';
     return NextResponse.redirect(url, 308);
-  }
-
-  // Verifica slugs removidos apenas em rotas de notícias
-  if (pathname.startsWith('/noticias/')) {
-    const slug = decodeURIComponent(pathname.replace('/noticias/', '').split('/')[0]);
-    if (!slug) return NextResponse.next();
-
-    try {
-      const res = await fetch(
-        `${SUPA_URL}/rest/v1/slugs_removidos?slug=eq.${encodeURIComponent(slug)}&select=slug&limit=1`,
-        {
-          headers: {
-            apikey: SUPA_ANON,
-            Authorization: `Bearer ${SUPA_ANON}`,
-          },
-          // Cache de 5 minutos no Edge para não bater o DB em toda requisição
-          next: { revalidate: 300 },
-          // Banco fora do ar não pode travar a abertura da matéria
-          signal: AbortSignal.timeout(500),
-        },
-      );
-
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          return new NextResponse(
-            'Este conteúdo foi removido permanentemente.',
-            {
-              status: 410,
-              headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-            },
-          );
-        }
-      }
-    } catch {
-      // Falha silenciosa — deixa a requisição seguir normalmente
-    }
   }
 
   return NextResponse.next();

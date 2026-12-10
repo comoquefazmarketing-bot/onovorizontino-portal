@@ -3,10 +3,6 @@
   "framework": "nextjs",
   "crons": [
     {
-      "path": "/api/cron/sync-jogos",
-      "schedule": "0 9 * * *"
-    },
-    {
       "path": "/api/tigre-fc/cron-processar",
       "schedule": "0 23 * * *"
     }

@@ -44,3 +44,13 @@ Segredos ficam **só** nas variáveis da Vercel.
   tem trava global no Redis, intervalos mínimos por tarefa e limite por cliente. O pior que alguém consegue é
   pedir para o robô checar mais cedo — e ele recusa.
 - Moderação pela torcida: denúncia só conta de quem tem nível 2+, uma por pessoa; 3 denúncias → foto padrão e sem apelido.
+
+## Revisão de 09/12/2026
+- Vercel: nenhuma anomalia de ataque; firewall padrão (sem regras próprias).
+- O projeto Supabase antigo não existe mais (DNS não resolve). Rotas da era Supabase que gravavam com a chave de admin
+  foram **desligadas no `src/proxy.ts`** (respondem 410): `agents/*`, `webhook/jogo`, `voxsports/*`, `escritorio`,
+  `cron/sync-jogos`, `cron/processar-rodada`, `admin/limpar-posts`, `admin/auditoria-posts`. O cron `sync-jogos` saiu do
+  `vercel.json`. A consulta a `slugs_removidos` em toda abertura de matéria também saiu do proxy.
+- Pendências no painel (com o dono do portal): a Vercel marca como legíveis `GOOGLE_CLIENT_SECRET`, `NEXTAUTH_SECRET`,
+  `ADMIN_SECRET`, `CRON_SECRET` e `SUPABASE_SERVICE_ROLE_KEY` → apagar as sobras e recriar as usadas como *Sensitive*;
+  confirmar a troca do token do Upstash; ligar Dependabot, secret scanning e push protection no GitHub.
