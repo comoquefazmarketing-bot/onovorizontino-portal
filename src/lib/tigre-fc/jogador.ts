@@ -166,21 +166,25 @@ export async function reconstruirRanking() {
 export const AVATARES_PRONTOS = ['garra-ouro', 'garra-amarela', 'garra-listrada', 'garra-neon', 'garra-branca', 'garra-fogo'];
 
 const PALAVRAS_PROIBIDAS = ['porra', 'caralho', 'buceta', 'puta', 'viado', 'arrombad', 'cuzao', 'merda', 'fdp', 'pqp', 'nazi', 'hitler', 'admin', 'moderador'];
-// Nomes reservados (marcas e cara de perfil oficial): ficam guardados para o clube e a FURIA, se aderirem ao projeto.
-// Só admin cria liga com eles. Pega variações: acento, espaço, ponto, leetspeak ("fur1a") e troca de letra ("fvria", "furya").
-const NOMES_RESERVADOS = ['furia', 'fvria', 'furya', 'onovorizontino', 'oficial', 'akkari'];
+// Nomes reservados: só os que parecem oficiais ficam guardados para o clube e a FURIA, se aderirem ao projeto.
+// "Fúria" solto em nome de torcedor ("Fúria dos Cornetas") pode. Só admin usa os reservados.
+// Pega variações: acento, espaço, ponto, leetspeak ("fur1a"), troca de letra ("fvria", "furya") e letra repetida.
+const RESERVADOS_CONTEM = ['furianovorizontino', 'novorizontinofuria', 'furiaoficial', 'furiaesports', 'furiagg', 'oficial', 'akkari', 'onovorizontino'];
+const RESERVADOS_EXATOS = ['furia', 'furiafc', 'timefuria', 'ligafuria', 'tigrefc'];
 
 function normalizarNome(t: string) {
   return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '')
     .replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't')
-    .replace(/(.)\1+/g, '$1'); // "fuuuria" → "furia"
+    .replace(/(.)\1+/g, '$1') // "fuuuria" → "furia"
+    .replace(/fvria|furya/g, 'furia');
 }
 
 const contem = (t: string, lista: string[]) => { const n = normalizarNome(t); return lista.some((p) => n.includes(p.replace(/(.)\1+/g, '$1'))); };
 
 /** O texto usa um nome reservado (FURIA, Novorizontino, "oficial"...)? */
 export function usaNomeReservado(t: string) {
-  return contem(t, NOMES_RESERVADOS);
+  const n = normalizarNome(t);
+  return contem(t, RESERVADOS_CONTEM) || RESERVADOS_EXATOS.some((r) => n === normalizarNome(r));
 }
 
 export function validarApelido(bruto: string): { ok: true; apelido: string } | { ok: false; motivo: string } {
