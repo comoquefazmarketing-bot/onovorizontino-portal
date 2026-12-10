@@ -1157,7 +1157,7 @@ const DANTAS_VENDA = `
 const BALANCO_2025 = `
 <p class="m-credito">Arte: Portal O Novorizontino · Fonte: demonstrações contábeis auditadas do Grêmio Novorizontino S.A.F. de 2025</p>
 
-<p>O balanço que o FURIA Novorizontino entregou à Federação Paulista mostra um clube que nunca ganhou tanto dinheiro e, ainda assim, continua no vermelho. O portal leu as demonstrações contábeis auditadas de 2025 de ponta a ponta. O dado que mais chama atenção está na folha: <strong>o Tigre pagou mais em direito de imagem do que em salário</strong>.</p>
+<p>O balanço que o FURIA Novorizontino entregou à Federação Paulista mostra um clube que nunca ganhou tanto dinheiro e, ainda assim, continua no vermelho, com os sócios cobrindo a diferença. O portal leu as demonstrações contábeis auditadas de 2025 de ponta a ponta. Um dos dados que chamam atenção está na folha: o Tigre pagou mais em direito de imagem do que em salário.</p>
 
 <div class="m-stats">
   <div><b>R$ 69,5 mi</b><span>receita bruta em 2025 (+73%)</span></div>
@@ -1221,19 +1221,19 @@ const BALANCO_2025 = `
 
 <div class="m-painel m-painel-nota">
   <h3>Sobre esta matéria</h3>
-  <p>Os números vêm das demonstrações contábeis auditadas do Grêmio Novorizontino S.A.F. referentes a 2025, publicadas no site da Federação Paulista de Futebol, com parecer da Unity Auditores Independentes datado de 29 de abril de 2026. Os valores foram arredondados. O FURIA Novorizontino foi procurado pelo portal para comentar os números.</p>
+  <p>Os números vêm das demonstrações contábeis auditadas do Grêmio Novorizontino S.A.F. referentes a 2025, publicadas no site da Federação Paulista de Futebol, com parecer da Unity Auditores Independentes datado de 29 de abril de 2026. Os valores foram arredondados. O FURIA Novorizontino foi procurado pelo portal para comentar os números, mas não se manifestou até a publicação desta matéria.</p>
 </div>
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
   {
     id: 'estatica-balanco-2025-imagem-salario',
-    titulo: 'Raio-X do balanço: Tigre pagou mais em direito de imagem do que em salário em 2025',
+    titulo: 'Raio-X do balanço: receita recorde, prejuízo e a dependência dos sócios no Tigre de 2025',
     slug: 'balanco-novorizontino-2025-direito-de-imagem-prejuizo',
     categoria: 'Clube',
-    resumo_ia: 'O portal leu as demonstrações auditadas da SAF: receita recorde de R$ 69,5 milhões, prejuízo de R$ 25,3 milhões, R$ 23,3 milhões em imagem contra R$ 18 milhões em salários e R$ 145 milhões em empréstimos dos sócios.',
-    titulo_seo: 'Balanço do Novorizontino 2025: receita, prejuízo e direito de imagem',
-    descricao_seo: 'Raio-X do balanço auditado do Novorizontino em 2025: receita de R$ 69,5 milhões, prejuízo de R$ 25,3 milhões e direito de imagem maior que salário.',
+    resumo_ia: 'O portal leu as demonstrações auditadas da SAF: receita recorde de R$ 69,5 milhões, prejuízo de R$ 25,3 milhões coberto por empréstimos dos sócios e o que a Série A e a FURIA podem mudar.',
+    titulo_seo: 'Balanço do Novorizontino 2025: receita recorde, prejuízo e sócios',
+    descricao_seo: 'Raio-X do balanço auditado do Novorizontino em 2025: receita recorde de R$ 69,5 milhões, prejuízo de R$ 25,3 milhões e o papel dos sócios.',
     palavras_chave: ['balanço Novorizontino', 'Novorizontino SAF finanças', 'Novorizontino prejuízo 2025', 'receita Novorizontino', 'FURIA Novorizontino dinheiro', 'direito de imagem Novorizontino'],
     faq: [
       { pergunta: 'Quanto o Novorizontino faturou em 2025?', resposta: 'A receita bruta foi de R$ 69,5 milhões, contra R$ 40,2 milhões em 2024, segundo as demonstrações contábeis auditadas da SAF.' },
