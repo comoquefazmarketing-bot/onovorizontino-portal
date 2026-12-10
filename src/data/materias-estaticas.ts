@@ -1225,7 +1225,60 @@ const BALANCO_2025 = `
 </div>
 `;
 
+const CAMISA_2027 = `
+<p class="m-credito">Fotos: Divulgação/FURIA Novorizontino · Fonte: Assessoria de Comunicação do FURIA Novorizontino</p>
+
+<p>A camisa que o Tigre vai vestir na primeira Série A da história começou a ser desenhada com a ajuda de quem é de Novo Horizonte. No último fim de semana, o FURIA Novorizontino levou torcedores, influenciadores e designers da cidade à sede da FURIA, em São Paulo, para participar da criação dos uniformes de 2027 e de elementos da nova identidade visual do clube.</p>
+
+<h2>Como foi</h2>
+
+<p>O grupo passou por uma imersão com as equipes de planejamento, estratégia, criação e design da FURIA. Segundo o clube, a ideia foi trocar referências e sugestões sobre o que representa a história, a cultura e a paixão da cidade. Participaram designers locais com trabalhos ligados ao esporte, estudantes de jornalismo e publicidade, influenciadores que cobrem o futebol da cidade e torcedores de diferentes gerações. Quem recebeu o grupo foi André Akkari, CEO do Grupo TMG, responsável pela FURIA.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/camisa-2027-esbocos.webp" alt="Participantes do encontro na sede da FURIA, com esboços de camisas amarelas e listradas em preto e amarelo projetados na tela" loading="lazy">
+  <figcaption>Esboços de camisas projetados durante o encontro na sede da FURIA, em São Paulo · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
+<p>Nas fotos divulgadas pelo clube aparecem vários esboços, na parede e na tela da sala: camisas amarelas lisas e modelos com listras verticais em preto e amarelo. São estudos do processo, não o uniforme final.</p>
+
+<h2>O que disseram</h2>
+
+<p>Akkari afirmou que o objetivo é construir o FURIA Novorizontino junto com as pessoas que fazem parte da história dos dois clubes, porque uma identidade forte nasce da ligação com a comunidade. A torcedora Ingrid Andrade, nascida em Novo Horizonte, disse que viu ali uma chance de contribuir com a história do clube e de mostrar que a criatividade local tem espaço no processo. O influenciador Léo Soares, que tem 32 mil seguidores, resumiu: "A camisa representa muito mais do que as cores de um time". Para ele, o uniforme carrega as histórias e o orgulho da cidade inteira.</p>
+
+<h2>Por que importa</h2>
+
+<p>A camisa é a peça mais visível da nova fase. A partir de 2027, o Grêmio Novorizontino passa a se chamar FURIA Novorizontino. O clube apresenta a iniciativa como um jeito de preservar a tradição e a ligação da cidade com o Tigre, e a classifica como inédita no mundo.</p>
+
+<h2>O que ainda não se sabe</h2>
+
+<ul>
+  <li><b>A data da apresentação:</b> o clube fala só em próximas semanas, sem dia marcado.</li>
+  <li><b>A fornecedora do material esportivo:</b> não foi citada no anúncio.</li>
+  <li><b>O desenho final:</b> ainda não se sabe quais ideias do grupo entraram no uniforme.</li>
+</ul>
+
+<p>A estreia do Tigre na Série A é no dia 10 de janeiro, contra o Corinthians. O Portal O Novorizontino vai acompanhar a apresentação dos uniformes.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-camisa-2027-cocriacao',
+    titulo: 'Torcida de Novo Horizonte ajuda a criar a camisa do FURIA Novorizontino para 2027',
+    slug: 'camisa-furia-novorizontino-2027-torcedores-cocriacao',
+    categoria: 'Clube',
+    resumo_ia: 'Torcedores, influenciadores e designers da cidade passaram o fim de semana na sede da FURIA, em São Paulo, dando ideias para o uniforme e a identidade visual do Tigre na primeira Série A. A camisa sai nas próximas semanas.',
+    titulo_seo: 'Camisa do FURIA Novorizontino 2027 é criada com a torcida',
+    descricao_seo: 'Torcedores, influenciadores e designers de Novo Horizonte ajudaram a criar a camisa do FURIA Novorizontino para a Série A 2027. Veja como foi e o que falta saber.',
+    palavras_chave: ['camisa FURIA Novorizontino 2027', 'nova camisa Novorizontino', 'uniforme Novorizontino Série A', 'FURIA Novorizontino camisa', 'André Akkari Novorizontino', 'identidade visual FURIA Novorizontino'],
+    conteudo: CAMISA_2027.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/camisa-2027-cocriacao.webp',
+    capa_mobile: '/img/materias/camisa-2027-cocriacao-mobile.webp',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino',
+    criado_em: '2026-12-09T23:00:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (Assessoria de Comunicação)',
+    fonte_url: 'https://www.gremionovorizontino.com.br/2026/12/09/furia-novorizontino-reune-torcedores-influenciadores-e-designers-locais-para-co-criar-suas-camisas-oficiais-para-2027/',
+  },
   {
     id: 'estatica-balanco-2025-imagem-salario',
     titulo: 'Raio-X do balanço: receita recorde, prejuízo e a dependência dos sócios no Tigre de 2025',

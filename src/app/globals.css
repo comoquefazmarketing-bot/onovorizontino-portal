@@ -243,6 +243,9 @@ html { scroll-padding-top: calc(var(--shell-top) + 12px); }
 @media (prefers-reduced-motion: reduce) { .revelacao-feixes, .revelacao-card, .revelacao-dica, .sonho-aura, .olheiro-radar.ativo { animation: none; } }
 
 /* ── Matérias: blocos visuais (.m-*) usados no HTML das postagens ───────── */
+.materia .m-foto { margin: 28px 0; }
+.materia .m-foto img { width: 100%; height: auto; border-radius: 16px; display: block; }
+.materia .m-foto figcaption { margin-top: 8px; font-size: 12px; color: #a1a1aa; line-height: 1.4; }
 .materia .m-credito { font-size: 11px; color: #71717a; text-transform: uppercase; letter-spacing: .12em; margin: -8px 0 28px; }
 .materia .m-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 32px 0; }
 /* 4 números: 2×2 no celular (evita 3 + 1 sozinho), 4 em linha no computador */
