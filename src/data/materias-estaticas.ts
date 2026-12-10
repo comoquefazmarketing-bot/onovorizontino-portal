@@ -1260,7 +1260,60 @@ const CAMISA_2027 = `
 <p>A estreia do Tigre na Série A é no dia 10 de janeiro, contra o Corinthians. O Portal O Novorizontino vai acompanhar a apresentação dos uniformes.</p>
 `;
 
+const MERCADO_1012 = `
+<p class="m-credito">Foto: Higor Basso/Novorizontino · Fontes: Lance! e Papo de Peso (entrevista do presidente ao jornalista Tharcys Michel), TNH1 (programação da Confut Nordeste), ge, Placar, ogol e perfil Transferências 24h</p>
+
+<p>O mercado do FURIA Novorizontino teve duas novidades nesta quinta-feira (10). Na Confut Nordeste, em Recife, o presidente da SAF, Genilson Rocha Santos, confirmou o interesse no atacante Vinícius, do Náutico. À noite, o nome de Carlos Eduardo, atacante dispensado pelo Mirassol, começou a circular nas redes como possível reforço. O primeiro caso tem fonte oficial. O segundo ainda é especulação.</p>
+
+<h2>Vinícius: interesse confirmado, nada fechado</h2>
+
+<p>Genilson esteve nesta quinta-feira na Confut Nordeste, conferência da indústria do futebol realizada em Recife, onde participou da mesa-redonda "Presidentes do acesso: planejamento, montagem de elenco e os desafios da próxima temporada", ao lado dos presidentes de Juventude, ABC e ASA. No evento, em entrevista ao jornalista Tharcys Michel, reproduzida pelo Lance!, ele elogiou o profissionalismo e a qualidade do atacante e contou que o clube já fez um primeiro contato. O presidente reconheceu que o jogador gostaria de seguir no Náutico, mas disse que é um nome de muito interesse do Tigre, com "nada ainda fechado".</p>
+
+<p>Vinícius tem 33 anos e foi revelado pelo Palmeiras. Em 2026, foi o artilheiro isolado do Náutico, com 12 gols e 4 assistências em 38 jogos. Segundo o Lance!, o clube pernambucano já planeja a próxima temporada sem ele, porque as partes não chegaram a um acordo sobre dívidas de mais de R$ 1 milhão em salários e premiações atrasados. Na carreira, ele também passou por Vitória, Ceará, Coritiba, Chapecoense, Criciúma, Bahia, Goiás e América-MG, além de clubes da Turquia e da Grécia.</p>
+
+<h2>Carlos Eduardo: o que se sabe</h2>
+
+<p>O perfil Transferências 24h publicou que o Tigre encaminhou a contratação de Carlos Eduardo, com contrato até o fim de 2027. Até a publicação desta matéria, nenhum veículo havia confirmado a informação, e o clube não se pronunciou.</p>
+
+<p>O que está confirmado é que o atacante, de 30 anos, está livre no mercado: segundo o ge, ele está entre os oito jogadores que o Mirassol avisou que não ficarão para 2027. Revelado pelo Goiás, Carlos Eduardo passou por Palmeiras, Athletico, Red Bull Bragantino e Vitória, além de clubes do Egito, da Turquia e de Portugal. O torcedor do Tigre deve lembrar dele: foi dele o gol de cabeça, nos acréscimos, que empatou Mirassol x Novorizontino em 1 a 1 no Paulistão deste ano.</p>
+
+<h2>O placar do mercado até agora</h2>
+
+<ul>
+  <li><b>Hereda (lateral-direito, ex-CRB):</b> acerto encaminhado, segundo a imprensa. Ainda não há anúncio no site do clube.</li>
+  <li><b>Marcelo Hermes (lateral-esquerdo, ex-Criciúma):</b> encaminhado, segundo o Lance!, dependendo de trâmites para o anúncio.</li>
+  <li><b>Yago Felipe (meia, ex-Chapecoense):</b> encaminhado, segundo o ogol.</li>
+  <li><b>Vinícius (atacante, Náutico):</b> interesse confirmado pelo presidente; primeiro contato feito.</li>
+  <li><b>Carlos Eduardo (atacante, ex-Mirassol):</b> especulação, sem confirmação.</li>
+  <li><b>Patrick de Paula, Reinaldo e Bolasie:</b> nomes que surgiram em perfil de torcida no fim de novembro e seguem sem confirmação.</li>
+</ul>
+
+<p>Até agora, o clube não fez nenhum anúncio oficial de reforço para 2027. A diretoria projeta pelo menos dez chegadas, segundo o assessor executivo Marcio Flores disse ao portal. A estreia na temporada é em 10 de janeiro, contra o Corinthians, na Neo Química Arena, pelo Paulistão. O placar completo, atualizado a cada novidade, fica na página <a href="/mercado">Mercado 2027</a>.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-mercado-vinicius-carlos-eduardo',
+    titulo: 'Mercado do Tigre: presidente confirma interesse em Vinícius, e Carlos Eduardo entra no radar',
+    slug: 'mercado-novorizontino-vinicius-nautico-carlos-eduardo-mirassol',
+    categoria: 'Mercado',
+    resumo_ia: 'Genilson Rocha Santos confirmou o interesse e um primeiro contato com o atacante Vinícius, do Náutico. Carlos Eduardo, dispensado pelo Mirassol, é citado nas redes, sem confirmação. Veja o status de cada nome.',
+    titulo_seo: 'Novorizontino: Vinícius, Carlos Eduardo e o mercado 2027',
+    descricao_seo: 'Presidente do FURIA Novorizontino confirma interesse em Vinícius, do Náutico. Carlos Eduardo, ex-Mirassol, é especulado. Veja quem chega ao Tigre para 2027.',
+    palavras_chave: ['Novorizontino contratações 2027', 'Vinícius Novorizontino', 'Carlos Eduardo Novorizontino', 'FURIA Novorizontino reforços', 'mercado da bola Novorizontino', 'quem chega no Novorizontino'],
+    faq: [
+      { pergunta: 'O Novorizontino vai contratar Vinícius, do Náutico?', resposta: 'O presidente da SAF, Genilson Rocha Santos, confirmou o interesse e um primeiro contato, mas disse que nada está fechado.' },
+      { pergunta: 'Carlos Eduardo vai jogar no Novorizontino?', resposta: 'A informação foi publicada pelo perfil Transferências 24h e não foi confirmada pelo clube nem por outros veículos até a publicação.' },
+    ],
+    conteudo: MERCADO_1012.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/mercado-vinicius-carlos-eduardo.webp',
+    capa_mobile: '/img/materias/mercado-vinicius-carlos-eduardo-mobile.webp',
+    credito_capa: 'Foto: Higor Basso/Novorizontino',
+    criado_em: '2026-12-10T19:35:00-03:00',
+    fonte_nome: 'Lance!',
+    fonte_url: 'https://www.lance.com.br/futebol-nacional/furia-novorizontino-confirma-interesse-em-destaque-do-nautico-revelado-pelo-palmeiras.html',
+  },
   {
     id: 'estatica-camisa-2027-cocriacao',
     titulo: 'Torcida de Novo Horizonte ajuda a criar a camisa do FURIA Novorizontino para 2027',
