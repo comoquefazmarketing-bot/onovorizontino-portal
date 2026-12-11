@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import QuemEoTigre from '@/components/tigre-fc/quem-e/QuemEoTigre';
+import BoasVindas from '@/components/tigre-fc/quem-e/BoasVindas';
 
 export const metadata: Metadata = {
   title: 'Quem é o Tigre? · Desafio diário | Tigre FC',
@@ -13,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <QuemEoTigre />;
+  return <><BoasVindas /><QuemEoTigre /></>;
 }

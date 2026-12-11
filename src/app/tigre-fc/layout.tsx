@@ -7,6 +7,7 @@ import SincronizarNuvem from '@/components/tigre-fc/SincronizarNuvem';
 import PortaoLogin from '@/components/tigre-fc/PortaoLogin';
 import CreditosTigreFc from '@/components/tigre-fc/CreditosTigreFc';
 import { AvisoXpDoDia } from '@/components/tigre-fc/jogador/XpDoDia';
+import { CapturarConvite } from '@/components/tigre-fc/jogador/Convite';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
@@ -19,6 +20,7 @@ export default function TigreFcLayout({ children }: { children: ReactNode }) {
       {children}
       <CreditosTigreFc />
       <AvisoXpDoDia />
+      <CapturarConvite />
       <BotaoDuda />
       <SubidaDeNivel />
       <SincronizarNuvem />

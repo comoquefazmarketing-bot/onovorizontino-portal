@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   assinar, verificar, callbackGoogle, COOKIE_NONCE, COOKIE_SESSAO, opcoesCookie, origemDe, origemPermitida, SESSAO_DIAS,
 } from '@/lib/tigre-fc/sessao';
-import { entrarComGoogle } from '@/lib/tigre-fc/jogador';
+import { entrarComGoogle, creditarConvite } from '@/lib/tigre-fc/jogador';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,6 +44,9 @@ export async function GET(req: NextRequest) {
   try { usuario = await entrarComGoogle(perfil); }
   catch (e) { return falha((e as Error).message === 'banido' ? 'bloqueado' : 'banco'); }
 
+  // Chegou por convite (cookie gravado no link do amigo ou da liga): XP para os dois
+  if (usuario.novo) await creditarConvite(usuario, req.cookies.get('tfc_convite')?.value).catch(() => false);
+
   const exp = Math.floor(Date.now() / 1000) + SESSAO_DIAS * 86400;
   const sessao = assinar({ uid: usuario.id, nome: usuario.apelido || usuario.nome, avatar: usuario.avatar, email: usuario.email, exp });
 
@@ -52,8 +55,12 @@ export async function GET(req: NextRequest) {
     return NextResponse.redirect(`${st.o}/api/auth/receber?t=${encodeURIComponent(passe)}`);
   }
   if (req.cookies.get(COOKIE_NONCE)?.value !== st.n) return falha('sessao-expirada');
-  const res = NextResponse.redirect(`${aqui}${st.v}`);
+  // Primeiro login vindo da entrada do jogo: vai direto para o Quem é o Tigre? (vitória rápida, XP na hora)
+  const caminho = st.v.split(/[?#]/)[0];
+  const destino = usuario.novo && ['/', '/tigre-fc', '/tigre-fc/perfil', '/tigre-fc/entrar'].includes(caminho) ? '/tigre-fc/quem-e?bemvindo=1' : st.v;
+  const res = NextResponse.redirect(`${aqui}${destino}`);
   res.cookies.set(COOKIE_SESSAO, sessao, opcoesCookie(SESSAO_DIAS * 86400));
   res.cookies.delete(COOKIE_NONCE);
+  res.cookies.delete('tfc_convite');
   return res;
 }

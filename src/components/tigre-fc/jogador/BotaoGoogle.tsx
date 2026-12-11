@@ -2,7 +2,7 @@
 // Botão "Entrar com Google" (link simples para a rota de início do login).
 // O Google bloqueia login dentro dos navegadores embutidos de apps (Instagram, Facebook, TikTok...):
 // a pessoa vê "403: disallowed_useragent" e desiste. Nesses casos o botão vira "abrir no navegador":
-// no Android abre direto no Chrome; no iPhone tenta abrir no Safari e mostra o passo a passo + copiar link.
+// no Android abre direto no Chrome; no iPhone oferece Chrome (já logado no Google) e Safari, com passo a passo + copiar link.
 import { useEffect, useState } from 'react';
 
 const EMBUTIDO = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat|Pinterest|LinkedInApp|Twitter/i;
@@ -40,8 +40,8 @@ export default function BotaoGoogle({ volta = '/tigre-fc/perfil', texto = 'Entra
   if (amb === 'android') {
     return (
       <span className="block">
-        <a href={`intent://${destino}#Intent;scheme=https;package=com.android.chrome;end`} className={classe}><GoogleG />Abrir no Chrome para entrar</a>
-        <span className="mt-2 block text-[11px] text-zinc-400">O Google não deixa entrar pelo navegador do app. No Chrome é um toque só.</span>
+        <a href={`intent://${destino}#Intent;scheme=https;action=android.intent.action.VIEW;end`} className={classe}><GoogleG />Abrir no navegador para entrar</a>
+        <span className="mt-2 block text-[11px] text-zinc-400">O Google não deixa entrar pelo navegador do app. No Chrome (ou no navegador do celular) é um toque só.</span>
       </span>
     );
   }
@@ -50,11 +50,13 @@ export default function BotaoGoogle({ volta = '/tigre-fc/perfil', texto = 'Entra
   };
   return (
     <span className="block text-left">
-      <a href={`x-safari-https://${destino}`} className={classe}><GoogleG />Abrir no Safari para entrar</a>
+      {/* Chrome primeiro: quem usa já está logado no Google ali. Sem Chrome instalado, o link não faz nada e vale o Safari. */}
+      <a href={`googlechromes://${destino}`} className={classe}><GoogleG />Abrir no Chrome para entrar</a>
+      <a href={`x-safari-https://${destino}`} className="mt-2 flex w-full items-center justify-center rounded-xl border border-white/20 px-6 py-3 text-[11px] font-black uppercase tracking-widest text-white">Não tenho Chrome: abrir no Safari</a>
       <span className="mt-3 block rounded-xl border border-white/10 bg-black/40 p-3 text-xs leading-relaxed text-zinc-300">
-        O Google não deixa entrar pelo navegador do Instagram. Se o botão não abrir o Safari: toque em <b className="text-white">•••</b> no canto da tela e escolha <b className="text-white">Abrir no navegador</b>.
+        O Google não deixa entrar pelo navegador do Instagram. Se nenhum botão funcionar: toque em <b className="text-white">•••</b> no canto da tela e escolha <b className="text-white">Abrir no navegador</b>.
         <button type="button" data-livre onClick={copiar} className="mt-2 block w-full rounded-lg border border-yellow-500/60 px-3 py-2 text-[11px] font-black uppercase tracking-widest text-yellow-400">
-          {copiado ? 'Link copiado! Cole no Safari' : 'Copiar link do jogo'}
+          {copiado ? 'Link copiado! Cole no navegador' : 'Copiar link do jogo'}
         </button>
       </span>
     </span>

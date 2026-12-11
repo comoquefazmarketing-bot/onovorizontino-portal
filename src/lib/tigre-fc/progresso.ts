@@ -3,7 +3,7 @@
 
 export type Acao = 'primeiro_login' | 'login_diario' | 'voto_mercado' | 'time_sonhos' | 'leitura' | 'bau_semanal'
   | 'escalou_rodada' | 'sequencia_5' | 'cravou_placar' | 'leitura_perfeita' | 'tigre_do_dia' | 'tigre_do_dia_rapido' | 'boato_palpite' | 'boato_acerto'
-  | 'duelo_aceito' | 'duelo_vitoria';
+  | 'duelo_aceito' | 'duelo_vitoria' | 'convite_amigo' | 'convite_aceito';
 
 export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: string }> = {
   primeiro_login: { xp: 50, rotulo: 'Boas-vindas ao Tigre FC' },
@@ -22,6 +22,8 @@ export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: strin
   boato_acerto:   { xp: 25, rotulo: 'Acertou um boato do mercado' },
   duelo_aceito:   { xp: 10, limiteDia: 5, rotulo: 'Duelo marcado' },
   duelo_vitoria:  { xp: 40, rotulo: 'Venceu um duelo 1×1' },
+  convite_amigo:  { xp: 50, limiteDia: 10, rotulo: 'Amigo entrou pelo seu convite' },
+  convite_aceito: { xp: 25, rotulo: 'Entrou pelo convite de um amigo' },
 };
 
 /** XP que dá para pegar todo dia, na ordem em que aparece para o jogador ("XP do dia"). */

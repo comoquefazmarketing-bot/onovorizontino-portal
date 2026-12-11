@@ -7,7 +7,7 @@ import { PATENTES, NIVEL_CRIAR_LIGA, ACOES, type Acao } from '@/lib/tigre-fc/pro
 // Tabela "Como ganhar XP", gerada das regras (mudou o XP lá, muda aqui)
 const GRUPOS_XP: { titulo: string; acoes: Acao[] }[] = [
   { titulo: 'Todo dia', acoes: ['login_diario', 'tigre_do_dia', 'tigre_do_dia_rapido', 'voto_mercado', 'boato_palpite', 'leitura', 'time_sonhos', 'duelo_aceito'] },
-  { titulo: 'De vez em quando', acoes: ['primeiro_login', 'boato_acerto', 'duelo_vitoria', 'bau_semanal'] },
+  { titulo: 'De vez em quando', acoes: ['primeiro_login', 'convite_amigo', 'convite_aceito', 'boato_acerto', 'duelo_vitoria', 'bau_semanal'] },
   { titulo: 'Com a bola rolando', acoes: ['escalou_rodada', 'cravou_placar', 'leitura_perfeita', 'sequencia_5'] },
 ];
 

@@ -12,6 +12,7 @@ import { CONQUISTAS, DIVISOES, nomeCompeticao } from '@/lib/tigre-fc/pontuacao';
 import type { RespostaEu } from './tipos';
 import { useAoVoltar } from './useAoVoltar';
 import XpDoDia from './XpDoDia';
+import CardConvite from './Convite';
 
 const fmtData = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', timeZone: 'America/Sao_Paulo' }) : '';
@@ -139,6 +140,7 @@ export default function PainelJogador() {
 
       {/* XP que ainda dá para pegar hoje */}
       <XpDoDia />
+      <CardConvite meuId={eu.usuario.id} />
 
       {/* Desafios da semana */}
       <Bloco titulo="Desafios da semana" extra={`até ${fmtData(`${eu.semana.fim}T12:00:00-03:00`)}`}>

@@ -242,6 +242,35 @@ async function lembretesDeTrava() {
   return total;
 }
 
+/**
+ * Lembrete da noite (20h–22h de Brasília), uma vez por dia: para quem ativou as notificações e ainda tem
+ * XP do dia para pegar ou vai perder a sequência de dias seguidos à meia-noite.
+ */
+async function lembreteXpDoDia() {
+  const hora = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false }).format(new Date()));
+  if (hora < 20 || hora >= 22) return 0;
+  const dia = diaSP();
+  if (!(await aCada(`lembrete-xp:${dia}`, 20 * 3600))) return 0;
+  const { xpDoDia } = await import('./jogador');
+  const quem = await sql(
+    `SELECT DISTINCT pu.usuario_id FROM tfc_push pu JOIN tfc_usuarios u ON u.id = pu.usuario_id AND NOT u.banido AND NOT u.bot LIMIT 1000`);
+  const avisos: { usuario: string; chave: string; icone: string; link: string; texto: string }[] = [];
+  for (const q of quem) {
+    const d = await xpDoDia(q.usuario_id!).catch(() => null);
+    if (!d) continue;
+    const fezCheckin = d.itens.some((i) => i.acao === 'login_diario' && i.falta === 0);
+    if (!fezCheckin && d.sequencia >= 2) {
+      avisos.push({ usuario: q.usuario_id!, chave: `xp-dia:${dia}`, icone: '🔥', link: '/tigre-fc/perfil#xp-do-dia',
+        texto: `Sua sequência de ${d.sequencia} dias acaba à meia-noite! Entra no Tigre FC e garante mais um dia.` });
+    } else if (d.falta >= 30) {
+      const quemE = d.itens.find((i) => i.acao === 'tigre_do_dia' && i.falta > 0);
+      avisos.push({ usuario: q.usuario_id!, chave: `xp-dia:${dia}`, icone: '🎁', link: '/tigre-fc/perfil#xp-do-dia',
+        texto: quemE ? `Ainda tem +${d.falta} XP pra pegar hoje. O Quem é o Tigre? tá te esperando 🐯` : `Ainda tem +${d.falta} XP pra pegar hoje no Tigre FC. Zera à meia-noite!` });
+    }
+  }
+  return avisos.length ? salvarAvisos(avisos) : 0;
+}
+
 export async function rodarAutomacao(origem: string) {
   if (rodandoAqui) return { ok: true, motivo: 'em-andamento' };
   // Disparo por visita: no máximo 1× por minuto no site inteiro (o resto das visitas não custa nada).
@@ -259,6 +288,8 @@ export async function rodarAutomacao(origem: string) {
     const fontes = fontesAtivas();
     await sincronizarBoatos(fontes).then(() => feito.push('boatos')).catch((e) => registrar(`Boatos: ${(e as Error).message}`));
     // Lembrete ~2 h antes da trava para quem ativou a notificação e ainda não escalou
+    await lembreteXpDoDia().then((n) => { if (n) { feito.push('lembrete-xp'); registrar(`Lembrete de XP do dia enviado a ${n} torcedor(es).`); } })
+      .catch((e) => registrar(`Lembrete de XP: ${(e as Error).message}`));
     await lembretesDeTrava().then((n) => { if (n) { feito.push('lembretes'); registrar(`Lembrete de escalação enviado a ${n} torcedor(es).`); } })
       .catch((e) => registrar(`Lembretes: ${(e as Error).message}`));
     // Pré-temporada: quem passou quem no ranking de XP, 1× por dia

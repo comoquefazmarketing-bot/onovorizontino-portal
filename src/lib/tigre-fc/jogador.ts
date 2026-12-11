@@ -47,9 +47,28 @@ export async function entrarComGoogle(g: { sub: string; email?: string; name?: s
     await sql(`UPDATE tfc_usuarios SET fundador = $2 WHERE id = $1`, [u.id, deveSerFundador]);
     u.fundador = deveSerFundador;
   }
-  if (l.novo === 't') await darXp(u.id, 'primeiro_login', '1');
+  const novo = l.novo === 't';
+  if (novo) await darXp(u.id, 'primeiro_login', '1');
   else await espelharRanking(u);
-  return u;
+  return { ...u, novo };
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Novo torcedor que chegou por convite: +50 XP para quem convidou, +25 para quem chegou, e um aviso para quem convidou. */
+export async function creditarConvite(novo: Usuario, convidadorId: string | undefined | null) {
+  if (!convidadorId || !UUID.test(convidadorId) || convidadorId === novo.id) return false;
+  const [c] = await sql(`SELECT id FROM tfc_usuarios WHERE id = $1 AND NOT banido AND NOT bot`, [convidadorId]);
+  if (!c) return false;
+  const r = await darXp(convidadorId, 'convite_amigo', novo.id);
+  await darXp(novo.id, 'convite_aceito', convidadorId);
+  if (r.ganho) {
+    const nome = (novo.apelido || novo.nome || 'Um amigo').split(' ')[0];
+    const { salvarAvisos } = await import('./social');
+    await salvarAvisos([{ usuario: convidadorId, chave: `convite:${novo.id}`, icone: '🤝', link: '/tigre-fc/perfil',
+      texto: `${nome} entrou no Tigre FC pelo seu convite: +${r.ganho} XP pra você!` }]).catch(() => 0);
+  }
+  return true;
 }
 
 /** Liga ou desliga a patente de Fundador conforme o e-mail da conta (sem precisar sair e entrar de novo). */

@@ -27,7 +27,7 @@ type Resultado = {
   capitao?: { id: string; pontos: number } | null; palpite?: { nov: number; adv: number } | null;
   geral?: { posicao: number; antes: number | null; total: number } | null; eu?: { nome: string; avatar: string | null } | null;
 };
-type Resposta = { partida: Partida | null; logado?: boolean; eu?: { nome: string; avatar: string | null } | null; minha?: Minha | null; participantes?: number; resultado?: Resultado | null; erro?: string };
+type Resposta = { partida: Partida | null; logado?: boolean; eu?: { nome: string; avatar: string | null } | null; minha?: Minha | null; ultima?: Minha | null; participantes?: number; resultado?: Resultado | null; erro?: string };
 
 type Estado = { formacao: string; escolhas: Record<string, string>; reservas: string[]; capitao: string | null; heroi: string | null; nov: number; adv: number };
 const BANCO_VAZIO = Array.from({ length: MAX_RESERVAS }, () => '');
@@ -127,10 +127,14 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
     setAjustes({});
   }
 
-  function autoEscalar() {
-    const escolhas = { ...est.escolhas };
+  function autoEscalar(partir: Estado = est) {
+    const est = partir;
+    const base = FORMACOES[est.formacao];
+    const escolhas = Object.fromEntries(Object.entries(est.escolhas).filter(([, id]) => ATLETA[id]));
     const usados = new Set(Object.values(escolhas));
-    const livre = (p: Posicao) => ELENCO_2027.find((a) => a.posicao === p && !usados.has(a.id));
+    // Quem tem contrato para 2027 vem antes de quem está "a definir"
+    const elenco = [...ELENCO_2027].sort((a, b) => Number(a.status === 'definir') - Number(b.status === 'definir'));
+    const livre = (p: Posicao) => elenco.find((a) => a.posicao === p && !usados.has(a.id));
     for (const s of base) {
       if (escolhas[s.id]) continue;
       const a = livre(s.posicao) ?? VIZINHAS[s.posicao].map(livre).find(Boolean);
@@ -138,7 +142,7 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
     }
     // Banco: completa com quem sobrou, variando as posições (ataque e meio primeiro, que mais entram)
     const ordem: Posicao[] = ['ATA', 'MEI', 'VOL', 'LAT', 'ZAG', 'ATA', 'MEI', 'GOL'];
-    const reservas = [...est.reservas];
+    const reservas = est.reservas.map((r) => (r && ATLETA[r] ? r : ''));
     for (const usado of reservas) if (usado) usados.add(usado);
     let k = 0;
     for (let i = 0; i < reservas.length; i++) {
@@ -148,7 +152,18 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
       k++;
       if (a) { reservas[i] = a.id; usados.add(a.id); }
     }
-    setEst({ ...est, escolhas, reservas });
+    // Capitão e herói: se faltar, um atacante de capitão e um meia de herói (dá para trocar depois)
+    const porPos = (ps: Posicao[], fora?: string | null) => base.find((s) => s.id !== fora && escolhas[s.id] && ps.includes(ATLETA[escolhas[s.id]]?.posicao as Posicao))?.id ?? null;
+    const capitao = est.capitao && escolhas[est.capitao] ? est.capitao : porPos(['ATA', 'MEI', 'VOL']);
+    const heroi = est.heroi && escolhas[est.heroi] && est.heroi !== capitao ? est.heroi : porPos(['MEI', 'ATA', 'VOL', 'ZAG'], capitao);
+    setEst({ ...est, escolhas, reservas, capitao, heroi });
+  }
+
+  /** Repete a última escalação salva (de outra partida) e completa o que faltar (ex.: jogador que saiu do elenco). */
+  function repetirUltimo() {
+    if (!dados?.ultima) return;
+    autoEscalar(deMinha(dados.ultima));
+    setAjustes({});
   }
 
   function trocar(a: string, b: string) {
@@ -360,9 +375,15 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
 
             {editavel && (
               <>
-                <button type="button" onClick={autoEscalar} disabled={preenchidos === 11}
+                {dados.ultima && !dados.minha && (
+                  <button type="button" onClick={repetirUltimo}
+                    className="w-full rounded-xl border border-white/20 bg-white/5 py-4 text-xs font-black uppercase tracking-widest text-white">
+                    🔁 Repetir meu último time
+                  </button>
+                )}
+                <button type="button" onClick={() => autoEscalar()} disabled={Boolean(pronto)}
                   className="w-full rounded-xl border border-yellow-500/50 bg-yellow-500/10 py-4 text-xs font-black uppercase tracking-widest text-yellow-400 disabled:opacity-30">
-                  ⚡ Completar com o elenco
+                  ⚡ {preenchidos === 0 ? 'Escalação rápida (time completo em 1 toque)' : 'Completar com o elenco'}
                 </button>
                 <button type="button" onClick={salvar} disabled={!pronto || salvando || !dados.logado}
                   className="w-full rounded-xl bg-yellow-500 py-4 text-sm font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] disabled:opacity-40">

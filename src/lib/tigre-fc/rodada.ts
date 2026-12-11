@@ -135,6 +135,20 @@ export async function buscarEscalacao(usuarioId: string, partidaId: string): Pro
   };
 }
 
+/** A última escalação salva do torcedor em outra partida (para o botão "Repetir meu último time"). */
+export async function ultimaEscalacao(usuarioId: string, excetoPartida: string): Promise<(EntradaEscalacao & { salvaEm: string }) | null> {
+  await garantirSchema();
+  const [l] = await sql(
+    `SELECT e.* FROM tfc_escalacoes e JOIN tfc_partidas p ON p.id = e.partida_id
+      WHERE e.usuario_id = $1 AND e.partida_id <> $2 AND NOT p.simulacao ORDER BY e.salva_em DESC LIMIT 1`, [usuarioId, excetoPartida]);
+  if (!l) return null;
+  return {
+    formacao: l.formacao!, atletas: l.atletas!.split(','), reservas: (l.reservas ?? '').split(',').filter(Boolean),
+    capitaoId: l.capitao_id!, heroiId: l.heroi_id!,
+    palpiteNov: Number(l.palpite_nov), palpiteAdv: Number(l.palpite_adv), salvaEm: l.salva_em!,
+  };
+}
+
 export async function salvarEscalacao(usuarioId: string, partidaId: string, esc: EntradaEscalacao, o: { admin?: boolean } = {}) {
   const p = await buscarPartida(partidaId);
   if (!p || (p.simulacao && !o.admin)) return { ok: false as const, motivo: 'Partida não encontrada.' };
