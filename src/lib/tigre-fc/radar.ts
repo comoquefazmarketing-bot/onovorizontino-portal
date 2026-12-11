@@ -14,8 +14,12 @@ export const FONTES_RADAR = [
   { nome: 'Google Notícias', url: GN('"FURIA Novorizontino" when:7d') },
   { nome: 'Google Notícias', url: GN('Novorizontino when:2d') },
   { nome: 'Google Notícias', url: GN('Novorizontino (contratação OR reforço OR acerta OR negocia OR interesse OR renova OR saída) when:7d') },
+  { nome: 'Google Notícias', url: GN('Novorizontino (camisa OR uniforme OR manto OR fornecedora) when:3d') },
   { nome: 'Site do clube', url: 'https://www.gremionovorizontino.com.br/feed/', oficial: true },
 ];
+
+/** Assuntos que sempre viram alerta máximo (ex.: lançamento da camisa). */
+export const ASSUNTO_URGENTE = /\b(camisa|camisas|uniforme|uniformes|manto|fornecedora|jersey)\b/;
 
 export type ItemFeed = { titulo: string; link: string; fonte: string; publicadoEm: Date | null; oficial: boolean };
 
@@ -115,7 +119,8 @@ export async function varrerRadar(): Promise<{ lidos: number; novos: NovoRadar[]
     const categoria = (c && (CATEGORIAS_RADAR as readonly string[]).includes(c.categoria) ? c.categoria : base.categoria) as CategoriaRadar;
     const relevante = c ? Boolean(c.relevante) : base.relevante;
     const furo = !i.oficial && (c ? Boolean(c.furo) : base.furo);
-    const prioridade = Math.max(1, Math.min(5, Math.round(c ? Number(c.prioridade) || base.prioridade : base.prioridade)));
+    const urgente = relevante && ASSUNTO_URGENTE.test(norm(i.titulo));
+    const prioridade = urgente ? 5 : Math.max(1, Math.min(5, Math.round(c ? Number(c.prioridade) || base.prioridade : base.prioridade)));
     const resumo = String(c?.resumo ?? '').replace(/\s+/g, ' ').trim().slice(0, 200);
     await sql(
       `INSERT INTO tfc_radar (id, titulo, link, fonte, oficial, publicado_em, categoria, prioridade, furo, relevante, resumo, por_ia)
