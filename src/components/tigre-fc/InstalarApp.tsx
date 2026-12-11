@@ -96,3 +96,33 @@ export default function InstalarApp() {
     </div>
   );
 }
+
+/**
+ * Primeira abertura pelo ícone sem login (no iPhone o app instalado não enxerga o login do Safari):
+ * em vez de tratar como visitante novo, pede para entrar uma vez aqui no app.
+ */
+export function EntrarNoApp() {
+  const [ver, setVer] = useState(false);
+  const [volta, setVolta] = useState('/tigre-fc');
+  useEffect(() => {
+    if (!instalado()) return;
+    setVolta(window.location.pathname + window.location.search);
+    fetch('/api/tigre-fc/nuvem', { cache: 'no-store' }).then((r) => r.json())
+      .then((d: { logado?: boolean }) => { if (d && d.logado === false) setVer(true); }).catch(() => undefined);
+  }, []);
+  if (!ver) return null;
+  return (
+    <div role="dialog" aria-modal="true" aria-labelledby="entrar-app-titulo" data-portao
+      className="fixed inset-0 z-[4001] flex items-end justify-center bg-black/85 backdrop-blur-sm sm:items-center">
+      <div className="w-full max-w-md rounded-t-3xl border border-yellow-500/40 bg-zinc-950 px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-7 text-center text-white sm:rounded-3xl">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/img/icone-192.png" alt="" className="mx-auto h-16 w-16 rounded-2xl" />
+        <h2 id="entrar-app-titulo" className="mt-4 text-2xl font-black uppercase italic leading-none">App instalado! 🐯</h2>
+        <p className="mt-3 text-sm text-zinc-300">Falta só entrar <b className="text-white">uma vez</b> aqui no app com a mesma conta Google. Seu time, XP e patente aparecem na hora, e você ganha <b className="text-yellow-400">+30 XP</b>.</p>
+        <a href={`/api/auth/google?volta=${encodeURIComponent(volta)}`}
+          className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-white px-6 py-4 text-[12px] font-black uppercase tracking-widest text-black">Entrar com Google</a>
+        <button type="button" onClick={() => setVer(false)} className="mt-3 w-full py-3 text-[11px] font-black uppercase tracking-widest text-zinc-500 hover:text-white">Agora não</button>
+      </div>
+    </div>
+  );
+}

@@ -72,7 +72,8 @@ export default function TutorialTigreFc() {
     window.addEventListener('tfc:tutorial', reabrir);
     let visto = false;
     try { visto = localStorage.getItem(CHAVE) === '1'; } catch { /* modo privado */ }
-    const t = !visto && !window.location.hash ? setTimeout(() => abrir(true), 1200) : undefined;
+    const noApp = window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    const t = !visto && !noApp && !window.location.hash ? setTimeout(() => abrir(true), 1200) : undefined;
     return () => { window.removeEventListener('tfc:tutorial', reabrir); clearTimeout(t); };
   }, [abrir]);
 
