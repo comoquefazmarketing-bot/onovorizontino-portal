@@ -11,6 +11,7 @@ import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 import { CONQUISTAS, DIVISOES, nomeCompeticao } from '@/lib/tigre-fc/pontuacao';
 import type { RespostaEu } from './tipos';
 import { useAoVoltar } from './useAoVoltar';
+import XpDoDia from './XpDoDia';
 
 const fmtData = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', timeZone: 'America/Sao_Paulo' }) : '';
@@ -135,6 +136,9 @@ export default function PainelJogador() {
       </nav>
 
       <div className="mt-3 border border-white/10 bg-[#07080a]" style={{ clipPath: corte(14) }}><AtivarNotificacoes /></div>
+
+      {/* XP que ainda dá para pegar hoje */}
+      <XpDoDia />
 
       {/* Desafios da semana */}
       <Bloco titulo="Desafios da semana" extra={`até ${fmtData(`${eu.semana.fim}T12:00:00-03:00`)}`}>

@@ -2,7 +2,14 @@
 // mudou a regra, a página muda junto.
 import Link from 'next/link';
 import { PONTOS, MAX_RESERVAS, CONQUISTAS, DIVISOES } from '@/lib/tigre-fc/pontuacao';
-import { PATENTES, NIVEL_CRIAR_LIGA } from '@/lib/tigre-fc/progresso';
+import { PATENTES, NIVEL_CRIAR_LIGA, ACOES, type Acao } from '@/lib/tigre-fc/progresso';
+
+// Tabela "Como ganhar XP", gerada das regras (mudou o XP lá, muda aqui)
+const GRUPOS_XP: { titulo: string; acoes: Acao[] }[] = [
+  { titulo: 'Todo dia', acoes: ['login_diario', 'tigre_do_dia', 'tigre_do_dia_rapido', 'voto_mercado', 'boato_palpite', 'leitura', 'time_sonhos', 'duelo_aceito'] },
+  { titulo: 'De vez em quando', acoes: ['primeiro_login', 'boato_acerto', 'duelo_vitoria', 'bau_semanal'] },
+  { titulo: 'Com a bola rolando', acoes: ['escalou_rodada', 'cravou_placar', 'leitura_perfeita', 'sequencia_5'] },
+];
 
 const PASSOS: [string, string, string][] = [
   ['01', 'Entre com o Google', 'Um toque e pronto. Escolha seu apelido e sua foto no perfil.'],
@@ -98,6 +105,26 @@ export default function TigreFCSobre() {
                     <li key={rot} className="flex items-center justify-between gap-3 py-2 text-sm">
                       <span className="text-zinc-300">{rot}</span>
                       <b className={`shrink-0 tabular-nums ${t === 'menos' ? 'text-red-400' : 'text-yellow-400'}`}>{sinal(v, t)}</b>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Secao>
+
+        {/* Como ganhar XP */}
+        <Secao kicker="Progresso" titulo="Como ganhar XP">
+          <p className="-mt-4 mb-6 max-w-2xl text-zinc-400">Cada ação tem o seu XP. As diárias zeram à meia-noite (horário de Brasília), e o seu perfil mostra quanto ainda falta pegar hoje.</p>
+          <div className="grid gap-4 lg:grid-cols-3">
+            {GRUPOS_XP.map((g) => (
+              <div key={g.titulo} className="rounded-3xl border border-white/10 bg-zinc-950 p-4">
+                <p className="mb-3 text-[11px] font-black uppercase tracking-widest text-yellow-500">{g.titulo}</p>
+                <ul className="space-y-2">
+                  {g.acoes.map((a) => (
+                    <li key={a} className="flex items-baseline justify-between gap-3 text-sm">
+                      <span className="text-zinc-300">{ACOES[a].rotulo}{ACOES[a].limiteDia && ACOES[a].limiteDia! > 1 ? <span className="text-zinc-500"> · até {ACOES[a].limiteDia}×/dia</span> : null}</span>
+                      <b className="shrink-0 tabular-nums text-yellow-400">+{ACOES[a].xp}</b>
                     </li>
                   ))}
                 </ul>

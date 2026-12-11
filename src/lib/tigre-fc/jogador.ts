@@ -3,7 +3,7 @@
 import { sql, garantirSchema, type Linha } from '@/lib/db';
 import { kvPipeline, kvDisponivel } from '@/lib/kv';
 import {
-  ACOES, type Acao, diaSP, inicioDoDiaSP, semanaSP, missoesDaSemana, nivelDe, patenteDe, patenteDoJogador,
+  ACOES, type Acao, diaSP, inicioDoDiaSP, semanaSP, missoesDaSemana, nivelDe, patenteDe, patenteDoJogador, XP_DO_DIA,
 } from './progresso';
 import { ehFundador } from './sessao';
 
@@ -131,6 +131,25 @@ export async function painel(u: Usuario) {
     ranking: { posicao, jogadores },
     historico: historico.map((h) => ({ rotulo: ACOES[h.acao as Acao]?.rotulo ?? h.acao, xp: Number(h.xp), quando: h.criado_em })),
   };
+}
+
+/** Quanto XP o torcedor já pegou hoje em cada ação diária e quanto ainda falta. */
+export async function xpDoDia(usuarioId: string) {
+  await garantirSchema();
+  const linhas = await sql(
+    `SELECT acao, count(*) AS n FROM tfc_xp_eventos WHERE usuario_id = $1 AND criado_em >= $2::timestamptz GROUP BY acao`,
+    [usuarioId, inicioDoDiaSP(diaSP())],
+  );
+  const feitos: Record<string, number> = {};
+  for (const l of linhas) feitos[l.acao as string] = Number(l.n ?? 0);
+  const itens = XP_DO_DIA.map((d) => {
+    const def = ACOES[d.acao]; const limite = def.limiteDia ?? 1;
+    const bonus = d.bonus ? ACOES[d.bonus].xp : 0;
+    const max = def.xp * limite + bonus;
+    const pego = Math.min(limite, feitos[d.acao] ?? 0) * def.xp + (d.bonus && feitos[d.bonus] ? bonus : 0);
+    return { ...d, xpCada: def.xp, bonusXp: bonus, limite, feitos: Math.min(limite, feitos[d.acao] ?? 0), max, pego, falta: Math.max(0, max - pego) };
+  });
+  return { itens, falta: itens.reduce((t, i) => t + i.falta, 0), pego: itens.reduce((t, i) => t + i.pego, 0) };
 }
 
 export async function rankingXp(limite = 50) {

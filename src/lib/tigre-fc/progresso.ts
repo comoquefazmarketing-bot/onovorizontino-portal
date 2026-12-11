@@ -24,6 +24,16 @@ export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: strin
   duelo_vitoria:  { xp: 40, rotulo: 'Venceu um duelo 1×1' },
 };
 
+/** XP que dá para pegar todo dia, na ordem em que aparece para o jogador ("XP do dia"). */
+export const XP_DO_DIA: { acao: Acao; titulo: string; link: string; cta: string; bonus?: Acao }[] = [
+  { acao: 'login_diario',  titulo: 'Check-in do dia',               link: '/tigre-fc/perfil',          cta: 'Feito ao entrar' },
+  { acao: 'tigre_do_dia',  titulo: 'Acerte o Quem é o Tigre?',      link: '/tigre-fc/quem-e',          cta: 'Jogar', bonus: 'tigre_do_dia_rapido' },
+  { acao: 'voto_mercado',  titulo: 'Vote no Mercado da Torcida',    link: '/tigre-fc#mercado',         cta: 'Votar' },
+  { acao: 'boato_palpite', titulo: 'Palpite no Vem ou Não Vem?',    link: '/tigre-fc/vem-ou-nao-vem',  cta: 'Palpitar' },
+  { acao: 'leitura',       titulo: 'Leia matérias até o fim',       link: '/noticias',                 cta: 'Ler' },
+  { acao: 'time_sonhos',   titulo: 'Compartilhe o Time dos Sonhos', link: '/tigre-fc#time-dos-sonhos', cta: 'Montar' },
+];
+
 /** Ações que o navegador pode reportar (as outras só o servidor concede). */
 export const ACOES_CLIENTE: Acao[] = ['time_sonhos', 'leitura'];
 
