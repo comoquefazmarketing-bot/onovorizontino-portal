@@ -88,13 +88,13 @@ export async function darXp(usuarioId: string, acao: Acao, ref: string): Promise
        ON CONFLICT DO NOTHING RETURNING xp)
      UPDATE tfc_usuarios SET xp_total = xp_total + COALESCE((SELECT xp FROM ins), 0)
      WHERE id = $1
-     RETURNING id, nome, apelido, avatar_url, xp_total, (SELECT xp FROM ins) AS ganho`,
+     RETURNING id, nome, apelido, avatar_url, xp_total, fundador, (SELECT xp FROM ins) AS ganho`,
     [usuarioId, acao, ref.slice(0, 160), def.xp],
   );
   if (!r) return { ganho: 0, total: null };
   const ganho = Number(r.ganho ?? 0);
   const total = Number(r.xp_total); // RETURNING do UPDATE já traz o total somado
-  if (ganho) await espelharRanking({ id: r.id!, nome: r.nome ?? '', apelido: r.apelido, avatar: r.avatar_url, xp: total });
+  if (ganho) await espelharRanking({ id: r.id!, nome: r.nome ?? '', apelido: r.apelido, avatar: r.avatar_url, xp: total, fundador: r.fundador === 't' || (r.fundador as unknown) === true });
   return { ganho, total };
 }
 
@@ -165,14 +165,14 @@ function primeiroNome(n: string) {
 /** Reconstrói o ranking de XP do zero a partir do Postgres. */
 export async function reconstruirRanking() {
   await garantirSchema();
-  const linhas = await sql(`SELECT id, nome, apelido, avatar_url, xp_total FROM tfc_usuarios WHERE NOT banido AND NOT bot`);
+  const linhas = await sql(`SELECT id, nome, apelido, avatar_url, xp_total, fundador FROM tfc_usuarios WHERE NOT banido AND NOT bot`);
   if (!kvDisponivel) return 0;
   await kvPipeline([['DEL', K_RANK_XP]]);
   for (let i = 0; i < linhas.length; i += 200) {
     const lote = linhas.slice(i, i + 200);
     await kvPipeline(lote.flatMap((l) => [
       ['ZADD', K_RANK_XP, Number(l.xp_total), l.id!],
-      ['HSET', K_PERFIS, l.id!, JSON.stringify({ n: l.apelido || l.nome, a: l.avatar_url, ap: Boolean(l.apelido) })],
+      ['HSET', K_PERFIS, l.id!, JSON.stringify({ n: l.apelido || l.nome, a: l.avatar_url, ap: Boolean(l.apelido), ...(l.fundador === 't' || (l.fundador as unknown) === true ? { f: 1 } : {}) })],
     ]));
   }
   return linhas.length;
