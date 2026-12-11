@@ -1291,7 +1291,45 @@ const MERCADO_1012 = `
 <p>Até agora, o clube não fez nenhum anúncio oficial de reforço para 2027. A diretoria projeta pelo menos dez chegadas, segundo o assessor executivo Marcio Flores disse ao portal. A estreia na temporada é em 10 de janeiro, contra o Corinthians, na Neo Química Arena, pelo Paulistão. O placar completo, atualizado a cada novidade, fica na página <a href="/mercado">Mercado 2027</a>.</p>
 `;
 
+const HABEMUS_MANTO = `
+<p class="m-credito">Fontes: perfis oficiais do FURIA Novorizontino e de André Akkari no Instagram · Máquina do Esporte · TalkEsport</p>
+
+<p>O FURIA Novorizontino apresenta nesta sexta-feira (11), às 18h, a camisa que o Tigre vai usar no Campeonato Paulista de 2027. O aviso veio em publicação do clube nas redes sociais, com a mensagem "Habemus manto" e um vídeo da fachada do Estádio Jorge Ismael de Biasi coberta de fumaça amarela e preta.</p>
+
+<p>André Akkari, CEO do Grupo TMG, responsável pela FURIA, repostou o vídeo nos stories com o recado: "Habemus Paulistão Jersey!". E deixou uma pista para depois: segundo ele, há mais novidades guardadas para o Brasileirão.</p>
+
+<h2>Uma camisa para o Paulistão, outra para a Série A?</h2>
+
+<p>A fala de Akkari indica que a camisa desta sexta é a do Paulistão e que o clube ainda prepara lançamentos para a primeira Série A da história. A estreia do Tigre na temporada é no dia 10 de janeiro, contra o Corinthians, na Neo Química Arena.</p>
+
+<p>O lançamento acontece dois dias depois de o clube divulgar que torcedores, influenciadores e designers de Novo Horizonte participaram, na sede da FURIA em São Paulo, da criação dos uniformes de 2027. <a href="/noticias/camisa-furia-novorizontino-2027-torcedores-cocriacao">O portal contou como foi esse encontro</a>.</p>
+
+<h2>E a fornecedora?</h2>
+
+<p>Essa é a pergunta que a torcida faz desde o anúncio da parceria, e o clube ainda não respondeu. O que se sabe é que, desde 2025, a FURIA veste adidas em todas as suas modalidades, dos esports à Kings League, segundo a Máquina do Esporte. Na segunda-feira (7), a organização lançou a nova camisa adidas dos seus times de esports, em preto e dourado. Se a parceria vai chegar ao Tigre, só o anúncio das 18h vai dizer.</p>
+
+<p>O Portal O Novorizontino acompanha o lançamento e publica a nova camisa assim que ela for apresentada.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-habemus-manto-paulistao-2027',
+    titulo: 'Habemus manto: FURIA Novorizontino apresenta hoje, às 18h, a camisa do Paulistão 2027',
+    slug: 'furia-novorizontino-camisa-paulistao-2027-lancamento-hoje',
+    categoria: 'Clube',
+    resumo_ia: 'O clube anunciou o lançamento da camisa do Paulistão para esta sexta, às 18h. Akkari repostou com "Habemus Paulistão Jersey!" e prometeu mais novidades para o Brasileirão. A fornecedora ainda é segredo.',
+    titulo_seo: 'Camisa do FURIA Novorizontino 2027 sai hoje às 18h',
+    descricao_seo: 'FURIA Novorizontino lança hoje, às 18h, a camisa do Paulistão 2027. Akkari promete mais novidades para o Brasileirão. Veja o que se sabe sobre a fornecedora.',
+    palavras_chave: ['camisa FURIA Novorizontino 2027', 'nova camisa Novorizontino', 'camisa Paulistão 2027 Novorizontino', 'FURIA Novorizontino adidas', 'Habemus manto', 'lançamento camisa Novorizontino'],
+    conteudo: HABEMUS_MANTO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/habemus-manto.webp',
+    capa_mobile: '/img/materias/habemus-manto-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-11T16:37:00-03:00',
+    fonte_nome: 'Máquina do Esporte (FURIA e adidas)',
+    fonte_url: 'https://maquinadoesporte.com.br/?p=193229',
+  },
   {
     id: 'estatica-mercado-vinicius-carlos-eduardo',
     titulo: 'Mercado do Tigre: presidente confirma interesse em Vinícius, e Carlos Eduardo entra no radar',
