@@ -3,7 +3,7 @@
 
 export type Acao = 'primeiro_login' | 'login_diario' | 'voto_mercado' | 'time_sonhos' | 'leitura' | 'bau_semanal'
   | 'escalou_rodada' | 'sequencia_5' | 'cravou_placar' | 'leitura_perfeita' | 'tigre_do_dia' | 'tigre_do_dia_rapido' | 'boato_palpite' | 'boato_acerto'
-  | 'duelo_aceito' | 'duelo_vitoria' | 'convite_amigo' | 'convite_aceito';
+  | 'duelo_aceito' | 'duelo_vitoria' | 'convite_amigo' | 'convite_aceito' | 'app_instalado';
 
 export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: string }> = {
   primeiro_login: { xp: 50, rotulo: 'Boas-vindas ao Tigre FC' },
@@ -24,6 +24,7 @@ export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: strin
   duelo_vitoria:  { xp: 40, rotulo: 'Venceu um duelo 1×1' },
   convite_amigo:  { xp: 50, limiteDia: 10, rotulo: 'Amigo entrou pelo seu convite' },
   convite_aceito: { xp: 25, rotulo: 'Entrou pelo convite de um amigo' },
+  app_instalado:  { xp: 30, rotulo: 'Instalou o Tigre FC na tela de início' },
 };
 
 /** XP que dá para pegar todo dia, na ordem em que aparece para o jogador ("XP do dia"). */
@@ -37,7 +38,7 @@ export const XP_DO_DIA: { acao: Acao; titulo: string; link: string; cta: string;
 ];
 
 /** Ações que o navegador pode reportar (as outras só o servidor concede). */
-export const ACOES_CLIENTE: Acao[] = ['time_sonhos', 'leitura'];
+export const ACOES_CLIENTE: Acao[] = ['time_sonhos', 'leitura', 'app_instalado'];
 
 // ── Níveis ─────────────────────────────────────────────────────────────────
 /** XP acumulado necessário para chegar ao nível n (nível 1 = 0 XP). */

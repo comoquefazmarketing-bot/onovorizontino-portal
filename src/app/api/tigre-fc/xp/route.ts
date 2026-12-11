@@ -39,6 +39,7 @@ export async function POST(req: NextRequest) {
   if (!ACOES_CLIENTE.includes(acao)) return NextResponse.json({ ok: false }, { status: 400 });
 
   let ref = diaSP();
+  if (acao === 'app_instalado') ref = 'unico'; // uma vez por conta
   if (acao === 'leitura') {
     if (!slugOk(body.ref)) return NextResponse.json({ ok: false }, { status: 400 });
     ref = body.ref!;
