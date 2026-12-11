@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 import { useAoVoltar } from './useAoVoltar';
 
 type Item = { acao: string; titulo: string; link: string; cta: string; xpCada: number; bonusXp: number; limite: number; feitos: number; max: number; pego: number; falta: number };
-type Resp = { logado: boolean; itens?: Item[]; falta?: number; pego?: number; erro?: string };
+type Resp = { logado: boolean; itens?: Item[]; falta?: number; pego?: number; sequencia?: number; erro?: string };
 
 function useXpDoDia() {
   const [d, setD] = useState<Resp | null>(null);
@@ -30,7 +30,9 @@ export default function XpDoDia() {
     <section id="xp-do-dia" className="relative mt-3 scroll-mt-24 overflow-hidden border border-yellow-500/40 bg-[#0b0a05] p-4 sm:p-5" style={{ clipPath: corte(16) }}>
       <div className="mb-1 flex items-baseline justify-between gap-3">
         <h2 className="text-xl font-black uppercase italic">XP do dia</h2>
-        <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500">zera à meia-noite</span>
+        {(d.sequencia ?? 0) >= 2
+          ? <span className="text-[11px] font-black uppercase tracking-widest text-orange-400" title="Dias seguidos entrando no Tigre FC">🔥 {d.sequencia} dias seguidos</span>
+          : <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500">zera à meia-noite</span>}
       </div>
       <p className="text-sm text-zinc-400">
         {d.falta ? <>Ainda tem <b className="text-yellow-400">+{d.falta} XP</b> para pegar hoje.</> : <>Você pegou todo o XP do dia. Volte amanhã! 🏆</>}
@@ -67,6 +69,7 @@ const SEM_AVISO = ['/tigre-fc/ajuda', '/tigre-fc/perfil', '/tigre-fc/escalar', '
 export function AvisoXpDoDia() {
   const p = usePathname() ?? '';
   const [falta, setFalta] = useState(0);
+  const [seq, setSeq] = useState(0);
   const [aberto, setAberto] = useState(false);
   const bloqueado = SEM_AVISO.some((t) => p.startsWith(t));
 
@@ -81,7 +84,7 @@ export function AvisoXpDoDia() {
     const t = setTimeout(() => {
       fetch('/api/tigre-fc/xp-hoje', { cache: 'no-store' }).then((r) => r.json()).then((d: Resp) => {
         if (!vivo || !d.logado || !d.falta || d.falta < 20) return;
-        setFalta(d.falta); setAberto(true);
+        setFalta(d.falta); setSeq(d.sequencia ?? 0); setAberto(true);
         try { localStorage.setItem(CHAVE_AVISO, hoje); } catch { /* ok */ }
       }).catch(() => undefined);
     }, 3500);
@@ -101,7 +104,7 @@ export function AvisoXpDoDia() {
         <span className="text-3xl" aria-hidden>🎁</span>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-black uppercase italic text-white">Tem <span className="text-yellow-400">+{falta} XP</span> esperando você</p>
-          <p className="text-xs text-zinc-400">Missões do dia: Quem é o Tigre, votos, palpites e leituras.</p>
+          <p className="text-xs text-zinc-400">{seq >= 2 ? `🔥 ${seq} dias seguidos. Não perca a sequência!` : 'Missões do dia: Quem é o Tigre, votos, palpites e leituras.'}</p>
         </div>
         <Link href="/tigre-fc/perfil#xp-do-dia" onClick={() => setAberto(false)} className="shrink-0 bg-yellow-500 px-3 py-2 text-[11px] font-black uppercase tracking-widest text-black" style={{ clipPath: corte(6) }}>Pegar</Link>
         <button type="button" onClick={() => setAberto(false)} aria-label="Fechar aviso" className="shrink-0 px-1 text-lg text-zinc-500 hover:text-white">×</button>

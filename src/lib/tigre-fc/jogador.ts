@@ -149,7 +149,16 @@ export async function xpDoDia(usuarioId: string) {
     const pego = Math.min(limite, feitos[d.acao] ?? 0) * def.xp + (d.bonus && feitos[d.bonus] ? bonus : 0);
     return { ...d, xpCada: def.xp, bonusXp: bonus, limite, feitos: Math.min(limite, feitos[d.acao] ?? 0), max, pego, falta: Math.max(0, max - pego) };
   });
-  return { itens, falta: itens.reduce((t, i) => t + i.falta, 0), pego: itens.reduce((t, i) => t + i.pego, 0) };
+  // Sequência de dias seguidos com check-in (o ref do login_diario é o dia AAAA-MM-DD de São Paulo)
+  const dias = await sql(
+    `SELECT ref FROM tfc_xp_eventos WHERE usuario_id = $1 AND acao = 'login_diario' ORDER BY ref DESC LIMIT 60`, [usuarioId],
+  );
+  const set = new Set(dias.map((l) => String(l.ref)));
+  let sequencia = 0;
+  const cursor = new Date(`${diaSP()}T12:00:00-03:00`);
+  if (!set.has(diaSP())) cursor.setUTCDate(cursor.getUTCDate() - 1); // ainda não fez hoje: conta até ontem
+  while (set.has(cursor.toISOString().slice(0, 10))) { sequencia++; cursor.setUTCDate(cursor.getUTCDate() - 1); }
+  return { itens, falta: itens.reduce((t, i) => t + i.falta, 0), pego: itens.reduce((t, i) => t + i.pego, 0), sequencia };
 }
 
 export async function rankingXp(limite = 50) {

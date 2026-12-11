@@ -3,16 +3,16 @@
 // e explica item por item. Abre sozinho na 1ª visita; o botão "Como jogar" (evento tfc:tutorial) reabre.
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 
-type Passo = { alvo?: string; icone: string; titulo: string; texto: string; dica?: string };
+type Passo = { curto?: boolean; alvo?: string; icone: string; titulo: string; texto: string; dica?: string };
 
 const PASSOS: Passo[] = [
-  { icone: '🐯', titulo: 'Bem-vindo ao Tigre FC',
-    texto: 'O fantasy da torcida do FURIA Novorizontino. Em menos de um minuto eu te mostro cada parte do jogo.',
+  { curto: true, icone: '🐯', titulo: 'Bem-vindo ao Tigre FC',
+    texto: 'O fantasy da torcida do FURIA Novorizontino: grátis, sem aposta, só resenha. Em 4 toques eu te mostro o essencial.',
     dica: 'Dá para pular quando quiser e rever pelo botão "Como jogar".' },
   { alvo: '[data-tutorial="jogador"]', icone: '⚡', titulo: 'Seu perfil de jogador',
     texto: 'Entre com o Google e cada ação no portal vira XP. O XP sobe seu nível e sua patente, de Filhote até Imortal.',
     dica: 'Só de entrar você já ganha 50 XP de boas-vindas.' },
-  { alvo: '[data-tutorial="quem-e"]', icone: '🧩', titulo: 'Quem é o Tigre?',
+  { curto: true, alvo: '[data-tutorial="quem-e"]', icone: '🧩', titulo: 'Quem é o Tigre?',
     texto: 'Todo dia um jogador misterioso do elenco. Você tem 6 chutes e a foto vai ficando nítida a cada erro. As pistas coloridas mostram se você chegou perto.',
     dica: 'Acertou? Poste o story no Instagram e desafie os amigos. Vale +30 XP por dia.' },
   { alvo: '#elenco', icone: '🃏', titulo: 'Elenco 2027',
@@ -26,14 +26,14 @@ const PASSOS: Passo[] = [
     dica: 'Ali também tem o Vem ou Não Vem?: crave se os boatos do mercado vão se confirmar e ganhe +25 XP por acerto.' },
   { alvo: '#adversarios', icone: '⚔️', titulo: 'Conheça os rivais',
     texto: 'Os adversários do Paulistão e da primeira Série A da história do clube, com quem é clássico e quem subiu junto.' },
-  { alvo: 'nav[aria-label="Navegação rápida"] a[href="/tigre-fc/escalar"]', icone: '🎯', titulo: 'Escalação da rodada',
+  { curto: true, alvo: 'nav[aria-label="Navegação rápida"] a[href="/tigre-fc/escalar"]', icone: '🎯', titulo: 'Escalação da rodada',
     texto: 'Antes de cada jogo, escale os 11 que você acha que o técnico vai mandar a campo, escolha capitão e herói, monte o banco com 5 reservas e crave o placar. Trava no apito inicial.',
     dica: 'Reserva seu que entrar em campo também pontua. E acertar os 11 titulares vale +15.' },
   { alvo: 'nav[aria-label="Navegação rápida"] a[href="/tigre-fc/ranking"]', icone: '🏆', titulo: 'Ranking da Torcida',
     texto: 'Aqui você vê quem está na frente. Na pré-temporada vale o XP; a partir da estreia, os pontos das rodadas.' },
-  { icone: '👥', titulo: 'Ligas com a turma',
-    texto: 'A partir do nível 3 você cria sua liga, manda o convite no WhatsApp e disputa com os amigos. Entrar na liga de alguém é livre. Tem também o ranking da sua cidade.',
-    dica: 'Ligas e escalação ficam no seu perfil, junto com as missões da semana (baú de +100 XP).' },
+  { curto: true, icone: '👥', titulo: 'Ligas com a turma',
+    texto: 'Entrando no nível 3 você cria sua liga, manda o convite no WhatsApp e disputa com os amigos. Entrar na liga de alguém é livre. Tem também o ranking da sua cidade.',
+    dica: 'O tour completo, com elenco, mercado e rivais, fica no botão "Como jogar".' },
 ];
 
 const CHAVE = 'tfc27:tutorial:v4';
@@ -55,11 +55,12 @@ export default function TutorialTigreFc() {
   const [vh, setVh] = useState(800);
 
   // Passos cujo alvo não existe nesta tela (ex.: barra inferior só no celular) são pulados.
+  // Primeira visita: tour curto (4 passos). Botão "Como jogar": tour completo.
   const passosValidos = useCallback(
-    () => PASSOS.filter((p) => !p.alvo || visivel(document.querySelector(p.alvo))), []);
+    (curto = false) => PASSOS.filter((p) => (!curto || p.curto) && (!p.alvo || visivel(document.querySelector(p.alvo)))), []);
   const [passos, setPassos] = useState<Passo[]>(PASSOS);
 
-  const abrir = useCallback(() => { setPassos(passosValidos()); setI(0); setAberto(true); }, [passosValidos]);
+  const abrir = useCallback((curto = false) => { setPassos(passosValidos(curto)); setI(0); setAberto(true); }, [passosValidos]);
 
   const fechar = useCallback(() => {
     setAberto(false); setCaixa(null);
@@ -71,7 +72,7 @@ export default function TutorialTigreFc() {
     window.addEventListener('tfc:tutorial', reabrir);
     let visto = false;
     try { visto = localStorage.getItem(CHAVE) === '1'; } catch { /* modo privado */ }
-    const t = !visto && !window.location.hash ? setTimeout(abrir, 1200) : undefined;
+    const t = !visto && !window.location.hash ? setTimeout(() => abrir(true), 1200) : undefined;
     return () => { window.removeEventListener('tfc:tutorial', reabrir); clearTimeout(t); };
   }, [abrir]);
 
