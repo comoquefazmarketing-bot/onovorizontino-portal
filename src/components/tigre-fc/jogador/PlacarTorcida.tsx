@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import EmblemaPatente from './EmblemaPatente';
 import { rotuloPatente } from '@/lib/tigre-fc/progresso';
+import { useAoVoltar } from './useAoVoltar';
 
 export type ItemRanking = { posicao: number; id: string; nome: string; avatar: string | null; xp: number; nivel: number; patente: string; pontos?: number };
 /** O que o placar mostra: XP (pré-temporada) ou pontos das rodadas. */
@@ -20,11 +21,15 @@ export function useRankingXp() {
   const [lista, setLista] = useState<ItemRanking[] | null>(null);
   const [eu, setEu] = useState<Eu>(null);
   const [logado, setLogado] = useState<boolean | null>(null);
+  const [versao, setVersao] = useState(0);
   useEffect(() => {
-    fetch('/api/tigre-fc/ranking-xp').then((r) => r.json()).then((d) => setLista(d.ranking ?? [])).catch(() => setLista([]));
+    // Na volta à aba, pede o ranking sem o cache da borda (o primeiro carregamento usa o cache de 60 s)
+    const url = versao ? `/api/tigre-fc/ranking-xp?t=${Date.now()}` : '/api/tigre-fc/ranking-xp';
+    fetch(url, versao ? { cache: 'no-store' } : undefined).then((r) => r.json()).then((d) => setLista(d.ranking ?? [])).catch(() => setLista((v) => v ?? []));
     fetch('/api/tigre-fc/ranking-xp?eu=1', { cache: 'no-store' }).then((r) => r.json())
-      .then((d) => { setLogado(Boolean(d.logado)); setEu(d.eu ?? null); }).catch(() => setLogado(false));
-  }, []);
+      .then((d) => { setLogado(Boolean(d.logado)); setEu(d.eu ?? null); }).catch(() => setLogado((v) => v ?? false));
+  }, [versao]);
+  useAoVoltar(() => setVersao((v) => v + 1));
   return { lista, eu, logado };
 }
 

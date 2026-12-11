@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
+import { useAoVoltar } from '@/components/tigre-fc/jogador/useAoVoltar';
 
 export type LigaResumo = {
   id: string; nome: string; codigo: string | null; tipo: 'privada' | 'patrocinada'; escudo: string; membros: number;
@@ -24,9 +25,11 @@ export default function Ligas() {
   const [msg, setMsg] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
 
+  const [versaoLigas, setVersaoLigas] = useState(0);
   useEffect(() => {
-    fetch('/api/tigre-fc/ligas', { cache: 'no-store' }).then((r) => r.json()).then(setD).catch(() => setD({ logado: false, minhas: [], patrocinadas: [] }));
-  }, []);
+    fetch('/api/tigre-fc/ligas', { cache: 'no-store' }).then((r) => r.json()).then(setD).catch(() => setD((v) => v ?? { logado: false, minhas: [], patrocinadas: [] }));
+  }, [versaoLigas]);
+  useAoVoltar(() => setVersaoLigas((v) => v + 1));
 
   async function enviar(corpo: Record<string, string>) {
     setEnviando(true); setMsg(null);

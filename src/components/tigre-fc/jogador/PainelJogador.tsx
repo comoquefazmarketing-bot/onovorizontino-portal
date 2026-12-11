@@ -1,6 +1,6 @@
 'use client';
 // Perfil do torcedor: card de jogador com patente, XP, missões da semana e histórico.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import EmblemaPatente from './EmblemaPatente';
 import AtivarNotificacoes from '../AtivarNotificacoes';
@@ -10,6 +10,7 @@ import BotaoGoogle from './BotaoGoogle';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 import { CONQUISTAS, DIVISOES, nomeCompeticao } from '@/lib/tigre-fc/pontuacao';
 import type { RespostaEu } from './tipos';
+import { useAoVoltar } from './useAoVoltar';
 
 const fmtData = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', timeZone: 'America/Sao_Paulo' }) : '';
@@ -19,19 +20,23 @@ export default function PainelJogador() {
   const [falhou, setFalhou] = useState(false);
   const [editando, setEditando] = useState(false);
   const [versao, setVersao] = useState(0);
+  const jaMostrouCheckin = useRef(false);
 
   useEffect(() => {
     fetch('/api/tigre-fc/eu', { cache: 'no-store' })
       .then((r) => r.json())
       .then((d: RespostaEu) => {
         setEu(d);
-        if (d.logado && !d.erro) {
+        if (!jaMostrouCheckin.current && d.logado && !d.erro) {
+          jaMostrouCheckin.current = true;
           const hoje = d.historico.find((h) => h.rotulo.startsWith('Check-in') || h.rotulo.startsWith('Boas-vindas'));
           if (hoje && hoje.quando && Date.now() - new Date(hoje.quando).getTime() < 15000) mostrarXp(hoje.xp);
         }
       })
-      .catch(() => setFalhou(true));
-  }, [versao]);
+      .catch(() => { if (!eu) setFalhou(true); });
+  }, [versao]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Voltou para a aba ou ganhou XP: recarrega sem piscar a tela (não atualiza enquanto edita o perfil)
+  useAoVoltar(() => { if (!editando) setVersao((v) => v + 1); });
 
   if (falhou) return <Caixa><p className="text-zinc-400">Não foi possível carregar seu perfil agora.</p></Caixa>;
   if (!eu) return <Caixa><div className="h-64 animate-pulse rounded-3xl bg-white/5" /></Caixa>;

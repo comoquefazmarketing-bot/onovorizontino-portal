@@ -5,12 +5,15 @@ import Link from 'next/link';
 import Avatar from './Avatar';
 import BotaoGoogle from './BotaoGoogle';
 import type { RespostaEu } from './tipos';
+import { useAoVoltar } from './useAoVoltar';
 
 export default function BarraJogador() {
   const [eu, setEu] = useState<RespostaEu | null>(null);
+  const [versao, setVersao] = useState(0);
   useEffect(() => {
-    fetch('/api/tigre-fc/eu', { cache: 'no-store' }).then((r) => r.json()).then(setEu).catch(() => setEu(null));
-  }, []);
+    fetch('/api/tigre-fc/eu', { cache: 'no-store' }).then((r) => r.json()).then(setEu).catch(() => setEu((v) => v));
+  }, [versao]);
+  useAoVoltar(() => setVersao((v) => v + 1));
 
   if (!eu) return <div className="h-[76px] border-b border-white/10 bg-zinc-950" aria-hidden />;
 

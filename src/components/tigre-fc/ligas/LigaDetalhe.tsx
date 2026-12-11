@@ -1,12 +1,13 @@
 'use client';
 // Uma liga: ranking dos membros, convite (código, link, WhatsApp) e opções do dono.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Avatar from '@/components/tigre-fc/jogador/Avatar';
 import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
 import BotaoDenunciar from '@/components/tigre-fc/jogador/BotaoDenunciar';
 import { ESCUDOS, type LigaResumo } from './Ligas';
+import { useAoVoltar } from '@/components/tigre-fc/jogador/useAoVoltar';
 
 type Linha = { posicao: number; id: string; nome: string; avatar: string | null; pontos: number; rodadas: number; exatos: number; xp?: number };
 type Resp = { liga: (LigaResumo & { donoId: string | null }) | null; ranking: Linha[]; eu: string | null; souMembro: boolean; souDono: boolean; erro?: string };
@@ -19,12 +20,15 @@ export default function LigaDetalhe({ id, nova }: { id: string; nova?: boolean }
   const [nome, setNome] = useState('');
   const [escudo, setEscudo] = useState('');
   const [versao, setVersao] = useState(0);
+  const editandoRef = useRef(false);
 
   useEffect(() => {
     fetch(`/api/tigre-fc/ligas/${id}`, { cache: 'no-store' }).then((r) => r.json()).then((j: Resp) => {
-      setD(j); if (j.liga) { setNome(j.liga.nome); setEscudo(j.liga.escudo); }
-    }).catch(() => setD({ liga: null, ranking: [], eu: null, souMembro: false, souDono: false, erro: 'rede' }));
+      setD(j); if (j.liga && !editandoRef.current) { setNome(j.liga.nome); setEscudo(j.liga.escudo); }
+    }).catch(() => setD((v) => v ?? { liga: null, ranking: [], eu: null, souMembro: false, souDono: false, erro: 'rede' }));
   }, [id, versao]);
+  editandoRef.current = editando;
+  useAoVoltar(() => { if (!editandoRef.current) setVersao((v) => v + 1); });
 
   if (!d) return <Tela><div className="h-72 animate-pulse rounded-3xl bg-white/5" /></Tela>;
   if (!d.liga) return <Tela><p className="text-center text-zinc-400">Liga não encontrada.</p><p className="mt-4 text-center"><Link href="/tigre-fc/ligas" className="text-yellow-500">← Minhas ligas</Link></p></Tela>;
