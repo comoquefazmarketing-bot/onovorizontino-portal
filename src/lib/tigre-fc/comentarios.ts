@@ -25,14 +25,14 @@ export type ComentarioPublico = {
 export async function listarComentarios(slug: string, uid: string | null): Promise<ComentarioPublico[]> {
   await garantirSchema();
   const linhas = await sql(
-    `SELECT c.id, c.parent_id, c.usuario_id, c.texto, c.criado_em, u.nome, u.apelido, u.avatar_url, u.xp_total
+    `SELECT c.id, c.parent_id, c.usuario_id, c.texto, c.criado_em, u.nome, u.apelido, u.avatar_url, u.xp_total, u.fundador
        FROM tfc_comentarios c JOIN tfc_usuarios u ON u.id = c.usuario_id
       WHERE c.slug = $1 AND c.status = 'ok' AND NOT u.banido
       ORDER BY c.criado_em ASC LIMIT 400`, [slug]);
   return linhas.map((l) => ({
     id: l.id!, parentId: l.parent_id, autorId: l.usuario_id!,
     nome: l.apelido || nomeCurto(l.nome ?? 'Torcedor'), avatar: l.avatar_url,
-    patente: rotuloPatente(nivelDe(Number(l.xp_total ?? 0)).nivel),
+    patente: l.fundador === 't' || (l.fundador as unknown) === true ? 'Fundador' : rotuloPatente(nivelDe(Number(l.xp_total ?? 0)).nivel),
     texto: l.texto!, criadoEm: l.criado_em!, meu: uid === l.usuario_id,
   }));
 }

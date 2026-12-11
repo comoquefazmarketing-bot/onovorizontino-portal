@@ -50,6 +50,12 @@ export const PATENTES: { min: number; nome: string; raridade: Raridade; cor: str
   { min: 1,  nome: 'Filhote',                 raridade: 'prata', cor: '#A1A1AA' },
 ];
 
+/** Patente exclusiva do criador do jogo. Não vem de nível: é presa à conta. Não dá ponto nem XP. */
+export const PATENTE_FUNDADOR = { min: 0, nome: 'Fundador', raridade: 'lenda' as Raridade, cor: '#F5C400' };
+export const patenteDoJogador = (nivel: number, fundador?: boolean) => (fundador ? PATENTE_FUNDADOR : patenteDe(nivel));
+/** Rótulo para listas: "Fundador" ou "Garra Aurinegra II". */
+export const rotuloDoJogador = (nivel: number, patente?: string) => (patente === PATENTE_FUNDADOR.nome ? PATENTE_FUNDADOR.nome : rotuloPatente(nivel));
+
 export const patenteDe = (nivel: number) => PATENTES.find((p) => nivel >= p.min) ?? PATENTES[PATENTES.length - 1];
 
 /**

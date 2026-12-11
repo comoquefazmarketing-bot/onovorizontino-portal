@@ -80,7 +80,7 @@ export function LinhaGame({ p, eu = false, extra, unidade = 'XP' }: { p: ItemRan
           <span className="truncate text-sm font-black uppercase italic">{p.nome}</span>
           {eu && <span className="shrink-0 rounded-sm bg-yellow-500 px-1.5 py-px text-[9px] font-black tracking-widest text-black">VOCÊ</span>}
         </span>
-        <span className="block truncate text-[10px] font-bold uppercase tracking-widest text-zinc-500">{rotuloPatente(p.nivel)} · Nv {p.nivel}</span>
+        <span className="block truncate text-[10px] font-bold uppercase tracking-widest text-zinc-500">{p.patente === 'Fundador' ? 'Fundador' : rotuloPatente(p.nivel)} · Nv {p.nivel}</span>
       </span>
       <span className="shrink-0 text-right font-black italic tabular-nums text-yellow-400">{fmt(valorDe(p, unidade))}<span className="ml-1 text-[10px] text-zinc-500">{unidade}</span></span>
       {extra}

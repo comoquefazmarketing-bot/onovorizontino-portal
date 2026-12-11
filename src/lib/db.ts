@@ -161,6 +161,8 @@ export function garantirSchema(): Promise<void> {
           vem boolean NOT NULL, criado_em timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (boato_id, usuario_id))` },
       // ── Simulação com bots (isolada do jogo real) ──
       { query: `ALTER TABLE tfc_usuarios ADD COLUMN IF NOT EXISTS bot boolean NOT NULL DEFAULT false` },
+      // Patente exclusiva de Fundador (só a conta do criador do jogo; ver ehFundador em sessao.ts)
+      { query: `ALTER TABLE tfc_usuarios ADD COLUMN IF NOT EXISTS fundador boolean NOT NULL DEFAULT false` },
       { query: `ALTER TABLE tfc_partidas ADD COLUMN IF NOT EXISTS simulacao boolean NOT NULL DEFAULT false` },
       { query: `ALTER TABLE tfc_ligas ADD COLUMN IF NOT EXISTS simulacao boolean NOT NULL DEFAULT false` },
       // ── Duelos 1×1 (um torcedor desafia outro para uma rodada) ──

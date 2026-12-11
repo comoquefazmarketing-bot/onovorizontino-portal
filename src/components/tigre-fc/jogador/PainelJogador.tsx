@@ -83,7 +83,7 @@ export default function PainelJogador() {
             <span className="absolute -bottom-5 left-1/2 -translate-x-1/2"><EmblemaPatente patente={eu.patente.nome} nivel={eu.nivel} tamanho={56} /></span>
           </div>
 
-          <p className="mt-8 text-[11px] font-black uppercase tracking-[0.35em]" style={{ color: eu.patente.cor }}>{rotuloPatente(eu.nivel)}</p>
+          <p className="mt-8 text-[11px] font-black uppercase tracking-[0.35em]" style={{ color: eu.patente.cor }}>{eu.patente.nome === 'Fundador' ? `Fundador · Nv ${eu.nivel}` : rotuloPatente(eu.nivel)}</p>
           <h1 className="mt-1 truncate text-[clamp(2rem,9vw,3.2rem)] font-black uppercase italic leading-none tracking-tight">{eu.usuario.nome}</h1>
           {eu.usuario.cidade && <p className="mt-1 text-xs font-bold uppercase tracking-widest text-zinc-500">{eu.usuario.cidade}</p>}
           <button type="button" onClick={() => setEditando(true)}

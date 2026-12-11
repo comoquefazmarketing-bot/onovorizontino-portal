@@ -1,7 +1,7 @@
 // Painel do torcedor logado: nível, patente, XP, missões da semana, posição no ranking.
 import { NextRequest, NextResponse } from 'next/server';
 import { lerSessao, authConfigurado, ehAdmin } from '@/lib/tigre-fc/sessao';
-import { buscarUsuario, painel, CIDADES } from '@/lib/tigre-fc/jogador';
+import { buscarUsuario, painel, CIDADES, sincronizarFundador } from '@/lib/tigre-fc/jogador';
 import { conquistasDoUsuario, divisoesDoUsuario } from '@/lib/tigre-fc/rodada';
 import { dbDisponivel } from '@/lib/db';
 import { contarNaoLidos } from '@/lib/tigre-fc/social';
@@ -21,8 +21,9 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ logado: false, loginDisponivel: authConfigurado && dbDisponivel, ...(faltando.length ? { faltando } : {}) });
   }
   try {
-    const u = await buscarUsuario(s.uid);
-    if (!u) return NextResponse.json({ logado: false, loginDisponivel: true });
+    const achado = await buscarUsuario(s.uid);
+    if (!achado) return NextResponse.json({ logado: false, loginDisponivel: true });
+    const u = await sincronizarFundador(achado).catch(() => achado);
     const [p, conquistas, divisoes, avisosNaoLidos] = await Promise.all([
       painel(u), conquistasDoUsuario(u.id).catch(() => ({})), divisoesDoUsuario(u.id).catch(() => []), contarNaoLidos(u.id).catch(() => 0),
     ]);

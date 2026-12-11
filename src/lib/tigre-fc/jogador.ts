@@ -3,25 +3,26 @@
 import { sql, garantirSchema, type Linha } from '@/lib/db';
 import { kvPipeline, kvDisponivel } from '@/lib/kv';
 import {
-  ACOES, type Acao, diaSP, inicioDoDiaSP, semanaSP, missoesDaSemana, nivelDe, patenteDe,
+  ACOES, type Acao, diaSP, inicioDoDiaSP, semanaSP, missoesDaSemana, nivelDe, patenteDe, patenteDoJogador,
 } from './progresso';
+import { ehFundador } from './sessao';
 
 export const K_RANK_XP = 'tfc27:xp:rank';
 export const K_PERFIS = 'tfc27:xp:perfis';
 
-export type Usuario = { id: string; nome: string; apelido: string | null; avatar: string | null; avatarGoogle?: string | null; cidade?: string | null; email: string | null; xp: number; criadoEm: string };
+export type Usuario = { id: string; nome: string; apelido: string | null; avatar: string | null; avatarGoogle?: string | null; cidade?: string | null; email: string | null; xp: number; criadoEm: string; fundador?: boolean };
 
 const paraUsuario = (l: Linha): Usuario => ({
   id: l.id!, nome: l.nome ?? 'Torcedor', apelido: l.apelido, avatar: l.avatar_url, avatarGoogle: l.avatar_google, cidade: l.cidade, email: l.email,
-  xp: Number(l.xp_total ?? 0), criadoEm: l.criado_em ?? '',
+  xp: Number(l.xp_total ?? 0), criadoEm: l.criado_em ?? '', fundador: l.fundador === 't' || (l.fundador as unknown) === true,
 });
 
-async function espelharRanking(u: Pick<Usuario, 'id' | 'nome' | 'apelido' | 'avatar' | 'xp'>) {
+async function espelharRanking(u: Pick<Usuario, 'id' | 'nome' | 'apelido' | 'avatar' | 'xp' | 'fundador'>) {
   if (!kvDisponivel) return;
   try {
     await kvPipeline([
       ['ZADD', K_RANK_XP, u.xp, u.id], // valor absoluto: reaplicar é inofensivo
-      ['HSET', K_PERFIS, u.id, JSON.stringify({ n: u.apelido || u.nome, a: u.avatar, ap: Boolean(u.apelido) })],
+      ['HSET', K_PERFIS, u.id, JSON.stringify({ n: u.apelido || u.nome, a: u.avatar, ap: Boolean(u.apelido), ...(u.fundador ? { f: 1 } : {}) })],
     ]);
   } catch { /* ranking é cache; o Postgres continua certo */ }
 }
@@ -41,9 +42,24 @@ export async function entrarComGoogle(g: { sub: string; email?: string; name?: s
   );
   const u = paraUsuario(l);
   if (l.banido === 't') throw new Error('banido');
+  const deveSerFundador = ehFundador(g.email);
+  if (deveSerFundador !== Boolean(u.fundador)) {
+    await sql(`UPDATE tfc_usuarios SET fundador = $2 WHERE id = $1`, [u.id, deveSerFundador]);
+    u.fundador = deveSerFundador;
+  }
   if (l.novo === 't') await darXp(u.id, 'primeiro_login', '1');
   else await espelharRanking(u);
   return u;
+}
+
+/** Liga ou desliga a patente de Fundador conforme o e-mail da conta (sem precisar sair e entrar de novo). */
+export async function sincronizarFundador(u: Usuario): Promise<Usuario> {
+  const deve = ehFundador(u.email);
+  if (deve === Boolean(u.fundador)) return u;
+  await sql(`UPDATE tfc_usuarios SET fundador = $2 WHERE id = $1`, [u.id, deve]);
+  const novo = { ...u, fundador: deve };
+  await espelharRanking(novo);
+  return novo;
 }
 
 export async function buscarUsuario(id: string): Promise<Usuario | null> {
@@ -110,7 +126,7 @@ export async function painel(u: Usuario) {
   }
   return {
     usuario: { id: atual.id, nome: atual.apelido || atual.nome, apelido: atual.apelido, cidade: atual.cidade ?? null, nomeGoogle: atual.nome, avatar: atual.avatar, avatarGoogle: atual.avatarGoogle ?? null, desde: atual.criadoEm },
-    xp: atual.xp, ...nv, patente: patenteDe(nv.nivel),
+    xp: atual.xp, ...nv, patente: patenteDoJogador(nv.nivel, atual.fundador),
     semana: { id: semana.id, fim: semana.fim, missoes: progresso, bauResgatado: bau, bauXp: ACOES.bau_semanal.xp },
     ranking: { posicao, jogadores },
     historico: historico.map((h) => ({ rotulo: ACOES[h.acao as Acao]?.rotulo ?? h.acao, xp: Number(h.xp), quando: h.criado_em })),
@@ -124,9 +140,9 @@ export async function rankingXp(limite = 50) {
   for (let i = 0; i < flat.length; i += 2) { ids.push(flat[i]); xps.push(Number(flat[i + 1])); }
   const metas = ids.length ? ((await kvPipeline([['HMGET', K_PERFIS, ...ids]]))[0] as (string | null)[]) : [];
   return ids.map((id, i) => {
-    const m = metas[i] ? (JSON.parse(metas[i] as string) as { n?: string; a?: string | null; ap?: boolean }) : {};
+    const m = metas[i] ? (JSON.parse(metas[i] as string) as { n?: string; a?: string | null; ap?: boolean; f?: number }) : {};
     const nv = nivelDe(xps[i]);
-    return { posicao: i + 1, id, nome: m.ap ? (m.n ?? 'Torcedor') : primeiroNome(m.n ?? 'Torcedor'), avatar: m.a ?? null, xp: xps[i], nivel: nv.nivel, patente: patenteDe(nv.nivel).nome };
+    return { posicao: i + 1, id, nome: m.ap ? (m.n ?? 'Torcedor') : primeiroNome(m.n ?? 'Torcedor'), avatar: m.a ?? null, xp: xps[i], nivel: nv.nivel, patente: patenteDoJogador(nv.nivel, Boolean(m.f)).nome };
   });
 }
 
@@ -135,9 +151,9 @@ export async function minhaPosicaoXp(id: string) {
   if (!kvDisponivel) return null;
   const [rank, score, meta, total] = (await kvPipeline([['ZREVRANK', K_RANK_XP, id], ['ZSCORE', K_RANK_XP, id], ['HGET', K_PERFIS, id], ['ZCARD', K_RANK_XP]])) as [number | null, string | null, string | null, number];
   if (rank === null || rank === undefined || score === null) return { posicao: null, total: Number(total ?? 0) };
-  const m = meta ? (JSON.parse(meta) as { n?: string; a?: string | null; ap?: boolean }) : {};
+  const m = meta ? (JSON.parse(meta) as { n?: string; a?: string | null; ap?: boolean; f?: number }) : {};
   const xp = Number(score); const nv = nivelDe(xp);
-  return { posicao: Number(rank) + 1, total: Number(total ?? 0), id, nome: m.ap ? (m.n ?? 'Torcedor') : primeiroNome(m.n ?? 'Torcedor'), avatar: m.a ?? null, xp, nivel: nv.nivel, patente: patenteDe(nv.nivel).nome };
+  return { posicao: Number(rank) + 1, total: Number(total ?? 0), id, nome: m.ap ? (m.n ?? 'Torcedor') : primeiroNome(m.n ?? 'Torcedor'), avatar: m.a ?? null, xp, nivel: nv.nivel, patente: patenteDoJogador(nv.nivel, Boolean(m.f)).nome };
 }
 
 /** No ranking público mostra só primeiro nome + inicial (LGPD). */

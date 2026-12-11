@@ -26,6 +26,11 @@ export function nivelDaPatente(nome: string) {
 /** Com `nivel`, desenha as divisas da divisão (I, II ou III) embaixo do emblema. */
 export default function EmblemaPatente({ patente, tamanho = 40, titulo = true, nivel }: { patente: string; tamanho?: number; titulo?: boolean; nivel?: number }) {
   const id = useId().replace(/:/g, '');
+  if (patente === 'Fundador') {
+    // Patente exclusiva: brasão próprio (metade tigre, metade pantera), sem divisão.
+    return <img src="/tigre-fc/fundador.webp" width={tamanho} height={tamanho} alt="Patente Fundador" title={titulo ? 'Fundador' : undefined}
+      style={{ width: tamanho, height: tamanho, flexShrink: 0, objectFit: 'contain', filter: 'drop-shadow(0 0 6px rgba(245,196,0,.55))' }} />;
+  }
   const div = nivel ? divisaoDe(nivel) : null;
   const rotulo = div ? `${patente} ${ROMANO[div]}` : patente;
   const e = ESTILOS[nivelDaPatente(patente)] ?? ESTILOS[0];

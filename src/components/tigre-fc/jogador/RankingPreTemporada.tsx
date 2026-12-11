@@ -131,7 +131,7 @@ export default function RankingPreTemporada() {
             <EmblemaPatente patente={eu.patente ?? 'Filhote'} nivel={eu.nivel} tamanho={36} />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-black uppercase italic">Você · {eu.nome}</span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">{eu.nivel ? rotuloPatente(eu.nivel) : eu.patente} · Nv {eu.nivel}</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">{eu.patente === 'Fundador' ? 'Fundador' : eu.nivel ? rotuloPatente(eu.nivel) : eu.patente} · Nv {eu.nivel}</span>
             </span>
             <span className="font-black italic tabular-nums text-yellow-400">{(eu.xp ?? 0).toLocaleString('pt-BR')} <span className="text-[10px] text-zinc-500">XP</span></span>
           </div>

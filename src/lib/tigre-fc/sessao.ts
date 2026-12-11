@@ -67,6 +67,13 @@ export function callbackGoogle(origem: string) {
 export const voltaSegura = (v: string | null | undefined) =>
   v && v.startsWith('/') && !v.startsWith('//') && !v.startsWith('/\\') ? v.slice(0, 200) : '/tigre-fc/perfil';
 
+/** Conta do Fundador: e-mail em TIGRE_FC_FUNDADOR ou, sem ela, o primeiro e-mail de TIGRE_FC_ADMINS. Nada de e-mail no código. */
+export function ehFundador(email: string | null | undefined) {
+  if (!email) return false;
+  const alvo = (process.env.TIGRE_FC_FUNDADOR ?? (process.env.TIGRE_FC_ADMINS ?? '').split(',')[0] ?? '').trim().toLowerCase();
+  return Boolean(alvo) && alvo === email.trim().toLowerCase();
+}
+
 export function ehAdmin(email: string | null | undefined) {
   if (!email) return false;
   return (process.env.TIGRE_FC_ADMINS ?? '').split(',').map((s) => s.trim().toLowerCase()).includes(email.toLowerCase());
