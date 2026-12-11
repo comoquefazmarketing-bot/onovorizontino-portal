@@ -218,7 +218,7 @@ export default function TimeDosSonhos() {
               <div className="text-[10px] font-black tracking-[0.3em] text-yellow-500">TIGRE FC · TEMPORADA 2027</div>
               <div className="truncate text-xl font-black uppercase italic leading-none text-white sm:text-2xl">{estado.nomeTime || 'Meu Time dos Sonhos'}</div>
             </div>
-            <img src="/img/tigre-fc-logo.png" alt="Tigre FC" className="h-12 w-12 object-contain" />
+            <img src="/img/tigre-fc-logo-128.webp" alt="Tigre FC" className="h-12 w-12 object-contain" />
           </div>
 
           <Campo3D formacao={estado.formacao} slots={slots} capitao={estado.capitao} selecionado={slotAberto}

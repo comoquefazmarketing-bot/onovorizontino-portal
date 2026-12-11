@@ -72,7 +72,7 @@ export default function PartidaEncontrada() {
         className="pe-fila fixed right-4 z-[55] flex items-center gap-3 border border-[#c89b3c] bg-[#0a141c]/95 py-2 pl-2 pr-4 backdrop-blur"
         style={{ bottom: 'calc(var(--shell-bottom) + 16px)', clipPath: 'polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)' }}>
         <span className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#c89b3c]/60">
-          <img src="/img/tigre-fc-logo.png" alt="" className="h-7 w-7 object-contain" />
+          <img src="/img/tigre-fc-logo-128.webp" alt="" className="h-7 w-7 object-contain" />
           <span className="pe-radar absolute inset-0 rounded-full border border-[#c89b3c]" />
         </span>
         <span className="leading-tight">
@@ -119,7 +119,7 @@ export default function PartidaEncontrada() {
               <defs><linearGradient id="pe-ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f0e6d2" /><stop offset=".5" stopColor="#c89b3c" /><stop offset="1" stopColor="#785a28" /></linearGradient></defs>
             </svg>
             <div className="absolute inset-[14px] flex items-center justify-center rounded-full border border-[#c89b3c]/40 bg-black/60">
-              <img src="/img/tigre-fc-logo.png" alt="" className="pe-logo h-16 w-16 object-contain" />
+              <img src="/img/tigre-fc-logo-128.webp" alt="" className="pe-logo h-16 w-16 object-contain" />
             </div>
             <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 border border-[#c89b3c] bg-[#0a141c] px-2 text-xs font-black tabular-nums text-[#f0e6d2]">
               0:{String(restante).padStart(2, '0')}

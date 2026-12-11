@@ -86,7 +86,7 @@ export default function PortaoLogin() {
       <div className="tfc-portao-caixa relative w-full max-w-md overflow-hidden rounded-t-3xl border border-yellow-500/40 bg-zinc-950 px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-7 text-center text-white shadow-[0_0_80px_rgba(245,196,0,.25)] sm:rounded-3xl">
         <div aria-hidden="true" className="tfc-portao-brilho pointer-events-none absolute -top-24 left-1/2 h-48 w-72 -translate-x-1/2 rounded-full bg-yellow-500/25 blur-3xl" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/tigre-fc-icone.png" alt="" className="relative mx-auto h-20 w-20 rounded-full shadow-[0_0_40px_rgba(245,196,0,.45)]" />
+        <img src="/img/tigre-fc-icone-192.webp" alt="" className="relative mx-auto h-20 w-20 rounded-full shadow-[0_0_40px_rgba(245,196,0,.45)]" />
         <p className="relative mt-4 text-[10px] font-black uppercase tracking-[0.45em] text-yellow-500">Tigre FC · Temporada 2027</p>
         <h2 id="portao-titulo" className="relative mt-2 text-3xl font-black uppercase italic leading-none tracking-tighter">Entre em campo</h2>
         <p className="relative mt-3 text-sm text-zinc-300">

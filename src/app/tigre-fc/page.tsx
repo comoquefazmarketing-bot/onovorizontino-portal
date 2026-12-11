@@ -66,7 +66,7 @@ export default function TigreFC2027Page() {
           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/30" />
           <div className="relative max-w-7xl mx-auto px-6 py-20">
             <div className="flex items-center gap-3 mb-6">
-              <img src="/img/tigre-fc-logo.png" alt="Tigre FC" className="w-12 h-12 object-contain" />
+              <img src="/img/tigre-fc-logo-128.webp" alt="Tigre FC" className="w-12 h-12 object-contain" />
               <span className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em]">Tigre FC · Pré-temporada 2027</span>
             </div>
             <h1 className="font-black uppercase italic leading-[0.9] tracking-tighter" style={{ fontSize: 'clamp(2.8rem, 7vw, 6rem)' }}>

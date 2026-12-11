@@ -22,7 +22,7 @@ export default function TigreFcNav() {
     <nav aria-label="Tigre FC" className="relative z-40 border-b border-white/10 bg-black">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2">
         <Link href="/tigre-fc" className="flex shrink-0 items-center gap-2" aria-label="Tigre FC · início">
-          <img src="/img/tigre-fc-logo.png" alt="" className="h-8 w-8 object-contain" />
+          <img src="/img/tigre-fc-logo-128.webp" alt="" className="h-8 w-8 object-contain" />
           <span className="hidden text-sm font-black uppercase italic tracking-tight sm:block">Tigre <span className="text-yellow-500">FC</span></span>
         </Link>
         <ul className="no-scrollbar flex min-w-0 flex-1 gap-1 overflow-x-auto">

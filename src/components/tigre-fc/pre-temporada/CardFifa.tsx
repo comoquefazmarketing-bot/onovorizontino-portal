@@ -85,7 +85,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
       }}>
         {/* Arte do card vazio: Novorizontino + FURIA */}
         {rar === 'vazio' && (
-          <img src="/tigre-fc/card-vazio.webp" alt="" draggable={false} style={{ position: 'absolute', left: '12%', right: '12%', top: '6%', bottom: mini ? '18%' : '24%', width: '76%', height: mini ? '76%' : '70%', objectFit: 'contain' }} />
+          <img src="/tigre-fc/card-vazio.webp" alt="" draggable={false} loading={paraImagem ? undefined : 'lazy'} decoding="async" style={{ position: 'absolute', left: '12%', right: '12%', top: '6%', bottom: mini ? '18%' : '24%', width: '76%', height: mini ? '76%' : '70%', objectFit: 'contain' }} />
         )}
 
         {/* Foto ou iniciais */}
@@ -93,7 +93,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
           <div style={{ position: 'absolute', inset: 0, background: FUNDO_FOTO[rar] }}>
             {/* textura de linhas diagonais, como nos cards de game */}
             <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(135deg, rgba(255,255,255,.18) 0 2px, transparent 2px 9px)', opacity: .5 }} />
-            <img src={(atleta?.foto || sonho?.foto)!} alt="" draggable={false}
+            <img src={(atleta?.foto || sonho?.foto)!} alt="" draggable={false} loading={paraImagem ? undefined : 'lazy'} decoding="async"
               style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', mixBlendMode: 'multiply', maskImage: 'linear-gradient(to bottom,#000 62%,transparent 96%)', WebkitMaskImage: 'linear-gradient(to bottom,#000 62%,transparent 96%)' }} />
             {/* escurece a base para o nome ler bem */}
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 45%, rgba(0,0,0,.55) 100%)' }} />

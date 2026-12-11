@@ -56,7 +56,7 @@ const PosterTime = forwardRef<HTMLDivElement, Props>(function PosterTime({ slots
             ))}
           </div>
         </div>
-        <img src="/img/tigre-fc-logo.png" alt="" style={{ width: 130, height: 130, objectFit: 'contain', filter: 'drop-shadow(0 0 24px rgba(200,155,60,.55))' }} />
+        <img src="/img/tigre-fc-logo-480.webp" alt="" style={{ width: 130, height: 130, objectFit: 'contain', filter: 'drop-shadow(0 0 24px rgba(200,155,60,.55))' }} />
       </div>
 
       {/* Campo */}

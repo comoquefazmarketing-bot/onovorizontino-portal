@@ -5,7 +5,7 @@ import Link from 'next/link';
 import CarrosselCards from '@/components/tigre-fc/pre-temporada/CarrosselCards';
 
 const ESCALACAO_IMG = '/tigre-fc/novorizontino-furia.webp';
-const LOGO_TIGRE    = '/img/tigre-fc-logo.png';
+const LOGO_TIGRE    = '/img/tigre-fc-logo-128.webp';
 
 export default function TigreFCShowcase() {
   const ref = useRef<HTMLDivElement>(null);

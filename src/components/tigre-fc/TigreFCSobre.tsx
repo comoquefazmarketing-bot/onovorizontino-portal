@@ -64,7 +64,7 @@ export default function TigreFCSobre() {
         <img src="/tigre-fc/arena-tigre-fc.webp" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-25" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/80 to-black" />
         <div className="relative mx-auto max-w-4xl px-6 py-16 text-center">
-          <img src="/img/tigre-fc-icone.png" alt="Tigre FC" className="mx-auto h-20 w-20 rounded-full shadow-[0_0_60px_rgba(245,196,0,.35)]" />
+          <img src="/img/tigre-fc-icone-192.webp" alt="Tigre FC" className="mx-auto h-20 w-20 rounded-full shadow-[0_0_60px_rgba(245,196,0,.35)]" />
           <p className="mt-6 text-[10px] font-black uppercase tracking-[0.45em] text-yellow-500">Tigre FC · Como jogar</p>
           <h1 className="mt-3 text-4xl font-black uppercase italic leading-none tracking-tighter md:text-6xl">
             Escale, crave e <span className="text-yellow-500">prove que manja</span>

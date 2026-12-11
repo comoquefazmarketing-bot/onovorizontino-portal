@@ -28,7 +28,7 @@ export default async function Entrar({ searchParams }: { searchParams: Promise<{
       <img src="/tigre-fc/arena-tigre-fc.webp" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-25" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/85 to-black" />
       <div className="relative mx-auto flex max-w-md flex-col items-center px-6 py-14 text-center">
-        <img src="/img/tigre-fc-icone.png" alt="Tigre FC" className="h-24 w-24 rounded-full shadow-[0_0_60px_rgba(245,196,0,.35)]" />
+        <img src="/img/tigre-fc-icone-192.webp" alt="Tigre FC" className="h-24 w-24 rounded-full shadow-[0_0_60px_rgba(245,196,0,.35)]" />
         <p className="mt-6 text-[10px] font-black uppercase tracking-[0.45em] text-yellow-500">Tigre FC · Temporada 2027</p>
         <h1 className="mt-3 text-4xl font-black uppercase italic leading-none tracking-tighter">Entre em campo</h1>
         <p className="mt-4 text-zinc-400">Uma conta, um toque. Usamos só seu nome, e-mail e foto do Google.</p>
