@@ -1506,7 +1506,51 @@ const RELEASE_CAMISAS = `<p>O FURIA Novorizontino oficializou nesta sexta-feira 
 <p class="m-credito">Fotos: Divulgação/FURIA Novorizontino. Informações: Assessoria de Imprensa do Grêmio Novorizontino.</p>
 `;
 
+const ONDE_COMPRAR = `<p>A camisa nova do FURIA Novorizontino foi revelada na noite desta sexta-feira (11), e a primeira pergunta da torcida veio logo depois: onde comprar? Nos comentários do nosso Instagram, um torcedor resumiu a dor de quem acompanha o Tigre de longe: para quem não mora em Novo Horizonte, a maior dificuldade é comprar a camisa do time pela internet.</p>
+<h2>O que o clube já disse</h2>
+<p>No release oficial, o clube informou que os novos uniformes estarão à venda <strong>ainda em dezembro, nas lojas autorizadas</strong>. Até a publicação desta matéria, não havia preço, data exata nem lista dessas lojas. O release também não diz se haverá venda online com entrega para outras cidades.</p>
+<h2>Onde a camisa do Novorizontino é vendida hoje</h2>
+<p>A camisa do Novorizontino tem sido vendida pela Sport Billy, loja de Novo Horizonte com endereço físico na Rua XV de Novembro, 737, no Centro, e loja virtual em <a href="https://www.sportbilly.com.br/" target="_blank" rel="noopener">sportbilly.com.br</a>. O site informa entrega para todo o país e aceita cartão, boleto e Pix.</p>
+<p>Na noite desta sexta, a loja virtual ainda não tinha a camisa de 2027 nem pré-venda. Os uniformes de 2026, I e II, apareciam por R$ 289,90, e o modelo I de 2025 estava em promoção por R$ 259,90. Parte dos produtos, como as versões baby look e infantil de 2026, constava como esgotada.</p>
+<h2>Uma estrutura feita para outro tamanho de clube</h2>
+<p>A venda de camisas do Novorizontino sempre foi concentrada na cidade: a loja física e uma loja virtual pequena. O modelo atendeu um clube do interior que disputava a Série B. A partir de 2027, o cenário é outro: o Tigre estreia na Série A, ganha o nome e a vitrine da FURIA, organização com torcida espalhada pelo Brasil e pelo mundo, e passa a ter a FURIA cuidando de marca, marketing e área comercial.</p>
+<p>Nesse novo tamanho, a pergunta de quem torce de longe deixa de ser detalhe. Camisa é uma das principais fontes de receita e de exposição de um clube, e a demanda tende a crescer com a estreia contra o Corinthians, em 10 de janeiro, na Neo Química Arena.</p>
+<h2>As perguntas que ainda faltam responder</h2>
+<p>Para a torcida, ainda faltam respostas sobre:</p>
+<ul>
+<li>quais são as lojas autorizadas e quando a venda começa;</li>
+<li>qual será o preço das camisas 1 e 2 e se haverá versões jogador e torcedor;</li>
+<li>se haverá venda online com entrega para todo o Brasil, e em qual loja;</li>
+<li>se a FURIA vai vender a camisa nos próprios canais.</li>
+</ul>
+<p>O Portal O Novorizontino vai levar essas perguntas ao clube e publica as respostas assim que chegarem.</p>
+<p class="m-credito">Informações: release oficial do Grêmio Novorizontino e loja virtual da Sport Billy, consultada em 11/12/2026.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-onde-comprar-camisa-2027',
+    titulo: 'Onde comprar a camisa 2027 do FURIA Novorizontino? O que se sabe e o que falta responder',
+    slug: 'onde-comprar-camisa-furia-novorizontino-2027-loja-online-preco',
+    categoria: 'Clube',
+    resumo_ia: 'O clube promete as camisas 2027 nas lojas autorizadas ainda em dezembro, mas não divulgou preço, lojas nem venda online. Hoje a Sport Billy, de Novo Horizonte, vende os modelos de 2026 por R$ 289,90 e entrega em todo o país.',
+    titulo_seo: 'Onde comprar a camisa do FURIA Novorizontino 2027',
+    descricao_seo: 'Venda prometida para dezembro nas lojas autorizadas. Veja onde a camisa do Novorizontino é vendida hoje, preços de 2026 e o que o clube ainda não respondeu.',
+    palavras_chave: ['onde comprar camisa Novorizontino', 'camisa FURIA Novorizontino 2027 preço', 'loja oficial Novorizontino', 'Sport Billy Novorizontino', 'camisa Novorizontino online', 'comprar camisa Novorizontino'],
+    faq: [
+      { pergunta: 'Quando a camisa 2027 do FURIA Novorizontino começa a ser vendida?', resposta: 'Segundo o clube, ainda em dezembro de 2026, nas lojas autorizadas. A data exata não foi divulgada.' },
+      { pergunta: 'Quanto custa a camisa do Novorizontino?', resposta: 'O preço da camisa 2027 não foi divulgado. Os modelos de 2026 custavam R$ 289,90 na loja virtual da Sport Billy em 11/12/2026.' },
+      { pergunta: 'Dá para comprar a camisa do Novorizontino pela internet?', resposta: 'A Sport Billy, loja de Novo Horizonte, vende pela internet e entrega em todo o país. O clube ainda não disse onde a camisa 2027 será vendida online.' },
+    ],
+    conteudo: ONDE_COMPRAR.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/onde-comprar-camisa-2027.webp',
+    capa_mobile: '/img/materias/onde-comprar-camisa-2027-mobile.webp',
+    credito_capa: 'Arte: O Novorizontino',
+    criado_em: '2026-12-11T23:40:00-03:00',
+    fonte_nome: 'Grêmio Novorizontino e Sport Billy',
+    fonte_url: 'https://www.sportbilly.com.br/',
+  },
   {
     id: 'estatica-camisas-2027-release-oficial',
     titulo: 'Jacquard, escudos 3D e patch de campeão: o clube detalha as camisas do Tigre para 2027',
