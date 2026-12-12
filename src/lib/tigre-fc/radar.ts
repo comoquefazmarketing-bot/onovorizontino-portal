@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { sql, garantirSchema } from '@/lib/db';
 import { perguntarJson, iaDisponivel } from './ia';
 
-export const CATEGORIAS_RADAR = ['oficial', 'mercado', 'jogo', 'bastidores', 'boato', 'outro'] as const;
+export const CATEGORIAS_RADAR = ['oficial', 'mercado', 'jogo', 'bastidores', 'boato', 'base', 'outro'] as const;
 export type CategoriaRadar = typeof CATEGORIAS_RADAR[number];
 
 const GN = (q: string) => `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
@@ -15,6 +15,7 @@ export const FONTES_RADAR = [
   { nome: 'Google Notícias', url: GN('Novorizontino when:2d') },
   { nome: 'Google Notícias', url: GN('Novorizontino (contratação OR reforço OR acerta OR negocia OR interesse OR renova OR saída) when:7d') },
   { nome: 'Google Notícias', url: GN('Novorizontino (camisa OR uniforme OR manto OR fornecedora) when:3d') },
+  { nome: 'Google Notícias', url: GN('Novorizontino (sub-20 OR sub-17 OR sub-15 OR sub-13 OR "categorias de base" OR Copinha) when:7d') },
   { nome: 'Site do clube', url: 'https://www.gremionovorizontino.com.br/feed/', oficial: true },
 ];
 
@@ -52,6 +53,8 @@ const SOBRE_O_CLUBE = /novorizontino|tigre do vale|jorjao|enderson moreira|furia
 const FURO = /\b(acerta|acertou|negocia|negociacao|interesse|sondad|proposta|perto de|proximo de|alvo|deve deixar|pode deixar|encaminha|em conversas|estaria|bastidores)\b/;
 const OFICIAL = /\b(anuncia|anunciou|oficializa|oficial|confirma|confirmou|apresenta|renova|renovou|assina)\b/;
 const MERCADO = /\b(contrat|reforco|renov|saida|emprest|transfer|rescis|acerta|negocia|proposta|interesse)\w*/;
+/** Radar da Base: categorias de base do clube (sub-20 para baixo, Copinha). */
+export const BASE = /\b(sub ?(20|17|15|14|13|11)|sub(20|17|15|14|13|11)|categorias? de base|copinha|copa sao paulo de futebol junior|juvenil|infantil)\b/;
 const JOGO = /\b(x|vence|empata|perde|gol|escalac|rodada|paulistao|serie a|copa do brasil|classifica)\b/;
 
 /** Classificação sem IA, por palavras-chave. */
@@ -59,7 +62,7 @@ export function classificarSemIa(i: ItemFeed): { relevante: boolean; categoria: 
   const t = norm(i.titulo);
   const relevante = SOBRE_O_CLUBE.test(t) || i.oficial;
   const furo = !i.oficial && FURO.test(t);
-  const categoria: CategoriaRadar = i.oficial || OFICIAL.test(t) ? 'oficial' : furo ? 'boato' : MERCADO.test(t) ? 'mercado' : JOGO.test(t) ? 'jogo' : 'outro';
+  const categoria: CategoriaRadar = BASE.test(t) ? 'base' : i.oficial || OFICIAL.test(t) ? 'oficial' : furo ? 'boato' : MERCADO.test(t) ? 'mercado' : JOGO.test(t) ? 'jogo' : 'outro';
   const prioridade = !relevante ? 1 : furo ? 4 : categoria === 'oficial' || categoria === 'mercado' ? 3 : 2;
   return { relevante, categoria, prioridade, furo, resumo: '' };
 }
@@ -67,7 +70,7 @@ export function classificarSemIa(i: ItemFeed): { relevante: boolean; categoria: 
 const SISTEMA = `Você é o Radar da Redação do Portal O Novorizontino, um portal independente da torcida do FURIA Novorizontino (antigo Grêmio Novorizontino, clube de Novo Horizonte/SP, na Série A de 2027 e no Paulistão).
 Recebe manchetes de notícias e classifica cada uma. Use só o que está na manchete e na fonte; não invente fatos.
 - relevante: true só se a notícia é sobre o clube, seus jogadores, comissão, diretoria, torcida ou um jogo dele.
-- categoria: "oficial" (anúncio do clube ou confirmado), "mercado" (contratação, renovação, saída já noticiada), "jogo" (partida, escalação, resultado, tabela), "bastidores" (diretoria, finanças, parceria FURIA, estádio), "boato" (especulação ainda não confirmada), "outro".
+- categoria: "base" (qualquer notícia das categorias de base: sub-20, sub-17, sub-15, sub-13, Copinha, peneiras), "oficial" (anúncio do clube ou confirmado), "mercado" (contratação, renovação, saída já noticiada), "jogo" (partida, escalação, resultado, tabela do time profissional), "bastidores" (diretoria, finanças, parceria FURIA, estádio), "boato" (especulação ainda não confirmada), "outro".
 - furo: true se parece informação nova e ainda não oficial (negociação, interesse, acerto encaminhado, bastidor exclusivo). Notícia do site do clube nunca é furo.
 - prioridade de 1 a 5: 5 = muito importante para a torcida agora (saída/chegada de titular, técnico, furo forte); 1 = irrelevante.
 - resumo: uma frase sua, de até 160 caracteres, em português, sem copiar a manchete palavra por palavra.
@@ -116,11 +119,12 @@ export async function varrerRadar(): Promise<{ lidos: number; novos: NovoRadar[]
   for (const [n, i] of novosBrutos.entries()) {
     const base = classificarSemIa(i);
     const c = porIa?.get(n + 1);
-    const categoria = (c && (CATEGORIAS_RADAR as readonly string[]).includes(c.categoria) ? c.categoria : base.categoria) as CategoriaRadar;
+    const categoria = (BASE.test(norm(i.titulo)) ? 'base' : c && (CATEGORIAS_RADAR as readonly string[]).includes(c.categoria) ? c.categoria : base.categoria) as CategoriaRadar;
     const relevante = c ? Boolean(c.relevante) : base.relevante;
     const furo = !i.oficial && (c ? Boolean(c.furo) : base.furo);
     const urgente = relevante && ASSUNTO_URGENTE.test(norm(i.titulo));
-    const prioridade = urgente ? 5 : Math.max(1, Math.min(5, Math.round(c ? Number(c.prioridade) || base.prioridade : base.prioridade)));
+    const daBase = relevante && (categoria === 'base' || BASE.test(norm(i.titulo)));
+    const prioridade = urgente ? 5 : daBase ? Math.max(4, Math.round(c ? Number(c.prioridade) || 4 : 4)) : Math.max(1, Math.min(5, Math.round(c ? Number(c.prioridade) || base.prioridade : base.prioridade)));
     const resumo = String(c?.resumo ?? '').replace(/\s+/g, ' ').trim().slice(0, 200);
     await sql(
       `INSERT INTO tfc_radar (id, titulo, link, fonte, oficial, publicado_em, categoria, prioridade, furo, relevante, resumo, por_ia)
@@ -157,6 +161,7 @@ Use SOMENTE as informações dadas (manchete, fonte, resumo). Não invente núme
 Sempre atribua a informação à fonte ("segundo o ge", "de acordo com o site do clube").
 Se não for anúncio oficial, deixe claro que a informação ainda não foi confirmada pelo clube.
 Não copie a manchete palavra por palavra. Termine dizendo que o portal acompanha o caso.
+Se a notícia for das categorias de base (atletas menores de idade): fale do time e da competição, não destaque um atleta individualmente, não cite idade, cidade, escola ou família de nenhum atleta e só use nome de atleta se a manchete o trouxer.
 Responda só JSON: {"titulo":"título próprio, até 90 caracteres","texto":"2 ou 3 parágrafos curtos separados por \\n\\n"}`;
 
 /** Rascunho de nota (nunca publicado sozinho). */

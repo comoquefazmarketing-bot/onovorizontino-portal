@@ -7,7 +7,7 @@ type Item = {
   id: string; titulo: string; link: string; fonte: string; oficial: boolean; publicadoEm: string | null; encontradoEm: string;
   categoria: string; prioridade: number; furo: boolean; resumo: string | null; status: string; rascunho: { titulo: string; texto: string } | null;
 };
-const ROTULO: Record<string, string> = { oficial: 'Oficial', mercado: 'Mercado', jogo: 'Jogo', bastidores: 'Bastidores', boato: 'Boato', outro: 'Outro' };
+const ROTULO: Record<string, string> = { oficial: 'Oficial', mercado: 'Mercado', jogo: 'Jogo', bastidores: 'Bastidores', boato: 'Boato', base: 'Base', outro: 'Outro' };
 const fmt = (iso?: string | null) => (iso ? new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }) : '');
 
 export default function AdminRadar({ avisar }: { avisar: (ok: boolean, t: string) => void }) {

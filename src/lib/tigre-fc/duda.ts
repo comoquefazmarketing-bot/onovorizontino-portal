@@ -327,7 +327,7 @@ export async function rodarDuda(o: { forcar?: boolean } = {}) {
       const r = await varrerRadar();
       const quentes = r.novos.filter((n) => n.furo || n.prioridade >= 4).sort((a, b) => Number(b.furo) - Number(a.furo) || b.prioridade - a.prioridade).slice(0, 4);
       for (const n of quentes) {
-        const rotulo = n.furo ? 'Possível furo' : n.categoria === 'oficial' ? 'Oficial' : 'Notícia quente';
+        const rotulo = n.categoria === 'base' ? 'Base do Tigre' : n.furo ? 'Possível furo' : n.categoria === 'oficial' ? 'Oficial' : 'Notícia quente';
         await avisarResponsavel(`radar:${n.id}`, `📡 ${rotulo}: ${n.titulo} (${n.fonte})`,
           `📡 *Radar · ${rotulo}*\n${n.titulo}\n_${n.fonte}_${n.resumo ? `\n${n.resumo}` : ''}\n${n.link}`, '📡');
       }

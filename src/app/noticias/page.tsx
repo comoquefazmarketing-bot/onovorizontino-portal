@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const SUPA_URL  = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPA_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
-const CATEGORIAS = ['Todas', 'Copa Sul-Sudeste', 'Mercado', 'Crônica', 'Análise Tática', 'Pré-Jogo', 'Destaque', 'Resultados', 'Análises', 'Opinião'];
+const CATEGORIAS = ['Todas', 'Copa Sul-Sudeste', 'Mercado', 'Crônica', 'Análise Tática', 'Pré-Jogo', 'Destaque', 'Resultados', 'Análises', 'Opinião', 'Base'];
 
 export default async function NoticiasPage({
   searchParams,
