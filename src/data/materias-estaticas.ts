@@ -1571,7 +1571,44 @@ const TRIDENT_MASTER = `<p>Quando a camisa de 2027 do FURIA Novorizontino aparec
 <p class="m-credito">Fontes: relatório anual 2025 da Mondelēz International, Meio &amp; Mensagem, Máquina do Esporte, Marcas pelo Mundo e release oficial do Grêmio Novorizontino.</p>
 `;
 
+const JORJAO_NAMING = `<p>A pergunta começou a circular entre torcedores depois que a camisa de 2027 apareceu com uma multinacional no peito: será que o Jorjão vai ganhar um nome comercial? Não há, até aqui, nenhuma informação de que o clube ou a FURIA estejam negociando os naming rights do estádio. Mas alguns fatos recentes, colocados lado a lado, ajudam a entender por que o assunto faz sentido.</p>
+<h2>Ponto 1: a Mondelēz acaba de sair de um estádio</h2>
+<p>Desde 2024, a Mondelēz Brasil, dona do chocolate Bis, dá nome ao estádio do São Paulo, o MorumBIS. O contrato foi fechado por três anos, com valor global divulgado de R$ 75 milhões, cerca de R$ 25 milhões por temporada. O acordo termina em dezembro de 2026, e, segundo o UOL, as conversas para renovação foram encerradas sem acordo. A partir de 2027, o estádio deve voltar a se chamar Morumbi.</p>
+<p>No mesmo mês em que se despede do Morumbi, a Mondelēz estreia como patrocinadora master do FURIA Novorizontino, com a Trident no peito da camisa. Uma coisa não leva necessariamente à outra, mas mostra que a empresa segue apostando no futebol como vitrine.</p>
+<h2>Ponto 2: a FURIA agora vende o Tigre</h2>
+<p>Pelo acordo anunciado em 26 de novembro, a FURIA cuida de marca, marketing, patrocínios, comunicação, conteúdo e desenvolvimento comercial do clube. A organização tem uma carteira de patrocinadores grandes nos esports e já mostrou, com a camisa, que consegue trazer marcas de peso em pouco tempo. Naming rights de estádio é uma das propriedades mais valiosas que um clube tem para oferecer, e é natural que entre no radar de quem cuida da área comercial.</p>
+<h2>Ponto 3: o estádio é do clube</h2>
+<p>Inaugurado em 22 de março de 1987, o Estádio Doutor Jorge Ismael de Biasi pertence ao próprio Novorizontino e tem capacidade para pouco mais de 14 mil pessoas, segundo o cadastro da CBF. Ser dono do estádio facilita negociar os direitos de nome, sem depender de prefeitura ou de concessionária.</p>
+<p>O clube também confirmou que o Jorjão segue como casa em 2027. André Akkari, CEO da TMG, holding dona da FURIA, chegou a falar em levar jogos pontuais para estádios maiores, como o Pacaembu, em São Paulo. O próprio Pacaembu, aliás, hoje leva o nome de uma empresa: Mercado Livre Arena Pacaembu.</p>
+<h2>O que pesa contra</h2>
+<p>Há dois pontos importantes para pôr na balança.</p>
+<p>O primeiro é o tamanho. Um estádio de 14 mil lugares numa cidade de cerca de 38 mil habitantes não tem o mesmo apelo do Morumbi, palco de grandes clássicos e shows. Um eventual contrato teria valores bem menores do que os R$ 25 milhões por ano do MorumBIS. Por outro lado, a Série A garante transmissão nacional dos jogos, e todo jogo em casa colocaria o nome da marca na tela.</p>
+<p>O segundo é a história. O Jorjão leva o nome do homem que construiu o estádio com recursos próprios, homenageado com uma estátua na fachada inaugurada em 2020. Qualquer mudança mexeria com a memória do clube. O caso do São Paulo mostra um caminho possível: o MorumBIS manteve o "Morumbi" no nome, num trocadilho com a marca, sem apagar a identidade do estádio.</p>
+<h2>E agora?</h2>
+<p>Por enquanto, é especulação. Não há proposta, negociação ou interessado conhecido. Mas com a FURIA no comando comercial, uma multinacional no peito e a estreia na Série A, o Jorjão nunca esteve tão exposto. Se aparecer uma marca interessada, a torcida vai querer opinar, e o nome do Dr. Jorge Ismael de Biasi precisa fazer parte dessa conversa.</p>
+<p>E você, torcedor: aceitaria um nome comercial no Jorjão? Qual trocadilho combinaria com o estádio?</p>
+<p class="m-credito">Fontes: Meio &amp; Mensagem, Lance!, A Tarde/UOL, Inside World Football, Cadastro Nacional de Estádios da CBF e release oficial do Grêmio Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-jorjao-naming-rights',
+    titulo: 'Jorjão à venda? Os pontos que ligam o Tigre a um possível naming rights do estádio',
+    slug: 'jorjao-naming-rights-furia-novorizontino-mondelez-analise',
+    categoria: 'Análise',
+    resumo_ia: 'Não há negociação conhecida, mas os fatos se cruzam: a Mondelēz deixa o MorumBIS em dezembro e estreia no peito do Tigre, a FURIA assume o comercial e o estádio é do próprio clube. Veja o que pesa a favor e contra.',
+    titulo_seo: 'Jorjão pode ter naming rights? Análise',
+    descricao_seo: 'Mondelēz sai do MorumBIS e chega ao peito do FURIA Novorizontino. Com a FURIA no comercial e o estádio próprio, o Jorjão pode ganhar nome comercial? Análise do Portal O Novorizontino.',
+    palavras_chave: ['naming rights Jorjão', 'estádio Jorge Ismael de Biasi', 'Jorjão FURIA', 'MorumBIS Mondelez fim do contrato', 'FURIA Novorizontino estádio', 'Novorizontino naming rights'],
+    conteudo: JORJAO_NAMING.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/jorjao-naming-rights.webp',
+    capa_mobile: '/img/materias/jorjao-naming-rights-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-12T01:40:00-03:00',
+    fonte_nome: 'Meio & Mensagem',
+    fonte_url: 'https://www.meioemensagem.com.br/marketing/morumbis-como-fica-o-contrato-da-mondelez-com-o-sao-paulo',
+  },
   {
     id: 'estatica-trident-master-2027',
     titulo: 'Trident no peito: quem é a gigante que virou patrocinadora master do FURIA Novorizontino',
