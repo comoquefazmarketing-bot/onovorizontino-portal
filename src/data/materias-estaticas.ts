@@ -1546,7 +1546,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/onde-comprar-camisa-2027.webp',
     capa_mobile: '/img/materias/onde-comprar-camisa-2027-mobile.webp',
-    credito_capa: 'Arte: O Novorizontino',
+    credito_capa: 'Divulgação/FURIA Novorizontino',
     criado_em: '2026-12-11T23:40:00-03:00',
     fonte_nome: 'Grêmio Novorizontino e Sport Billy',
     fonte_url: 'https://www.sportbilly.com.br/',
