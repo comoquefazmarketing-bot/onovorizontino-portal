@@ -1461,20 +1461,20 @@ const UNIFORME_COMPLETO = `
 <h2>Uniforme 1: as listras de sempre, com pantera</h2>
 
 <figure class="m-foto">
-  <img src="/img/materias/uniforme-1-2027.webp" alt="Uniforme 1 do FURIA Novorizontino 2027: camisa listrada em amarelo e preto, frente e costas, e calção escuro com faixas amarelas" loading="lazy">
-  <figcaption>Uniforme 1: camisa listrada e calção escuro com faixas amarelas · Divulgação/FURIA Novorizontino</figcaption>
+  <img src="/img/materias/release-uniforme-1.webp" alt="Uniforme 1 do FURIA Novorizontino 2027: camisa listrada em amarelo e preto, frente e costas" loading="lazy">
+  <figcaption>Uniforme 1: camisa listrada, frente e costas · Divulgação/FURIA Novorizontino</figcaption>
 </figure>
 
 <p>A camisa principal mantém as listras verticais em amarelo e preto que viraram a cara do Novorizontino, com mangas escuras e frisos amarelos nos punhos. O calção é escuro, com faixas amarelas nas laterais, e repete os emblemas do peito: a pantera da FURIA e o escudo do clube, lado a lado, além da marca da Physicus.</p>
 
-<h2>Uniforme 2: creme, com pincelada no peito</h2>
+<h2>Uniforme 2: branco, com pincelada no peito</h2>
 
 <figure class="m-foto">
-  <img src="/img/materias/uniforme-2-2027.webp" alt="Uniforme 2 do FURIA Novorizontino 2027: camisa creme com ombros amarelos e faixa no peito, frente e costas, e calção creme com faixa vertical" loading="lazy">
-  <figcaption>Uniforme 2: camisa creme e calção com faixa vertical · Divulgação/FURIA Novorizontino</figcaption>
+  <img src="/img/materias/release-uniforme-2.webp" alt="Uniforme 2 do FURIA Novorizontino 2027: camisa branca com ombros amarelos e faixa no peito, frente e costas" loading="lazy">
+  <figcaption>Uniforme 2: camisa branca, frente e costas · Divulgação/FURIA Novorizontino</figcaption>
 </figure>
 
-<p>Nas imagens oficiais, a segunda camisa aparece em tom creme, com ombros e mangas amarelos. No peito, uma faixa horizontal com efeito de pincelada, em amarelo e preto, abriga a pantera e o escudo. O calção, também creme, ganha uma faixa vertical no mesmo estilo em uma das pernas, com os emblemas logo abaixo.</p>
+<p>A segunda camisa é branca, com ombros e mangas amarelos. No peito, uma faixa horizontal com efeito de pincelada, em amarelo e preto, abriga a pantera e o escudo. O calção, também branco, ganha uma faixa vertical no mesmo estilo em uma das pernas, com os emblemas logo abaixo.</p>
 
 <h2>Os detalhes que o vídeo não mostrou</h2>
 
@@ -1527,7 +1527,43 @@ const ONDE_COMPRAR = `<p>A camisa nova do FURIA Novorizontino foi revelada na no
 <p class="m-credito">Informações: release oficial do Grêmio Novorizontino e loja virtual da Sport Billy, consultada em 11/12/2026.</p>
 `;
 
+const OPINIAO_LOJA = `<p>A noite desta sexta-feira (11) terminou com a torcida do Tigre feliz. Depois de horas de espera, as camisas de 2027 apareceram, bonitas, cheias de história e com a pantera da FURIA ao lado do nosso escudo. E, logo nos primeiros comentários, veio a pergunta que todo torcedor de fora de Novo Horizonte conhece bem: "e onde eu compro?"</p>
+<p>A pergunta não é nova. É antiga, e diz muito sobre o tamanho que o Novorizontino tinha e o tamanho que ele passa a ter agora.</p>
+<h2>Uma loja do tamanho de outro clube</h2>
+<p>Durante anos, comprar a camisa do Tigre foi coisa de quem estava na cidade. A venda sempre se concentrou numa loja física no Centro e numa loja virtual pequena. Funcionava para um clube que disputava a Série B, com torcida concentrada na região.</p>
+<p>Só que o clube cresceu. E a loja não acompanhou. Quem entra hoje no site encontra os modelos de 2026, parte das versões esgotadas, como a baby look e a infantil, e nenhum sinal da camisa nova. Para um time que acabou de ser campeão da Série B e vai estrear na elite, é pouco.</p>
+<h2>A camisa é o produto mais importante do clube</h2>
+<p>Não é exagero. Camisa é receita, é marketing e é pertencimento ao mesmo tempo. É o torcedor de São Paulo, de Rio Preto ou de outro estado vestindo o Tigre e espalhando a marca. Cada camisa que não é vendida porque o tamanho acabou, porque o frete complica ou porque a loja não passa confiança é dinheiro e torcida que ficam pelo caminho.</p>
+<p>E a demanda vai crescer. A estreia é contra o Corinthians, em 10 de janeiro, na Neo Química Arena. Depois vem a Série A, com jogos transmitidos para o país inteiro. A FURIA traz uma comunidade enorme, que compra produto oficial e está acostumada a lojas virtuais bem feitas. Esse torcedor novo não vai pegar a estrada até Novo Horizonte para comprar uma camisa.</p>
+<h2>O que a torcida espera</h2>
+<p>A FURIA assumiu marca, marketing e área comercial do clube. É a chance de resolver isso de vez. O que a torcida espera não é nada de outro mundo:</p>
+<ul>
+<li>uma loja online oficial, com estoque de todos os tamanhos, versões masculina, feminina e infantil;</li>
+<li>pré-venda com data clara, para ninguém ficar sem a camisa da estreia;</li>
+<li>opções de entrega rápida para todo o Brasil;</li>
+<li>a camisa também nos canais da FURIA e em grandes lojas de material esportivo.</li>
+</ul>
+<p>O clube prometeu as camisas nas lojas autorizadas ainda em dezembro. Que a promessa venha com uma estrutura à altura do manto que a gente viu nesta sexta. O Tigre chegou à Série A. Agora falta a loja chegar também.</p>
+<p class="m-credito">Felipe Makarios é jornalista (MTE 0100721/SP) e responsável pelo Portal O Novorizontino. As opiniões desta coluna são do autor.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-opiniao-loja-serie-a',
+    titulo: 'O Tigre chegou à Série A. A loja, não',
+    slug: 'opiniao-novorizontino-loja-camisa-serie-a-venda-online',
+    categoria: 'Opinião',
+    resumo_ia: 'Comprar a camisa do Novorizontino sempre foi difícil para quem mora fora da cidade. Com a Série A e a FURIA, a estrutura de venda precisa crescer junto com o clube.',
+    titulo_seo: 'Opinião: o Novorizontino precisa de uma loja de Série A',
+    descricao_seo: 'Coluna: a camisa 2027 do FURIA Novorizontino chegou, mas a venda segue restrita. Por que o clube precisa de uma loja online à altura da Série A.',
+    palavras_chave: ['loja Novorizontino', 'comprar camisa Novorizontino', 'camisa FURIA Novorizontino 2027', 'loja oficial FURIA Novorizontino', 'opinião Novorizontino'],
+    conteudo: OPINIAO_LOJA.trim(),
+    autor_ia: 'Felipe Makarios',
+    imagem_capa: '/img/materias/opiniao-loja-serie-a.webp',
+    capa_mobile: '/img/materias/opiniao-loja-serie-a-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-11T23:55:00-03:00',
+  },
   {
     id: 'estatica-onde-comprar-camisa-2027',
     titulo: 'Onde comprar a camisa 2027 do FURIA Novorizontino? O que se sabe e o que falta responder',
@@ -1579,10 +1615,10 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     titulo: 'Camisa, calção e detalhes: veja o uniforme completo do FURIA Novorizontino para 2027',
     slug: 'uniforme-completo-furia-novorizontino-2027-calcao-detalhes',
     categoria: 'Clube',
-    resumo_ia: 'As imagens oficiais mostram os dois uniformes completos: listrado com calção escuro e creme com calção de faixa vertical. Canção, Physicus, Trident e Logitech aparecem nos dois modelos.',
+    resumo_ia: 'As imagens oficiais mostram os dois uniformes completos: listrado com calção escuro e branco com calção de faixa vertical. Canção, Physicus, Trident e Logitech aparecem nos dois modelos.',
     titulo_seo: 'Uniforme completo do FURIA Novorizontino 2027',
     descricao_seo: 'Veja frente, costas e calção dos uniformes 1 e 2 do FURIA Novorizontino para 2027: listras, pantera ao lado do escudo, Physicus, Trident e Logitech.',
-    palavras_chave: ['uniforme FURIA Novorizontino 2027', 'calção Novorizontino 2027', 'camisa 2 Novorizontino', 'camisa Novorizontino creme', 'nova camisa Novorizontino', 'Physicus Novorizontino'],
+    palavras_chave: ['uniforme FURIA Novorizontino 2027', 'calção Novorizontino 2027', 'camisa 2 Novorizontino', 'camisa Novorizontino branca', 'nova camisa Novorizontino', 'Physicus Novorizontino'],
     conteudo: UNIFORME_COMPLETO.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/uniforme-completo-2027.webp',
