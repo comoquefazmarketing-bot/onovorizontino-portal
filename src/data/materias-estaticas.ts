@@ -1547,7 +1547,54 @@ const OPINIAO_LOJA = `<p>A noite desta sexta-feira (11) terminou com a torcida d
 <p class="m-credito">Felipe Makarios é jornalista (MTE 0100721/SP) e responsável pelo Portal O Novorizontino. As opiniões desta coluna são do autor.</p>
 `;
 
+const TRIDENT_MASTER = `<p>Quando a camisa de 2027 do FURIA Novorizontino apareceu na noite desta sexta-feira (11), uma marca chamou a atenção logo de cara: a Trident, estampada no centro do peito, no espaço mais nobre do uniforme. É a patrocinadora master do Tigre na estreia na elite. E não é qualquer marca: a Trident pertence a um dos maiores grupos de alimentos do mundo.</p>
+<h2>De quem é a Trident</h2>
+<p>No Brasil, a Trident é da Mondelēz, multinacional americana dona de marcas como Lacta, Oreo, Bis, Club Social, Sonho de Valsa, Tang e Halls. Em 2025, a Mondelēz International teve receita líquida de <strong>US$ 38,5 bilhões</strong>, alta de 5,8% sobre o ano anterior, segundo o relatório anual da companhia. O grupo tem cerca de 90 mil funcionários e ações negociadas na Nasdaq, nos Estados Unidos.</p>
+<p>A divisão de gomas e balas, onde está a Trident, respondeu por 10% da receita global da empresa em 2025. A América Latina, que inclui o Brasil, ficou com 13% do faturamento.</p>
+<p>Há um detalhe curioso na história da marca. Em 2022, a Mondelēz vendeu as operações da Trident nos Estados Unidos, no Canadá e na Europa ao grupo Perfetti Van Melle, dono da Mentos, por US$ 1,35 bilhão. A empresa manteve, porém, o controle da marca no restante do mundo, incluindo o Brasil. Ou seja, a Trident que está no peito do Tigre é a mesma das prateleiras dos supermercados brasileiros, sob comando da Mondelēz Brasil.</p>
+<h2>Uma marca que já joga futebol</h2>
+<p>A Mondelēz não é estreante no esporte. O exemplo mais conhecido é o estádio do São Paulo, que passou a se chamar MorumBIS por causa do chocolate Bis. A própria Trident já estampou a camisa de treino do time feminino do Cruzeiro, e as marcas Trident e Bis patrocinam a Kings League Brasil, a liga de futebol de sete que mistura esporte e entretenimento digital.</p>
+<p>A Trident também tem histórico nos esports: foi patrocinadora do Prêmio eSports Brasil. O público que a marca busca, jovem e conectado, é exatamente o que a FURIA tem de sobra.</p>
+<h2>Como a FURIA trouxe a Trident tão rápido</h2>
+<p>A parceria entre FURIA e Novorizontino foi anunciada em 26 de novembro. Pouco mais de duas semanas depois, a camisa já saiu com uma multinacional no peito. A explicação está no ecossistema que a FURIA leva para o clube.</p>
+<p>A Mondelēz já era parceira da organização. O chocolate Bis, da Mondelēz Brasil, estampa as camisas de todas as equipes da FURIA, nos esports e na Kings League. A relação comercial, portanto, já existia, e o Tigre passou a ser mais uma vitrine dentro de um pacote maior. Pelo acordo, a FURIA cuida de marca, marketing, patrocínios, comunicação, conteúdo e desenvolvimento comercial do clube, e é justamente essa a lógica: levar ao Novorizontino as marcas com quem já trabalha.</p>
+<p>Segundo a revista Meio &amp; Mensagem, a aproximação entre os dirigentes levou quatro meses, e a ideia é mudar a forma de captar e entregar patrocínios no futebol, com dados quase em tempo real para os anunciantes.</p>
+<p>Os valores do contrato com a Trident não foram divulgados.</p>
+<h2>Os outros patrocinadores da camisa</h2>
+<ul>
+<li><strong>Canção:</strong> marca de alimentos congelados da GTFoods, do Paraná, aparece nos dois lados do alto do peito. É patrocinadora do Santos desde 2024, com contrato renovado até dezembro de 2027, e tem Neymar como embaixador. Neymar também é ligado à FURIA, mais um elo do mesmo ecossistema.</li>
+<li><strong>Logitech:</strong> a fabricante de periféricos para computador ocupa as costas, acima do número. A marca é conhecida no universo gamer e já aparece entre as parceiras da FURIA nos esports.</li>
+<li><strong>Physicus:</strong> a fornecedora de material esportivo segue pela sétima temporada seguida.</li>
+</ul>
+<h2>O que isso significa para o Tigre</h2>
+<p>Para um clube de uma cidade com cerca de 38 mil habitantes, que nunca tinha disputado a Série A, ter uma multinacional desse porte no peito é um salto de patamar. É também o primeiro resultado concreto da promessa da FURIA de transformar a área comercial do clube. A camisa estreia em 10 de janeiro, contra o Corinthians, na Neo Química Arena, pela primeira rodada do Paulistão.</p>
+<p class="m-credito">Fontes: relatório anual 2025 da Mondelēz International, Meio &amp; Mensagem, Máquina do Esporte, Marcas pelo Mundo e release oficial do Grêmio Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-trident-master-2027',
+    titulo: 'Trident no peito: quem é a gigante que virou patrocinadora master do FURIA Novorizontino',
+    slug: 'trident-patrocinadora-master-furia-novorizontino-2027-mondelez',
+    categoria: 'Mercado',
+    resumo_ia: 'A Trident, da Mondelēz, dona de Lacta, Oreo e Bis, é a patrocinadora master do Tigre em 2027. A multinacional faturou US$ 38,5 bilhões em 2025 e já era parceira da FURIA por meio do Bis, o que explica a rapidez do acordo.',
+    titulo_seo: 'Trident é a patrocinadora master do FURIA Novorizontino',
+    descricao_seo: 'Trident, da Mondelēz (US$ 38,5 bi de receita em 2025), estampa o peito do FURIA Novorizontino em 2027. Veja como a FURIA trouxe a marca em duas semanas e quem são os outros patrocinadores.',
+    palavras_chave: ['Trident Novorizontino', 'patrocinador FURIA Novorizontino', 'Mondelez futebol', 'patrocínio master Novorizontino 2027', 'Canção Novorizontino', 'Logitech Novorizontino'],
+    faq: [
+      { pergunta: 'Quem é o patrocinador master do FURIA Novorizontino em 2027?', resposta: 'A Trident, marca de goma de mascar da Mondelēz, estampada no centro do peito da camisa.' },
+      { pergunta: 'Quanto fatura a dona da Trident?', resposta: 'A Mondelēz International teve receita líquida de US$ 38,5 bilhões em 2025, segundo o relatório anual da empresa.' },
+      { pergunta: 'Quais são os patrocinadores da camisa do Novorizontino 2027?', resposta: 'Trident no peito, Canção no alto do peito, Logitech nas costas e Physicus como fornecedora de material esportivo.' },
+    ],
+    conteudo: TRIDENT_MASTER.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/trident-master-2027.webp',
+    capa_mobile: '/img/materias/trident-master-2027-mobile.webp',
+    credito_capa: 'Divulgação/FURIA Novorizontino',
+    criado_em: '2026-12-12T01:10:00-03:00',
+    fonte_nome: 'Mondelēz International (relatório anual 2025)',
+    fonte_url: 'https://ir.mondelezinternational.com/',
+  },
   {
     id: 'estatica-opiniao-loja-serie-a',
     titulo: 'O Tigre chegou à Série A. A loja, não',
