@@ -9,8 +9,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'Base do Tigre | Categorias de base do FURIA Novorizontino',
   description: 'Agenda, resultados e notícias das categorias de base do FURIA Novorizontino: sub-20, sub-17, sub-15 e sub-13.',
-  // Esboço: fica fora do Google até ter conteúdo próprio.
-  robots: { index: false, follow: true },
+  alternates: { canonical: '/base' },
 };
 
 const CATEGORIAS = [

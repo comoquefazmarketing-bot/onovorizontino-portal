@@ -1333,7 +1333,45 @@ const CADE_O_MANTO = `
 <p>O Portal O Novorizontino segue acompanhando e publica a camisa assim que ela for apresentada oficialmente.</p>
 `;
 
+const BASE_SUB14_MGF_CUP = `
+<p class="m-credito">Fontes: A2H Assessoria Esportiva (organizadora da MGF Cup) · site oficial do clube · Jornal União · Maringá Post · relato de familiares de atletas ao portal</p>
+
+<p>Enquanto a torcida espera a camisa nova, a base do Tigre faz barulho no Paraná. O time sub-14 do FURIA Novorizontino está na final da MGF Cup 2026, em Maringá, e vai decidir o título contra o Maringá FC. A decisão está prevista para este sábado (12).</p>
+
+<p>Na semifinal, disputada nesta sexta-feira (11), o Tigre eliminou o Botafogo, segundo familiares de atletas que acompanham a delegação. A organização do torneio já divulgou a arte dos finalistas do sub-14, com o Novorizontino e o time da casa lado a lado.</p>
+
+<h2>Uma vitrine nacional da base</h2>
+
+<p>A MGF Cup chega à sexta edição como uma das maiores competições de categorias de base do país. Neste ano, o torneio reúne mais de 2 mil atletas entre os dias 5 e 13 de dezembro, em Maringá e cidades vizinhas, e atrai olheiros de grandes clubes, segundo o Maringá Post. A competição é organizada pelo Grupo A2H, em parceria com a Prefeitura de Maringá.</p>
+
+<p>No sub-14, são 16 equipes divididas em quatro grupos. Os dois melhores de cada chave avançam às quartas de final, e as fases eliminatórias são disputadas em jogo único. O Tigre caiu no Grupo C, ao lado de Londrina, Galo Maringá e Inter Academy, de acordo com o Jornal União.</p>
+
+<h2>Campanha que vem de longe</h2>
+
+<p>A geração chega à final embalada. No Campeonato Paulista Sub-14 deste ano, a equipe fechou a participação com 10 vitórias e 5 empates em 16 jogos, e caiu nas oitavas de final, segundo o site do clube. Na época, o Novorizontino já apontava a Maringá Cup como o próximo grande objetivo da categoria.</p>
+
+<p>O Portal O Novorizontino acompanha a decisão e traz o resultado da final. É o começo da nossa cobertura da base do Tigre: tem jogo, resultado ou história das categorias de base? Fale com a redação pelo Instagram <a href="https://www.instagram.com/o_novorizontino/">@o_novorizontino</a>.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-base-sub14-mgf-cup-final',
+    titulo: 'Base do Tigre: sub-14 do Novorizontino elimina o Botafogo e decide a MGF Cup contra o Maringá FC',
+    slug: 'base-novorizontino-sub-14-final-mgf-cup-2026-maringa',
+    categoria: 'Base',
+    resumo_ia: 'O sub-14 do FURIA Novorizontino está na final da MGF Cup 2026, uma das maiores vitrines da base no país, e enfrenta o Maringá FC neste sábado (12), em Maringá.',
+    titulo_seo: 'Sub-14 do Novorizontino na final da MGF Cup 2026',
+    descricao_seo: 'O sub-14 do FURIA Novorizontino decide a MGF Cup 2026 contra o Maringá FC, em Maringá. Veja a campanha e o que é o torneio, vitrine da base no Brasil.',
+    palavras_chave: ['Novorizontino sub-14', 'MGF Cup 2026', 'base Novorizontino', 'Maringá Cup', 'categorias de base FURIA Novorizontino', 'Novorizontino Maringá FC sub-14'],
+    conteudo: BASE_SUB14_MGF_CUP.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/base-sub14-mgf-cup.webp',
+    capa_mobile: '/img/materias/base-sub14-mgf-cup-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-11T22:15:00-03:00',
+    fonte_nome: 'Maringá Post (MGF Cup 2026)',
+    fonte_url: 'https://maringapost.com.br/2026/09/20/maringa-no-epicentro-do-futebol-de-base-da-america-latina/',
+  },
   {
     id: 'estatica-cade-o-manto-paulistao-2027',
     titulo: 'Cadê o manto? Camisa do Paulistão não aparece às 18h e torcida do Tigre transforma a espera em meme',
