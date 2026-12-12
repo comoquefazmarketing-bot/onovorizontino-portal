@@ -1453,7 +1453,57 @@ const CINCO_ESTAGIOS = `
 <p>Para relembrar a noite desde o começo: <a href="/noticias/furia-novorizontino-camisa-paulistao-2027-lancamento-hoje">o anúncio das 18h</a>, <a href="/noticias/furia-novorizontino-camisa-paulistao-2027-atraso-torcida-espera">a espera que virou meme</a> e <a href="/noticias/camisa-furia-novorizontino-2027-torcedores-cocriacao">a cocriação com a torcida</a>.</p>
 `;
 
+const UNIFORME_COMPLETO = `
+<p class="m-credito">Imagens enviadas ao portal pela FURIA · Divulgação/FURIA Novorizontino</p>
+
+<p>Depois do vídeo com o tigre e a pantera, chegou a hora de ver o manto sem efeito especial. A FURIA enviou ao Portal O Novorizontino as imagens do uniforme completo do Tigre para 2027, frente, costas e calção. Dá para ver em detalhe o que o vídeo de lançamento mostrou só de relance.</p>
+
+<h2>Uniforme 1: as listras de sempre, com pantera</h2>
+
+<figure class="m-foto">
+  <img src="/img/materias/uniforme-1-2027.webp" alt="Uniforme 1 do FURIA Novorizontino 2027: camisa listrada em amarelo e preto, frente e costas, e calção escuro com faixas amarelas" loading="lazy">
+  <figcaption>Uniforme 1: camisa listrada e calção escuro com faixas amarelas · Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
+<p>A camisa principal mantém as listras verticais em amarelo e preto que viraram a cara do Novorizontino, com mangas escuras e frisos amarelos nos punhos. O calção é escuro, com faixas amarelas nas laterais, e repete os emblemas do peito: a pantera da FURIA e o escudo do clube, lado a lado, além da marca da Physicus.</p>
+
+<h2>Uniforme 2: creme, com pincelada no peito</h2>
+
+<figure class="m-foto">
+  <img src="/img/materias/uniforme-2-2027.webp" alt="Uniforme 2 do FURIA Novorizontino 2027: camisa creme com ombros amarelos e faixa no peito, frente e costas, e calção creme com faixa vertical" loading="lazy">
+  <figcaption>Uniforme 2: camisa creme e calção com faixa vertical · Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
+<p>Nas imagens oficiais, a segunda camisa aparece em tom creme, com ombros e mangas amarelos. No peito, uma faixa horizontal com efeito de pincelada, em amarelo e preto, abriga a pantera e o escudo. O calção, também creme, ganha uma faixa vertical no mesmo estilo em uma das pernas, com os emblemas logo abaixo.</p>
+
+<h2>Os detalhes que o vídeo não mostrou</h2>
+
+<p>Nos dois modelos, a marca Canção aparece nos dois lados do alto do peito, com a Physicus ao centro, logo acima dos emblemas. A Trident ocupa o centro da camisa. Nas costas, a gola traz o nome "Novorizontino", seguido da hashtag #TigreDoVale e do patrocínio da Logitech acima do número. Um pequeno selo ilustrado aparece entre o número e a marca da Physicus, na parte de baixo das costas.</p>
+
+<p>A Physicus, de Auriflama (SP), segue como fornecedora pela sétima temporada seguida. <a href="/noticias/furia-novorizontino-apresenta-camisas-2027-physicus-trident">O portal contou como foi o lançamento</a> e também <a href="/noticias/torcida-novorizontino-espera-camisa-2027-memes-cinco-estagios">como a torcida sobreviveu às quatro horas de espera</a>.</p>
+
+<p>O uniforme estreia em 10 de janeiro, contra o Corinthians, na Neo Química Arena, pela primeira rodada do Paulistão. Preço e início das vendas ainda não foram divulgados.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-uniforme-completo-2027',
+    titulo: 'Camisa, calção e detalhes: veja o uniforme completo do FURIA Novorizontino para 2027',
+    slug: 'uniforme-completo-furia-novorizontino-2027-calcao-detalhes',
+    categoria: 'Clube',
+    resumo_ia: 'As imagens oficiais mostram os dois uniformes completos: listrado com calção escuro e creme com calção de faixa vertical. Canção, Physicus, Trident e Logitech aparecem nos dois modelos.',
+    titulo_seo: 'Uniforme completo do FURIA Novorizontino 2027',
+    descricao_seo: 'Veja frente, costas e calção dos uniformes 1 e 2 do FURIA Novorizontino para 2027: listras, pantera ao lado do escudo, Physicus, Trident e Logitech.',
+    palavras_chave: ['uniforme FURIA Novorizontino 2027', 'calção Novorizontino 2027', 'camisa 2 Novorizontino', 'camisa Novorizontino creme', 'nova camisa Novorizontino', 'Physicus Novorizontino'],
+    conteudo: UNIFORME_COMPLETO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/uniforme-completo-2027.webp',
+    capa_mobile: '/img/materias/uniforme-completo-2027-mobile.webp',
+    credito_capa: 'Divulgação/FURIA Novorizontino',
+    criado_em: '2026-12-11T22:55:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (divulgação)',
+    fonte_url: 'https://www.instagram.com/furianovorizontino/',
+  },
   {
     id: 'estatica-cinco-estagios-espera-manto',
     titulo: 'Os cinco estágios da espera: como a torcida do Tigre sobreviveu às quatro horas até a camisa nova',
