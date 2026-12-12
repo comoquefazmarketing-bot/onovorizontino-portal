@@ -1394,7 +1394,84 @@ const CAMISAS_2027 = `
 <p>Para quem acompanhou a espera desde as 18h, <a href="/noticias/furia-novorizontino-camisa-paulistao-2027-atraso-torcida-espera">a torcida transformou a demora em meme</a>. Agora, o caso está encerrado.</p>
 `;
 
+const CINCO_ESTAGIOS = `
+<p class="m-credito">Fontes: perfis oficiais do FURIA Novorizontino e de André Akkari no Instagram · comentários e mensagens de torcedores ao portal · Artes: Portal O Novorizontino</p>
+
+<p>Dizem que o luto tem cinco estágios. A espera por uma camisa de futebol, descobriu a torcida do Tigre nesta sexta-feira (11), também tem. Entre o "Habemus manto" das 18h e o vídeo que finalmente apareceu por volta das 22h, foram quatro horas de F5, teorias, testemunhas, GIFs de felinos e uma dose de sofrimento que só quem é torcedor entende. O Portal O Novorizontino acompanhou cada minuto. Esta é a crônica de uma noite em que um manto sumiu, e a cidade inteira saiu para procurar.</p>
+
+<h2>Estágio 1: a euforia</h2>
+
+<p>Tudo começou com duas palavras em latim. À tarde, o perfil oficial do clube publicou um vídeo do Jorjão coberto de fumaça amarela e preta e o recado: "Habemus manto". A camisa do Paulistão 2027, a primeira da era FURIA, seria apresentada às 18h. Logo depois, André Akkari, CEO do Grupo TMG, responsável pela FURIA, jogou gasolina na fogueira: "Habemus Paulistão Jersey!", escreveu nos stories, prometendo ainda mais novidades para o Brasileirão.</p>
+
+<p>Pronto. A torcida virou comissão técnica, departamento de marketing e bolsa de apostas ao mesmo tempo. Seria adidas, a marca que veste a FURIA nos esports? Seria a velha conhecida Physicus? Teria a pantera? E o escudo, sobreviveria? Nos comentários, cada torcedor cravava a sua.</p>
+
+<h2>Estágio 2: a negação</h2>
+
+<p>Deu 18h. Nada. Deu 18h05. "Deve estar subindo o vídeo." Deu 18h15. "A internet do clube deve ser a mesma do meu celular." O site oficial seguia com a última notícia de dois dias antes, e a imprensa não tinha uma linha sequer. A barra de carregamento da paciência parou nos 99% e ficou lá, piscando.</p>
+
+<figure class="m-foto">
+  <img src="/img/social/cade-manto.jpg" alt="Cartaz de procura-se com a camisa do Paulistão 2027 marcada como desaparecida e a barra carregando manto parada em 99%" loading="lazy">
+  <figcaption>O cartaz que abriu a investigação: "Procura-se: camisa do Paulistão 2027" · Arte: Portal O Novorizontino</figcaption>
+</figure>
+
+<h2>Estágio 3: a investigação</h2>
+
+<p>Se o clube não mostrava a camisa, a torcida ia achar. O portal publicou um cartaz de "Procura-se" e, em minutos, apareceram as testemunhas. "Genteeee, juro, ela passou aqui agorinha", garantiu uma torcedora, que logo depois mandou um GIF de pantera e, na sequência, um de tigre, resolvendo em dois emojis animados o mistério da parceria que o clube levou semanas para explicar.</p>
+
+<p>As teorias se multiplicaram. Para um, "caiu a internet no Jorjão". Para outro, "a chuva derrubou o wifi". Um terceiro tranquilizou a todos: "Logo, logo, Sherlock Holmes descobre esse enigma". Nas mensagens ao portal, um leitor batizou o caso de vez: era "o manto invisível".</p>
+
+<p>O portal montou o quadro de pistas como em série policial, com barbante vermelho e tudo. O anúncio das 18h. O "Paulistão Jersey" de Akkari. O fato de a FURIA chamar todas as suas camisas de "jersey". A adidas nos esports. Os seis anos de Physicus. E a cocriação com torcedores, influenciadores e designers de Novo Horizonte. Caso em aberto.</p>
+
+<h2>Estágio 4: a tristeza</h2>
+
+<p>Lá pelas 20h, a investigação deu lugar ao drama. "E nada, que suspense chato", desabafou um torcedor, falando por milhares. O F5 virou ritual, o relógio virou inimigo e o GIF de um cachorrinho chorando agarrado ao celular passou a representar oficialmente o estado de espírito da torcida aurinegra.</p>
+
+<p>Foi nessa hora que o Tigre ganhou até filme. Inspirada num clássico do cinema, a arte "À espera de um manto" mostrou o torcedor, de costas, olhando para a luz no fim do corredor, onde a camisa flutuava como um milagre. Nos créditos, os astros da noite: a torcida aurinegra, o botão F5 e o relógio que não para. Estreia: quando o clube quiser.</p>
+
+<figure class="m-foto">
+  <img src="/img/social/espera-de-um-manto.jpg" alt="Cartaz em estilo de filme com o título À espera de um manto, um torcedor de costas olhando para uma camisa listrada iluminada no fim de um corredor" loading="lazy">
+  <figcaption>"À espera de um manto", a superprodução da noite · Arte: Portal O Novorizontino</figcaption>
+</figure>
+
+<h2>Estágio 5: a aceitação (e a revelação)</h2>
+
+<p>E então, por volta das 22h, o rugido. O FURIA Novorizontino publicou o vídeo "Duas feras, um manto": um tigre e uma pantera atravessando um campo aberto ao lado das duas camisas de 2027. A principal, listrada em amarelo e preto, como manda a tradição. A segunda, clara, com mangas amarelas e uma faixa no peito.</p>
+
+<p>O caso se resolveu com todas as pistas no lugar. A pantera e o tigre, os suspeitos dos GIFs, estavam mesmo juntos: a pantera da FURIA aparece bordada ao lado do escudo do Novorizontino, que foi mantido. A velha conhecida nunca saiu da cena do crime: a Physicus segue como fornecedora, pela sétima temporada seguida. E a resposta estava literalmente mastigada o tempo todo: a Trident estampa o centro da camisa, ao lado da marca Canção no alto do peito e da Logitech nas costas. <a href="/noticias/furia-novorizontino-apresenta-camisas-2027-physicus-trident">Todos os detalhes das camisas estão aqui</a>.</p>
+
+<figure class="m-foto">
+  <img src="/img/social/caso-encerrado.jpg" alt="Cartaz de caso encerrado com a foto das duas camisas de 2027 e o carimbo verde de encontrada" loading="lazy">
+  <figcaption>Caso encerrado: as camisas foram encontradas · Arte: Portal O Novorizontino, com imagem de reprodução do Instagram do FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>O que a espera revelou</h2>
+
+<p>O portal não encontrou explicação pública do clube para o horário. Mas, olhando para trás, a noite disse muito sobre o momento do Tigre. Um clube que há pouco mais de uma década nasceu do zero, que conquistou a Série B e se prepara para estrear na elite, conseguiu deixar uma cidade inteira de olho no celular por causa de uma camisa. Isso não é atraso. Isso é tamanho.</p>
+
+<p>A estreia do manto está marcada para 10 de janeiro, contra o Corinthians, na Neo Química Arena, na abertura do Paulistão. E Akkari já avisou que tem mais novidade guardada para o Brasileirão. Ou seja: a próxima investigação pode estar mais perto do que parece. O portal já deixou o barbante vermelho separado.</p>
+
+<p>Para relembrar a noite desde o começo: <a href="/noticias/furia-novorizontino-camisa-paulistao-2027-lancamento-hoje">o anúncio das 18h</a>, <a href="/noticias/furia-novorizontino-camisa-paulistao-2027-atraso-torcida-espera">a espera que virou meme</a> e <a href="/noticias/camisa-furia-novorizontino-2027-torcedores-cocriacao">a cocriação com a torcida</a>.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-cinco-estagios-espera-manto',
+    titulo: 'Os cinco estágios da espera: como a torcida do Tigre sobreviveu às quatro horas até a camisa nova',
+    slug: 'torcida-novorizontino-espera-camisa-2027-memes-cinco-estagios',
+    categoria: 'Torcida',
+    resumo_ia: 'Da euforia do "Habemus manto" à revelação perto das 22h: a crônica da noite em que a torcida do FURIA Novorizontino virou detetive, criou teorias, memes e sofreu junto até ver as camisas de 2027.',
+    titulo_seo: 'A espera pela camisa do Novorizontino virou meme',
+    descricao_seo: 'Quatro horas de F5, teorias e memes: a crônica da noite em que a torcida do FURIA Novorizontino esperou as camisas de 2027, da euforia à revelação.',
+    palavras_chave: ['torcida Novorizontino', 'camisa FURIA Novorizontino 2027', 'memes Novorizontino', 'Habemus manto', 'nova camisa Novorizontino', 'FURIA Novorizontino torcida'],
+    conteudo: CINCO_ESTAGIOS.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/cinco-estagios-espera.webp',
+    capa_mobile: '/img/materias/cinco-estagios-espera-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-11T22:50:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (Instagram)',
+    fonte_url: 'https://www.instagram.com/furianovorizontino/',
+  },
   {
     id: 'estatica-camisas-2027-reveladas',
     titulo: 'Duas feras, um manto: FURIA Novorizontino apresenta as camisas de 2027, com Physicus e patrocínio da Trident',
