@@ -1590,7 +1590,46 @@ const JORJAO_NAMING = `<p>A pergunta começou a circular entre torcedores depois
 <p class="m-credito">Fontes: Meio &amp; Mensagem, Lance!, A Tarde/UOL, Inside World Football, Cadastro Nacional de Estádios da CBF e release oficial do Grêmio Novorizontino.</p>
 `;
 
+const DOIS_ESCUDOS = `<p>A camisa de 2027 do FURIA Novorizontino foi revelada na noite de sexta-feira (11) e, horas depois, já tinha um assunto preferido nos comentários: os dois escudos no peito. A pantera da FURIA aparece lado a lado com o escudo do Grêmio Novorizontino, no lugar mais nobre do uniforme. E a torcida se dividiu.</p>
+<figure class="m-foto"><img src="/img/materias/camisas-2027-escudos.webp" alt="Detalhe da camisa do FURIA Novorizontino 2027 com a pantera da FURIA ao lado do escudo do Grêmio Novorizontino" loading="lazy"><figcaption>A pantera e o escudo do Tigre, lado a lado no peito. Reprodução/Instagram FURIA Novorizontino</figcaption></figure>
+<h2>O que diz quem não gostou</h2>
+<p>Nos comentários das nossas redes, as críticas mais duras foram curtas e diretas, do tipo "estragaram a camisa". Outras foram mais elaboradas. A queixa principal é o excesso de informação: dois escudos, patrocínio master, marca no alto do peito e a fornecedora, tudo na parte da frente.</p>
+<p>Quem resumiu melhor foi o torcedor Cleiton de Pereira, que trabalha com design de uniformes. Ele elogiou a parceria e disse que achou o segundo uniforme lindo. Mas, para ele, a quantidade de elementos no peito "tirou o charme" da camisa.</p>
+<h2>O que diz quem aprovou</h2>
+<p>Do outro lado, muita gente gostou do resultado. Teve torcedor dizendo que gostou das duas camisas e que, como já tem uma listrada, vai atrás da branca. Para essa parte da torcida, a pantera no peito é o símbolo da nova fase: o clube que saiu da Série B campeão, ganhou a parceria com a FURIA e vai estrear na elite.</p>
+<p>Também apareceu quem achasse que o problema não são os escudos, mas os patrocínios. Um torcedor comentou que a camisa sem as marcas "ia ser massa". É uma conta difícil de fechar: são os patrocinadores que ajudam a pagar o salto de patamar do clube.</p>
+<h2>O clube ouviu a torcida antes</h2>
+<p>Segundo o release oficial do clube, a posição dos escudos não foi decidida só dentro de uma sala. Os acabamentos finais saíram de um trabalho coletivo com designers de Novo Horizonte, estudantes de jornalismo e publicidade, influenciadores locais e torcedores de várias gerações. A posição dos escudos e os ajustes no escudo do Grêmio Novorizontino estavam entre os pontos discutidos.</p>
+<p>Escudo de parceiro comercial ao lado do escudo do clube é uma solução incomum no futebol brasileiro. O mais frequente é a camisa comemorativa reunir emblemas da própria história do clube. Por isso, a estranheza de parte da torcida é compreensível, e o debate deve continuar até a estreia, em 10 de janeiro, contra o Corinthians.</p>
+<h2>A ideia de um torcedor: um escudo de cada vez</h2>
+<p>O Cleiton não ficou só na crítica. Ele propôs uma solução e desenhou a ideia: um terceiro uniforme todo preto, com detalhes dourados e um escudo holográfico, que muda conforme o ângulo. De um lado, aparece o escudo do Novorizontino. Do outro, a pantera da FURIA. Os dois símbolos ficam na camisa, mas um de cada vez.</p>
+<figure class="m-foto"><img src="/img/materias/conceito-terceiro-escudo-tigre.webp" alt="Conceito de torcedor: terceiro uniforme preto do Novorizontino com o escudo do Tigre em destaque" loading="lazy"><figcaption>De um ângulo, o escudo do Tigre. Conceito de torcedor, não é o uniforme oficial. Arte: Cleiton de Pereira (@cleitondepereiraa)</figcaption></figure>
+<figure class="m-foto"><img src="/img/materias/conceito-terceiro-escudo-pantera.webp" alt="Conceito de torcedor: terceiro uniforme preto com a pantera da FURIA no lugar do escudo" loading="lazy"><figcaption>De outro ângulo, a pantera da FURIA. Arte: Cleiton de Pereira (@cleitondepereiraa)</figcaption></figure>
+<p>Para ele, uma camisa assim "venderia muito". O clube ainda não anunciou se terá um terceiro uniforme em 2027.</p>
+<h2>E você?</h2>
+<p>Dois escudos no peito: aprova ou não? E a camisa preta com escudo que muda de lado, usaria? Deixe sua opinião nas nossas redes, no @o_novorizontino.</p>
+<p class="m-credito">Fotos: Reprodução/Instagram FURIA Novorizontino. Arte do conceito: Cleiton de Pereira. Informações: release oficial do Grêmio Novorizontino e comentários de torcedores nas redes do Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-dois-escudos-repercussao',
+    titulo: 'Dois escudos no peito dividem a torcida, e um torcedor propõe a solução: um de cada vez',
+    slug: 'dois-escudos-camisa-furia-novorizontino-2027-torcida-repercussao',
+    categoria: 'Torcida',
+    resumo_ia: 'A pantera da FURIA ao lado do escudo do Tigre virou o assunto da camisa 2027. Parte da torcida achou carregado, parte aprovou. O clube diz que a posição foi definida com torcedores, e um designer torcedor propõe um terceiro uniforme com escudo holográfico.',
+    titulo_seo: 'Dois escudos na camisa do Novorizontino dividem a torcida',
+    descricao_seo: 'Pantera da FURIA ao lado do escudo do Grêmio Novorizontino: veja o que a torcida achou da camisa 2027, o que diz o clube e o conceito de terceiro uniforme com escudo holográfico.',
+    palavras_chave: ['dois escudos camisa Novorizontino', 'escudo FURIA Novorizontino', 'camisa Novorizontino 2027 torcida', 'terceiro uniforme Novorizontino', 'pantera FURIA camisa'],
+    conteudo: DOIS_ESCUDOS.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/dois-escudos-repercussao.webp',
+    capa_mobile: '/img/materias/dois-escudos-repercussao-mobile.webp',
+    credito_capa: 'Divulgação/FURIA Novorizontino',
+    criado_em: '2026-12-12T12:40:00-03:00',
+    fonte_nome: 'Grêmio Novorizontino (release oficial)',
+    fonte_url: 'https://www.gremionovorizontino.com.br/2026/12/11/furia-novorizontino-apresenta-camisa-que-une-tradicao-identidade-e-inovacao-para-a-estreia-no-paulistao-2027/',
+  },
   {
     id: 'estatica-jorjao-naming-rights',
     titulo: 'Jorjão à venda? Os pontos que ligam o Tigre a um possível naming rights do estádio',
