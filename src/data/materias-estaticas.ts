@@ -1485,7 +1485,51 @@ const UNIFORME_COMPLETO = `
 <p>O uniforme estreia em 10 de janeiro, contra o Corinthians, na Neo Química Arena, pela primeira rodada do Paulistão. Preço e início das vendas ainda não foram divulgados.</p>
 `;
 
+const RELEASE_CAMISAS = `<p>O FURIA Novorizontino oficializou nesta sexta-feira (11) os uniformes que o time vai usar no Campeonato Paulista de 2027. O release do clube, publicado depois da revelação nas redes sociais, explica o que as imagens não mostravam: o tecido, os detalhes escondidos na camisa e como o desenho foi feito.</p>
+<p>A estreia já tem data. O Tigre veste o manto novo pela primeira vez em <strong>10 de janeiro de 2027, contra o Corinthians, na Neo Química Arena</strong>, em São Paulo, pela primeira rodada do Paulistão.</p>
+<h2>Uniforme 1: listras de espessuras diferentes</h2>
+<p>A camisa principal é amarela com listras pretas verticais que não têm a mesma largura, um ritmo que foge do listrado tradicional. Os escudos da FURIA e do Novorizontino aparecem lado a lado no peito. A gola é em V, e o acabamento das mangas e os detalhes nas costas completam o modelo.</p>
+<figure class="m-foto"><img src="/img/materias/release-uniforme-1.webp" alt="Uniforme 1 do FURIA Novorizontino 2027, amarelo com listras pretas, frente e costas" loading="lazy"><figcaption>Uniforme 1, frente e costas. Foto: Divulgação/FURIA Novorizontino</figcaption></figure>
+<h2>Uniforme 2: branco, com pincelada no peito</h2>
+<p>A segunda camisa é predominantemente branca, com detalhes amarelos nas mangas. No peito, uma faixa horizontal em amarelo e preto imita uma pincelada. O mesmo traço aparece na vertical, no lado direito do calção.</p>
+<figure class="m-foto"><img src="/img/materias/release-uniforme-2.webp" alt="Uniforme 2 do FURIA Novorizontino 2027, branco com faixa amarela e preta no peito, frente e costas" loading="lazy"><figcaption>Uniforme 2, frente e costas. Foto: Divulgação/FURIA Novorizontino</figcaption></figure>
+<h2>O que está escondido na camisa</h2>
+<p>Segundo o clube, os modelos usam tecido jacquard personalizado e escudos em 3D, além do selo de produto oficial. Há também um patch estilizado de campeão da Série B do Brasileirão de 2026.</p>
+<p>A trama traz outras referências à história do clube: marcas de garra, o Estádio Jorge Ismael de Biasi, o Jorjão, e datas da fundação e dos títulos. Os títulos lembrados são a Série A3 do Paulista de 2014, o Paulistão do Interior de 2021 e a Série B.</p>
+<h2>Desenho feito com gente da cidade</h2>
+<p>O projeto foi conduzido pelo marketing do FURIA Novorizontino. De acordo com o release, os acabamentos finais saíram de um trabalho coletivo: designers de Novo Horizonte, estudantes de jornalismo e publicidade, influenciadores locais e torcedores de várias gerações opinaram em pontos como a posição dos escudos e os ajustes no escudo do Grêmio Novorizontino.</p>
+<h2>Physicus segue no projeto</h2>
+<p>A fornecedora continua sendo a Physicus, que vestiu o time na campanha do acesso. Para o conselheiro de administração Sandro Cabrera, manter a parceria depois da final do Paulistão de 2026 é uma forma de valorizar quem esteve no dia a dia do clube.</p>
+<p>André Akkari, CEO da TMG (The Move Group), holding dona da FURIA, disse que a nova camisa "mantém viva a tradição e o peso da história do Novorizontino". Ele também ligou o uniforme a um projeto construído com consistência e ambição.</p>
+<h2>Quando chega às lojas</h2>
+<p>O clube informou que os uniformes estarão à venda <strong>ainda em dezembro</strong>, nas lojas autorizadas. O preço não foi divulgado até a publicação desta matéria.</p>
+<p class="m-credito">Fotos: Divulgação/FURIA Novorizontino. Informações: Assessoria de Imprensa do Grêmio Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-camisas-2027-release-oficial',
+    titulo: 'Jacquard, escudos 3D e patch de campeão: o clube detalha as camisas do Tigre para 2027',
+    slug: 'furia-novorizontino-camisas-2027-detalhes-oficiais-jacquard-estreia-corinthians',
+    categoria: 'Clube',
+    resumo_ia: 'O release oficial confirma uniforme 1 amarelo com listras pretas de larguras diferentes e uniforme 2 branco com pincelada no peito. As camisas têm jacquard, escudos 3D e patch de campeão da Série B, e estreiam em 10 de janeiro contra o Corinthians.',
+    titulo_seo: 'Camisas 2027 do FURIA Novorizontino: detalhes oficiais',
+    descricao_seo: 'Jacquard personalizado, escudos 3D, patch de campeão da Série B e referências ao Jorjão: o que o clube revelou sobre os uniformes 2027, que estreiam contra o Corinthians.',
+    palavras_chave: ['camisa FURIA Novorizontino 2027', 'uniforme 2 Novorizontino branco', 'camisa Novorizontino jacquard', 'Physicus Novorizontino 2027', 'Novorizontino x Corinthians Paulistão 2027', 'onde comprar camisa Novorizontino'],
+    faq: [
+      { pergunta: 'Quando o FURIA Novorizontino estreia as camisas de 2027?', resposta: 'Em 10 de janeiro de 2027, contra o Corinthians, na Neo Química Arena, pela primeira rodada do Paulistão.' },
+      { pergunta: 'Quando a camisa nova chega às lojas?', resposta: 'Segundo o clube, ainda em dezembro de 2026, nas lojas autorizadas. O preço não foi divulgado.' },
+      { pergunta: 'Qual é a cor do uniforme 2?', resposta: 'Branco, com detalhes amarelos nas mangas e uma faixa em pincelada amarela e preta no peito.' },
+    ],
+    conteudo: RELEASE_CAMISAS.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/camisas-2027-release-oficial.webp',
+    capa_mobile: '/img/materias/camisas-2027-release-oficial-mobile.webp',
+    credito_capa: 'Divulgação/FURIA Novorizontino',
+    criado_em: '2026-12-11T23:00:00-03:00',
+    fonte_nome: 'Grêmio Novorizontino (site oficial)',
+    fonte_url: 'https://www.gremionovorizontino.com.br/2026/12/11/furia-novorizontino-apresenta-camisa-que-une-tradicao-identidade-e-inovacao-para-a-estreia-no-paulistao-2027/',
+  },
   {
     id: 'estatica-uniforme-completo-2027',
     titulo: 'Camisa, calção e detalhes: veja o uniforme completo do FURIA Novorizontino para 2027',
