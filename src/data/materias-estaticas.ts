@@ -1311,7 +1311,47 @@ const HABEMUS_MANTO = `
 <p>O Portal O Novorizontino acompanha o lançamento e publica a nova camisa assim que ela for apresentada.</p>
 `;
 
+const CADE_O_MANTO = `
+<p class="m-credito">Fontes: perfis oficiais do FURIA Novorizontino e de André Akkari no Instagram · site oficial do clube · comentários de torcedores no perfil do portal</p>
+
+<p>Era para ser às 18h. O FURIA Novorizontino tinha avisado nas redes sociais, com a mensagem "Habemus manto", que apresentaria nesta sexta-feira (11) a camisa do Campeonato Paulista de 2027. André Akkari, CEO do Grupo TMG, responsável pela FURIA, reforçou a expectativa nos stories: "Habemus Paulistão Jersey!".</p>
+
+<p>O horário passou, a noite avançou e, até as 21h30, a camisa não havia sido apresentada no site oficial do clube nem noticiada pela imprensa. O portal também não encontrou, até o fechamento desta matéria, explicação pública do clube para o atraso.</p>
+
+<h2>Da expectativa ao meme</h2>
+
+<p>Sem a camisa, a torcida resolveu a espera do jeito que o brasileiro sabe: no humor. Nos comentários dos posts do portal, torcedores juraram que a camisa "passou aqui agorinha", levantaram a teoria de que "caiu a internet no Jorjão" e garantiram que "a chuva derrubou o wifi". Teve quem mandasse GIF de pantera e de tigre, os dois símbolos da nova era, como pista do paradeiro do manto.</p>
+
+<p>Mas, por trás da brincadeira, a ansiedade é real. A camisa do Paulistão é a primeira da era FURIA e vai estrear no dia 10 de janeiro, contra o Corinthians, na Neo Química Arena, no jogo que abre também a temporada em que o Tigre disputa a Série A pela primeira vez.</p>
+
+<h2>O que já se sabe</h2>
+
+<p>A nova camisa foi criada com a participação de torcedores, influenciadores e designers de Novo Horizonte, recebidos na sede da FURIA, em São Paulo. No texto em que contou essa história, em 9 de dezembro, o próprio clube disse que a camisa e os novos elementos visuais seriam apresentados "nas próximas semanas". <a href="/noticias/camisa-furia-novorizontino-2027-torcedores-cocriacao">O portal contou como foi esse encontro</a>.</p>
+
+<p>A fornecedora segue em segredo. A FURIA veste adidas em suas equipes de esports desde 2025, e a Physicus assinou as camisas do Tigre nas últimas seis temporadas, de 2021 a 2026. Qual das duas, ou se uma terceira marca, vai estampar o novo manto, só o anúncio vai dizer. Os detalhes do anúncio desta sexta estão <a href="/noticias/furia-novorizontino-camisa-paulistao-2027-lancamento-hoje">na matéria que o portal publicou à tarde</a>.</p>
+
+<p>O Portal O Novorizontino segue acompanhando e publica a camisa assim que ela for apresentada oficialmente.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-cade-o-manto-paulistao-2027',
+    titulo: 'Cadê o manto? Camisa do Paulistão não aparece às 18h e torcida do Tigre transforma a espera em meme',
+    slug: 'furia-novorizontino-camisa-paulistao-2027-atraso-torcida-espera',
+    categoria: 'Clube',
+    resumo_ia: 'O FURIA Novorizontino havia marcado para as 18h desta sexta a apresentação da camisa do Paulistão 2027. Até as 21h30, nada. A torcida reagiu com humor e ansiedade.',
+    titulo_seo: 'Camisa do FURIA Novorizontino atrasa e torcida reage',
+    descricao_seo: 'Anunciada para as 18h, a camisa do Paulistão 2027 do FURIA Novorizontino não apareceu. Veja a reação da torcida e o que já se sabe sobre o novo manto.',
+    palavras_chave: ['camisa FURIA Novorizontino 2027', 'camisa Novorizontino atraso', 'nova camisa Novorizontino', 'Habemus manto', 'camisa Paulistão 2027 Novorizontino', 'torcida Novorizontino'],
+    conteudo: CADE_O_MANTO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/cade-o-manto.webp',
+    capa_mobile: '/img/materias/cade-o-manto-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-11T21:45:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (Instagram e site oficial)',
+    fonte_url: 'https://www.gremionovorizontino.com.br/noticias/',
+  },
   {
     id: 'estatica-habemus-manto-paulistao-2027',
     titulo: 'Habemus manto: FURIA Novorizontino apresenta hoje, às 18h, a camisa do Paulistão 2027',
