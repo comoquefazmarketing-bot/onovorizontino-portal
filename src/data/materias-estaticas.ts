@@ -1353,7 +1353,70 @@ const BASE_SUB14_MGF_CUP = `
 <p>O Portal O Novorizontino acompanha a decisão e traz o resultado da final. É o começo da nossa cobertura da base do Tigre: tem jogo, resultado ou história das categorias de base? Fale com a redação pelo Instagram <a href="https://www.instagram.com/o_novorizontino/">@o_novorizontino</a>.</p>
 `;
 
+const CAMISAS_2027 = `
+<p class="m-credito">Fonte: perfil oficial do FURIA Novorizontino no Instagram · Imagens: Reprodução/Instagram FURIA Novorizontino</p>
+
+<p>A espera acabou. O FURIA Novorizontino apresentou na noite desta sexta-feira (11) as camisas que vai usar em 2027, na estreia na Série A e no Paulistão. O lançamento veio em vídeo publicado no perfil oficial do clube, com a legenda "Duas feras, um manto" e a frase "O rugido ficou mais alto", horas depois do horário inicialmente marcado, às 18h.</p>
+
+<p>No vídeo, um tigre e uma pantera atravessam um campo aberto ao lado das duas camisas: a principal, listrada em amarelo e preto, e a segunda, branca. O Instagram identifica a publicação como conteúdo criado com inteligência artificial.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/camisas-2027-escudos.webp" alt="Detalhe bordado da pantera da FURIA ao lado do escudo do Novorizontino na camisa listrada" loading="lazy">
+  <figcaption>A pantera da FURIA e o escudo do Novorizontino, lado a lado no peito · Reprodução/Instagram FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>Escudo preservado, pantera ao lado</h2>
+
+<p>O principal símbolo da nova era está no peito: a pantera da FURIA aparece bordada ao lado do escudo tradicional do Novorizontino, que foi mantido. A camisa principal segue as listras verticais em amarelo e preto, marca histórica do Tigre. A camisa branca tem mangas amarelas e uma faixa horizontal em preto e amarelo na altura do peito, onde ficam os dois emblemas.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/camisas-2027-branca.webp" alt="Camisa branca do FURIA Novorizontino 2027 com mangas amarelas, faixa preta e amarela no peito e patrocínio da Trident" loading="lazy">
+  <figcaption>A camisa branca, com mangas amarelas e faixa no peito · Reprodução/Instagram FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>Physicus fica, Trident chega</h2>
+
+<p>A resposta para a pergunta que a torcida fazia desde o anúncio da parceria: a fornecedora continua a mesma. A marca da Physicus aparece na frente e na parte de baixo das costas das camisas. A empresa de Auriflama (SP) veste o Tigre desde 2021 e chega à sétima temporada seguida, agora na elite.</p>
+
+<p>No patrocínio, a novidade é a Trident, que estampa o centro da camisa. A marca Canção aparece na parte de cima do peito, e a Logitech ocupa as costas, acima do número. Na nuca, a gola traz o nome "Novorizontino" e, logo abaixo, a hashtag #TigreDoVale.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/camisas-2027-costas.webp" alt="Costas da camisa listrada do FURIA Novorizontino 2027 com a hashtag TigreDoVale, o patrocínio da Logitech e o número 10" loading="lazy">
+  <figcaption>As costas da camisa principal, com #TigreDoVale e a Logitech · Reprodução/Instagram FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>Feita com a torcida</h2>
+
+<p>As camisas são o resultado do processo de cocriação que o clube promoveu com torcedores, influenciadores e designers de Novo Horizonte na sede da FURIA, em São Paulo. <a href="/noticias/camisa-furia-novorizontino-2027-torcedores-cocriacao">O portal contou como foi esse encontro</a>.</p>
+
+<p>A estreia está marcada para 10 de janeiro, contra o Corinthians, na Neo Química Arena, pela primeira rodada do Paulistão. E pode não parar por aí: ao anunciar o lançamento, André Akkari, CEO do Grupo TMG, responsável pela FURIA, prometeu mais novidades para o Brasileirão. Preço e início das vendas não aparecem no vídeo de lançamento.</p>
+
+<p>Para quem acompanhou a espera desde as 18h, <a href="/noticias/furia-novorizontino-camisa-paulistao-2027-atraso-torcida-espera">a torcida transformou a demora em meme</a>. Agora, o caso está encerrado.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-camisas-2027-reveladas',
+    titulo: 'Duas feras, um manto: FURIA Novorizontino apresenta as camisas de 2027, com Physicus e patrocínio da Trident',
+    slug: 'furia-novorizontino-apresenta-camisas-2027-physicus-trident',
+    categoria: 'Clube',
+    resumo_ia: 'O clube revelou as camisas de 2027 em vídeo no Instagram: listrada em amarelo e preto e branca, com a pantera da FURIA ao lado do escudo. A Physicus segue como fornecedora, e a Trident é a nova patrocinadora.',
+    titulo_seo: 'Camisas do FURIA Novorizontino 2027: veja os detalhes',
+    descricao_seo: 'FURIA Novorizontino apresenta as camisas de 2027: Physicus segue como fornecedora, Trident estampa o peito e a pantera da FURIA chega ao lado do escudo.',
+    palavras_chave: ['camisa FURIA Novorizontino 2027', 'nova camisa Novorizontino', 'camisa Novorizontino Physicus', 'Novorizontino Trident', 'camisa Novorizontino Série A', 'uniforme FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Quem fabrica a camisa do FURIA Novorizontino em 2027?', resposta: 'A Physicus, de Auriflama (SP), que fornece o material esportivo do clube desde 2021.' },
+      { pergunta: 'Quais são os patrocinadores da nova camisa?', resposta: 'A Trident estampa o centro da camisa, a marca Canção aparece na parte de cima do peito e a Logitech fica nas costas.' },
+    ],
+    conteudo: CAMISAS_2027.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/camisas-2027-reveladas.webp',
+    capa_mobile: '/img/materias/camisas-2027-reveladas-mobile.webp',
+    credito_capa: 'Reprodução/Instagram FURIA Novorizontino',
+    criado_em: '2026-12-11T22:20:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (Instagram)',
+    fonte_url: 'https://www.instagram.com/furianovorizontino/',
+  },
   {
     id: 'estatica-base-sub14-mgf-cup-final',
     titulo: 'Base do Tigre: sub-14 do Novorizontino elimina o Botafogo e decide a MGF Cup contra o Maringá FC',
