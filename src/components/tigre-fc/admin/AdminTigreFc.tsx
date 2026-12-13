@@ -56,7 +56,8 @@ export default function AdminTigreFc() {
     <Tela>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-black uppercase italic">Admin · Tigre FC</h1>
-        <Link href="/tigre-fc" className="text-xs font-black uppercase tracking-widest text-yellow-500">← Voltar ao jogo</Link>
+        <div className="flex gap-4"><Link href="/admin/painel" className="text-xs font-black uppercase tracking-widest text-green-400">● Painel ao vivo</Link>
+        <Link href="/tigre-fc" className="text-xs font-black uppercase tracking-widest text-yellow-500">← Voltar ao jogo</Link></div>
       </div>
       {msg && <p role="status" className={`mt-4 rounded-xl border p-3 text-sm ${msg.ok ? 'border-green-400/40 bg-green-500/10 text-green-200' : 'border-red-400/40 bg-red-500/10 text-red-200'}`}>{msg.t}</p>}
 
