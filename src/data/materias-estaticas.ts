@@ -1611,7 +1611,68 @@ const DOIS_ESCUDOS = `<p>A camisa de 2027 do FURIA Novorizontino foi revelada na
 <p class="m-credito">Fotos: Reprodução/Instagram FURIA Novorizontino. Arte do conceito: Cleiton de Pereira. Informações: release oficial do Grêmio Novorizontino e comentários de torcedores nas redes do Portal O Novorizontino.</p>
 `;
 
+const FURIA_MAJOR = `<p>Duas semanas depois de anunciar a parceria com o Novorizontino, a FURIA conquistou o título mais importante da sua história. Neste domingo (13), em Singapura, a organização venceu a NAVI por 3 a 1 na final do PGL Major Singapore 2026, o campeonato mundial de Counter-Strike 2, e se tornou a primeira organização brasileira campeã de um Major.</p>
+
+<p>A conquista também acabou com um jejum de dez anos do Brasil no torneio. O último título brasileiro tinha sido em 2016, com o time liderado por Gabriel "FalleN" Toledo, que agora levanta a taça de novo, desta vez com a camisa da pantera.</p>
+
+<h2>Como foi a final</h2>
+
+<p>A FURIA abriu a série na Dust2, mapa escolhido por ela, com vitória por 13 a 5, segundo a CNN Brasil. A NAVI ainda reagiu em um mapa, mas o time brasileiro voltou a controlar a decisão e fechou o título na Cache por 13 a 4.</p>
+
+<p>A campanha foi invicta: seis séries vencidas entre 2 e 13 de dezembro, com 13 mapas ganhos e apenas 3 perdidos, de acordo com os dados da Liquipedia reunidos pelo Antihype. A FURIA chegou a Singapura como líder do ranking mundial da HLTV e confirmou o favoritismo depois de ter ficado com o vice no Major anterior, em Colônia, em junho.</p>
+
+<h2>Os campeões, um por um</h2>
+
+<p><strong>FalleN, o capitão.</strong> Aos 35 anos, o "Professor" conquistou o terceiro Major da carreira, dez anos depois dos dois primeiros, em 2016. Entre Colônia 2016 e Singapura passaram 3.808 dias, o maior intervalo da história entre dois Majors de um mesmo jogador, segundo a HLTV. O detalhe torna tudo mais simbólico: em abril, FalleN tinha anunciado a aposentadoria para o fim de 2026, e Singapura seria sua despedida. No dia 30 de novembro, a dois dias da estreia, ele voltou atrás em vídeo publicado pela FURIA e confirmou que segue jogando em 2027. Depois da final, chamou a conquista de <em>"segundo conto de fadas"</em>, conforme registrou o Critical Hits, e fez questão de deixar que os companheiros mais antigos de clube erguessem o troféu antes dele.</p>
+
+<p><strong>KSCERATO e yuurih, a dupla da casa.</strong> Kaike "KSCERATO" Cerato e Yuri "yuurih" Santos são a história da própria FURIA: estão na organização há quase nove anos, segundo a HLTV, e nunca tinham vencido um Major. Emocionado, yuurih resumiu o significado do título: <em>"o KSCERATO e eu tentávamos há dez anos"</em>. KSCERATO dedicou a conquista ao pai.</p>
+
+<p><strong>YEKINDAR, a volta por cima.</strong> O letão Mareks "YEKINDAR" Gaļinskis, de 27 anos, contou que dois anos atrás pensava em parar de jogar e usou a própria trajetória como recado: mesmo no fundo do poço, dá para voltar ao topo.</p>
+
+<p><strong>molodoy, o craque do torneio.</strong> O cazaque Danil "molodoy" Golubenko, de 21 anos, foi eleito o MVP do Major, o melhor jogador do campeonato, com rating de 1,44 ao longo de 16 mapas. Na final, foi o jogador com mais abates da série.</p>
+
+<p><strong>sidde, o técnico.</strong> O brasileiro Sid "sidde" Macedo assumiu o comando do time em 2025, quando o antigo treinador, guerri, passou para a gestão da equipe.</p>
+
+<h2>Os donos da pantera</h2>
+
+<p>A FURIA nasceu em agosto de 2017, em Uberlândia (MG), do encontro de três sócios. <strong>Jaime Pádua</strong>, empresário e ex-jogador de Counter-Strike, teve a ideia de investir em esportes eletrônicos. <strong>André Akkari</strong>, um dos maiores jogadores de pôquer do Brasil, é hoje o CEO da organização. <strong>Cris Guedes</strong>, amigo de infância de Neymar, cuida de marketing e relações públicas e é a ponte entre a FURIA e o craque.</p>
+
+<p>Em menos de dez anos, a organização saiu de Uberlândia, passou pelos Estados Unidos, ganhou o coração da torcida brasileira de CS e chegou ao topo do mundo. Só entre 2025 e 2026, foram oito títulos, contando o Major.</p>
+
+<h2>E o Neymar?</h2>
+
+<p>Neymar é torcedor declarado da FURIA e acompanhou o Major de perto. No sábado (12), quando o time garantiu vaga na final, publicou no X: <em>"FURIA na final do Major 😍"</em>, como mostrou o DRAFT5. O atacante do Santos é embaixador da organização e preside o time da FURIA na Kings League, mas não é sócio. <em>"O Neymar não é sócio oficial da Fúria"</em>, afirmou Akkari ao Futebol Interior, ao explicar que o jogador tem um contrato com a empresa.</p>
+
+<p>Quando anunciou a parceria com o Tigre, Akkari ainda brincou que o FURIA Novorizontino tem tudo para virar o <em>"segundo time dele"</em>, segundo o Globo Esporte.</p>
+
+<h2>O que isso tem a ver com o Tigre</h2>
+
+<p>Muito. Desde 26 de novembro, a FURIA é a parceira do Novorizontino, que em 2027 passa a se chamar FURIA Novorizontino e disputa a Série A do Brasileirão pela primeira vez. Pelo acordo, a FURIA cuida de marketing, comunicação, conteúdo e patrocínios do clube, enquanto o futebol segue com a diretoria do Novorizontino, comandada por Sandro Cabrera. O acordo ainda dá à FURIA uma opção de compra do clube, segundo o Brazil Journal.</p>
+
+<p>Na prática, a pantera que está no peito da nova camisa do Tigre agora é campeã do mundo. A partir de 10 de janeiro, na estreia contra o Corinthians, o escudo que estreia em campo carrega um título mundial, ainda que conquistado nos servidores, e não nos gramados.</p>
+
+<p>E o CS mundial volta ao Brasil em breve: a IEM Rio 2027 está prevista para maio, de acordo com o TechTudo. Se a pantera estiver lá, vai ser a primeira vez que a torcida brasileira vai ver a FURIA em casa como campeã do mundo.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-furia-campea-major-singapura',
+    titulo: 'A pantera do Tigre é campeã do mundo: quem são os heróis da FURIA no Major de Singapura',
+    slug: 'furia-campea-major-singapura-cs2-jogadores-socios-neymar-novorizontino',
+    categoria: 'FURIA',
+    resumo_ia: 'A FURIA venceu a NAVI por 3 a 1 e conquistou o Major de Singapura, o mundial de CS2. Conheça os campeões, de FalleN, que adiou a aposentadoria, a molodoy, o MVP, os sócios da organização, a torcida de Neymar e o que o título significa para o FURIA Novorizontino.',
+    titulo_seo: 'FURIA campeã do Major de Singapura: jogadores, sócios e Neymar',
+    descricao_seo: 'FURIA vence a NAVI por 3 a 1 e é campeã do PGL Major Singapore 2026. A história de FalleN, KSCERATO, yuurih, YEKINDAR e molodoy, dos sócios Akkari, Cris Guedes e Jaime Pádua, de Neymar e a ligação com o FURIA Novorizontino.',
+    palavras_chave: ['FURIA campeã Major', 'Major de Singapura 2026', 'FURIA NAVI final', 'FalleN terceiro Major', 'molodoy MVP', 'Cris Guedes Neymar FURIA', 'André Akkari FURIA', 'FURIA Novorizontino'],
+    conteudo: FURIA_MAJOR.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/furia-campea-major-singapura-cs2-jogadores-socios-neymar-novorizontino.webp',
+    capa_mobile: '/img/materias/furia-campea-major-singapura-cs2-jogadores-socios-neymar-novorizontino-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-13T19:05:00-03:00',
+    fonte_nome: 'HLTV',
+    fonte_url: 'https://www.hltv.org/news/46243/furia-crowned-pgl-major-singapore-champions-with-3-1-victory-over-navi',
+  },
   {
     id: 'estatica-dois-escudos-repercussao',
     titulo: 'Dois escudos no peito dividem a torcida, e um torcedor propõe a solução: um de cada vez',
