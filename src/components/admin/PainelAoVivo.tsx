@@ -90,6 +90,10 @@ export default function PainelAoVivo() {
             <Kpi v={num(d.hoje.xp)} r="XP distribuído hoje" sub={`${num(d.hoje.acoes)} ações no jogo`} />
             <Kpi v={num(d.hoje.quemE)} r="Acertos no Quem é o Tigre? hoje" />
             <Kpi v={num(d.hoje.leituras)} r="Matérias lidas até o fim hoje" sub={`${num(d.total.leituras)} no total`} />
+            <Kpi v={d.retencao?.d1 !== null && d.retencao?.d1 !== undefined ? `${d.retencao.d1}%` : '–'} r="Voltam no dia seguinte (D1)" sub={`base: ${num(d.retencao?.base1 ?? 0)} jogadores`} />
+            <Kpi v={d.retencao?.d7 !== null && d.retencao?.d7 !== undefined ? `${d.retencao.d7}%` : '–'} r="Voltam na 1ª semana (D7)" sub={`base: ${num(d.retencao?.base7 ?? 0)} jogadores`} />
+            <Kpi v={d.retencao?.d30 !== null && d.retencao?.d30 !== undefined ? `${d.retencao.d30}%` : '–'} r="Seguem no 1º mês (D30)" sub={d.retencao?.base30 ? `base: ${num(d.retencao.base30)}` : 'conta a partir de 30 dias'} />
+            <Kpi v={(d.retencao?.diasPorSemana ?? 0).toLocaleString('pt-BR')} r="Dias ativos por semana (média)" sub={d.retencao?.conversao !== null && d.retencao?.conversao !== undefined ? `${d.retencao.conversao.toLocaleString('pt-BR')}% dos visitantes viraram jogadores (7 dias)` : ''} />
             <Kpi v={d.proxima ? num(d.proxima.escalados) : '–'} r="Escalados para a próxima rodada" sub={d.proxima ? `${d.proxima.mando === 'casa' ? 'x' : '@'} ${d.proxima.adversario}` : ''} />
           </section>
 

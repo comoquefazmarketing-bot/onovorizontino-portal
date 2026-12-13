@@ -120,7 +120,27 @@ export async function painel() {
       FROM tfc_patro_metricas WHERE dia > ${HOJE} - 30`);
     patro = { impressoes: n(p?.i), cliques: n(p?.c) };
   } catch { /* tabela ainda não criada */ }
+  // Retenção dos jogadores (conta Google): volta no dia seguinte, na semana 1 e no mês 1 depois do cadastro.
+  let ret = { d1: null as number | null, d7: null as number | null, d30: null as number | null, base1: 0, base7: 0, base30: 0, diasPorSemana: 0, conversao: null as number | null };
+  try {
+    const [r] = await sql(`WITH u AS (SELECT id, (criado_em AT TIME ZONE 'America/Sao_Paulo')::date AS d0 FROM tfc_usuarios WHERE NOT bot AND NOT banido),
+        a AS (SELECT DISTINCT usuario_id, (criado_em AT TIME ZONE 'America/Sao_Paulo')::date AS dia FROM tfc_xp_eventos)
+      SELECT
+        count(*) FILTER (WHERE u.d0 <= ${HOJE} - 1) AS b1,
+        count(*) FILTER (WHERE u.d0 <= ${HOJE} - 1 AND EXISTS (SELECT 1 FROM a WHERE a.usuario_id = u.id AND a.dia = u.d0 + 1)) AS r1,
+        count(*) FILTER (WHERE u.d0 <= ${HOJE} - 7) AS b7,
+        count(*) FILTER (WHERE u.d0 <= ${HOJE} - 7 AND EXISTS (SELECT 1 FROM a WHERE a.usuario_id = u.id AND a.dia BETWEEN u.d0 + 1 AND u.d0 + 7)) AS r7,
+        count(*) FILTER (WHERE u.d0 <= ${HOJE} - 30) AS b30,
+        count(*) FILTER (WHERE u.d0 <= ${HOJE} - 30 AND EXISTS (SELECT 1 FROM a WHERE a.usuario_id = u.id AND a.dia BETWEEN u.d0 + 8 AND u.d0 + 30)) AS r30
+      FROM u`);
+    const [dps] = await sql(`SELECT avg(dias)::numeric(4,2) AS m FROM (SELECT usuario_id, count(DISTINCT (criado_em AT TIME ZONE 'America/Sao_Paulo')::date) AS dias
+      FROM tfc_xp_eventos WHERE criado_em > now() - interval '7 days' GROUP BY usuario_id) x`);
+    const pct = (a: unknown, b: unknown) => (n(b) ? Math.round((n(a) / n(b)) * 100) : null);
+    ret = { d1: pct(r?.r1, r?.b1), d7: pct(r?.r7, r?.b7), d30: pct(r?.r30, r?.b30), base1: n(r?.b1), base7: n(r?.b7), base30: n(r?.b30),
+      diasPorSemana: Number(dps?.m ?? 0), conversao: n(vh.unicos7) ? Math.round((n(jog.semana) / n(vh.unicos7)) * 1000) / 10 : null };
+  } catch { /* segue sem */ }
   return {
+    retencao: ret,
     atualizadoEm: new Date().toISOString(),
     jogadores: { total: n(jog.total), hoje: n(jog.hoje), semana: n(jog.semana), ativosHoje: n(jog.ativos_hoje), ativosSemana: n(jog.ativos_semana) },
     hoje: { xp: n(xp.xp_hoje), acoes: n(xp.acoes_hoje), leituras: n(xp.leituras_hoje), quemE: n(xp.quem_e_hoje), boatos: n(xp.boatos_hoje) },
