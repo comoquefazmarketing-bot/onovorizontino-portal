@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { materiasPublicadas } from '@/data/materias-estaticas';
+import { ELENCO_2027 } from '@/data/tigre-fc-2027';
 
 const BASE = 'https://www.onovorizontino.com.br';
 const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -36,6 +37,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/noticias`,                     lastModified: new Date(), changeFrequency: 'hourly',  priority: 0.9 },
     { url: `${BASE}/tigre-fc`,                     lastModified: new Date(), changeFrequency: 'daily',   priority: 0.85 },
     { url: `${BASE}/videos`,                       lastModified: new Date(), changeFrequency: 'daily',   priority: 0.7 },
+    { url: `${BASE}/elenco`,                       lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.8 },
+    ...ELENCO_2027.map((a) => ({ url: `${BASE}/elenco/${a.id}`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.6 })),
     { url: `${BASE}/tabela`,                       lastModified: new Date(), changeFrequency: 'daily',   priority: 0.7 },
     { url: `${BASE}/sobre`,                        lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/politica-de-privacidade`,      lastModified: new Date(), changeFrequency: 'monthly', priority: 0.3 },
