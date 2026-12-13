@@ -1652,7 +1652,86 @@ const FURIA_MAJOR = `<p>Duas semanas depois de anunciar a parceria com o Novoriz
 <p>Na prática, a pantera que está no peito da nova camisa do Tigre agora é campeã do mundo. A partir de 10 de janeiro, na estreia contra o Corinthians, o escudo que estreia em campo carrega um título mundial, ainda que conquistado nos servidores, e não nos gramados.</p>
 `;
 
+const RAIO_X_MERCADO = `<p>A dois dias da reapresentação do elenco, marcada para terça-feira (16), o mercado do FURIA Novorizontino para a primeira Série A da história já tem renovações fechadas, reforços encaminhados, negociações abertas, especulações sem confirmação e uma lista longa de saídas. O Portal O Novorizontino reuniu tudo o que foi publicado até agora e separou o que é fato do que ainda é boato.</p>
+
+<p>Entra aqui só o que tem fonte identificada. O status de cada nome está indicado, e as informações valem até a publicação desta matéria.</p>
+
+<h2>Já resolvido: quem fica</h2>
+
+<ul>
+  <li><b>Enderson Moreira (técnico):</b> renovou e segue no comando em 2027.</li>
+  <li><b>Sander (lateral-esquerdo, 36 anos):</b> o clube anunciou a renovação até o fim de 2027 em 23 de novembro. Na reta final da Série B, ele virou titular.</li>
+  <li><b>Madson (lateral-direito):</b> também renovou, segundo a Rádio TMC.</li>
+  <li><b>Léo Naldi (volante, 25 anos):</b> segundo o ge, o Tigre vai exercer a cláusula de compra obrigatória do empréstimo junto ao Vitória. Só faltam trâmites burocráticos.</li>
+</ul>
+
+<h2>Encaminhados: falta o anúncio</h2>
+
+<p><strong>Hereda (lateral-direito, CRB).</strong> Segundo o ge, o Tigre encaminhou a contratação do lateral para 2027. Hereda vem do melhor ano da carreira: 48 jogos pelo CRB em 2026, quase sempre como titular, com 3 gols e 7 assistências. Revelado na base do Vasco, tem passagens por Náutico e Sport e foi bicampeão alagoano pelo CRB.</p>
+
+<p><strong>Marcelo Hermes (lateral-esquerdo, 31 anos, Criciúma).</strong> O Lance! informou que o Tigre encaminhou a contratação, e o próprio jogador se despediu da torcida do Criciúma nas redes sociais nesta semana. Foram quase cinco anos no clube catarinense, com 224 jogos e 18 gols. Em 2026, foram 51 partidas, 49 como titular. Ele tem passagens por Grêmio, Cruzeiro, Benfica B, Ponte Preta e Juventude. Segundo a Rádio TMC, os termos do contrato não foram divulgados. <a href="/noticias/marcelo-hermes-furia-novorizontino-2027">Leia a matéria completa sobre Marcelo Hermes</a>.</p>
+
+<h2>Em negociação</h2>
+
+<p><strong>Vinícius (atacante, 33 anos, Náutico).</strong> É o único nome com interesse confirmado pelo próprio clube. Na Confut Nordeste, em Recife, o presidente da SAF, Genilson Rocha Santos, elogiou o jogador e disse ao jornalista Tharcys Michel que houve um primeiro contato, mas que nada está fechado, segundo o Lance!. Revelado pelo Palmeiras, Vinícius foi o artilheiro do Náutico em 2026, com 12 gols e 4 assistências em 38 jogos. O Náutico já espera perdê-lo por causa de uma disputa sobre salários e premiações atrasados. <a href="/noticias/mercado-novorizontino-vinicius-nautico-carlos-eduardo-mirassol">Veja os detalhes</a>.</p>
+
+<p><strong>David Braga (atacante, Remo).</strong> O Liberal revelou o interesse do Tigre e, na sexta-feira (11), apurou que as conversas entre os clubes seguem em andamento. O jogador tem contrato com o Remo até o fim de 2027 e pretende se reapresentar no clube paraense na quarta-feira (17). Essa é a data a acompanhar: se ele não aparecer em Belém, o negócio terá andado.</p>
+
+<h2>Só especulação, sem confirmação</h2>
+
+<p><strong>Carlos Eduardo (atacante, 30 anos, ex-Mirassol).</strong> O perfil Transferências 24h publicou que o Tigre encaminhou a contratação. Nenhum veículo confirmou até agora, e o clube não se pronunciou. O que é fato: segundo o ge, ele está entre os jogadores que o Mirassol avisou que não ficarão para 2027.</p>
+
+<p><strong>Patrick de Paula, Reinaldo e Bolasie.</strong> Um perfil de torcedores no X publicou que o Tigre teria fechado com os três. Não há nenhuma confirmação de clube, jogador ou veículo de imprensa, e o Portal trata a informação como boato.</p>
+
+<h2>Quem sai</h2>
+
+<p>Segundo a Rádio TMC, o clube tem dez saídas confirmadas para 2027. De acordo com o Futebol Interior, já têm destino:</p>
+
+<ul>
+  <li><b>Alvariño:</b> Botafogo-SP.</li>
+  <li><b>Nicolas Careca:</b> Ceará.</li>
+  <li><b>Hélio Borges:</b> Santa Cruz.</li>
+  <li><b>Carlinhos e Diego Mathias:</b> fim de empréstimo, voltam ao Noroeste.</li>
+  <li><b>Maykon Jesus:</b> fim de empréstimo, volta ao Atlético-MG.</li>
+</ul>
+
+<p>Seguem sem destino definido o atacante Carlão, quinto artilheiro do time na temporada, com seis gols; Vinícius Paiva, titular pelo lado esquerdo do ataque; Titi Ortíz, autor do gol de empate contra o Vila Nova nos acréscimos; e Jhilmar Lora.</p>
+
+<p>Há ainda o zagueiro <b>Dantas</b>, emprestado ao Athletico, que segundo a Rádio TMC encaminhou a compra definitiva por cerca de 2,5 milhões de euros. <a href="/noticias/dantas-athletico-compra-novorizontino-caixa">Entenda o impacto no caixa</a>.</p>
+
+<h2>O que olhar nos próximos dias</h2>
+
+<p>A reapresentação de terça (16) costuma ser o momento dos primeiros anúncios oficiais. Os nomes que aparecerem no CT são o sinal mais forte de negócio fechado. No dia seguinte, a apresentação de David Braga no Remo vai mostrar se a negociação avançou. A estreia no Paulistão, contra o Corinthians, está marcada para 10 de janeiro.</p>
+
+<h2>Dê seu palpite</h2>
+
+<p>No Tigre FC, o jogo gratuito do Portal, o <a href="/tigre-fc/vem-ou-nao-vem">Vem ou Não Vem?</a> deixa você cravar quem chega de verdade. David Braga, Vinícius, Marcelo Hermes e Hereda já estão lá. Cada palpite vale XP, e quem acerta ganha bônus quando o negócio é confirmado ou cai.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-raio-x-mercado-2027',
+    titulo: 'Raio-X do mercado: quem fica, quem chega, quem negocia e quem sai do FURIA Novorizontino para a Série A',
+    slug: 'raio-x-mercado-furia-novorizontino-2027-reforcos-especulacoes-saidas',
+    categoria: 'Mercado',
+    resumo_ia: 'Hereda e Marcelo Hermes encaminhados, Vinícius e David Braga em negociação, Carlos Eduardo só na especulação e dez saídas confirmadas. O Portal separa o que é fato do que é boato antes da reapresentação de terça (16).',
+    titulo_seo: 'Mercado do Novorizontino 2027: reforços, especulações e saídas',
+    descricao_seo: 'Tudo sobre o mercado do FURIA Novorizontino para a Série A 2027: Hereda, Marcelo Hermes, Vinícius, David Braga, Carlos Eduardo, renovações e as dez saídas confirmadas.',
+    palavras_chave: ['mercado Novorizontino 2027', 'reforços Novorizontino Série A', 'FURIA Novorizontino contratações', 'Hereda Novorizontino', 'Marcelo Hermes Novorizontino', 'David Braga Novorizontino', 'Vinícius Novorizontino', 'saídas Novorizontino 2027'],
+    faq: [
+      { pergunta: 'Quem já está encaminhado no Novorizontino para 2027?', resposta: 'Segundo a imprensa, o lateral-direito Hereda (CRB) e o lateral-esquerdo Marcelo Hermes (Criciúma) estão encaminhados. Os dois ainda não foram anunciados oficialmente.' },
+      { pergunta: 'Com quem o Novorizontino negocia?', resposta: 'O presidente da SAF confirmou interesse e um primeiro contato com o atacante Vinícius, do Náutico. O Liberal informou negociação em andamento por David Braga, do Remo.' },
+      { pergunta: 'Quando o elenco se reapresenta?', resposta: 'A reapresentação está marcada para 16 de dezembro. A estreia no Paulistão será contra o Corinthians, em 10 de janeiro.' },
+    ],
+    conteudo: RAIO_X_MERCADO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/raio-x-mercado-2027.webp',
+    capa_mobile: '/img/materias/raio-x-mercado-2027-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-13T21:30:00-03:00',
+    fonte_nome: 'Lance!, ge, O Liberal, Rádio TMC e Futebol Interior',
+    fonte_url: 'https://www.futebolinterior.com.br/furia-novorizontino-reformulacao-acesso/',
+  },
   {
     id: 'estatica-furia-campea-major-singapura',
     titulo: 'A pantera do Tigre é campeã do mundo: quem são os heróis da FURIA no Major de Singapura',
