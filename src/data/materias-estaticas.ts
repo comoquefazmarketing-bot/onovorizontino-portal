@@ -1666,7 +1666,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/furia-campea-major-singapura-cs2-jogadores-socios-neymar-novorizontino.webp',
     capa_mobile: '/img/materias/furia-campea-major-singapura-cs2-jogadores-socios-neymar-novorizontino-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Divulgação/PGL · Arte: Portal O Novorizontino',
     criado_em: '2026-12-13T19:05:00-03:00',
     fonte_nome: 'HLTV',
     fonte_url: 'https://www.hltv.org/news/46243/furia-crowned-pgl-major-singapore-champions-with-3-1-victory-over-navi',
