@@ -135,7 +135,7 @@ export async function painel() {
       FROM u`);
     const [dps] = await sql(`SELECT avg(dias)::numeric(4,2) AS m FROM (SELECT usuario_id, count(DISTINCT (criado_em AT TIME ZONE 'America/Sao_Paulo')::date) AS dias
       FROM tfc_xp_eventos WHERE criado_em > now() - interval '7 days' GROUP BY usuario_id) x`);
-    const pct = (a: unknown, b: unknown) => (n(b) ? Math.round((n(a) / n(b)) * 100) : null);
+    const pct = (a: string | null | undefined, b: string | null | undefined) => (n(b) ? Math.round((n(a) / n(b)) * 100) : null);
     ret = { d1: pct(r?.r1, r?.b1), d7: pct(r?.r7, r?.b7), d30: pct(r?.r30, r?.b30), base1: n(r?.b1), base7: n(r?.b7), base30: n(r?.b30),
       diasPorSemana: Number(dps?.m ?? 0), conversao: n(vh.unicos7) ? Math.round((n(jog.semana) / n(vh.unicos7)) * 1000) / 10 : null };
   } catch { /* segue sem */ }
