@@ -11,6 +11,8 @@ import CapaResponsiva from '@/components/portal/CapaResponsiva';
 import CompartilharMateria from '@/components/portal/CompartilharMateria';
 import BannerPatrocinado from '@/components/patrocinio/BannerPatrocinado';
 import VideoYoutube from '@/components/portal/VideoYoutube';
+import EnqueteMateria from '@/components/portal/EnqueteMateria';
+import LeituraContinua from '@/components/portal/LeituraContinua';
 import { LINHA_JORNALISTA } from '@/data/expediente';
 import { htmlSeguro, jsonLdSeguro } from '@/lib/html-seguro';
 
@@ -339,6 +341,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
             prose-img:rounded-xl"
           dangerouslySetInnerHTML={{ __html: htmlSeguro(post.conteudo) }}
         />
+        {seo.enquete && <EnqueteMateria slug={post.slug} pergunta={seo.enquete.pergunta} opcoes={seo.enquete.opcoes} />}
         <MateriaFx />
         <LeituraXp slug={post.slug} />
 
@@ -390,6 +393,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
       </div>
 
       {/* Comentários */}
+      <div id="comentarios" />
       <ComentariosNoticia slug={post.slug} />
 
       {/* Relacionadas */}
@@ -429,6 +433,8 @@ export default async function NoticiaSlugPage({ params }: Props) {
           </div>
         </div>
       )}
+          {/* Leitura contínua: a próxima matéria carrega aqui embaixo */}
+      <LeituraContinua slug={post.slug} titulo={post.titulo} />
     </article>
   );
 }

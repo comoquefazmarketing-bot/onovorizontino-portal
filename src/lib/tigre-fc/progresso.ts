@@ -3,7 +3,7 @@
 
 export type Acao = 'primeiro_login' | 'login_diario' | 'voto_mercado' | 'time_sonhos' | 'leitura' | 'bau_semanal'
   | 'escalou_rodada' | 'sequencia_5' | 'cravou_placar' | 'leitura_perfeita' | 'tigre_do_dia' | 'tigre_do_dia_rapido' | 'boato_palpite' | 'boato_acerto'
-  | 'duelo_aceito' | 'duelo_vitoria' | 'convite_amigo' | 'convite_aceito' | 'app_instalado' | 'mandar_moral';
+  | 'duelo_aceito' | 'duelo_vitoria' | 'convite_amigo' | 'convite_aceito' | 'app_instalado' | 'mandar_moral' | 'enquete';
 
 export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: string }> = {
   primeiro_login: { xp: 50, rotulo: 'Boas-vindas ao Tigre FC' },
@@ -26,6 +26,7 @@ export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: strin
   convite_aceito: { xp: 25, rotulo: 'Entrou pelo convite de um amigo' },
   app_instalado:  { xp: 30, rotulo: 'Instalou o Tigre FC na tela de início' },
   mandar_moral:   { xp: 5, limiteDia: 3, rotulo: 'Mandou moral pra um torcedor' },
+  enquete:        { xp: 5, limiteDia: 3, rotulo: 'Votou numa enquete do portal' },
 };
 
 /** XP que dá para pegar todo dia, na ordem em que aparece para o jogador ("XP do dia"). */

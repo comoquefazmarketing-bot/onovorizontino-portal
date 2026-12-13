@@ -34,6 +34,8 @@ export interface MateriaEstatica {
   palavras_chave?: string[];
   /** Perguntas e respostas que já aparecem no texto da matéria (dados estruturados FAQPage). */
   faq?: { pergunta: string; resposta: string }[];
+  /** Enquete rápida no fim do texto (2 a 5 opções). O voto conta uma vez por torcedor e dá XP a quem está logado. */
+  enquete?: { pergunta: string; opcoes: string[] };
   fonte_nome: string;
   fonte_url: string;
 }
@@ -1733,6 +1735,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
       { pergunta: 'Com quem o Novorizontino negocia?', resposta: 'O presidente da SAF confirmou interesse e um primeiro contato com o atacante Vinícius, do Náutico. O Liberal informou negociação em andamento por David Braga, do Remo.' },
       { pergunta: 'Quando o elenco se reapresenta?', resposta: 'A reapresentação está marcada para 16 de dezembro. A estreia no Paulistão será contra o Corinthians, em 10 de janeiro.' },
     ],
+    enquete: { pergunta: 'Qual desses nomes você mais quer ver vestindo a camisa do Tigre em 2027?', opcoes: ['Hereda', 'Marcelo Hermes', 'Yago Felipe', 'Vinícius', 'David Braga'] },
     conteudo: RAIO_X_MERCADO.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/raio-x-mercado-2027.webp',
