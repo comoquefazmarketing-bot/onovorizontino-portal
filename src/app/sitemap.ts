@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 import { materiasPublicadas } from '@/data/materias-estaticas';
-import { ELENCO_2027 } from '@/data/tigre-fc-2027';
+import { ELENCO_2027, TABELA_PAULISTAO_2027 } from '@/data/tigre-fc-2027';
 
 const BASE = 'https://www.onovorizontino.com.br';
 const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -36,7 +36,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: BASE,                                   lastModified: new Date(), changeFrequency: 'hourly',  priority: 1.0 },
     { url: `${BASE}/noticias`,                     lastModified: new Date(), changeFrequency: 'hourly',  priority: 0.9 },
     { url: `${BASE}/tigre-fc`,                     lastModified: new Date(), changeFrequency: 'daily',   priority: 0.85 },
-    { url: `${BASE}/videos`,                       lastModified: new Date(), changeFrequency: 'daily',   priority: 0.7 },
+    { url: `${BASE}/bom-dia`,                      lastModified: new Date(), changeFrequency: 'daily',   priority: 0.7 },
+    { url: `${BASE}/apoie`,                        lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE}/tigre-fc/ranking`,             lastModified: new Date(), changeFrequency: 'daily',   priority: 0.6 },
+    { url: `${BASE}/tigre-fc/vem-ou-nao-vem`,      lastModified: new Date(), changeFrequency: 'daily',   priority: 0.6 },
+    { url: `${BASE}/tigre-fc/quem-e`,              lastModified: new Date(), changeFrequency: 'daily',   priority: 0.5 },
+    ...TABELA_PAULISTAO_2027.map((j) => ({ url: `${BASE}/jogo/paulistao-2027-r${j.rodada}-${j.adversario.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`, lastModified: new Date(), changeFrequency: 'daily' as const, priority: 0.7 })),
     { url: `${BASE}/elenco`,                       lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.8 },
     ...ELENCO_2027.map((a) => ({ url: `${BASE}/elenco/${a.id}`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.6 })),
     { url: `${BASE}/tabela`,                       lastModified: new Date(), changeFrequency: 'daily',   priority: 0.7 },

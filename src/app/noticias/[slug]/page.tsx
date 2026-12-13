@@ -15,6 +15,7 @@ import EnqueteMateria from '@/components/portal/EnqueteMateria';
 import LeituraContinua from '@/components/portal/LeituraContinua';
 import { LINHA_JORNALISTA } from '@/data/expediente';
 import { htmlSeguro, jsonLdSeguro } from '@/lib/html-seguro';
+import { linkarElenco } from '@/lib/links-elenco';
 
 const SITE_NAME = 'Portal O Novorizontino';
 const ORG_ID    = 'https://www.onovorizontino.com.br/#organization';
@@ -339,7 +340,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
             prose-a:text-[#F5C400] prose-a:no-underline hover:prose-a:underline
             prose-blockquote:border-[#F5C400] prose-blockquote:text-zinc-300
             prose-img:rounded-xl"
-          dangerouslySetInnerHTML={{ __html: htmlSeguro(post.conteudo) }}
+          dangerouslySetInnerHTML={{ __html: linkarElenco(htmlSeguro(post.conteudo)) }}
         />
         {seo.enquete && <EnqueteMateria slug={post.slug} pergunta={seo.enquete.pergunta} opcoes={seo.enquete.opcoes} />}
         <MateriaFx />

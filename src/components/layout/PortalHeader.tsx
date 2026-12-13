@@ -12,7 +12,6 @@ const NAV_LINKS = [
   { label: 'Elenco',    href: '/elenco' },
   { label: 'Tabela',    href: '/tabela' },
   { label: 'Tigre FC',  href: '/tigre-fc' },
-  { label: 'Tigre TV',  href: '/videos' },
   { label: 'Apoie',     href: '/apoie' },
 ] as const;
 

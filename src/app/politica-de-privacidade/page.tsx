@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     'Política de Privacidade do Portal O Novorizontino e do jogo Tigre FC: como tratamos cookies, dados da conta, do jogo, do atendimento e publicidade, em conformidade com a LGPD.',
   alternates: { canonical: 'https://www.onovorizontino.com.br/politica-de-privacidade' },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
 };
 
 const ATUALIZADO_EM = '29 de novembro de 2026';

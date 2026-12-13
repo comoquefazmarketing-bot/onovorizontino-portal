@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   description:
     'Pré-temporada do Tigre FC: veja quem está garantido no FURIA Novorizontino para 2027, monte seu time dos sonhos para a Série A e vote nos reforços que a torcida quer.',
   alternates: { canonical: 'https://www.onovorizontino.com.br/tigre-fc' },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
   openGraph: {
     title: 'Tigre FC 2027 — Monte o Time dos Sonhos',
     description: 'Quem o FURIA Novorizontino deve contratar para a Série A? Monte seu time e vote.',

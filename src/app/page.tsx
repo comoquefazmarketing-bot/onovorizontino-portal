@@ -20,7 +20,7 @@ export const revalidate = 60;
 
 /* ── Metadata estática da home ──────────────────────────────────────────── */
 export const metadata: Metadata = {
-  title: 'O Novorizontino — A mídia independente do torcedor aurinegro',
+  title: 'O Novorizontino: notícias do FURIA Novorizontino, mercado e Tigre FC',
   description:
     'Notícias, análises, escalações e o Tigre FC — o fantasy game da torcida do FURIA Novorizontino. Cobertura independente do campeão da Série B 2026 rumo à Série A 2027.',
   metadataBase: new URL('https://www.onovorizontino.com.br'),
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     'Novorizontino', 'Grêmio Novorizontino', 'FURIA Novorizontino', 'Série A 2027', 'Brasileirão', 'Paulistão 2027',
     'futebol', 'torcida', 'notícias', 'Tigre FC', 'escalação',
   ],
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
 };
 
 /* ── JSON-LD — Organization + WebSite ──────────────────────────────────── */
