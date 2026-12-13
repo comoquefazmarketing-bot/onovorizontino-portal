@@ -25,7 +25,7 @@ export interface Movimento {
   data: string; // AAAA-MM-DD da informação
 }
 
-export const MERCADO_ATUALIZADO_EM = '2026-12-10';
+export const MERCADO_ATUALIZADO_EM = '2026-12-13';
 
 /** Projeção da diretoria, mostrada enquanto não há chegadas anunciadas. */
 export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez reforços, alguns já com pré-contrato, segundo o assessor executivo Marcio Flores ao portal.', materia: 'exclusivo-marcio-flores-novorizontino-dez-reforcos-2027' };
@@ -33,9 +33,10 @@ export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez re
 export const MERCADO_2027: Movimento[] = [
   // ── Em negociação / em aberto
   { nome: 'Vinícius', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Náutico', detalhe: 'Interesse confirmado pelo presidente; primeiro contato, nada fechado', fonte: 'Lance! (entrevista a Tharcys Michel)', materia: 'mercado-novorizontino-vinicius-nautico-carlos-eduardo-mirassol', data: '2026-12-10' },
-  { nome: 'Marcelo Hermes', posicao: 'Lateral-esquerdo', tipo: 'negociacao', status: 'negociacao', clube: 'Criciúma', detalhe: 'Encaminhado', fonte: 'Lance e Itatiaia', materia: 'marcelo-hermes-furia-novorizontino-2027', data: '2026-12-08' },
+  { nome: 'Marcelo Hermes', posicao: 'Lateral-esquerdo', tipo: 'negociacao', status: 'negociacao', clube: 'Criciúma', detalhe: 'Encaminhado; já se despediu da torcida do Criciúma', fonte: 'Lance e Itatiaia', materia: 'marcelo-hermes-furia-novorizontino-2027', data: '2026-12-08' },
   { nome: 'Yago Felipe', posicao: 'Meio-campista', tipo: 'negociacao', status: 'negociacao', clube: 'Chapecoense', detalhe: 'Encaminhado; livre no mercado', fonte: 'ogol', materia: 'yago-felipe-furia-novorizontino-2027', data: '2026-12-08' },
-  { nome: 'Hereda', posicao: 'Lateral-direito', tipo: 'negociacao', status: 'negociacao', clube: 'CRB', detalhe: 'Negociação avançada', fonte: 'Placar e Lucas Rossafa', materia: 'hereda-acerta-com-furia-novorizontino-2027', data: '2026-12-05' },
+  { nome: 'Hereda', posicao: 'Lateral-direito', tipo: 'negociacao', status: 'negociacao', clube: 'CRB', detalhe: 'Contratação encaminhada', fonte: 'ge, Placar e Lucas Rossafa', materia: 'hereda-acerta-com-furia-novorizontino-2027', data: '2026-12-05' },
+  { nome: 'David Braga', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Remo', detalhe: 'Conversas entre os clubes em andamento; contrato com o Remo até 2027', fonte: 'O Liberal', data: '2026-12-11' },
   { nome: 'Rômulo', posicao: 'Meia-atacante', tipo: 'negociacao', status: 'aberto', detalhe: 'Do Palmeiras; empréstimo termina em dezembro', fonte: 'ESPN e The Football', materia: 'romulo-futuro-novorizontino-palmeiras-fluminense', data: '2026-12-01' },
 
   // ── Saídas

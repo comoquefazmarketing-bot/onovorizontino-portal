@@ -187,6 +187,13 @@ export default async function NoticiaSlugPage({ params }: Props) {
       name: BYLINE,
       url: SITE_URL,
     },
+    // Jornalista responsável pelo portal (registro MTE no expediente): reforça a confiança (E-E-A-T) no Google.
+    editor: {
+      '@type': 'Person',
+      name: 'Felipe Makarios',
+      jobTitle: 'Jornalista responsável',
+      url: `${SITE_URL}/expediente-portal-o-novorizontino`,
+    },
     publisher: {
       '@type': 'NewsMediaOrganization',
       '@id': ORG_ID,

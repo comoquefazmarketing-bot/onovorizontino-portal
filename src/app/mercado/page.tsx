@@ -29,6 +29,17 @@ export default function PaginaMercado() {
         <Link href="/" className="hover:text-yellow-500">Início</Link> · <span className="text-zinc-400">Mercado 2027</span>
       </div>
       <PlacarMercado variante="pagina" />
+      <section className="mx-auto max-w-6xl px-5 pb-10">
+        <Link href="/tigre-fc/vem-ou-nao-vem" className="group flex flex-col gap-3 overflow-hidden rounded-2xl border border-yellow-500/40 bg-gradient-to-r from-yellow-500/15 via-black to-black p-5 sm:flex-row sm:items-center">
+          <span className="text-4xl">🔮</span>
+          <span className="flex-1">
+            <span className="block text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">Tigre FC · grátis</span>
+            <span className="block text-xl font-black uppercase italic text-white">Vem ou não vem? Crave quem chega de verdade</span>
+            <span className="block text-sm text-zinc-400">Cada palpite vale XP. Acertou, ganha bônus quando o negócio é confirmado ou cai.</span>
+          </span>
+          <span className="shrink-0 bg-yellow-500 px-5 py-3 text-[11px] font-black uppercase tracking-widest text-black group-hover:bg-white">Dar palpite</span>
+        </Link>
+      </section>
       <Footer />
     </main>
   );

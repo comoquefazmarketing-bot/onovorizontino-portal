@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/', '/admin/'],
     },
-    sitemap: 'https://www.onovorizontino.com.br/sitemap.xml',
+    sitemap: ['https://www.onovorizontino.com.br/sitemap.xml', 'https://www.onovorizontino.com.br/news-sitemap.xml'],
   };
 }

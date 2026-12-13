@@ -1667,7 +1667,11 @@ const RAIO_X_MERCADO = `<p>A dois dias da reapresentação do elenco, marcada pa
 
 <h2>Encaminhados: falta o anúncio</h2>
 
-<p><strong>Hereda (lateral-direito, CRB).</strong> Segundo o ge, o Tigre encaminhou a contratação do lateral para 2027. Hereda vem do melhor ano da carreira: 48 jogos pelo CRB em 2026, quase sempre como titular, com 3 gols e 7 assistências. Revelado na base do Vasco, tem passagens por Náutico e Sport e foi bicampeão alagoano pelo CRB.</p>
+<p>Na projeção da diretoria, o Tigre vai fechar pelo menos dez reforços, alguns já com pré-contrato, como contou ao Portal o assessor executivo Marcio Flores. <a href="/noticias/exclusivo-marcio-flores-novorizontino-dez-reforcos-2027">Leia a entrevista</a>.</p>
+
+<p><strong>Hereda (lateral-direito, CRB).</strong> Segundo o ge, o Tigre encaminhou a contratação do lateral para 2027. Hereda vem do melhor ano da carreira: 48 jogos pelo CRB em 2026, quase sempre como titular, com 3 gols e 7 assistências. Revelado na base do Vasco, tem passagens por Náutico e Sport e foi bicampeão alagoano pelo CRB. <a href="/noticias/hereda-acerta-com-furia-novorizontino-2027">Saiba mais sobre Hereda</a>.</p>
+
+<p><strong>Yago Felipe (meia, 31 anos, ex-Chapecoense).</strong> Segundo o ogol, o meia, livre no mercado depois de deixar a Chapecoense, deve estar entre os primeiros reforços para a Série A. Ainda não há anúncio. <a href="/noticias/yago-felipe-furia-novorizontino-2027">Veja o perfil de Yago Felipe</a>.</p>
 
 <p><strong>Marcelo Hermes (lateral-esquerdo, 31 anos, Criciúma).</strong> O Lance! informou que o Tigre encaminhou a contratação, e o próprio jogador se despediu da torcida do Criciúma nas redes sociais nesta semana. Foram quase cinco anos no clube catarinense, com 224 jogos e 18 gols. Em 2026, foram 51 partidas, 49 como titular. Ele tem passagens por Grêmio, Cruzeiro, Benfica B, Ponte Preta e Juventude. Segundo a Rádio TMC, os termos do contrato não foram divulgados. <a href="/noticias/marcelo-hermes-furia-novorizontino-2027">Leia a matéria completa sobre Marcelo Hermes</a>.</p>
 
@@ -1677,15 +1681,17 @@ const RAIO_X_MERCADO = `<p>A dois dias da reapresentação do elenco, marcada pa
 
 <p><strong>David Braga (atacante, Remo).</strong> O Liberal revelou o interesse do Tigre e, na sexta-feira (11), apurou que as conversas entre os clubes seguem em andamento. O jogador tem contrato com o Remo até o fim de 2027 e pretende se reapresentar no clube paraense na quarta-feira (17). Essa é a data a acompanhar: se ele não aparecer em Belém, o negócio terá andado.</p>
 
+<p><strong>Rômulo (meia-atacante, Palmeiras).</strong> O destaque do acesso estava emprestado até dezembro. O Tigre quer mantê-lo, mas esbarra no preço pedido pelo Palmeiras, e o Fluminense também sondou. <a href="/noticias/romulo-futuro-novorizontino-palmeiras-fluminense">Entenda o caso</a>.</p>
+
 <h2>Só especulação, sem confirmação</h2>
 
 <p><strong>Carlos Eduardo (atacante, 30 anos, ex-Mirassol).</strong> O perfil Transferências 24h publicou que o Tigre encaminhou a contratação. Nenhum veículo confirmou até agora, e o clube não se pronunciou. O que é fato: segundo o ge, ele está entre os jogadores que o Mirassol avisou que não ficarão para 2027.</p>
 
-<p><strong>Patrick de Paula, Reinaldo e Bolasie.</strong> Um perfil de torcedores no X publicou que o Tigre teria fechado com os três. Não há nenhuma confirmação de clube, jogador ou veículo de imprensa, e o Portal trata a informação como boato.</p>
+<p><strong>Patrick de Paula, Reinaldo e Bolasie.</strong> Um perfil de torcedores no X publicou que o Tigre teria fechado com os três. Não há nenhuma confirmação de clube, jogador ou veículo de imprensa, e o Portal trata a informação como boato. <a href="/noticias/checagem-patrick-de-paula-reinaldo-bolasie-novorizontino">Veja a checagem completa</a>.</p>
 
 <h2>Quem sai</h2>
 
-<p>Segundo a Rádio TMC, o clube tem dez saídas confirmadas para 2027. De acordo com o Futebol Interior, já têm destino:</p>
+<p>O clube confirmou dez saídas para 2027, segundo a Placar e a Rádio TMC. De acordo com o Futebol Interior, já têm destino:</p>
 
 <ul>
   <li><b>Alvariño:</b> Botafogo-SP.</li>
@@ -1695,13 +1701,17 @@ const RAIO_X_MERCADO = `<p>A dois dias da reapresentação do elenco, marcada pa
   <li><b>Maykon Jesus:</b> fim de empréstimo, volta ao Atlético-MG.</li>
 </ul>
 
-<p>Seguem sem destino definido o atacante Carlão, quinto artilheiro do time na temporada, com seis gols; Vinícius Paiva, titular pelo lado esquerdo do ataque; Titi Ortíz, autor do gol de empate contra o Vila Nova nos acréscimos; e Jhilmar Lora.</p>
+<p>Seguem sem destino definido o atacante Carlão, quinto artilheiro do time na temporada, com seis gols; Vinícius Paiva, titular pelo lado esquerdo do ataque; Titi Ortíz, autor do gol de empate contra o Vila Nova nos acréscimos; e Jhilmar Lora. <a href="/noticias/novorizontino-confirma-saida-de-10-jogadores">Veja a lista completa</a>.</p>
+
+<p>Fora da lista dos dez, o meia Marlon se despediu depois de quatro temporadas, e o zagueiro Renato Palm encerrou a carreira.</p>
 
 <p>Há ainda o zagueiro <b>Dantas</b>, emprestado ao Athletico, que segundo a Rádio TMC encaminhou a compra definitiva por cerca de 2,5 milhões de euros. <a href="/noticias/dantas-athletico-compra-novorizontino-caixa">Entenda o impacto no caixa</a>.</p>
 
 <h2>O que olhar nos próximos dias</h2>
 
 <p>A reapresentação de terça (16) costuma ser o momento dos primeiros anúncios oficiais. Os nomes que aparecerem no CT são o sinal mais forte de negócio fechado. No dia seguinte, a apresentação de David Braga no Remo vai mostrar se a negociação avançou. A estreia no Paulistão, contra o Corinthians, está marcada para 10 de janeiro.</p>
+
+<p>O <a href="/mercado">Placar do Mercado</a> do Portal mostra todos esses nomes num só lugar, com o status e a fonte de cada um.</p>
 
 <h2>Dê seu palpite</h2>
 
@@ -1714,12 +1724,12 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     titulo: 'Raio-X do mercado: quem fica, quem chega, quem negocia e quem sai do FURIA Novorizontino para a Série A',
     slug: 'raio-x-mercado-furia-novorizontino-2027-reforcos-especulacoes-saidas',
     categoria: 'Mercado',
-    resumo_ia: 'Hereda e Marcelo Hermes encaminhados, Vinícius e David Braga em negociação, Carlos Eduardo só na especulação e dez saídas confirmadas. O Portal separa o que é fato do que é boato antes da reapresentação de terça (16).',
+    resumo_ia: 'Hereda, Marcelo Hermes e Yago Felipe encaminhados, Vinícius e David Braga em negociação, Rômulo em aberto, Carlos Eduardo só na especulação e dez saídas confirmadas. O Portal separa o que é fato do que é boato antes da reapresentação de terça (16).',
     titulo_seo: 'Mercado do Novorizontino 2027: reforços, especulações e saídas',
-    descricao_seo: 'Tudo sobre o mercado do FURIA Novorizontino para a Série A 2027: Hereda, Marcelo Hermes, Vinícius, David Braga, Carlos Eduardo, renovações e as dez saídas confirmadas.',
+    descricao_seo: 'Tudo sobre o mercado do FURIA Novorizontino para a Série A 2027: Hereda, Marcelo Hermes, Yago Felipe, Vinícius, David Braga, Rômulo, renovações e as dez saídas.',
     palavras_chave: ['mercado Novorizontino 2027', 'reforços Novorizontino Série A', 'FURIA Novorizontino contratações', 'Hereda Novorizontino', 'Marcelo Hermes Novorizontino', 'David Braga Novorizontino', 'Vinícius Novorizontino', 'saídas Novorizontino 2027'],
     faq: [
-      { pergunta: 'Quem já está encaminhado no Novorizontino para 2027?', resposta: 'Segundo a imprensa, o lateral-direito Hereda (CRB) e o lateral-esquerdo Marcelo Hermes (Criciúma) estão encaminhados. Os dois ainda não foram anunciados oficialmente.' },
+      { pergunta: 'Quem já está encaminhado no Novorizontino para 2027?', resposta: 'Segundo a imprensa, o lateral-direito Hereda (CRB), o lateral-esquerdo Marcelo Hermes (Criciúma) e o meia Yago Felipe (ex-Chapecoense) estão encaminhados. Nenhum foi anunciado oficialmente.' },
       { pergunta: 'Com quem o Novorizontino negocia?', resposta: 'O presidente da SAF confirmou interesse e um primeiro contato com o atacante Vinícius, do Náutico. O Liberal informou negociação em andamento por David Braga, do Remo.' },
       { pergunta: 'Quando o elenco se reapresenta?', resposta: 'A reapresentação está marcada para 16 de dezembro. A estreia no Paulistão será contra o Corinthians, em 10 de janeiro.' },
     ],

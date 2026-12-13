@@ -23,6 +23,8 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'O Novorizontino',
   description: 'Mídia independente do torcedor do FURIA Novorizontino',
+  // Google Discover só mostra imagem grande (e dá muito mais cliques) com max-image-preview:large.
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
   manifest: '/manifest.json',
   icons: { icon: '/img/icone-192.png', apple: '/apple-touch-icon.png' },
   appleWebApp: {
