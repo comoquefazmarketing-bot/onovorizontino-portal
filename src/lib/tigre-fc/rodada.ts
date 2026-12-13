@@ -392,13 +392,13 @@ function gerarCodigo() {
 
 export type Liga = {
   id: string; nome: string; codigo: string; tipo: 'privada' | 'patrocinada'; escudo: string; donoId: string | null;
-  membros: number; criadaEm: string; patrocinador: { nome: string; logo: string | null; link: string | null } | null;
+  membros: number; criadaEm: string; patrocinador: { nome: string; logo: string | null; link: string | null; chave: string } | null;
 };
 
 const paraLiga = (l: Linha): Liga => ({
   id: l.id!, nome: l.nome!, codigo: l.codigo!, tipo: (l.tipo as Liga['tipo']) ?? 'privada', escudo: l.escudo ?? 'garra-ouro',
   donoId: l.dono_id, membros: Number(l.membros ?? 0), criadaEm: l.criada_em!,
-  patrocinador: l.patrocinador_nome ? { nome: l.patrocinador_nome, logo: l.patrocinador_logo, link: l.patrocinador_link } : null,
+  patrocinador: l.patrocinador_nome ? { nome: l.patrocinador_nome, logo: l.patrocinador_logo, link: l.patrocinador_link, chave: l.patrocinador_id || `liga:${l.id}` } : null,
 });
 
 const SELECT_LIGA = `SELECT l.*, (SELECT count(*) FROM tfc_liga_membros m WHERE m.liga_id = l.id) AS membros FROM tfc_ligas l`;

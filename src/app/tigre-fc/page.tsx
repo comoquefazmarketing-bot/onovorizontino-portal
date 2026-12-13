@@ -3,6 +3,7 @@
 import PlacarTorcida from '@/components/tigre-fc/jogador/PlacarTorcida';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import EspacoPatrocinado from '@/components/patrocinio/EspacoPatrocinado';
 import Footer from '@/components/layout/Footer';
 import CardFifa from '@/components/tigre-fc/pre-temporada/CardFifa';
 import TimeDosSonhos from '@/components/tigre-fc/pre-temporada/TimeDosSonhos';
@@ -160,12 +161,14 @@ export default function TigreFC2027Page() {
                 📡 Vem ou não vem? Crave os boatos do mercado →
               </a>
             </div>
-            {/* Espaço comercial — cota de patrocínio do Mercado */}
-            <a href={`${WHATS}?text=${encodeURIComponent('Quero apresentar o Mercado da Torcida do Tigre FC')}`} target="_blank" rel="noopener noreferrer"
-              className="rounded-2xl border border-dashed border-white/20 hover:border-yellow-500 px-4 py-3 text-right transition-colors">
-              <div className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Mercado da Torcida apresentado por</div>
-              <div className="text-sm font-black uppercase text-zinc-300">Sua marca aqui →</div>
-            </a>
+            {/* Espaço comercial — cota de patrocínio do Mercado (rastreado: impressões e cliques no admin) */}
+            <EspacoPatrocinado espaco="mercado-torcida" rotulo="Mercado da Torcida apresentado por" vazio={
+              <a href={`${WHATS}?text=${encodeURIComponent('Quero apresentar o Mercado da Torcida do Tigre FC')}`} target="_blank" rel="noopener noreferrer"
+                className="block rounded-2xl border border-dashed border-white/20 hover:border-yellow-500 px-4 py-3 text-right transition-colors">
+                <div className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Mercado da Torcida apresentado por</div>
+                <div className="text-sm font-black uppercase text-zinc-300">Sua marca aqui →</div>
+              </a>
+            } />
           </div>
           <MercadoTorcida />
         </section>

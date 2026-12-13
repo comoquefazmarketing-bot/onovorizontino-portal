@@ -9,6 +9,7 @@ import LeituraXp from '@/components/tigre-fc/jogador/LeituraXp';
 import MateriaFx from '@/components/portal/MateriaFx';
 import CapaResponsiva from '@/components/portal/CapaResponsiva';
 import CompartilharMateria from '@/components/portal/CompartilharMateria';
+import BannerPatrocinado from '@/components/patrocinio/BannerPatrocinado';
 import VideoYoutube from '@/components/portal/VideoYoutube';
 import { LINHA_JORNALISTA } from '@/data/expediente';
 import { htmlSeguro, jsonLdSeguro } from '@/lib/html-seguro';
@@ -344,6 +345,8 @@ export default async function NoticiaSlugPage({ params }: Props) {
             credito={'credito_capa' in post ? post.credito_capa : null}
           />
         </div>
+
+        <BannerPatrocinado espaco="banner-portal" className="mt-8" />
 
         {post.fonte_nome && (
           <div className="mt-10 pt-6 border-t border-white/5 text-xs text-zinc-600 font-bold uppercase tracking-widest">

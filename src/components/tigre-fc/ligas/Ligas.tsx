@@ -5,10 +5,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
 import { useAoVoltar } from '@/components/tigre-fc/jogador/useAoVoltar';
+import LinkPatrocinadorLiga from '@/components/patrocinio/LinkPatrocinadorLiga';
 
 export type LigaResumo = {
   id: string; nome: string; codigo: string | null; tipo: 'privada' | 'patrocinada'; escudo: string; membros: number;
-  patrocinador: { nome: string; logo: string | null; link: string | null } | null;
+  patrocinador: { nome: string; logo: string | null; link: string | null; chave: string } | null;
 };
 
 type Requisito = { nivelMin: number; nivelAtual: number; patenteMin: string; liberado: boolean; xp: number; xpAlvo: number; xpFalta: number; pct: number };
@@ -155,7 +156,7 @@ function CardLiga({ l }: { l: LigaResumo }) {
         <img src={l.patrocinador?.logo ?? `/tigre-fc/avatares/${l.escudo}.webp`} alt="" className="h-14 w-14 rounded-xl object-cover" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-lg font-black uppercase italic">{l.nome}</span>
-          <span className="text-xs text-zinc-500">{l.membros} {l.membros === 1 ? 'torcedor' : 'torcedores'}{l.patrocinador ? ` · apresentada por ${l.patrocinador.nome}` : ''}</span>
+          <span className="text-xs text-zinc-500">{l.membros} {l.membros === 1 ? 'torcedor' : 'torcedores'}{l.patrocinador && <> · apresentada por <LinkPatrocinadorLiga p={l.patrocinador} soTexto /></>}</span>
         </span>
         <span className="text-yellow-500" aria-hidden>→</span>
       </Link>

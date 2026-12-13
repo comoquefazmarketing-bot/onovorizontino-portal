@@ -8,6 +8,7 @@ import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
 import BotaoDenunciar from '@/components/tigre-fc/jogador/BotaoDenunciar';
 import { ESCUDOS, type LigaResumo } from './Ligas';
 import { useAoVoltar } from '@/components/tigre-fc/jogador/useAoVoltar';
+import LinkPatrocinadorLiga from '@/components/patrocinio/LinkPatrocinadorLiga';
 
 type Linha = { posicao: number; id: string; nome: string; avatar: string | null; pontos: number; rodadas: number; exatos: number; xp?: number };
 type Resp = { liga: (LigaResumo & { donoId: string | null }) | null; ranking: Linha[]; eu: string | null; souMembro: boolean; souDono: boolean; erro?: string };
@@ -57,9 +58,7 @@ export default function LigaDetalhe({ id, nova }: { id: string; nova?: boolean }
           <h1 className="truncate text-3xl font-black uppercase italic tracking-tighter">{liga.nome}</h1>
           <p className="text-sm text-zinc-400">{liga.membros} {liga.membros === 1 ? 'torcedor' : 'torcedores'}</p>
           {liga.patrocinador && (
-            <p className="mt-1 text-xs text-zinc-400">Apresentada por {liga.patrocinador.link
-              ? <a href={liga.patrocinador.link} target="_blank" rel="noopener noreferrer sponsored" className="font-bold text-yellow-500">{liga.patrocinador.nome}</a>
-              : <b className="text-white">{liga.patrocinador.nome}</b>}</p>
+            <p className="mt-1 text-xs text-zinc-400">Apresentada por <LinkPatrocinadorLiga p={liga.patrocinador} /></p>
           )}
         </div>
       </section>

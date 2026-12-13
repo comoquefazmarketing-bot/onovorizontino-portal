@@ -148,6 +148,9 @@ export default function PoliticaPrivacidadePage() {
           <p>
             Podemos utilizar ferramentas de análise (como o Google Analytics) para medir audiência e melhorar o conteúdo. Esses serviços coletam dados de navegação de forma agregada e pseudonimizada, por meio de cookies próprios. As informações ajudam a entender quais conteúdos são mais relevantes para os leitores.
           </p>
+          <p className="mt-3">
+            Nos espaços de patrocinadores, contamos quantas vezes cada marca apareceu na tela e quantas vezes foi clicada, para prestar contas aos anunciantes. Essa contagem não usa cookies: o visitante vira um código embaralhado que muda todo dia, não guardamos o endereço IP e não é possível identificar quem viu ou clicou. Ao clicar em uma marca, você vai para o site dela, que segue a política de privacidade própria.
+          </p>
         </Secao>
 
         {/* 6 */}

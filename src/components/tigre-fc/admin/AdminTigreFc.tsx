@@ -11,6 +11,7 @@ import AdminSimulacao from './AdminSimulacao';
 import AdminEscudos from './AdminEscudos';
 import AdminDuda from './AdminDuda';
 import AdminRadar from './AdminRadar';
+import AdminPatrocinio from './AdminPatrocinio';
 
 type Partida = {
   id: string; competicao: string; rodada: number; adversario: string; mando: string; inicio: string; status: string;
@@ -88,6 +89,7 @@ export default function AdminTigreFc() {
 
       <LigaPatrocinada avisar={avisar} />
       <AdminBoatos avisar={avisar} />
+      <AdminPatrocinio avisar={avisar} />
       <AdminEscudos />
       <Ferramentas avisar={avisar} />
     </Tela>

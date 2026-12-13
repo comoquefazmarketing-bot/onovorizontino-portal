@@ -6,6 +6,7 @@ import BotaoDuda from '@/components/tigre-fc/ajuda/BotaoDuda';
 import SincronizarNuvem from '@/components/tigre-fc/SincronizarNuvem';
 import PortaoLogin from '@/components/tigre-fc/PortaoLogin';
 import CreditosTigreFc from '@/components/tigre-fc/CreditosTigreFc';
+import BannerPatrocinado from '@/components/patrocinio/BannerPatrocinado';
 import { AvisoXpDoDia } from '@/components/tigre-fc/jogador/XpDoDia';
 import { CapturarConvite } from '@/components/tigre-fc/jogador/Convite';
 import InstalarApp, { EntrarNoApp } from '@/components/tigre-fc/InstalarApp';
@@ -19,6 +20,7 @@ export default function TigreFcLayout({ children }: { children: ReactNode }) {
     <>
       <TigreFcNav />
       {children}
+      <BannerPatrocinado espaco="banner-tigre-fc" className="mx-auto mt-6 max-w-3xl px-5" />
       <CreditosTigreFc />
       <AvisoXpDoDia />
       <CapturarConvite />
