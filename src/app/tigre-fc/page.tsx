@@ -193,13 +193,10 @@ export default function TigreFC2027Page() {
             ))}
           </div>
           <div className="flex flex-wrap gap-3 mt-8">
-            <a href={`${WHATS}?text=${encodeURIComponent('Quero receber o aviso quando o Tigre FC 2027 abrir')}`} target="_blank" rel="noopener noreferrer"
+            <a href={`${WHATS}?text=${encodeURIComponent('Quero receber os avisos do Tigre FC')}`} target="_blank" rel="noopener noreferrer"
               className="bg-green-500 hover:bg-green-400 text-black rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4">
-              Avisar no WhatsApp quando abrir
+              Receber avisos no WhatsApp
             </a>
-            <Link href="/tigre-fc/temporada-2026" className="border border-white/15 text-zinc-300 hover:border-yellow-500 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4">
-              Temporada 2026 (arquivo)
-            </Link>
           </div>
         </section>
 
