@@ -6,5 +6,10 @@
       "path": "/api/tigre-fc/cron-processar",
       "schedule": "0 23 * * *"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "ux-shell-fantasy-3d": false
+    }
+  }
 }
