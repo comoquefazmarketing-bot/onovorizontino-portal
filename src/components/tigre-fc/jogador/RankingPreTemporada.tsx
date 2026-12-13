@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import BotaoGoogle from './BotaoGoogle';
 import BotaoDenunciar from './BotaoDenunciar';
+import BuscarTorcedor from './BuscarTorcedor';
 import EmblemaPatente from './EmblemaPatente';
 import RankingPontos from '@/components/tigre-fc/rodada/RankingPontos';
 import { PodioGame, LinhaGame, useRankingXp, type ItemRanking } from './PlacarTorcida';
@@ -69,6 +70,8 @@ export default function RankingPreTemporada() {
               style={{ clipPath: corte(6) }}>{rotulo}</button>
           ))}
         </div>
+        <BuscarTorcedor />
+        <p className="mt-2 text-center text-[10px] font-bold uppercase tracking-widest text-zinc-600">Toque num torcedor para ver o perfil, seguir, mandar moral ou desafiar</p>
         {aba !== 'xp' && aba !== 'teste' && <RankingPontos escopo={aba} />}
         {aba === 'teste' && (
           <div className="mt-6">

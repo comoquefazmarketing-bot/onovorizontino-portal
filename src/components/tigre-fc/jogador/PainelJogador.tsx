@@ -97,6 +97,10 @@ export default function PainelJogador() {
             className="mt-4 inline-flex items-center gap-2 border border-white/15 bg-black/50 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-zinc-200 hover:border-yellow-500 hover:text-yellow-500" style={{ clipPath: corte(8) }}>
             Editar apelido e foto
           </button>
+          <Link href={`/tigre-fc/jogador/${eu.usuario.id}`}
+            className="ml-2 mt-4 inline-flex items-center gap-2 border border-yellow-500/50 bg-yellow-500/10 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-yellow-400 hover:bg-yellow-500/20" style={{ clipPath: corte(8) }}>
+            Perfil público · rivais
+          </Link>
 
           {/* HUD */}
           <div className="mt-6 grid grid-cols-3 gap-2">

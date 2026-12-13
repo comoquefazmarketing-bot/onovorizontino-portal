@@ -84,7 +84,7 @@ export async function meusDuelos(usuarioId: string, partidaId?: string) {
 type Erro = { ok: false; motivo: string };
 
 /** Cria um duelo aberto para a partida (padrão: a rodada da vez). Revanche aponta para o duelo anterior. */
-export async function criarDuelo(usuarioId: string, o: { partidaId?: string; revancheDe?: string; admin?: boolean } = {}): Promise<{ ok: true; codigo: string } | Erro> {
+export async function criarDuelo(usuarioId: string, o: { partidaId?: string; revancheDe?: string; admin?: boolean; desafiado?: string } = {}): Promise<{ ok: true; codigo: string } | Erro> {
   await garantirSchema();
   const p = o.partidaId ? await buscarPartida(o.partidaId) : await partidaDaVez();
   if (!p) return { ok: false, motivo: 'Nenhuma rodada aberta para duelar agora.' };
@@ -94,6 +94,16 @@ export async function criarDuelo(usuarioId: string, o: { partidaId?: string; rev
   if (Number(c?.n ?? 0) >= MAX_DUELOS_POR_RODADA) return { ok: false, motivo: `Você já tem ${MAX_DUELOS_POR_RODADA} duelos nesta rodada.` };
 
   let desafiado: string | null = null;
+  if (o.desafiado && !o.revancheDe) {
+    // Desafio direto pelo perfil: só o desafiado escolhido pode aceitar. Reaproveita um desafio aberto da mesma dupla.
+    if (o.desafiado === usuarioId) return { ok: false, motivo: 'Você não pode duelar contra você mesmo.' };
+    const [alvo] = await sql(`SELECT id FROM tfc_usuarios WHERE id = $1 AND NOT banido AND NOT bot`, [o.desafiado]);
+    if (!alvo) return { ok: false, motivo: 'Torcedor não encontrado.' };
+    const [ja] = await sql(`SELECT codigo FROM tfc_duelos WHERE partida_id = $1 AND status IN ('aberto','aceito')
+      AND ((desafiante_id = $2 AND desafiado_id = $3) OR (desafiante_id = $3 AND desafiado_id = $2))`, [p.id, usuarioId, o.desafiado]);
+    if (ja) return { ok: true, codigo: ja.codigo! };
+    desafiado = o.desafiado;
+  }
   if (o.revancheDe) {
     const [ant] = await sql(`SELECT desafiante_id, desafiado_id FROM tfc_duelos WHERE id = $1 AND status = 'encerrado'`, [o.revancheDe]);
     if (!ant || (ant.desafiante_id !== usuarioId && ant.desafiado_id !== usuarioId)) return { ok: false, motivo: 'Revanche indisponível.' };
@@ -110,7 +120,9 @@ export async function criarDuelo(usuarioId: string, o: { partidaId?: string; rev
       if (desafiado) {
         const [eu] = await sql(`SELECT nome, apelido FROM tfc_usuarios WHERE id = $1`, [usuarioId]);
         await salvarAvisos([{ usuario: desafiado, chave: `duelo:${codigo}:convite`, icone: '⚔️', link: `/tigre-fc/duelo/${codigo}`,
-          texto: `${nomePublico(eu?.apelido, eu?.nome)} pediu revanche na rodada ${p.rodada} contra o ${p.adversario}. Aceita?` }]).catch(() => 0);
+          texto: o.revancheDe
+            ? `${nomePublico(eu?.apelido, eu?.nome)} pediu revanche na rodada ${p.rodada} contra o ${p.adversario}. Aceita?`
+            : `${nomePublico(eu?.apelido, eu?.nome)} te desafiou para um duelo 1×1 na rodada ${p.rodada} contra o ${p.adversario}. Aceita?` }]).catch(() => 0);
       }
       return { ok: true, codigo };
     }
@@ -125,7 +137,7 @@ export async function aceitarDuelo(usuarioId: string, codigo: string): Promise<{
   if (d.desafiante.id === usuarioId) return { ok: false, motivo: 'Mande o link para um amigo: você não pode duelar contra você mesmo.' };
   if (d.status === 'aceito' && d.desafiado?.id === usuarioId) return { ok: true, partidaId: d.partida.id, xp: 0 };
   if (d.status !== 'aberto') return { ok: false, motivo: 'Este duelo já foi aceito por outro torcedor.' };
-  if (d.desafiado && d.desafiado.id !== usuarioId) return { ok: false, motivo: 'Este duelo é uma revanche para outro torcedor.' };
+  if (d.desafiado && d.desafiado.id !== usuarioId) return { ok: false, motivo: 'Este duelo foi feito para outro torcedor.' };
   if (d.partida.travada) return { ok: false, motivo: 'A rodada já começou. Peça um duelo novo para a próxima!' };
   const r = await sql(
     `UPDATE tfc_duelos SET desafiado_id = $2, status = 'aceito', aceito_em = now()

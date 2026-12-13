@@ -60,6 +60,7 @@ export function PodioGame({ top, meuId, grande = false, unidade = 'XP' }: { top:
         return (
           <li key={p.id} className={`relative flex flex-col items-center text-center ${alt}`}
             style={{ clipPath: corte(14), background: campeao ? 'linear-gradient(180deg, rgba(245,196,0,.28), rgba(245,196,0,.04) 70%)' : 'linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02) 70%)', borderTop: `3px solid ${cor}` }}>
+            <Link href={`/tigre-fc/jogador/${p.id}`} aria-label={`Ver o perfil de ${p.nome}`} className="absolute inset-0 z-10" />
             <span className="absolute left-2 top-1 text-[clamp(1.6rem,7vw,2.6rem)] font-black italic leading-none" style={{ color: cor, textShadow: campeao ? '0 0 18px rgba(245,196,0,.7)' : undefined }}>{p.posicao}</span>
             <Foto src={p.avatar} nome={p.nome} tamanho={campeao ? (grande ? 88 : 64) : (grande ? 68 : 50)} borda={`linear-gradient(140deg, #fff, ${cor} 45%, #000)`} />
             <span className="-mt-3 relative"><EmblemaPatente patente={p.patente} nivel={p.nivel} tamanho={campeao ? 34 : 28} /></span>
@@ -78,6 +79,7 @@ export function LinhaGame({ p, eu = false, extra, unidade = 'XP' }: { p: ItemRan
   return (
     <li className={`relative flex items-center gap-3 px-3 py-2.5 ${eu ? 'bg-yellow-500/[.12]' : 'odd:bg-white/[.025]'}`}
       style={eu ? { boxShadow: 'inset 4px 0 0 #F5C400' } : undefined}>
+      <Link href={`/tigre-fc/jogador/${p.id}`} aria-label={`Ver o perfil de ${p.nome}`} className="absolute inset-0 z-10 hover:bg-white/[.04]" />
       <span className={`w-9 shrink-0 text-center text-xl font-black italic tabular-nums ${eu ? 'text-yellow-400' : 'text-zinc-500'}`}>{p.posicao}</span>
       <EmblemaPatente patente={p.patente} nivel={p.nivel} tamanho={32} />
       <span className="min-w-0 flex-1">
@@ -88,7 +90,7 @@ export function LinhaGame({ p, eu = false, extra, unidade = 'XP' }: { p: ItemRan
         <span className="block truncate text-[10px] font-bold uppercase tracking-widest text-zinc-500">{p.patente === 'Fundador' ? 'Fundador' : rotuloPatente(p.nivel)} · Nv {p.nivel}</span>
       </span>
       <span className="shrink-0 text-right font-black italic tabular-nums text-yellow-400">{fmt(valorDe(p, unidade))}<span className="ml-1 text-[10px] text-zinc-500">{unidade}</span></span>
-      {extra}
+      {extra && <span className="relative z-20">{extra}</span>}
     </li>
   );
 }

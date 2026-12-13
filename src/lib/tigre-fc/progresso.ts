@@ -3,7 +3,7 @@
 
 export type Acao = 'primeiro_login' | 'login_diario' | 'voto_mercado' | 'time_sonhos' | 'leitura' | 'bau_semanal'
   | 'escalou_rodada' | 'sequencia_5' | 'cravou_placar' | 'leitura_perfeita' | 'tigre_do_dia' | 'tigre_do_dia_rapido' | 'boato_palpite' | 'boato_acerto'
-  | 'duelo_aceito' | 'duelo_vitoria' | 'convite_amigo' | 'convite_aceito' | 'app_instalado';
+  | 'duelo_aceito' | 'duelo_vitoria' | 'convite_amigo' | 'convite_aceito' | 'app_instalado' | 'mandar_moral';
 
 export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: string }> = {
   primeiro_login: { xp: 50, rotulo: 'Boas-vindas ao Tigre FC' },
@@ -25,6 +25,7 @@ export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: strin
   convite_amigo:  { xp: 50, limiteDia: 10, rotulo: 'Amigo entrou pelo seu convite' },
   convite_aceito: { xp: 25, rotulo: 'Entrou pelo convite de um amigo' },
   app_instalado:  { xp: 30, rotulo: 'Instalou o Tigre FC na tela de início' },
+  mandar_moral:   { xp: 5, limiteDia: 3, rotulo: 'Mandou moral pra um torcedor' },
 };
 
 /** XP que dá para pegar todo dia, na ordem em que aparece para o jogador ("XP do dia"). */
@@ -35,6 +36,7 @@ export const XP_DO_DIA: { acao: Acao; titulo: string; link: string; cta: string;
   { acao: 'boato_palpite', titulo: 'Palpite no Vem ou Não Vem?',    link: '/tigre-fc/vem-ou-nao-vem',  cta: 'Palpitar' },
   { acao: 'leitura',       titulo: 'Leia matérias até o fim',       link: '/noticias',                 cta: 'Ler' },
   { acao: 'time_sonhos',   titulo: 'Compartilhe o Time dos Sonhos', link: '/tigre-fc#time-dos-sonhos', cta: 'Montar' },
+  { acao: 'mandar_moral',  titulo: 'Mande moral para 3 torcedores',  link: '/tigre-fc/ranking',         cta: 'Ver torcedores' },
 ];
 
 /** Ações que o navegador pode reportar (as outras só o servidor concede). */
