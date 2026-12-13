@@ -96,7 +96,15 @@ export async function salvarAvisos(lista: NovoAviso[]) {
     for (const l of r) if (l.novo === 't') novos.add(l.usuario_id!);
   }
   // Notificação no celular só para aviso novo (reprocessar uma rodada não notifica de novo)
-  if (novos.size) await notificar([...novos]).catch(() => 0);
+  // Push só para quem não desligou o tema do aviso (o aviso continua no sino de todo mundo).
+  if (novos.size) {
+    const { filtrarPorTema, temaDaChave } = await import('@/lib/bom-dia');
+    const porTema = new Map<string, Set<string>>();
+    for (const a of lista) if (novos.has(a.usuario)) { const t = temaDaChave(a.chave); if (!porTema.has(t)) porTema.set(t, new Set()); porTema.get(t)!.add(a.usuario); }
+    const alvo = new Set<string>();
+    for (const [t, us] of porTema) for (const u of await filtrarPorTema([...us], t as Parameters<typeof filtrarPorTema>[1]).catch(() => [...us])) alvo.add(u);
+    if (alvo.size) await notificar([...alvo]).catch(() => 0);
+  }
   return lista.length;
 }
 

@@ -290,6 +290,15 @@ export async function rodarAutomacao(origem: string) {
     // Lembrete ~2 h antes da trava para quem ativou a notificação e ainda não escalou
     await lembreteXpDoDia().then((n) => { if (n) { feito.push('lembrete-xp'); registrar(`Lembrete de XP do dia enviado a ${n} torcedor(es).`); } })
       .catch((e) => registrar(`Lembrete de XP: ${(e as Error).message}`));
+    // Bom dia, Tigre: resumo às 7h (aviso no celular e e-mail), 1× por dia
+    {
+      const hora = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false }).format(new Date()));
+      if (hora >= 7 && hora < 10 && (await aCada(`bomdia:${diaSP()}`, 20 * 3600))) {
+        const bd = await import('@/lib/bom-dia');
+        await bd.avisoBomDia().then((n) => { feito.push('bom-dia'); registrar(`Bom dia, Tigre: ${n} aviso(s).`); }).catch((e) => registrar(`Bom dia: ${(e as Error).message}`));
+        await bd.enviarNewsletter().then((n) => { if (n) registrar(`Newsletter enviada a ${n} e-mail(s).`); }).catch((e) => registrar(`Newsletter: ${(e as Error).message}`));
+      }
+    }
     await lembretesDeTrava().then((n) => { if (n) { feito.push('lembretes'); registrar(`Lembrete de escalação enviado a ${n} torcedor(es).`); } })
       .catch((e) => registrar(`Lembretes: ${(e as Error).message}`));
     // Pré-temporada: quem passou quem no ranking de XP, 1× por dia

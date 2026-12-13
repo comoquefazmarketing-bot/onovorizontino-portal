@@ -7,11 +7,13 @@ import { usePathname, useRouter } from 'next/navigation';
 
 const NAV_LINKS = [
   { label: 'Notícias',  href: '/noticias' },
-  { label: 'Tigre TV',  href: '/videos' },
-  { label: 'Escalação', href: '/escalacao' },
+  { label: 'Ao vivo',   href: '/jogo' },
+  { label: 'Mercado',   href: '/mercado' },
+  { label: 'Elenco',    href: '/elenco' },
   { label: 'Tabela',    href: '/tabela' },
   { label: 'Tigre FC',  href: '/tigre-fc' },
-  { label: 'Expediente', href: '/expediente-portal-o-novorizontino' },
+  { label: 'Tigre TV',  href: '/videos' },
+  { label: 'Apoie',     href: '/apoie' },
 ] as const;
 
 function IconHome() {
