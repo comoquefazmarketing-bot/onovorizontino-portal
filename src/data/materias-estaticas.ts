@@ -1629,9 +1629,9 @@ const FURIA_MAJOR = `<p>Duas semanas depois de anunciar a parceria com o Novoriz
 
 <p><strong>YEKINDAR, a volta por cima.</strong> O letão Mareks "YEKINDAR" Gaļinskis, de 27 anos, contou que dois anos atrás pensava em parar de jogar e usou a própria trajetória como recado: mesmo no fundo do poço, dá para voltar ao topo.</p>
 
-<p><strong>molodoy, o craque do torneio.</strong> O cazaque Danil "molodoy" Golubenko, de 21 anos, foi eleito o MVP do Major, o melhor jogador do campeonato, com rating de 1,44 ao longo de 16 mapas. Na final, foi o jogador com mais abates da série.</p>
+<p><strong>molodoy, o craque do torneio.</strong> O cazaque Danil "molodoy" Golubenko, de 21 anos, foi eleito o MVP do Major, o melhor jogador do campeonato, com rating de 1,44 ao longo de 16 mapas.</p>
 
-<p><strong>sidde, o técnico.</strong> O brasileiro Sid "sidde" Macedo assumiu o comando do time em 2025, quando o antigo treinador, guerri, passou para a gestão da equipe.</p>
+<p><strong>sidde, o técnico.</strong> O treinador sidde comanda o time desde que guerri, técnico histórico da FURIA, passou para a gestão da equipe.</p>
 
 <h2>Os donos da pantera</h2>
 
@@ -1650,8 +1650,6 @@ const FURIA_MAJOR = `<p>Duas semanas depois de anunciar a parceria com o Novoriz
 <p>Muito. Desde 26 de novembro, a FURIA é a parceira do Novorizontino, que em 2027 passa a se chamar FURIA Novorizontino e disputa a Série A do Brasileirão pela primeira vez. Pelo acordo, a FURIA cuida de marketing, comunicação, conteúdo e patrocínios do clube, enquanto o futebol segue com a diretoria do Novorizontino, comandada por Sandro Cabrera. O acordo ainda dá à FURIA uma opção de compra do clube, segundo o Brazil Journal.</p>
 
 <p>Na prática, a pantera que está no peito da nova camisa do Tigre agora é campeã do mundo. A partir de 10 de janeiro, na estreia contra o Corinthians, o escudo que estreia em campo carrega um título mundial, ainda que conquistado nos servidores, e não nos gramados.</p>
-
-<p>E o CS mundial volta ao Brasil em breve: a IEM Rio 2027 está prevista para maio, de acordo com o TechTudo. Se a pantera estiver lá, vai ser a primeira vez que a torcida brasileira vai ver a FURIA em casa como campeã do mundo.</p>
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
