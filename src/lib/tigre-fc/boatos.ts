@@ -21,8 +21,31 @@ const paraBoato = (l: Linha): Boato => {
   };
 };
 
+// Boatos iniciais (dez/2026), todos com fonte publicada. Entram uma vez só: se o jogador já existe
+// na tabela (inclusive cancelado pelo admin), não volta. Depois disso o admin cuida de tudo.
+const BOATOS_SEMENTE = [
+  { jogador: 'David Braga', posicao: 'ATA', clube: 'Remo', fonteNome: 'O Liberal',
+    fonteUrl: 'https://www.oliberal.com/esportes/remo/novorizontino-mantem-conversas-com-o-remo-para-ter-david-braga-saiba-mais-1.1203585' },
+  { jogador: 'Vinícius', posicao: 'ATA', clube: 'Náutico', fonteNome: 'Lance!',
+    fonteUrl: 'https://www.lance.com.br/futebol-nacional/furia-novorizontino-confirma-interesse-em-destaque-do-nautico-revelado-pelo-palmeiras.html' },
+  { jogador: 'Marcelo Hermes', posicao: 'LAT', clube: 'Criciúma', fonteNome: 'Lance!',
+    fonteUrl: 'https://www.lance.com.br/futebol-nacional/novorizontino-encaminha-contratacao-de-ex-cruzeiro-e-gremio-para-a-serie-a.html' },
+];
+let sementePlantada = false;
+async function plantarSemente() {
+  if (sementePlantada) return;
+  for (const b of BOATOS_SEMENTE) {
+    await sql(
+      `INSERT INTO tfc_boatos (jogador, posicao, clube, fonte_nome, fonte_url)
+       SELECT $1, $2, $3, $4, $5 WHERE NOT EXISTS (SELECT 1 FROM tfc_boatos WHERE lower(jogador) = lower($1))`,
+      [b.jogador, b.posicao, b.clube, b.fonteNome, b.fonteUrl]);
+  }
+  sementePlantada = true;
+}
+
 export async function listarBoatos(me: string | null) {
   await garantirSchema();
+  try { await plantarSemente(); } catch { /* sem semente, segue com o que houver */ }
   const linhas = await sql(
     `SELECT b.*,
             count(p.*) FILTER (WHERE p.vem) AS vem, count(p.*) FILTER (WHERE NOT p.vem) AS nao_vem,
