@@ -41,7 +41,8 @@ export function narrar(l: LanceBruto, tipo: TipoLance, nosso: boolean | null, ad
     case 'vermelho': return `🟥 Expulso!${quem ? ` ${quem}` : ''}${time ? ` (${time})` : ''} recebe o cartão vermelho.`;
     case 'substituicao': {
       const entra = sub?.[1]?.replace(/^substitution,[^.]*\.\s*/i, '').trim() || l.atletas[0] || '';
-      const sai = sub?.[2]?.trim() || l.atletas[1] || '';
+      const lesao = /injury/i.test(l.texto);
+      const sai = (sub?.[2]?.replace(/\s*because of an injury/i, '').trim() || l.atletas[1] || '') + (lesao ? ' (lesionado)' : '');
       return `🔄 Substituição${time ? ` no ${time}` : ''}${entra ? `: entra ${entra}` : ''}${sai ? `, sai ${sai}` : ''}.`;
     }
     case 'inicio': return '🟢 Rola a bola! Começa o jogo.';

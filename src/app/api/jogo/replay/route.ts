@@ -42,7 +42,7 @@ export async function GET(req: NextRequest) {
   const data = String(((d.header as J)?.competitions as J[])?.[0]?.date ?? new Date().toISOString());
   const p: Partida = { id: `replay-${evento}`, competicao: liga === 'bra.2' ? 'serie-b-2026' : 'paulistao-2026', rodada: 0, adversario, mando: casa ? 'casa' : 'fora', inicio: data,
     status: 'encerrada', placarNov: v.placarNov, placarAdv: v.placarAdv, formacaoOficial: null, titularesOficiais: [], travada: true, local: null, horarioConfirmado: true, simulacao: false };
-  const m = montarMateria(p, v);
+  const m = montarMateria(p, v, liga === 'bra.2' ? 'Brasileirão Série B 2026' : 'Paulistão 2026');
   if (q.get('formato') === 'html') {
     return new NextResponse(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Replay</title>
 <body style="background:#050505;color:#eee;font-family:Arial;max-width:720px;margin:auto;padding:24px;line-height:1.5"><p style="color:#F5C400">REPLAY · nada foi publicado</p><h1>${m.titulo}</h1><p><i>${m.resumo}</i></p>${m.conteudo}</body>`,

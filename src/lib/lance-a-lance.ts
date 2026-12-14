@@ -45,12 +45,12 @@ async function avisarLances(p: Partida, ref: number, v: AoVivo) {
 }
 
 /** Monta a matéria do resultado (também usada no replay, sem gravar). */
-export function montarMateria(p: Partida, v: AoVivo) {
+export function montarMateria(p: Partida, v: AoVivo, nomeComp?: string) {
   const nov = v.placarNov ?? 0, adv = v.placarAdv ?? 0;
   const casa = p.mando === 'casa';
   const confronto = casa ? `${CLUBE} ${nov} x ${adv} ${p.adversario}` : `${p.adversario} ${adv} x ${nov} ${CLUBE}`;
-  const comp = nomeCompeticao(p.competicao);
-  const fase = `pela ${p.rodada}ª rodada do ${comp}`;
+  const comp = nomeComp ?? nomeCompeticao(p.competicao);
+  const fase = p.rodada > 0 ? `pela ${p.rodada}ª rodada do ${comp}` : `pelo ${comp}`;
   const cronologia = [...v.lances].reverse();
   const nomesGol = (nosso: boolean) => cronologia.filter((l) => l.chave === 'gol' && l.nosso === nosso).map((l) => `${(l.frase.match(/(?:TIGRE!|:)\s(.+?) marca/) ?? [])[1] ?? 'gol'}${l.minuto ? ` (${l.minuto})` : ''}`);
   const nossos = nomesGol(true), deles = nomesGol(false);
@@ -71,7 +71,7 @@ ${subs.length ? `<h2>As mudanças do Tigre</h2><ul>${subs.map((l) => `<li>${esc(
 <h2>Lance a lance</h2><ol>${cronologia.map((l) => `<li><b>${esc(l.minuto || '')}</b> ${esc(l.frase)}</li>`).join('')}</ol>
 <p>Dê a sua nota de 0 a 10 para cada jogador na <a href="/jogo/${p.id}">Central do Jogo</a> (vale XP no Tigre FC) e confira a <a href="/tabela">tabela do Tigre no Paulistão</a>.</p>
 <p><em>Dados da partida: ESPN. Texto gerado automaticamente pelo Portal O Novorizontino a partir dos dados oficiais do jogo.</em></p>`;
-  const slug = slugify(`${casa ? `${CLUBE}-${nov}-x-${adv}-${p.adversario}` : `${p.adversario}-${adv}-x-${nov}-${CLUBE}`}-${comp}-rodada-${p.rodada}`);
+  const slug = slugify(`${casa ? `${CLUBE}-${nov}-x-${adv}-${p.adversario}` : `${p.adversario}-${adv}-x-${nov}-${CLUBE}`}-${comp}${p.rodada > 0 ? `-rodada-${p.rodada}` : ''}`);
   return { slug, titulo, resumo, conteudo, palavras: [`${CLUBE} x ${p.adversario}`, `${p.adversario} x Novorizontino`, `resultado Novorizontino`, comp, ...autores] };
 }
 
