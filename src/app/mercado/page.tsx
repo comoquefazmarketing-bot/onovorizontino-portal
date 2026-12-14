@@ -1,5 +1,6 @@
 // Página do Placar do Mercado: todas as chegadas, saídas e negociações do FURIA Novorizontino para 2027.
 import type { Metadata } from 'next';
+import { OG_PADRAO } from '@/lib/seo/og';
 import Link from 'next/link';
 import PlacarMercado from '@/components/portal/PlacarMercado';
 import Footer from '@/components/layout/Footer';
@@ -19,12 +20,15 @@ export const metadata: Metadata = {
     url: 'https://www.onovorizontino.com.br/mercado',
     type: 'website',
     locale: 'pt_BR',
+    images: [OG_PADRAO],
   },
+  twitter: { card: 'summary_large_image', images: [OG_PADRAO.url] },
 };
 
 export default function PaginaMercado() {
   return (
     <main className="min-h-screen bg-bg">
+      <h1 className="sr-only">Mercado da bola do FURIA Novorizontino 2027: chegadas, saídas e negociações</h1>
       <div className="mx-auto max-w-6xl px-5 pt-6 text-xs text-zinc-500">
         <Link href="/" className="hover:text-yellow-500">Início</Link> · <span className="text-zinc-400">Mercado 2027</span>
       </div>

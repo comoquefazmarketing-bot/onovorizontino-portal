@@ -1,5 +1,6 @@
 import { eventoJogo } from '@/lib/evento-ld';
 import type { Metadata } from 'next';
+import { compartilhamento } from '@/lib/seo/og';
 import { notFound } from 'next/navigation';
 import CentralDoJogo from '@/components/portal/CentralDoJogo';
 import { buscarPartida } from '@/lib/tigre-fc/rodada';
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${titulo} | Portal O Novorizontino`,
     description: descricao,
     alternates: { canonical: `https://www.onovorizontino.com.br/jogo/${p.id}` },
-    openGraph: { title: titulo, url: `https://www.onovorizontino.com.br/jogo/${p.id}`, type: 'website', locale: 'pt_BR' },
+    ...compartilhamento({ titulo, descricao, url: `https://www.onovorizontino.com.br/jogo/${p.id}` }),
   };
 }
 

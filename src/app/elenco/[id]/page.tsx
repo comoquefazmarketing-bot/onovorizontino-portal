@@ -1,5 +1,6 @@
 // Página do jogador (como ge e Transfermarkt): ficha, números da temporada, notas da torcida, Tigre FC e todas as matérias.
 import type { Metadata } from 'next';
+import { compartilhamento } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ELENCO_2027, POSICAO_LABEL, STATUS_LABEL } from '@/data/tigre-fc-2027';
@@ -19,11 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!a) return { title: 'Jogador não encontrado | Portal O Novorizontino' };
   const pos = a.detalhe?.split('·')[0].trim() || POSICAO_LABEL[a.posicao];
   const titulo = `${a.nome}, ${pos.toLowerCase()} do ${CLUBE}: números, notas e notícias`;
+  const descricao = `Tudo sobre ${a.nome}${a.numero ? `, camisa ${a.numero}` : ''} do ${CLUBE}: contrato, números da temporada, notas da torcida e as últimas notícias.`;
   return {
     title: `${titulo} | Portal O Novorizontino`,
-    description: `Tudo sobre ${a.nome}${a.numero ? `, camisa ${a.numero}` : ''} do ${CLUBE}: contrato, números da temporada, notas da torcida e as últimas notícias.`,
+    description: descricao,
     alternates: { canonical: `${SITE}/elenco/${a.id}` },
-    openGraph: { title: titulo, url: `${SITE}/elenco/${a.id}`, type: 'profile', locale: 'pt_BR', ...(a.foto ? { images: [`${SITE}${a.foto}`] } : {}) },
+    // Sem foto do jogador, o link compartilhado sai com a imagem padrão do portal.
+    ...compartilhamento({ titulo, descricao, url: `${SITE}/elenco/${a.id}`, tipo: 'profile', imagem: a.foto ? `${SITE}${a.foto}` : undefined }),
   };
 }
 

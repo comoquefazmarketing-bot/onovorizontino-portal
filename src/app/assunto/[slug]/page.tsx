@@ -1,5 +1,6 @@
 // Página de assunto: todas as matérias de um tema, com dados estruturados de coleção para o Google.
 import type { Metadata } from 'next';
+import { compartilhamento } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ASSUNTOS, assuntoPorSlug, materiasDoAssunto } from '@/data/assuntos';
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const a = assuntoPorSlug((await params).slug);
   if (!a) return {};
   const titulo = `${a.nome}: notícias do FURIA Novorizontino | O Novorizontino`;
-  return { title: titulo, description: a.descricao, alternates: { canonical: `${SITE}/assunto/${a.slug}` }, openGraph: { title: titulo, description: a.descricao, url: `${SITE}/assunto/${a.slug}`, type: 'website', locale: 'pt_BR' } };
+  return { title: titulo, description: a.descricao, alternates: { canonical: `${SITE}/assunto/${a.slug}` }, ...compartilhamento({ titulo, descricao: a.descricao, url: `${SITE}/assunto/${a.slug}` }) };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

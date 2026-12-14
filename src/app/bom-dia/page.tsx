@@ -1,5 +1,6 @@
 // Bom dia, Tigre: o resumo do dia (é o link do aviso das 7h e do e-mail).
 import type { Metadata } from 'next';
+import { compartilhamento } from '@/lib/seo/og';
 import Link from 'next/link';
 import { resumoDoDia } from '@/lib/bom-dia';
 import BomDiaEmail from '@/components/tigre-fc/jogador/BomDiaEmail';
@@ -10,7 +11,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'Bom dia, Tigre: o resumo do dia do FURIA Novorizontino | Portal O Novorizontino',
   description: 'Todo dia às 7h: as notícias do Tigre, o mercado, a contagem para o próximo jogo e o ranking do Tigre FC.',
-  alternates: { canonical: 'https://www.onovorizontino.com.br/bom-dia' },
+  alternates: { canonical: 'https://www.onovorizontino.com.br/bom-dia' },  ...compartilhamento({ titulo: 'Bom dia, Tigre: o resumo do dia do FURIA Novorizontino', descricao: 'Todo dia às 7h: as notícias do Tigre, o mercado, a contagem para o próximo jogo e o ranking do Tigre FC.', url: 'https://www.onovorizontino.com.br/bom-dia' }),
 };
 
 export default async function Page() {

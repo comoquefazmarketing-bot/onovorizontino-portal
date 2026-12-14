@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
+import { OG_PADRAO } from '@/lib/seo/og';
 import BuscaNoticia from '@/components/portal/BuscaNoticia';
 import { todasMaterias } from '@/lib/materias-auto';
 
@@ -11,6 +12,18 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: 'Notícias do Novorizontino | Campeão da Série B, Série A 2027',
   description: 'Todas as notícias do Novorizontino: título da Série B 2026, parceria com a FURIA e a preparação para Paulistão e Série A 2027.',
+  // Filtros e buscas (?categoria, ?q) apontam para a lista principal, sem duplicar páginas no Google.
+  alternates: { canonical: 'https://www.onovorizontino.com.br/noticias' },
+  openGraph: {
+    title: 'Notícias do FURIA Novorizontino',
+    description: 'Todas as notícias do Tigre: mercado, Paulistão 2027 e Série A.',
+    url: 'https://www.onovorizontino.com.br/noticias',
+    type: 'website',
+    locale: 'pt_BR',
+    siteName: 'O Novorizontino',
+    images: [OG_PADRAO],
+  },
+  twitter: { card: 'summary_large_image', images: [OG_PADRAO.url] },
 };
 
 const SUPA_URL  = process.env.NEXT_PUBLIC_SUPABASE_URL!;

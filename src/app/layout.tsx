@@ -21,6 +21,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // Base para resolver imagens e links relativos dos metadados sempre no domínio oficial.
+  metadataBase: new URL('https://www.onovorizontino.com.br'),
   title: 'O Novorizontino',
   description: 'Mídia independente do torcedor do FURIA Novorizontino',
   // Google Discover só mostra imagem grande (e dá muito mais cliques) com max-image-preview:large.

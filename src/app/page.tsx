@@ -1,5 +1,6 @@
 // Server Component — home do portal
 import type { Metadata } from 'next';
+import { OG_PADRAO } from '@/lib/seo/og';
 import HomeHero      from '@/components/home/HomeHero';
 import UltimasMaterias from '@/components/home/UltimasMaterias';
 import ProximoJogo, { type JogoData } from '@/components/portal/ProximoJogo';
@@ -35,23 +36,14 @@ export const metadata: Metadata = {
     description:
       'Notícias, análises, escalações e o Tigre FC — cobertura independente do campeão da Série B rumo à Série A 2027.',
     locale: 'pt_BR',
-    images: [
-      {
-        url: '/img/garra-logo.png',
-        width: 1200,
-        height: 630,
-        alt: 'O Novorizontino — A mídia independente do torcedor aurinegro',
-      },
-    ],
+    images: [OG_PADRAO],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'O Novorizontino — A mídia independente do torcedor aurinegro',
     description:
       'Notícias, análises, escalações e o Tigre FC — cobertura independente do campeão da Série B rumo à Série A 2027.',
-    images: [
-      '/img/garra-logo.png',
-    ],
+    images: [OG_PADRAO.url],
   },
   keywords: [
     'Novorizontino', 'Grêmio Novorizontino', 'FURIA Novorizontino', 'Série A 2027', 'Brasileirão', 'Paulistão 2027',
@@ -173,6 +165,8 @@ export default async function Home() {
 
 
       <main className="min-h-screen bg-bg">
+        {/* Título da página para o Google e leitores de tela; o visual segue o mesmo. */}
+        <h1 className="sr-only">O Novorizontino: notícias do FURIA Novorizontino, mercado e Tigre FC</h1>
         <ContagemJogo />
         <ProximoJogo jogo={jogo} />
         <HomeHero />

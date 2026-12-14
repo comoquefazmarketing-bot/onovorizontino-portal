@@ -2,6 +2,7 @@
 // participantes e atalhos para a Central do Jogo. Dados oficiais da FPF (tabela de 25/11/2026) + horários do banco.
 import { eventoJogo } from '@/lib/evento-ld';
 import type { Metadata } from 'next';
+import { OG_PADRAO } from '@/lib/seo/og';
 import Link from 'next/link';
 import { TABELA_PAULISTAO_2027, PAULISTAO_2027, TAG_PAULISTA_LABEL } from '@/data/tigre-fc-2027';
 import { CLUBE } from '@/data/clube';
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
   title: `Tabela do ${CLUBE} no Paulistão 2027: jogos, datas e horários | O Novorizontino`,
   description: `Todos os jogos do ${CLUBE} na primeira fase do Paulistão 2027: datas, adversários, mando de campo, horários e os 16 participantes. Estreia contra o Corinthians em 10 de janeiro.`,
   alternates: { canonical: `${SITE}/tabela` },
-  openGraph: { title: `Tabela do ${CLUBE} no Paulistão 2027`, url: `${SITE}/tabela`, type: 'website', locale: 'pt_BR' },
+  openGraph: { title: `Tabela do ${CLUBE} no Paulistão 2027`, url: `${SITE}/tabela`, type: 'website', locale: 'pt_BR', images: [OG_PADRAO] },
+  twitter: { card: 'summary_large_image', images: [OG_PADRAO.url] },
 };
 
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

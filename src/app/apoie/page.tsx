@@ -2,6 +2,7 @@
 // Cada plano usa o link de assinatura criado no painel do Mercado Pago (variáveis APOIE_MP_APOIADOR, APOIE_MP_RESENHA
 // e APOIE_MP_CAMISA12). Sem o link, o plano continua como lista de espera, sem cobrança.
 import type { Metadata } from 'next';
+import { compartilhamento } from '@/lib/seo/og';
 import ApoieForm, { type Plano } from '@/components/portal/ApoieForm';
 import PixApoio from '@/components/portal/PixApoio';
 
@@ -10,7 +11,7 @@ import { CHAVE_PIX } from '@/data/apoie';
 export const metadata: Metadata = {
   title: 'Apoie o Portal O Novorizontino | Jornalismo independente do Tigre',
   description: 'Seja Apoiador do Portal O Novorizontino: selo no perfil do Tigre FC, patente exclusiva, liga de apoiadores e conteúdo antecipado.',
-  alternates: { canonical: 'https://www.onovorizontino.com.br/apoie' },
+  alternates: { canonical: 'https://www.onovorizontino.com.br/apoie' },  ...compartilhamento({ titulo: 'Apoie o Portal O Novorizontino', descricao: 'Seja Apoiador do Portal O Novorizontino: selo no perfil do Tigre FC, patente exclusiva, liga de apoiadores e conteúdo antecipado.', url: 'https://www.onovorizontino.com.br/apoie' }),
 };
 
 const PLANOS: Plano[] = [

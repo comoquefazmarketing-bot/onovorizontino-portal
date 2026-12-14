@@ -1,5 +1,6 @@
 // Índice de assuntos do portal.
 import type { Metadata } from 'next';
+import { compartilhamento } from '@/lib/seo/og';
 import Link from 'next/link';
 import { ASSUNTOS, materiasDoAssunto } from '@/data/assuntos';
 
@@ -7,7 +8,7 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: 'Assuntos: todas as notícias do FURIA Novorizontino por tema | O Novorizontino',
   description: 'Mercado, Paulistão 2027, Série A, FURIA, camisa 2027, torcida e mais: as notícias do Tigre organizadas por assunto.',
-  alternates: { canonical: 'https://www.onovorizontino.com.br/assunto' },
+  alternates: { canonical: 'https://www.onovorizontino.com.br/assunto' },  ...compartilhamento({ titulo: 'Assuntos: as notícias do FURIA Novorizontino por tema', descricao: 'Mercado, Paulistão 2027, Série A, FURIA, camisa 2027, torcida e mais: as notícias do Tigre organizadas por assunto.', url: 'https://www.onovorizontino.com.br/assunto' }),
 };
 
 export default function Page() {

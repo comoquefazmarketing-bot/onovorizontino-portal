@@ -1,5 +1,6 @@
 // Elenco 2027: índice das páginas de jogador.
 import type { Metadata } from 'next';
+import { compartilhamento } from '@/lib/seo/og';
 import Link from 'next/link';
 import { ELENCO_2027, POSICAO_LABEL, type Posicao } from '@/data/tigre-fc-2027';
 import { CLUBE } from '@/data/clube';
@@ -7,7 +8,7 @@ import { CLUBE } from '@/data/clube';
 export const metadata: Metadata = {
   title: `Elenco do ${CLUBE} 2027: jogadores, números e notas da torcida | Portal O Novorizontino`,
   description: `Conheça todos os jogadores do elenco do ${CLUBE} para 2027: posição, camisa, contrato, notícias e as notas da torcida.`,
-  alternates: { canonical: 'https://www.onovorizontino.com.br/elenco' },
+  alternates: { canonical: 'https://www.onovorizontino.com.br/elenco' },  ...compartilhamento({ titulo: `Elenco do ${CLUBE} 2027`, descricao: `Conheça todos os jogadores do elenco do ${CLUBE} para 2027: posição, camisa, contrato, notícias e as notas da torcida.`, url: 'https://www.onovorizontino.com.br/elenco' }),
 };
 const ORDEM: Posicao[] = ['GOL', 'LAT', 'ZAG', 'VOL', 'MEI', 'ATA'];
 

@@ -8,6 +8,9 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: 'Quem é o Tigre? · Desafio diário | Tigre FC',
   description: 'Descubra o jogador do FURIA Novorizontino do dia em até 6 chutes. Novo desafio todo dia à meia-noite.',
+  // O resto do Tigre FC fica fora do Google; o desafio diário entra, porque é conteúdo aberto e buscado.
+  robots: { index: true, follow: true },
+  alternates: { canonical: 'https://www.onovorizontino.com.br/tigre-fc/quem-e' },
   openGraph: {
     title: 'Quem é o Tigre? 🐯 Desafio diário',
     description: 'Será que você acerta o jogador do dia em até 6 chutes?',
