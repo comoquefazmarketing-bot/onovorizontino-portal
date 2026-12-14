@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
 };
 
-const ATUALIZADO_EM = '29 de novembro de 2026';
+const ATUALIZADO_EM = '13 de dezembro de 2026';
 
 export default function PoliticaPrivacidadePage() {
   return (
@@ -155,7 +155,7 @@ export default function PoliticaPrivacidadePage() {
             No Tigre FC, cada torcedor tem um perfil público com apelido (ou primeiro nome e inicial do sobrenome), foto escolhida, cidade (se informada), patente, XP, conquistas e as reações recebidas. E-mail e nome completo nunca aparecem. Seguir, mandar uma reação ou desafiar alguém avisa o outro torcedor. O número de visitas ao perfil é contado do mesmo jeito: sem cookies e sem guardar o IP.
           </p>
           <p className="mt-3">
-            Quem se inscreve no Bom dia, Tigre informa só o e-mail, com consentimento marcado, e pode cancelar pelo link em cada envio. Quem tem conta no Tigre FC pode receber um único convite por e-mail para o Bom dia, Tigre; sem clicar em “Quero receber”, o e-mail não entra na lista. Quem entra na lista de espera do Apoiador informa o plano escolhido e, sem login, o e-mail. Votos em enquetes e notas da torcida contam um por torcedor (pela conta) ou por aparelho, com um código embaralhado, sem guardar o IP. Nenhum desses dados é vendido ou repassado a patrocinadores.
+            Quem se inscreve no Bom dia, Tigre informa só o e-mail, com consentimento marcado, e pode cancelar pelo link em cada envio. Os inscritos recebem até três e-mails por dia, entre 7h e 22h: o resumo da manhã, um aviso quando sai matéria nova no portal e o resumo da noite, que também lembra datas do clube (como reapresentação e jogos). Os e-mails trazem links com marcação de campanha, para sabermos quais conteúdos interessam mais; não usamos esses dados para outro fim. Quem tem conta no Tigre FC pode receber um único convite por e-mail para o Bom dia, Tigre; sem clicar em “Quero receber”, o e-mail não entra na lista. Quem entra na lista de espera do Apoiador informa o plano escolhido e, sem login, o e-mail. Votos em enquetes e notas da torcida contam um por torcedor (pela conta) ou por aparelho, com um código embaralhado, sem guardar o IP. Nenhum desses dados é vendido ou repassado a patrocinadores.
           </p>
         </Secao>
 
@@ -163,14 +163,14 @@ export default function PoliticaPrivacidadePage() {
         <Secao titulo="9. Finalidades e base legal (LGPD)">
           <p>Tratamos seus dados para as seguintes finalidades:</p>
           <p>
-            Operar e proteger o site; medir e melhorar a experiência e o conteúdo; exibir publicidade que sustenta o veículo; responder a contatos; e oferecer o Tigre FC (conta, rankings, notificações e atendimento). As bases legais aplicáveis são a <strong className="text-white">execução do serviço</strong> que você solicitou ao criar a conta do Tigre FC, o <strong className="text-white">consentimento</strong> (para cookies não essenciais, publicidade personalizada e notificações), o <strong className="text-white">legítimo interesse</strong> (para segurança, prevenção a fraudes, medição e melhoria do atendimento) e o <strong className="text-white">cumprimento de obrigação legal</strong>, quando aplicável.
+            Operar e proteger o site; medir e melhorar a experiência e o conteúdo; exibir publicidade que sustenta o veículo; responder a contatos; oferecer o Tigre FC (conta, rankings, notificações e atendimento); enviar o Bom dia, Tigre por e-mail a quem se inscreveu; e processar o apoio mensal ao portal. As bases legais aplicáveis são a <strong className="text-white">execução do serviço</strong> que você solicitou ao criar a conta do Tigre FC, o <strong className="text-white">consentimento</strong> (para cookies não essenciais, publicidade personalizada, notificações e e-mails do Bom dia, Tigre, que podem ser cancelados a qualquer momento), o <strong className="text-white">legítimo interesse</strong> (para segurança, prevenção a fraudes, medição e melhoria do atendimento) e o <strong className="text-white">cumprimento de obrigação legal</strong>, quando aplicável.
           </p>
         </Secao>
 
         {/* 7 */}
         <Secao titulo="10. Compartilhamento de dados">
           <p>
-            Não vendemos seus dados pessoais. Compartilhamos dados apenas com fornecedores que viabilizam o funcionamento do portal e do jogo, sempre limitados às finalidades desta Política: <strong className="text-white">Vercel</strong> (hospedagem), <strong className="text-white">Neon</strong> (banco de dados), <strong className="text-white">Upstash</strong> (cache e rankings), <strong className="text-white">Supabase</strong> (conteúdo do portal) e <strong className="text-white">Google</strong> (login, AdSense, Analytics e o serviço de IA Gemini). Esses fornecedores tratam os dados conforme seus próprios termos e políticas de privacidade.
+            Não vendemos seus dados pessoais. Compartilhamos dados apenas com fornecedores que viabilizam o funcionamento do portal e do jogo, sempre limitados às finalidades desta Política: <strong className="text-white">Vercel</strong> (hospedagem), <strong className="text-white">Neon</strong> (banco de dados), <strong className="text-white">Upstash</strong> (cache e rankings), <strong className="text-white">Supabase</strong> (conteúdo do portal), <strong className="text-white">Resend</strong> (envio dos e-mails do Bom dia, Tigre), <strong className="text-white">Mercado Pago</strong> (pagamento do apoio mensal: os dados de pagamento ficam com o Mercado Pago e não passam pelo portal) e <strong className="text-white">Google</strong> (login, AdSense, Analytics e o serviço de IA Gemini). Esses fornecedores tratam os dados conforme seus próprios termos e políticas de privacidade.
           </p>
           <p>
             Alguns desses fornecedores mantêm servidores fora do Brasil. Nesses casos, a transferência internacional ocorre para viabilizar o serviço que você utiliza, com fornecedores que adotam padrões de segurança reconhecidos, nos termos do art. 33 da LGPD.
