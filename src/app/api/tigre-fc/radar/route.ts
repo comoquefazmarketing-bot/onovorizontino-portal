@@ -2,7 +2,7 @@
 // GET ?filtro=novos|furos|publicadas|todos · POST { acao: 'varrer' | 'todos-vistos' | 'visto' | 'descartar' | 'reabrir' | 'rascunho', id }
 import { NextRequest, NextResponse } from 'next/server';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
-import { listarRadar, marcarRadar, marcarTodosVistos, rascunhoRadar, resumoRadar, varrerRadar } from '@/lib/tigre-fc/radar';
+import { limparRadar, listarRadar, marcarRadar, marcarTodosVistos, rascunhoRadar, resumoRadar, varrerRadar } from '@/lib/tigre-fc/radar';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
   if (!s || !ehAdmin(s.email)) return negado();
   const c = (await req.json().catch(() => ({}))) as { acao?: string; id?: string };
   try {
-    if (c.acao === 'varrer') { const r = await varrerRadar(); return NextResponse.json({ ok: true, lidos: r.lidos, novos: r.novos.length, falhas: r.falhas }); }
+    if (c.acao === 'varrer') { await limparRadar(); const r = await varrerRadar(); return NextResponse.json({ ok: true, lidos: r.lidos, novos: r.novos.length, falhas: r.falhas }); }
     if (c.acao === 'todos-vistos') return NextResponse.json({ ok: true, n: await marcarTodosVistos() });
     if (!idOk(c.id)) return NextResponse.json({ ok: false }, { status: 400 });
     if (c.acao === 'visto') { await marcarRadar(c.id!, 'visto'); return NextResponse.json({ ok: true }); }

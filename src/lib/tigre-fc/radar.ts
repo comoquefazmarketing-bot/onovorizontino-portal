@@ -14,11 +14,13 @@ export type CategoriaRadar = typeof CATEGORIAS_RADAR[number];
 
 const GN = (q: string) => `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
 export const FONTES_RADAR = [
+  // Busca pelo nome novo do clube. "Novorizontino" sozinho trazia notícia do Grêmio de Porto Alegre que só cita o clube de passagem.
   { nome: 'Google Notícias', url: GN('"FURIA Novorizontino" when:7d') },
-  { nome: 'Google Notícias', url: GN('Novorizontino when:2d') },
-  { nome: 'Google Notícias', url: GN('Novorizontino (contratação OR reforço OR acerta OR negocia OR interesse OR renova OR saída) when:7d') },
-  { nome: 'Google Notícias', url: GN('Novorizontino (camisa OR uniforme OR manto OR fornecedora) when:3d') },
-  { nome: 'Google Notícias', url: GN('Novorizontino (sub-20 OR sub-17 OR sub-15 OR sub-13 OR "categorias de base" OR Copinha) when:7d') },
+  { nome: 'Google Notícias', url: GN('"FURIA Novorizontino" (contratação OR reforço OR acerta OR negocia OR interesse OR renova OR saída) when:7d') },
+  { nome: 'Google Notícias', url: GN('"FURIA Novorizontino" (camisa OR uniforme OR manto OR fornecedora OR patrocínio) when:7d') },
+  { nome: 'Google Notícias', url: GN('"FURIA Novorizontino" (sub-20 OR sub-17 OR "categorias de base" OR Copinha) when:7d') },
+  // Rede de segurança para quem ainda escreve só "Novorizontino", sem matérias do Grêmio gaúcho
+  { nome: 'Google Notícias', url: GN('intitle:Novorizontino -"Grêmio Porto Alegre" -"Brasil de Pelotas" when:2d') },
   { nome: 'Site do clube', url: 'https://www.gremionovorizontino.com.br/feed/', oficial: true },
 ];
 
@@ -54,6 +56,8 @@ const VAZIAS = new Set(['furia', 'gremio', 'novorizontino', 'tigre', 'o', 'a', '
 const chaveDe = (titulo: string) => createHash('sha1').update(norm(titulo).split(' ').filter((w) => !VAZIAS.has(w)).join(' ').slice(0, 80)).digest('hex').slice(0, 20);
 
 const SOBRE_O_CLUBE = /novorizontino|tigre do vale|jorjao|enderson moreira|furia nov/;
+/** A manchete precisa citar o clube: notícia de outro time que só cita o Novorizontino no texto fica de fora. */
+export const TITULO_DO_CLUBE = (titulo: string) => SOBRE_O_CLUBE.test(norm(titulo));
 const FURO = /\b(acerta|acertou|negocia|negociacao|interesse|sondad|proposta|perto de|proximo de|alvo|deve deixar|pode deixar|encaminha|em conversas|estaria|bastidores)\b/;
 const OFICIAL = /\b(anuncia|anunciou|oficializa|oficial|confirma|confirmou|apresenta|renova|renovou|assina)\b/;
 const MERCADO = /\b(contrat|reforco|renov|saida|emprest|transfer|rescis|acerta|negocia|proposta|interesse)\w*/;
@@ -74,6 +78,7 @@ export function classificarSemIa(i: ItemFeed): { relevante: boolean; categoria: 
 const SISTEMA = `Você é o Radar da Redação do Portal O Novorizontino, um portal independente da torcida do FURIA Novorizontino (antigo Grêmio Novorizontino, clube de Novo Horizonte/SP, na Série A de 2027 e no Paulistão).
 Recebe manchetes de notícias e classifica cada uma. Use só o que está na manchete e na fonte; não invente fatos.
 - relevante: true só se a notícia é sobre o clube, seus jogadores, comissão, diretoria, torcida ou um jogo dele.
+- Atenção: Grêmio (Porto Alegre/RS) é outro clube. Notícia do Grêmio gaúcho, ou de outro time que só cita o Novorizontino de passagem (ex.: jogador que esteve emprestado aqui), é relevante: false.
 - categoria: "base" (qualquer notícia das categorias de base: sub-20, sub-17, sub-15, sub-13, Copinha, peneiras), "oficial" (anúncio do clube ou confirmado), "mercado" (contratação, renovação, saída já noticiada), "jogo" (partida, escalação, resultado, tabela do time profissional), "bastidores" (diretoria, finanças, parceria FURIA, estádio), "boato" (especulação ainda não confirmada), "outro".
 - furo: true se parece informação nova e ainda não oficial (negociação, interesse, acerto encaminhado, bastidor exclusivo). Notícia do site do clube nunca é furo.
 - prioridade de 1 a 5: 5 = muito importante para a torcida agora (saída/chegada de titular, técnico, furo forte); 1 = irrelevante.
@@ -135,7 +140,7 @@ export async function varrerRadar(): Promise<{ lidos: number; novos: NovoRadar[]
     const base = classificarSemIa(i);
     const c = porIa?.get(n + 1);
     const categoria = (BASE.test(norm(i.titulo)) ? 'base' : c && (CATEGORIAS_RADAR as readonly string[]).includes(c.categoria) ? c.categoria : base.categoria) as CategoriaRadar;
-    const relevante = c ? Boolean(c.relevante) : base.relevante;
+    const relevante = (i.oficial || TITULO_DO_CLUBE(i.titulo)) && (c ? Boolean(c.relevante) : base.relevante);
     const furo = !i.oficial && (c ? Boolean(c.furo) : base.furo);
     const urgente = relevante && ASSUNTO_URGENTE.test(norm(i.titulo));
     const daBase = relevante && (categoria === 'base' || BASE.test(norm(i.titulo)));
@@ -219,7 +224,13 @@ export async function rascunhoRadar(id: string) {
 }
 
 // Faxina: apuração vencida (mais de 30 dias) sai do banco; até lá o registro evita que a mesma manchete volte
-export const limparRadar = () => sql(`DELETE FROM tfc_radar WHERE encontrado_em < now() - interval '30 days'`);
+export async function limparRadar() {
+  await sql(`DELETE FROM tfc_radar WHERE encontrado_em < now() - interval '30 days'`);
+  // Tira da caixa o que não cita o clube na manchete (ex.: notícias do Grêmio gaúcho que entraram antes do ajuste)
+  await sql(`UPDATE tfc_radar SET relevante = false
+    WHERE relevante AND NOT oficial AND publicado_slug IS NULL
+      AND translate(lower(titulo), 'áàâãéêíóôõúç', 'aaaaeeiooouc') !~ '(novorizontino|tigre do vale|jorjao|enderson moreira|furia nov)'`);
+}
 
 /** Contagem para o cabeçalho do Radar (só o que está na validade). */
 export async function resumoRadar() {
