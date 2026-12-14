@@ -1720,7 +1720,51 @@ const RAIO_X_MERCADO = `<p>A dois dias da reapresentação do elenco, marcada pa
 <p>No Tigre FC, o jogo gratuito do Portal, o <a href="/tigre-fc/vem-ou-nao-vem">Vem ou Não Vem?</a> deixa você cravar quem chega de verdade. David Braga, Vinícius, Marcelo Hermes e Hereda já estão lá. Cada palpite vale XP, e quem acerta ganha bônus quando o negócio é confirmado ou cai.</p>
 `;
 
+const FERIAS_ELENCO = `<p>A folga do elenco campeão da Série B está acabando. Na quarta-feira (16), os jogadores se reapresentam em Novo Horizonte para começar a pré-temporada da estreia do FURIA Novorizontino na elite, e as redes sociais mostram que o descanso foi longe de casa. Castelo da Disney, parque da Universal e uma volta para casa com direito a 15 horas de voo: o Portal O Novorizontino reuniu o que os próprios atletas publicaram nas férias.</p>
+
+<h2>Orlando virou destino do grupo campeão</h2>
+
+<p>O goleiro <strong>Jordi</strong> foi um dos primeiros a aparecer em frente ao castelo do Magic Kingdom, já decorado para o Natal. No dia 2 de dezembro, publicou uma sequência de fotos com a família no parque para celebrar o aniversário da esposa, numa homenagem em que escreveu que os dois comemoraram juntos os 30 anos dela.</p>
+
+<p>No dia seguinte, foi a vez do zagueiro <strong>Patrick</strong>. Em publicação conjunta com a companheira, no mesmo cenário, a legenda resumiu o clima: <em>"Vivendo um sonho"</em>. Nos comentários, a torcida aproveitou para lembrar a temporada do defensor, um dos pilares da campanha do título.</p>
+
+<p>Quem também passou por Orlando foi <strong>Renato Palm</strong>, agora em ritmo de aposentado. O zagueiro, que <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">encerrou a carreira</a> aos 35 anos com o título da Série B, publicou fotos com a família no Universal Studios. São as primeiras férias de quem não vai precisar voltar para a pré-temporada.</p>
+
+<h2>Juninho: volta ao mundo e 15 horas de voo</h2>
+
+<p>O volante <strong>Juninho</strong>, autor do gol do título, escolheu um roteiro mais distante. Pelo que o próprio jogador mostrou nas redes durante a folga, a viagem passou por Tailândia e Dubai. Neste domingo (13), ele registrou a volta: primeiro num aeroporto, avisando que já eram 12 horas de viagem, depois a bordo de um voo com conexão no Catar e destino a São Paulo, com o painel marcando 14h39 de trajeto. A legenda foi bem-humorada: <em>"Só mais 15 horinha"</em>.</p>
+
+<p>O timing é perfeito. Se o roteiro não mudar, Juninho desembarca no Brasil com folga para estar em Novo Horizonte na quarta.</p>
+
+<h2>Acabou a folga: o que vem agora</h2>
+
+<p>A reapresentação no dia 16 abre uma preparação curta. São menos de quatro semanas até a estreia no Paulistão, contra o Corinthians, em 10 de janeiro, fora de casa. Além dos jogadores que voltam das férias, o grupo deve receber os primeiros reforços para a Série A. Quem chega, quem negocia e quem saiu está no <a href="/noticias/raio-x-mercado-furia-novorizontino-2027-reforcos-especulacoes-saidas">raio-x do mercado</a>, e a sequência de jogos está na <a href="/tabela">tabela do Tigre no Paulistão 2027</a>.</p>
+
+<p>Viu algum jogador do Tigre curtindo as férias por aí? Manda para o Portal O Novorizontino.</p>`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-ferias-elenco-2027',
+    titulo: 'Castelo, parque e 15 horas de voo: como o elenco do Tigre curtiu as férias antes da reapresentação',
+    slug: 'ferias-elenco-furia-novorizontino-disney-orlando-juninho-reapresentacao',
+    categoria: 'Clube',
+    resumo_ia: 'Jordi e Patrick no Magic Kingdom, Renato Palm na Universal e Juninho voltando de uma viagem pela Ásia e pelo Oriente Médio. O que os jogadores publicaram na folga antes da reapresentação de quarta (16).',
+    titulo_seo: 'Férias do elenco do Novorizontino: Disney, Orlando e Juninho',
+    descricao_seo: 'Jordi, Patrick e Renato Palm em Orlando, Juninho de volta após 15 horas de voo: como o elenco do FURIA Novorizontino curtiu as férias antes da reapresentação de 16 de dezembro.',
+    palavras_chave: ['férias Novorizontino', 'jogadores Novorizontino Disney', 'Jordi Novorizontino', 'Patrick Novorizontino', 'Juninho Novorizontino', 'reapresentação Novorizontino 2027', 'FURIA Novorizontino pré-temporada'],
+    faq: [
+      { pergunta: 'Quando o elenco do Novorizontino se reapresenta?', resposta: 'A reapresentação está marcada para quarta-feira, 16 de dezembro, em Novo Horizonte, para o início da pré-temporada de 2027.' },
+      { pergunta: 'Quando é a estreia do FURIA Novorizontino em 2027?', resposta: 'Contra o Corinthians, fora de casa, em 10 de janeiro, pela primeira rodada do Paulistão.' },
+    ],
+    conteudo: FERIAS_ELENCO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/ferias-elenco-furia-novorizontino-disney-orlando-juninho-reapresentacao.webp',
+    capa_mobile: '/img/materias/ferias-elenco-furia-novorizontino-disney-orlando-juninho-reapresentacao-mobile.webp',
+    credito_capa: 'Fotos: Reprodução/Instagram · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-14T08:00:00-03:00',
+    fonte_nome: 'Instagram dos jogadores e NSC Total',
+    fonte_url: 'https://www.nsctotal.com.br/esportes/novorizontino-anuncia-primeiro-reforco-para-a-disputa-da-serie-a-de-2027',
+  },
   {
     id: 'estatica-raio-x-mercado-2027',
     titulo: 'Raio-X do mercado: quem fica, quem chega, quem negocia e quem sai do FURIA Novorizontino para a Série A',
