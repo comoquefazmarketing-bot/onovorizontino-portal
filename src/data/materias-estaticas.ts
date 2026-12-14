@@ -421,6 +421,11 @@ const MERCADO_CARLAO_CARECA = `
 
 <p>O mercado da bola chegou ao Tigre. <strong>Carlão e Nicolas Careca</strong>, dois atacantes do elenco campeão da Série B, estão encaminhados com o <strong>Ceará</strong> para 2027, segundo a imprensa de Fortaleza. Os dois terminaram o vínculo com o Novorizontino em novembro e chegariam sem custo de transferência. Até a publicação desta matéria, nenhum dos clubes tinha confirmado oficialmente os acertos.</p>
 
+<figure class="m-foto">
+  <img src="/img/materias/carlao-nicolas-careca-foto.webp" alt="Carlão e Nicolas Careca lado a lado, com a camisa listrada do Novorizontino" loading="lazy">
+  <figcaption>Carlão (à esquerda) e Nicolas Careca em fotos oficiais do elenco de 2026 · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
 <div class="m-stats">
   <div><b>2</b><span>atacantes do elenco campeão a caminho do Ceará</span></div>
   <div><b>34</b><span>anos de Carlão, o camisa 9</span></div>
@@ -509,6 +514,11 @@ const MARLON_DESPEDIDA = `
 
 <p>Fim de ciclo para um dos jogadores mais identificados com o Tigre. <strong>Marlon Prezotti</strong> se despediu do FURIA Novorizontino depois de quatro temporadas, segundo a Esperança FM, de Novo Horizonte. O contrato do meio-campista, de 36 anos, terminou em novembro, e ele não segue para 2027.</p>
 
+<figure class="m-foto">
+  <img src="/img/materias/marlon-despedida-foto.webp" alt="Marlon com a camisa listrada do Novorizontino em duas poses, de mãos na cintura e comemorando com os punhos cerrados" loading="lazy">
+  <figcaption>Marlon em fotos oficiais do elenco de 2026 · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
 <div class="m-stats">
   <div><b>4</b><span>temporadas com a camisa do Tigre</span></div>
   <div><b>137</b><span>jogos pelo Novorizontino, segundo o oGol</span></div>
@@ -542,6 +552,11 @@ const ROMULO_FUTURO = `
 <p class="m-credito">Fontes: ESPN, Terra, Netflu, 365Scores, The Football, Bolavip, Tribuna de Jundiaí e Portal do Palestra · Arte: Portal O Novorizontino</p>
 
 <p>O camisa 10 do acesso pode não estar no Tigre na Série A. <strong>Rômulo</strong>, autor de 18 gols e 13 assistências em 2026, tem o empréstimo ao Novorizontino terminando no fim de dezembro. O <strong>Palmeiras</strong>, dono da maior parte dos direitos, não conta com ele para 2027 e quer vendê-lo. Enquanto isso, o <strong>Fluminense</strong> já fez sondagens, e o Tigre quer mantê-lo, mas esbarra no preço.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/romulo-futuro-foto.webp" alt="Rômulo com a camisa listrada do Novorizontino em duas poses, de mãos na cintura e fazendo um coração com as mãos" loading="lazy">
+  <figcaption>Rômulo em fotos oficiais do elenco de 2026 · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
 
 <div class="m-stats">
   <div><b>18</b><span>gols em 49 jogos pelo Tigre em 2026</span></div>
@@ -594,6 +609,11 @@ const VERDADE_OU_BOATO = `
 <p class="m-credito">Checagem: Portal O Novorizontino · Fontes: comunicado oficial do clube, ESPN, Terra, ge, Sport Insider, Brazil Journal, Esportes O POVO e Diário do Nordeste</p>
 
 <p>Desde que o Grêmio Novorizontino anunciou a parceria com a FURIA e a mudança de nome para <strong>FURIA Novorizontino</strong> em 2027, as redes se encheram de teorias: Neymar dono do clube, jogos no Pacaembu, a FURIA comprando a SAF, reforços já fechados. O portal checou as 10 teorias mais repetidas sobre o futuro do Tigre e mostra, com fonte, o que é <strong>verdade</strong>, o que é <strong>boato</strong> e o que ainda está <strong>em aberto</strong>.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/coletiva-furia-dirigentes-foto.webp" alt="Sete homens posam lado a lado diante de um painel do FURIA Novorizontino" loading="lazy">
+  <figcaption>Encontro na coletiva de 30 de novembro, que oficializou a parceria com a FURIA · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
 
 <div class="m-stats">
   <div><b>5</b><span>teorias falsas ou descartadas</span></div>
@@ -729,6 +749,11 @@ const SAIDAS_10 = `
 
 <p>A reformulação do elenco campeão da Série B começou de vez. A diretoria do <strong>FURIA Novorizontino</strong> confirmou a saída de <strong>10 jogadores</strong> para 2027, segundo a revista <a href="https://placar.com.br/mercado-da-bola/campeao-da-serie-b-novorizontino-confirma-saida-de-dez-jogadores/" target="_blank" rel="noopener">Placar</a>, publicada neste sábado (5). A lista tem seis atacantes, entre eles Hélio Borges, que tinha contrato até 2027, e Carlão e Nicolas Careca, já encaminhados com o Ceará.</p>
 
+<figure class="m-foto">
+  <img src="/img/materias/novorizontino-10-saidas-foto.webp" alt="Grade com fotos de Nicolas Careca, Hélio Borges, Carlinhos, Diego Mathias, Maykon Jesus, Carlão, Vinícius Paiva, Titi Ortiz e Jhilmar Lora com a camisa do Novorizontino" loading="lazy">
+  <figcaption>Nove das dez saídas confirmadas, em fotos oficiais do elenco de 2026 · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
 <div class="m-stats">
   <div><b>10</b><span>saídas confirmadas pela diretoria</span></div>
   <div><b>6</b><span>atacantes deixam o elenco</span></div>
@@ -780,6 +805,11 @@ const MARCIO_FLORES_REFORCOS = `
 <p class="m-credito">Entrevista exclusiva ao Portal O Novorizontino · Arte: Portal O Novorizontino</p>
 
 <p>O <strong>FURIA Novorizontino</strong> trabalha com <strong>pelo menos dez reforços</strong> para 2027, em todos os setores do campo. A informação foi passada ao Portal O Novorizontino por <strong>Marcio Flores</strong>, assessor executivo do clube, em entrevista exclusiva neste sábado (5). Segundo ele, parte desses jogadores já tem pré-contrato assinado e outra parte ainda está em negociação.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/coletiva-furia-30-11-foto.webp" alt="Dirigentes e convidados posam ao lado do mascote do Tigre no palco da coletiva do FURIA Novorizontino" loading="lazy">
+  <figcaption>A coletiva de 30 de novembro, em que o clube oficializou a parceria com a FURIA · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
 
 <div class="m-stats">
   <div><b>10+</b><span>reforços programados pela diretoria</span></div>
@@ -834,6 +864,11 @@ const OPINIAO_TORCIDA = `
 <p class="m-credito">Opinião · Felipe Makarios, jornalista responsável pelo Portal O Novorizontino</p>
 
 <p>Nesta semana, um grupo de torcedores, comunicadores e criadores de conteúdo foi recebido na sede da FURIA, em São Paulo, para conhecer e debater as ideias do novo uniforme do Novorizontino. Bastou a notícia circular para a torcida se dividir. Teve quem comemorasse, teve quem perguntasse "por que ele e não eu?" e teve quem diminuísse os convidados, chamando de "blogueiro" e "torcedor virtual" quem não está em todos os jogos.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/jorjao-drone-foto.webp" alt="Vista aérea do estádio Jorge Ismael de Biasi, com o gramado e as arquibancadas em preto e amarelo" loading="lazy">
+  <figcaption>O Jorjão, a casa do Tigre, visto de cima · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
 <p>Vou ser sincero: eu não fui convidado, e confesso que queria estar lá. Todo mundo que ama o Tigre queria. Por isso entendo a frustração. O que não dá para aceitar é transformar esse sentimento em régua para medir quem torce mais.</p>
 
 <h2>Torcida é um corpo só</h2>
@@ -965,6 +1000,11 @@ const NATAL_ILUMINADO = `
 
 <p>O Jorjão virou cidade do Papai Noel. A <strong>5ª edição do Natal Iluminado</strong>, realizada na quinta-feira (3), transformou o estádio Dr. Jorge Ismael de Biasi em um "Vilarejo de Noel" e reuniu <strong>mais de 6 mil pessoas</strong> de Novo Horizonte e região, segundo o clube. O evento é organizado pela Usina São José da Estiva, ligada ao Ecossistema Copersucar, em parceria com o FURIA Novorizontino.</p>
 
+<figure class="m-foto">
+  <img src="/img/materias/natal-iluminado-2026-foto.webp" alt="Fogos vermelhos e fumaça sobre uma estrutura dourada com o escudo do Novorizontino" loading="lazy">
+  <figcaption>Fogos sobre o escudo do clube no Natal Iluminado de 2026 · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
 <div class="m-stats">
   <div><b>6 mil+</b><span>pessoas no Jorjão</span></div>
   <div><b>5ª</b><span>edição do Natal Iluminado</span></div>
@@ -1056,6 +1096,11 @@ const MONTEMOR_ENDERSON = `
 <p class="m-credito">Arte: Portal O Novorizontino · Com informações do CNN Esportes S/A</p>
 
 <p>O FURIA Novorizontino sobe para a Série A com um medo conhecido no futebol brasileiro: o "efeito ioiô", de subir num ano e cair no seguinte. Para o executivo de futebol <strong>Edgard Montemor</strong>, a primeira defesa contra isso já foi feita, e não tem nada a ver com contratação: foi segurar <strong>Enderson Moreira</strong>.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/coletiva-furia-30-11-foto.webp" alt="Dirigentes e convidados posam ao lado do mascote do Tigre no palco da coletiva do FURIA Novorizontino" loading="lazy">
+  <figcaption>A coletiva de 30 de novembro, em que o clube anunciou a parceria com a FURIA e a renovação de Enderson Moreira · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
 <p>"A manutenção dele foi um ganho enorme", disse Montemor ao <strong>CNN Esportes S/A</strong> de domingo (6). Sem o técnico, segundo o executivo, o clube teria que começar do zero justamente no momento mais importante da sua história.</p>
 
 <div class="m-stats">
@@ -1110,6 +1155,11 @@ const DANTAS_VENDA = `
 
 <p>Enquanto monta o elenco para a Série A, o FURIA Novorizontino pode receber um reforço que não entra em campo: dinheiro. O <strong>Athletico-PR</strong> encaminhou a compra em definitivo do zagueiro <strong>Dantas</strong>, revelado para o futebol profissional no Tigre e emprestado ao Furacão desde julho. A operação gira em torno de <strong>2,5 milhões de euros</strong>, cerca de R$ 15,5 milhões, segundo a jornalista Monique Vilela, da Rádio TMC. Nenhum dos clubes anunciou o negócio.</p>
 
+<figure class="m-foto">
+  <img src="/img/materias/dantas-venda-foto.webp" alt="Dantas com a camisa listrada do Novorizontino em duas poses, de mãos na cintura" loading="lazy">
+  <figcaption>Dantas em fotos oficiais do elenco de 2026 · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
 <div class="m-stats">
   <div><b>€ 2,5 mi</b><span>valor da compra, segundo a Rádio TMC</span></div>
   <div><b>4 anos</b><span>de contrato no Athletico</span></div>
@@ -1160,6 +1210,11 @@ const BALANCO_2025 = `
 <p class="m-credito">Arte: Portal O Novorizontino · Fonte: demonstrações contábeis auditadas do Grêmio Novorizontino S.A.F. de 2025</p>
 
 <p>O balanço que o FURIA Novorizontino entregou à Federação Paulista mostra um clube que nunca ganhou tanto dinheiro e, ainda assim, continua no vermelho, com os sócios cobrindo a diferença. O portal leu as demonstrações contábeis auditadas de 2025 de ponta a ponta. Um dos dados que chamam atenção está na folha: o Tigre pagou mais em direito de imagem do que em salário.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/jorjao-drone-foto.webp" alt="Vista aérea do estádio Jorge Ismael de Biasi, com o gramado e as arquibancadas em preto e amarelo" loading="lazy">
+  <figcaption>O Jorjão visto de cima · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
 
 <div class="m-stats">
   <div><b>R$ 69,5 mi</b><span>receita bruta em 2025 (+73%)</span></div>
@@ -1297,6 +1352,11 @@ const HABEMUS_MANTO = `
 <p class="m-credito">Fontes: perfis oficiais do FURIA Novorizontino e de André Akkari no Instagram · Máquina do Esporte · TalkEsport</p>
 
 <p>O FURIA Novorizontino apresenta nesta sexta-feira (11), às 18h, a camisa que o Tigre vai usar no Campeonato Paulista de 2027. O aviso veio em publicação do clube nas redes sociais, com a mensagem "Habemus manto" e um vídeo da fachada do Estádio Jorge Ismael de Biasi coberta de fumaça amarela e preta.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/camisas-paulistao-2027-foto.webp" alt="Camisa listrada preta e amarela e camisa branca com mangas amarelas do FURIA Novorizontino, ambas com o patrocínio da Trident" loading="lazy">
+  <figcaption>As camisas 1 e 2 do FURIA Novorizontino para o Paulistão 2027 · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
 
 <p>André Akkari, CEO do Grupo TMG, responsável pela FURIA, repostou o vídeo nos stories com o recado: "Habemus Paulistão Jersey!". E deixou uma pista para depois: segundo ele, há mais novidades guardadas para o Brasileirão.</p>
 
@@ -1531,6 +1591,11 @@ const ONDE_COMPRAR = `<p>A camisa nova do FURIA Novorizontino foi revelada na no
 
 const OPINIAO_LOJA = `<p>A noite desta sexta-feira (11) terminou com a torcida do Tigre feliz. Depois de horas de espera, as camisas de 2027 apareceram, bonitas, cheias de história e com a pantera da FURIA ao lado do nosso escudo. E, logo nos primeiros comentários, veio a pergunta que todo torcedor de fora de Novo Horizonte conhece bem: "e onde eu compro?"</p>
 <p>A pergunta não é nova. É antiga, e diz muito sobre o tamanho que o Novorizontino tinha e o tamanho que ele passa a ter agora.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/camisas-paulistao-2027-foto.webp" alt="Camisa listrada preta e amarela e camisa branca com mangas amarelas do FURIA Novorizontino, ambas com o patrocínio da Trident" loading="lazy">
+  <figcaption>As camisas 1 e 2 do FURIA Novorizontino para o Paulistão 2027 · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
 <h2>Uma loja do tamanho de outro clube</h2>
 <p>Durante anos, comprar a camisa do Tigre foi coisa de quem estava na cidade. A venda sempre se concentrou numa loja física no Centro e numa loja virtual pequena. Funcionava para um clube que disputava a Série B, com torcida concentrada na região.</p>
 <p>Só que o clube cresceu. E a loja não acompanhou. Quem entra hoje no site encontra os modelos de 2026, parte das versões esgotadas, como a baby look e a infantil, e nenhum sinal da camisa nova. Para um time que acabou de ser campeão da Série B e vai estrear na elite, é pouco.</p>
@@ -1576,6 +1641,11 @@ const TRIDENT_MASTER = `<p>Quando a camisa de 2027 do FURIA Novorizontino aparec
 const JORJAO_NAMING = `<p>A pergunta começou a circular entre torcedores depois que a camisa de 2027 apareceu com uma multinacional no peito: será que o Jorjão vai ganhar um nome comercial? Não há, até aqui, nenhuma informação de que o clube ou a FURIA estejam negociando os naming rights do estádio. Mas alguns fatos recentes, colocados lado a lado, ajudam a entender por que o assunto faz sentido.</p>
 <h2>Ponto 1: a Mondelēz acaba de sair de um estádio</h2>
 <p>Desde 2024, a Mondelēz Brasil, dona do chocolate Bis, dá nome ao estádio do São Paulo, o MorumBIS. O contrato foi fechado por três anos, com valor global divulgado de R$ 75 milhões, cerca de R$ 25 milhões por temporada. O acordo termina em dezembro de 2026, e, segundo o UOL, as conversas para renovação foram encerradas sem acordo. A partir de 2027, o estádio deve voltar a se chamar Morumbi.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/jorjao-fachada-natal-foto.webp" alt="Fachada do estádio com o escudo do Grêmio Novorizontino e as letras do nome Jorge Ismael em destaque" loading="lazy">
+  <figcaption>A fachada do Jorjão, com o nome do estádio Jorge Ismael de Biasi, durante o Natal Iluminado de 2026 · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
 <p>No mesmo mês em que se despede do Morumbi, a Mondelēz estreia como patrocinadora master do FURIA Novorizontino, com a Trident no peito da camisa. Uma coisa não leva necessariamente à outra, mas mostra que a empresa segue apostando no futebol como vitrine.</p>
 <h2>Ponto 2: a FURIA agora vende o Tigre</h2>
 <p>Pelo acordo anunciado em 26 de novembro, a FURIA cuida de marca, marketing, patrocínios, comunicação, conteúdo e desenvolvimento comercial do clube. A organização tem uma carteira de patrocinadores grandes nos esports e já mostrou, com a camisa, que consegue trazer marcas de peso em pouco tempo. Naming rights de estádio é uma das propriedades mais valiosas que um clube tem para oferecer, e é natural que entre no radar de quem cuida da área comercial.</p>
@@ -1657,6 +1727,11 @@ const FURIA_MAJOR = `<p>Duas semanas depois de anunciar a parceria com o Novoriz
 const RAIO_X_MERCADO = `<p>A três dias da reapresentação do elenco, marcada para quarta-feira (16), o mercado do FURIA Novorizontino para a primeira Série A da história já tem renovações fechadas, reforços encaminhados, negociações abertas, especulações sem confirmação e uma lista longa de saídas. O Portal O Novorizontino reuniu tudo o que foi publicado até agora e separou o que é fato do que ainda é boato.</p>
 
 <p>Entra aqui só o que tem fonte identificada. O status de cada nome está indicado, e as informações valem até a publicação desta matéria.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/titulo-serie-b-2026-foto.webp" alt="Jogadores do Novorizontino levantam a taça da Série B sob uma chuva de papel picado no Jorjão" loading="lazy">
+  <figcaption>O elenco levanta a taça da Série B no Jorjão, em 15 de novembro · Foto: Juan Rodrigues e Rainier Moura/Novorizontino</figcaption>
+</figure>
 
 <h2>Já resolvido: quem fica</h2>
 
@@ -1771,6 +1846,11 @@ const MOISES_SONDAGEM = `<p>O FURIA Novorizontino é um dos quatro clubes da Sé
 const GUIA_REAPRESENTACAO = `<p>Nesta quarta-feira (16), o elenco do FURIA Novorizontino se reapresenta e começa a pré-temporada da primeira Série A da história do clube. A partir daí, serão 25 dias de preparação até a estreia no Paulistão, em 10 de janeiro, contra o Corinthians, fora de casa. Três dias depois, em 13 de janeiro, o Tigre faz o primeiro jogo em casa, contra o Capivariano.</p>
 
 <p>O Portal O Novorizontino reuniu o que se sabe até agora sobre quem volta, quem pode chegar e o que observar no primeiro dia. O clube ainda não divulgou o horário nem a programação da reapresentação até a publicação deste guia.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/titulo-serie-b-2026-foto.webp" alt="Jogadores do Novorizontino levantam a taça da Série B sob uma chuva de papel picado no Jorjão" loading="lazy">
+  <figcaption>O elenco levanta a taça da Série B no Jorjão, em 15 de novembro · Foto: Juan Rodrigues e Rainier Moura/Novorizontino</figcaption>
+</figure>
 
 <h2>Quem já tem contrato para 2027</h2>
 
@@ -2076,7 +2156,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/jorjao-naming-rights.webp',
     capa_mobile: '/img/materias/jorjao-naming-rights-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-12T01:40:00-03:00',
     fonte_nome: 'Meio & Mensagem',
     fonte_url: 'https://www.meioemensagem.com.br/marketing/morumbis-como-fica-o-contrato-da-mondelez-com-o-sao-paulo',
@@ -2117,7 +2197,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Felipe Makarios',
     imagem_capa: '/img/materias/opiniao-loja-serie-a.webp',
     capa_mobile: '/img/materias/opiniao-loja-serie-a-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-11T23:55:00-03:00',
   },
   {
@@ -2273,7 +2353,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/habemus-manto.webp',
     capa_mobile: '/img/materias/habemus-manto-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-11T16:37:00-03:00',
     fonte_nome: 'Máquina do Esporte (FURIA e adidas)',
     fonte_url: 'https://maquinadoesporte.com.br/?p=193229',
@@ -2352,7 +2432,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/dantas-venda.webp',
     capa_mobile: '/img/materias/dantas-venda-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-09T17:00:00-03:00',
   },
   {
@@ -2368,7 +2448,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/montemor-enderson.webp',
     capa_mobile: '/img/materias/montemor-enderson-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-09T08:00:00-03:00',
   },
   {
@@ -2404,7 +2484,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/natal-iluminado-2026.webp',
     capa_mobile: '/img/materias/natal-iluminado-2026-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-08T19:55:00-03:00',
   },
   {
@@ -2460,7 +2540,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Felipe Makarios',
     imagem_capa: '/img/materias/opiniao-torcida-furia.webp',
     capa_mobile: '/img/materias/opiniao-torcida-furia-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Juan Rodrigues e Rainier Moura/Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-06T20:30:00-03:00',
   },
   {
@@ -2481,7 +2561,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/novorizontino-dez-reforcos.webp',
     capa_mobile: '/img/materias/novorizontino-dez-reforcos-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-05T21:55:00-03:00',
   },
   {
@@ -2502,7 +2582,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/novorizontino-10-saidas.webp',
     capa_mobile: '/img/materias/novorizontino-10-saidas-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-05T20:45:00-03:00',
     fonte_nome: 'Placar',
     fonte_url: 'https://placar.com.br/mercado-da-bola/campeao-da-serie-b-novorizontino-confirma-saida-de-dez-jogadores/',
@@ -2575,7 +2655,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/verdade-ou-boato-10-teorias.webp',
     capa_mobile: '/img/materias/verdade-ou-boato-10-teorias-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-02T21:45:00-03:00',
     fonte_nome: 'Comunicado oficial do FURIA Novorizontino',
     fonte_url: 'https://www.gremionovorizontino.com.br/2026/11/30/furia-novorizontino-oficializa-parceria-apresenta-projeto-para-2027-anuncia-renovacao-com-o-tecnico-enderson-moreira/',
@@ -2590,7 +2670,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/romulo-futuro.webp',
     capa_mobile: '/img/materias/romulo-futuro-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-01T21:30:00-03:00',
     fonte_nome: 'The Football',
     fonte_url: 'https://thefootball.com.br/protagonista-no-acesso-do-novorizontino-romulo-se-valoriza-e-palmeiras-estipula-preco-para-venda-em-definitivo/',
@@ -2605,7 +2685,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/marlon-despedida.webp',
     capa_mobile: '/img/materias/marlon-despedida-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-01T19:30:00-03:00',
     fonte_nome: 'Esperança FM',
     fonte_url: 'https://www.instagram.com/esperancafm/',
@@ -2635,7 +2715,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/mercado-carlao-nicolas-careca-ceara.webp',
     capa_mobile: '/img/materias/mercado-carlao-nicolas-careca-ceara-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-01T14:15:00-03:00',
     fonte_nome: 'Esportes O POVO',
     fonte_url: 'https://mais.opovo.com.br/jornal/esportes/2026/12/01/ceara-encaminha-mais-tres-contratacoes-para-temporada-de-2027.html',
