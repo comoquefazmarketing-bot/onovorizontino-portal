@@ -117,6 +117,29 @@ function ArteMateria({ ref, formato, titulo, categoria, capa, vertical, credito 
   // Capa vertical: a arte ocupa só o topo; o título sobe para logo abaixo dela e o espaço de baixo fica para o adesivo de link
   const topoTitulo = story && vertical ? 690 : fotoH - (story ? 170 : 130);
   const tam = titulo.length > 95 ? (story ? 66 : 58) : titulo.length > 65 ? (story ? 78 : 66) : (story ? 92 : 78);
+  // Story com capa vertical: a capa já traz a manchete, então entra inteira (sem título por cima, que encavalava)
+  // e o rodapé com logo e endereço fica abaixo dela, deixando espaço livre para o adesivo de link.
+  if (story && vertical) {
+    const capaW = 864, capaH = 1440, capaX = (w - capaW) / 2, capaY = 56;
+    return (
+      <div ref={ref} style={{ width: w, height: h, position: 'relative', overflow: 'hidden', background: '#050505', color: '#fff', fontFamily: 'Inter, "Helvetica Neue", Arial, sans-serif' }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 12, background: '#F5C400' }} />
+        <div style={{ position: 'absolute', left: capaX - 6, top: capaY - 6, width: capaW + 12, height: capaH + 12, borderRadius: 30, background: 'linear-gradient(160deg, #F5C400, rgba(245,196,0,.15) 45%, #F5C400)', boxShadow: '0 30px 80px rgba(0,0,0,.7)' }} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={capa} alt="" style={{ position: 'absolute', left: capaX, top: capaY, width: capaW, height: capaH, objectFit: 'cover', objectPosition: 'center top', borderRadius: 24 }} />
+        <span style={{ position: 'absolute', left: capaX + 28, top: capaY + capaH - 34, background: '#F5C400', color: '#000', fontWeight: 900, fontStyle: 'italic', fontSize: 30, letterSpacing: 4, padding: '10px 22px', textTransform: 'uppercase' }}>{categoria}</span>
+        <div style={{ position: 'absolute', left: 72, right: 72, top: capaY + capaH + 70, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/logo-o-novorizontino-transparente.png" alt="" style={{ height: 130, width: 'auto' }} />
+          <div style={{ textAlign: 'right' }}>
+            <div style={{ fontWeight: 900, fontSize: 28, letterSpacing: 3, color: '#d4d4d8', textTransform: 'uppercase' }}>Leia a matéria completa</div>
+            <div style={{ marginTop: 8, fontWeight: 900, fontSize: 40, color: '#F5C400' }}>onovorizontino.com.br</div>
+          </div>
+        </div>
+        {credito && <div style={{ position: 'absolute', left: 0, right: 0, bottom: 150, textAlign: 'center', fontSize: 20, fontWeight: 700, color: '#a1a1aa' }}>{credito}</div>}
+      </div>
+    );
+  }
   return (
     <div ref={ref} style={{ width: w, height: h, position: 'relative', overflow: 'hidden', background: '#050505', color: '#fff', fontFamily: 'Inter, "Helvetica Neue", Arial, sans-serif' }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
