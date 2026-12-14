@@ -21,6 +21,18 @@ export default function Footer() {
             <Link href="/expediente-portal-o-novorizontino" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
               Expediente
             </Link>
+            <Link href="/politica-editorial" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+              Política editorial
+            </Link>
+            <Link href="/correcoes" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+              Correções
+            </Link>
+            <Link href="/assunto" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+              Assuntos
+            </Link>
+            <Link href="/busca" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+              Buscar
+            </Link>
             <Link href="/politica-de-privacidade" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
               Privacidade
             </Link>
@@ -49,7 +61,7 @@ export default function Footer() {
         </div>
 
         <div className="md:text-right">
-          <p className="text-yellow-500 font-black italic text-lg uppercase leading-none">Felipe Makarios</p>
+          <Link href="/autor/felipe-makarios" className="text-yellow-500 font-black italic text-lg uppercase leading-none hover:text-white">Felipe Makarios</Link>
           <p className="text-zinc-500 text-[9px] font-bold uppercase tracking-widest mt-1">Jornalista responsável · Founder</p>
           <p className="text-zinc-500 text-[9px] font-bold uppercase tracking-widest mt-1">Registro Profissional MTE {JR.registro}</p>
           <p className="text-zinc-600 text-[8px] mt-4 uppercase tracking-tighter">© {new Date().getFullYear()} Portal O Novorizontino</p>

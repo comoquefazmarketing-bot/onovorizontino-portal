@@ -16,6 +16,7 @@ import LeituraContinua from '@/components/portal/LeituraContinua';
 import { LINHA_JORNALISTA } from '@/data/expediente';
 import { htmlSeguro, jsonLdSeguro } from '@/lib/html-seguro';
 import { linkarElenco } from '@/lib/links-elenco';
+import { assuntosDaMateria } from '@/data/assuntos';
 
 const SITE_NAME = 'Portal O Novorizontino';
 const ORG_ID    = 'https://www.onovorizontino.com.br/#organization';
@@ -193,9 +194,11 @@ export default async function NoticiaSlugPage({ params }: Props) {
     // Jornalista responsável pelo portal (registro MTE no expediente): reforça a confiança (E-E-A-T) no Google.
     editor: {
       '@type': 'Person',
+      '@id': `${SITE_URL}/autor/felipe-makarios#pessoa`,
       name: 'Felipe Makarios',
       jobTitle: 'Jornalista responsável',
-      url: `${SITE_URL}/expediente-portal-o-novorizontino`,
+      image: `${SITE_URL}/img/autor/felipe-makarios.webp`,
+      url: `${SITE_URL}/autor/felipe-makarios`,
     },
     publisher: {
       '@type': 'NewsMediaOrganization',
@@ -314,6 +317,8 @@ export default async function NoticiaSlugPage({ params }: Props) {
             <span className="text-zinc-300">{dataFormatada}</span>
             <span className="text-zinc-600">·</span>
             <span className="text-zinc-400">Por {BYLINE}</span>
+            <span className="text-zinc-600">·</span>
+            <Link href="/autor/felipe-makarios" className="text-zinc-400 hover:text-[#F5C400]">Edição: Felipe Makarios</Link>
           </div>
         </div>
       </header>
@@ -392,6 +397,17 @@ export default async function NoticiaSlugPage({ params }: Props) {
           </Link>
         </div>
       </div>
+
+      {/* Assuntos da matéria (páginas de tema) */}
+      {(() => {
+        const ass = assuntosDaMateria({ titulo: post.titulo, resumo_ia: post.resumo_ia, categoria: post.categoria, palavras_chave: seo.palavras_chave });
+        return ass.length ? (
+          <nav aria-label="Assuntos" className="mx-auto flex max-w-3xl flex-wrap gap-2 px-4 pb-6">
+            <span className="w-full text-[10px] font-black uppercase tracking-[0.3em] text-zinc-500">Assuntos</span>
+            {ass.map((a) => <Link key={a.slug} href={`/assunto/${a.slug}`} className="rounded-full border border-white/15 px-4 py-2 text-[11px] font-black uppercase tracking-widest text-zinc-300 hover:border-[#F5C400] hover:text-[#F5C400]">{a.nome}</Link>)}
+          </nav>
+        ) : null;
+      })()}
 
       {/* Comentários */}
       <div id="comentarios" />

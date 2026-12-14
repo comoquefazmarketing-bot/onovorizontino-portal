@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { materiasPublicadas } from '@/data/materias-estaticas';
 import { ELENCO_2027, TABELA_PAULISTAO_2027 } from '@/data/tigre-fc-2027';
+import { ASSUNTOS } from '@/data/assuntos';
 
 const BASE = 'https://www.onovorizontino.com.br';
 const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -36,6 +37,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: BASE,                                   lastModified: new Date(), changeFrequency: 'hourly',  priority: 1.0 },
     { url: `${BASE}/noticias`,                     lastModified: new Date(), changeFrequency: 'hourly',  priority: 0.9 },
     { url: `${BASE}/tigre-fc`,                     lastModified: new Date(), changeFrequency: 'daily',   priority: 0.85 },
+    { url: `${BASE}/assunto`,                      lastModified: new Date(), changeFrequency: 'daily',   priority: 0.6 },
+    ...ASSUNTOS.map((a) => ({ url: `${BASE}/assunto/${a.slug}`, lastModified: new Date(), changeFrequency: 'daily' as const, priority: 0.6 })),
+    { url: `${BASE}/autor/felipe-makarios`,        lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.5 },
+    { url: `${BASE}/politica-editorial`,           lastModified: new Date(), changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${BASE}/correcoes`,                    lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.3 },
     { url: `${BASE}/bom-dia`,                      lastModified: new Date(), changeFrequency: 'daily',   priority: 0.7 },
     { url: `${BASE}/apoie`,                        lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/tigre-fc/ranking`,             lastModified: new Date(), changeFrequency: 'daily',   priority: 0.6 },
