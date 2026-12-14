@@ -5,6 +5,8 @@ import { sql, sqlTransacao, garantirSchema } from '@/lib/db';
 import { materiasPublicadas } from '@/data/materias-estaticas';
 import { MERCADO_2027, MERCADO_ATUALIZADO_EM } from '@/data/mercado-2027';
 import { diaSP } from './tigre-fc/progresso';
+import { SITE, esc, pausa, enviarEmail, cotaRestante, moldura, botao, utm } from './email';
+import { eventoDo } from '@/data/agenda-newsletter';
 
 export const TEMAS_AVISO = {
   bomdia: 'Bom dia, Tigre (resumo às 7h)',
@@ -32,6 +34,12 @@ export function garantirBomDia() {
       { query: `CREATE TABLE IF NOT EXISTS tfc_newsletter (
           email text PRIMARY KEY, criado_em timestamptz NOT NULL DEFAULT now(), ativo boolean NOT NULL DEFAULT true,
           ultimo_envio date, origem text)` },
+      { query: `CREATE TABLE IF NOT EXISTS tfc_news_campanhas (id text PRIMARY KEY, tipo text NOT NULL, dia date NOT NULL,
+          assunto text, criado_em timestamptz NOT NULL DEFAULT now(), concluida boolean NOT NULL DEFAULT false)` },
+      { query: `ALTER TABLE tfc_news_campanhas ADD COLUMN IF NOT EXISTS slugs text NOT NULL DEFAULT ''` },
+      { query: `CREATE TABLE IF NOT EXISTS tfc_news_envios (campanha text NOT NULL, email text NOT NULL,
+          enviado_em timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (campanha, email))` },
+      { query: `CREATE TABLE IF NOT EXISTS tfc_news_materias (slug text PRIMARY KEY, campanha text, enviado_em timestamptz NOT NULL DEFAULT now())` },
       { query: `CREATE TABLE IF NOT EXISTS tfc_newsletter_convites (email text PRIMARY KEY, enviado_em timestamptz NOT NULL DEFAULT now())` },
       { query: `CREATE TABLE IF NOT EXISTS tfc_apoio_interesse (
           id bigserial PRIMARY KEY, usuario_id uuid REFERENCES tfc_usuarios(id) ON DELETE CASCADE, email text,
@@ -105,35 +113,37 @@ export async function sairNewsletter(email: string, token: string) {
   return true;
 }
 
-const SITE = 'https://www.onovorizontino.com.br';
-const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-/** Envia o e-mail do dia (só se houver RESEND_API_KEY e NEWSLETTER_REMETENTE configurados). */
+/** Envia o e-mail da manhã (só se o Resend estiver configurado). Com `teste`, manda só para esse e-mail. */
 export async function enviarNewsletter(teste?: string): Promise<number> {
-  const chave = process.env.RESEND_API_KEY, de = process.env.NEWSLETTER_REMETENTE;
-  if (!chave || !de) return 0;
+  if (!process.env.RESEND_API_KEY || !process.env.NEWSLETTER_REMETENTE) return 0;
   await garantirBomDia();
   const r = await resumoDoDia();
-  // Teste (admin): manda só para o e-mail informado, sem marcar envio na lista.
+  const evento = eventoDo(r.dia, 'manha');
+  const campanha = `bomdia:${r.dia}`;
   const lista = teste ? [{ email: teste }]
     : await sql(`SELECT email FROM tfc_newsletter WHERE ativo AND (ultimo_envio IS NULL OR ultimo_envio < $1::date) LIMIT 500`, [r.dia]);
+  if (!teste && lista.length) {
+    await sql(`INSERT INTO tfc_news_campanhas (id, tipo, dia, assunto) VALUES ($1, 'bomdia', $2::date, $3) ON CONFLICT (id) DO NOTHING`, [campanha, r.dia, evento?.assunto ?? null]);
+    // As matérias do resumo da manhã não voltam num alerta de matéria nova.
+    for (const m of r.destaques) await sql(`INSERT INTO tfc_news_materias (slug, campanha) VALUES ($1, $2) ON CONFLICT (slug) DO NOTHING`, [m.slug, campanha]);
+  }
+  const assunto = evento?.assunto ?? `☀️ Bom dia, Tigre: ${r.destaques[0]?.titulo ?? 'o resumo do dia'}`;
   let enviados = 0;
+  const inicio = Date.now();
   for (const l of lista) {
+    if (!teste && ((await cotaRestante()) <= 0 || Date.now() - inicio > 45_000)) break; // continua na próxima rodada
     const email = l.email!;
-    const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;background:#0b0b0b;color:#eee;padding:24px">
-      <h1 style="color:#F5C400;margin:0">☀️ Bom dia, Tigre!</h1>
+    const conteudo = `<h1 style="color:#fff;margin:0 0 14px">☀️ Bom dia, Tigre!</h1>
+      ${evento ? `<div style="border:1px solid #F5C400;padding:16px;margin:0 0 18px"><p style="color:#F5C400;font-weight:bold;margin:0 0 8px">${esc(evento.titulo)}</p><p style="margin:0">${esc(evento.texto)}</p>${botao(evento.cta.texto, utm(evento.cta.link, campanha))}</div>` : ''}
       ${r.proxima ? `<p>Faltam <b>${r.proxima.dias} dias</b> para ${esc(r.proxima.mando === 'casa' ? 'FURIA Novorizontino x ' + r.proxima.adversario : r.proxima.adversario + ' x FURIA Novorizontino')}.</p>` : ''}
-      <h2 style="color:#F5C400;font-size:16px">Notícias</h2>
-      ${r.destaques.map((m) => `<p><a style="color:#fff" href="${SITE}/noticias/${m.slug}?utm_source=newsletter&utm_medium=email&utm_campaign=bom-dia">${esc(m.titulo)}</a></p>`).join('')}
-      ${r.mercado.negociando.length ? `<p>Mercado: em negociação com ${esc(r.mercado.negociando.join(', '))}. <a style="color:#F5C400" href="${SITE}/mercado">Placar do Mercado</a></p>` : ''}
-      <p><a style="color:#F5C400" href="${SITE}/tigre-fc/quem-e">Quem é o Tigre? de hoje</a> · <a style="color:#F5C400" href="${SITE}/tigre-fc/ranking">Ranking</a></p>
-      <p style="font-size:11px;color:#888">Você recebe porque se inscreveu no Portal O Novorizontino. <a style="color:#888" href="${SITE}/api/newsletter/sair?e=${encodeURIComponent(email)}&t=${tokenSaida(email)}">Cancelar inscrição</a></p></div>`;
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST', headers: { Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({ from: de, to: email, subject: `☀️ Bom dia, Tigre: ${r.destaques[0]?.titulo ?? 'o resumo do dia'}`, html }),
-    }).catch(() => null);
-    if (!teste) await pausa(600);
-    if (res?.ok) { enviados++; if (!teste) await sql(`UPDATE tfc_newsletter SET ultimo_envio = $2::date WHERE email = $1`, [email, r.dia]); }
-    else if (teste) throw new Error(`Resend respondeu ${res?.status ?? 'sem resposta'}: ${res ? (await res.text()).slice(0, 200) : ''}`);
+      <p style="color:#F5C400;font-weight:bold">Notícias</p>
+      ${r.destaques.map((m) => `<p style="margin:6px 0"><a style="color:#fff" href="${utm(`/noticias/${m.slug}`, campanha)}">${esc(m.titulo)}</a></p>`).join('')}
+      ${r.mercado.negociando.length ? `<p>Mercado: em negociação com ${esc(r.mercado.negociando.join(', '))}. <a style="color:#F5C400" href="${utm('/mercado', campanha)}">Placar do Mercado</a></p>` : ''}
+      <p><a style="color:#F5C400" href="${utm('/tigre-fc/quem-e', campanha)}">Quem é o Tigre? de hoje</a> · <a style="color:#F5C400" href="${utm('/tigre-fc/ranking', campanha)}">Ranking</a></p>`;
+    const ok = await enviarEmail(email, assunto, moldura(conteudo, `${SITE}/api/newsletter/sair?e=${encodeURIComponent(email)}&t=${tokenSaida(email)}`));
+    if (ok) { enviados++; if (!teste) await sql(`UPDATE tfc_newsletter SET ultimo_envio = $2::date WHERE email = $1`, [email, r.dia]); }
+    else if (teste) throw new Error('O Resend não aceitou o envio. Confira a chave e o domínio.');
+    if (!teste) await pausa(600); // limite do Resend: 2 envios por segundo
   }
   return enviados;
 }
@@ -151,15 +161,13 @@ export async function avisoBomDia() {
     texto: `Bom dia, Tigre! ${partes.join(' · ')}. Veja o resumo e pegue o XP do dia.` })));
 }
 
-const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * Convite único do Bom dia, Tigre para quem tem conta no Tigre FC e ainda não se inscreveu.
  * Cada e-mail recebe o convite uma vez só (tfc_newsletter_convites); sem clicar em "Quero receber", não entra na lista.
  */
 export async function enviarConvites(): Promise<{ enviados: number; falhas: number }> {
-  const chave = process.env.RESEND_API_KEY, de = process.env.NEWSLETTER_REMETENTE;
-  if (!chave || !de) return { enviados: 0, falhas: 0 };
+  if (!process.env.RESEND_API_KEY || !process.env.NEWSLETTER_REMETENTE) return { enviados: 0, falhas: 0 };
   await garantirBomDia();
   const r = await resumoDoDia();
   const lista = await sql(`SELECT DISTINCT ON (lower(u.email)) lower(u.email) AS email, u.nome, u.apelido FROM tfc_usuarios u
@@ -181,11 +189,8 @@ export async function enviarConvites(): Promise<{ enviados: number; falhas: numb
       ${r.destaques.slice(0, 3).map((m) => `<p style="margin:6px 0"><a style="color:#fff" href="${SITE}/noticias/${m.slug}?utm_source=newsletter&utm_medium=email&utm_campaign=convite">${esc(m.titulo)}</a></p>`).join('')}
       <p style="text-align:center;margin:28px 0"><a href="${entrar}" style="background:#F5C400;color:#000;font-weight:bold;text-decoration:none;padding:14px 28px;display:inline-block">QUERO RECEBER O BOM DIA, TIGRE</a></p>
       <p style="font-size:11px;color:#888">Este é um convite único, enviado porque você tem conta no Tigre FC. Se não clicar no botão, não vamos mandar mais nada por e-mail.</p></div>`;
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST', headers: { Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({ from: de, to: email, subject: `☀️ ${String(l.apelido || (l.nome ?? '').split(' ')[0] || 'Torcedor')}, quer receber o Bom dia, Tigre?`, html }),
-    }).catch(() => null);
-    if (res?.ok) { enviados++; await sql(`INSERT INTO tfc_newsletter_convites (email) VALUES ($1) ON CONFLICT DO NOTHING`, [email]); }
+    const ok = await enviarEmail(email, `☀️ ${String(l.apelido || (l.nome ?? '').split(' ')[0] || 'Torcedor')}, quer receber o Bom dia, Tigre?`, html);
+    if (ok) { enviados++; await sql(`INSERT INTO tfc_newsletter_convites (email) VALUES ($1) ON CONFLICT DO NOTHING`, [email]); }
     else falhas++;
     await pausa(600); // limite do Resend: 2 envios por segundo
   }
