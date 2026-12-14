@@ -1979,7 +1979,49 @@ const JEFFERSON_MACIEL_ACORDO = `<p>O FURIA Novorizontino está perto de fechar 
 <p>A negociação está encaminhada, mas ainda não foi anunciada. O Portal O Novorizontino vai acompanhar e publicar a confirmação quando o clube oficializar a contratação.</p>
 <p>O mercado do Tigre para 2027 está todo reunido na página <a href="/mercado">Mercado 2027</a>, com chegadas, saídas e especulações, cada uma com a sua fonte.</p>`;
 
+const JEFFERSON_MACIEL_OFICIAL = `<p>Agora é oficial: o zagueiro Jefferson Maciel é jogador do FURIA Novorizontino. O clube anunciou a contratação no fim da tarde desta segunda-feira (14), em publicação nas redes sociais feita em conjunto com o atleta. Segundo o anúncio, o defensor de 23 anos chega para reforçar a defesa com contrato até 2028.</p>
+<p>A chegada confirma o que a Agência Futebol Interior havia publicado na noite de domingo (13): o Tigre já tinha um acordo verbal com o jogador, que estava de saída do Avaí. Jefferson Maciel é a primeira chegada anunciada registrada no Placar do Mercado do portal para a temporada de 2027.</p>
+<h2>Ficha do reforço</h2>
+<ul>
+<li><strong>Nome:</strong> Jefferson Maciel Bento</li>
+<li><strong>Posição:</strong> zagueiro</li>
+<li><strong>Nascimento:</strong> 28 de maio de 2003, em Santa Luzia (PB)</li>
+<li><strong>Altura:</strong> 1,92 m</li>
+<li><strong>Último clube:</strong> Avaí</li>
+<li><strong>Contrato:</strong> até 2028</li>
+</ul>
+<h2>Trajetória</h2>
+<p>Formado nas categorias de base do Ceará, Jefferson estreou como profissional em 2023 e, no mesmo ano, foi contratado pelo Botafogo. Depois passou pelo futebol europeu, com 14 jogos pelo Portimonense, de Portugal, e 16 pelo FK Kapaz, do Azerbaijão. Em fevereiro de 2026 chegou ao Avaí, onde disputou a Série B e a Copa Sul-Sudeste.</p>
+<p>No Tigre, ele vai disputar posição numa defesa que se prepara para a estreia do clube na Série A, além do Paulistão e da Copa do Brasil. O elenco se reapresenta nesta quarta-feira (16).</p>
+<h2>A repercussão da torcida</h2>
+<p>O anúncio movimentou o perfil oficial do clube logo nos primeiros minutos. Em cerca de dez minutos, a publicação já somava mais de 20 comentários e uma dúzia de compartilhamentos, a maioria de boas-vindas ao novo zagueiro.</p>
+<p>"Baita contratação", escreveu um torcedor. "Craque de verdade", comentou outro, entre dezenas de palmas e corações amarelos e pretos. Houve também quem celebrasse o início do mercado: "Começou bem", resumiu um seguidor, enquanto outro avisou que o time "vem chegando" para 2027. Do lado de lá, não faltou a provocação de um rival, que se disse "ansioso" para ver o Tigre na Série B em 2028.</p>
+<p>A camisa também virou assunto. Na foto do anúncio, Jefferson veste o uniforme com o escudo do clube, a pantera da FURIA e os patrocinadores Canção, Physicus e Trident, e a torcida se dividiu: um seguidor elogiou o trabalho da fornecedora ("Physicus nunca errou, uniforme top demais"), enquanto outro criticou a cor do logotipo da Canção, que achou "horrível" em vermelho.</p>
+<p>Todas as chegadas, saídas e negociações do clube estão no <a href="/mercado">Placar do Mercado 2027</a>.</p>`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-jefferson-maciel-oficial',
+    titulo: 'Oficial: FURIA Novorizontino anuncia o zagueiro Jefferson Maciel, ex-Avaí, até 2028',
+    slug: 'jefferson-maciel-oficial-furia-novorizontino-zagueiro',
+    categoria: 'Mercado',
+    resumo_ia: 'O clube anunciou nesta segunda (14) o zagueiro de 23 anos, 1,92 m, nascido em Santa Luzia (PB), com passagens por Ceará, Botafogo, futebol português e Avaí. Contrato até 2028.',
+    titulo_seo: 'Jefferson Maciel é oficialmente reforço do FURIA Novorizontino',
+    descricao_seo: 'O FURIA Novorizontino anunciou o zagueiro Jefferson Maciel, de 23 anos, ex-Avaí, com contrato até 2028. Veja a ficha e a trajetória do reforço.',
+    palavras_chave: ['Jefferson Maciel Novorizontino oficial', 'reforço Novorizontino 2027', 'FURIA Novorizontino anuncia zagueiro', 'Jefferson Maciel Bento', 'Novorizontino contratação Avaí'],
+    faq: [
+      { pergunta: 'O Novorizontino contratou Jefferson Maciel?', resposta: 'Sim. O FURIA Novorizontino anunciou a contratação do zagueiro em 14 de dezembro de 2026, com contrato até 2028.' },
+      { pergunta: 'Quem é Jefferson Maciel?', resposta: 'Zagueiro de 23 anos e 1,92 m, nascido em Santa Luzia (PB), formado no Ceará, com passagens por Botafogo, Portimonense, FK Kapaz e Avaí.' },
+    ],
+    conteudo: JEFFERSON_MACIEL_OFICIAL.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/jefferson-maciel-oficial-furia-novorizontino-zagueiro.webp',
+    capa_mobile: '/img/materias/jefferson-maciel-oficial-furia-novorizontino-zagueiro-mobile.webp',
+    credito_capa: 'Foto: Reprodução/Instagram @furianovorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-14T17:30:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (Instagram oficial)',
+    fonte_url: 'https://www.instagram.com/furianovorizontino/',
+  },
   {
     id: 'estatica-jefferson-maciel-acordo',
     titulo: 'Zagueiro Jefferson Maciel deixa o Avaí e tem acordo verbal com o FURIA Novorizontino',
