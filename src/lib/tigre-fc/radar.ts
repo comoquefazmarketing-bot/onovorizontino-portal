@@ -1,10 +1,13 @@
 // Radar da Redação: agente que varre a internet atrás de notícias e possíveis furos sobre o FURIA Novorizontino.
 // Lê feeds públicos (Google Notícias e o site do clube), guarda só título, link, fonte e um resumo próprio,
 // classifica com a IA (ou por palavras-chave, sem IA) e avisa o admin dos furos e do que é quente.
-// Nunca publica nada: o admin decide e pode pedir um rascunho de nota, que cita a fonte.
+// Cada notícia recebe a nota do Termômetro de Pertinência (src/lib/termometro.ts): só a faixa VERDE é publicada
+// sozinha (por publicacao-auto.ts); o resto vira aviso ou rascunho para o admin, que cita a fonte.
 import { createHash } from 'node:crypto';
 import { sql, garantirSchema } from '@/lib/db';
 import { perguntarJson, iaDisponivel } from './ia';
+import { medirTermometro, mesmaNoticia, ehSeria, type Faixa } from '@/lib/termometro';
+import { todasMaterias } from '@/lib/materias-auto';
 
 export const CATEGORIAS_RADAR = ['oficial', 'mercado', 'jogo', 'bastidores', 'boato', 'base', 'outro'] as const;
 export type CategoriaRadar = typeof CATEGORIAS_RADAR[number];
@@ -22,7 +25,7 @@ export const FONTES_RADAR = [
 /** Assuntos que sempre viram alerta máximo (ex.: lançamento da camisa). */
 export const ASSUNTO_URGENTE = /\b(camisa|camisas|uniforme|uniformes|manto|fornecedora|jersey)\b/;
 
-export type ItemFeed = { titulo: string; link: string; fonte: string; publicadoEm: Date | null; oficial: boolean };
+export type ItemFeed = { titulo: string; link: string; fonte: string; publicadoEm: Date | null; oficial: boolean; descricao?: string };
 
 const ENT: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 const desentidade = (s: string) => s
@@ -40,7 +43,8 @@ export function lerFeed(xml: string, fontePadrao: string, oficial = false): Item
     if (fonte && titulo.endsWith(` - ${fonte}`)) titulo = titulo.slice(0, -(fonte.length + 3));
     const link = tag(it, 'link');
     const d = Date.parse(tag(it, 'pubDate'));
-    return { titulo: titulo.slice(0, 240), link: link.slice(0, 600), fonte: fonte.slice(0, 80), publicadoEm: Number.isFinite(d) ? new Date(d) : null, oficial };
+    const descricao = tag(it, 'description').slice(0, 700);
+    return { titulo: titulo.slice(0, 240), link: link.slice(0, 600), fonte: fonte.slice(0, 80), publicadoEm: Number.isFinite(d) ? new Date(d) : null, oficial, descricao };
   }).filter((i) => i.titulo && /^https:\/\//.test(i.link));
 }
 
@@ -78,7 +82,8 @@ Responda só JSON: {"itens":[{"n":1,"relevante":true,"categoria":"mercado","furo
 
 type Class = { n: number; relevante: boolean; categoria: string; furo: boolean; prioridade: number; resumo: string };
 
-export type NovoRadar = { id: string; titulo: string; fonte: string; link: string; categoria: CategoriaRadar; prioridade: number; furo: boolean; resumo: string };
+export type NovoRadar = { id: string; titulo: string; fonte: string; link: string; categoria: CategoriaRadar; prioridade: number; furo: boolean; resumo: string;
+  oficial: boolean; descricao: string; nota: number; faixa: Faixa; travas: string[] };
 
 /** Busca os feeds, guarda o que é novo e devolve os itens novos já classificados. */
 export async function varrerRadar(): Promise<{ lidos: number; novos: NovoRadar[]; falhas: string[] }> {
@@ -115,6 +120,12 @@ export async function varrerRadar(): Promise<{ lidos: number; novos: NovoRadar[]
     if (r?.itens?.length) porIa = new Map(r.itens.map((c) => [Number(c.n), c]));
   }
 
+  // Contexto do termômetro: o que o Radar já viu nas últimas 48 h e o que o portal já publicou
+  const recentes = (await sql(`SELECT titulo, fonte FROM tfc_radar WHERE relevante AND encontrado_em > now() - interval '48 hours'`))
+    .map((l) => ({ titulo: l.titulo!, fonte: l.fonte! }));
+  const limite48 = Date.now() - 48 * 3600e3;
+  const publicadas = (await todasMaterias().catch(() => [])).filter((m) => Date.parse(m.criado_em) >= limite48).map((m) => m.titulo);
+
   const novos: NovoRadar[] = [];
   for (const [n, i] of novosBrutos.entries()) {
     const base = classificarSemIa(i);
@@ -126,11 +137,21 @@ export async function varrerRadar(): Promise<{ lidos: number; novos: NovoRadar[]
     const daBase = relevante && (categoria === 'base' || BASE.test(norm(i.titulo)));
     const prioridade = urgente ? 5 : daBase ? Math.max(4, Math.round(c ? Number(c.prioridade) || 4 : 4)) : Math.max(1, Math.min(5, Math.round(c ? Number(c.prioridade) || base.prioridade : base.prioridade)));
     const resumo = String(c?.resumo ?? '').replace(/\s+/g, ' ').trim().slice(0, 200);
+    const outras = [...recentes, ...novosBrutos.filter((o) => o.id !== i.id)]
+      .filter((o) => o.fonte !== i.fonte && mesmaNoticia(o.titulo, i.titulo));
+    const fontesOutras = new Set(outras.map((o) => o.fonte));
+    const termo = medirTermometro({
+      titulo: i.titulo, fonte: i.fonte, oficial: i.oficial, categoria, prioridade, furo, relevante,
+      confirmacoes: fontesOutras.size, confirmacoesSerias: [...fontesOutras].filter(ehSeria).length,
+      jaCoberto: publicadas.some((t) => mesmaNoticia(t, i.titulo)),
+    });
     await sql(
-      `INSERT INTO tfc_radar (id, titulo, link, fonte, oficial, publicado_em, categoria, prioridade, furo, relevante, resumo, por_ia)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT (id) DO NOTHING`,
-      [i.id, i.titulo, i.link, i.fonte, i.oficial, i.publicadoEm?.toISOString() ?? null, categoria, prioridade, furo, relevante, resumo || null, Boolean(c)]);
-    if (relevante) novos.push({ id: i.id, titulo: i.titulo, fonte: i.fonte, link: i.link, categoria, prioridade, furo, resumo });
+      `INSERT INTO tfc_radar (id, titulo, link, fonte, oficial, publicado_em, categoria, prioridade, furo, relevante, resumo, por_ia, termometro, faixa, motivos, descricao)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) ON CONFLICT (id) DO NOTHING`,
+      [i.id, i.titulo, i.link, i.fonte, i.oficial, i.publicadoEm?.toISOString() ?? null, categoria, prioridade, furo, relevante, resumo || null, Boolean(c),
+        termo.nota, termo.faixa, JSON.stringify({ motivos: termo.motivos, travas: termo.travas }), i.descricao || null]);
+    if (relevante) novos.push({ id: i.id, titulo: i.titulo, fonte: i.fonte, link: i.link, categoria, prioridade, furo, resumo,
+      oficial: i.oficial, descricao: i.descricao ?? '', nota: termo.nota, faixa: termo.faixa, travas: termo.travas });
   }
   return { lidos: ids.length, novos, falhas };
 }
@@ -139,7 +160,8 @@ export async function listarRadar(filtro: 'novos' | 'furos' | 'todos' = 'novos')
   await garantirSchema();
   const onde = filtro === 'furos' ? `AND furo AND status <> 'descartado'` : filtro === 'novos' ? `AND status = 'novo'` : '';
   const l = await sql(
-    `SELECT id, titulo, link, fonte, oficial, publicado_em, encontrado_em, categoria, prioridade, furo, resumo, status, rascunho
+    `SELECT id, titulo, link, fonte, oficial, publicado_em, encontrado_em, categoria, prioridade, furo, resumo, status, rascunho,
+            termometro, faixa, publicado_slug
        FROM tfc_radar WHERE relevante ${onde}
       ORDER BY (status = 'novo') DESC, furo DESC, prioridade DESC, COALESCE(publicado_em, encontrado_em) DESC LIMIT 60`);
   return l.map((x) => ({
@@ -147,6 +169,7 @@ export async function listarRadar(filtro: 'novos' | 'furos' | 'todos' = 'novos')
     publicadoEm: x.publicado_em, encontradoEm: x.encontrado_em!, categoria: x.categoria as CategoriaRadar,
     prioridade: Number(x.prioridade), furo: x.furo === 't' || x.furo === 'true', resumo: x.resumo, status: x.status!,
     rascunho: x.rascunho ? (JSON.parse(x.rascunho) as { titulo: string; texto: string }) : null,
+    termometro: x.termometro == null ? null : Number(x.termometro), faixa: (x.faixa ?? null) as Faixa | null, publicadoSlug: x.publicado_slug ?? null,
   }));
 }
 

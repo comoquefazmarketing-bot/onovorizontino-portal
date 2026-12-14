@@ -226,6 +226,9 @@ export function garantirSchema(): Promise<void> {
           relevante boolean NOT NULL DEFAULT true, resumo text, por_ia boolean NOT NULL DEFAULT false,
           status text NOT NULL DEFAULT 'novo', rascunho text)` },
       { query: `CREATE INDEX IF NOT EXISTS tfc_radar_lista ON tfc_radar (relevante, status, encontrado_em DESC)` },
+      // Termômetro de Pertinência: nota 0-100, faixa (verde publica sozinho, amarelo vai ao Felipe, cinza só registra)
+      { query: `ALTER TABLE tfc_radar ADD COLUMN IF NOT EXISTS termometro smallint, ADD COLUMN IF NOT EXISTS faixa text,
+          ADD COLUMN IF NOT EXISTS motivos text, ADD COLUMN IF NOT EXISTS descricao text, ADD COLUMN IF NOT EXISTS publicado_slug text` },
       { query: `CREATE TABLE IF NOT EXISTS tfc_alertas (
           chave text PRIMARY KEY, nivel text NOT NULL, texto text NOT NULL, acao text,
           ocorrencias integer NOT NULL DEFAULT 1, criado_em timestamptz NOT NULL DEFAULT now(),

@@ -20,6 +20,7 @@ import { responderPendentes, ROTULO_CATEGORIA, type Categoria } from './suporte'
 import { diaSP } from './progresso';
 import { alertasDosRelatos, saudeDoSite, limparRelatos } from './sentinela';
 import { varrerRadar, limparRadar } from './radar';
+import { publicarVerdes } from '@/lib/publicacao-auto';
 
 const MIN = 60_000, H = 3_600_000;
 export type Nivel = 'critico' | 'atencao' | 'info';
@@ -325,11 +326,20 @@ export async function rodarDuda(o: { forcar?: boolean } = {}) {
   if (await aCada('radar', 9 * 60)) {
     try {
       const r = await varrerRadar();
-      const quentes = r.novos.filter((n) => n.furo || n.prioridade >= 4).sort((a, b) => Number(b.furo) - Number(a.furo) || b.prioridade - a.prioridade).slice(0, 4);
+      // Termômetro: o VERDE de maior nota é publicado sozinho e o admin recebe o link para supervisionar
+      const pub = await publicarVerdes(r.novos).catch((e) => ({ publicado: false as const, motivo: (e as Error).message }));
+      if (pub.publicado) {
+        await avisarResponsavel(`auto:${pub.slug}`, `✅ Publicado sozinho (termômetro ${pub.nota}): ${pub.titulo}`,
+          `✅ *Publicado sozinho · termômetro ${pub.nota}*\n${pub.titulo}\nhttps://www.onovorizontino.com.br/noticias/${pub.slug}`, '✅');
+      }
+      const quentes = r.novos.filter((n) => !(pub.publicado && n.faixa === 'verde' && pub.slug.endsWith(n.id.slice(0, 6))))
+        .filter((n) => n.furo || n.prioridade >= 4 || n.faixa !== 'cinza')
+        .sort((a, b) => b.nota - a.nota).slice(0, 4);
       for (const n of quentes) {
         const rotulo = n.categoria === 'base' ? 'Base do Tigre' : n.furo ? 'Possível furo' : n.categoria === 'oficial' ? 'Oficial' : 'Notícia quente';
-        await avisarResponsavel(`radar:${n.id}`, `📡 ${rotulo}: ${n.titulo} (${n.fonte})`,
-          `📡 *Radar · ${rotulo}*\n${n.titulo}\n_${n.fonte}_${n.resumo ? `\n${n.resumo}` : ''}\n${n.link}`, '📡');
+        const trava = n.travas[0] ? ` · ${n.travas[0]}` : '';
+        await avisarResponsavel(`radar:${n.id}`, `📡 ${rotulo} · termômetro ${n.nota}: ${n.titulo} (${n.fonte})`,
+          `📡 *Radar · ${rotulo} · termômetro ${n.nota} (${n.faixa})*${trava}\n${n.titulo}\n_${n.fonte}_${n.resumo ? `\n${n.resumo}` : ''}\n${n.link}`, '📡');
       }
     } catch (e) { await registrar(`Radar: ${(e as Error).message}`); }
   }
