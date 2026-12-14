@@ -160,6 +160,9 @@ export default async function NoticiaSlugPage({ params }: Props) {
 
   const articleUrl   = `${SITE_URL}/noticias/${post.slug}`;
   const imageUrl     = post.imagem_capa || FALLBACK_IMAGE;
+  // Capa de arte (com texto desenhado): o título não vai por cima dela.
+  const creditoCapa = 'credito_capa' in post ? post.credito_capa ?? null : null;
+  const capaArte = Boolean(post.imagem_capa && creditoCapa && /\bArte\b/i.test(creditoCapa));
   const dataISO      = post.criado_em;
   const dataFormatada = new Date(post.criado_em).toLocaleDateString('pt-BR', {
     timeZone: 'America/Sao_Paulo',
@@ -291,25 +294,23 @@ export default async function NoticiaSlugPage({ params }: Props) {
         </ol>
       </nav>
 
-      {/* Hero cinematográfico — foto do tema em tela cheia, título sobreposto */}
-      <header className="relative w-full overflow-hidden bg-[#050505]" style={{ minHeight: 'min(78vh, 640px)' }}>
-        <CapaResponsiva
-          src={post.imagem_capa || FALLBACK_IMAGE}
-          mobile={'capa_mobile' in post ? post.capa_mobile : null}
-          alt={post.titulo}
-          foco={'foco' in post && post.foco ? post.foco : 'center 22%'}
-          externa={Boolean(post.imagem_capa && /^https?:/.test(post.imagem_capa))}
-        />
-        {'credito_capa' in post && post.credito_capa && (
-          <p className="absolute right-3 top-3 z-20 max-w-[70%] rounded bg-black/60 px-2 py-1 text-right text-[10px] font-bold leading-tight text-zinc-300 backdrop-blur-sm">
-            {post.credito_capa}
-          </p>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/55 to-[#050505]/10" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/70 via-transparent to-transparent" />
-        <div className="absolute inset-x-0 top-0 h-[3px] bg-[#F5C400]" />
-
-        <div className="relative z-10 mx-auto flex max-w-5xl flex-col justify-end px-5 pb-10 pt-40 md:px-8 md:pb-14" style={{ minHeight: 'min(78vh, 640px)' }}>
+      {capaArte ? (
+        /* Capa de ARTE (já traz título e ficha desenhados): a arte aparece inteira e o título vem embaixo,
+           para o texto do portal nunca ficar por cima do texto da arte. */
+        <header className="relative w-full bg-[#050505]">
+          <div className="absolute inset-x-0 top-0 z-10 h-[3px] bg-[#F5C400]" />
+          <div className="mx-auto max-w-5xl md:px-8 md:pt-6">
+            <figure className="relative">
+              <picture>
+                {'capa_mobile' in post && post.capa_mobile && <source media="(max-width: 639px)" srcSet={post.capa_mobile} />}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={post.imagem_capa || FALLBACK_IMAGE} alt={post.titulo} fetchPriority="high" decoding="async"
+                  className="block h-auto w-full md:rounded-sm" />
+              </picture>
+              <figcaption className="px-5 pt-2 text-right text-[10px] font-bold text-zinc-500 md:px-0">{creditoCapa}</figcaption>
+            </figure>
+          </div>
+          <div className="mx-auto flex max-w-5xl flex-col px-5 pb-10 pt-6 md:px-8 md:pb-14">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <span className="bg-[#F5C400] px-3 py-1 text-[10px] font-black uppercase italic tracking-wider text-black">
               {post.categoria || 'TIGRE'}
@@ -318,7 +319,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
               {Math.max(2, Math.round(((post.conteudo ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).length) / 200))} min de leitura
             </span>
           </div>
-          <h1 className="max-w-4xl text-4xl font-black uppercase italic leading-[0.95] tracking-tighter text-white drop-shadow-[0_4px_24px_rgba(0,0,0,.7)] md:text-6xl">
+          <h1 className="max-w-4xl text-3xl font-black uppercase italic leading-[0.95] tracking-tighter text-white md:text-5xl">
             {post.titulo}
           </h1>
           <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-widest">
@@ -328,8 +329,49 @@ export default async function NoticiaSlugPage({ params }: Props) {
             <span className="text-zinc-600">·</span>
             <Link href="/autor/felipe-makarios" className="text-zinc-400 hover:text-[#F5C400]">Edição: Felipe Makarios</Link>
           </div>
-        </div>
-      </header>
+          </div>
+        </header>
+      ) : (
+        {/* Hero cinematográfico — foto do tema em tela cheia, título sobreposto */}
+        <header className="relative w-full overflow-hidden bg-[#050505]" style={{ minHeight: 'min(78vh, 640px)' }}>
+          <CapaResponsiva
+            src={post.imagem_capa || FALLBACK_IMAGE}
+            mobile={'capa_mobile' in post ? post.capa_mobile : null}
+            alt={post.titulo}
+            foco={'foco' in post && post.foco ? post.foco : 'center 22%'}
+            externa={Boolean(post.imagem_capa && /^https?:/.test(post.imagem_capa))}
+          />
+          {'credito_capa' in post && post.credito_capa && (
+            <p className="absolute right-3 top-3 z-20 max-w-[70%] rounded bg-black/60 px-2 py-1 text-right text-[10px] font-bold leading-tight text-zinc-300 backdrop-blur-sm">
+              {post.credito_capa}
+            </p>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/55 to-[#050505]/10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/70 via-transparent to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-[3px] bg-[#F5C400]" />
+
+          <div className="relative z-10 mx-auto flex max-w-5xl flex-col justify-end px-5 pb-10 pt-40 md:px-8 md:pb-14" style={{ minHeight: 'min(78vh, 640px)' }}>
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <span className="bg-[#F5C400] px-3 py-1 text-[10px] font-black uppercase italic tracking-wider text-black">
+                {post.categoria || 'TIGRE'}
+              </span>
+              <span className="border border-white/20 bg-black/40 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white/80 backdrop-blur">
+                {Math.max(2, Math.round(((post.conteudo ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).length) / 200))} min de leitura
+              </span>
+            </div>
+            <h1 className="max-w-4xl text-4xl font-black uppercase italic leading-[0.95] tracking-tighter text-white drop-shadow-[0_4px_24px_rgba(0,0,0,.7)] md:text-6xl">
+              {post.titulo}
+            </h1>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-widest">
+              <span className="text-zinc-300">{dataFormatada}</span>
+              <span className="text-zinc-600">·</span>
+              <span className="text-zinc-400">Por {BYLINE}</span>
+              <span className="text-zinc-600">·</span>
+              <Link href="/autor/felipe-makarios" className="text-zinc-400 hover:text-[#F5C400]">Edição: Felipe Makarios</Link>
+            </div>
+          </div>
+        </header>
+      )}
 
       {/* Conteúdo */}
       <div className="max-w-3xl mx-auto px-4 py-10 md:py-14">
