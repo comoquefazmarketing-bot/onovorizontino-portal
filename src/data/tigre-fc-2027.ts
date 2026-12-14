@@ -198,7 +198,8 @@ export const PAULISTAO_2027: ClubePaulista[] = [
 ];
 
 /** Jogos do Tigre na 1ª fase do Paulistão 2027 (tabela da FPF de 25/11/2026). Horários e estádios: a FPF ainda vai divulgar. */
-export interface JogoTabela { rodada: number; data: string; diaSemana: string; adversario: string; mando: 'casa' | 'fora' }
+/** transmissao: só quando anunciada oficialmente (FPF, clube ou emissora). Nunca preencher por palpite. */
+export interface JogoTabela { rodada: number; data: string; diaSemana: string; adversario: string; mando: 'casa' | 'fora'; transmissao?: string }
 export const TABELA_PAULISTAO_2027: JogoTabela[] = [
   { rodada: 1, data: '2027-01-10', diaSemana: 'dom', adversario: 'Corinthians',         mando: 'fora' },
   { rodada: 2, data: '2027-01-13', diaSemana: 'qua', adversario: 'Capivariano',         mando: 'casa' },

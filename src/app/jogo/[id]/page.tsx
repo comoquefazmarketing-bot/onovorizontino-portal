@@ -7,6 +7,12 @@ import { nomeCompeticao } from '@/lib/tigre-fc/pontuacao';
 import { CLUBE } from '@/data/clube';
 import { aoVivo } from '@/lib/central-jogo';
 import { jsonLdSeguro } from '@/lib/html-seguro';
+import GuiaDoJogo from '@/components/portal/GuiaDoJogo';
+import { TABELA_PAULISTAO_2027 } from '@/data/tigre-fc-2027';
+
+/** Transmissão anunciada para a partida (só a do Paulistão vem da tabela; vazio = ainda não anunciada). */
+const transmissaoDe = (id: string) =>
+  TABELA_PAULISTAO_2027.find((j) => id.startsWith(`paulistao-2027-r${j.rodada}-`))?.transmissao ?? null;
 
 type Props = { params: Promise<{ id: string }> };
 export const dynamic = 'force-dynamic';
@@ -16,10 +22,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await buscarPartida(id).catch(() => null);
   if (!p) return { title: 'Central do Jogo | Portal O Novorizontino' };
   const confronto = p.mando === 'casa' ? `${CLUBE} x ${p.adversario}` : `${p.adversario} x ${CLUBE}`;
-  const titulo = `${confronto} ao vivo: lances, escalação e notas da torcida`;
+  // Antes do apito a torcida busca "horário" e "onde assistir"; depois, "ao vivo" e resultado.
+  const antes = p.status === 'agendada' && new Date(p.inicio).getTime() > Date.now();
+  const dia = new Date(p.inicio).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', day: 'numeric', month: 'long' });
+  const titulo = antes
+    ? `${confronto}: horário e onde assistir`
+    : `${confronto} ao vivo: lances, escalação e notas da torcida`;
+  const descricao = antes
+    ? `${confronto} pelo ${nomeCompeticao(p.competicao)} (${p.rodada}ª rodada), em ${dia}: horário, local e onde assistir, atualizados até o apito, e o lance a lance ao vivo no dia.`
+    : `Acompanhe ${confronto} pelo ${nomeCompeticao(p.competicao)} (rodada ${p.rodada}): placar ao vivo, lances, estatísticas, escalação e as notas da torcida no fim do jogo.`;
   return {
     title: `${titulo} | Portal O Novorizontino`,
-    description: `Acompanhe ${confronto} pelo ${nomeCompeticao(p.competicao)} (rodada ${p.rodada}): placar ao vivo, lances, estatísticas, escalação e as notas da torcida no fim do jogo.`,
+    description: descricao,
     alternates: { canonical: `https://www.onovorizontino.com.br/jogo/${p.id}` },
     openGraph: { title: titulo, url: `https://www.onovorizontino.com.br/jogo/${p.id}`, type: 'website', locale: 'pt_BR' },
   };
@@ -47,6 +61,10 @@ export default async function Page({ params }: Props) {
   return (
     <>
       {v && v.estado !== 'pre' && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(ld) }} />}
+      {p.status === 'agendada' && inicio.getTime() > Date.now() && (
+        <GuiaDoJogo confronto={confronto} competicao={nomeCompeticao(p.competicao)} rodada={p.rodada} inicio={p.inicio}
+          horarioConfirmado={p.horarioConfirmado} local={p.local} mando={p.mando} transmissao={transmissaoDe(p.id)} />
+      )}
       <CentralDoJogo id={p.id} />
     </>
   );
