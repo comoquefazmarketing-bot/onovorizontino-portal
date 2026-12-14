@@ -41,6 +41,15 @@ export default function GuiaDoJogo(p: Props) {
             : ''}
           No dia do jogo, o lance a lance do {CLUBE} fica aqui, ao vivo. <Link href="/tabela" className="font-bold text-[#F5C400] hover:underline">Veja a tabela completa</Link>.
         </p>
+        {p.mando === 'casa' && (
+          <div className="mt-4 rounded-xl border border-[#F5C400]/30 bg-[#F5C400]/[.06] px-3 py-3">
+            <p className="text-[10px] font-black uppercase tracking-widest text-[#F5C400]">Vem ao Jorjão?</p>
+            <ul className="mt-1.5 space-y-1 text-sm font-bold">
+              <li><Link href="/noticias/como-chegar-novo-horizonte-jorjao-carro-onibus-aviao" className="text-white hover:text-[#F5C400] hover:underline">Como chegar a Novo Horizonte: carro, ônibus e avião</Link></li>
+              <li><Link href="/noticias/onde-se-hospedar-novo-horizonte-jogo-jorjao-catanduva-rio-preto" className="text-white hover:text-[#F5C400] hover:underline">Onde se hospedar na cidade e na região</Link></li>
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );
