@@ -113,15 +113,16 @@ function ArteMateria({ ref, formato, titulo, categoria, capa, vertical, credito 
   const { w, h } = TAM[formato];
   const story = formato === 'story';
   // Área da foto: no story, a capa vertical ocupa o topo inteiro; a capa larga fica num bloco de 16:9 ampliado
-  const fotoH = story ? (vertical ? 1180 : 1000) : 760;
-  // Capa vertical: a arte ocupa só o topo; o título sobe para logo abaixo dela e o espaço de baixo fica para o adesivo de link
-  const topoTitulo = story && vertical ? 690 : fotoH - (story ? 170 : 130);
+  // Story com capa vertical: mostra só o topo da capa (que esmaece no fim) e o título começa abaixo dela,
+  // sem nunca escrever por cima da arte. O espaço de baixo fica livre para o adesivo de link.
+  const fotoH = story ? (vertical ? 960 : 1000) : 760;
+  const topoTitulo = story && vertical ? fotoH + 20 : fotoH - (story ? 170 : 130);
   const tam = titulo.length > 95 ? (story ? 66 : 58) : titulo.length > 65 ? (story ? 78 : 66) : (story ? 92 : 78);
   return (
     <div ref={ref} style={{ width: w, height: h, position: 'relative', overflow: 'hidden', background: '#050505', color: '#fff', fontFamily: 'Inter, "Helvetica Neue", Arial, sans-serif' }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={capa} alt="" style={{ position: 'absolute', left: 0, top: 0, width: w, height: fotoH, objectFit: 'cover', objectPosition: vertical ? 'center top' : 'center 30%' }} />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: fotoH - 420, height: 420, background: 'linear-gradient(180deg, rgba(5,5,5,0) 0%, #050505 92%)' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: fotoH - (story && vertical ? 260 : 420), height: story && vertical ? 260 : 420, background: 'linear-gradient(180deg, rgba(5,5,5,0) 0%, #050505 92%)' }} />
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 12, background: '#F5C400' }} />
       {credito && <div style={{ position: 'absolute', right: 28, top: 30, maxWidth: w * 0.7, textAlign: 'right', fontSize: 22, fontWeight: 700, color: '#d4d4d8', background: 'rgba(0,0,0,.6)', padding: '6px 12px', borderRadius: 6 }}>{credito}</div>}
       <div style={{ position: 'absolute', left: 72, right: 72, top: topoTitulo, display: 'flex', flexDirection: 'column', gap: story ? 34 : 26 }}>
