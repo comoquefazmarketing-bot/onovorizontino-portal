@@ -24,7 +24,7 @@ export type Leitura = { nota: number; faixa: Faixa; motivos: string[]; travas: s
 /** Fontes oficiais (clube, FURIA, federações). */
 export const FONTE_OFICIAL = /(site do clube|gremionovorizontino|furia|federa[cç][aã]o paulista|\bfpf\b|\bcbf\b|confedera[cç][aã]o brasileira)/i;
 /** Imprensa de primeira linha (apuração própria e responsabilidade editorial conhecidas). */
-export const FONTE_SERIA = /(\bge\b|globo|sportv|lance|gazeta esportiva|espn|uol|\bband\b|placar|itatiaia|estad[aã]o|folha|cnn|terra|o tempo|nsc|o liberal|goal|trivela|r7|correio|metr[oó]poles|jovem pan|diario do grande abc|dgabc)/i;
+export const FONTE_SERIA = /(\bge\b|globo|sportv|lance|gazeta esportiva|espn|uol|\bband\b|placar|itatiaia|estad[aã]o|folha|cnn|terra|o tempo|nsc|o liberal|goal|trivela|r7|correio|metr[oó]poles|jovem pan|diario do grande abc|dgabc|futebol ?interior|futebolinterior)/i;
 
 export const ehSeria = (fonte: string) => FONTE_OFICIAL.test(fonte) || FONTE_SERIA.test(fonte);
 

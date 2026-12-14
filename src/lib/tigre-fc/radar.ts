@@ -14,13 +14,18 @@ export type CategoriaRadar = typeof CATEGORIAS_RADAR[number];
 
 const GN = (q: string) => `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
 export const FONTES_RADAR = [
-  // Busca pelo nome novo do clube. "Novorizontino" sozinho trazia notícia do Grêmio de Porto Alegre que só cita o clube de passagem.
+  // Duas buscas em paralelo: o nome novo e o nome que a imprensa ainda usa. O que é do Grêmio gaúcho
+  // ou de outro time que só cita o clube no texto cai no filtro de manchete (TITULO_DO_CLUBE).
   { nome: 'Google Notícias', url: GN('"FURIA Novorizontino" when:7d') },
-  { nome: 'Google Notícias', url: GN('"FURIA Novorizontino" (contratação OR reforço OR acerta OR negocia OR interesse OR renova OR saída) when:7d') },
-  { nome: 'Google Notícias', url: GN('"FURIA Novorizontino" (camisa OR uniforme OR manto OR fornecedora OR patrocínio) when:7d') },
-  { nome: 'Google Notícias', url: GN('"FURIA Novorizontino" (sub-20 OR sub-17 OR "categorias de base" OR Copinha) when:7d') },
-  // Rede de segurança para quem ainda escreve só "Novorizontino", sem matérias do Grêmio gaúcho
-  { nome: 'Google Notícias', url: GN('intitle:Novorizontino -"Grêmio Porto Alegre" -"Brasil de Pelotas" when:2d') },
+  { nome: 'Google Notícias', url: GN('Novorizontino when:2d') },
+  { nome: 'Google Notícias', url: GN('Novorizontino (contratação OR reforço OR zagueiro OR lateral OR volante OR meia OR atacante OR goleiro OR acerta OR encaminha OR negocia OR interesse OR renova OR saída) when:7d') },
+  { nome: 'Google Notícias', url: GN('Novorizontino (camisa OR uniforme OR manto OR fornecedora OR patrocínio) when:7d') },
+  { nome: 'Google Notícias', url: GN('Novorizontino (sub-20 OR sub-17 OR "categorias de base" OR Copinha) when:7d') },
+  // Segundo agregador: o Google Notícias demora a indexar sites menores (ex.: Futebol Interior)
+  { nome: 'Bing Notícias', url: 'https://www.bing.com/news/search?q=Novorizontino&format=rss&qft=sortbydate%3d%221%22' },
+  // Direto na fonte de quem costuma dar o mercado do clube primeiro (busca do WordPress em RSS)
+  { nome: 'Futebol Interior', url: 'https://www.futebolinterior.com.br/?s=novorizontino&feed=rss2' },
+  { nome: 'Boa Informação', url: 'https://boainformacao.com.br/?s=novorizontino&feed=rss2' },
   { nome: 'Site do clube', url: 'https://www.gremionovorizontino.com.br/feed/', oficial: true },
 ];
 
@@ -43,10 +48,18 @@ export function lerFeed(xml: string, fontePadrao: string, oficial = false): Item
     let titulo = tag(it, 'title');
     const fonte = tag(it, 'source') || fontePadrao;
     if (fonte && titulo.endsWith(` - ${fonte}`)) titulo = titulo.slice(0, -(fonte.length + 3));
-    const link = tag(it, 'link');
+    let link = tag(it, 'link');
+    let fonteReal = fonte;
+    // Bing devolve link de redirecionamento: guarda o endereço real e o site como fonte
+    if (/bing\.com\/news\/apiclick/i.test(link)) {
+      try {
+        const real = new URL(link).searchParams.get('url');
+        if (real) { link = real; fonteReal = new URL(real).hostname.replace(/^www\./, ''); }
+      } catch { /* mantém o original */ }
+    }
     const d = Date.parse(tag(it, 'pubDate'));
     const descricao = tag(it, 'description').slice(0, 700);
-    return { titulo: titulo.slice(0, 240), link: link.slice(0, 600), fonte: fonte.slice(0, 80), publicadoEm: Number.isFinite(d) ? new Date(d) : null, oficial, descricao };
+    return { titulo: titulo.slice(0, 240), link: link.slice(0, 600), fonte: fonteReal.slice(0, 80), publicadoEm: Number.isFinite(d) ? new Date(d) : null, oficial, descricao };
   }).filter((i) => i.titulo && /^https:\/\//.test(i.link));
 }
 
