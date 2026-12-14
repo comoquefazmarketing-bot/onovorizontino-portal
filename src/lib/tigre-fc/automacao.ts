@@ -314,7 +314,7 @@ export async function rodarAutomacao(origem: string) {
     if (await aCada('engajamento', 28 * 60)) {
       await import('./engajamento').then((m) => m.rodarLembretes())
         .then((r) => {
-          console.info(`[engajamento] ${r.avisos} aviso(s), ${r.emails} e-mail(s)`);
+          console.info(`[engajamento] ${r.avisos} aviso(s), ${r.emails} e-mail(s) · ${r.diag ?? ''}`);
           if (r.avisos || r.emails) { feito.push('engajamento'); registrar(`Engajamento: ${r.avisos} aviso(s), ${r.emails} e-mail(s).`); }
         })
         .catch((e) => { console.error('[engajamento] erro:', (e as Error).message); feito.push('engajamento-erro'); registrar(`Engajamento: ${(e as Error).message}`); });

@@ -79,7 +79,7 @@ async function materiaDoDia() {
   return m && Date.now() - Date.parse(m.criado_em) < 24 * 3600e3 ? m : null;
 }
 
-export async function rodarLembretes(): Promise<{ avisos: number; emails: number }> {
+export async function rodarLembretes(): Promise<{ avisos: number; emails: number; diag?: string }> {
   const h = horaSP();
   if (h < 10 || h >= 21) return { avisos: 0, emails: 0 };
   await garantirSchema();
@@ -106,6 +106,8 @@ export async function rodarLembretes(): Promise<{ avisos: number; emails: number
       ORDER BY u.ultimo_acesso DESC LIMIT 500`, [dia]);
   const permitidos = new Set(await filtrarPorTema(candidatos.map((c) => c.id!), 'lembretes').catch(() => candidatos.map((c) => c.id!)));
 
+  const [jaHoje] = await sql(`SELECT count(DISTINCT usuario_id)::int AS n FROM tfc_avisos WHERE chave LIKE 'lembrete:%' AND criado_em >= $1::date`, [dia]);
+  const motivos: Record<string, number> = {};
   const avisos: NovoAviso[] = [];
   const emails: { email: string; l: Lembrete }[] = [];
   for (const c of candidatos) {
@@ -165,7 +167,8 @@ export async function rodarLembretes(): Promise<{ avisos: number; emails: number
         texto: `Saiu agora: ${materia.titulo}` });
     }
 
-    if (!l) continue;
+    if (!l) { motivos.nada = (motivos.nada ?? 0) + 1; continue; }
+    motivos[l.tipo] = (motivos[l.tipo] ?? 0) + 1;
     avisos.push({ usuario: uid, chave: l.chave, icone: l.icone, texto: l.texto.slice(0, 280), link: l.link });
     if (l.email && c.email) emails.push({ email: String(c.email).toLowerCase(), l });
   }
@@ -196,5 +199,6 @@ export async function rodarLembretes(): Promise<{ avisos: number; emails: number
 
   // Faxina da trilha (uma vez por dia basta, mas é barata)
   if (h === 10) await limparTrilha().catch(() => null);
-  return { avisos: nAvisos, emails: nEmails };
+  const diag = `candidatos ${candidatos.length} · permitidos ${permitidos.size} · já lembrados hoje ${Number(jaHoje?.n ?? 0)} · jogo ${prox ? `${prox.adversario} em ${Math.round(horas!)}h` : 'nenhum em 72h'} (${estagio ?? 'fora da janela'}) · matéria do dia ${materia ? 'sim' : 'não'} · ${Object.entries(motivos).map(([k, v]) => `${k} ${v}`).join(', ') || 'sem candidatos'}`;
+  return { avisos: nAvisos, emails: nEmails, diag };
 }
