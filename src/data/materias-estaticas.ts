@@ -2008,7 +2008,143 @@ const PEROTTI_ACERTO = `<p>O FURIA Novorizontino acertou a contratação do cent
 <p>Se confirmado, Perotti vai ser mais um nome no ataque para a estreia do clube na Série A. A notícia chega no mesmo dia em que o FURIA Novorizontino anunciou oficialmente o zagueiro Jefferson Maciel, ex-Avaí, com contrato até 2028.</p>
 <p>O Portal O Novorizontino vai acompanhar e publicar a confirmação quando o clube anunciar. Todas as chegadas, saídas e negociações estão no <a href="/mercado">Placar do Mercado 2027</a>.</p>`;
 
+const COMO_CHEGAR_JORJAO = `
+<p class="m-credito">Serviço · guia para quem vem ver o FURIA Novorizontino no Jorjão</p>
+
+<p>O Paulistão 2027 traz quatro jogos do FURIA Novorizontino em Novo Horizonte na primeira fase: <strong>Capivariano (13/01)</strong>, <strong>Red Bull Bragantino (17/01)</strong>, <strong>Portuguesa (31/01)</strong> e <strong>São Paulo (14/02)</strong>. Na coletiva da parceria com a FURIA, o clube garantiu que todos os jogos como mandante em 2027 serão no Jorjão. Este guia reúne o que você precisa saber para chegar à cidade e ao estádio, de carro, de ônibus ou de avião.</p>
+
+<div class="m-stats">
+  <div><b>~410 km</b><span>de São Paulo</span></div>
+  <div><b>52 km</b><span>de Catanduva</span></div>
+  <div><b>93 km</b><span>do aeroporto de Rio Preto</span></div>
+</div>
+
+<h2>Onde fica o Jorjão</h2>
+<p>O Estádio Doutor Jorge Ismael de Biasi, o Jorjão, fica na <strong>Avenida Domingos Baraldo, na Vila Patti</strong>, em Novo Horizonte (SP). A página de estrutura do clube traz o número 2879, e o contato do clube usa o 2870. Segundo o clube, o estádio comporta 16 mil pessoas e foi inaugurado em 22 de março de 1987.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/jorjao-drone-foto.webp" alt="Vista aérea do estádio Jorge Ismael de Biasi, com o gramado e as arquibancadas em preto e amarelo" loading="lazy">
+  <figcaption>O Jorjão visto de cima · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>De carro, saindo de São Paulo</h2>
+<p>São cerca de <strong>410 km</strong> pela rota que o guia de estradas EmSampa calcula: Rodovia dos Bandeirantes (SP-348), Washington Luís (SP-310) até Araraquara, depois SP-331 por Ibitinga e SP-304 por Borborema até Novo Horizonte. No caminho há <strong>sete praças de pedágio</strong>: Caieiras, Itupeva, Sumaré e Limeira, na Bandeirantes, e Rio Claro, Itirapina e Araraquara, na Washington Luís.</p>
+<p>Outra opção é seguir pela SP-333, por Itápolis. O site Como Chegar calcula esse caminho em 419 km e 4h46 sem paradas. Quem sai de Campinas faz o mesmo trajeto a partir da Bandeirantes.</p>
+
+<h2>Da região</h2>
+<table class="m-tabela">
+  <thead><tr><th>Saindo de</th><th>Distância</th><th>Caminho</th></tr></thead>
+  <tbody>
+    <tr><td>Catanduva</td><td>52 km, cerca de 50 min</td><td>SP-321 (Cezário José de Castilho)</td></tr>
+    <tr><td>São José do Rio Preto</td><td>cerca de 87 km</td><td>Vicinal por Urupês, a mais rápida segundo o ge</td></tr>
+    <tr><td>Ribeirão Preto</td><td>169 km</td><td>SP-322, SP-333 e SP-304, com três pedágios</td></tr>
+  </tbody>
+</table>
+<p>Segundo levantamento do ge, a SP-321, vinda de Catanduva, é quase toda de pista simples, assim como a SP-304 no trecho por Sales. A vicinal por Urupês é o caminho mais rápido a partir de Rio Preto, mas tem muito caminhão e trechos difíceis para ultrapassar. Para quem volta de noite depois do jogo, vale programar a viagem com calma.</p>
+
+<h2>De ônibus</h2>
+<div class="m-painel">
+  <h3>Rodoviária de Novo Horizonte</h3>
+  <p>Rua José Alves do Valê, 90. A Piracicabana é a viação que aparece nos sites de passagem para a cidade, com linhas para a Rodoviária do Tietê (São Paulo), Campinas, Araraquara e São Carlos, entre outros destinos.</p>
+</div>
+<p>Na consulta feita pelo portal em 14 de dezembro no site Omio, a linha entre Novo Horizonte e a capital tinha <strong>três saídas diretas por dia</strong>, com a viagem mais rápida em cerca de 7h20 e passagens a partir de R$ 219. Horários e preços mudam, então confira na compra.</p>
+
+<h2>De avião</h2>
+<p>O aeroporto mais próximo é o de <strong>São José do Rio Preto</strong>, a 93 km do Jorjão, segundo o ge, que lembra que a oferta de voos diretos para lá é limitada. Do aeroporto, a viagem por estrada leva cerca de uma hora e meia. Quem chega por Campinas ou São Paulo encara o trajeto inteiro por terra.</p>
+
+<h2>Na cidade e no estádio</h2>
+<p>O Uber anunciou a chegada do aplicativo a Catanduva, Novo Horizonte e região em 2019. Nos jogos de 2023, o clube indicava o <strong>portão 3</strong> para a torcida da casa e o <strong>portão 4</strong> para a torcida visitante. Para o Paulistão 2027, o FURIA Novorizontino ainda não divulgou a operação de ingressos e portões; o portal publica assim que sair.</p>
+<p>Horário e transmissão de cada jogo ficam na página da partida: <a href="/jogo/paulistao-2027-r2-capivariano">Capivariano</a>, <a href="/jogo/paulistao-2027-r3-red-bull-bragantino">Red Bull Bragantino</a>, <a href="/jogo/paulistao-2027-r6-portuguesa">Portuguesa</a> e <a href="/jogo/paulistao-2027-r8-sao-paulo">São Paulo</a>. Vai dormir na região? Leia <a href="/noticias/onde-se-hospedar-novo-horizonte-jogo-jorjao-catanduva-rio-preto">onde se hospedar para ver o Tigre no Jorjão</a>.</p>
+`;
+
+const ONDE_FICAR = `
+<p class="m-credito">Serviço · guia para quem vem ver o FURIA Novorizontino no Jorjão</p>
+
+<p>Quem vem de longe para ver o FURIA Novorizontino no Jorjão precisa planejar a hospedagem com antecedência. Novo Horizonte tem poucas vagas, e quem não acha lugar na cidade costuma ficar em Catanduva ou em São José do Rio Preto, como fazem os próprios times visitantes.</p>
+
+<div class="m-stats">
+  <div><b>4</b><span>hospedagens no cadastro da cidade</span></div>
+  <div><b>52 km</b><span>até Catanduva</span></div>
+  <div><b>87 km</b><span>até Rio Preto</span></div>
+</div>
+
+<h2>Em Novo Horizonte: poucas vagas</h2>
+<p>Segundo levantamento do ge no cadastro da prefeitura, a cidade tem <strong>quatro opções de hospedagem</strong>: dois hotéis e duas pousadas. Três delas são pequenas. A maior, a Pousada Jardins, é usada pelo próprio clube para a concentração antes dos jogos em casa, e as reservas são feitas só por telefone ou pessoalmente, segundo o ge.</p>
+<p>Na prática, quem quer dormir em Novo Horizonte no dia do jogo deve reservar o quanto antes e confirmar direto com o estabelecimento.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/jorjao-fachada-natal-foto.webp" alt="Fachada do estádio com o escudo do Grêmio Novorizontino e as letras do nome Jorge Ismael em destaque" loading="lazy">
+  <figcaption>A fachada do Jorjão · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>Catanduva: a 52 km</h2>
+<p>É a alternativa mais usada pelos visitantes. Antes da final do Paulistão 2026 em Novo Horizonte, o Palmeiras ficou em Catanduva, lembra o ge. A viagem até o Jorjão leva cerca de 50 minutos pela SP-321.</p>
+<div class="m-painel">
+  <h3>ibis Catanduva</h3>
+  <p>Avenida Comendador Antonio Stocco, 949, Catanduva. Segundo o site da rede Accor, tem estacionamento e café da manhã, com entrada a partir das 15h e saída até as 12h.</p>
+</div>
+
+<h2>São José do Rio Preto: a cerca de 87 km</h2>
+<p>A maior cidade da região fica a cerca de 87 km pela estrada, segundo o site Como Chegar, ou quase 100 km, nas contas do ge, conforme o ponto de partida. Tem a maior oferta de hotéis e o aeroporto mais próximo, a 93 km do estádio. É onde ficam muitas delegações visitantes, segundo o ge. Em troca, a volta depois do jogo é mais longa.</p>
+
+<h2>Dicas para a volta</h2>
+<ol class="m-linha">
+  <li><time>01</time><div><b>Confira o horário</b>A FPF ainda não definiu os horários do Paulistão 2027. Jogo à noite pede hospedagem perto ou motorista descansado.</div></li>
+  <li><time>02</time><div><b>Estrada simples</b>A SP-321, entre Catanduva e Novo Horizonte, é quase toda de pista simples, segundo o ge.</div></li>
+  <li><time>03</time><div><b>Aplicativo</b>O Uber anunciou a chegada a Catanduva, Novo Horizonte e região em 2019.</div></li>
+</ol>
+
+<p>Para rotas, ônibus e o endereço do estádio, leia <a href="/noticias/como-chegar-novo-horizonte-jorjao-carro-onibus-aviao">como chegar a Novo Horizonte e ao Jorjão</a>. Horário e transmissão de cada jogo ficam na <a href="/tabela">tabela do Tigre</a>.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-como-chegar-jorjao',
+    titulo: 'Como chegar a Novo Horizonte e ao Jorjão: carro, ônibus e avião para ver o FURIA Novorizontino',
+    slug: 'como-chegar-novo-horizonte-jorjao-carro-onibus-aviao',
+    categoria: 'Serviço',
+    resumo_ia: 'O Tigre recebe Capivariano, Bragantino, Portuguesa e São Paulo no Jorjão pelo Paulistão 2027. Veja rotas e pedágios saindo da capital e da região, a rodoviária, o aeroporto mais próximo e o endereço do estádio.',
+    titulo_seo: 'Como chegar a Novo Horizonte e ao Jorjão',
+    descricao_seo: 'Rotas de carro de São Paulo, Catanduva, Rio Preto e Ribeirão, ônibus para a rodoviária, aeroporto mais próximo e endereço do Jorjão, casa do FURIA Novorizontino.',
+    palavras_chave: ['como chegar Novo Horizonte', 'como chegar ao Jorjão', 'Novo Horizonte SP distância São Paulo', 'ônibus São Paulo Novo Horizonte', 'aeroporto mais próximo Novo Horizonte', 'Estádio Jorge Ismael de Biasi endereço', 'FURIA Novorizontino Paulistão 2027'],
+    faq: [
+      { pergunta: 'Qual a distância entre São Paulo e Novo Horizonte?', resposta: 'Cerca de 410 km pela Bandeirantes, Washington Luís, SP-331 e SP-304, com sete praças de pedágio, segundo o guia EmSampa. Pela SP-333, via Itápolis, são cerca de 419 km.' },
+      { pergunta: 'Qual o endereço do Jorjão?', resposta: 'Avenida Domingos Baraldo, na Vila Patti, em Novo Horizonte (SP). A página de estrutura do clube traz o número 2879.' },
+      { pergunta: 'Qual o aeroporto mais próximo de Novo Horizonte?', resposta: 'O de São José do Rio Preto, a 93 km do Jorjão, segundo o ge, com oferta limitada de voos diretos.' },
+      { pergunta: 'Tem ônibus de São Paulo para Novo Horizonte?', resposta: 'Sim. A Piracicabana liga a Rodoviária do Tietê à rodoviária de Novo Horizonte. Na consulta de 14 de dezembro, eram três saídas diretas por dia, com a viagem mais rápida em cerca de 7h20.' },
+    ],
+    conteudo: COMO_CHEGAR_JORJAO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/como-chegar-novo-horizonte-jorjao.webp',
+    capa_mobile: '/img/materias/como-chegar-novo-horizonte-jorjao-mobile.webp',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-14T17:33:00-03:00',
+    fonte_nome: 'FURIA Novorizontino, ge, EmSampa, Como Chegar e Omio',
+    fonte_url: 'https://www.gremionovorizontino.com.br/estrutura/',
+  },
+  {
+    id: 'estatica-onde-ficar-novo-horizonte',
+    titulo: 'Onde se hospedar para ver o Tigre no Jorjão: as poucas vagas em Novo Horizonte e as opções em Catanduva e Rio Preto',
+    slug: 'onde-se-hospedar-novo-horizonte-jogo-jorjao-catanduva-rio-preto',
+    categoria: 'Serviço',
+    resumo_ia: 'Novo Horizonte tem só quatro opções de hospedagem no cadastro da cidade, e a maior recebe a concentração do clube. Veja por que os visitantes ficam em Catanduva ou Rio Preto e o que considerar na volta depois do jogo.',
+    titulo_seo: 'Onde ficar em Novo Horizonte para ver o Tigre',
+    descricao_seo: 'Hotéis e pousadas em Novo Horizonte são poucos. Veja as opções na cidade, em Catanduva (52 km) e em Rio Preto para ver o FURIA Novorizontino no Jorjão.',
+    palavras_chave: ['hotel Novo Horizonte SP', 'onde ficar em Novo Horizonte', 'pousada Novo Horizonte SP', 'hotel Catanduva perto de Novo Horizonte', 'hospedagem jogo Novorizontino', 'Jorjão hotel perto'],
+    faq: [
+      { pergunta: 'Quantos hotéis tem em Novo Horizonte?', resposta: 'Segundo levantamento do ge no cadastro da prefeitura, são quatro opções de hospedagem: dois hotéis e duas pousadas, três delas pequenas.' },
+      { pergunta: 'Onde os times visitantes ficam quando jogam em Novo Horizonte?', resposta: 'Em geral em Catanduva, a 52 km, ou em São José do Rio Preto, segundo o ge. O Palmeiras ficou em Catanduva antes da final do Paulistão 2026.' },
+      { pergunta: 'Qual a distância de Catanduva até o Jorjão?', resposta: 'São 52 km, cerca de 50 minutos pela SP-321, segundo o ge.' },
+    ],
+    conteudo: ONDE_FICAR.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/onde-ficar-novo-horizonte-jorjao.webp',
+    capa_mobile: '/img/materias/onde-ficar-novo-horizonte-jorjao-mobile.webp',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-14T17:34:00-03:00',
+    fonte_nome: 'ge, Antenados no Futebol, Accor e Uber',
+    fonte_url: 'https://www.antenadosnofutebol.com.br/campeonatos-nacionais/8b2a534c-c227-42db-a9f9-fcdbb6a125c2-aeroporto-a-93-km-e-poucas-opcoes-de-hospedagem-devem-desafiar-rivais-do-novorizontino-na-serie-a-de-2027',
+  },
   {
     id: 'estatica-perotti-acerto',
     titulo: 'Perotti, ex-Sport, acerta com o FURIA Novorizontino, segundo jornalista',
