@@ -1654,7 +1654,7 @@ const FURIA_MAJOR = `<p>Duas semanas depois de anunciar a parceria com o Novoriz
 <p>Na prática, a pantera que está no peito da nova camisa do Tigre agora é campeã do mundo. A partir de 10 de janeiro, na estreia contra o Corinthians, o escudo que estreia em campo carrega um título mundial, ainda que conquistado nos servidores, e não nos gramados.</p>
 `;
 
-const RAIO_X_MERCADO = `<p>A dois dias da reapresentação do elenco, marcada para terça-feira (16), o mercado do FURIA Novorizontino para a primeira Série A da história já tem renovações fechadas, reforços encaminhados, negociações abertas, especulações sem confirmação e uma lista longa de saídas. O Portal O Novorizontino reuniu tudo o que foi publicado até agora e separou o que é fato do que ainda é boato.</p>
+const RAIO_X_MERCADO = `<p>A três dias da reapresentação do elenco, marcada para quarta-feira (16), o mercado do FURIA Novorizontino para a primeira Série A da história já tem renovações fechadas, reforços encaminhados, negociações abertas, especulações sem confirmação e uma lista longa de saídas. O Portal O Novorizontino reuniu tudo o que foi publicado até agora e separou o que é fato do que ainda é boato.</p>
 
 <p>Entra aqui só o que tem fonte identificada. O status de cada nome está indicado, e as informações valem até a publicação desta matéria.</p>
 
@@ -1711,7 +1711,7 @@ const RAIO_X_MERCADO = `<p>A dois dias da reapresentação do elenco, marcada pa
 
 <h2>O que olhar nos próximos dias</h2>
 
-<p>A reapresentação de terça (16) costuma ser o momento dos primeiros anúncios oficiais. Os nomes que aparecerem no CT são o sinal mais forte de negócio fechado. No dia seguinte, a apresentação de David Braga no Remo vai mostrar se a negociação avançou. A estreia no Paulistão, contra o Corinthians, está marcada para 10 de janeiro.</p>
+<p>A reapresentação de quarta (16) costuma ser o momento dos primeiros anúncios oficiais. Os nomes que aparecerem no CT são o sinal mais forte de negócio fechado. No dia seguinte, a apresentação de David Braga no Remo vai mostrar se a negociação avançou. A estreia no Paulistão, contra o Corinthians, está marcada para 10 de janeiro.</p>
 
 <p>O <a href="/mercado">Placar do Mercado</a> do Portal mostra todos esses nomes num só lugar, com o status e a fonte de cada um.</p>
 
@@ -1728,11 +1728,13 @@ const FERIAS_ELENCO = `<p>A folga do elenco campeão da Série B está acabando.
 
 <p>No dia seguinte, foi a vez do zagueiro <strong>Patrick</strong>. Em publicação conjunta com a companheira, no mesmo cenário, a legenda resumiu o clima: <em>"Vivendo um sonho"</em>. Nos comentários, a torcida aproveitou para lembrar a temporada do defensor, um dos pilares da campanha do título.</p>
 
-<p>Quem também passou por Orlando foi <strong>Renato Palm</strong>, agora em ritmo de aposentado. O zagueiro, que <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">encerrou a carreira</a> aos 35 anos com o título da Série B, publicou fotos com a família no Universal Studios. São as primeiras férias de quem não vai precisar voltar para a pré-temporada.</p>
+<p>Quem também passou por Orlando foi <strong>Renato Palm</strong>, agora em ritmo de aposentado. O zagueiro, que <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">encerrou a carreira</a> aos 35 anos com o título da Série B, aproveitou a primeira folga de aposentado para um roteiro completo pelos parques de Orlando. Pelas fotos que publicou com a família, passou pelo Magic Kingdom, pelo Animal Kingdom, pelo Epcot, pelo Universal Studios e pelo Islands of Adventure, e ainda foi ao Kia Center, a arena do Orlando Magic. São as primeiras férias de quem não vai precisar voltar para a pré-temporada.</p>
 
-<h2>Juninho: volta ao mundo e 15 horas de voo</h2>
+<h2>Juninho: três países na Ásia e 15 horas de voo</h2>
 
-<p>O volante <strong>Juninho</strong>, autor do gol do título, escolheu um roteiro mais distante. Pelo que o próprio jogador mostrou nas redes durante a folga, a viagem passou por Tailândia e Dubai. Neste domingo (13), ele registrou a volta: primeiro num aeroporto, avisando que já eram 12 horas de viagem, depois a bordo de um voo com conexão no Catar e destino a São Paulo, com o painel marcando 14h39 de trajeto. A legenda foi bem-humorada: <em>"Só mais 15 horinha"</em>.</p>
+<p>O volante <strong>Juninho</strong>, autor do gol do título, foi o que mais longe chegou. O roteiro começou na Indonésia: no fim de novembro, ele publicou fotos no alto de um penhasco sobre o mar e escreveu que o país tinha sido muito mais do que paisagens bonitas e praias paradisíacas. Depois veio a Tailândia, com foto sentado na areia branca entre paredões de pedra e uma legenda apaixonada: <em>"Tailândia você ganhou todo meu coração"</em>. A última parada foi a Malásia, com a pose noturna em frente às Torres Petronas, em Kuala Lumpur.</p>
+
+<p>Neste domingo (13), ele registrou a volta: primeiro num aeroporto, avisando que já eram 12 horas de viagem, depois a bordo de um voo com conexão no Catar e destino a São Paulo, com o painel marcando 14h39 de trajeto. A legenda foi bem-humorada: <em>"Só mais 15 horinha"</em>.</p>
 
 <p>O timing é perfeito. Se o roteiro não mudar, Juninho desembarca no Brasil com folga para estar em Novo Horizonte na quarta.</p>
 
@@ -1748,10 +1750,10 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     titulo: 'Castelo, parque e 15 horas de voo: como o elenco do Tigre curtiu as férias antes da reapresentação',
     slug: 'ferias-elenco-furia-novorizontino-disney-orlando-juninho-reapresentacao',
     categoria: 'Clube',
-    resumo_ia: 'Jordi e Patrick no Magic Kingdom, Renato Palm na Universal e Juninho voltando de uma viagem pela Ásia e pelo Oriente Médio. O que os jogadores publicaram na folga antes da reapresentação de quarta (16).',
+    resumo_ia: 'Jordi e Patrick no Magic Kingdom, Renato Palm num roteiro pelos parques de Orlando e Juninho voltando de Indonésia, Tailândia e Malásia. O que os jogadores publicaram na folga antes da reapresentação de quarta (16).',
     titulo_seo: 'Férias do elenco do Novorizontino: Disney, Orlando e Juninho',
-    descricao_seo: 'Jordi, Patrick e Renato Palm em Orlando, Juninho de volta após 15 horas de voo: como o elenco do FURIA Novorizontino curtiu as férias antes da reapresentação de 16 de dezembro.',
-    palavras_chave: ['férias Novorizontino', 'jogadores Novorizontino Disney', 'Jordi Novorizontino', 'Patrick Novorizontino', 'Juninho Novorizontino', 'reapresentação Novorizontino 2027', 'FURIA Novorizontino pré-temporada'],
+    descricao_seo: 'Jordi, Patrick e Renato Palm em Orlando, Juninho de volta da Indonésia, Tailândia e Malásia: como o elenco do FURIA Novorizontino curtiu as férias antes da reapresentação de 16 de dezembro.',
+    palavras_chave: ['férias Novorizontino', 'jogadores Novorizontino Disney', 'Jordi Novorizontino', 'Patrick Novorizontino', 'Juninho Novorizontino', 'Renato Palm', 'reapresentação Novorizontino 2027', 'FURIA Novorizontino pré-temporada'],
     faq: [
       { pergunta: 'Quando o elenco do Novorizontino se reapresenta?', resposta: 'A reapresentação está marcada para quarta-feira, 16 de dezembro, em Novo Horizonte, para o início da pré-temporada de 2027.' },
       { pergunta: 'Quando é a estreia do FURIA Novorizontino em 2027?', resposta: 'Contra o Corinthians, fora de casa, em 10 de janeiro, pela primeira rodada do Paulistão.' },
@@ -1770,7 +1772,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     titulo: 'Raio-X do mercado: quem fica, quem chega, quem negocia e quem sai do FURIA Novorizontino para a Série A',
     slug: 'raio-x-mercado-furia-novorizontino-2027-reforcos-especulacoes-saidas',
     categoria: 'Mercado',
-    resumo_ia: 'Hereda, Marcelo Hermes e Yago Felipe encaminhados, Vinícius e David Braga em negociação, Rômulo em aberto, Carlos Eduardo só na especulação e dez saídas confirmadas. O Portal separa o que é fato do que é boato antes da reapresentação de terça (16).',
+    resumo_ia: 'Hereda, Marcelo Hermes e Yago Felipe encaminhados, Vinícius e David Braga em negociação, Rômulo em aberto, Carlos Eduardo só na especulação e dez saídas confirmadas. O Portal separa o que é fato do que é boato antes da reapresentação de quarta (16).',
     titulo_seo: 'Mercado do Novorizontino 2027: reforços, especulações e saídas',
     descricao_seo: 'Tudo sobre o mercado do FURIA Novorizontino para a Série A 2027: Hereda, Marcelo Hermes, Yago Felipe, Vinícius, David Braga, Rômulo, renovações e as dez saídas.',
     palavras_chave: ['mercado Novorizontino 2027', 'reforços Novorizontino Série A', 'FURIA Novorizontino contratações', 'Hereda Novorizontino', 'Marcelo Hermes Novorizontino', 'David Braga Novorizontino', 'Vinícius Novorizontino', 'saídas Novorizontino 2027'],
