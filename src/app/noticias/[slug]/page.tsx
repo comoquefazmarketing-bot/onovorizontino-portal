@@ -19,6 +19,7 @@ import { linkarElenco } from '@/lib/links-elenco';
 import { assuntosDaMateria } from '@/data/assuntos';
 import { materiaAuto } from '@/lib/materias-auto';
 import GoogleRrm from '@/components/portal/GoogleRrm';
+import ApoieChamada from '@/components/portal/ApoieChamada';
 
 const SITE_NAME = 'Portal O Novorizontino';
 const ORG_ID    = 'https://www.onovorizontino.com.br/#organization';
@@ -366,6 +367,8 @@ export default async function NoticiaSlugPage({ params }: Props) {
             credito={'credito_capa' in post ? post.credito_capa : null}
           />
         </div>
+
+        <ApoieChamada />
 
         <BannerPatrocinado espaco="banner-portal" className="mt-8" />
 
