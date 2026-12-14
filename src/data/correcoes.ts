@@ -2,6 +2,12 @@
 export type Correcao = { data: string; slug: string; titulo: string; oQue: string };
 export const CORRECOES: Correcao[] = [
   {
+    data: '2026-12-14',
+    slug: 'raio-x-mercado-furia-novorizontino-2027-reforcos-especulacoes-saidas',
+    titulo: 'Raio-X do mercado: quem fica, quem chega, quem negocia e quem sai do FURIA Novorizontino para a Série A',
+    oQue: 'A matéria dizia que o atacante David Braga pretende se reapresentar ao Remo na quarta-feira (17). O dia 17 de dezembro é uma quinta-feira. O texto foi corrigido.',
+  },
+  {
     data: '2026-12-13',
     slug: 'raio-x-mercado-furia-novorizontino-2027-reforcos-especulacoes-saidas',
     titulo: 'Raio-X do mercado: quem fica, quem chega, quem negocia e quem sai do FURIA Novorizontino para a Série A',
