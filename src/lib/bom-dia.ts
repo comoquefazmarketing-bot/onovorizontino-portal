@@ -100,12 +100,14 @@ export async function sairNewsletter(email: string, token: string) {
 const SITE = 'https://www.onovorizontino.com.br';
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** Envia o e-mail do dia (só se houver RESEND_API_KEY e NEWSLETTER_REMETENTE configurados). */
-export async function enviarNewsletter() {
+export async function enviarNewsletter(teste?: string): Promise<number> {
   const chave = process.env.RESEND_API_KEY, de = process.env.NEWSLETTER_REMETENTE;
   if (!chave || !de) return 0;
   await garantirBomDia();
   const r = await resumoDoDia();
-  const lista = await sql(`SELECT email FROM tfc_newsletter WHERE ativo AND (ultimo_envio IS NULL OR ultimo_envio < $1::date) LIMIT 500`, [r.dia]);
+  // Teste (admin): manda só para o e-mail informado, sem marcar envio na lista.
+  const lista = teste ? [{ email: teste }]
+    : await sql(`SELECT email FROM tfc_newsletter WHERE ativo AND (ultimo_envio IS NULL OR ultimo_envio < $1::date) LIMIT 500`, [r.dia]);
   let enviados = 0;
   for (const l of lista) {
     const email = l.email!;
@@ -121,7 +123,8 @@ export async function enviarNewsletter() {
       method: 'POST', headers: { Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(8000),
       body: JSON.stringify({ from: de, to: email, subject: `☀️ Bom dia, Tigre: ${r.destaques[0]?.titulo ?? 'o resumo do dia'}`, html }),
     }).catch(() => null);
-    if (res?.ok) { enviados++; await sql(`UPDATE tfc_newsletter SET ultimo_envio = $2::date WHERE email = $1`, [email, r.dia]); }
+    if (res?.ok) { enviados++; if (!teste) await sql(`UPDATE tfc_newsletter SET ultimo_envio = $2::date WHERE email = $1`, [email, r.dia]); }
+    else if (teste) throw new Error(`Resend respondeu ${res?.status ?? 'sem resposta'}: ${res ? (await res.text()).slice(0, 200) : ''}`);
   }
   return enviados;
 }
