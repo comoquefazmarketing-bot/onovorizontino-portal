@@ -9,6 +9,7 @@ import { buscarPartida, listarPartidas, type Partida } from './tigre-fc/rodada';
 import { idTimeEspn, LIGAS_ESPN } from './tigre-fc/fontes';
 import { carregarAliases, mapearAtleta } from './tigre-fc/automacao';
 import { darXp } from './tigre-fc/jogador';
+import { classificar, narrar, placarDoTexto, type TipoLance } from './narracao';
 
 export const JANELA_NOTAS_H = 72;
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
@@ -39,7 +40,7 @@ export async function partidaEmFoco(): Promise<Partida | null> {
 }
 
 // ── ESPN ao vivo ───────────────────────────────────────────────────────────
-type Lance = { minuto: string; tipo: string; texto: string; nosso: boolean | null };
+export type Lance = { id: string; minuto: string; tipo: string; texto: string; nosso: boolean | null; chave: TipoLance; frase: string };
 type Estatistica = { nome: string; nov: string; adv: string };
 type Escalado = { nome: string; numero: number | null; atletaId: string | null; titular: boolean; entrou: boolean; saiu: boolean };
 export type AoVivo = {
@@ -73,7 +74,16 @@ export async function aoVivo(partidaId: string): Promise<AoVivo | null> {
     headers: { Accept: 'application/json', 'User-Agent': 'onovorizontino.com.br (Central do Jogo)' }, cache: 'no-store', signal: AbortSignal.timeout(8000),
   });
   if (!r.ok) return null;
-  const d = (await r.json()) as J;
+  const p = await buscarPartida(partidaId).catch(() => null);
+  const res = await lerResumo((await r.json()) as J, time, p?.adversario ?? 'Adversário', (p?.mando ?? 'casa') === 'casa');
+  if (kvDisponivel) { try { await kv(['SET', chave, JSON.stringify(res), 'EX', res.estado === 'in' ? 25 : res.estado === 'post' ? 600 : 120]); } catch { /* ok */ } }
+  // Lance a lance automático: avisos de gol, expulsão, início, intervalo e fim; matéria do resultado no apito final
+  if (p) { const { depoisDaLeitura } = await import('./lance-a-lance'); await depoisDaLeitura(p, ref, res).catch(() => null); }
+  return res;
+}
+
+/** Lê o resumo da ESPN (usado ao vivo e no replay de jogos antigos). */
+export async function lerResumo(d: J, time: number, adversario: string, mandoCasa: boolean): Promise<AoVivo> {
   const comp = g(d, 'header', 'competitions', 0);
   const comps = (g(comp, 'competitors') as J[] | undefined) ?? [];
   const nosso = comps.find((c) => Number(g(c, 'team', 'id')) === time);
@@ -82,10 +92,23 @@ export async function aoVivo(partidaId: string): Promise<AoVivo | null> {
   const st = g(comp, 'status');
   const estado = (txt(g(st, 'type', 'state')) || 'pre') as AoVivo['estado'];
 
-  const lances: Lance[] = ((g(d, 'keyEvents') as J[] | undefined) ?? []).map((e) => {
+  // Lances em ordem do jogo, com o placar corrente para narrar intervalo e fim
+  let corrente: { nov: number; adv: number } | null = { nov: 0, adv: 0 };
+  const lances: Lance[] = ((g(d, 'keyEvents') as J[] | undefined) ?? []).map((e, i) => {
     const tid = Number(g(e, 'team', 'id'));
-    return { minuto: txt(g(e, 'clock', 'displayValue')), tipo: txt(g(e, 'type', 'text')), texto: txt(g(e, 'text')) || txt(g(e, 'shortText')), nosso: tid ? tid === time : null };
-  }).filter((l) => l.tipo || l.texto).reverse().slice(0, 60);
+    const bruto = {
+      id: txt(g(e, 'id')) || `${i}`, tipoTexto: txt(g(e, 'type', 'text')), texto: txt(g(e, 'text')) || txt(g(e, 'shortText')),
+      minuto: txt(g(e, 'clock', 'displayValue')), timeId: tid || null,
+      atletas: ((g(e, 'participants') as J[] | undefined) ?? []).map((x) => txt(g(x, 'athlete', 'displayName'))).filter(Boolean),
+    };
+    const chaveL = classificar(bruto);
+    const nossoL = tid ? tid === time : null;
+    const pt = placarDoTexto(bruto.texto, adversario);
+    if (pt) corrente = pt;
+    else if ((chaveL === 'gol') && corrente && nossoL !== null) corrente = nossoL ? { ...corrente, nov: corrente.nov + 1 } : { ...corrente, adv: corrente.adv + 1 };
+    return { id: bruto.id, minuto: bruto.minuto, tipo: bruto.tipoTexto, texto: bruto.texto, nosso: nossoL, chave: chaveL,
+      frase: narrar(bruto, chaveL, nossoL, adversario, ['gol', 'gol-contra', 'intervalo', 'fim'].includes(chaveL) ? corrente : null, mandoCasa) };
+  }).filter((l) => l.tipo || l.texto).reverse().slice(0, 80);
 
   const times = (g(d, 'boxscore', 'teams') as J[] | undefined) ?? [];
   const tn = times.find((t) => Number(g(t, 'team', 'id')) === time), ta = times.find((t) => Number(g(t, 'team', 'id')) !== time);
@@ -107,7 +130,6 @@ export async function aoVivo(partidaId: string): Promise<AoVivo | null> {
     placarNov: placar(nosso), placarAdv: placar(rival), lances, estatisticas,
     escalacao: jogadores.length ? { formacao: txt(g(roster, 'formation')) || null, jogadores } : null,
   };
-  if (kvDisponivel) { try { await kv(['SET', chave, JSON.stringify(res), 'EX', estado === 'in' ? 25 : estado === 'post' ? 600 : 120]); } catch { /* ok */ } }
   return res;
 }
 

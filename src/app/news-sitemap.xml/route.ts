@@ -1,5 +1,5 @@
 // Sitemap do Google Notícias: só matérias das últimas 48 horas, no formato news:news.
-import { materiasPublicadas } from '@/data/materias-estaticas';
+import { todasMaterias } from '@/lib/materias-auto';
 
 export const revalidate = 300;
 const BASE = 'https://www.onovorizontino.com.br';
@@ -7,7 +7,7 @@ const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 export async function GET() {
   const limite = Date.now() - 48 * 3600 * 1000;
-  const itens = materiasPublicadas().filter((m) => new Date(m.criado_em).getTime() >= limite);
+  const itens = (await todasMaterias()).filter((m) => new Date(m.criado_em).getTime() >= limite);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
 ${itens.map((m) => `  <url>

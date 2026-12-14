@@ -1,0 +1,54 @@
+// Matérias geradas automaticamente pelo portal (por enquanto: o resultado de cada jogo do Tigre, no apito final).
+// Ficam no banco (Neon) e entram junto das matérias do código na página da matéria, na lista, nos sitemaps e no e-mail.
+import { sql, sqlTransacao, garantirSchema } from '@/lib/db';
+import { materiasPublicadas, type MateriaEstatica } from '@/data/materias-estaticas';
+
+let pronto: Promise<void> | null = null;
+function garantir() {
+  if (!pronto) {
+    pronto = garantirSchema().then(() => sqlTransacao([
+      { query: `CREATE TABLE IF NOT EXISTS tfc_materias_auto (
+          slug text PRIMARY KEY, titulo text NOT NULL, categoria text NOT NULL, resumo text NOT NULL, conteudo text NOT NULL,
+          imagem_capa text, palavras text NOT NULL DEFAULT '', partida_id text UNIQUE, criado_em timestamptz NOT NULL DEFAULT now())` },
+    ]).then(() => undefined)).catch((e) => { pronto = null; throw e; });
+  }
+  return pronto;
+}
+
+type Linha = { slug: string | null; titulo: string | null; categoria: string | null; resumo: string | null; conteudo: string | null; imagem_capa: string | null; palavras: string | null; criado_em: string | null };
+const paraMateria = (l: Linha): MateriaEstatica => ({
+  id: `auto-${l.slug}`, slug: l.slug!, titulo: l.titulo!, categoria: l.categoria!, resumo_ia: l.resumo!, conteudo: l.conteudo!,
+  autor_ia: 'Redação O Novorizontino', imagem_capa: l.imagem_capa, criado_em: new Date(l.criado_em!).toISOString(),
+  palavras_chave: (l.palavras ?? '').split('|').filter(Boolean), fonte_nome: 'ESPN', fonte_url: 'https://www.espn.com.br/futebol/',
+} as MateriaEstatica);
+
+export async function materiasAuto(limite = 60): Promise<MateriaEstatica[]> {
+  try {
+    await garantir();
+    return (await sql(`SELECT slug, titulo, categoria, resumo, conteudo, imagem_capa, palavras, criado_em FROM tfc_materias_auto ORDER BY criado_em DESC LIMIT ${Math.min(500, limite)}`)).map((l) => paraMateria(l as Linha));
+  } catch { return []; }
+}
+
+export async function materiaAuto(slug: string): Promise<MateriaEstatica | null> {
+  try {
+    await garantir();
+    const [l] = await sql(`SELECT slug, titulo, categoria, resumo, conteudo, imagem_capa, palavras, criado_em FROM tfc_materias_auto WHERE slug = $1`, [slug]);
+    return l ? paraMateria(l as Linha) : null;
+  } catch { return null; }
+}
+
+/** Grava a matéria de um jogo (uma por partida). Devolve true se for nova. */
+export async function salvarMateriaAuto(m: { slug: string; titulo: string; categoria: string; resumo: string; conteudo: string; imagem: string; palavras: string[]; partidaId: string }) {
+  await garantir();
+  const r = await sql(`INSERT INTO tfc_materias_auto (slug, titulo, categoria, resumo, conteudo, imagem_capa, palavras, partida_id)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT DO NOTHING RETURNING slug`,
+    [m.slug, m.titulo, m.categoria, m.resumo, m.conteudo, m.imagem, m.palavras.join('|'), m.partidaId]);
+  return r.length > 0;
+}
+
+/** Matérias do código + automáticas, mais novas primeiro. */
+export async function todasMaterias(): Promise<MateriaEstatica[]> {
+  const auto = await materiasAuto(200);
+  const slugs = new Set(auto.map((m) => m.slug));
+  return [...materiasPublicadas().filter((m) => !slugs.has(m.slug)), ...auto].sort((a, b) => b.criado_em.localeCompare(a.criado_em));
+}

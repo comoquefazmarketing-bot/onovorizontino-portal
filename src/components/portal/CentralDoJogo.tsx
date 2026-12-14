@@ -174,12 +174,12 @@ export default function CentralDoJogo({ id }: { id: string }) {
 
         {v?.lances && v.lances.length > 0 && (
           <section className="mt-8">
-            <Titulo sobre="Minuto a minuto" titulo="Lances" />
+            <Titulo sobre="Minuto a minuto" titulo={v.estado === 'in' ? 'Lance a lance · AO VIVO' : 'Lance a lance'} />
             <ol className="mt-3 divide-y divide-white/5 overflow-hidden rounded-2xl border border-white/10">
               {v.lances.map((l, i) => (
                 <li key={i} className={`flex gap-3 px-4 py-3 ${l.nosso ? 'bg-[#F5C400]/[.06]' : ''}`}>
                   <span className="w-12 shrink-0 text-sm font-black tabular-nums text-[#F5C400]">{l.minuto}</span>
-                  <span className="text-sm text-zinc-200"><b className="text-white">{l.tipo}</b>{l.texto ? ` · ${l.texto}` : ''}</span>
+                  <span className={`text-sm ${l.chave === 'gol' && l.nosso ? 'font-black text-[#F5C400]' : 'text-zinc-200'}`}>{l.frase ?? `${l.tipo}${l.texto ? ` · ${l.texto}` : ''}`}</span>
                 </li>
               ))}
             </ol>

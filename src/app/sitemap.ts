@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { materiasPublicadas } from '@/data/materias-estaticas';
+import { todasMaterias } from '@/lib/materias-auto';
 import { ELENCO_2027, TABELA_PAULISTAO_2027 } from '@/data/tigre-fc-2027';
 import { ASSUNTOS } from '@/data/assuntos';
 
@@ -60,7 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // Matérias do portal (o banco antigo está fora do ar; elas vivem em materias-estaticas.ts).
-  const materias: MetadataRoute.Sitemap = materiasPublicadas().map((m) => ({
+  const materias: MetadataRoute.Sitemap = (await todasMaterias()).map((m) => ({
     url: `${BASE}/noticias/${m.slug}`,
     lastModified: new Date(m.atualizado_em ?? m.criado_em),
     changeFrequency: 'daily' as const,

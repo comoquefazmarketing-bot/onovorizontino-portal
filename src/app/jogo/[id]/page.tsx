@@ -4,6 +4,8 @@ import CentralDoJogo from '@/components/portal/CentralDoJogo';
 import { buscarPartida } from '@/lib/tigre-fc/rodada';
 import { nomeCompeticao } from '@/lib/tigre-fc/pontuacao';
 import { CLUBE } from '@/data/clube';
+import { aoVivo } from '@/lib/central-jogo';
+import { jsonLdSeguro } from '@/lib/html-seguro';
 
 type Props = { params: Promise<{ id: string }> };
 export const dynamic = 'force-dynamic';
@@ -26,5 +28,25 @@ export default async function Page({ params }: Props) {
   const { id } = await params;
   const p = await buscarPartida(id).catch(() => null);
   if (!p || p.simulacao) notFound();
-  return <CentralDoJogo id={p.id} />;
+  // Transmissão ao vivo para o Google (LiveBlogPosting): cada lance narrado vira uma atualização com horário
+  const v = await aoVivo(p.id).catch(() => null);
+  const url = `https://www.onovorizontino.com.br/jogo/${p.id}`;
+  const confronto = p.mando === 'casa' ? `${CLUBE} x ${p.adversario}` : `${p.adversario} x ${CLUBE}`;
+  const inicio = new Date(p.inicio);
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'LiveBlogPosting', '@id': `${url}#ao-vivo`, url,
+    headline: `${confronto} ao vivo: lance a lance`, description: `Lance a lance de ${confronto} pelo ${nomeCompeticao(p.competicao)}.`,
+    datePublished: new Date(inicio.getTime() - 3600e3).toISOString(), coverageStartTime: new Date(inicio.getTime() - 3600e3).toISOString(),
+    coverageEndTime: new Date(inicio.getTime() + 3 * 3600e3).toISOString(),
+    publisher: { '@type': 'NewsMediaOrganization', name: 'Portal O Novorizontino', url: 'https://www.onovorizontino.com.br' },
+    about: { '@type': 'SportsEvent', name: confronto, startDate: p.inicio, ...(p.local ? { location: { '@type': 'Place', name: p.local } } : {}),
+      homeTeam: { '@type': 'SportsTeam', name: p.mando === 'casa' ? CLUBE : p.adversario }, awayTeam: { '@type': 'SportsTeam', name: p.mando === 'casa' ? p.adversario : CLUBE } },
+    liveBlogUpdate: (v?.lances ?? []).slice(0, 40).map((l) => ({ '@type': 'BlogPosting', headline: `${l.minuto ? `${l.minuto} ` : ''}${l.frase}`, articleBody: l.frase })),
+  };
+  return (
+    <>
+      {v && v.estado !== 'pre' && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(ld) }} />}
+      <CentralDoJogo id={p.id} />
+    </>
+  );
 }

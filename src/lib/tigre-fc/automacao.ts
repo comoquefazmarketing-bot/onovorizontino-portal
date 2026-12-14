@@ -299,6 +299,15 @@ export async function rodarAutomacao(origem: string) {
         // O e-mail da manhã sai pela programação de e-mails (/api/newsletter/programa).
       }
     }
+    // Lance a lance: num jogo em andamento (ou que acabou há pouco), lê a ESPN para avisar os lances e publicar o resultado
+    try {
+      const { partidaEmFoco, aoVivo } = await import('@/lib/central-jogo');
+      const foco = await partidaEmFoco();
+      if (foco && !foco.simulacao) {
+        const ini = new Date(foco.inicio).getTime();
+        if (Date.now() > ini - 15 * 60e3 && Date.now() < ini + 5 * 3600e3) await aoVivo(foco.id).then((v) => { if (v) feito.push(`ao-vivo:${v.estado}`); });
+      }
+    } catch (e) { registrar(`Ao vivo: ${(e as Error).message}`); }
     await lembretesDeTrava().then((n) => { if (n) { feito.push('lembretes'); registrar(`Lembrete de escalação enviado a ${n} torcedor(es).`); } })
       .catch((e) => registrar(`Lembretes: ${(e as Error).message}`));
     // Pré-temporada: quem passou quem no ranking de XP, 1× por dia

@@ -17,6 +17,7 @@ import { LINHA_JORNALISTA } from '@/data/expediente';
 import { htmlSeguro, jsonLdSeguro } from '@/lib/html-seguro';
 import { linkarElenco } from '@/lib/links-elenco';
 import { assuntosDaMateria } from '@/data/assuntos';
+import { materiaAuto } from '@/lib/materias-auto';
 
 const SITE_NAME = 'Portal O Novorizontino';
 const ORG_ID    = 'https://www.onovorizontino.com.br/#organization';
@@ -46,6 +47,8 @@ interface Props {
 async function getPost(slug: string) {
   const estatica = getMateriaEstatica(slug);
   if (estatica) return estatica;
+  const auto = await materiaAuto(slug);
+  if (auto) return auto;
   try {
     return await getPostBanco(slug);
   } catch {
