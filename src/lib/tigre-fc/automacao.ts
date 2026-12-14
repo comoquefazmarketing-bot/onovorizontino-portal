@@ -313,8 +313,11 @@ export async function rodarAutomacao(origem: string) {
     // Régua de engajamento (escalação pendente, baú, primeiros passos, matéria nova): a cada ~30 min, 1 por torcedor por dia
     if (await aCada('engajamento', 28 * 60)) {
       await import('./engajamento').then((m) => m.rodarLembretes())
-        .then((r) => { if (r.avisos || r.emails) { feito.push('engajamento'); registrar(`Engajamento: ${r.avisos} aviso(s), ${r.emails} e-mail(s).`); } })
-        .catch((e) => registrar(`Engajamento: ${(e as Error).message}`));
+        .then((r) => {
+          console.info(`[engajamento] ${r.avisos} aviso(s), ${r.emails} e-mail(s)`);
+          if (r.avisos || r.emails) { feito.push('engajamento'); registrar(`Engajamento: ${r.avisos} aviso(s), ${r.emails} e-mail(s).`); }
+        })
+        .catch((e) => { console.error('[engajamento] erro:', (e as Error).message); feito.push('engajamento-erro'); registrar(`Engajamento: ${(e as Error).message}`); });
     }
     // Pré-temporada: quem passou quem no ranking de XP, 1× por dia
     if (await aCada('social-xp', 24 * 3600)) {

@@ -100,7 +100,7 @@ export async function rodarLembretes(): Promise<{ avisos: number; emails: number
 
   // Torcedores ativos nos últimos 30 dias que ainda não receberam lembrete hoje
   const candidatos = await sql(
-    `SELECT u.id, u.email, u.criado_em, u.rastreio_off FROM tfc_usuarios u
+    `SELECT u.id, u.email, (u.criado_em < now() - interval '1 day') AS antigo, u.rastreio_off FROM tfc_usuarios u
       WHERE NOT u.banido AND NOT u.bot AND u.ultimo_acesso > now() - interval '30 days'
         AND NOT EXISTS (SELECT 1 FROM tfc_avisos a WHERE a.usuario_id = u.id AND (a.chave LIKE 'lembrete:%') AND a.criado_em >= $1::date)
       ORDER BY u.ultimo_acesso DESC LIMIT 500`, [dia]);
@@ -149,7 +149,7 @@ export async function rodarLembretes(): Promise<{ avisos: number; emails: number
     }
 
     // 4. Próximo dos primeiros passos (depois de 1 dia de conta, um lembrete por passo)
-    if (!l && agora - Date.parse(String(c.criado_em)) > 24 * 3600e3) {
+    if (!l && (c.antigo === 't' || (c.antigo as unknown) === true)) {
       const passos = await primeirosPassos(uid);
       const falta = passos.find((p) => !p.feito && p.id !== 'escalou' && !recebidos.has(`lembrete:passo:${p.id}`));
       if (falta) {
