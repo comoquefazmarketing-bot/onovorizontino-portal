@@ -5,10 +5,11 @@ import {
   assinar, verificar, callbackGoogle, COOKIE_NONCE, COOKIE_SESSAO, opcoesCookie, origemDe, origemPermitida, SESSAO_DIAS,
 } from '@/lib/tigre-fc/sessao';
 import { entrarComGoogle, creditarConvite } from '@/lib/tigre-fc/jogador';
+import { inscreverNewsletter } from '@/lib/bom-dia';
 
 export const dynamic = 'force-dynamic';
 
-type Estado = { o: string; v: string; n: string; exp: number };
+type Estado = { o: string; v: string; n: string; exp: number; w?: number };
 
 export async function GET(req: NextRequest) {
   const aqui = origemDe(req);
@@ -46,6 +47,9 @@ export async function GET(req: NextRequest) {
 
   // Chegou por convite (cookie gravado no link do amigo ou da liga): XP para os dois
   if (usuario.novo) await creditarConvite(usuario, req.cookies.get('tfc_convite')?.value).catch(() => false);
+
+  // Marcou "Quero receber o Bom dia, Tigre" no botão de entrar: inscreve o e-mail da conta
+  if (st.w === 1 && usuario.email) await inscreverNewsletter(usuario.email, 'login').catch(() => null);
 
   const exp = Math.floor(Date.now() / 1000) + SESSAO_DIAS * 86400;
   const sessao = assinar({ uid: usuario.id, nome: usuario.apelido || usuario.nome, avatar: usuario.avatar, email: usuario.email, exp });

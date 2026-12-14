@@ -2,6 +2,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { resumoDoDia } from '@/lib/bom-dia';
+import BomDiaEmail from '@/components/tigre-fc/jogador/BomDiaEmail';
 import InscricaoBomDia from '@/components/portal/InscricaoBomDia';
 import { CLUBE } from '@/data/clube';
 
@@ -45,6 +46,7 @@ export default async function Page() {
           <Link href="/tigre-fc/quem-e" className="rounded-2xl border border-[#F5C400]/40 bg-[#F5C400]/10 p-4 hover:bg-[#F5C400]/20"><span className="text-2xl">🐯</span><p className="font-black uppercase italic">Quem é o Tigre? de hoje</p><p className="text-xs text-zinc-400">+30 XP se acertar</p></Link>
           <Link href="/tigre-fc/ranking" className="rounded-2xl border border-white/10 p-4 hover:border-[#F5C400]/60"><span className="text-2xl">🏆</span><p className="font-black uppercase italic">Ranking da torcida</p><p className="text-xs text-zinc-400">{r.top.map((t, i) => `${i + 1}º ${t.nome}`).join(' · ') || 'Veja quem lidera'}</p></Link>
         </div>
+        <div className="mt-8"><BomDiaEmail destaque /></div>
         <div className="mt-8"><InscricaoBomDia origem="bom-dia" /></div>
       </div>
     </main>

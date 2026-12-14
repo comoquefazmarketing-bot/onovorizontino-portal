@@ -19,10 +19,18 @@ function GoogleG() {
   );
 }
 
-export default function BotaoGoogle({ volta = '/tigre-fc/perfil', texto = 'Entrar com Google', className = '' }: { volta?: string; texto?: string; className?: string }) {
+export default function BotaoGoogle({ volta = '/tigre-fc/perfil', texto = 'Entrar com Google', className = '', comEmail = true }: { volta?: string; texto?: string; className?: string; comEmail?: boolean }) {
   const [amb, setAmb] = useState<Ambiente>('normal');
   const [copiado, setCopiado] = useState(false);
-  const rota = `/api/auth/google?volta=${encodeURIComponent(volta)}`;
+  // Opção de receber o Bom dia, Tigre por e-mail (desmarcada: consentimento só vale se a pessoa marcar)
+  const [querEmail, setQuerEmail] = useState(false);
+  const rota = `/api/auth/google?volta=${encodeURIComponent(volta)}${comEmail && querEmail ? '&news=1' : ''}`;
+  const opcaoEmail = comEmail ? (
+    <label className="mt-3 flex cursor-pointer items-start gap-2 text-left text-[12px] leading-snug text-zinc-300">
+      <input type="checkbox" checked={querEmail} onChange={(e) => setQuerEmail(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-yellow-400" />
+      <span>Quero receber o <b className="text-white">Bom dia, Tigre</b> no meu e-mail (até 3 por dia, cancele quando quiser).</span>
+    </label>
+  ) : null;
 
   useEffect(() => {
     const ua = navigator.userAgent || '';
@@ -32,7 +40,7 @@ export default function BotaoGoogle({ volta = '/tigre-fc/perfil', texto = 'Entra
 
   const classe = `inline-flex items-center justify-center gap-3 rounded-xl bg-white px-6 py-4 text-[12px] font-black uppercase tracking-widest text-black transition-colors hover:bg-yellow-400 ${className}`;
 
-  if (amb === 'normal') return <a href={rota} className={classe}><GoogleG />{texto}</a>;
+  if (amb === 'normal') return <span className="inline-block"><a href={rota} className={classe}><GoogleG />{texto}</a>{opcaoEmail}</span>;
 
   // No navegador de verdade, já abre o login do Google (e depois volta para onde a pessoa estava)
   const host = typeof window !== 'undefined' ? window.location.host : '';

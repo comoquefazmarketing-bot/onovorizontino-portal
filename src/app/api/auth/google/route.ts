@@ -13,7 +13,9 @@ export async function GET(req: NextRequest) {
   if (!(await dentroDoLimite(`login:${idCliente(req)}`, 20, 600))) return NextResponse.redirect(`${origem}/tigre-fc/entrar?erro=muitas-tentativas`);
 
   const nonce = aleatorio();
-  const state = assinar({ o: origem, v: volta, n: nonce, exp: Math.floor(Date.now() / 1000) + 600 });
+  // w = 1: o torcedor marcou "Quero receber o Bom dia, Tigre" antes de entrar (consentimento registrado no retorno)
+  const querEmail = req.nextUrl.searchParams.get('news') === '1';
+  const state = assinar({ o: origem, v: volta, n: nonce, exp: Math.floor(Date.now() / 1000) + 600, ...(querEmail ? { w: 1 } : {}) });
   const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
   url.search = new URLSearchParams({
     client_id: process.env.AUTH_GOOGLE_ID!,

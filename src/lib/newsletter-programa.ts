@@ -101,6 +101,22 @@ export async function rodarProgramaEmails(): Promise<string | null> {
   const dia = diaSP();
   const log: string[] = [];
 
+  // Aviso único no Tigre FC (sino + celular) para quem tem conta e ainda não recebe o e-mail: ativa com um toque, sem e-mail extra
+  if (hora >= 12 && hora < 20 && kvDisponivel) {
+    try {
+      if ((await kv(['SET', 'email:aviso-ativar:2026-12', '1', 'NX', 'EX', 40 * 86400])) === 'OK') {
+        const quem = await sql(`SELECT u.id FROM tfc_usuarios u WHERE u.email IS NOT NULL AND NOT u.banido AND NOT u.bot
+           AND lower(u.email) NOT IN (SELECT email FROM tfc_newsletter WHERE ativo) LIMIT 2000`);
+        if (quem.length) {
+          const { salvarAvisos } = await import('@/lib/tigre-fc/social');
+          await salvarAvisos(quem.map((q) => ({ usuario: q.id!, chave: 'bomdia:ativar-email', icone: '☀️', link: '/tigre-fc/perfil#bom-dia-email',
+            texto: 'O Bom dia, Tigre agora chega no e-mail: notícias, mercado e o desafio do dia. Toque para ativar com um clique.' })));
+          log.push(`aviso para ativar o e-mail: ${quem.length}`);
+        }
+      }
+    } catch { /* tenta na próxima */ }
+  }
+
   // 1) Manhã
   if (hora < 10) {
     const n = await enviarNewsletter();
