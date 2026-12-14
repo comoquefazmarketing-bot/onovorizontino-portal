@@ -1730,6 +1730,8 @@ const FERIAS_ELENCO = `<p>A folga do elenco campeão da Série B está acabando.
 
 <p>Quem também passou por Orlando foi <strong>Renato Palm</strong>, agora em ritmo de aposentado. O zagueiro, que <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">encerrou a carreira</a> aos 35 anos com o título da Série B, aproveitou a primeira folga de aposentado para um roteiro completo pelos parques de Orlando. Pelas fotos que publicou com a família, passou pelo Magic Kingdom, pelo Animal Kingdom, pelo Epcot, pelo Universal Studios e pelo Islands of Adventure, e ainda foi ao Kia Center, a arena do Orlando Magic. São as primeiras férias de quem não vai precisar voltar para a pré-temporada.</p>
 
+<p>Outro que já está fora dos planos para 2027 escolheu a Europa. O zagueiro <strong>Carlinhos</strong>, que encerrou o empréstimo e está entre as <a href="/noticias/novorizontino-confirma-saida-de-10-jogadores">dez saídas confirmadas</a> pela diretoria, publicou foto em Paris, às margens do Sena e com a Torre Eiffel ao fundo.</p>
+
 <p>E não foram só os jogadores. Quem também passou por Orlando foi <strong>Roberto Biasi</strong>, o dono do clube. O Portal O Novorizontino viu nos stories uma foto dele ao lado de jogadores do elenco nos parques, registro que já não está mais disponível. Patrão e elenco campeão curtindo juntos a mesma folga: um retrato do clima que o título da Série B deixou.</p>
 
 <h2>Juninho: três países na Ásia e 15 horas de voo</h2>
@@ -1752,10 +1754,10 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     titulo: 'Castelo, parque, até o dono do clube e 15 horas de voo: como o elenco do Tigre curtiu as férias',
     slug: 'ferias-elenco-furia-novorizontino-disney-orlando-juninho-reapresentacao',
     categoria: 'Clube',
-    resumo_ia: 'Jordi e Patrick no Magic Kingdom, Renato Palm num roteiro pelos parques de Orlando, o dono do clube, Roberto Biasi, com o grupo e Juninho voltando de Indonésia, Tailândia e Malásia. O que os jogadores publicaram na folga antes da reapresentação de quarta (16).',
+    resumo_ia: 'Jordi e Patrick no Magic Kingdom, Renato Palm num roteiro pelos parques de Orlando, Carlinhos em Paris, o dono do clube, Roberto Biasi, com o grupo e Juninho voltando de Indonésia, Tailândia e Malásia. O que os jogadores publicaram na folga antes da reapresentação de quarta (16).',
     titulo_seo: 'Férias do elenco do Novorizontino: Disney, Orlando e Juninho',
     descricao_seo: 'Jordi, Patrick e Renato Palm em Orlando, Juninho de volta da Indonésia, Tailândia e Malásia: como o elenco do FURIA Novorizontino curtiu as férias antes da reapresentação de 16 de dezembro.',
-    palavras_chave: ['férias Novorizontino', 'jogadores Novorizontino Disney', 'Jordi Novorizontino', 'Patrick Novorizontino', 'Juninho Novorizontino', 'Renato Palm', 'Roberto Biasi', 'reapresentação Novorizontino 2027', 'FURIA Novorizontino pré-temporada'],
+    palavras_chave: ['férias Novorizontino', 'jogadores Novorizontino Disney', 'Jordi Novorizontino', 'Patrick Novorizontino', 'Juninho Novorizontino', 'Renato Palm', 'Carlinhos', 'Roberto Biasi', 'reapresentação Novorizontino 2027', 'FURIA Novorizontino pré-temporada'],
     faq: [
       { pergunta: 'Quando o elenco do Novorizontino se reapresenta?', resposta: 'A reapresentação está marcada para quarta-feira, 16 de dezembro, em Novo Horizonte, para o início da pré-temporada de 2027.' },
       { pergunta: 'Quando é a estreia do FURIA Novorizontino em 2027?', resposta: 'Contra o Corinthians, fora de casa, em 10 de janeiro, pela primeira rodada do Paulistão.' },
