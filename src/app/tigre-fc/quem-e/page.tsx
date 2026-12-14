@@ -20,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <><BoasVindas /><QuemEoTigre /><div className="border-t border-white/10 bg-black text-white"><MateriasDoPortal titulo="Agora leia sobre o Tigre" /></div></>;
+  return <><h1 className="sr-only">Quem é o Tigre? Desafio diário: descubra o jogador do FURIA Novorizontino</h1><BoasVindas /><QuemEoTigre /><div className="border-t border-white/10 bg-black text-white"><MateriasDoPortal titulo="Agora leia sobre o Tigre" /></div></>;
 }
