@@ -1,3 +1,4 @@
+import { eventoJogo } from '@/lib/evento-ld';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import CentralDoJogo from '@/components/portal/CentralDoJogo';
@@ -39,8 +40,8 @@ export default async function Page({ params }: Props) {
     datePublished: new Date(inicio.getTime() - 3600e3).toISOString(), coverageStartTime: new Date(inicio.getTime() - 3600e3).toISOString(),
     coverageEndTime: new Date(inicio.getTime() + 3 * 3600e3).toISOString(),
     publisher: { '@type': 'NewsMediaOrganization', name: 'Portal O Novorizontino', url: 'https://www.onovorizontino.com.br' },
-    about: { '@type': 'SportsEvent', name: confronto, startDate: p.inicio, ...(p.local ? { location: { '@type': 'Place', name: p.local } } : {}),
-      homeTeam: { '@type': 'SportsTeam', name: p.mando === 'casa' ? CLUBE : p.adversario }, awayTeam: { '@type': 'SportsTeam', name: p.mando === 'casa' ? p.adversario : CLUBE } },
+    about: { ...eventoJogo({ id: p.id, adversario: p.adversario, mando: p.mando, inicio: p.inicio,
+      horaConfirmada: true, local: p.local, competicao: p.competicao, nomeCompeticao: nomeCompeticao(p.competicao) }), '@context': undefined },
     liveBlogUpdate: (v?.lances ?? []).slice(0, 40).map((l) => ({ '@type': 'BlogPosting', headline: `${l.minuto ? `${l.minuto} ` : ''}${l.frase}`, articleBody: l.frase })),
   };
   return (

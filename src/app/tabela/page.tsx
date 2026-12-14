@@ -1,5 +1,6 @@
 // Tabela do FURIA Novorizontino no Paulistão 2027: jogos da 1ª fase (data, mando, horário quando a FPF divulgar),
 // participantes e atalhos para a Central do Jogo. Dados oficiais da FPF (tabela de 25/11/2026) + horários do banco.
+import { eventoJogo } from '@/lib/evento-ld';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { TABELA_PAULISTAO_2027, PAULISTAO_2027, TAG_PAULISTA_LABEL } from '@/data/tigre-fc-2027';
@@ -36,14 +37,10 @@ export default async function TabelaPage() {
     const placar = p && p.placarNov !== null && p.placarAdv !== null ? (j.mando === 'casa' ? `${p.placarNov} × ${p.placarAdv}` : `${p.placarAdv} × ${p.placarNov}`) : null;
     return { ...j, id, hora, local: p?.local ?? (j.mando === 'casa' ? 'Jorjão · Novo Horizonte' : PAULISTAO_2027.find((c) => c.nome === j.adversario)?.cidade ?? null), placar };
   });
-  const ld = jogos.map((j) => ({
-    '@context': 'https://schema.org', '@type': 'SportsEvent',
-    name: j.mando === 'casa' ? `${CLUBE} x ${j.adversario}` : `${j.adversario} x ${CLUBE}`,
-    startDate: j.hora ? `${j.data}T${j.hora}:00-03:00` : j.data, sport: 'Futebol', url: `${SITE}/jogo/${j.id}`,
-    homeTeam: { '@type': 'SportsTeam', name: j.mando === 'casa' ? CLUBE : j.adversario },
-    awayTeam: { '@type': 'SportsTeam', name: j.mando === 'casa' ? j.adversario : CLUBE },
-    ...(j.local ? { location: { '@type': 'Place', name: j.local } } : {}),
-    superEvent: { '@type': 'SportsEvent', name: 'Campeonato Paulista 2027' },
+  const ld = jogos.map((j) => eventoJogo({
+    id: j.id, adversario: j.adversario, mando: j.mando, local: j.local,
+    inicio: j.hora ? `${j.data}T${j.hora}:00-03:00` : j.data, horaConfirmada: Boolean(j.hora),
+    competicao: 'paulistao', nomeCompeticao: 'Campeonato Paulista 2027',
   }));
 
   return (
