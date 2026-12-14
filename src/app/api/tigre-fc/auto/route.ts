@@ -29,7 +29,7 @@ export async function GET(req: NextRequest) {
   }
   if (!dbDisponivel) return NextResponse.json({ ok: false, motivo: 'sem-banco' });
   if (!(await dentroDoLimite(`auto:${idCliente(req)}`, 12, 600))) return NextResponse.json({ ok: false, motivo: 'limite' }, { status: 429 });
-  try { return NextResponse.json(await rodarAutomacao('http')); }
+  try { const r = await rodarAutomacao('http'); console.info(`[auto] chamada · ${req.headers.get('user-agent')?.slice(0, 40) ?? '?'} · ${JSON.stringify((r as { feito?: string[] }).feito ?? [])}`); return NextResponse.json(r); }
   catch (e) { return NextResponse.json({ ok: false, motivo: String((e as Error).message).slice(0, 120) }, { status: 500 }); }
 }
 

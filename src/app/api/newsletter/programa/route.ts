@@ -10,6 +10,7 @@ export async function GET() {
   try {
     const r = await rodarProgramaEmails();
     if (r) await registrar(r);
+    console.info(`[newsletter] chamada · ${JSON.stringify(r).slice(0, 120)}`);
     return NextResponse.json({ ok: true, feito: r });
   } catch (e) {
     await registrar(`E-mails: ${(e as Error).message}`).catch(() => null);
