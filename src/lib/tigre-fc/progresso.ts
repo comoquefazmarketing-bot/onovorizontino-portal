@@ -3,7 +3,8 @@
 
 export type Acao = 'primeiro_login' | 'login_diario' | 'voto_mercado' | 'time_sonhos' | 'leitura' | 'bau_semanal'
   | 'escalou_rodada' | 'sequencia_5' | 'cravou_placar' | 'leitura_perfeita' | 'tigre_do_dia' | 'tigre_do_dia_rapido' | 'boato_palpite' | 'boato_acerto'
-  | 'duelo_aceito' | 'duelo_vitoria' | 'convite_amigo' | 'convite_aceito' | 'app_instalado' | 'mandar_moral' | 'enquete' | 'nota_jogo';
+  | 'duelo_aceito' | 'duelo_vitoria' | 'convite_amigo' | 'convite_aceito' | 'app_instalado' | 'mandar_moral' | 'enquete' | 'nota_jogo'
+  | 'primeiros_passos';
 
 export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: string }> = {
   primeiro_login: { xp: 50, rotulo: 'Boas-vindas ao Tigre FC' },
@@ -28,6 +29,7 @@ export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: strin
   mandar_moral:   { xp: 5, limiteDia: 3, rotulo: 'Mandou moral pra um torcedor' },
   enquete:        { xp: 5, limiteDia: 3, rotulo: 'Votou numa enquete do portal' },
   nota_jogo:      { xp: 15, rotulo: 'Deu as notas da torcida no jogo' },
+  primeiros_passos: { xp: 60, rotulo: 'Completou os primeiros passos' },
 };
 
 /** XP que dá para pegar todo dia, na ordem em que aparece para o jogador ("XP do dia"). */

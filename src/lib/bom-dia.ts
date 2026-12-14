@@ -14,12 +14,14 @@ export const TEMAS_AVISO = {
   social: 'Seguidores, moral e rivais',
   duelos: 'Duelos 1×1',
   mercado: 'Mercado e Vem ou Não Vem',
+  lembretes: 'Lembretes do jogo (escalação, baú e XP do dia)',
 } as const;
 export type TemaAviso = keyof typeof TEMAS_AVISO;
 
 /** Tema de um aviso pela chave (usado para respeitar a escolha do torcedor no push). */
 export function temaDaChave(chave: string): TemaAviso {
   if (chave.startsWith('bomdia:')) return 'bomdia';
+  if (/^(lembrete|xp-dia)/.test(chave)) return 'lembretes';
   if (/^(seguir|moral|convite|ranking|ultrapass)/.test(chave)) return 'social';
   if (chave.startsWith('duelo:')) return 'duelos';
   if (/^(boato|mercado)/.test(chave)) return 'mercado';

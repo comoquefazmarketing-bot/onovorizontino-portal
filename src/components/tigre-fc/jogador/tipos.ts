@@ -5,6 +5,7 @@ export type Painel = {
   patente: { nome: string; raridade: 'prata' | 'ouro' | 'neon' | 'lenda'; cor: string };
   semana: { id: string; fim: string; bauResgatado: boolean; bauXp: number;
     missoes: { id: string; titulo: string; meta: number; feito: number; completa: boolean; link: string; cta: string }[] };
+  primeirosPassos?: { passos: { id: string; titulo: string; feito: boolean; link: string; cta: string }[]; completos: boolean; bonusXp: number };
   ranking: { posicao: number | null; jogadores: number | null };
   historico: { rotulo: string; xp: number; quando: string | null }[];
   conquistas?: Record<string, string>;

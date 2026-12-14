@@ -226,6 +226,13 @@ export function garantirSchema(): Promise<void> {
           relevante boolean NOT NULL DEFAULT true, resumo text, por_ia boolean NOT NULL DEFAULT false,
           status text NOT NULL DEFAULT 'novo', rascunho text)` },
       { query: `CREATE INDEX IF NOT EXISTS tfc_radar_lista ON tfc_radar (relevante, status, encontrado_em DESC)` },
+      // Trilha do torcedor logado (pixel próprio): página e hora, apagada após 90 dias; desligável no perfil
+      { query: `ALTER TABLE tfc_usuarios ADD COLUMN IF NOT EXISTS rastreio_off boolean NOT NULL DEFAULT false` },
+      { query: `CREATE TABLE IF NOT EXISTS tfc_trilha (
+          id bigserial PRIMARY KEY, usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,
+          caminho text NOT NULL, criado_em timestamptz NOT NULL DEFAULT now())` },
+      { query: `CREATE INDEX IF NOT EXISTS tfc_trilha_usuario ON tfc_trilha (usuario_id, criado_em DESC)` },
+      { query: `CREATE INDEX IF NOT EXISTS tfc_trilha_data ON tfc_trilha (criado_em)` },
       // Termômetro de Pertinência: nota 0-100, faixa (verde publica sozinho, amarelo vai ao Felipe, cinza só registra)
       { query: `ALTER TABLE tfc_radar ADD COLUMN IF NOT EXISTS termometro smallint, ADD COLUMN IF NOT EXISTS faixa text,
           ADD COLUMN IF NOT EXISTS motivos text, ADD COLUMN IF NOT EXISTS descricao text, ADD COLUMN IF NOT EXISTS publicado_slug text` },

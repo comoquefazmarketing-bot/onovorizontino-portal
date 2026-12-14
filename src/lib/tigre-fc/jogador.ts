@@ -131,6 +131,12 @@ export async function painel(u: Usuario) {
   let bau = (por.bau_semanal ?? 0) > 0;
   if (!bau && progresso.every((m) => m.completa)) bau = (await darXp(u.id, 'bau_semanal', semana.id)).ganho > 0;
 
+  // Primeiros passos: ao completar os 5, ganha o bônus uma vez
+  const { primeirosPassos } = await import('./engajamento');
+  const passos = await primeirosPassos(u.id).catch(() => []);
+  const passosCompletos = passos.length > 0 && passos.every((p) => p.feito);
+  if (passosCompletos) await darXp(u.id, 'primeiros_passos', 'v1');
+
   const atual = (await buscarUsuario(u.id)) ?? u;
   const nv = nivelDe(atual.xp);
   const historico = await sql(
@@ -147,6 +153,7 @@ export async function painel(u: Usuario) {
     usuario: { id: atual.id, nome: atual.apelido || atual.nome, apelido: atual.apelido, cidade: atual.cidade ?? null, nomeGoogle: atual.nome, avatar: atual.avatar, avatarGoogle: atual.avatarGoogle ?? null, desde: atual.criadoEm },
     xp: atual.xp, ...nv, patente: patenteDoJogador(nv.nivel, atual.fundador),
     semana: { id: semana.id, fim: semana.fim, missoes: progresso, bauResgatado: bau, bauXp: ACOES.bau_semanal.xp },
+    primeirosPassos: { passos, completos: passosCompletos, bonusXp: ACOES.primeiros_passos.xp },
     ranking: { posicao, jogadores },
     historico: historico.map((h) => ({ rotulo: ACOES[h.acao as Acao]?.rotulo ?? h.acao, xp: Number(h.xp), quando: h.criado_em })),
   };

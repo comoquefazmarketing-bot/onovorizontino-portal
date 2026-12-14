@@ -98,11 +98,19 @@ export default function PoliticaPrivacidadePage() {
           </p>
         </Secao>
 
-        <Secao titulo="5. Notificações no celular">
+        <div id="trilha" className="scroll-mt-24">
+        <Secao titulo="5. Notificações, lembretes e personalização">
           <p>
             Se você ativar as notificações, guardamos o endereço técnico de notificação do seu navegador para avisar sobre a rodada, o ranking e os duelos. As notificações não carregam o conteúdo da mensagem: o aparelho busca o aviso no portal ao recebê-la. Você pode desativar a qualquer momento nas configurações do navegador ou do celular.
           </p>
+          <p>
+            <strong className="text-white">Lembretes do jogo.</strong> Para ajudar você a jogar, usamos os dados do próprio jogo (se você já escalou para a rodada, os desafios da semana, o baú de XP e os primeiros passos) para mandar no máximo um lembrete por dia, pelo sino do Tigre FC e, se você ativou, no celular. Por e-mail, só se você se inscreveu no Bom dia, Tigre, e no máximo três e-mails por dia contando o resumo diário. Você desliga em <em>Tigre FC → Perfil → Avisos no celular → Lembretes do jogo</em>, e o e-mail pelo link de cancelamento em qualquer mensagem.
+          </p>
+          <p>
+            <strong className="text-white">Páginas que você abre no portal.</strong> Quando você está logado no Tigre FC, registramos quais páginas do próprio portal você abriu e quando (só o endereço da página e a hora), para personalizar os lembretes, por exemplo avisar de uma matéria nova que você ainda não leu, e para entender, de forma agregada, como o portal é usado. É um registro do próprio portal: não usamos pixels de redes sociais ou de anunciantes para isso e não acompanhamos o que você faz em outros sites. Esses registros são apagados depois de 90 dias. Você pode desligar a qualquer momento em <em>Tigre FC → Perfil → Privacidade</em>, e o histórico já gravado é apagado na hora. Quem não está logado entra apenas na contagem geral de visitas, sem identificação.
+          </p>
         </Secao>
+        </div>
 
         {/* 3 */}
         <Secao titulo="6. Cookies e tecnologias de rastreamento">

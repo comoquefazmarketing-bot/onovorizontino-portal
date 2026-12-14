@@ -147,6 +147,23 @@ export default function PainelJogador() {
       <PreferenciasAvisos />
 
       {/* XP que ainda dá para pegar hoje */}
+      {eu.primeirosPassos && !eu.primeirosPassos.completos && (
+        <div id="primeiros-passos">
+          <Bloco titulo="Primeiros passos" extra={`${eu.primeirosPassos.passos.filter((p) => p.feito).length}/${eu.primeirosPassos.passos.length}`}>
+            <p className="mb-3 text-xs text-zinc-400">Complete os {eu.primeirosPassos.passos.length} passos e ganhe <b className="text-yellow-400">+{eu.primeirosPassos.bonusXp} XP</b> de bônus.</p>
+            <div className="mb-3 h-1.5 bg-white/10"><div className="h-full bg-yellow-400" style={{ width: `${(eu.primeirosPassos.passos.filter((p) => p.feito).length / eu.primeirosPassos.passos.length) * 100}%` }} /></div>
+            <ol className="space-y-2">
+              {eu.primeirosPassos.passos.map((p, i) => (
+                <li key={p.id} className={`flex items-center gap-3 border p-3 ${p.feito ? 'border-yellow-500/50 bg-yellow-500/[.08]' : 'border-white/10 bg-white/[.03]'}`} style={{ clipPath: corte(10) }}>
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center text-xs font-black ${p.feito ? 'bg-yellow-500 text-black' : 'border border-white/20 text-zinc-300'}`} style={{ clipPath: HEX }}>{p.feito ? '✓' : i + 1}</span>
+                  <span className={`min-w-0 flex-1 text-sm font-bold ${p.feito ? 'text-zinc-400 line-through decoration-yellow-500/60' : 'text-zinc-200'}`}>{p.titulo}</span>
+                  {!p.feito && <Link href={p.link} className="shrink-0 bg-yellow-500 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-black" style={{ clipPath: corte(6) }}>{p.cta}</Link>}
+                </li>
+              ))}
+            </ol>
+          </Bloco>
+        </div>
+      )}
       <XpDoDia />
       <CardConvite meuId={eu.usuario.id} />
 
