@@ -18,6 +18,7 @@ import { htmlSeguro, jsonLdSeguro } from '@/lib/html-seguro';
 import { linkarElenco } from '@/lib/links-elenco';
 import { assuntosDaMateria } from '@/data/assuntos';
 import { materiaAuto } from '@/lib/materias-auto';
+import GoogleRrm from '@/components/portal/GoogleRrm';
 
 const SITE_NAME = 'Portal O Novorizontino';
 const ORG_ID    = 'https://www.onovorizontino.com.br/#organization';
@@ -249,6 +250,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
 
   return (
     <article className="min-h-screen bg-[#050505] text-white selection:bg-yellow-500 selection:text-black">
+      <GoogleRrm />
 
       {/* ── JSON-LD injetado no <head> via RSC ── */}
       <script

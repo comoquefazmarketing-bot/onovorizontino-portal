@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
 };
 
-const ATUALIZADO_EM = '13 de dezembro de 2026';
+const ATUALIZADO_EM = '14 de dezembro de 2026';
 
 export default function PoliticaPrivacidadePage() {
   return (
@@ -170,7 +170,7 @@ export default function PoliticaPrivacidadePage() {
         {/* 7 */}
         <Secao titulo="10. Compartilhamento de dados">
           <p>
-            Não vendemos seus dados pessoais. Compartilhamos dados apenas com fornecedores que viabilizam o funcionamento do portal e do jogo, sempre limitados às finalidades desta Política: <strong className="text-white">Vercel</strong> (hospedagem), <strong className="text-white">Neon</strong> (banco de dados), <strong className="text-white">Upstash</strong> (cache e rankings), <strong className="text-white">Supabase</strong> (conteúdo do portal), <strong className="text-white">Resend</strong> (envio dos e-mails do Bom dia, Tigre), <strong className="text-white">Mercado Pago</strong> (pagamento do apoio mensal: os dados de pagamento ficam com o Mercado Pago e não passam pelo portal) e <strong className="text-white">Google</strong> (login, AdSense, Analytics e o serviço de IA Gemini). Esses fornecedores tratam os dados conforme seus próprios termos e políticas de privacidade.
+            Não vendemos seus dados pessoais. Compartilhamos dados apenas com fornecedores que viabilizam o funcionamento do portal e do jogo, sempre limitados às finalidades desta Política: <strong className="text-white">Vercel</strong> (hospedagem), <strong className="text-white">Neon</strong> (banco de dados), <strong className="text-white">Upstash</strong> (cache e rankings), <strong className="text-white">Supabase</strong> (conteúdo do portal), <strong className="text-white">Resend</strong> (envio dos e-mails do Bom dia, Tigre), <strong className="text-white">Mercado Pago</strong> (pagamento do apoio mensal: os dados de pagamento ficam com o Mercado Pago e não passam pelo portal) e <strong className="text-white">Google</strong> (login, AdSense, Analytics, o serviço de IA Gemini e o Reader Revenue Manager, que permite se inscrever no Bom dia, Tigre com a conta Google: nesse caso o Google compartilha com o portal o nome e o e-mail de quem escolher se inscrever, sempre com o consentimento da pessoa). Esses fornecedores tratam os dados conforme seus próprios termos e políticas de privacidade.
           </p>
           <p>
             Alguns desses fornecedores mantêm servidores fora do Brasil. Nesses casos, a transferência internacional ocorre para viabilizar o serviço que você utiliza, com fornecedores que adotam padrões de segurança reconhecidos, nos termos do art. 33 da LGPD.
