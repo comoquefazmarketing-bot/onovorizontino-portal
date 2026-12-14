@@ -6,7 +6,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { timeAgo, catBadgeClass } from '@/lib/portal/format';
-import { materiasDaHome, capaComTexto, type MateriaHome } from '@/lib/portal/home-materias';
+import { mancheteDaHome, capaComTexto, type MateriaHome } from '@/lib/portal/home-materias';
 import CapaResponsiva from '@/components/portal/CapaResponsiva';
 
 const FALLBACK  = '/jorjao.webp';
@@ -112,8 +112,23 @@ function MancheteComArte({ post }: { post: MateriaHome }) {
   );
 }
 
+/** Faixa acima da manchete fixada: deixa claro que é a notícia do momento. */
+function Selo({ texto }: { texto: string }) {
+  return (
+    <div className="w-full bg-gold">
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2">
+        <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-black/60 motion-reduce:animate-none" />
+          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-black" />
+        </span>
+        <span className="font-body text-[11px] font-black uppercase tracking-[0.3em] text-black">{texto}</span>
+      </div>
+    </div>
+  );
+}
+
 export default async function HomeHero() {
-  const [post] = await materiasDaHome(12);
-  if (post?.imagem_capa && capaComTexto(post)) return <MancheteComArte post={post} />;
-  return <ManchetePorCimaDaFoto post={post ?? null} />;
+  const { post, selo } = await mancheteDaHome();
+  const manchete = post?.imagem_capa && capaComTexto(post) ? <MancheteComArte post={post} /> : <ManchetePorCimaDaFoto post={post ?? null} />;
+  return selo ? <>{<Selo texto={selo} />}{manchete}</> : manchete;
 }

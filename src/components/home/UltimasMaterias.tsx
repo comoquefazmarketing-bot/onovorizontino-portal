@@ -4,14 +4,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { timeAgo } from '@/lib/portal/format';
-import { materiasDaHome } from '@/lib/portal/home-materias';
+import { materiasDaHome, mancheteDaHome } from '@/lib/portal/home-materias';
 
 const FALLBACK = '/img/garra-logo.png';
 const QUANTAS = 9;
 
 export default async function UltimasMaterias() {
   // A primeira é a manchete, que já está logo acima
-  const lista = (await materiasDaHome(12)).slice(1, 1 + QUANTAS);
+  const { post: manchete } = await mancheteDaHome();
+  const lista = (await materiasDaHome(12)).filter((m) => m.slug !== manchete?.slug).slice(0, QUANTAS);
   if (!lista.length) return null;
 
   return (
