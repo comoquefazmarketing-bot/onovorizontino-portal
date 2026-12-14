@@ -28,6 +28,8 @@ const BOATOS_SEMENTE = [
     fonteUrl: 'https://www.oliberal.com/esportes/remo/novorizontino-mantem-conversas-com-o-remo-para-ter-david-braga-saiba-mais-1.1203585' },
   { jogador: 'Vinícius', posicao: 'ATA', clube: 'Náutico', fonteNome: 'Lance!',
     fonteUrl: 'https://www.lance.com.br/futebol-nacional/furia-novorizontino-confirma-interesse-em-destaque-do-nautico-revelado-pelo-palmeiras.html' },
+  { jogador: 'Jefferson Maciel', posicao: 'ZAG', clube: 'Avaí', fonteNome: 'Futebol Interior',
+    fonteUrl: 'https://www.futebolinterior.com.br/novorizontino-encaminha-zagueiro-avai/' },
   { jogador: 'Marcelo Hermes', posicao: 'LAT', clube: 'Criciúma', fonteNome: 'Lance!',
     fonteUrl: 'https://www.lance.com.br/futebol-nacional/novorizontino-encaminha-contratacao-de-ex-cruzeiro-e-gremio-para-a-serie-a.html' },
   { jogador: 'Moisés', posicao: 'ATA', clube: 'Santos', fonteNome: 'ge (via Bolavip)',

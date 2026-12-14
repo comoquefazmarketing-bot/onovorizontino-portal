@@ -1970,7 +1970,38 @@ const NUMEROS_TITULO_2026 = `<p>Setenta e três pontos, o melhor ataque da compe
 
 <p>Agora, os números que importam são outros: os pontos para ficar na Série A. A caminhada começa em 10 de janeiro, no Paulistão. Para relembrar o ano completo, leia <a href="/noticias/retrospectiva-2026-novorizontino-ano-do-acesso-mes-a-mes">a retrospectiva de 2026 mês a mês</a>.</p>`;
 
+const JEFFERSON_MACIEL_ACORDO = `<p>O FURIA Novorizontino está perto de fechar com o zagueiro Jefferson Maciel, de 23 anos, que está de saída do Avaí. Segundo a Agência Futebol Interior, que publicou a informação na noite deste domingo (13), o Tigre já tem um acordo verbal com o jogador para a temporada de 2027. O clube ainda não oficializou a negociação.</p>
+<p>De acordo com a mesma reportagem, o vínculo previsto vai até o fim de 2028. Se o acerto se confirmar, Jefferson Maciel vai ser mais uma peça na montagem da defesa para a estreia do clube na Série A, que também passa pelo Paulistão e pela Copa do Brasil.</p>
+<h2>Quem é Jefferson Maciel</h2>
+<p>Jefferson Maciel Bento foi formado nas categorias de base do Ceará, onde estreou como profissional em 2023. No mesmo ano, foi contratado pelo Botafogo, inicialmente para o time sub-20, e entrou em campo em quatro partidas do Carioca de 2024.</p>
+<p>Depois, o zagueiro foi para a Europa: jogou 14 partidas pelo Portimonense, de Portugal, na temporada 2024/25, e 16 pelo FK Kapaz, do Azerbaijão, por empréstimo, em 2025/26. Em fevereiro de 2026 chegou ao Avaí, onde disputou a Série B e a Copa Sul-Sudeste. O contrato com o clube catarinense vai até março de 2027.</p>
+<h2>O que falta</h2>
+<p>A negociação está encaminhada, mas ainda não foi anunciada. O Portal O Novorizontino vai acompanhar e publicar a confirmação quando o clube oficializar a contratação.</p>
+<p>O mercado do Tigre para 2027 está todo reunido na página <a href="/mercado">Mercado 2027</a>, com chegadas, saídas e especulações, cada uma com a sua fonte.</p>`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-jefferson-maciel-acordo',
+    titulo: 'Zagueiro Jefferson Maciel deixa o Avaí e tem acordo verbal com o FURIA Novorizontino',
+    slug: 'jefferson-maciel-novorizontino-zagueiro-avai-acordo',
+    categoria: 'Mercado',
+    resumo_ia: 'Segundo a Agência Futebol Interior, o Tigre tem acordo verbal com o zagueiro de 23 anos, ex-Ceará, Botafogo e Portimonense, com vínculo previsto até o fim de 2028. O clube ainda não oficializou.',
+    titulo_seo: 'Jefferson Maciel: zagueiro do Avaí tem acordo com o Novorizontino',
+    descricao_seo: 'O FURIA Novorizontino tem acordo verbal com o zagueiro Jefferson Maciel, de saída do Avaí, segundo o Futebol Interior. Vínculo previsto até 2028.',
+    palavras_chave: ['Jefferson Maciel Novorizontino', 'Novorizontino zagueiro Avaí', 'reforços Novorizontino 2027', 'mercado FURIA Novorizontino', 'Jefferson Maciel Avaí'],
+    faq: [
+      { pergunta: 'O Novorizontino contratou Jefferson Maciel?', resposta: 'Ainda não oficialmente. Segundo a Agência Futebol Interior, há um acordo verbal com o zagueiro para 2027, mas o clube não anunciou a contratação.' },
+      { pergunta: 'Até quando seria o contrato de Jefferson Maciel com o Novorizontino?', resposta: 'A previsão, segundo o Futebol Interior, é de um vínculo até o fim de 2028.' },
+    ],
+    conteudo: JEFFERSON_MACIEL_ACORDO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/jefferson-maciel-novorizontino-zagueiro-avai-acordo.webp',
+    capa_mobile: '/img/materias/jefferson-maciel-novorizontino-zagueiro-avai-acordo-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-14T17:15:00-03:00',
+    fonte_nome: 'Agência Futebol Interior',
+    fonte_url: 'https://www.futebolinterior.com.br/novorizontino-encaminha-zagueiro-avai/',
+  },
   {
     id: 'estatica-numeros-titulo-serie-b-2026',
     titulo: 'Os números do título: 73 pontos, melhor ataque e um técnico recordista na Série B do Novorizontino',

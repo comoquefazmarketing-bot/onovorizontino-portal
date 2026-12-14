@@ -33,6 +33,7 @@ export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez re
 export const MERCADO_2027: Movimento[] = [
   // ── Em negociação / em aberto
   { nome: 'Vinícius', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Náutico', detalhe: 'Interesse confirmado pelo presidente; primeiro contato, nada fechado', fonte: 'Lance! (entrevista a Tharcys Michel)', materia: 'mercado-novorizontino-vinicius-nautico-carlos-eduardo-mirassol', data: '2026-12-10' },
+  { nome: 'Jefferson Maciel', posicao: 'Zagueiro', tipo: 'negociacao', status: 'negociacao', clube: 'Avaí', detalhe: 'Acordo verbal; vínculo previsto até o fim de 2028', fonte: 'Futebol Interior', materia: 'jefferson-maciel-novorizontino-zagueiro-avai-acordo', data: '2026-12-13' },
   { nome: 'Marcelo Hermes', posicao: 'Lateral-esquerdo', tipo: 'negociacao', status: 'negociacao', clube: 'Criciúma', detalhe: 'Encaminhado; já se despediu da torcida do Criciúma', fonte: 'Lance e Itatiaia', materia: 'marcelo-hermes-furia-novorizontino-2027', data: '2026-12-08' },
   { nome: 'Yago Felipe', posicao: 'Meio-campista', tipo: 'negociacao', status: 'negociacao', clube: 'Chapecoense', detalhe: 'Encaminhado; livre no mercado', fonte: 'ogol', materia: 'yago-felipe-furia-novorizontino-2027', data: '2026-12-08' },
   { nome: 'Hereda', posicao: 'Lateral-direito', tipo: 'negociacao', status: 'negociacao', clube: 'CRB', detalhe: 'Contratação encaminhada', fonte: 'ge, Placar e Lucas Rossafa', materia: 'hereda-acerta-com-furia-novorizontino-2027', data: '2026-12-05' },
