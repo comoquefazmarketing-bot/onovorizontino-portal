@@ -25,7 +25,7 @@ export interface Movimento {
   data: string; // AAAA-MM-DD da informação
 }
 
-export const MERCADO_ATUALIZADO_EM = '2026-12-13';
+export const MERCADO_ATUALIZADO_EM = '2026-12-14';
 
 /** Projeção da diretoria, mostrada enquanto não há chegadas anunciadas. */
 export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez reforços, alguns já com pré-contrato, segundo o assessor executivo Marcio Flores ao portal.', materia: 'exclusivo-marcio-flores-novorizontino-dez-reforcos-2027' };
@@ -77,6 +77,7 @@ export interface Especulacao {
 }
 
 export const ESPECULACOES_2027: Especulacao[] = [
+  { id: 'moises', nome: 'Moisés', posicao: 'Atacante', origem: 'ge (13/12)', apuracao: 'Novorizontino é um dos quatro clubes que consultaram o Santos; sem proposta formal', materia: 'moises-santos-novorizontino-sondagem-vitoria-fortaleza-juventude', data: '2026-12-13' },
   { id: 'carlos-eduardo', nome: 'Carlos Eduardo', posicao: 'Atacante', origem: 'Perfil Transferências 24h', apuracao: 'Dispensado pelo Mirassol (ge); negociação sem confirmação do clube', materia: 'mercado-novorizontino-vinicius-nautico-carlos-eduardo-mirassol', data: '2026-12-10' },
   { id: 'patrick-de-paula', nome: 'Patrick de Paula', posicao: 'Meio-campista', origem: 'Perfil de torcida nas redes', apuracao: 'Sem confirmação do clube ou da imprensa', materia: 'checagem-patrick-de-paula-reinaldo-bolasie-novorizontino', data: '2026-12-02' },
   { id: 'reinaldo', nome: 'Reinaldo', posicao: 'Lateral-esquerdo', origem: 'Perfil de torcida nas redes', apuracao: 'Sem confirmação do clube ou da imprensa', materia: 'checagem-patrick-de-paula-reinaldo-bolasie-novorizontino', data: '2026-12-02' },

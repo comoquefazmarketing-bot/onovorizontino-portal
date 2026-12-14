@@ -1748,7 +1748,50 @@ const FERIAS_ELENCO = `<p>A folga do elenco campeão da Série B está acabando.
 
 <p>Viu algum jogador do Tigre curtindo as férias por aí? Manda para o Portal O Novorizontino.</p>`;
 
+const MOISES_SONDAGEM = `<p>O FURIA Novorizontino é um dos quatro clubes da Série A de 2027 que procuraram o Santos para saber a situação do atacante Moisés, de 30 anos. A informação foi publicada pelo ge neste domingo (13) e repercutida por outros veículos. Além do Tigre, Vitória, Fortaleza e Juventude também fizeram consultas.</p>
+
+<p>Por enquanto, é sondagem: segundo as reportagens, os clubes pediram informações, mas não há proposta formal nem acordo. O Novorizontino não se manifestou sobre o assunto.</p>
+
+<h2>Quem é Moisés</h2>
+
+<p>Ponta de origem, Moisés tem contrato com o Santos até o fim de 2028, mas perdeu espaço no segundo semestre e está fora dos planos do clube paulista, que deve negociá-lo. Em 2026, foram 21 jogos, três gols e uma assistência, segundo os números do ge. A última partida foi no começo de setembro, no empate sem gols com o Palmeiras pela Copa do Brasil.</p>
+
+<p>Catarinense de Morro da Fumaça, o atacante fez carreira em clubes como Brusque, Ponte Preta e Fortaleza, onde ganhou a Copa do Nordeste e o Campeonato Cearense, e também passou pelo Cruz Azul, do México. Chegou ao Santos em fevereiro de 2026.</p>
+
+<h2>Ele já enfrentou o Tigre</h2>
+
+<p>O torcedor aurinegro já viu Moisés em campo. Ele entrou no segundo tempo do jogo das quartas de final do Paulistão de 2026 em que o Novorizontino venceu o Santos por 2 a 1, a caminho da final do estadual.</p>
+
+<h2>O que isso significa</h2>
+
+<p>A sondagem combina com o momento do clube. A diretoria programa pelo menos dez reforços para a primeira Série A da história, e o ataque é um dos setores em que o Tigre mais procura nomes: Vinícius, do Náutico, e David Braga, do Remo, também estão em conversas. Veja quem fica, quem chega e quem sai no <a href="/noticias/raio-x-mercado-furia-novorizontino-2027-reforcos-especulacoes-saidas">raio-x do mercado</a> e no <a href="/mercado">Placar do Mercado</a>.</p>
+
+<p>E você, quer Moisés no Tigre? Vote no <a href="/tigre-fc/vem-ou-nao-vem">Vem ou Não Vem</a> do Tigre FC.</p>`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-moises-sondagem',
+    titulo: 'Moisés, do Santos, na mira: Novorizontino é um dos quatro clubes da Série A que consultaram o atacante',
+    slug: 'moises-santos-novorizontino-sondagem-vitoria-fortaleza-juventude',
+    categoria: 'Mercado',
+    resumo_ia: 'O FURIA Novorizontino procurou o Santos para saber a situação do atacante Moisés, de 30 anos, segundo o ge. Vitória, Fortaleza e Juventude também consultaram. Por enquanto é sondagem, sem proposta formal.',
+    titulo_seo: 'Moisés, do Santos, é sondado pelo Novorizontino',
+    descricao_seo: 'Novorizontino, Vitória, Fortaleza e Juventude consultaram o Santos sobre o atacante Moisés, de 30 anos e contrato até 2028. Veja quem é e o que se sabe.',
+    palavras_chave: ['Moisés Novorizontino', 'Moisés Santos', 'reforços Novorizontino 2027', 'mercado Novorizontino', 'FURIA Novorizontino contratações', 'atacante Novorizontino'],
+    faq: [
+      { pergunta: 'O Novorizontino fez proposta por Moisés?', resposta: 'Não há proposta formal informada. Segundo o ge, o clube consultou o Santos sobre a situação do jogador, assim como Vitória, Fortaleza e Juventude.' },
+      { pergunta: 'Até quando vai o contrato de Moisés com o Santos?', resposta: 'Até o fim de 2028. O Santos deve negociar o atacante, que perdeu espaço no segundo semestre de 2026.' },
+    ],
+    enquete: { pergunta: 'Moisés no Tigre: vem ou não vem?', opcoes: ['Quero ele no Tigre', 'Não quero', 'Depende do salário'] },
+    conteudo: MOISES_SONDAGEM.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/moises-santos-novorizontino-sondagem-vitoria-fortaleza-juventude.webp',
+    capa_mobile: '/img/materias/moises-santos-novorizontino-sondagem-vitoria-fortaleza-juventude-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-14T00:50:00-03:00',
+    fonte_nome: 'ge, via Bolavip, Terra e Arena Rubro-Negra',
+    fonte_url: 'https://br.bolavip.com/mercado-da-bola/moises-santos-interesse-quatro-clubes',
+  },
   {
     id: 'estatica-ferias-elenco-2027',
     titulo: 'Castelo, parque, até o dono do clube e 15 horas de voo: como o elenco do Tigre curtiu as férias',

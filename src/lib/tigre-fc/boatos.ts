@@ -30,6 +30,8 @@ const BOATOS_SEMENTE = [
     fonteUrl: 'https://www.lance.com.br/futebol-nacional/furia-novorizontino-confirma-interesse-em-destaque-do-nautico-revelado-pelo-palmeiras.html' },
   { jogador: 'Marcelo Hermes', posicao: 'LAT', clube: 'Criciúma', fonteNome: 'Lance!',
     fonteUrl: 'https://www.lance.com.br/futebol-nacional/novorizontino-encaminha-contratacao-de-ex-cruzeiro-e-gremio-para-a-serie-a.html' },
+  { jogador: 'Moisés', posicao: 'ATA', clube: 'Santos', fonteNome: 'ge (via Bolavip)',
+    fonteUrl: 'https://br.bolavip.com/mercado-da-bola/moises-santos-interesse-quatro-clubes' },
   { jogador: 'Hereda', posicao: 'LAT', clube: 'CRB', fonteNome: 'ge (via TNH1)',
     fonteUrl: 'https://www.tnh1.com.br/noticia/nid/mais-uma-baixa-no-crb-clube-da-serie-a-encaminha-contratacao-de-lateral-regatiano/' },
 ];
