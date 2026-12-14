@@ -21,6 +21,9 @@ export default function Footer() {
             <Link href="/expediente-portal-o-novorizontino" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
               Expediente
             </Link>
+            <Link href="/anuncie" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+              Anuncie
+            </Link>
             <Link href="/politica-editorial" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
               Política editorial
             </Link>

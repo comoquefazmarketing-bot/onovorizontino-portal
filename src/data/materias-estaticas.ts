@@ -1768,7 +1768,196 @@ const MOISES_SONDAGEM = `<p>O FURIA Novorizontino é um dos quatro clubes da Sé
 
 <p>E você, quer Moisés no Tigre? Vote no <a href="/tigre-fc/vem-ou-nao-vem">Vem ou Não Vem</a> do Tigre FC.</p>`;
 
+const GUIA_REAPRESENTACAO = `<p>Nesta quarta-feira (16), o elenco do FURIA Novorizontino se reapresenta e começa a pré-temporada da primeira Série A da história do clube. A partir daí, serão 25 dias de preparação até a estreia no Paulistão, em 10 de janeiro, contra o Corinthians, fora de casa. Três dias depois, em 13 de janeiro, o Tigre faz o primeiro jogo em casa, contra o Capivariano.</p>
+
+<p>O Portal O Novorizontino reuniu o que se sabe até agora sobre quem volta, quem pode chegar e o que observar no primeiro dia. O clube ainda não divulgou o horário nem a programação da reapresentação até a publicação deste guia.</p>
+
+<h2>Quem já tem contrato para 2027</h2>
+
+<p>Segundo os contratos informados até aqui, estes jogadores têm vínculo para a próxima temporada:</p>
+
+<ul>
+<li><strong>Goleiros:</strong> Jordi e César.</li>
+<li><strong>Laterais:</strong> Madson e Sander, que renovaram até o fim de 2027.</li>
+<li><strong>Zagueiros:</strong> Patrick e Eduardo Brock.</li>
+<li><strong>Volantes:</strong> Luís Oyama, que renovou, e Juninho, com contrato até 2028.</li>
+<li><strong>Meias:</strong> Diego Galo e Tavinho, ambos com contrato até 2028.</li>
+</ul>
+
+<p>Na comissão técnica, o comando segue o mesmo: Enderson Moreira renovou para 2027, assim como o executivo de futebol Edgard Montemor. No meio-campo, segundo o ge, o clube vai exercer a compra obrigatória de Léo Naldi, que estava emprestado pelo Vitória.</p>
+
+<h2>Quem pode chegar</h2>
+
+<p>A diretoria projeta pelo menos dez reforços para 2027, alguns já com pré-contrato, como contou ao Portal o assessor executivo Marcio Flores. A reapresentação costuma ser o momento dos primeiros anúncios oficiais. Os nomes mais próximos, segundo a imprensa:</p>
+
+<ul>
+<li><strong>Hereda</strong> (lateral-direito, CRB): contratação encaminhada, segundo o ge.</li>
+<li><strong>Marcelo Hermes</strong> (lateral-esquerdo, Criciúma): encaminhado, segundo o Lance!. O jogador já se despediu da torcida do Criciúma.</li>
+<li><strong>Yago Felipe</strong> (meia, ex-Chapecoense): livre no mercado e apontado pelo ogol entre os primeiros reforços.</li>
+</ul>
+
+<p>Em negociação estão o atacante <strong>Vinícius</strong>, do Náutico, com interesse confirmado pelo presidente da SAF, e <strong>David Braga</strong>, do Remo. A data a observar no caso de David Braga é quinta-feira (17), quando ele deve se reapresentar ao Remo, segundo O Liberal: se não aparecer em Belém, o negócio terá avançado. O futuro de <strong>Rômulo</strong>, cujo empréstimo do Palmeiras termina em dezembro, ainda está em aberto. E, segundo o ge, o Tigre está entre os quatro clubes da Série A que consultaram o Santos sobre o atacante <strong>Moisés</strong>.</p>
+
+<h2>Contratos que terminam em dezembro</h2>
+
+<p>Parte do elenco que conquistou a Série B tem contrato até o fim de 2026 e ainda não teve a situação anunciada: os goleiros João Scapin, Lucas Ribeiro e Paulo Henrique, o lateral Arthur Barbosa, o zagueiro Gabriel Bahia, o volante Miguel Contiero, os meias Matheus Bianqui e Hector e os atacantes Robson, Reidiney, Ronald Barcellos e Jardiel. Quem estiver no CT na quarta é um bom sinal de permanência.</p>
+
+<h2>O que observar no primeiro dia</h2>
+
+<ol>
+<li><strong>Os anúncios oficiais.</strong> Se os reforços encaminhados forem apresentados, o mercado começa a sair do campo das apurações.</li>
+<li><strong>Quem aparece e quem não aparece.</strong> A presença dos jogadores com contrato no fim indica quem fica.</li>
+<li><strong>A fala de Enderson Moreira.</strong> O técnico deve dar a primeira indicação de como vai montar o time para a Série A.</li>
+<li><strong>A nova identidade.</strong> É a primeira semana de trabalho com o nome FURIA Novorizontino, que estreia oficialmente no Paulistão.</li>
+</ol>
+
+<h2>O calendário até a estreia</h2>
+
+<ul>
+<li><strong>16/12:</strong> reapresentação e início da pré-temporada.</li>
+<li><strong>2/1:</strong> começa a Copinha. A base do Tigre joga no grupo 11, em Jaú, contra XV de Jaú, Bahia e Ji-Paraná.</li>
+<li><strong>10/1:</strong> Corinthians x FURIA Novorizontino, pela primeira rodada do Paulistão.</li>
+<li><strong>13/1:</strong> FURIA Novorizontino x Capivariano, no Jorjão.</li>
+</ul>
+
+<p>O Portal acompanha a reapresentação ao longo de quarta-feira. Para ver tudo o que acontecer no mercado, acompanhe o <a href="/mercado">Placar do Mercado</a>, e para já montar o seu time da estreia, entre no <a href="/tigre-fc">Tigre FC</a>.</p>`;
+
+const RETRO_2026_MES_A_MES = `<p>Final de Paulistão depois de 36 anos, título nacional, acesso inédito à Série A e um nome novo para a próxima temporada. O Novorizontino viveu em 2026 o ano mais importante dos seus 16 anos de história. O Portal O Novorizontino relembra, mês a mês, o caminho até aqui.</p>
+
+<h2>Fevereiro: a melhor campanha do Paulistão</h2>
+
+<p>O Tigre terminou a primeira fase do Campeonato Paulista com a melhor campanha geral entre os 16 clubes. Nas quartas de final, no dia 22, recebeu o Santos no Jorjão. Rômulo abriu o placar, Gabriel Bontempo empatou e, no último lance, Léo Naldi cabeceou o cruzamento de Vinícius Paiva para fazer 2 a 1 e colocar o Tigre na semifinal.</p>
+
+<p>No dia 28, em jogo único em Novo Horizonte, veio o Corinthians, então campeão paulista. Mayk marcou aos 29 minutos do segundo tempo, o Tigre venceu por 1 a 0 e chegou à final do estadual. Foi a primeira final do clube fundado em 2010 e a volta de Novo Horizonte a uma decisão de Paulistão, 36 anos depois do antigo Grêmio Esportivo Novorizontino, em 1990.</p>
+
+<h2>Março: o vice contra o Palmeiras</h2>
+
+<p>Na final, o Palmeiras venceu a ida por 1 a 0, em casa. Na volta, no Jorjão, em 8 de março, Matheus Bianqui marcou para o Tigre, mas o Palmeiras virou para 2 a 1 e ficou com a taça, com 3 a 1 no placar agregado. O vice, inédito, foi o aviso do que o time poderia fazer no Brasileiro.</p>
+
+<h2>Abril a outubro: a Série B que não escapou</h2>
+
+<p>A Série B começou com um susto: derrota por 3 a 1 para o Londrina, em pleno Jorjão. Depois de três temporadas batendo na trave, com dois quintos lugares e um sétimo, a torcida conhecia bem o roteiro. Desta vez, o time de Enderson Moreira mudou o final. O Tigre terminou a competição com o melhor ataque, com 67 gols, e o maior saldo, de 35 gols.</p>
+
+<h2>Novembro: acesso e taça em sete dias</h2>
+
+<p>Em 7 de novembro, pela 37ª rodada, o Tigre saiu atrás do Fortaleza no Jorjão e virou para 2 a 1, com gols de Matheus Bianqui e Luís Oyama. Estava garantida a primeira Série A da história.</p>
+
+<p>Uma semana depois, em 14 de novembro, no Heriberto Hülse, Juninho saiu do banco e fez o gol da vitória por 1 a 0 sobre o Criciúma, aos 23 minutos do segundo tempo. O título da Série B ficou em Novo Horizonte, com dois pontos de vantagem sobre o Juventude.</p>
+
+<p>Em 26 de novembro, veio a outra notícia que mudou o clube: a parceria com a FURIA, que transforma o Grêmio Novorizontino em FURIA Novorizontino a partir do Paulistão de 2027.</p>
+
+<h2>Dezembro: a casa sendo arrumada</h2>
+
+<p>O mês foi de reformulação. Enderson Moreira e o executivo Edgard Montemor renovaram, assim como os laterais Madson e Sander, enquanto dez jogadores tiveram a saída confirmada. A diretoria projeta pelo menos dez reforços para a Série A. A reapresentação do elenco, que abre a pré-temporada, foi marcada para 16 de dezembro.</p>
+
+<p>2026 foi o ano em que o Tigre deixou de ser promessa. Em 2027, a missão é outra: ficar na elite. O Portal acompanha cada passo, e a primeira parada é a estreia no Paulistão, em 10 de janeiro, contra o Corinthians. Veja a <a href="/tabela">tabela da primeira fase</a>.</p>`;
+
+const NUMEROS_TITULO_2026 = `<p>Setenta e três pontos, o melhor ataque da competição e um técnico que entrou para a história da Série B. O título do Novorizontino em 2026 também se explica pelos números. O Portal O Novorizontino reuniu os principais.</p>
+
+<h2>A campanha</h2>
+
+<ul>
+<li><strong>73 pontos</strong> em 38 jogos, dois a mais que o vice, Juventude.</li>
+<li><strong>21 vitórias, 10 empates e 7 derrotas</strong>: aproveitamento de 64%, segundo o Sofascore.</li>
+<li><strong>67 gols marcados</strong>, o melhor ataque da Série B.</li>
+<li><strong>32 gols sofridos</strong> e saldo de 35 gols, o maior do campeonato.</li>
+<li><strong>14 jogos sem sofrer gol</strong>, segundo o Sofascore.</li>
+</ul>
+
+<h2>Os nomes do título</h2>
+
+<p><strong>Rômulo</strong> foi o destaque individual: 12 gols e 10 assistências, campanha que o levou à seleção do campeonato. <strong>Juninho</strong> fez o gol mais importante do ano, o do 1 a 0 sobre o Criciúma que confirmou a taça na última rodada. E <strong>Matheus Bianqui</strong> e <strong>Luís Oyama</strong> marcaram na virada sobre o Fortaleza que garantiu o acesso, em 7 de novembro.</p>
+
+<h2>Enderson, o recordista</h2>
+
+<p>O título fez de Enderson Moreira o primeiro técnico tetracampeão da Série B, segundo o Correio. Foi também a quarta vez que ele levou um clube à Série A, depois de Goiás, América-MG e Botafogo, marca que iguala Guto Ferreira e Givanildo Oliveira. O contrato foi renovado até o fim de 2027.</p>
+
+<h2>Três anos de quase, um ano de título</h2>
+
+<table>
+<thead><tr><th>Temporada</th><th>Série B</th></tr></thead>
+<tbody>
+<tr><td>2023</td><td>5º lugar, a um ponto do G4</td></tr>
+<tr><td>2024</td><td>5º lugar, a um ponto do G4</td></tr>
+<tr><td>2025</td><td>7º lugar, 60 pontos</td></tr>
+<tr><td>2026</td><td>Campeão, 73 pontos e acesso inédito</td></tr>
+</tbody>
+</table>
+
+<h2>A ficha da taça</h2>
+
+<p><strong>Criciúma 0 x 1 Novorizontino</strong>, em 14 de novembro, no Heriberto Hülse. Jordi; Madson (Iván Alvariño), Carlinhos, Eduardo Brock e Sander; Luís Oyama, Matheus Bianqui e Rômulo (Juninho); Reidiney (Ronald Barcellos), Robson (Carlão) e Diego Galo (Maykon Jesus). Técnico: Enderson Moreira. Gol: Juninho, aos 23 minutos do segundo tempo.</p>
+
+<p>Agora, os números que importam são outros: os pontos para ficar na Série A. A caminhada começa em 10 de janeiro, no Paulistão. Para relembrar o ano completo, leia <a href="/noticias/retrospectiva-2026-novorizontino-ano-do-acesso-mes-a-mes">a retrospectiva de 2026 mês a mês</a>.</p>`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-numeros-titulo-serie-b-2026',
+    titulo: 'Os números do título: 73 pontos, melhor ataque e um técnico recordista na Série B do Novorizontino',
+    slug: 'os-numeros-do-titulo-novorizontino-serie-b-2026',
+    categoria: 'Brasileirão',
+    resumo_ia: 'Setenta e três pontos, 67 gols, saldo de 35 e 14 jogos sem sofrer gol. Os números da campanha do título do Novorizontino na Série B 2026, os nomes da taça e o recorde de Enderson Moreira.',
+    titulo_seo: 'Os números do título do Novorizontino na Série B 2026',
+    descricao_seo: '73 pontos, 67 gols, saldo de 35 e 14 jogos sem sofrer gol: os números da campanha do Novorizontino campeão da Série B 2026.',
+    palavras_chave: ['números Novorizontino Série B 2026', 'Novorizontino campeão Série B', 'Rômulo Novorizontino gols', 'Enderson Moreira tetracampeão Série B', 'melhor ataque Série B 2026'],
+    faq: [
+      { pergunta: 'Quantos pontos o Novorizontino fez na Série B 2026?', resposta: '73 pontos em 38 jogos, com 21 vitórias, 10 empates e 7 derrotas, dois a mais que o vice, Juventude.' },
+      { pergunta: 'Quem foi o destaque do Novorizontino na Série B 2026?', resposta: 'Rômulo, com 12 gols e 10 assistências, eleito para a seleção do campeonato. Juninho marcou o gol do título contra o Criciúma.' },
+    ],
+    conteudo: NUMEROS_TITULO_2026.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/os-numeros-do-titulo-novorizontino-serie-b-2026.webp',
+    capa_mobile: '/img/materias/os-numeros-do-titulo-novorizontino-serie-b-2026-mobile.webp',
+    credito_capa: 'Foto da taça: CBF/Divulgação · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-25T08:00:00-03:00',
+    fonte_nome: 'CBF, Flashscore, Sofascore e Correio',
+    fonte_url: 'https://www.flashscore.com.br/noticias/futebol-brasileirao-serie-b-novorizontino-supera-criciuma-fora-de-casa-e-conquista-titulo-da-serie-b/dEAU4I15/',
+  },
+  {
+    id: 'estatica-retrospectiva-2026-mes-a-mes',
+    titulo: 'Retrospectiva 2026: do vice paulista ao título da Série B, o ano em que o Tigre chegou à elite',
+    slug: 'retrospectiva-2026-novorizontino-ano-do-acesso-mes-a-mes',
+    categoria: 'Clube',
+    resumo_ia: 'Final de Paulistão depois de 36 anos, título da Série B, acesso inédito à Série A e o novo nome FURIA Novorizontino. Relembre, mês a mês, o ano mais importante da história do Tigre.',
+    titulo_seo: 'Retrospectiva 2026 do Novorizontino: o ano do acesso',
+    descricao_seo: 'Vice paulista, título da Série B e acesso inédito à Série A: relembre mês a mês o 2026 histórico do FURIA Novorizontino.',
+    palavras_chave: ['retrospectiva Novorizontino 2026', 'Novorizontino acesso Série A', 'Novorizontino campeão Série B', 'Novorizontino vice paulista 2026', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Quando o Novorizontino garantiu o acesso à Série A?', resposta: 'Em 7 de novembro de 2026, ao vencer o Fortaleza por 2 a 1, de virada, no Jorjão, pela 37ª rodada da Série B.' },
+      { pergunta: 'Como foi o Novorizontino no Paulistão 2026?', resposta: 'Terminou a primeira fase com a melhor campanha, eliminou Santos e Corinthians e foi vice-campeão, perdendo a final para o Palmeiras por 3 a 1 no placar agregado.' },
+    ],
+    conteudo: RETRO_2026_MES_A_MES.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/retrospectiva-2026-novorizontino-ano-do-acesso-mes-a-mes.webp',
+    capa_mobile: '/img/materias/retrospectiva-2026-novorizontino-ano-do-acesso-mes-a-mes-mobile.webp',
+    credito_capa: 'Foto da taça: CBF/Divulgação · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-23T08:00:00-03:00',
+    fonte_nome: 'CBF, Band, Gazeta Esportiva e ESPN',
+    fonte_url: 'https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-b/a/novorizontino-e-campeao-da-serie-b',
+  },
+  {
+    id: 'estatica-guia-reapresentacao-2027',
+    titulo: 'Guia da reapresentação: quem volta, quem pode chegar e o que observar no primeiro dia do FURIA Novorizontino',
+    slug: 'guia-reapresentacao-furia-novorizontino-16-dezembro-quem-volta-quem-chega',
+    categoria: 'Clube',
+    resumo_ia: 'O elenco se reapresenta nesta quarta (16), a 25 dias da estreia no Paulistão contra o Corinthians. Veja quem tem contrato para 2027, os reforços encaminhados, os contratos que terminam em dezembro e o que observar no primeiro dia.',
+    titulo_seo: 'Reapresentação do Novorizontino em 16/12: guia completo',
+    descricao_seo: 'O FURIA Novorizontino se reapresenta na quarta (16) para a pré-temporada da Série A. Quem tem contrato, quem pode chegar, contratos no fim e o calendário até a estreia.',
+    palavras_chave: ['reapresentação Novorizontino', 'pré-temporada Novorizontino 2027', 'FURIA Novorizontino elenco 2027', 'reforços Novorizontino', 'Novorizontino 16 de dezembro', 'estreia Paulistão 2027 Novorizontino'],
+    faq: [
+      { pergunta: 'Quando o elenco do Novorizontino se reapresenta?', resposta: 'Na quarta-feira, 16 de dezembro de 2026, para o início da pré-temporada de 2027. Até a publicação deste guia, o clube não tinha divulgado horário nem programação.' },
+      { pergunta: 'Quantos dias de pré-temporada o Tigre terá até a estreia?', resposta: 'São 25 dias entre a reapresentação, em 16 de dezembro, e a estreia contra o Corinthians, fora de casa, em 10 de janeiro, pela primeira rodada do Paulistão.' },
+      { pergunta: 'Quem já tem contrato com o Novorizontino para 2027?', resposta: 'Pelos contratos informados até aqui: Jordi, César, Madson, Sander, Patrick, Eduardo Brock, Luís Oyama, Juninho, Diego Galo e Tavinho, além do técnico Enderson Moreira.' },
+    ],
+    conteudo: GUIA_REAPRESENTACAO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/guia-reapresentacao-furia-novorizontino-16-dezembro-quem-volta-quem-chega.webp',
+    capa_mobile: '/img/materias/guia-reapresentacao-furia-novorizontino-16-dezembro-quem-volta-quem-chega-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-15T08:00:00-03:00',
+    fonte_nome: 'NSC Total, ge, Lance! e O Liberal',
+    fonte_url: 'https://www.nsctotal.com.br/esportes/novorizontino-anuncia-primeiro-reforco-para-a-disputa-da-serie-a-de-2027',
+  },
   {
     id: 'estatica-moises-sondagem',
     titulo: 'Moisés, do Santos, na mira: Novorizontino é um dos quatro clubes da Série A que consultaram o atacante',

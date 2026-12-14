@@ -1,6 +1,8 @@
-// Agenda de e-mails especiais do Bom dia, Tigre até o fim de dezembro de 2026.
+// Agenda de e-mails especiais do Bom dia, Tigre de dezembro de 2026 até o primeiro jogo em casa (13/01/2027).
 // Cada evento entra como bloco de destaque (e assunto) no e-mail da manhã ou da noite daquele dia.
-// Só fatos confirmados: reapresentação em 16/12 (NSC Total) e estreia no Paulistão em 10/01 contra o Corinthians, fora (FPF).
+// Só fatos confirmados: reapresentação em 16/12 (NSC Total), Copinha de 2 a 25/01 com a base no grupo 11 em Jaú (FPF),
+// estreia no Paulistão em 10/01 contra o Corinthians, fora, e 13/01 contra o Capivariano, em casa (tabela da FPF).
+// Horários de jogo não entram enquanto não forem confirmados. Base: nunca nome de atleta (menores de idade).
 export type EventoNewsletter = {
   dia: string; // AAAA-MM-DD (Brasília)
   momento: 'manha' | 'noite';
@@ -22,8 +24,8 @@ export const AGENDA_NEWSLETTER: EventoNewsletter[] = [
     dia: '2026-12-15', momento: 'noite',
     assunto: '🌙 Amanhã começa a era FURIA: reapresentação na quarta',
     titulo: 'Amanhã é dia de reapresentação',
-    texto: 'O elenco se reapresenta nesta quarta-feira (16) e começa a preparação para a estreia no Paulistão. Veja quem fica, quem chega, quem negocia e quem saiu antes do primeiro treino.',
-    cta: { texto: 'Ler o raio-x do mercado', link: '/noticias/raio-x-mercado-furia-novorizontino-2027-reforcos-especulacoes-saidas' },
+    texto: 'O elenco se reapresenta nesta quarta-feira (16) e começa a preparação para a estreia no Paulistão. Veja quem tem contrato, quem pode chegar e o que observar no primeiro dia.',
+    cta: { texto: 'Ler o guia da reapresentação', link: '/noticias/guia-reapresentacao-furia-novorizontino-16-dezembro-quem-volta-quem-chega' },
   },
   {
     dia: '2026-12-16', momento: 'manha',
@@ -66,6 +68,69 @@ export const AGENDA_NEWSLETTER: EventoNewsletter[] = [
     titulo: 'Obrigado por 2026',
     texto: 'Título da Série B, acesso inédito à elite e o começo da parceria com a FURIA. Que 2027 seja ainda maior. Feliz Ano-Novo de todo o Portal O Novorizontino.',
     cta: { texto: 'Relembrar a campanha do título', link: '/noticias/novorizontino-campeao-serie-b-2026-acesso-serie-a' },
+  },
+  {
+    dia: '2027-01-01', momento: 'manha',
+    assunto: '☀️ Feliz 2027! A agenda de janeiro do Tigre',
+    titulo: 'Janeiro é mês de estreia',
+    texto: 'O ano começa com a Copinha a partir do dia 2, a estreia no Paulistão contra o Corinthians no dia 10 e o primeiro jogo em casa, contra o Capivariano, no dia 13. Confira a tabela completa da primeira fase.',
+    cta: { texto: 'Ver a tabela do Paulistão', link: '/tabela' },
+  },
+  {
+    dia: '2027-01-02', momento: 'noite',
+    assunto: '🌙 Começou a Copinha: a base do Tigre em Jaú',
+    titulo: 'A Copinha começou',
+    texto: 'A Copa São Paulo de Futebol Júnior começou hoje e vai até 25 de janeiro. A base do FURIA Novorizontino joga no grupo 11, em Jaú, contra XV de Jaú, Bahia e Ji-Paraná. Acompanhe a cobertura das categorias de base no portal.',
+    cta: { texto: 'Acompanhar a base', link: '/assunto/base' },
+  },
+  {
+    dia: '2027-01-03', momento: 'noite',
+    assunto: '🌙 Uma semana para a estreia no Paulistão',
+    titulo: 'Faltam 7 dias para Corinthians x FURIA Novorizontino',
+    texto: 'No próximo domingo, 10 de janeiro, o Tigre estreia no Paulistão contra o Corinthians, fora de casa. É a primeira partida oficial com o nome FURIA Novorizontino. Conheça o elenco que vai disputar a temporada.',
+    cta: { texto: 'Conhecer o elenco 2027', link: '/elenco' },
+  },
+  {
+    dia: '2027-01-07', momento: 'noite',
+    assunto: '🌙 Faltam 3 dias: monte seu time no Tigre FC',
+    titulo: 'A 1ª rodada do Tigre FC vem aí',
+    texto: 'Domingo tem Corinthians x FURIA Novorizontino. Monte a sua escalação no Tigre FC, escolha o capitão e crave o placar para ganhar pontos extras.',
+    cta: { texto: 'Montar meu time', link: '/tigre-fc' },
+  },
+  {
+    dia: '2027-01-09', momento: 'noite',
+    assunto: '🌙 Amanhã é dia de estreia',
+    titulo: 'Amanhã: Corinthians x FURIA Novorizontino',
+    texto: 'Começa a temporada da primeira Série A da história. Amanhã o Tigre estreia no Paulistão contra o Corinthians, fora de casa. Ainda dá tempo de ajustar a escalação no Tigre FC.',
+    cta: { texto: 'Ver a central do jogo', link: '/jogo/paulistao-2027-r1-corinthians' },
+  },
+  {
+    dia: '2027-01-10', momento: 'manha',
+    assunto: '☀️ Hoje tem estreia do Tigre no Paulistão',
+    titulo: 'Hoje é dia de Corinthians x FURIA Novorizontino',
+    texto: 'O primeiro jogo oficial da era FURIA é hoje. Acompanhe o lance a lance ao vivo no portal e confira a sua escalação no Tigre FC antes de a bola rolar.',
+    cta: { texto: 'Acompanhar ao vivo', link: '/jogo/paulistao-2027-r1-corinthians' },
+  },
+  {
+    dia: '2027-01-10', momento: 'noite',
+    assunto: '🌙 Como foi a estreia do Tigre',
+    titulo: 'O resumo da estreia',
+    texto: 'Veja abaixo tudo o que o portal publicou sobre a estreia no Paulistão e confira a sua pontuação na 1ª rodada do Tigre FC.',
+    cta: { texto: 'Ver minha pontuação', link: '/tigre-fc' },
+  },
+  {
+    dia: '2027-01-12', momento: 'noite',
+    assunto: '🌙 Amanhã tem Tigre no Jorjão',
+    titulo: 'Amanhã: FURIA Novorizontino x Capivariano',
+    texto: 'O primeiro jogo em casa da temporada é amanhã, contra o Capivariano, pela 2ª rodada do Paulistão. Escale seu time no Tigre FC para a rodada.',
+    cta: { texto: 'Ver a central do jogo', link: '/jogo/paulistao-2027-r2-capivariano' },
+  },
+  {
+    dia: '2027-01-13', momento: 'manha',
+    assunto: '☀️ Hoje o Tigre estreia em casa',
+    titulo: 'Hoje é dia de FURIA Novorizontino x Capivariano',
+    texto: 'Primeiro jogo da temporada no Jorjão. Acompanhe o lance a lance ao vivo no portal e confira sua escalação no Tigre FC.',
+    cta: { texto: 'Acompanhar ao vivo', link: '/jogo/paulistao-2027-r2-capivariano' },
   },
 ];
 
