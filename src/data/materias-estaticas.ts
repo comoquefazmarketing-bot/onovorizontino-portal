@@ -2049,7 +2049,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/jefferson-maciel-oficial-furia-novorizontino-zagueiro.webp',
     capa_mobile: '/img/materias/jefferson-maciel-oficial-furia-novorizontino-zagueiro-mobile.webp',
     credito_capa: 'Foto: Reprodução/Instagram @furianovorizontino · Arte: Portal O Novorizontino',
-    criado_em: '2026-12-14T17:30:00-03:00',
+    criado_em: '2026-12-14T17:24:00-03:00',
     fonte_nome: 'FURIA Novorizontino (Instagram oficial)',
     fonte_url: 'https://www.instagram.com/furianovorizontino/',
   },
