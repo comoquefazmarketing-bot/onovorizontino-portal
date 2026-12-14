@@ -62,13 +62,9 @@ export default function AdminTigreFc() {
       </div>
       {msg && <p role="status" className={`mt-4 rounded-xl border p-3 text-sm ${msg.ok ? 'border-green-400/40 bg-green-500/10 text-green-200' : 'border-red-400/40 bg-red-500/10 text-red-200'}`}>{msg.t}</p>}
 
+      {/* Dia a dia: alertas, Radar e jogos */}
       <AdminDuda avisar={avisar} />
-      <AdminFunil />
-      <AdminRadar avisar={avisar} />
-      <AdminAutomacao avisar={avisar} />
-      <AdminSimulacao avisar={avisar} />
-
-      <NovaPartida onCriada={(id) => { avisar(true, 'Partida criada.'); recarregar(); setAberta(id); }} onErro={(t) => avisar(false, t)} />
+      <div className="mt-6"><AdminRadar avisar={avisar} /></div>
 
       <section className="mt-8">
         <h2 className="text-xl font-black uppercase italic">Partidas</h2>
@@ -90,12 +86,33 @@ export default function AdminTigreFc() {
         </ul>
       </section>
 
-      <LigaPatrocinada avisar={avisar} />
-      <AdminBoatos avisar={avisar} />
-      <AdminPatrocinio avisar={avisar} />
-      <AdminEscudos />
-      <Ferramentas avisar={avisar} />
+      {/* Uso ocasional: fica fechado até precisar */}
+      <h2 className="mt-12 text-xs font-black uppercase tracking-[0.3em] text-zinc-500">Mais ferramentas</h2>
+      <div className="mt-3 space-y-2">
+        <Gaveta titulo="📊 Funil e engajamento"><AdminFunil /></Gaveta>
+        <Gaveta titulo="➕ Cadastrar partida">
+          <NovaPartida onCriada={(id) => { avisar(true, 'Partida criada.'); recarregar(); setAberta(id); }} onErro={(t) => avisar(false, t)} />
+        </Gaveta>
+        <Gaveta titulo="⚙️ Automação e log"><AdminAutomacao avisar={avisar} /></Gaveta>
+        <Gaveta titulo="🗣️ Vem ou Não Vem (boatos)"><AdminBoatos avisar={avisar} /></Gaveta>
+        <Gaveta titulo="🤝 Patrocínio e liga patrocinada"><LigaPatrocinada avisar={avisar} /><AdminPatrocinio avisar={avisar} /></Gaveta>
+        <Gaveta titulo="🛡️ Escudos"><AdminEscudos /></Gaveta>
+        <Gaveta titulo="🤖 Simulação com bots"><AdminSimulacao avisar={avisar} /></Gaveta>
+        <Gaveta titulo="🧰 Ferramentas de manutenção"><Ferramentas avisar={avisar} /></Gaveta>
+      </div>
     </Tela>
+  );
+}
+
+/** Seção recolhível: o título fica visível e o conteúdo só abre quando precisa. */
+function Gaveta({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+  return (
+    <details className="group rounded-2xl border border-white/10 bg-zinc-950/60 [&_section]:mt-0 [&_section]:border-0 [&_section]:bg-transparent">
+      <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-black uppercase tracking-wide text-zinc-200 [&::-webkit-details-marker]:hidden">
+        {titulo}<span className="text-zinc-500 transition group-open:rotate-45">+</span>
+      </summary>
+      <div className="px-4 pb-4">{children}</div>
+    </details>
   );
 }
 

@@ -109,7 +109,11 @@ export async function varrerRadar(): Promise<{ lidos: number; novos: NovoRadar[]
   const ids = [...vistos.keys()];
   if (!ids.length) return { lidos: 0, novos: [], falhas };
   const ja = new Set((await sql(`SELECT id FROM tfc_radar WHERE id IN (${ids.map((_, i) => `$${i + 1}`).join(',')})`, ids)).map((l) => l.id!));
-  const novosBrutos = ids.filter((k) => !ja.has(k)).slice(0, 20).map((k) => ({ id: k, ...vistos.get(k)! }));
+  // Notícia tem validade: o que foi publicado há mais de 7 dias nem entra no Radar
+  const limiteIdade = Date.now() - DIAS_VALIDADE * 864e5;
+  const novosBrutos = ids.filter((k) => !ja.has(k))
+    .filter((k) => { const d = vistos.get(k)!.publicadoEm; return !d || d.getTime() >= limiteIdade; })
+    .slice(0, 20).map((k) => ({ id: k, ...vistos.get(k)! }));
   if (!novosBrutos.length) return { lidos: ids.length, novos: [], falhas };
 
   // Classificação: IA em lote (uma chamada), com reserva por palavras-chave
@@ -156,9 +160,14 @@ export async function varrerRadar(): Promise<{ lidos: number; novos: NovoRadar[]
   return { lidos: ids.length, novos, falhas };
 }
 
-export async function listarRadar(filtro: 'novos' | 'furos' | 'todos' = 'novos') {
+/** Validade de uma apuração no Radar: depois disso some da lista (e é apagada após 30 dias). */
+export const DIAS_VALIDADE = 7;
+
+export async function listarRadar(filtro: 'novos' | 'furos' | 'publicadas' | 'todos' = 'novos') {
   await garantirSchema();
-  const onde = filtro === 'furos' ? `AND furo AND status <> 'descartado'` : filtro === 'novos' ? `AND status = 'novo'` : '';
+  const onde = (filtro === 'furos' ? `AND furo AND status <> 'descartado'` : filtro === 'novos' ? `AND status = 'novo'`
+    : filtro === 'publicadas' ? `AND publicado_slug IS NOT NULL` : '')
+    + ` AND COALESCE(publicado_em, encontrado_em) > now() - interval '${DIAS_VALIDADE} days'`;
   const l = await sql(
     `SELECT id, titulo, link, fonte, oficial, publicado_em, encontrado_em, categoria, prioridade, furo, resumo, status, rascunho,
             termometro, faixa, publicado_slug
@@ -171,6 +180,13 @@ export async function listarRadar(filtro: 'novos' | 'furos' | 'todos' = 'novos')
     rascunho: x.rascunho ? (JSON.parse(x.rascunho) as { titulo: string; texto: string }) : null,
     termometro: x.termometro == null ? null : Number(x.termometro), faixa: (x.faixa ?? null) as Faixa | null, publicadoSlug: x.publicado_slug ?? null,
   }));
+}
+
+/** Marca como visto tudo o que ainda está como novo (limpa a caixa de entrada do Radar). */
+export async function marcarTodosVistos() {
+  await garantirSchema();
+  const r = await sql(`UPDATE tfc_radar SET status = 'visto' WHERE status = 'novo' RETURNING id`);
+  return r.length;
 }
 
 export async function marcarRadar(id: string, status: 'visto' | 'descartado' | 'novo') {
@@ -202,4 +218,17 @@ export async function rascunhoRadar(id: string) {
   return { ok: true, rascunho };
 }
 
-export const limparRadar = () => sql(`DELETE FROM tfc_radar WHERE encontrado_em < now() - interval '120 days'`);
+// Faxina: apuração vencida (mais de 30 dias) sai do banco; até lá o registro evita que a mesma manchete volte
+export const limparRadar = () => sql(`DELETE FROM tfc_radar WHERE encontrado_em < now() - interval '30 days'`);
+
+/** Contagem para o cabeçalho do Radar (só o que está na validade). */
+export async function resumoRadar() {
+  await garantirSchema();
+  const [l] = await sql(`SELECT
+      count(*) FILTER (WHERE status = 'novo')::int AS novos,
+      count(*) FILTER (WHERE furo AND status <> 'descartado')::int AS furos,
+      count(*) FILTER (WHERE publicado_slug IS NOT NULL)::int AS publicadas,
+      count(*)::int AS todos
+    FROM tfc_radar WHERE relevante AND COALESCE(publicado_em, encontrado_em) > now() - interval '${DIAS_VALIDADE} days'`);
+  return { novos: Number(l?.novos ?? 0), furos: Number(l?.furos ?? 0), publicadas: Number(l?.publicadas ?? 0), todos: Number(l?.todos ?? 0) };
+}
