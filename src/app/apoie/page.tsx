@@ -5,8 +5,7 @@ import type { Metadata } from 'next';
 import ApoieForm, { type Plano } from '@/components/portal/ApoieForm';
 import PixApoio from '@/components/portal/PixApoio';
 
-// Chave aleatória (EVP) do Mercado Pago do Portal, publicada com autorização do Felipe em 14/12/2026.
-const CHAVE_PIX = '938b370e-cbeb-478c-b659-cfc849c6f545';
+import { CHAVE_PIX } from '@/data/apoie';
 
 export const metadata: Metadata = {
   title: 'Apoie o Portal O Novorizontino | Jornalismo independente do Tigre',
@@ -49,7 +48,7 @@ export default function Page() {
             : 'Lista de espera: ninguém paga nada agora. Vamos avisar quando o apoio abrir.'}</p>
         </div>
       </section>
-      <div className="mx-auto max-w-5xl px-4 pt-10"><ApoieForm planos={planos} /><PixApoio chave={CHAVE_PIX} /></div>
+      <div id="planos" className="mx-auto max-w-5xl scroll-mt-24 px-4 pt-10"><ApoieForm planos={planos} /><PixApoio chave={CHAVE_PIX} /></div>
     </main>
   );
 }
