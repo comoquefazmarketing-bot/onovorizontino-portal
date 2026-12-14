@@ -1999,7 +1999,38 @@ const JEFFERSON_MACIEL_OFICIAL = `<p>Agora é oficial: o zagueiro Jefferson Maci
 <p>A camisa também virou assunto. Na foto do anúncio, Jefferson veste o uniforme com o escudo do clube, a pantera da FURIA e os patrocinadores Canção, Physicus e Trident, e a torcida se dividiu: um seguidor elogiou o trabalho da fornecedora ("Physicus nunca errou, uniforme top demais"), enquanto outro criticou a cor do logotipo da Canção, que achou "horrível" em vermelho.</p>
 <p>Todas as chegadas, saídas e negociações do clube estão no <a href="/mercado">Placar do Mercado 2027</a>.</p>`;
 
+const PEROTTI_ACERTO = `<p>O FURIA Novorizontino acertou a contratação do centroavante Perotti, de 29 anos, segundo o jornalista Lucas Rossaffa. A informação foi publicada nesta segunda-feira (14) pelo site MeuSport e repercutida por outros veículos. O clube ainda não oficializou a chegada.</p>
+<p>Perotti vai chegar sem custo de transferência: ele defendia o Sport por empréstimo da Chapecoense e, segundo a mesma reportagem, também encerrou o vínculo com o clube catarinense no fim de novembro. O nome dele também era especulado no Fortaleza para 2027.</p>
+<h2>Os números no Sport</h2>
+<p>Pelo Sport, o atacante disputou 50 partidas e marcou 18 gols, 15 deles na Série B. Um desses gols o torcedor do Tigre conhece bem: foi dele, com assistência de Carlos de Pena, o gol da vitória do Sport por 1 a 0 sobre o Novorizontino na Ilha do Retiro, em abril, pela 6ª rodada da Série B.</p>
+<p>Formado na Chapecoense, Perotti também tem passagens pelo futebol do exterior, com clubes como Nacional, FC Tokyo e Radomiak Radom.</p>
+<h2>Mercado aquecido</h2>
+<p>Se confirmado, Perotti vai ser mais um nome no ataque para a estreia do clube na Série A. A notícia chega no mesmo dia em que o FURIA Novorizontino anunciou oficialmente o zagueiro Jefferson Maciel, ex-Avaí, com contrato até 2028.</p>
+<p>O Portal O Novorizontino vai acompanhar e publicar a confirmação quando o clube anunciar. Todas as chegadas, saídas e negociações estão no <a href="/mercado">Placar do Mercado 2027</a>.</p>`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-perotti-acerto',
+    titulo: 'Perotti, ex-Sport, acerta com o FURIA Novorizontino, segundo jornalista',
+    slug: 'perotti-acerta-furia-novorizontino-atacante-sport',
+    categoria: 'Mercado',
+    resumo_ia: 'Segundo o jornalista Lucas Rossaffa, o centroavante de 29 anos, livre após deixar o Sport, acertou com o Tigre. Foram 50 jogos e 18 gols pelo clube pernambucano em 2026. Ainda não é oficial.',
+    titulo_seo: 'Perotti acerta com o Novorizontino, diz jornalista',
+    descricao_seo: 'O atacante Perotti, de 29 anos, ex-Sport e Chapecoense, acertou com o FURIA Novorizontino, segundo o jornalista Lucas Rossaffa. Veja os números.',
+    palavras_chave: ['Perotti Novorizontino', 'Pedro Perotti', 'Novorizontino atacante 2027', 'reforços FURIA Novorizontino', 'Perotti Sport'],
+    faq: [
+      { pergunta: 'Perotti vai jogar no Novorizontino?', resposta: 'Segundo o jornalista Lucas Rossaffa, o atacante acertou com o FURIA Novorizontino, mas o clube ainda não oficializou a contratação.' },
+      { pergunta: 'Quantos gols Perotti fez pelo Sport?', resposta: 'Foram 18 gols em 50 partidas, 15 deles na Série B, segundo os números divulgados na repercussão da notícia.' },
+    ],
+    conteudo: PEROTTI_ACERTO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/perotti-acerta-furia-novorizontino-atacante-sport.webp',
+    capa_mobile: '/img/materias/perotti-acerta-furia-novorizontino-atacante-sport-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-14T17:35:00-03:00',
+    fonte_nome: 'Lucas Rossaffa (via MeuSport)',
+    fonte_url: 'https://meusport.com/noticias-do-sport-recife/perotti-acerta-clube-serie-a/',
+  },
   {
     id: 'estatica-jefferson-maciel-oficial',
     titulo: 'Oficial: FURIA Novorizontino anuncia o zagueiro Jefferson Maciel, ex-Avaí, até 2028',

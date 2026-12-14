@@ -33,6 +33,7 @@ export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez re
 export const MERCADO_2027: Movimento[] = [
   // ── Em negociação / em aberto
   { nome: 'Vinícius', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Náutico', detalhe: 'Interesse confirmado pelo presidente; primeiro contato, nada fechado', fonte: 'Lance! (entrevista a Tharcys Michel)', materia: 'mercado-novorizontino-vinicius-nautico-carlos-eduardo-mirassol', data: '2026-12-10' },
+  { nome: 'Perotti', posicao: 'Centroavante', tipo: 'negociacao', status: 'encaminhado', clube: 'Sport', detalhe: '29 anos; livre após o fim do vínculo com a Chapecoense', fonte: 'Lucas Rossaffa (MeuSport)', materia: 'perotti-acerta-furia-novorizontino-atacante-sport', data: '2026-12-14' },
   { nome: 'Jefferson Maciel', posicao: 'Zagueiro', tipo: 'chegada', status: 'oficial', clube: 'Avaí', detalhe: '23 anos, 1,92 m; contrato até 2028', fonte: 'FURIA Novorizontino', materia: 'jefferson-maciel-oficial-furia-novorizontino-zagueiro', data: '2026-12-14' },
   { nome: 'Marcelo Hermes', posicao: 'Lateral-esquerdo', tipo: 'negociacao', status: 'negociacao', clube: 'Criciúma', detalhe: 'Encaminhado; já se despediu da torcida do Criciúma', fonte: 'Lance e Itatiaia', materia: 'marcelo-hermes-furia-novorizontino-2027', data: '2026-12-08' },
   { nome: 'Yago Felipe', posicao: 'Meio-campista', tipo: 'negociacao', status: 'negociacao', clube: 'Chapecoense', detalhe: 'Encaminhado; livre no mercado', fonte: 'ogol', materia: 'yago-felipe-furia-novorizontino-2027', data: '2026-12-08' },
