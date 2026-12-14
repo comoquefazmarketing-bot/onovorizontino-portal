@@ -1730,6 +1730,8 @@ const FERIAS_ELENCO = `<p>A folga do elenco campeão da Série B está acabando.
 
 <p>Quem também passou por Orlando foi <strong>Renato Palm</strong>, agora em ritmo de aposentado. O zagueiro, que <a href="/noticias/balanco-contratos-elenco-novorizontino-2027">encerrou a carreira</a> aos 35 anos com o título da Série B, aproveitou a primeira folga de aposentado para um roteiro completo pelos parques de Orlando. Pelas fotos que publicou com a família, passou pelo Magic Kingdom, pelo Animal Kingdom, pelo Epcot, pelo Universal Studios e pelo Islands of Adventure, e ainda foi ao Kia Center, a arena do Orlando Magic. São as primeiras férias de quem não vai precisar voltar para a pré-temporada.</p>
 
+<p>E não foram só os jogadores. Quem também passou por Orlando foi <strong>Roberto Biasi</strong>, o dono do clube. O Portal O Novorizontino viu nos stories uma foto dele ao lado de jogadores do elenco nos parques, registro que já não está mais disponível. Patrão e elenco campeão curtindo juntos a mesma folga: um retrato do clima que o título da Série B deixou.</p>
+
 <h2>Juninho: três países na Ásia e 15 horas de voo</h2>
 
 <p>O volante <strong>Juninho</strong>, autor do gol do título, foi o que mais longe chegou. O roteiro começou na Indonésia: no fim de novembro, ele publicou fotos no alto de um penhasco sobre o mar e escreveu que o país tinha sido muito mais do que paisagens bonitas e praias paradisíacas. Depois veio a Tailândia, com foto sentado na areia branca entre paredões de pedra e uma legenda apaixonada: <em>"Tailândia você ganhou todo meu coração"</em>. A última parada foi a Malásia, com a pose noturna em frente às Torres Petronas, em Kuala Lumpur.</p>
@@ -1747,13 +1749,13 @@ const FERIAS_ELENCO = `<p>A folga do elenco campeão da Série B está acabando.
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
   {
     id: 'estatica-ferias-elenco-2027',
-    titulo: 'Castelo, parque e 15 horas de voo: como o elenco do Tigre curtiu as férias antes da reapresentação',
+    titulo: 'Castelo, parque, até o dono do clube e 15 horas de voo: como o elenco do Tigre curtiu as férias',
     slug: 'ferias-elenco-furia-novorizontino-disney-orlando-juninho-reapresentacao',
     categoria: 'Clube',
-    resumo_ia: 'Jordi e Patrick no Magic Kingdom, Renato Palm num roteiro pelos parques de Orlando e Juninho voltando de Indonésia, Tailândia e Malásia. O que os jogadores publicaram na folga antes da reapresentação de quarta (16).',
+    resumo_ia: 'Jordi e Patrick no Magic Kingdom, Renato Palm num roteiro pelos parques de Orlando, o dono do clube, Roberto Biasi, com o grupo e Juninho voltando de Indonésia, Tailândia e Malásia. O que os jogadores publicaram na folga antes da reapresentação de quarta (16).',
     titulo_seo: 'Férias do elenco do Novorizontino: Disney, Orlando e Juninho',
     descricao_seo: 'Jordi, Patrick e Renato Palm em Orlando, Juninho de volta da Indonésia, Tailândia e Malásia: como o elenco do FURIA Novorizontino curtiu as férias antes da reapresentação de 16 de dezembro.',
-    palavras_chave: ['férias Novorizontino', 'jogadores Novorizontino Disney', 'Jordi Novorizontino', 'Patrick Novorizontino', 'Juninho Novorizontino', 'Renato Palm', 'reapresentação Novorizontino 2027', 'FURIA Novorizontino pré-temporada'],
+    palavras_chave: ['férias Novorizontino', 'jogadores Novorizontino Disney', 'Jordi Novorizontino', 'Patrick Novorizontino', 'Juninho Novorizontino', 'Renato Palm', 'Roberto Biasi', 'reapresentação Novorizontino 2027', 'FURIA Novorizontino pré-temporada'],
     faq: [
       { pergunta: 'Quando o elenco do Novorizontino se reapresenta?', resposta: 'A reapresentação está marcada para quarta-feira, 16 de dezembro, em Novo Horizonte, para o início da pré-temporada de 2027.' },
       { pergunta: 'Quando é a estreia do FURIA Novorizontino em 2027?', resposta: 'Contra o Corinthians, fora de casa, em 10 de janeiro, pela primeira rodada do Paulistão.' },
