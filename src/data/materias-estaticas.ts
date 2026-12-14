@@ -1741,7 +1741,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/raio-x-mercado-2027.webp',
     capa_mobile: '/img/materias/raio-x-mercado-2027-mobile.webp',
     credito_capa: 'Arte: Portal O Novorizontino',
-    criado_em: '2026-12-13T21:30:00-03:00',
+    criado_em: '2026-12-13T21:25:00-03:00',
     fonte_nome: 'Lance!, ge, O Liberal, Rádio TMC e Futebol Interior',
     fonte_url: 'https://www.futebolinterior.com.br/furia-novorizontino-reformulacao-acesso/',
   },
