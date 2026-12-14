@@ -12,6 +12,7 @@ import Adversarios from '@/components/tigre-fc/pre-temporada/Adversarios';
 import BarraJogador from '@/components/tigre-fc/jogador/BarraJogador';
 import AbrirNoTopo from '@/components/tigre-fc/jogador/AbrirNoTopo';
 import CardQuemE from '@/components/tigre-fc/quem-e/CardQuemE';
+import MateriasDoPortal from '@/components/tigre-fc/MateriasDoPortal';
 import ContagemJogo from '@/components/tigre-fc/ContagemJogo';
 import TutorialTigreFc, { BotaoComoJogar } from '@/components/tigre-fc/jogador/TutorialTigreFc';
 import {
@@ -32,6 +33,9 @@ export const metadata: Metadata = {
     locale: 'pt_BR', type: 'website',
   },
 };
+
+// A faixa de matérias do portal se atualiza sozinha
+export const revalidate = 60;
 
 const WHATS = 'https://wa.me/5517988031679';
 
@@ -172,6 +176,9 @@ export default function TigreFC2027Page() {
           </div>
           <MercadoTorcida />
         </section>
+
+        {/* Do jogo para o portal: as últimas matérias */}
+        <div className="border-t border-white/10"><MateriasDoPortal titulo="As últimas do Tigre no portal" /></div>
 
         {/* ADVERSÁRIOS 2027 */}
         <section className="border-t border-white/10 bg-[#070707]" id="adversarios">

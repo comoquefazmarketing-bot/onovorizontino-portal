@@ -2,7 +2,7 @@
 // Adversários 2027 em abas: Paulistão (estreia em janeiro) e Série A.
 import { useState } from 'react';
 import Escudo from '@/components/tigre-fc/Escudo';
-import { TABELA_PAULISTAO_2027, PAULISTAO_2027, TAG_PAULISTA_LABEL, SERIE_A_2027, SITUACAO_LABEL, ATUALIZADO_EM } from '@/data/tigre-fc-2027';
+import { TABELA_PAULISTAO_2027, PAULISTAO_2027, TAG_PAULISTA_LABEL, SERIE_A_2027, SITUACAO_LABEL, SERIE_A_ATUALIZADO_EM } from '@/data/tigre-fc-2027';
 import { CLUBE } from '@/data/clube';
 
 const COR_TAG = { casa: 'text-yellow-400', grande: 'text-red-400', interior: 'text-zinc-400', subiu: 'text-green-400' } as const;
@@ -83,7 +83,7 @@ export default function Adversarios() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-xs text-zinc-600">Situação em {ATUALIZADO_EM}. A lista fecha depois da última rodada da Série A 2026.</p>
+          <p className="mt-4 text-xs text-zinc-600">Situação em {SERIE_A_ATUALIZADO_EM}. A lista fecha depois da última rodada da Série A 2026.</p>
         </>
       )}
     </div>

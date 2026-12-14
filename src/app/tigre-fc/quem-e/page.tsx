@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import QuemEoTigre from '@/components/tigre-fc/quem-e/QuemEoTigre';
 import BoasVindas from '@/components/tigre-fc/quem-e/BoasVindas';
+import MateriasDoPortal from '@/components/tigre-fc/MateriasDoPortal';
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Quem é o Tigre? · Desafio diário | Tigre FC',
@@ -14,5 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <><BoasVindas /><QuemEoTigre /></>;
+  return <><BoasVindas /><QuemEoTigre /><div className="border-t border-white/10 bg-black text-white"><MateriasDoPortal titulo="Agora leia sobre o Tigre" /></div></>;
 }

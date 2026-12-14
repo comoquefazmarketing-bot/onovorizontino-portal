@@ -22,7 +22,10 @@ export interface Atleta2027 {
   contratoAte: string;       // AAAA-MM
 }
 
-export const ATUALIZADO_EM = '29/11/2026, 21h';
+/** Data da última conferência do elenco (saídas e renovações). */
+export const ATUALIZADO_EM = '14/12/2026';
+/** Data da situação da Série A 2027 em SERIE_A_2027 (lista separada do elenco). */
+export const SERIE_A_ATUALIZADO_EM = '29/11/2026, 21h';
 
 export const TECNICO_2027 = {
   nome: 'Enderson Moreira',
@@ -37,6 +40,10 @@ const F = '/tigre-fc/atletas';
 // Diego Mathias, Maykon Jesus, Carlão, Vinícius Paiva, Titi Ortiz e Jhilmar Lora. Marlon se despediu em 01/12/2026, Iván Alvariño anunciou a saída em 28/11/2026 e Renato Palm, a aposentadoria em 25/11/2026. Sem quem já saiu
 // (Dantas → Athletico-PR em jul/26; Mayk → Remo em mar/26). Contratos conforme base do portal (abr/26)
 // e anúncios de renovação de nov/26. Atualize o status à medida que o clube anunciar renovações e saídas.
+// Conferido em 14/12/2026 com o Placar do Mercado (src/data/mercado-2027.ts): as 12 saídas (10 da Placar + Marlon e Renato Palm)
+// estão fora; nenhuma outra saída ou renovação de jogador foi anunciada desde então. Léo Naldi: compra junto ao Vitória
+// encaminhada, segundo o ge (sem anúncio oficial). Ronald Barcellos: sem anúncio de saída; o vínculo até nov/2026 vem
+// da base do portal (abr/26), confirmar com o clube.
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
   ({ id, nome, posicao, numero, status, contratoAte, ...extra, foto: extra.foto === undefined ? `${F}/${id}.webp` : (extra.foto || undefined) });
 
@@ -58,7 +65,7 @@ export const ELENCO_2027: Atleta2027[] = [
   // Volantes
   a('luis-oyama', 'Luís Oyama', 'VOL', 6, 'renovado', '2027-12'),
   a('juninho', 'Juninho', 'VOL', 50, 'contrato', '2028-12', { detalhe: 'Volante · gol do título' }),
-  a('leo-naldi', 'Léo Naldi', 'VOL', 18, 'definir', '2026-12'),
+  a('leo-naldi', 'Léo Naldi', 'VOL', 18, 'definir', '2026-12', { detalhe: 'Volante · compra encaminhada (ge)' }),
   a('miguel-contiero', 'Miguel Contiero', 'VOL', undefined, 'definir', '2026-12'),
   // Meias
   a('diego-galo', 'Diego Galo', 'MEI', 19, 'contrato', '2028-12'),

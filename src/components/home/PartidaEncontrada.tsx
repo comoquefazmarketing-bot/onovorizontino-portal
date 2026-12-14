@@ -5,11 +5,14 @@
 //  · LoL (Hextech): painel escuro, borda fina dourada, cortes angulares, aro circular
 //  · Kings League: "cartas secretas" que mudam o jogo
 // Se o torcedor não responde, o popup vira um indicador de "fila" acima da toolbar.
+//
+// Nada aparece na chegada: o convite espera o torcedor ler. Ele abre quando o elemento `gatilho` (id) entra na tela
+// — o fim das últimas matérias na home, o fim da matéria na página de notícia — e o torcedor já passou `minimoMs`
+// na página. Assim o conteúdo nunca fica coberto no primeiro acesso (o Google rebaixa pop-up na chegada pelo celular).
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 const CHAVE = 'tfc27:partida-encontrada';
-const ESPERA_MS = 1200;      // tempo na home antes de "encontrar a partida"
 const TEMPO_ACEITE = 30;     // segundos no cronômetro
 const SILENCIO_DIAS = 2;     // depois de recusar, não insiste por X dias
 
@@ -21,7 +24,12 @@ const CARTAS = [
 
 type Fase = 'oculto' | 'aberto' | 'fila';
 
-export default function PartidaEncontrada() {
+export default function PartidaEncontrada({ gatilho, minimoMs = 15000 }: {
+  /** id do elemento que marca o fim da leitura. */
+  gatilho: string;
+  /** Tempo mínimo na página antes do convite. */
+  minimoMs?: number;
+}) {
   const [fase, setFase] = useState<Fase>('oculto');
   const [restante, setRestante] = useState(TEMPO_ACEITE);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -29,12 +37,33 @@ export default function PartidaEncontrada() {
   useEffect(() => {
     let silencio = 0;
     try { silencio = Number(localStorage.getItem(CHAVE) ?? 0); } catch { /* */ }
-    // ?partida=1 força o popup (útil para testar e para links de campanha)
+    // ?partida=1 força o popup na hora (útil para testar e para links de campanha)
     const forcar = new URLSearchParams(window.location.search).has('partida');
-    if (!forcar && Date.now() < silencio) { setFase('fila'); return; }
-    const t = setTimeout(() => setFase('aberto'), ESPERA_MS);
-    return () => clearTimeout(t);
-  }, []);
+    if (forcar) { const t = setTimeout(() => setFase('aberto'), 600); return () => clearTimeout(t); }
+
+    const inicio = Date.now();
+    let feito = false;
+    let espera: ReturnType<typeof setTimeout> | undefined;
+    const mostrar = () => {
+      if (feito) return;
+      feito = true;
+      setFase(Date.now() < silencio ? 'fila' : 'aberto');
+    };
+    const chegou = () => {
+      if (feito || espera) return;
+      const falta = minimoMs - (Date.now() - inicio);
+      if (falta <= 0) mostrar(); else espera = setTimeout(mostrar, falta);
+    };
+
+    const el = document.getElementById(gatilho);
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) chegou(); });
+    obs.observe(el);
+    // Rolagem rápida pode pular o marcador sem o observador ver: passou da posição, também vale
+    const aoRolar = () => { if (el.getBoundingClientRect().top < window.innerHeight) chegou(); };
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    return () => { obs.disconnect(); window.removeEventListener('scroll', aoRolar); if (espera) clearTimeout(espera); };
+  }, [gatilho, minimoMs]);
 
   useEffect(() => {
     if (fase !== 'aberto') return;
