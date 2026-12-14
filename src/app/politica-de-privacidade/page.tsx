@@ -155,7 +155,7 @@ export default function PoliticaPrivacidadePage() {
             No Tigre FC, cada torcedor tem um perfil público com apelido (ou primeiro nome e inicial do sobrenome), foto escolhida, cidade (se informada), patente, XP, conquistas e as reações recebidas. E-mail e nome completo nunca aparecem. Seguir, mandar uma reação ou desafiar alguém avisa o outro torcedor. O número de visitas ao perfil é contado do mesmo jeito: sem cookies e sem guardar o IP.
           </p>
           <p className="mt-3">
-            Quem se inscreve no Bom dia, Tigre informa só o e-mail, com consentimento marcado, e pode cancelar pelo link em cada envio. Quem entra na lista de espera do Apoiador informa o plano escolhido e, sem login, o e-mail. Votos em enquetes e notas da torcida contam um por torcedor (pela conta) ou por aparelho, com um código embaralhado, sem guardar o IP. Nenhum desses dados é vendido ou repassado a patrocinadores.
+            Quem se inscreve no Bom dia, Tigre informa só o e-mail, com consentimento marcado, e pode cancelar pelo link em cada envio. Quem tem conta no Tigre FC pode receber um único convite por e-mail para o Bom dia, Tigre; sem clicar em “Quero receber”, o e-mail não entra na lista. Quem entra na lista de espera do Apoiador informa o plano escolhido e, sem login, o e-mail. Votos em enquetes e notas da torcida contam um por torcedor (pela conta) ou por aparelho, com um código embaralhado, sem guardar o IP. Nenhum desses dados é vendido ou repassado a patrocinadores.
           </p>
         </Secao>
 
