@@ -332,7 +332,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
           </div>
         </header>
       ) : (
-        {/* Hero cinematográfico — foto do tema em tela cheia, título sobreposto */}
+        /* Hero cinematográfico — foto do tema em tela cheia, título sobreposto */
         <header className="relative w-full overflow-hidden bg-[#050505]" style={{ minHeight: 'min(78vh, 640px)' }}>
           <CapaResponsiva
             src={post.imagem_capa || FALLBACK_IMAGE}
