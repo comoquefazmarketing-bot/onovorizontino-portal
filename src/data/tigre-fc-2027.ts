@@ -43,7 +43,8 @@ const F = '/tigre-fc/atletas';
 // Conferido em 14/12/2026 com o Placar do Mercado (src/data/mercado-2027.ts): as 12 saídas (10 da Placar + Marlon e Renato Palm)
 // estão fora; nenhuma outra saída ou renovação de jogador foi anunciada desde então. Léo Naldi: compra junto ao Vitória
 // encaminhada, segundo o ge (sem anúncio oficial). Ronald Barcellos: sem anúncio de saída; o vínculo até nov/2026 vem
-// da base do portal (abr/26), confirmar com o clube.
+// da base do portal (abr/26), confirmar com o clube. Reforços anunciados: Jefferson Maciel (zagueiro, ex-Avaí, 14/12/2026,
+// contrato para 2027 e 2028; número ainda não divulgado; foto da divulgação do clube).
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
   ({ id, nome, posicao, numero, status, contratoAte, ...extra, foto: extra.foto === undefined ? `${F}/${id}.webp` : (extra.foto || undefined) });
 
@@ -59,6 +60,7 @@ export const ELENCO_2027: Atleta2027[] = [
   a('sander', 'Sander', 'LAT', 5, 'renovado', '2027-12', { detalhe: 'Lateral-esquerdo' }),
   a('arthur-barbosa', 'Arthur Barbosa', 'LAT', undefined, 'definir', '2026-12', { detalhe: 'Lateral-direito' }),
   // Zagueiros
+  a('jefferson-maciel', 'Jefferson Maciel', 'ZAG', undefined, 'reforco', '2028-12', { detalhe: 'Zagueiro · ex-Avaí' }),
   a('patrick', 'Patrick', 'ZAG', 4, 'contrato', '2027-12'),
   a('eduardo-brock', 'Eduardo Brock', 'ZAG', 14, 'contrato', '2027-12'),
   a('gabriel-bahia', 'Gabriel Bahia', 'ZAG', 26, 'definir', '2026-12'),
