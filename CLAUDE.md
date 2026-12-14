@@ -96,7 +96,7 @@ os avisos, fecha os duelos e manda as notificações.
 
 ```
 src/components/
-  layout/        # Chrome global: PortalHeader, Footer, HomeNewsGrid
+  layout/        # Chrome global: PortalHeader, Footer
   shell/         # AppShell e barra inferior do app
   home/          # Específicos da home
   portal/        # Peças do portal de notícias

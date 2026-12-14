@@ -1,7 +1,7 @@
 // Server Component — home do portal
 import type { Metadata } from 'next';
 import HomeHero      from '@/components/home/HomeHero';
-import HomeNewsGrid  from '@/components/layout/HomeNewsGrid';
+import UltimasMaterias from '@/components/home/UltimasMaterias';
 import ProximoJogo, { type JogoData } from '@/components/portal/ProximoJogo';
 import Manifesto        from '@/components/sections/Manifesto';
 import CTSection        from '@/components/sections/CTSection';
@@ -176,17 +176,18 @@ export default async function Home() {
         <ContagemJogo />
         <ProximoJogo jogo={jogo} />
         <HomeHero />
+        <UltimasMaterias />
         <PlacarMercado />
         <PlacarTorcida variante="home" />
         <NovaEraFuria />
-        <HomeNewsGrid />
         <CarrosselReels />
         <TigreFCShowcase />
         <Manifesto />
         <CTSection />
         <Footer />
       </main>
-      <PartidaEncontrada />
+      {/* O convite do Tigre FC espera o torcedor passar pelas últimas matérias: nada cobre a página na chegada */}
+      <PartidaEncontrada gatilho="fim-ultimas" />
     </>
   );
 }

@@ -20,6 +20,8 @@ import { assuntosDaMateria } from '@/data/assuntos';
 import { materiaAuto } from '@/lib/materias-auto';
 import GoogleRrm from '@/components/portal/GoogleRrm';
 import ApoieChamada from '@/components/portal/ApoieChamada';
+import CardQuemE from '@/components/tigre-fc/quem-e/CardQuemE';
+import PartidaEncontrada from '@/components/home/PartidaEncontrada';
 
 const SITE_NAME = 'Portal O Novorizontino';
 const ORG_ID    = 'https://www.onovorizontino.com.br/#organization';
@@ -370,6 +372,9 @@ export default async function NoticiaSlugPage({ params }: Props) {
 
         <ApoieChamada />
 
+        {/* Da matéria para o jogo: o desafio diário do Tigre FC */}
+        <CardQuemE variante="materia" origem={post.slug} />
+
         <BannerPatrocinado espaco="banner-portal" className="mt-8" />
 
         {post.fonte_nome && (
@@ -460,6 +465,8 @@ export default async function NoticiaSlugPage({ params }: Props) {
       )}
           {/* Leitura contínua: a próxima matéria carrega aqui embaixo */}
       <LeituraContinua slug={post.slug} titulo={post.titulo} />
+      {/* Convite do Tigre FC depois da leitura: abre quando o leitor chega aos comentários e já passou 20 s na página */}
+      <PartidaEncontrada gatilho="comentarios" minimoMs={20000} />
     </article>
   );
 }
