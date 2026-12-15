@@ -67,7 +67,7 @@ export const ELENCO_2027: Atleta2027[] = [
   // Volantes
   a('luis-oyama', 'Luís Oyama', 'VOL', 6, 'renovado', '2027-12'),
   a('juninho', 'Juninho', 'VOL', 50, 'contrato', '2028-12', { detalhe: 'Volante · gol do título' }),
-  a('leo-naldi', 'Léo Naldi', 'VOL', 18, 'definir', '2026-12', { detalhe: 'Volante · compra encaminhada (ge)' }),
+  a('leo-naldi', 'Léo Naldi', 'VOL', 18, 'renovado', '2029-12', { detalhe: 'Volante · comprado do Vitória' }),
   a('miguel-contiero', 'Miguel Contiero', 'VOL', undefined, 'definir', '2026-12'),
   // Meias
   a('diego-galo', 'Diego Galo', 'MEI', 19, 'contrato', '2028-12'),

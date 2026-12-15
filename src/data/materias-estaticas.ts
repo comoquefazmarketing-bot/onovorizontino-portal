@@ -2097,7 +2097,76 @@ const ONDE_FICAR = `
 <p>Para rotas, ônibus e o endereço do estádio, leia <a href="/noticias/como-chegar-novo-horizonte-jorjao-carro-onibus-aviao">como chegar a Novo Horizonte e ao Jorjão</a>. Horário e transmissão de cada jogo ficam na <a href="/tabela">tabela do Tigre</a>.</p>
 `;
 
+const CARLOS_EDUARDO_OFICIAL = `<p>O FURIA Novorizontino anunciou na noite desta segunda-feira (14) a contratação do atacante Carlos Eduardo, de 30 anos, que estava no Mirassol. Ele chega livre no mercado, com pré-contrato assinado, para a temporada de 2027, a da estreia do clube na Série A. A duração do vínculo não foi divulgada.</p>
+<p>É o segundo reforço anunciado no mesmo dia: horas antes, o clube havia oficializado o zagueiro Jefferson Maciel, ex-Avaí.</p>
+<h2>Ficha do reforço</h2>
+<ul>
+<li><strong>Nome:</strong> Carlos Eduardo Ferreira de Souza</li>
+<li><strong>Posição:</strong> atacante</li>
+<li><strong>Nascimento:</strong> 10 de outubro de 1996, em Nerópolis (GO)</li>
+<li><strong>Altura:</strong> 1,73 m</li>
+<li><strong>Último clube:</strong> Mirassol</li>
+</ul>
+<h2>Trajetória</h2>
+<p>Revelado nas categorias de base do Goiás, Carlos Eduardo ganhou projeção nacional no clube goiano e foi negociado com o Pyramids, do Egito. No fim de 2018, foi contratado pelo Palmeiras, numa das maiores transferências da história do clube à época, mas teve passagem discreta em 2019.</p>
+<p>O melhor momento veio no Athletico-PR, onde conquistou o Campeonato Paranaense de 2020 e a Copa Sul-Americana de 2021. Depois, passou por Red Bull Bragantino, Estoril (Portugal), Alanyaspor (Turquia) e Vitória.</p>
+<p>No Mirassol desde junho de 2025, fez 62 partidas, com 4 gols e 7 assistências, e fez parte do elenco nas duas primeiras temporadas do vizinho na Série A e na primeira Copa Libertadores do clube, em 2026. Agora, troca o Leão Caipira pelo Tigre do Vale.</p>
+<p>Os números e a trajetória foram publicados pela Gazeta Esportiva e pelo ogol, a partir do anúncio do clube.</p>
+<p>Todas as chegadas, saídas e negociações estão no <a href="/mercado">Placar do Mercado 2027</a>.</p>`;
+
+const LEO_NALDI_RENOVA = `<p>Léo Naldi fica. O FURIA Novorizontino anunciou nesta segunda-feira (14) a renovação do volante até 2029. Ele estava emprestado pelo Vitória e, segundo a Gazeta Esportiva, a diretoria oficializou a compra em definitivo do jogador. Os valores não foram divulgados.</p>
+<p>A permanência confirma o que o ge havia adiantado: o Tigre exerceria a cláusula de compra prevista no empréstimo. Agora, o volante de 25 anos tem contrato pelas próximas três temporadas.</p>
+<h2>Peça do título</h2>
+<p>Léo Naldi chegou ao Tigre no começo de 2026, emprestado pelo Vitória, e foi presença constante no meio-campo do time campeão da Série B. No Paulistão, foi dele um dos gols mais marcantes do ano: nas quartas de final, no Jorjão, cabeceou o cruzamento de Vinícius Paiva no último lance para virar sobre o Santos por 2 a 1 e colocar o Tigre na semifinal.</p>
+<h2>Trajetória</h2>
+<p>Natural de Pindamonhangaba (SP), Léo Naldi foi formado na Ponte Preta, onde fez 132 jogos e marcou 9 gols, segundo o Lance!. Em 2024 foi vendido ao Vitória e, depois, emprestado ao Atlético-GO e ao Criciúma antes de chegar a Novo Horizonte.</p>
+<p>O anúncio veio no mesmo dia das chegadas do zagueiro Jefferson Maciel e do atacante Carlos Eduardo. Todas as movimentações estão no <a href="/mercado">Placar do Mercado 2027</a>.</p>`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-leo-naldi-renova-2029',
+    titulo: 'Léo Naldi fica: FURIA Novorizontino compra o volante e renova até 2029',
+    slug: 'leo-naldi-compra-definitiva-renova-ate-2029-novorizontino',
+    categoria: 'Mercado',
+    resumo_ia: 'O volante campeão da Série B, autor do gol da classificação sobre o Santos no Paulistão, estava emprestado pelo Vitória. O clube oficializou a compra e a renovação até 2029.',
+    titulo_seo: 'Léo Naldi renova com o Novorizontino até 2029',
+    descricao_seo: 'O FURIA Novorizontino comprou Léo Naldi em definitivo do Vitória e renovou o contrato do volante até 2029. Veja a trajetória do campeão da Série B.',
+    palavras_chave: ['Léo Naldi Novorizontino', 'Léo Naldi renova', 'Léo Naldi 2029', 'Novorizontino compra Léo Naldi', 'Léo Naldi Vitória'],
+    faq: [
+      { pergunta: 'Léo Naldi continua no Novorizontino?', resposta: 'Sim. O clube anunciou em 14 de dezembro de 2026 a renovação do volante até 2029, após a compra em definitivo junto ao Vitória.' },
+      { pergunta: 'Léo Naldi era emprestado?', resposta: 'Sim. Ele chegou em 2026 emprestado pelo Vitória, e o Novorizontino oficializou a compra em definitivo.' },
+    ],
+    conteudo: LEO_NALDI_RENOVA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/leo-naldi-compra-definitiva-renova-ate-2029-novorizontino.webp',
+    capa_mobile: '/img/materias/leo-naldi-compra-definitiva-renova-ate-2029-novorizontino-mobile.webp',
+    credito_capa: 'Foto: Reprodução/Instagram @furianovorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-14T22:45:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (Instagram oficial) e Gazeta Esportiva',
+    fonte_url: 'https://www.gazetaesportiva.com/times/gremio-novorizontino/ex-palmeiras-e-mirassol-carlos-eduardo-e-anunciado-pelo-furia-novorizontino/',
+  },
+  {
+    id: 'estatica-carlos-eduardo-oficial',
+    titulo: 'Oficial: FURIA Novorizontino anuncia o atacante Carlos Eduardo, ex-Mirassol e Palmeiras',
+    slug: 'carlos-eduardo-oficial-furia-novorizontino-atacante',
+    categoria: 'Mercado',
+    resumo_ia: 'O atacante de 30 anos chega livre do Mirassol, com pré-contrato, para a estreia na Série A. Campeão da Sul-Americana pelo Athletico, ele é o segundo reforço anunciado nesta segunda (14).',
+    titulo_seo: 'Carlos Eduardo é oficialmente reforço do FURIA Novorizontino',
+    descricao_seo: 'O FURIA Novorizontino anunciou o atacante Carlos Eduardo, de 30 anos, ex-Mirassol, Palmeiras e Athletico. Veja a ficha e a trajetória do reforço.',
+    palavras_chave: ['Carlos Eduardo Novorizontino', 'reforço Novorizontino atacante', 'Carlos Eduardo Mirassol', 'FURIA Novorizontino anuncia', 'mercado Novorizontino 2027'],
+    faq: [
+      { pergunta: 'O Novorizontino contratou Carlos Eduardo?', resposta: 'Sim. O FURIA Novorizontino anunciou o atacante em 14 de dezembro de 2026. Ele chega do Mirassol com pré-contrato assinado; a duração do vínculo não foi divulgada.' },
+      { pergunta: 'Por quais clubes Carlos Eduardo passou?', resposta: 'Goiás, Pyramids (Egito), Palmeiras, Athletico-PR, Red Bull Bragantino, Estoril (Portugal), Alanyaspor (Turquia), Vitória e Mirassol.' },
+    ],
+    conteudo: CARLOS_EDUARDO_OFICIAL.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/carlos-eduardo-oficial-furia-novorizontino-atacante.webp',
+    capa_mobile: '/img/materias/carlos-eduardo-oficial-furia-novorizontino-atacante-mobile.webp',
+    credito_capa: 'Foto: Reprodução/Instagram @furianovorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-14T22:40:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (Instagram oficial) e Gazeta Esportiva',
+    fonte_url: 'https://www.gazetaesportiva.com/times/gremio-novorizontino/ex-palmeiras-e-mirassol-carlos-eduardo-e-anunciado-pelo-furia-novorizontino/',
+  },
   {
     id: 'estatica-como-chegar-jorjao',
     titulo: 'Como chegar a Novo Horizonte e ao Jorjão: carro, ônibus e avião para ver o FURIA Novorizontino',
