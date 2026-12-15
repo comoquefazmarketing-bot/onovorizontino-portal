@@ -211,7 +211,7 @@ async function cardPrevia({ lista, meu, total, fotos, minhaFoto, anton, inter }:
         <div style={{ position: 'absolute', right: -160, top: 120, width: 640, height: 640, borderRadius: 999, background: 'radial-gradient(circle, rgba(245,196,0,.22) 0%, rgba(245,196,0,0) 70%)', display: 'flex' }} />
 
         {/* esquerda: título e a posição de quem convidou */}
-        <div style={{ display: 'flex', flexDirection: 'column', width: 680, padding: '92px 0 0 60px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', width: 630, padding: '92px 0 0 60px' }}>
           <div style={{ display: 'flex', alignItems: 'center', alignSelf: 'flex-start', fontSize: 20, letterSpacing: 4, color: '#fca5a5', border: '2px solid rgba(239,68,68,.5)', background: 'rgba(239,68,68,.1)', padding: '6px 14px' }}>
             <div style={{ width: 12, height: 12, borderRadius: 99, background: '#ef4444', display: 'flex', marginRight: 10 }} />
             <span>AO VIVO · TEMPORADA 2027</span>
@@ -236,7 +236,7 @@ async function cardPrevia({ lista, meu, total, fotos, minhaFoto, anton, inter }:
         </div>
 
         {/* direita: pódio */}
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', width: 460, paddingRight: 50, marginTop: 20 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', width: 570, paddingRight: 50, marginTop: 10 }}>
           {podio.map((l, i) => {
             const sou = Boolean(meu && l.id === meu.id);
             return (
@@ -245,10 +245,10 @@ async function cardPrevia({ lista, meu, total, fotos, minhaFoto, anton, inter }:
                 <span style={{ width: 46, fontFamily: 'Anton', fontSize: 56, color: CORES[i] }}>{String(i + 1)}</span>
                 <Hexagono l={l} png={hexes[i]} comFoto={Boolean(fotos[i])} tam={96} />
                 <div style={{ display: 'flex', flexDirection: 'column', flex: 1, marginLeft: 16 }}>
-                  <span style={{ fontFamily: 'Anton', fontSize: l.nome.length > 12 ? 28 : 34, textTransform: 'uppercase', color: sou ? GOLD : '#fff' }}>{sou ? `${l.nome} · você` : l.nome}</span>
-                  <span style={{ fontSize: 20, letterSpacing: 3, color: '#a1a1aa' }}>{`NV ${l.nivel}`}</span>
+                  <span style={{ fontFamily: 'Anton', fontSize: l.nome.length > 14 ? 28 : 34, textTransform: 'uppercase', whiteSpace: 'nowrap', overflow: 'hidden', maxWidth: 230, color: sou ? GOLD : '#fff' }}>{l.nome}</span>
+                  <span style={{ fontSize: 20, letterSpacing: 3, color: sou ? GOLD : '#a1a1aa' }}>{sou ? `NV ${l.nivel} · VOCÊ` : `NV ${l.nivel}`}</span>
                 </div>
-                <span style={{ fontFamily: 'Anton', fontSize: 36, color: i === 0 ? GOLD : '#fff' }}>{`${n(l.xp)} XP`}</span>
+                <span style={{ fontFamily: 'Anton', fontSize: 36, marginLeft: 12, whiteSpace: 'nowrap', color: i === 0 ? GOLD : '#fff' }}>{`${n(l.xp)} XP`}</span>
               </div>
             );
           })}
