@@ -36,7 +36,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
         <div style={{ position: 'absolute', left: -200, top: 1300, width: 1600, height: 8, background: '#fff', opacity: 0.25, transform: 'rotate(-14deg)', display: 'flex' }} />
         {/* garra ao fundo */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${origem}/img/garra-logo.png`} width={900} height={900} style={{ position: 'absolute', right: -260, top: 180, opacity: 0.06 }} alt="" />
+        <img src={`${origem}/img/garra-logo.png`} width={820} height={820} style={{ position: "absolute", right: -180, top: 330, opacity: 0.14 }} alt="" />
 
         <div style={{ display: 'flex', flexDirection: 'column', padding: '150px 90px 0' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
