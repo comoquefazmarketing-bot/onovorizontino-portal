@@ -20,9 +20,9 @@ export default function CompartilharRanking({ eu, logado }: { eu: Eu; logado: bo
     const nav = navigator as Navigator & { share?: (x: unknown) => Promise<void>; canShare?: (x: unknown) => boolean };
     setEstado('gerando');
     try {
-      if (comPosicao && nav.share && nav.canShare) {
+      if (nav.share && nav.canShare) {
         try {
-          const r = await fetch(`/tigre-fc/ranking/card/${eu!.id}`, { cache: 'no-store' });
+          const r = await fetch(`/tigre-fc/ranking/card/${comPosicao ? eu!.id : 'geral'}`, { cache: 'no-store' });
           if (r.ok) {
             const arquivo = new File([await r.blob()], 'ranking-tigre-fc.png', { type: 'image/png' });
             if (nav.canShare({ files: [arquivo] })) { await nav.share({ files: [arquivo], text: `${texto} ${link}` }); return; }
