@@ -13,7 +13,7 @@ const SITE = 'https://www.onovorizontino.com.br';
 export const revalidate = 600;
 export function generateStaticParams() { return ELENCO_2027.map((a) => ({ id: a.id })); }
 
-const contrato = (c: string) => { const [y, m] = c.split('-'); return `${['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][Number(m) - 1]}/${y}`; };
+const contrato = (c: string) => { if (!c) return ''; const [y, m] = c.split('-'); return `${['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][Number(m) - 1]}/${y}`; };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = atleta((await params).id);
@@ -57,7 +57,7 @@ export default async function Page({ params }: Props) {
             <h1 className="mt-1 text-5xl font-black uppercase italic leading-none tracking-tighter sm:text-7xl">{a.nome}</h1>
             <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
               {a.numero && <span className="rounded-sm bg-[#F5C400] px-2 py-1 text-xs font-black text-black">Camisa {a.numero}</span>}
-              <span className="rounded-sm border border-white/20 px-2 py-1 text-xs font-bold text-zinc-300">Contrato até {contrato(a.contratoAte)}</span>
+              <span className="rounded-sm border border-white/20 px-2 py-1 text-xs font-bold text-zinc-300">{a.contratoAte ? `Contrato até ${contrato(a.contratoAte)}` : 'Contrato não divulgado'}</span>
               <span className="rounded-sm border border-white/20 px-2 py-1 text-xs font-bold text-zinc-300">{STATUS_LABEL[a.status]}</span>
             </div>
           </div>

@@ -111,7 +111,7 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
                 <span className="font-black uppercase text-white">{atletaMarcado.nome}</span>
                 <span className="text-zinc-400">{atletaMarcado.detalhe ?? POSICAO_LABEL[atletaMarcado.posicao]}</span>
                 {atletaMarcado.numero != null && <span className="text-zinc-400">#{atletaMarcado.numero}</span>}
-                <span className="ml-auto font-bold text-yellow-500">Contrato até {anoContrato(atletaMarcado)}</span>
+                <span className="ml-auto font-bold text-yellow-500">{atletaMarcado.contratoAte ? `Contrato até ${anoContrato(atletaMarcado)}` : 'Contrato não divulgado'}</span>
               </div>
             )}
           </>

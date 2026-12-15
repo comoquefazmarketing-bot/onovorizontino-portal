@@ -19,7 +19,7 @@ export interface Atleta2027 {
   numero?: number;
   foto?: string;             // caminho em /public
   status: StatusAtleta;
-  contratoAte: string;       // AAAA-MM
+  contratoAte: string;       // AAAA-MM; vazio ('') quando o clube não divulgou a duração do vínculo
 }
 
 /** Data da última conferência do elenco (saídas e renovações). */
@@ -44,7 +44,8 @@ const F = '/tigre-fc/atletas';
 // estão fora; nenhuma outra saída ou renovação de jogador foi anunciada desde então. Léo Naldi: compra junto ao Vitória
 // encaminhada, segundo o ge (sem anúncio oficial). Ronald Barcellos: sem anúncio de saída; o vínculo até nov/2026 vem
 // da base do portal (abr/26), confirmar com o clube. Reforços anunciados: Jefferson Maciel (zagueiro, ex-Avaí, 14/12/2026,
-// contrato para 2027 e 2028; número ainda não divulgado; foto da divulgação do clube).
+// contrato para 2027 e 2028; número ainda não divulgado; foto da divulgação do clube) e Carlos Eduardo (atacante, ex-Mirassol,
+// 14/12/2026, pré-contrato; duração do vínculo e número não divulgados; foto da divulgação do clube no Instagram, recorte com fundo transparente).
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
   ({ id, nome, posicao, numero, status, contratoAte, ...extra, foto: extra.foto === undefined ? `${F}/${id}.webp` : (extra.foto || undefined) });
 
@@ -76,6 +77,7 @@ export const ELENCO_2027: Atleta2027[] = [
   a('matheus-bianqui', 'Matheus Bianqui', 'MEI', 17, 'definir', '2026-12'),
   a('hector-bianchi', 'Hector', 'MEI', 35, 'definir', '2026-12'),
   // Atacantes
+  a('carlos-eduardo', 'Carlos Eduardo', 'ATA', undefined, 'reforco', '', { detalhe: 'Atacante · ex-Mirassol' }),
   a('robson', 'Robson', 'ATA', 11, 'definir', '2026-12'),
   a('reidiney', 'Reidiney', 'ATA', undefined, 'definir', '2026-12'),
   a('ronald-barcellos', 'Ronald Barcellos', 'ATA', 7, 'definir', '2026-11'),

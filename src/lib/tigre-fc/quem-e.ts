@@ -29,7 +29,8 @@ export function numeroDoDia(dia = diaSP()) {
 
 /** Jogador do desafio n. Cada ciclo embaralha o elenco inteiro: ninguém repete antes de todos saírem. */
 export function jogadorDoDesafio(n: number): Atleta2027 {
-  const lista = ELENCO_2027;
+  // Só entra no sorteio quem tem o fim do contrato divulgado (a pista do contrato precisa de um ano).
+  const lista = ELENCO_2027.filter((a) => a.contratoAte);
   const ciclo = Math.floor((n - 1) / lista.length);
   const ordem = [...lista].sort((a, b) => hash(`tigre:${ciclo}:${a.id}`) - hash(`tigre:${ciclo}:${b.id}`));
   return ordem[(((n - 1) % lista.length) + lista.length) % lista.length];
@@ -47,7 +48,7 @@ export function comparar(palpite: Atleta2027, alvo: Atleta2027): Comparacao {
   return {
     posicao: { valor: palpite.posicao, estado: palpite.posicao === alvo.posicao ? 'certo' : SETOR[palpite.posicao] === SETOR[alvo.posicao] ? 'perto' : 'errado' },
     numero,
-    contrato: { valor: cP, estado: cP === cA ? 'certo' : 'errado', seta: cP === cA ? null : cA > cP ? 'acima' : 'abaixo' },
+    contrato: { valor: cP, estado: cP === cA ? 'certo' : 'errado', seta: cP === cA || !cP ? null : cA > cP ? 'acima' : 'abaixo' },
     situacao: { valor: palpite.status, estado: palpite.status === alvo.status ? 'certo' : 'errado' },
   };
 }

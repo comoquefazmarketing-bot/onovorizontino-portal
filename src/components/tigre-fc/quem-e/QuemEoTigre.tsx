@@ -217,7 +217,7 @@ export default function QuemEoTigre() {
               <span className={`flex items-center truncate rounded-lg border px-2 py-3 text-xs font-black uppercase ${x.acertou ? COR.certo : 'border-white/10 bg-zinc-950 text-white'}`}>{x.nome}</span>
               <Pista e={x.c.posicao.estado} i={i} k={0}>{x.c.posicao.valor}</Pista>
               <Pista e={x.c.numero.estado} i={i} k={1}>{x.c.numero.valor ?? '—'}{x.c.numero.seta === 'acima' ? ' ↑' : x.c.numero.seta === 'abaixo' ? ' ↓' : ''}</Pista>
-              <Pista e={x.c.contrato.estado} i={i} k={2}>{x.c.contrato.valor}{x.c.contrato.seta === 'acima' ? ' ↑' : x.c.contrato.seta === 'abaixo' ? ' ↓' : ''}</Pista>
+              <Pista e={x.c.contrato.estado} i={i} k={2}>{x.c.contrato.valor || '?'}{x.c.contrato.seta === 'acima' ? ' ↑' : x.c.contrato.seta === 'abaixo' ? ' ↓' : ''}</Pista>
               <Pista e={x.c.situacao.estado} i={i} k={3}>{SITUACAO[x.c.situacao.valor] ?? x.c.situacao.valor}</Pista>
             </li>
           ))}
