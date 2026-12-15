@@ -23,6 +23,23 @@ const corte = (c: number) => `polygon(${c}px 0,100% 0,100% calc(100% - ${c}px),c
 
 export default function XpDoDia() {
   const d = useXpDoDia();
+  const pronto = !!(d?.logado && d.itens);
+  // Links com #xp-do-dia (perfil de outro torcedor, aviso "Pegar") chegam antes do card carregar:
+  // quando ele aparece, rola até ele e limpa o endereço. Os cards de cima ainda carregam e empurram a tela,
+  // então reajusta algumas vezes no primeiro segundo e meio, até a pessoa tocar ou rolar.
+  useEffect(() => {
+    if (!pronto || window.location.hash !== '#xp-do-dia') return;
+    const ir = () => {
+      document.getElementById('xp-do-dia')?.scrollIntoView({ block: 'start' });
+      if (window.location.hash) history.replaceState(history.state, '', window.location.pathname + window.location.search);
+    };
+    const timers = [60, 400, 900, 1500].map((ms) => setTimeout(ir, ms));
+    const parar = () => { timers.forEach(clearTimeout); tirar(); };
+    const eventos = ['touchstart', 'wheel', 'keydown', 'mousedown'] as const;
+    const tirar = () => eventos.forEach((e) => window.removeEventListener(e, parar));
+    eventos.forEach((e) => window.addEventListener(e, parar, { passive: true }));
+    return parar;
+  }, [pronto]);
   if (!d?.logado || !d.itens) return null;
   const total = (d.falta ?? 0) + (d.pego ?? 0);
   const pct = total ? Math.round(((d.pego ?? 0) / total) * 100) : 0;
