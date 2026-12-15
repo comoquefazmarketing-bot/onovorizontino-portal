@@ -420,6 +420,15 @@ export async function buscarLiga(id: string) {
   return l ? paraLiga(l) : null;
 }
 
+/** Liga pelo código do convite (para a prévia do link). */
+export async function ligaPorCodigo(codigo: string) {
+  await garantirSchema();
+  const cod = codigo.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  if (!cod) return null;
+  const [l] = await sql(`${SELECT_LIGA} WHERE l.codigo = $1 AND NOT l.oculta AND NOT l.simulacao`, [cod]);
+  return l ? paraLiga(l) : null;
+}
+
 export async function criarLiga(usuarioId: string | null, d: { nome: string; escudo: string; tipo?: 'privada' | 'patrocinada'; patrocinador?: { nome: string; logo?: string; link?: string } }) {
   await garantirSchema();
   if (usuarioId && d.tipo !== 'patrocinada') {

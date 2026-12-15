@@ -76,6 +76,16 @@ async function buscarPublico(id: string) {
   return l ?? null;
 }
 
+/** Só o cartão (nome público, foto, XP, patente e posição no ranking), para os cards de compartilhar. Não conta visita. */
+export async function cartaoPublico(id: string) {
+  if (!UUID.test(id)) return null;
+  const l = await buscarPublico(id);
+  if (!l) return null;
+  const c = cartao(l);
+  const { pos, total } = await posicoes([id]);
+  return { ...c, posicao: pos.get(id) ?? null, total };
+}
+
 /** Ficha pública do torcedor. `eu` (opcional) traz o que muda para quem está vendo: sigo? já mandei moral hoje? */
 export async function perfilPublico(id: string, eu: string | null) {
   if (!UUID.test(id)) return null;
