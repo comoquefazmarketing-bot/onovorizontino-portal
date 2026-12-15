@@ -1,100 +1,182 @@
-// Card de compartilhar o Ranking da Torcida (story 1080×1920): pódio com o top 3, a classificação do 4º ao 8º
-// e, em destaque, a linha de quem compartilhou (dentro ou fora do top 8). Público: só usa o que o ranking já
-// mostra (primeiro nome + inicial).
+// Card de compartilhar o Ranking da Torcida (story 1080×1920), no visual do ranking do app:
+// pódio em painéis (2º · 1º · 3º) com a foto de perfil em hexágono, classificação do 4º ao 8º com patente
+// e nível, e a barra "Você" de quem compartilhou. Público: só usa o que o ranking já mostra (primeiro nome + inicial).
 import { NextRequest } from 'next/server';
 import { ImageResponse } from 'next/og';
+import sharp from 'sharp';
 import { minhaPosicaoXp, rankingXp } from '@/lib/tigre-fc/jogador';
+import { rotuloDoJogador } from '@/lib/tigre-fc/progresso';
 
 export const dynamic = 'force-dynamic';
-const GOLD = '#F5C400';
+export const maxDuration = 30;
+const GOLD = '#F5C400', PRATA = '#E4E4E7', BRONZE = '#D0803F';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const PRATA = '#D4D4D8', BRONZE = '#D08A4B';
+const CORTE = (c: number) => `polygon(${c}px 0,100% 0,100% calc(100% - ${c}px),calc(100% - ${c}px) 100%,0 100%,0 ${c}px)`;
 
-type Linha = { posicao: number; id: string; nome: string; xp: number };
-const xpTxt = (n: number) => `${n.toLocaleString('pt-BR')} XP`;
-const iniciais = (n: string) => n.split(/\s+/).map((p) => p[0] ?? '').join('').slice(0, 2).toUpperCase();
+type Linha = { posicao: number; id: string; nome: string; xp: number; nivel: number; patente: string; avatar: string | null };
+const n = (x: number) => x.toLocaleString('pt-BR');
+
+/** Foto de perfil (o gerador de imagem não lê WebP: tudo passa pelo sharp). Sem foto ou com erro: null. */
+async function foto(avatar: string | null, origem: string): Promise<Buffer | null> {
+  if (!avatar) return null;
+  try {
+    const url = /^https:\/\//.test(avatar) ? avatar.replace(/=s\d+-c$/, '=s240-c') : avatar.startsWith('/') ? `${origem}${avatar}` : null;
+    if (!url) return null;
+    const r = await fetch(url, { signal: AbortSignal.timeout(3500), cache: 'force-cache' });
+    if (!r.ok) return null;
+    return Buffer.from(await r.arrayBuffer());
+  } catch { return null; }
+}
+
+const pontosHex = (t: number, m = 0) => [[0.25, 0.03], [0.75, 0.03], [1, 0.5], [0.75, 0.97], [0.25, 0.97], [0, 0.5]]
+  .map(([x, y]) => `${m + x * (t - 2 * m)},${m + y * (t - 2 * m)}`).join(' ');
+
+/** Hexágono pronto (PNG): moldura na cor da posição e a foto recortada dentro; sem foto, fundo para a inicial. */
+async function hexagono(img: Buffer | null, cor: string, t: number): Promise<string> {
+  const borda = Math.round(t * 0.05);
+  const moldura = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${t}" height="${t}"><polygon points="${pontosHex(t)}" fill="${cor}"/><polygon points="${pontosHex(t, borda)}" fill="#7c2d12"/></svg>`);
+  const camadas: sharp.OverlayOptions[] = [];
+  if (img) {
+    try {
+      const mascara = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${t}" height="${t}"><polygon points="${pontosHex(t, borda)}" fill="#fff"/></svg>`);
+      const rosto = await sharp(img).resize(t, t, { fit: 'cover' }).composite([{ input: mascara, blend: 'dest-in' }]).png().toBuffer();
+      camadas.push({ input: rosto });
+    } catch { /* fica a inicial */ }
+  }
+  const png = await sharp(moldura).composite(camadas).png().toBuffer();
+  return `data:image/png;base64,${png.toString('base64')}`;
+}
+
+function Escudo({ cor = '#71717a', tam = 64 }: { cor?: string; tam?: number }) {
+  return (
+    <svg width={tam} height={tam} viewBox="0 0 24 24">
+      <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="#18181b" stroke={cor} strokeWidth="1.6" />
+      <path d="m8 13 4-3 4 3" fill="none" stroke={cor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Hexagono({ l, png, comFoto, tam }: { l?: { nome: string }; png: string; comFoto: boolean; tam: number }) {
+  return (
+    <div style={{ width: tam, height: tam, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={png} width={tam} height={tam} style={{ position: 'absolute', left: 0, top: 0 }} alt="" />
+      {!comFoto && <span style={{ fontFamily: 'Inter', fontSize: tam * 0.42, color: '#fff' }}>{(l?.nome ?? '?')[0]?.toUpperCase()}</span>}
+    </div>
+  );
+}
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const valido = UUID.test(id);
-  const [eu, top] = await Promise.all([
-    valido ? minhaPosicaoXp(id).catch(() => null) : Promise.resolve(null),
-    rankingXp(8).catch(() => [] as Linha[]),
-  ]);
   const origem = req.nextUrl.origin;
-  const [anton, inter] = await Promise.all([
+  const [eu, top, anton, inter] = await Promise.all([
+    UUID.test(id) ? minhaPosicaoXp(id).catch(() => null) : Promise.resolve(null),
+    rankingXp(8).catch(() => [] as Linha[]),
     fetch(`${origem}/fonts/Anton-Regular.ttf`).then((r) => r.arrayBuffer()),
     fetch(`${origem}/fonts/Inter-Bold.otf`).then((r) => r.arrayBuffer()),
   ]);
-
   const lista = (top as Linha[]).slice(0, 8);
-  const podio = [lista[1], lista[0], lista[2]]; // 2º · 1º · 3º
-  const resto = lista.slice(3, 8);
-  const meu = eu && 'nome' in eu && eu.posicao ? { posicao: eu.posicao, id: eu.id as string, nome: eu.nome as string, xp: eu.xp as number } : null;
-  const meuForaDoTop = Boolean(meu && !lista.some((l) => l.id === meu.id));
+  const meu = eu && 'nome' in eu && eu.posicao ? (eu as unknown as Linha & { total: number }) : null;
+  const [fotos, minhaFoto] = await Promise.all([
+    Promise.all(lista.slice(0, 3).map((l) => foto(l.avatar, origem))),
+    meu ? foto(meu.avatar, origem) : Promise.resolve(null),
+  ]);
+  const CORES = [GOLD, PRATA, BRONZE];
+  const hexPodio = await Promise.all([0, 1, 2].map((i) => hexagono(fotos[i] ?? null, CORES[i], i === 0 ? 210 : 180)));
+  const hexMeu = meu ? await hexagono(minhaFoto, GOLD, 110) : '';
   const total = eu?.total ?? 0;
-  const COR = [GOLD, PRATA, BRONZE];
 
-  const degrau = (l: Linha | undefined, lugar: 1 | 2 | 3) => {
-    const alt = lugar === 1 ? 250 : lugar === 2 ? 190 : 145;
-    const cor = COR[lugar - 1];
+  const painel = (i: 0 | 1 | 2) => {
+    const l = lista[i]; const lugar = i + 1;
+    const cor = [GOLD, PRATA, BRONZE][i];
+    const primeiro = lugar === 1;
     const sou = Boolean(l && meu && l.id === meu.id);
     return (
-      <div key={lugar} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: 300 }}>
-        <div style={{ width: lugar === 1 ? 150 : 124, height: lugar === 1 ? 150 : 124, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: '#111', border: `8px solid ${cor}`, fontSize: lugar === 1 ? 58 : 48, color: cor, fontFamily: 'Anton' }}>
-          {l ? iniciais(l.nome) : '?'}
+      <div key={lugar} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', width: 310, height: primeiro ? 560 : 490,
+        background: primeiro ? 'linear-gradient(180deg, rgba(245,196,0,.55) 0%, rgba(245,196,0,.12) 45%, #0b0b0b 100%)' : '#141416',
+        borderTop: `10px solid ${cor}`, clipPath: CORTE(26), paddingTop: 64 }}>
+        <span style={{ position: 'absolute', left: 22, top: 0, fontFamily: 'Anton', fontSize: 74, color: cor }}>{String(lugar)}</span>
+        <Hexagono l={l} png={hexPodio[i]} comFoto={Boolean(fotos[i])} tam={primeiro ? 210 : 180} />
+        <span style={{ marginTop: 20, fontFamily: 'Anton', fontSize: (l?.nome.length ?? 0) > 11 ? 34 : 46, color: sou ? GOLD : '#fff', textTransform: 'uppercase', textAlign: 'center', maxWidth: 290 }}>{l?.nome ?? '—'}</span>
+        <span style={{ marginTop: 4, fontSize: 28, letterSpacing: 4, color: '#a1a1aa' }}>{l ? `NV ${l.nivel}` : ' '}</span>
+        <div style={{ marginTop: 18, display: 'flex', alignItems: 'flex-end' }}>
+          <span style={{ fontFamily: 'Anton', fontSize: 64, color: lugar === 3 ? BRONZE : lugar === 1 ? GOLD : '#fff' }}>{l ? n(l.xp) : ''}</span>
+          <span style={{ fontFamily: 'Anton', fontSize: 32, marginLeft: 8, marginBottom: 10, color: '#a1a1aa' }}>{l ? 'XP' : ''}</span>
         </div>
-        <span style={{ marginTop: 16, fontSize: lugar === 1 ? 40 : 34, color: sou ? GOLD : '#fff' }}>{sou ? `${l!.nome} · VOCÊ` : l?.nome ?? '—'}</span>
-        <span style={{ fontSize: 28, color: '#a1a1aa' }}>{l ? xpTxt(l.xp) : ' '}</span>
-        <div style={{ marginTop: 16, width: 280, height: alt, display: 'flex', justifyContent: 'center', paddingTop: 18,
-          background: `linear-gradient(180deg, ${cor} 0%, rgba(0,0,0,0.15) 100%)` }}>
-          <span style={{ fontFamily: 'Anton', fontSize: lugar === 1 ? 130 : 100, lineHeight: 1, color: '#000' }}>{`${lugar}º`}</span>
+        {sou && <span style={{ position: 'absolute', top: 14, right: 18, fontSize: 26, letterSpacing: 4, background: GOLD, color: '#000', padding: '6px 16px' }}>VOCÊ</span>}
+      </div>
+    );
+  };
+
+  const linha = (l: Linha) => {
+    const sou = Boolean(meu && l.id === meu.id);
+    return (
+      <div key={l.id} style={{ display: 'flex', alignItems: 'center', height: 104, padding: '0 40px', borderBottom: '2px solid rgba(255,255,255,.06)',
+        background: sou ? 'rgba(245,196,0,.16)' : l.posicao % 2 ? '#0e0e10' : '#121214' }}>
+        <span style={{ width: 90, fontFamily: 'Anton', fontSize: 60, color: '#71717a' }}>{String(l.posicao)}</span>
+        <Escudo cor={sou ? GOLD : '#a1a1aa'} />
+        <div style={{ display: 'flex', flexDirection: 'column', flex: 1, marginLeft: 28 }}>
+          <span style={{ fontFamily: 'Anton', fontSize: 46, textTransform: 'uppercase', color: sou ? GOLD : '#fff' }}>{sou ? `${l.nome} · você` : l.nome}</span>
+          <span style={{ fontSize: 24, letterSpacing: 4, color: '#a1a1aa', textTransform: 'uppercase' }}>{`${rotuloDoJogador(l.nivel, l.patente)} · NV ${l.nivel}`}</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'flex-end' }}>
+          <span style={{ fontFamily: 'Anton', fontSize: 56, color: GOLD }}>{n(l.xp)}</span>
+          <span style={{ fontFamily: 'Anton', fontSize: 28, marginLeft: 8, marginBottom: 8, color: '#a1a1aa' }}>XP</span>
         </div>
       </div>
     );
   };
 
-  const linha = (l: Linha, destaque: boolean) => (
-    <div key={`${l.id}-${destaque}`} style={{ display: 'flex', alignItems: 'center', height: 86, padding: '0 34px', marginTop: 10,
-      background: destaque ? GOLD : 'rgba(255,255,255,0.06)', color: destaque ? '#000' : '#fff' }}>
-      <span style={{ width: 130, fontFamily: 'Anton', fontSize: 52 }}>{`#${l.posicao}`}</span>
-      <span style={{ flex: 1, fontSize: 38 }}>{destaque ? `${l.nome} · VOCÊ` : l.nome}</span>
-      <span style={{ fontSize: 34 }}>{xpTxt(l.xp)}</span>
-    </div>
-  );
-
   return new ImageResponse(
     (
-      <div style={{ width: 1080, height: 1920, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden',
-        background: 'linear-gradient(170deg, #050505 0%, #0b0b0b 55%, #221a00 100%)', color: '#fff', fontFamily: 'Inter' }}>
-        {/* faixas do manto */}
-        <div style={{ position: 'absolute', left: -300, top: 40, width: 1700, height: 70, background: GOLD, opacity: 0.9, transform: 'rotate(-12deg)', display: 'flex' }} />
-        <div style={{ position: 'absolute', left: -300, top: 145, width: 1700, height: 20, background: GOLD, opacity: 0.45, transform: 'rotate(-12deg)', display: 'flex' }} />
+      <div style={{ width: 1080, height: 1920, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden', background: '#050608', color: '#fff', fontFamily: 'Inter' }}>
+        <div style={{ position: 'absolute', left: -300, top: -40, width: 1700, height: 60, background: GOLD, transform: 'rotate(-10deg)', display: 'flex' }} />
+        <div style={{ position: 'absolute', left: -300, top: 50, width: 1700, height: 14, background: GOLD, opacity: 0.45, transform: 'rotate(-10deg)', display: 'flex' }} />
 
         {/* cabeçalho */}
-        <div style={{ display: 'flex', flexDirection: 'column', padding: '270px 70px 0' }}>
-          <span style={{ fontSize: 32, color: GOLD, letterSpacing: 6 }}>TIGRE FC · TEMPORADA 2027</span>
-          <span style={{ fontFamily: 'Anton', fontSize: 118, lineHeight: 1, marginTop: 6 }}>RANKING DA TORCIDA</span>
-          {total > 0 && <span style={{ fontSize: 34, color: '#a1a1aa', marginTop: 8 }}>{`${total.toLocaleString('pt-BR')} torcedores na disputa`}</span>}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 120 }}>
+          <div style={{ display: 'flex', alignItems: 'center', fontSize: 26, letterSpacing: 5, color: '#fca5a5', border: '2px solid rgba(239,68,68,.5)', background: 'rgba(239,68,68,.1)', padding: '8px 18px' }}>
+            <div style={{ width: 14, height: 14, borderRadius: 99, background: '#ef4444', display: 'flex', marginRight: 12 }} />
+            <span>AO VIVO · TEMPORADA 2027</span>
+          </div>
+          <div style={{ display: 'flex', fontFamily: 'Anton', fontSize: 120, lineHeight: 1, marginTop: 24 }}>
+            <span>RANKING</span><span style={{ color: GOLD, marginLeft: 26 }}>DA TORCIDA</span>
+          </div>
+          {total > 0 && <span style={{ fontSize: 30, letterSpacing: 4, color: '#71717a', marginTop: 10 }}>{`${n(total)} TORCEDORES NA DISPUTA`}</span>}
         </div>
 
         {/* pódio */}
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap: 10, marginTop: 44 }}>
-          {degrau(podio[0], 2)}{degrau(podio[1], 1)}{degrau(podio[2], 3)}
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end', marginTop: 50 }}>
+          <div style={{ display: 'flex', marginRight: 22 }}>{painel(1)}</div>
+          {painel(0)}
+          <div style={{ display: 'flex', marginLeft: 22 }}>{painel(2)}</div>
         </div>
 
-        {/* 4º ao 8º + você */}
-        <div style={{ display: 'flex', flexDirection: 'column', padding: '16px 70px 0' }}>
-          {resto.map((l) => linha(l, Boolean(meu && l.id === meu.id)))}
-          {meuForaDoTop && <span style={{ alignSelf: 'center', fontSize: 34, color: '#71717a', marginTop: 4 }}>• • •</span>}
-          {meuForaDoTop && meu && linha(meu, true)}
+        {/* 4º ao 8º */}
+        <div style={{ display: 'flex', flexDirection: 'column', margin: '26px 40px 0', border: '2px solid rgba(255,255,255,.1)' }}>
+          {lista.slice(3, 8).map(linha)}
         </div>
+
+        {/* barra "Você" */}
+        {meu && (
+          <div style={{ position: 'absolute', left: 0, right: 0, bottom: 130, height: 150, display: 'flex', alignItems: 'center', padding: '0 50px', background: '#000', borderTop: `4px solid ${GOLD}`, borderBottom: `4px solid ${GOLD}` }}>
+            <span style={{ width: 170, fontFamily: 'Anton', fontSize: 84, color: GOLD }}>{`#${meu.posicao}`}</span>
+            <Hexagono l={meu} png={hexMeu} comFoto={Boolean(minhaFoto)} tam={110} />
+            <div style={{ display: 'flex', flexDirection: 'column', flex: 1, marginLeft: 26 }}>
+              <span style={{ fontFamily: 'Anton', fontSize: 50, textTransform: 'uppercase' }}>{`VOCÊ · ${meu.nome}`}</span>
+              <span style={{ fontSize: 26, letterSpacing: 4, color: '#a1a1aa', textTransform: 'uppercase' }}>{`${rotuloDoJogador(meu.nivel, meu.patente)} · NV ${meu.nivel}`}</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'flex-end' }}>
+              <span style={{ fontFamily: 'Anton', fontSize: 60, color: GOLD }}>{n(meu.xp)}</span>
+              <span style={{ fontFamily: 'Anton', fontSize: 30, marginLeft: 8, marginBottom: 8, color: '#a1a1aa' }}>XP</span>
+            </div>
+          </div>
+        )}
 
         {/* rodapé */}
-        <div style={{ position: 'absolute', left: 70, right: 70, bottom: 70, display: 'flex', flexDirection: 'column' }}>
-          <span style={{ fontSize: 44, color: GOLD }}>{meu ? (meu.posicao <= 3 ? 'No pódio. Duvido me tirar daqui!' : 'Duvido me passar!') : 'Vem pro Tigre FC!'}</span>
-          <span style={{ marginTop: 10, fontSize: 30, color: '#a1a1aa' }}>onovorizontino.com.br/tigre-fc · grátis, não é aposta</span>
+        <div style={{ position: 'absolute', left: 50, right: 50, bottom: 40, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span style={{ fontSize: 34, color: GOLD }}>{meu ? (meu.posicao <= 3 ? 'Duvido me tirar do pódio!' : 'Duvido me passar!') : 'Vem pro Tigre FC!'}</span>
+          <span style={{ fontSize: 26, color: '#a1a1aa' }}>onovorizontino.com.br/tigre-fc</span>
         </div>
       </div>
     ),

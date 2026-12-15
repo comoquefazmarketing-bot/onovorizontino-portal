@@ -1,46 +1,93 @@
 'use client';
-// Compartilhar a posição no Ranking da Torcida: manda o card (imagem de story) quando o celular aceita arquivo,
-// senão o texto com o link. O link leva o convite do torcedor (+50 XP se um amigo entrar por ele).
-import { useState } from 'react';
-
-const corte = (c: number) => `polygon(${c}px 0,100% 0,100% calc(100% - ${c}px),calc(100% - ${c}px) 100%,0 100%,0 ${c}px)`;
+// Compartilhar o Ranking da Torcida no padrão do portal: WhatsApp (com mensagem de desafio), Story do Instagram
+// (o card do ranking em 1080×1920), menu do celular e copiar link. O link leva o convite do torcedor:
+// amigo que entrar por ele ganha +25 XP e quem convidou, +50.
+import { useEffect, useState } from 'react';
+import { registrarEvento } from '@/lib/analytics';
 
 type Eu = { id?: string; posicao?: number | null; total?: number; xp?: number; patente?: string } | null | undefined;
 
-export default function CompartilharRanking({ eu, logado }: { eu: Eu; logado: boolean }) {
-  const [estado, setEstado] = useState<'' | 'gerando' | 'copiado'>('');
+export default function CompartilharRanking({ eu, logado }: { eu: Eu; logado: boolean | null }) {
+  const [ocupado, setOcupado] = useState(false);
+  const [aviso, setAviso] = useState<string | null>(null);
+  // Endereço e menu do celular só existem no navegador: lidos depois de montar (evita diferença com o servidor)
+  const [origem, setOrigem] = useState('https://www.onovorizontino.com.br');
+  const [temMenu, setTemMenu] = useState(false);
+  useEffect(() => { setOrigem(window.location.origin); setTemMenu(typeof navigator.share === 'function'); }, []);
   const comPosicao = Boolean(logado && eu?.id && eu?.posicao);
+  const pos = eu?.posicao ?? 0;
+  const link = `${origem}/tigre-fc/ranking${comPosicao ? `?convite=${eu!.id}` : ''}`;
+  const desafio = comPosicao
+    ? pos <= 3
+      ? `🐯 Tô no PÓDIO do Ranking da Torcida do Tigre FC: #${pos}${eu?.total ? ` de ${eu.total.toLocaleString('pt-BR')}` : ''}, com ${(eu?.xp ?? 0).toLocaleString('pt-BR')} XP. Duvido você me tirar daqui! 😤\n\nEntra pelo meu link e já começa com +25 XP (grátis, não é aposta):`
+      : `🐯 Tô em #${pos}${eu?.total ? ` de ${eu.total.toLocaleString('pt-BR')}` : ''} no Ranking da Torcida do Tigre FC, com ${(eu?.xp ?? 0).toLocaleString('pt-BR')} XP. Duvido você me passar! 😤\n\nEntra pelo meu link e já começa com +25 XP (grátis, não é aposta):`
+    : '🐯 Já viu o Ranking da Torcida do Tigre FC? O fantasy do FURIA Novorizontino: escala, crava o placar e sobe de patente. Grátis, não é aposta. Duvido você chegar no pódio:';
+  const texto = `${desafio}\n${link}`;
+  const nav = typeof navigator !== 'undefined' ? (navigator as Navigator & { canShare?: (d: unknown) => boolean }) : null;
 
-  async function compartilhar() {
-    const origem = window.location.origin;
-    const link = comPosicao ? `${origem}/tigre-fc/ranking?convite=${eu!.id}` : `${origem}/tigre-fc/ranking`;
-    const texto = comPosicao
-      ? `Tô em #${eu!.posicao}${eu!.total ? ` de ${eu!.total.toLocaleString('pt-BR')}` : ''} no Ranking da Torcida do Tigre FC 🐯 ${eu!.patente ? `${eu!.patente}, ` : ''}${(eu!.xp ?? 0).toLocaleString('pt-BR')} XP. Duvido me passar! Grátis, não é aposta.`
-      : 'Olha o Ranking da Torcida do Tigre FC 🐯 o fantasy do FURIA Novorizontino. Grátis, não é aposta.';
-    const nav = navigator as Navigator & { share?: (x: unknown) => Promise<void>; canShare?: (x: unknown) => boolean };
-    setEstado('gerando');
+  async function story() {
+    setAviso(null); setOcupado(true);
+    registrarEvento('share', { method: 'story', content_type: 'ranking', item_id: String(pos || 'geral') });
     try {
-      if (nav.share && nav.canShare) {
+      const r = await fetch(`/tigre-fc/ranking/card/${comPosicao ? eu!.id : 'geral'}`, { cache: 'no-store' });
+      if (!r.ok) throw new Error('card');
+      const blob = await r.blob();
+      const arquivo = new File([blob], 'ranking-tigre-fc.png', { type: 'image/png' });
+      if (nav?.canShare?.({ files: [arquivo] })) {
         try {
-          const r = await fetch(`/tigre-fc/ranking/card/${comPosicao ? eu!.id : 'geral'}`, { cache: 'no-store' });
-          if (r.ok) {
-            const arquivo = new File([await r.blob()], 'ranking-tigre-fc.png', { type: 'image/png' });
-            if (nav.canShare({ files: [arquivo] })) { await nav.share({ files: [arquivo], text: `${texto} ${link}` }); return; }
-          }
+          await nav.share({ files: [arquivo], text: texto });
+          setAviso('Pronto! No Instagram, escolha Story e cole o link no adesivo de link.');
+          return;
         } catch (e) { if ((e as Error).name === 'AbortError') return; }
       }
-      if (nav.share) { try { await nav.share({ title: 'Tigre FC', text: texto, url: link }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; } }
-      try { await navigator.clipboard.writeText(`${texto} ${link}`); setEstado('copiado'); setTimeout(() => setEstado(''), 2500); return; } catch { /* sem permissão */ }
-      window.open(`https://wa.me/?text=${encodeURIComponent(`${texto} ${link}`)}`, '_blank', 'noopener');
-    } finally { setEstado((e) => (e === 'gerando' ? '' : e)); }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'ranking-tigre-fc.png'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      setAviso('Card baixado. Poste no Story e cole o link no adesivo de link.');
+    } catch { setAviso('Não deu para gerar o card agora. Tente de novo.'); }
+    finally { setOcupado(false); }
   }
 
+  async function mais() {
+    setAviso(null);
+    registrarEvento('share', { method: nav?.share ? 'menu' : 'copiar', content_type: 'ranking', item_id: String(pos || 'geral') });
+    if (nav?.share) { try { await nav.share({ title: 'Tigre FC', text: desafio, url: link }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; } }
+    copiar();
+  }
+
+  async function copiar() {
+    try { await navigator.clipboard.writeText(texto); setAviso('Desafio copiado! É só colar.'); }
+    catch { setAviso('Não deu para copiar. Segure o endereço na barra e copie.'); }
+  }
+
+  const btn = 'inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 py-2.5 text-[11px] font-black uppercase tracking-widest transition-colors disabled:opacity-50';
+
   return (
-    <button type="button" onClick={compartilhar} disabled={estado === 'gerando'}
-      className="mt-5 inline-flex items-center gap-2 bg-yellow-500 px-5 py-3 text-[11px] font-black uppercase italic tracking-widest text-black transition hover:brightness-110 disabled:opacity-60"
-      style={{ clipPath: corte(8) }}>
-      <span aria-hidden>↗</span>
-      {estado === 'gerando' ? 'Gerando o card…' : estado === 'copiado' ? 'Link copiado!' : comPosicao ? `Compartilhar meu #${eu!.posicao}` : 'Compartilhar o ranking'}
-    </button>
+    <div className="mx-auto mt-5 max-w-md">
+      <p className="mb-3 text-[10px] font-black uppercase tracking-[0.35em] text-[#F5C400]">{comPosicao ? `Desafie a turma · você é #${pos}` : 'Chame a torcida'}</p>
+      <div className="flex flex-wrap justify-center gap-2">
+        <a href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener noreferrer"
+          onClick={() => registrarEvento('share', { method: 'whatsapp', content_type: 'ranking', item_id: String(pos || 'geral') })}
+          className={`${btn} border-[#25D366]/50 bg-[#25D366]/10 text-[#7dfcae] hover:bg-[#25D366]/20`}>
+          <Icone d="M20.5 3.5A11 11 0 0 0 3.4 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5ZM12 20a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z" cheio />
+          WhatsApp
+        </a>
+        <button type="button" disabled={ocupado} onClick={story} className={`${btn} border-fuchsia-400/50 bg-fuchsia-400/10 text-fuchsia-200 hover:bg-fuchsia-400/20`}>
+          <Icone d="M7 2h10a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm5 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
+          {ocupado ? 'Gerando…' : 'Instagram'}
+        </button>
+        <button type="button" onClick={mais} className={`${btn} border-white/15 text-zinc-200 hover:bg-white/10`}>
+          <Icone d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14" />
+          {temMenu ? 'Mais opções' : 'Copiar'}
+        </button>
+      </div>
+      {aviso && <p role="status" className="mt-3 text-xs font-bold text-emerald-400">{aviso}</p>}
+    </div>
+  );
+}
+
+function Icone({ d, cheio }: { d: string; cheio?: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill={cheio ? 'currentColor' : 'none'} stroke={cheio ? 'none' : 'currentColor'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
   );
 }
