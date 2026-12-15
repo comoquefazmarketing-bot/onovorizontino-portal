@@ -2132,7 +2132,57 @@ const PATROCINIO_MASTER_5_DE_20 = `<p>A pouco mais de um mês da estreia do Bras
 <p>O dado não diz quanto cada clube recebe, e o Tigre segue entre os menores orçamentos da elite. Mas mostra que o novo modelo comercial do clube saiu do papel antes da bola rolar.</p>
 <p>Leia também: <a href="/noticias/trident-patrocinadora-master-furia-novorizontino-2027-mondelez">Trident é a patrocinadora máster do FURIA Novorizontino em 2027</a> e <a href="/noticias/furia-novorizontino-apresenta-camisas-2027-physicus-trident">as camisas de 2027</a>.</p>`;
 
+const REAPRESENTACAO_TRES_OFICIAIS = `<p>O elenco do FURIA Novorizontino se reapresenta nesta quarta-feira (16) para começar a pré-temporada da primeira Série A da história do clube, e o grupo que volta das férias já tem quatro novidades oficiais. Na segunda-feira (14), o clube anunciou nas redes sociais a chegada do atacante Carlos Eduardo e do zagueiro Jefferson Maciel e a permanência do volante Léo Naldi, renovado até 2029. Na terça (15), segundo a Itatiaia, confirmou também o lateral-esquerdo Marcelo Hermes.</p>
+<p>A data da reapresentação foi informada pelo ge e publicada também pelo NSC Total. Até a publicação desta matéria, o clube não tinha divulgado horário nem programação no site oficial, que não publica notícias desde 11 de dezembro.</p>
+<h2>Os quatro nomes oficiais</h2>
+<ul>
+<li><strong>Carlos Eduardo (atacante, 30 anos):</strong> chega do Mirassol, com passagens por Goiás, Palmeiras e Athletico-PR, onde ganhou a Sul-Americana de 2021. A duração do contrato não foi divulgada. Na ficha publicada pelo clube, ele aparece com 1,73 m, natural de Nerópolis (GO). <a href="/noticias/carlos-eduardo-oficial-furia-novorizontino-atacante">Leia a matéria do anúncio</a>.</li>
+<li><strong>Jefferson Maciel (zagueiro, 23 anos):</strong> ex-Avaí, 1,92 m, natural de Santa Luzia (PB), com contrato até 2028. Foi o primeiro reforço anunciado para 2027. <a href="/noticias/jefferson-maciel-oficial-furia-novorizontino-zagueiro">Leia a matéria do anúncio</a>.</li>
+<li><strong>Marcelo Hermes (lateral-esquerdo, 31 anos):</strong> revelado pelo Grêmio, passou por Benfica e Cruzeiro e fez cinco temporadas no Criciúma, com empréstimo ao Juventude em 2025. A contratação foi confirmada pelo clube na terça (15), segundo a Itatiaia. A duração do contrato não foi divulgada. <a href="/noticias/marcelo-hermes-furia-novorizontino-2027">Veja quem é o lateral</a>.</li>
+<li><strong>Léo Naldi (volante, 25 anos):</strong> estava emprestado pelo Vitória e renovou até 2029. Segundo a Gazeta Esportiva, o clube oficializou a compra em definitivo. Foi dele o gol que tirou o Santos nas quartas do Paulistão. <a href="/noticias/leo-naldi-compra-definitiva-renova-ate-2029-novorizontino">Leia a matéria da renovação</a>.</li>
+</ul>
+<p>Com os quatro, o grupo para 2027 soma, pelos contratos informados até aqui, os goleiros Jordi e César, os laterais Madson, Sander e Marcelo Hermes, os zagueiros Patrick, Eduardo Brock e Jefferson Maciel, os volantes Luís Oyama, Juninho e Léo Naldi, os meias Diego Galo e Tavinho e o atacante Carlos Eduardo. O técnico Enderson Moreira e o executivo Edgard Montemor também renovaram.</p>
+<h2>Quem ainda pode chegar</h2>
+<p>A diretoria projeta pelo menos dez reforços, como contou ao Portal o assessor executivo Marcio Flores. Fora os anunciados, nenhum outro nome foi oficializado. Segundo a imprensa:</p>
+<ul>
+<li><strong>Hereda</strong> (lateral-direito, CRB): contratação encaminhada, segundo o ge. <a href="/noticias/hereda-acerta-com-furia-novorizontino-2027">Saiba mais</a>.</li>
+<li><strong>Perotti</strong> (centroavante, ex-Sport): acertou com o Tigre, segundo o jornalista Lucas Rossafa. <a href="/noticias/perotti-acerta-furia-novorizontino-atacante-sport">Saiba mais</a>.</li>
+<li><strong>Yago Felipe</strong> (meia, ex-Chapecoense): apontado pelo ogol entre os primeiros reforços. <a href="/noticias/yago-felipe-furia-novorizontino-2027">Saiba mais</a>.</li>
+</ul>
+<p>Em negociação estão o atacante Vinícius, do Náutico, com interesse confirmado pelo presidente da SAF, e David Braga, do Remo. Segundo O Liberal, David Braga deve se reapresentar ao clube paraense na quinta-feira (17).</p>
+<p>Quem não deve estar no CT é o atacante Robson, artilheiro do time em 2026, com 25 gols em 49 jogos. Segundo a Placar, que cita informação do jornalista Lucas Rossafa, ele recusou a proposta de renovação e não fica para 2027. Até a publicação desta matéria, o clube não tinha se pronunciado.</p>
+<h2>O calendário até a estreia</h2>
+<ul>
+<li><strong>16/12:</strong> reapresentação e início da pré-temporada.</li>
+<li><strong>2/1:</strong> começa a Copinha, com a base no grupo 11, em Jaú.</li>
+<li><strong>10/1:</strong> Corinthians x FURIA Novorizontino, na estreia do Paulistão.</li>
+<li><strong>13/1:</strong> FURIA Novorizontino x Capivariano, no Jorjão.</li>
+</ul>
+<p>São 25 dias de trabalho até a estreia. Quem tem contrato terminando em dezembro e o que observar no primeiro dia estão no <a href="/noticias/guia-reapresentacao-furia-novorizontino-16-dezembro-quem-volta-quem-chega">guia da reapresentação</a>. Todas as chegadas e saídas estão no <a href="/mercado">Placar do Mercado 2027</a>, e o time da estreia você já monta no <a href="/tigre-fc">Tigre FC</a>.</p>`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-reapresentacao-tres-oficiais',
+    titulo: 'FURIA Novorizontino se reapresenta nesta quarta com quatro novidades oficiais: Carlos Eduardo, Jefferson Maciel, Marcelo Hermes e Léo Naldi',
+    slug: 'reapresentacao-furia-novorizontino-quarta-16-carlos-eduardo-jefferson-maciel-leo-naldi',
+    categoria: 'Clube',
+    resumo_ia: 'O elenco volta nesta quarta (16) para a pré-temporada da Série A. O atacante Carlos Eduardo, o zagueiro Jefferson Maciel e o lateral Marcelo Hermes chegam, e o volante Léo Naldi renovou até 2029. Veja o grupo, quem ainda pode chegar e o calendário.',
+    titulo_seo: 'Reapresentação do Novorizontino: 4 novidades oficiais',
+    descricao_seo: 'O FURIA Novorizontino se reapresenta na quarta (16) com Carlos Eduardo, Jefferson Maciel, Marcelo Hermes e Léo Naldi oficializados. Veja o grupo e quem pode chegar.',
+    palavras_chave: ['reapresentação Novorizontino', 'Novorizontino 16 de dezembro', 'reforços Novorizontino 2027', 'Carlos Eduardo Novorizontino', 'Jefferson Maciel Novorizontino', 'Léo Naldi Novorizontino', 'Marcelo Hermes Novorizontino', 'pré-temporada Novorizontino'],
+    faq: [
+      { pergunta: 'Quando o Novorizontino se reapresenta?', resposta: 'Na quarta-feira, 16 de dezembro de 2026, segundo o ge. Até a publicação, o clube não tinha divulgado horário nem programação no site oficial.' },
+      { pergunta: 'Quais reforços o Novorizontino já anunciou para 2027?', resposta: 'O atacante Carlos Eduardo, ex-Mirassol, o zagueiro Jefferson Maciel, ex-Avaí, com contrato até 2028, e o lateral-esquerdo Marcelo Hermes, ex-Criciúma. O volante Léo Naldi foi comprado do Vitória e renovou até 2029.' },
+    ],
+    conteudo: REAPRESENTACAO_TRES_OFICIAIS.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/reapresentacao-furia-novorizontino-quarta-16-carlos-eduardo-jefferson-maciel-leo-naldi.webp',
+    capa_mobile: '/img/materias/reapresentacao-furia-novorizontino-quarta-16-carlos-eduardo-jefferson-maciel-leo-naldi-mobile.webp',
+    credito_capa: 'Fotos: Reprodução/Instagram @furianovorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-16T01:30:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (Instagram oficial), ge, Gazeta Esportiva, Itatiaia e Placar',
+    fonte_url: 'https://www.instagram.com/furianovorizontino/',
+  },
   {
     id: 'estatica-patrocinio-master-5-de-20',
     titulo: 'Só 5 dos 20 clubes da Série A têm patrocínio máster para 2027, e o FURIA Novorizontino é um deles',
