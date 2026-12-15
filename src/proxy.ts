@@ -10,7 +10,7 @@ const ORIGENS_OK = [
   /^http:\/\/localhost:\d+$/,
 ];
 // Rotas chamadas servidor-a-servidor (protegidas por segredo próprio, sem cookie).
-const SERVIDOR_A_SERVIDOR = /^\/api\/(agents|webhook|cron|voxsports|admin\/limpar-posts|tigre-fc\/cron-processar)(\/|$)/;
+const SERVIDOR_A_SERVIDOR = /^\/api\/(agents|webhook|whatsapp\/evolution|cron|voxsports|admin\/limpar-posts|tigre-fc\/cron-processar)(\/|$)/;
 
 // Rotas da era Supabase (banco desativado): ficam desligadas. O código segue no repositório e no histórico do git.
 // Para religar uma, tire-a desta lista. Ver docs/SEGURANCA.md.
