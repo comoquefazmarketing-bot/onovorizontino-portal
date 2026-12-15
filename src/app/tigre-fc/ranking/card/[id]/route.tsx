@@ -82,6 +82,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     meu ? foto(meu.avatar, origem) : Promise.resolve(null),
   ]);
   const CORES = [GOLD, PRATA, BRONZE];
+  if (req.nextUrl.searchParams.get('formato') === 'og') return await cardPrevia({ lista, meu, total: eu?.total ?? 0, fotos, minhaFoto, anton, inter });
   const hexPodio = await Promise.all([0, 1, 2].map((i) => hexagono(fotos[i] ?? null, CORES[i], i === 0 ? 210 : 180)));
   const hexMeu = meu ? await hexagono(minhaFoto, GOLD, 110) : '';
   const total = eu?.total ?? 0;
@@ -186,4 +187,83 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
       headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' },
     },
   );
+}
+
+/**
+ * Prévia do link (1200×630, JPEG leve): é a imagem que o WhatsApp mostra em cima da mensagem do convite.
+ * Mesmo visual do card: à esquerda o título e a posição de quem convidou; à direita o pódio.
+ */
+async function cardPrevia({ lista, meu, total, fotos, minhaFoto, anton, inter }: {
+  lista: Linha[]; meu: (Linha & { total: number }) | null; total: number;
+  fotos: (Buffer | null)[]; minhaFoto: Buffer | null; anton: ArrayBuffer; inter: ArrayBuffer;
+}) {
+  const CORES = [GOLD, PRATA, BRONZE];
+  const [hexes, hexMeu] = await Promise.all([
+    Promise.all([0, 1, 2].map((i) => hexagono(fotos[i] ?? null, CORES[i], 96))),
+    meu ? hexagono(minhaFoto, GOLD, 150) : Promise.resolve(''),
+  ]);
+  const podio = lista.slice(0, 3);
+  const img = new ImageResponse(
+    (
+      <div style={{ width: 1200, height: 630, display: 'flex', position: 'relative', overflow: 'hidden', background: '#050608', color: '#fff', fontFamily: 'Inter' }}>
+        <div style={{ position: 'absolute', left: -200, top: -70, width: 1700, height: 54, background: GOLD, transform: 'rotate(-6deg)', display: 'flex' }} />
+        <div style={{ position: 'absolute', left: -200, top: 6, width: 1700, height: 12, background: GOLD, opacity: 0.45, transform: 'rotate(-6deg)', display: 'flex' }} />
+        <div style={{ position: 'absolute', right: -160, top: 120, width: 640, height: 640, borderRadius: 999, background: 'radial-gradient(circle, rgba(245,196,0,.22) 0%, rgba(245,196,0,0) 70%)', display: 'flex' }} />
+
+        {/* esquerda: título e a posição de quem convidou */}
+        <div style={{ display: 'flex', flexDirection: 'column', width: 680, padding: '92px 0 0 60px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', alignSelf: 'flex-start', fontSize: 20, letterSpacing: 4, color: '#fca5a5', border: '2px solid rgba(239,68,68,.5)', background: 'rgba(239,68,68,.1)', padding: '6px 14px' }}>
+            <div style={{ width: 12, height: 12, borderRadius: 99, background: '#ef4444', display: 'flex', marginRight: 10 }} />
+            <span>AO VIVO · TEMPORADA 2027</span>
+          </div>
+          <span style={{ fontFamily: 'Anton', fontSize: 92, lineHeight: 1, marginTop: 18 }}>RANKING</span>
+          <span style={{ fontFamily: 'Anton', fontSize: 92, lineHeight: 1, color: GOLD }}>DA TORCIDA</span>
+          {meu ? (
+            <div style={{ display: 'flex', alignItems: 'center', marginTop: 30 }}>
+              <Hexagono l={meu} png={hexMeu} comFoto={Boolean(minhaFoto)} tam={150} />
+              <div style={{ display: 'flex', flexDirection: 'column', marginLeft: 26 }}>
+                <div style={{ display: 'flex', alignItems: 'flex-end' }}>
+                  <span style={{ fontFamily: 'Anton', fontSize: 96, lineHeight: 1, color: GOLD }}>{`#${meu.posicao}`}</span>
+                  {total > 0 && <span style={{ fontFamily: 'Anton', fontSize: 36, color: '#a1a1aa', marginLeft: 14, marginBottom: 8 }}>{`DE ${n(total)}`}</span>}
+                </div>
+                <span style={{ fontFamily: 'Anton', fontSize: 40, textTransform: 'uppercase', maxWidth: 420 }}>{meu.nome}</span>
+                <span style={{ fontSize: 22, letterSpacing: 3, color: '#a1a1aa', textTransform: 'uppercase' }}>{`${n(meu.xp)} XP · ${rotuloDoJogador(meu.nivel, meu.patente)}`}</span>
+              </div>
+            </div>
+          ) : (
+            <span style={{ fontSize: 30, letterSpacing: 3, color: '#a1a1aa', marginTop: 34 }}>{total > 0 ? `${n(total)} TORCEDORES NA DISPUTA` : 'O FANTASY DO TIGRE'}</span>
+          )}
+        </div>
+
+        {/* direita: pódio */}
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', width: 460, paddingRight: 50, marginTop: 20 }}>
+          {podio.map((l, i) => {
+            const sou = Boolean(meu && l.id === meu.id);
+            return (
+              <div key={l.id} style={{ display: 'flex', alignItems: 'center', height: 124, marginBottom: 14, padding: '0 22px 0 18px', clipPath: CORTE(18),
+                background: i === 0 ? 'linear-gradient(90deg, rgba(245,196,0,.35) 0%, #121214 70%)' : '#121214', borderLeft: `8px solid ${CORES[i]}` }}>
+                <span style={{ width: 46, fontFamily: 'Anton', fontSize: 56, color: CORES[i] }}>{String(i + 1)}</span>
+                <Hexagono l={l} png={hexes[i]} comFoto={Boolean(fotos[i])} tam={96} />
+                <div style={{ display: 'flex', flexDirection: 'column', flex: 1, marginLeft: 16 }}>
+                  <span style={{ fontFamily: 'Anton', fontSize: l.nome.length > 12 ? 28 : 34, textTransform: 'uppercase', color: sou ? GOLD : '#fff' }}>{sou ? `${l.nome} · você` : l.nome}</span>
+                  <span style={{ fontSize: 20, letterSpacing: 3, color: '#a1a1aa' }}>{`NV ${l.nivel}`}</span>
+                </div>
+                <span style={{ fontFamily: 'Anton', fontSize: 36, color: i === 0 ? GOLD : '#fff' }}>{`${n(l.xp)} XP`}</span>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* rodapé */}
+        <div style={{ position: 'absolute', left: 60, right: 50, bottom: 34, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span style={{ fontSize: 28, color: GOLD }}>{meu ? (meu.posicao <= 3 ? 'Duvido me tirar do pódio!' : 'Duvido me passar!') : 'Vem pro Tigre FC!'}</span>
+          <span style={{ fontSize: 22, color: '#a1a1aa' }}>onovorizontino.com.br/tigre-fc</span>
+        </div>
+      </div>
+    ),
+    { width: 1200, height: 630, fonts: [{ name: 'Anton', data: anton, weight: 400 }, { name: 'Inter', data: inter, weight: 700 }] },
+  );
+  // JPEG leve: o WhatsApp ignora imagem de prévia pesada
+  const jpg = await sharp(Buffer.from(await img.arrayBuffer())).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+  return new Response(new Uint8Array(jpg), { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' } });
 }

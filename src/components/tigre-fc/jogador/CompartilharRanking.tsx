@@ -1,10 +1,14 @@
 'use client';
-// Compartilhar o Ranking da Torcida no padrão do portal: WhatsApp (card do ranking + mensagem de desafio juntos),
+// Compartilhar o Ranking da Torcida no padrão do portal: WhatsApp (mensagem de desafio com o card na prévia do link),
 // Story do Instagram (o card em 1080×1920), menu do celular e copiar link. O link leva o convite do torcedor:
 // amigo que entrar por ele ganha +25 XP e quem convidou, +50.
-// O card é gerado assim que a página abre: o celular só abre o compartilhamento com arquivo se ele for chamado
-// direto no toque (esperar o card ficar pronto depois do toque faz o iPhone recusar e cair no download).
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+// WhatsApp: um toque abre o WhatsApp direto com a mensagem; o card do ranking aparece em cima dela como prévia do link
+// (og:image da página do ranking com o convite). Funciona em qualquer navegador, inclusive o Chrome do iPhone,
+// que não manda arquivo pelo compartilhamento. A prévia é gerada ao abrir a página, para já estar pronta quando o
+// WhatsApp for buscar.
+// Instagram: o card é gerado ao abrir a página, porque o iPhone só abre o compartilhamento com arquivo se ele for
+// chamado direto no toque (esperar o card depois do toque faz o iPhone recusar e cair no download).
+import { useEffect, useRef, useState } from 'react';
 import { registrarEvento } from '@/lib/analytics';
 
 type Eu = { id?: string; posicao?: number | null; total?: number; xp?: number; patente?: string } | null | undefined;
@@ -28,7 +32,7 @@ export default function CompartilharRanking({ eu, logado }: { eu: Eu; logado: bo
   const nav = typeof navigator !== 'undefined' ? (navigator as Navigator & { canShare?: (d: unknown) => boolean }) : null;
   const cardId = comPosicao ? eu!.id! : 'geral';
 
-  // Card pronto de antemão (um por torcedor): o toque em WhatsApp já compartilha imagem + texto na hora.
+  // Cards prontos de antemão (um por torcedor): o do Story para o toque no Instagram e a prévia do link do WhatsApp.
   const card = useRef<{ id: string; arquivo: File } | null>(null);
   const pedido = useRef<{ id: string; p: Promise<File> } | null>(null);
   function carregarCard(): Promise<File> {
@@ -44,24 +48,10 @@ export default function CompartilharRanking({ eu, logado }: { eu: Eu; logado: bo
   useEffect(() => {
     if (logado === null) return; // espera saber quem é, para não gerar o card errado
     carregarCard().catch(() => undefined);
+    fetch(`/tigre-fc/ranking/card/${cardId}?formato=og`).catch(() => undefined); // deixa a prévia do link no cache
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cardId, logado]);
   const cardPronto = () => (card.current?.id === cardId ? card.current.arquivo : null);
-
-  // WhatsApp: com o card pronto e celular que aceita arquivo, abre o compartilhamento com a imagem e a mensagem
-  // (o torcedor escolhe WhatsApp e o contato). Senão, segue o link do WhatsApp só com o texto, como antes.
-  function whatsapp(e: MouseEvent<HTMLAnchorElement>) {
-    const arquivo = cardPronto();
-    const comImagem = Boolean(arquivo && nav?.share && nav.canShare?.({ files: [arquivo], text: texto }));
-    registrarEvento('share', { method: comImagem ? 'whatsapp_card' : 'whatsapp', content_type: 'ranking', item_id: String(pos || 'geral') });
-    if (!comImagem) return; // o link wa.me abre normalmente
-    e.preventDefault();
-    setAviso(null);
-    nav!.share({ files: [arquivo!], text: texto }).catch((err: Error) => {
-      if (err?.name === 'AbortError') return; // desistiu no menu
-      window.location.href = `https://wa.me/?text=${encodeURIComponent(texto)}`;
-    });
-  }
 
   async function story() {
     setAviso(null);
@@ -105,7 +95,7 @@ export default function CompartilharRanking({ eu, logado }: { eu: Eu; logado: bo
       <p className="mb-3 text-[10px] font-black uppercase tracking-[0.35em] text-[#F5C400]">{comPosicao ? `Desafie a turma · você é #${pos}` : 'Chame a torcida'}</p>
       <div className="flex flex-wrap justify-center gap-2">
         <a href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener noreferrer"
-          onClick={whatsapp}
+          onClick={() => registrarEvento('share', { method: 'whatsapp', content_type: 'ranking', item_id: String(pos || 'geral') })}
           className={`${btn} border-[#25D366]/50 bg-[#25D366]/10 text-[#7dfcae] hover:bg-[#25D366]/20`}>
           <Icone d="M20.5 3.5A11 11 0 0 0 3.4 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5ZM12 20a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z" cheio />
           WhatsApp
