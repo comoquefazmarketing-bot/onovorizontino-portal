@@ -2122,7 +2122,39 @@ const LEO_NALDI_RENOVA = `<p>Léo Naldi fica. O FURIA Novorizontino anunciou nes
 <p>Natural de Pindamonhangaba (SP), Léo Naldi foi formado na Ponte Preta, onde fez 132 jogos e marcou 9 gols, segundo o Lance!. Em 2024 foi vendido ao Vitória e, depois, emprestado ao Atlético-GO e ao Criciúma antes de chegar a Novo Horizonte.</p>
 <p>O anúncio veio no mesmo dia das chegadas do zagueiro Jefferson Maciel e do atacante Carlos Eduardo. Todas as movimentações estão no <a href="/mercado">Placar do Mercado 2027</a>.</p>`;
 
+const PATROCINIO_MASTER_5_DE_20 = `<p>A pouco mais de um mês da estreia do Brasileirão de 2027, só 5 dos 20 clubes da Série A têm patrocinador máster confirmado para a camisa, e o FURIA Novorizontino é um deles. O levantamento foi publicado pelo MKT Esportivo, site especializado em marketing esportivo.</p>
+<p>Ao lado do Tigre, que vai estampar a Trident, aparecem apenas Palmeiras (Pierre Finance), Vila Nova (BYD), Mirassol (Bebidas Poty) e Red Bull Bragantino (Red Bull). Os outros 15, entre eles Flamengo, Corinthians, São Paulo, Santos, Grêmio e Atlético-MG, seguem com o espaço principal do uniforme disponível ou com contratos cuja exposição está impedida, segundo o mesmo levantamento.</p>
+<h2>O efeito da proibição das bets</h2>
+<p>O cenário é consequência direta da proibição das apostas esportivas. A Medida Provisória 1.394/2026 vetou o patrocínio e a publicidade de casas de apostas nos clubes, e as marcas tiveram de deixar as camisas até 5 de outubro. Naquele momento, 14 dos 20 clubes da Série A tinham uma bet como patrocinadora máster, segundo levantamento da Sports Value citado pela Máquina do Esporte.</p>
+<p>O próprio Tigre passou por isso: a Pagol.bet ocupou o espaço máster da camisa na Série B de 2025, na Copa do Brasil e no Paulistão de 2026. A virada veio com a parceria com a FURIA, que assumiu as áreas de marca, marketing e patrocínios do clube. Depois de anunciar a nova configuração, o clube atraiu a Trident, marca da Mondelez, como patrocinadora máster.</p>
+<h2>Camisa vendida antes da estreia</h2>
+<p>Na prática, o FURIA Novorizontino chega à primeira Série A da sua história com a principal propriedade comercial do uniforme já negociada, algo que a maioria dos clubes tradicionais ainda não conseguiu. Na reta final de 2026, alguns deles recorreram a contratos pontuais para não entrar em campo com o peito vazio.</p>
+<p>O dado não diz quanto cada clube recebe, e o Tigre segue entre os menores orçamentos da elite. Mas mostra que o novo modelo comercial do clube saiu do papel antes da bola rolar.</p>
+<p>Leia também: <a href="/noticias/trident-patrocinadora-master-furia-novorizontino-2027-mondelez">Trident é a patrocinadora máster do FURIA Novorizontino em 2027</a> e <a href="/noticias/furia-novorizontino-apresenta-camisas-2027-physicus-trident">as camisas de 2027</a>.</p>`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-patrocinio-master-5-de-20',
+    titulo: 'Só 5 dos 20 clubes da Série A têm patrocínio máster para 2027, e o FURIA Novorizontino é um deles',
+    slug: 'furia-novorizontino-entre-cinco-clubes-serie-a-com-patrocinio-master-2027',
+    categoria: 'Clube',
+    resumo_ia: 'Levantamento do MKT Esportivo mostra que, com a proibição das bets, 15 clubes da elite seguem sem marca no peito. O Tigre, com a Trident, está ao lado de Palmeiras, Vila Nova, Mirassol e Bragantino.',
+    titulo_seo: 'Patrocínio máster 2027: Novorizontino entre 5 clubes com marca',
+    descricao_seo: 'Só 5 dos 20 clubes da Série A 2027 têm patrocinador máster confirmado, segundo o MKT Esportivo. O FURIA Novorizontino, com a Trident, é um deles.',
+    palavras_chave: ['patrocínio máster Série A 2027', 'Novorizontino Trident', 'clubes sem patrocínio máster', 'proibição bets futebol', 'FURIA Novorizontino patrocínio'],
+    faq: [
+      { pergunta: 'Quais clubes da Série A têm patrocínio máster para 2027?', resposta: 'Segundo o MKT Esportivo, apenas Palmeiras (Pierre Finance), Vila Nova (BYD), FURIA Novorizontino (Trident), Mirassol (Bebidas Poty) e Red Bull Bragantino (Red Bull).' },
+      { pergunta: 'Por que tantos clubes estão sem patrocínio máster?', resposta: 'A Medida Provisória 1.394/2026 proibiu o patrocínio de casas de apostas, que ocupavam o espaço máster de 14 dos 20 clubes da Série A.' },
+    ],
+    conteudo: PATROCINIO_MASTER_5_DE_20.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/furia-novorizontino-entre-cinco-clubes-serie-a-com-patrocinio-master-2027.webp',
+    capa_mobile: '/img/materias/furia-novorizontino-entre-cinco-clubes-serie-a-com-patrocinio-master-2027-mobile.webp',
+    credito_capa: 'Camisas: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-15T07:30:00-03:00',
+    fonte_nome: 'MKT Esportivo',
+    fonte_url: 'https://www.instagram.com/mktesportivo/',
+  },
   {
     id: 'estatica-leo-naldi-renova-2029',
     titulo: 'Léo Naldi fica: FURIA Novorizontino compra o volante e renova até 2029',
