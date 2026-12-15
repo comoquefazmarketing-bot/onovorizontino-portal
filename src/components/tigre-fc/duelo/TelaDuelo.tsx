@@ -1,6 +1,7 @@
 'use client';
 // Tela do duelo 1×1 (o link que vai no WhatsApp): confronto de game com os dois torcedores,
 // e a ação certa para cada momento: aceitar, escalar, aguardar, ver o resultado ou pedir revanche.
+import { comOrigem } from '@/lib/origem';
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -15,15 +16,14 @@ const corte = (c: number) => `polygon(${c}px 0,100% 0,100% calc(100% - ${c}px),c
 const HEX = 'polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)';
 const SITE = 'https://www.onovorizontino.com.br';
 
-export function textoConvite(d: Pick<Duelo, 'codigo' | 'partida'>) {
-  return `⚔️ Te desafio no Tigre FC: rodada ${d.partida.rodada} contra o ${d.partida.adversario}. Quem fizer mais pontos vence. Aceita? ${SITE}/tigre-fc/duelo/${d.codigo}`;
+export function textoConvite(d: Pick<Duelo, 'codigo' | 'partida'>, fonte: 'whatsapp' | 'compartilhar' = 'whatsapp') {
+  return `⚔️ Te desafio no Tigre FC: rodada ${d.partida.rodada} contra o ${d.partida.adversario}. Quem fizer mais pontos vence. Aceita? ${comOrigem(`${SITE}/tigre-fc/duelo/${d.codigo}`, fonte, 'duelo')}`;
 }
 
 export async function compartilharConvite(d: Pick<Duelo, 'codigo' | 'partida'>) {
-  const texto = textoConvite(d);
   const nav = navigator as Navigator & { share?: (x: unknown) => Promise<void> };
-  if (nav.share) { try { await nav.share({ title: 'Duelo no Tigre FC', text: texto }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; } }
-  window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+  if (nav.share) { try { await nav.share({ title: 'Duelo no Tigre FC', text: textoConvite(d, 'compartilhar') }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; } }
+  window.open(`https://wa.me/?text=${encodeURIComponent(textoConvite(d))}`, '_blank', 'noopener');
 }
 
 function Jogador({ l, vazio, venceu, perdeu, mostrarPts }: { l: Lado | null; vazio?: string; venceu?: boolean; perdeu?: boolean; mostrarPts?: boolean }) {

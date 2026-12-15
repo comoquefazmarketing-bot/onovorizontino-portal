@@ -1,5 +1,6 @@
 'use client';
 // Uma liga: ranking dos membros, convite (código, link, WhatsApp) e opções do dono.
+import { comOrigem } from '@/lib/origem';
 import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -36,7 +37,7 @@ export default function LigaDetalhe({ id, nova }: { id: string; nova?: boolean }
 
   const liga = d.liga;
   const link = typeof window !== 'undefined' && liga.codigo ? `${window.location.origin}/tigre-fc/ligas/entrar/${liga.codigo}` : '';
-  const zap = `https://wa.me/?text=${encodeURIComponent(`Entra na minha liga "${liga.nome}" no Tigre FC, o fantasy do FURIA Novorizontino! 🐯\n${link}`)}`;
+  const zap = `https://wa.me/?text=${encodeURIComponent(`Entra na minha liga "${liga.nome}" no Tigre FC, o fantasy do FURIA Novorizontino! 🐯\n${comOrigem(link, 'whatsapp', 'liga')}`)}`;
   const temPontos = d.ranking.some((r) => r.rodadas > 0);
 
   async function acao(corpo: Record<string, string>) {
@@ -44,7 +45,7 @@ export default function LigaDetalhe({ id, nova }: { id: string; nova?: boolean }
     return r.json().catch(() => ({}));
   }
   async function copiar() {
-    try { await navigator.clipboard.writeText(link); setCopiado(true); setTimeout(() => setCopiado(false), 2000); } catch { /* sem permissão */ }
+    try { await navigator.clipboard.writeText(comOrigem(link, 'link', 'liga')); setCopiado(true); setTimeout(() => setCopiado(false), 2000); } catch { /* sem permissão */ }
   }
 
   return (

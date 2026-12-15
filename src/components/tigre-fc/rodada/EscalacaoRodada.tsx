@@ -1,6 +1,7 @@
 'use client';
 // Escalação da rodada: campo 3D, gaveta só com o elenco atual, capitão (×2), herói, palpite de placar
 // e contagem regressiva até a trava. Depois do jogo, mostra os pontos por eixo.
+import { comOrigem } from '@/lib/origem';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Campo3D, { type SlotCampo } from '@/components/tigre-fc/pre-temporada/Campo3D';
@@ -110,7 +111,7 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
   const pronto = preenchidos === 11 && est.capitao && est.heroi;
   const capNome = est.capitao && est.escolhas[est.capitao] ? ATLETA[est.escolhas[est.capitao]]?.nome : null;
   const textoDesafio = partida
-    ? `Escalei o Tigre contra o ${partida.adversario} no Tigre FC: ${est.formacao}${capNome ? `, capitão ${capNome}` : ''} e palpite ${partida.mando === 'casa' ? `${est.nov}×${est.adv}` : `${est.adv}×${est.nov}`}. Monta o seu e me desafia 🐯 https://www.onovorizontino.com.br/tigre-fc/escalar`
+    ? `Escalei o Tigre contra o ${partida.adversario} no Tigre FC: ${est.formacao}${capNome ? `, capitão ${capNome}` : ''} e palpite ${partida.mando === 'casa' ? `${est.nov}×${est.adv}` : `${est.adv}×${est.nov}`}. Monta o seu e me desafia 🐯 ${comOrigem('https://www.onovorizontino.com.br/tigre-fc/escalar', 'whatsapp', 'escalacao')}`
     : '';
 
   function trocarFormacao(f: string) {
@@ -502,7 +503,7 @@ function PainelResultado({ r, partida }: { r: Resultado; partida: Partida }) {
   const [gerando, setGerando] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
   const comp = nomeCompeticao(partida.competicao);
-  const link = 'https://www.onovorizontino.com.br/tigre-fc';
+  const link = comOrigem('https://www.onovorizontino.com.br/tigre-fc', 'whatsapp', 'rodada');
   // Vindo do aviso "sua rodada saiu": rola até aqui (a página carrega os dados depois do primeiro paint).
   useEffect(() => {
     if (window.location.hash === '#minha-rodada') document.getElementById('minha-rodada')?.scrollIntoView({ behavior: 'smooth', block: 'start' });

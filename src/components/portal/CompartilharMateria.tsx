@@ -2,6 +2,7 @@
 // Compartilhar matéria: link (WhatsApp, menu do celular, copiar) e artes prontas com a capa no formato
 // do story (1080×1920) e do feed (1080×1350). No celular, a arte vai direto para o menu de compartilhar
 // (dá para escolher Instagram → Story); no computador, ela é baixada.
+import { comOrigem } from '@/lib/origem';
 import { registrarEvento } from '@/lib/analytics';
 import { useRef, useState } from 'react';
 import { capturarPng } from '@/lib/tigre-fc/captura';
@@ -16,7 +17,8 @@ export default function CompartilharMateria({ titulo, categoria, url, capa, capa
   const [formato, setFormato] = useState<Formato | null>(null);
   const [ocupado, setOcupado] = useState<Formato | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
-  const texto = `${titulo}\n\n${url}`;
+  // Cada saída leva a origem marcada no link (WhatsApp, Story, Feed, menu do celular ou link copiado)
+  const textoDe = (fonte: 'whatsapp' | 'story' | 'feed') => `${titulo}\n\n${comOrigem(url, fonte, 'materia')}`;
 
   const nav = typeof navigator !== 'undefined' ? (navigator as Navigator & { canShare?: (d: unknown) => boolean }) : null;
 
@@ -24,13 +26,13 @@ export default function CompartilharMateria({ titulo, categoria, url, capa, capa
     setAviso(null);
     registrarEvento('share', { method: nav?.share ? 'menu' : 'copiar', content_type: 'materia', item_id: url });
     if (nav?.share) {
-      try { await nav.share({ title: titulo, text: titulo, url }); return; } catch (e) { if ((e as Error)?.name === 'AbortError') return; }
+      try { await nav.share({ title: titulo, text: titulo, url: comOrigem(url, 'compartilhar', 'materia') }); return; } catch (e) { if ((e as Error)?.name === 'AbortError') return; }
     }
     copiar();
   }
 
   async function copiar() {
-    try { await navigator.clipboard.writeText(url); setAviso('Link copiado!'); }
+    try { await navigator.clipboard.writeText(comOrigem(url, 'link', 'materia')); setAviso('Link copiado!'); }
     catch { setAviso('Não deu para copiar. Segure o endereço na barra e copie.'); }
   }
 
@@ -48,7 +50,7 @@ export default function CompartilharMateria({ titulo, categoria, url, capa, capa
       const file = new File([blob], nome, { type: 'image/png' });
       if (nav?.canShare?.({ files: [file] })) {
         try {
-          await nav.share({ files: [file], title: titulo, text: texto });
+          await nav.share({ files: [file], title: titulo, text: textoDe(f) });
           setAviso(f === 'story' ? 'Pronto! No Instagram, escolha Story e cole o link no adesivo de link.' : 'Arte compartilhada!');
         } catch (e) { if ((e as Error)?.name !== 'AbortError') baixar(dataUrl, nome); }
       } else {
@@ -70,7 +72,7 @@ export default function CompartilharMateria({ titulo, categoria, url, capa, capa
     <div className={compacto ? '' : 'rounded-2xl border border-white/10 bg-white/[.03] p-4'}>
       {!compacto && <p className="mb-3 text-[10px] font-black uppercase tracking-[0.35em] text-[#F5C400]">Compartilhe com a torcida</p>}
       <div className="flex flex-wrap gap-2">
-        <a href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener noreferrer" onClick={() => registrarEvento('share', { method: 'whatsapp', content_type: 'materia', item_id: url })}
+        <a href={`https://wa.me/?text=${encodeURIComponent(textoDe('whatsapp'))}`} target="_blank" rel="noopener noreferrer" onClick={() => registrarEvento('share', { method: 'whatsapp', content_type: 'materia', item_id: url })}
           className={`${btn} border-[#25D366]/50 bg-[#25D366]/10 text-[#7dfcae] hover:bg-[#25D366]/20`}>
           <Icone d="M20.5 3.5A11 11 0 0 0 3.4 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5ZM12 20a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z" cheio />
           WhatsApp

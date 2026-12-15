@@ -1,6 +1,7 @@
 'use client';
 // Convite com recompensa: link pessoal (/tigre-fc?convite=<id>). Quem chega por ele e entra pela primeira vez
 // dá +50 XP a quem convidou e ganha +25. CapturarConvite guarda o convite num cookie por 30 dias.
+import { comOrigem } from '@/lib/origem';
 import { useEffect, useState } from 'react';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -22,8 +23,8 @@ export default function CardConvite({ meuId }: { meuId: string }) {
   const [copiado, setCopiado] = useState(false);
   const [link, setLink] = useState('');
   useEffect(() => { setLink(`${window.location.origin}/tigre-fc?convite=${meuId}`); }, [meuId]);
-  const texto = `Bora jogar o Tigre FC comigo? 🐯 É um fantasy saboouurr Cartola 🫰 só do Novorizontino: escala o time, crava o placar e sobe de patente. 100% grátis, não é bet nem aposta.\n${link}`;
-  const copiar = async () => { try { await navigator.clipboard.writeText(link); setCopiado(true); setTimeout(() => setCopiado(false), 2500); } catch { /* sem permissão */ } };
+  const texto = `Bora jogar o Tigre FC comigo? 🐯 É um fantasy saboouurr Cartola 🫰 só do Novorizontino: escala o time, crava o placar e sobe de patente. 100% grátis, não é bet nem aposta.\n${comOrigem(link, 'whatsapp', 'convite')}`;
+  const copiar = async () => { try { await navigator.clipboard.writeText(comOrigem(link, 'link', 'convite')); setCopiado(true); setTimeout(() => setCopiado(false), 2500); } catch { /* sem permissão */ } };
   return (
     <section className="relative mt-3 overflow-hidden border border-green-500/40 bg-[#05100a] p-4 sm:p-5" style={{ clipPath: corte(16) }}>
       <h2 className="text-xl font-black uppercase italic">Chame a turma</h2>

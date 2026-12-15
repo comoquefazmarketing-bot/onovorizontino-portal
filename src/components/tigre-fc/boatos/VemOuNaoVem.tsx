@@ -1,5 +1,6 @@
 'use client';
 // Vem ou Não Vem? — a torcida crava se cada boato do mercado vai se confirmar.
+import { comOrigem } from '@/lib/origem';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Avatar from '@/components/tigre-fc/jogador/Avatar';
@@ -132,7 +133,7 @@ function CardBoato({ b, logado, cravar, story }: { b: Boato; logado: boolean; cr
   const total = b.vem + b.naoVem;
   const resolvido = b.status === 'fechou' || b.status === 'nao_fechou';
   const acertou = resolvido && b.meu !== null && b.meu === (b.status === 'fechou');
-  const zap = `https://wa.me/?text=${encodeURIComponent(`${b.jogador} vem pro Tigre? ${p}% da torcida acha que sim. Crave o seu: https://www.onovorizontino.com.br/tigre-fc/vem-ou-nao-vem 🐯`)}`;
+  const zap = `https://wa.me/?text=${encodeURIComponent(`${b.jogador} vem pro Tigre? ${p}% da torcida acha que sim. Crave o seu: ${comOrigem('https://www.onovorizontino.com.br/tigre-fc/vem-ou-nao-vem', 'whatsapp', 'vem-ou-nao-vem')} 🐯`)}`;
   return (
     <li className={`overflow-hidden rounded-3xl border ${resolvido ? (b.status === 'fechou' ? 'border-green-500/40' : 'border-red-500/30') : 'border-white/10'} bg-zinc-950`}>
       <div className="flex items-center gap-4 p-4">
