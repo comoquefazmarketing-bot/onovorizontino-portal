@@ -80,6 +80,7 @@ export interface Especulacao {
 }
 
 export const ESPECULACOES_2027: Especulacao[] = [
+  { id: 'robson', nome: 'Robson', posicao: 'Atacante', origem: 'Perfil @transferencias_dofut (14/12)', apuracao: 'Perfil diz que não houve acordo para renovar; contrato vai até 31/12/2026 e a imprensa vinha informando que a diretoria negocia a permanência (Bolavip, 12/12). Sem posição oficial do clube', data: '2026-12-14' },
   { id: 'moises', nome: 'Moisés', posicao: 'Atacante', origem: 'ge (13/12)', apuracao: 'Novorizontino é um dos quatro clubes que consultaram o Santos; sem proposta formal', materia: 'moises-santos-novorizontino-sondagem-vitoria-fortaleza-juventude', data: '2026-12-13' },
   { id: 'carlos-eduardo', nome: 'Carlos Eduardo', posicao: 'Atacante', origem: 'Perfil Transferências 24h', apuracao: 'Confirmado: anunciado pelo clube em 14/12', materia: 'mercado-novorizontino-vinicius-nautico-carlos-eduardo-mirassol', data: '2026-12-10' },
   { id: 'patrick-de-paula', nome: 'Patrick de Paula', posicao: 'Meio-campista', origem: 'Perfil de torcida nas redes', apuracao: 'Sem confirmação do clube ou da imprensa', materia: 'checagem-patrick-de-paula-reinaldo-bolasie-novorizontino', data: '2026-12-02' },
