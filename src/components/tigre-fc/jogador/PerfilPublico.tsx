@@ -178,7 +178,7 @@ export default function PerfilPublico({ id }: { id: string }) {
 
         {/* Você x ele */}
         {cmp && (
-          <section className="mt-6 border border-yellow-500/30 bg-gradient-to-br from-yellow-500/10 to-transparent p-4" style={{ clipPath: corte(14) }}>
+          <Link href="/tigre-fc/perfil#xp-do-dia" aria-label={`Você x ${primeiro}: ver os objetivos que dão XP`} className="group mt-6 block border border-yellow-500/30 bg-gradient-to-br from-yellow-500/10 to-transparent p-4 transition-colors hover:border-yellow-500/70 active:bg-yellow-500/10" style={{ clipPath: corte(14) }}>
             <p className="text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">Você x {primeiro}</p>
             <p className="mt-1 text-xl font-black uppercase italic leading-tight">
               {cmp.diferenca > 0 ? <>Faltam <span className="text-yellow-400">{fmt(cmp.diferenca + 1)} XP</span> para você passar</>
@@ -189,7 +189,11 @@ export default function PerfilPublico({ id }: { id: string }) {
               <span>Você: {cmp.minhaPosicao ? `#${cmp.minhaPosicao}` : '—'} · {fmt(cmp.meuXp)} XP</span>
               <span>Duelos entre vocês: {cmp.h2h.v}V {cmp.h2h.e}E {cmp.h2h.d}D</span>
             </div>
-          </section>
+            <span className="mt-4 flex items-center justify-between bg-yellow-500 px-4 py-2.5 text-[11px] font-black uppercase tracking-widest text-black" style={{ clipPath: corte(6) }}>
+              {cmp.diferenca >= 0 ? 'Ver objetivos e ganhar XP' : 'Ver objetivos e abrir vantagem'}
+              <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+            </span>
+          </Link>
         )}
 
         {/* Mandar moral */}
