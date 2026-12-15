@@ -6,6 +6,7 @@ import Link from 'next/link';
 import BotaoGoogle from './BotaoGoogle';
 import BotaoDenunciar from './BotaoDenunciar';
 import BuscarTorcedor from './BuscarTorcedor';
+import CompartilharRanking from './CompartilharRanking';
 import EmblemaPatente from './EmblemaPatente';
 import RankingPontos from '@/components/tigre-fc/rodada/RankingPontos';
 import { PodioGame, LinhaGame, useRankingXp, type ItemRanking } from './PlacarTorcida';
@@ -58,6 +59,7 @@ export default function RankingPreTemporada() {
             Na pré-temporada vale o XP: quem mais joga, sobe. A partir da estreia no Paulistão entram os pontos das rodadas.
           </p>
           {eu?.total ? <p className="mt-2 text-[11px] font-black uppercase tracking-widest text-zinc-500">{eu.total.toLocaleString('pt-BR')} torcedores na disputa</p> : null}
+          <CompartilharRanking eu={eu} logado={logado} />
         </div>
       </section>
 
