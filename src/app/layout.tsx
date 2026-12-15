@@ -4,6 +4,8 @@ import { Barlow_Condensed, Inter } from 'next/font/google';
 import AppShell from '@/components/shell/AppShell';
 import GoogleAnalytics from '@/components/shell/GoogleAnalytics';
 import ContadorVisitas from '@/components/shell/ContadorVisitas';
+import AdSenseScript from '@/components/ads/AdSenseScript';
+import { ADSENSE_CLIENT } from '@/lib/adsense';
 import Script from 'next/script';
 
 const barlow = Barlow_Condensed({
@@ -34,6 +36,8 @@ export const metadata: Metadata = {
     statusBarStyle: 'black-translucent',
     title: 'Novorizontino',
   },
+  // Verificação do site na conta do AdSense. Só a meta tag: não carrega script nem anúncio (ver src/lib/adsense.ts).
+  other: { 'google-adsense-account': ADSENSE_CLIENT },
 };
 
 export const viewport: Viewport = {
@@ -54,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-bg font-body antialiased">
         <AppShell>{children}</AppShell>
         <GoogleAnalytics />
+        <AdSenseScript />
         <ContadorVisitas />
         {/* Vercel Web Analytics: conta visitas sem cookies (ativado no painel da Vercel). Script oficial, sem pacote npm. */}
         <Script id="vercel-va" strategy="afterInteractive">{`window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };`}</Script>

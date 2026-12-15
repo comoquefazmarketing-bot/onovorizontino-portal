@@ -20,6 +20,7 @@ import { assuntosDaMateria } from '@/data/assuntos';
 import { materiaAuto } from '@/lib/materias-auto';
 import GoogleRrm from '@/components/portal/GoogleRrm';
 import ApoieChamada from '@/components/portal/ApoieChamada';
+import AnuncioAdSense from '@/components/ads/AnuncioAdSense';
 import CardQuemE from '@/components/tigre-fc/quem-e/CardQuemE';
 import PartidaEncontrada from '@/components/home/PartidaEncontrada';
 
@@ -397,6 +398,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
             prose-img:rounded-xl"
           dangerouslySetInnerHTML={{ __html: linkarElenco(htmlSeguro(post.conteudo)) }}
         />
+        <AnuncioAdSense espaco="materia" />
         {seo.enquete && <EnqueteMateria slug={post.slug} pergunta={seo.enquete.pergunta} opcoes={seo.enquete.opcoes} />}
         <MateriaFx />
         <LeituraXp slug={post.slug} />
@@ -467,6 +469,10 @@ export default async function NoticiaSlugPage({ params }: Props) {
       {/* Comentários */}
       <div id="comentarios" />
       <ComentariosNoticia slug={post.slug} />
+
+      <div className="mx-auto max-w-3xl px-4">
+        <AnuncioAdSense espaco="materiaFim" />
+      </div>
 
       {/* Relacionadas */}
       {relacionadas?.length > 0 && (

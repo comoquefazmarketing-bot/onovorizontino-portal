@@ -1,11 +1,12 @@
 // src/app/noticias/page.tsx
 import Image from 'next/image';
 import Link from 'next/link';
-import { Suspense } from 'react';
+import { Fragment, Suspense } from 'react';
 import type { Metadata } from 'next';
 import { OG_PADRAO } from '@/lib/seo/og';
 import BuscaNoticia from '@/components/portal/BuscaNoticia';
 import { todasMaterias } from '@/lib/materias-auto';
+import AnuncioAdSense from '@/components/ads/AnuncioAdSense';
 
 export const revalidate = 60;
 
@@ -149,8 +150,10 @@ export default async function NoticiasPage({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {postagens.map((post, index) => (
+              <Fragment key={post.id}>
+              {/* Um bloco de anúncio depois do 6º card, ocupando a linha inteira (só com o AdSense ligado). */}
+              {index === 6 && <AnuncioAdSense espaco="lista" className="col-span-full" />}
               <Link
-                key={post.id}
                 href={`/noticias/${post.slug}`}
                 className="group flex flex-col bg-zinc-900/20 border border-zinc-800/50 hover:border-yellow-500/50 transition-all duration-500 rounded-2xl overflow-hidden"
               >
@@ -194,6 +197,7 @@ export default async function NoticiasPage({
                   </div>
                 </div>
               </Link>
+              </Fragment>
             ))}
           </div>
         )}

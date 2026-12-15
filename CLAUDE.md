@@ -101,7 +101,7 @@ src/components/
   home/          # Específicos da home
   portal/        # Peças do portal de notícias
   sections/      # Seções da home: Manifesto, CTSection, TigreFCShowcase, NovaEraFuria
-  ads/           # Banners de anúncio (Google AdSense; hoje fora do ar)
+  ads/           # Anúncios: banners de patrocinador e blocos do Google AdSense (desligado por padrão, src/lib/adsense.ts)
   tigre-fc/      # O jogo: jogador/ (perfil, ranking, emblemas), rodada/ (escalação, cards), ligas/,
                  # duelo/, subida/ (comemoração de nível), pre-temporada/ (campo 3D, cards), admin/
 ```
@@ -143,6 +143,8 @@ TIGRE_FC_ADMINS        # e-mails de admin do Tigre FC (recebem os alertas da Dud
 GEMINI_API_KEY         # Opcional: respostas da Duda escritas pela IA (Google AI Studio, faixa grátis; GEMINI_MODEL, IA_LIMITE_DIA=400)
 ANTHROPIC_API_KEY      # Opcional, pago: alternativa ao Gemini (usada só sem GEMINI_API_KEY)
 EVOLUTION_API_URL / EVOLUTION_API_KEY / EVOLUTION_INSTANCE / DUDA_WHATSAPP  # Opcional: alertas no WhatsApp
+NEXT_PUBLIC_ADSENSE    # Opcional: 'on' liga o Google AdSense (padrão desligado; exige novo deploy). Ver src/lib/adsense.ts
+NEXT_PUBLIC_ADSENSE_SLOT_MATERIA / _SLOT_MATERIA_FIM / _SLOT_LISTA  # IDs dos blocos criados no painel do AdSense
 ```
 
 ### Domínios de imagem do Next.js
