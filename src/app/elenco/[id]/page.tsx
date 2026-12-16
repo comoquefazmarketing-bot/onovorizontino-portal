@@ -38,7 +38,7 @@ export default async function Page({ params }: Props) {
   const a = atleta((await params).id);
   if (!a) notFound();
   const [n, materias] = [await numerosDoAtleta(a.id), materiasDoAtleta(a.nome)];
-  const merc = mercadoDoAtleta(a.nome);
+  const merc = mercadoDoAtleta(a.nome, a.id);
   const pos = a.detalhe ?? POSICAO_LABEL[a.posicao];
   const ld = {
     '@context': 'https://schema.org', '@type': 'Person', name: a.nome, jobTitle: `Jogador de futebol (${POSICAO_LABEL[a.posicao]})`,

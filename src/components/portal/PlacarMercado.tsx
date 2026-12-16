@@ -8,7 +8,7 @@ import { ESPECULACOES_2027, MISTERIO_MERCADO, MERCADO_2027, MERCADO_ATUALIZADO_E
 const corStatus: Record<Movimento['status'], string> = {
   oficial: 'border-emerald-400/40 bg-emerald-400/10 text-emerald-300',
   diretoria: 'border-red-400/40 bg-red-500/10 text-red-300',
-  encaminhado: 'border-red-400/40 bg-red-500/10 text-red-300',
+  encaminhado: 'border-orange-400/40 bg-orange-500/10 text-orange-300',
   negociacao: 'border-yellow-500/40 bg-yellow-500/10 text-yellow-400',
   aberto: 'border-white/20 bg-white/5 text-zinc-300',
   aposentadoria: 'border-white/20 bg-white/5 text-zinc-300',
@@ -45,6 +45,7 @@ export default function PlacarMercado({ variante = 'home' }: { variante?: 'home'
   const chegadas = MERCADO_2027.filter((m) => m.tipo === 'chegada');
   const saidas = MERCADO_2027.filter((m) => m.tipo === 'saida');
   const negociacoes = MERCADO_2027.filter((m) => m.tipo === 'negociacao');
+  const renovacoes = MERCADO_2027.filter((m) => m.tipo === 'renovacao');
   const limite = variante === 'home' ? 6 : Infinity;
 
   return (
@@ -76,6 +77,18 @@ export default function PlacarMercado({ variante = 'home' }: { variante?: 'home'
         <p className="mt-3 text-center text-xs text-zinc-500">
           {negociacoes.length} {negociacoes.length === 1 ? 'caso' : 'casos'} em negociação ou em aberto · atualizado em {dataCurta(MERCADO_ATUALIZADO_EM)}
         </p>
+        {renovacoes.length > 0 && (
+          <div className="mx-auto mt-4 flex max-w-2xl flex-wrap items-center justify-center gap-2">
+            <span className="text-[10px] font-black uppercase tracking-[0.25em] text-emerald-300">Ficam</span>
+            {renovacoes.map((m) => {
+              const rotulo = <><b className="text-white">{m.nome}</b> · {m.detalhe ?? 'renovou'}</>;
+              const classe = 'rounded-full border border-emerald-400/25 bg-emerald-400/5 px-3 py-1 text-xs text-zinc-300';
+              return m.materia
+                ? <Link key={m.nome} href={`/noticias/${m.materia}`} className={`${classe} hover:bg-emerald-400/10`}>{rotulo}</Link>
+                : <span key={m.nome} className={classe} title={`Fonte: ${m.fonte}`}>{rotulo}</span>;
+            })}
+          </div>
+        )}
 
         <AbasMercado
           totalEspeculacoes={ESPECULACOES_2027.length}
@@ -86,6 +99,11 @@ export default function PlacarMercado({ variante = 'home' }: { variante?: 'home'
             <h3 className="px-2 text-[11px] font-black uppercase tracking-[0.25em] text-emerald-300">Chegadas</h3>
             {chegadas.length ? (
               <ul className="mt-1 divide-y divide-white/5">{chegadas.slice(0, limite).map((m) => <Linha key={m.nome} m={m} />)}</ul>
+              {chegadas.length > limite && (
+                <Link href="/mercado" className="mt-2 block px-2 py-2 text-xs font-black uppercase tracking-widest text-yellow-500 hover:text-white">
+                  + {chegadas.length - limite} chegadas · ver todas →
+                </Link>
+              )}
             ) : (
               <div className="px-2 py-5">
                 <p className="text-sm leading-relaxed text-zinc-400">Nenhum reforço anunciado ainda.</p>
@@ -99,6 +117,11 @@ export default function PlacarMercado({ variante = 'home' }: { variante?: 'home'
           <div className="rounded-2xl border border-yellow-500/25 bg-panel p-4">
             <h3 className="px-2 text-[11px] font-black uppercase tracking-[0.25em] text-yellow-400">Em negociação · em aberto</h3>
             <ul className="mt-1 divide-y divide-white/5">{negociacoes.slice(0, limite).map((m) => <Linha key={m.nome} m={m} />)}</ul>
+            {negociacoes.length > limite && (
+              <Link href="/mercado" className="mt-2 block px-2 py-2 text-xs font-black uppercase tracking-widest text-yellow-500 hover:text-white">
+                + {negociacoes.length - limite} {negociacoes.length - limite === 1 ? 'caso' : 'casos'} · ver todos →
+              </Link>
+            )}
           </div>
           <div className="rounded-2xl border border-red-400/20 bg-panel p-4">
             <h3 className="px-2 text-[11px] font-black uppercase tracking-[0.25em] text-red-300">Saídas</h3>
@@ -121,7 +144,7 @@ export default function PlacarMercado({ variante = 'home' }: { variante?: 'home'
           )}
         </div>
         <p className="mx-auto mt-4 max-w-2xl text-center text-[11px] leading-relaxed text-zinc-500">
-          Só entra no placar o que tem fonte: anúncio do clube, confirmação da diretoria à imprensa ou apuração de veículo. "Confirmado" = saída confirmada pela diretoria ou pelo jogador.
+          Só entra no placar o que tem fonte: anúncio do clube, confirmação da diretoria à imprensa ou apuração de veículo. "Oficial" = anunciado pelo clube. "Confirmado" = saída confirmada pela diretoria ou pelo jogador. "Encaminhado" = apurado pela imprensa, sem anúncio do clube.
           Boatos não entram na contagem: aparecem só na aba Especulações, identificados como tal.
         </p>
       </div>

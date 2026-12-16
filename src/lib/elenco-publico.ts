@@ -16,7 +16,8 @@ export function materiasDoAtleta(nome: string, limite = 8) {
     .slice(0, limite);
 }
 
-export const mercadoDoAtleta = (nome: string) => MERCADO_2027.find((m) => norm(m.nome) === norm(nome)) ?? null;
+export const mercadoDoAtleta = (nome: string, id?: string) =>
+  MERCADO_2027.find((m) => norm(m.nome) === norm(nome) && (!m.atletaId || m.atletaId === id)) ?? null;
 
 export async function numerosDoAtleta(id: string) {
   const vazio = { escalacoes: 0, capitao: 0, jogos: 0, minutos: 0, gols: 0, assist: 0, amarelos: 0, vermelhos: 0, nota: { media: null as number | null, votos: 0, jogos: 0 } };

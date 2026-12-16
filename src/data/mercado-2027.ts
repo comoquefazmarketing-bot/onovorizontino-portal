@@ -2,7 +2,7 @@
 // Atualize aqui a cada novidade: o painel da home e a página /mercado leem este arquivo.
 // Regra editorial: só entra o que tem fonte. "status" diz o grau de confirmação.
 
-export type TipoMovimento = 'chegada' | 'saida' | 'negociacao';
+export type TipoMovimento = 'chegada' | 'saida' | 'negociacao' | 'renovacao';
 export type StatusMovimento =
   | 'oficial'          // anunciado pelo clube
   | 'diretoria'        // confirmado pela diretoria à imprensa
@@ -23,29 +23,40 @@ export interface Movimento {
   /** Matéria do portal sobre o caso. */
   materia?: string;
   data: string; // AAAA-MM-DD da informação
+  /** Id em ELENCO_2027 quando há homônimo no elenco (evita mostrar o caso na página do outro jogador). */
+  atletaId?: string;
 }
 
-export const MERCADO_ATUALIZADO_EM = '2026-12-14';
+export const MERCADO_ATUALIZADO_EM = '2026-12-16';
 
 /** Projeção da diretoria, mostrada enquanto não há chegadas anunciadas. */
 export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez reforços, alguns já com pré-contrato, segundo o assessor executivo Marcio Flores ao portal.', materia: 'exclusivo-marcio-flores-novorizontino-dez-reforcos-2027' };
 
 export const MERCADO_2027: Movimento[] = [
-  // ── Em negociação / em aberto
-  { nome: 'Vinícius', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Náutico', detalhe: 'Interesse confirmado pelo presidente; primeiro contato, nada fechado', fonte: 'Lance! (entrevista a Tharcys Michel)', materia: 'mercado-novorizontino-vinicius-nautico-carlos-eduardo-mirassol', data: '2026-12-10' },
-  { nome: 'Perotti', posicao: 'Centroavante', tipo: 'negociacao', status: 'encaminhado', clube: 'Sport', detalhe: '29 anos; livre após o fim do vínculo com a Chapecoense', fonte: 'Lucas Rossaffa (MeuSport)', materia: 'perotti-acerta-furia-novorizontino-atacante-sport', data: '2026-12-14' },
+  // ── Chegadas (mais recentes primeiro)
+  { nome: 'Marcelo Hermes', posicao: 'Lateral-esquerdo', tipo: 'chegada', status: 'oficial', clube: 'Criciúma', detalhe: '31 anos; contrato não divulgado', fonte: 'FURIA Novorizontino (Itatiaia, 15/12)', materia: 'marcelo-hermes-furia-novorizontino-2027', data: '2026-12-15' },
+  { nome: 'Lucas Ribeiro', posicao: 'Zagueiro', tipo: 'chegada', status: 'oficial', clube: 'Goiás', detalhe: '27 anos; contrato não divulgado', fonte: 'FURIA Novorizontino (Mais Goiás e Itatiaia, 15/12)', materia: 'furia-novorizontino-quatro-reforcos-oficiais-serie-a-2027-quem-sao-o-que-falta', data: '2026-12-15', atletaId: 'lucas-ribeiro-zagueiro' },
   { nome: 'Carlos Eduardo', posicao: 'Atacante', tipo: 'chegada', status: 'oficial', clube: 'Mirassol', detalhe: '30 anos; pré-contrato, vínculo não divulgado', fonte: 'FURIA Novorizontino', materia: 'carlos-eduardo-oficial-furia-novorizontino-atacante', data: '2026-12-14' },
   { nome: 'Jefferson Maciel', posicao: 'Zagueiro', tipo: 'chegada', status: 'oficial', clube: 'Avaí', detalhe: '23 anos, 1,92 m; contrato até 2028', fonte: 'FURIA Novorizontino', materia: 'jefferson-maciel-oficial-furia-novorizontino-zagueiro', data: '2026-12-14' },
-  { nome: 'Marcelo Hermes', posicao: 'Lateral-esquerdo', tipo: 'negociacao', status: 'negociacao', clube: 'Criciúma', detalhe: 'Encaminhado; já se despediu da torcida do Criciúma', fonte: 'Lance e Itatiaia', materia: 'marcelo-hermes-furia-novorizontino-2027', data: '2026-12-08' },
-  { nome: 'Yago Felipe', posicao: 'Meio-campista', tipo: 'negociacao', status: 'negociacao', clube: 'Chapecoense', detalhe: 'Encaminhado; livre no mercado', fonte: 'ogol', materia: 'yago-felipe-furia-novorizontino-2027', data: '2026-12-08' },
-  { nome: 'Hereda', posicao: 'Lateral-direito', tipo: 'negociacao', status: 'negociacao', clube: 'CRB', detalhe: 'Contratação encaminhada', fonte: 'ge, Placar e Lucas Rossafa', materia: 'hereda-acerta-com-furia-novorizontino-2027', data: '2026-12-05' },
+
+  // ── Renovações (quem fica)
+  { nome: 'Léo Naldi', posicao: 'Volante', tipo: 'renovacao', status: 'oficial', detalhe: 'Comprado do Vitória; renovou até 2029', fonte: 'FURIA Novorizontino (redes oficiais, 14/12)', materia: 'leo-naldi-compra-definitiva-renova-ate-2029-novorizontino', data: '2026-12-14' },
+  { nome: 'Sander', posicao: 'Lateral-esquerdo', tipo: 'renovacao', status: 'oficial', detalhe: 'Renovou até o fim de 2027', fonte: 'FURIA Novorizontino (Agenda do Poder, 15/12)', data: '2026-11-30' },
+  { nome: 'Madson', posicao: 'Lateral-direito', tipo: 'renovacao', status: 'oficial', detalhe: 'Renovou para 2027', fonte: 'FURIA Novorizontino (Agenda do Poder, 15/12)', data: '2026-11-30' },
+
+  // ── Em negociação / em aberto
+  { nome: 'Perotti', posicao: 'Centroavante', tipo: 'negociacao', status: 'negociacao', clube: 'Sport', detalhe: '29 anos, livre no mercado. Lucas Rossafa noticiou acerto em 14/12; sem anúncio do clube, e a diretoria vê com otimismo a finalização, segundo o Boa Informação (15/12)', fonte: 'Lucas Rossafa e Boa Informação', materia: 'perotti-negociacao-furia-novorizontino-avanca-ainda-nao-fechada', data: '2026-12-16' },
+  { nome: 'Hereda', posicao: 'Lateral-direito', tipo: 'negociacao', status: 'negociacao', clube: 'CRB', detalhe: 'Contratação encaminhada, segundo a imprensa; sem anúncio do clube', fonte: 'ge, Placar e Lucas Rossafa', materia: 'hereda-acerta-com-furia-novorizontino-2027', data: '2026-12-15' },
+  { nome: 'Yago Felipe', posicao: 'Meio-campista', tipo: 'negociacao', status: 'negociacao', clube: 'Chapecoense', detalhe: 'Encaminhado, segundo o ogol; livre no mercado e sem anúncio do clube', fonte: 'ogol', materia: 'yago-felipe-furia-novorizontino-2027', data: '2026-12-08' },
   { nome: 'David Braga', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Remo', detalhe: 'Conversas entre os clubes em andamento; contrato com o Remo até 2027', fonte: 'O Liberal', data: '2026-12-11' },
+  { nome: 'Vinícius', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Náutico', detalhe: 'Interesse confirmado pelo presidente; primeiro contato, nada fechado', fonte: 'Lance! (entrevista a Tharcys Michel)', materia: 'mercado-novorizontino-vinicius-nautico-carlos-eduardo-mirassol', data: '2026-12-10' },
   { nome: 'Rômulo', posicao: 'Meia-atacante', tipo: 'negociacao', status: 'aberto', detalhe: 'Do Palmeiras; empréstimo termina em dezembro', fonte: 'ESPN e The Football', materia: 'romulo-futuro-novorizontino-palmeiras-fluminense', data: '2026-12-01' },
 
-  // ── Saídas
-  { nome: 'Nicolas Careca', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', clube: 'Ceará', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
+  // ── Saídas (mais recentes primeiro)
+  { nome: 'Robson', posicao: 'Atacante', tipo: 'saida', status: 'encaminhado', detalhe: 'Recusou a renovação e fica livre com o fim do contrato, em dezembro; não se reapresentou. Sem comunicado do clube', fonte: 'Placar (informação de Lucas Rossafa), 15/12', materia: 'reapresentacao-furia-novorizontino-quarta-16-carlos-eduardo-jefferson-maciel-leo-naldi', data: '2026-12-15' },
+  { nome: 'Nicolas Careca', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', clube: 'Ceará', detalhe: 'Anunciado pelo Ceará em 04/12, contrato até dez/2027', fonte: 'Placar e Ceará (Diário do Nordeste)', materia: 'mercado-carlao-nicolas-careca-ceara', data: '2026-12-05' },
   { nome: 'Hélio Borges', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', clube: 'Santa Cruz', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
-  { nome: 'Carlão', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', detalhe: 'Encaminhado com o Ceará, segundo a imprensa cearense', fonte: 'Placar', materia: 'mercado-carlao-nicolas-careca-ceara', data: '2026-12-05' },
+  { nome: 'Carlão', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', detalhe: 'Saída confirmada pela diretoria (Placar). Destino Ceará só segundo a imprensa cearense (O Povo, 01/12); sem anúncio', fonte: 'Placar e O Povo', materia: 'mercado-carlao-nicolas-careca-ceara', data: '2026-12-05' },
   { nome: 'Alvariño', posicao: 'Defensor', tipo: 'saida', status: 'diretoria', clube: 'Botafogo-SP', fonte: 'Placar', materia: 'ivan-alvarino-se-despede-do-novorizontino', data: '2026-12-05' },
   { nome: 'Carlinhos', posicao: 'Zagueiro', tipo: 'saida', status: 'diretoria', clube: 'Noroeste', detalhe: 'Fim de empréstimo', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
   { nome: 'Diego Mathias', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', clube: 'Noroeste', detalhe: 'Fim de empréstimo', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
@@ -53,14 +64,14 @@ export const MERCADO_2027: Movimento[] = [
   { nome: 'Vinícius Paiva', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
   { nome: 'Titi Ortiz', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
   { nome: 'Jhilmar Lora', posicao: 'Lateral-direito', tipo: 'saida', status: 'diretoria', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
-  { nome: 'Marlon', posicao: 'Meio-campista', tipo: 'saida', status: 'encaminhado', detalhe: 'Fim de ciclo após quatro temporadas', fonte: 'Esperança FM', materia: 'marlon-se-despede-do-novorizontino', data: '2026-12-01' },
+  { nome: 'Marlon', posicao: 'Meio-campista', tipo: 'saida', status: 'diretoria', detalhe: 'Despediu-se após quatro temporadas', fonte: 'Esperança FM', materia: 'marlon-se-despede-do-novorizontino', data: '2026-12-01' },
   { nome: 'Renato Palm', posicao: 'Zagueiro', tipo: 'saida', status: 'aposentadoria', detalhe: 'Encerrou a carreira', fonte: 'Anúncio do jogador', materia: 'balanco-contratos-elenco-novorizontino-2027', data: '2026-11-25' },
 ];
 
 export const ROTULO_STATUS: Record<StatusMovimento, string> = {
   oficial: 'Oficial',
   diretoria: 'Confirmado',
-  encaminhado: 'Confirmado',
+  encaminhado: 'Encaminhado',
   negociacao: 'Em negociação',
   aberto: 'Em aberto',
   aposentadoria: 'Aposentadoria',
@@ -80,7 +91,6 @@ export interface Especulacao {
 }
 
 export const ESPECULACOES_2027: Especulacao[] = [
-  { id: 'robson', nome: 'Robson', posicao: 'Atacante', origem: 'Perfil @transferencias_dofut (14/12)', apuracao: 'Perfil diz que não houve acordo para renovar; contrato vai até 31/12/2026 e a imprensa vinha informando que a diretoria negocia a permanência (Bolavip, 12/12). Sem posição oficial do clube', data: '2026-12-14' },
   { id: 'moises', nome: 'Moisés', posicao: 'Atacante', origem: 'ge (13/12)', apuracao: 'Novorizontino é um dos quatro clubes que consultaram o Santos; sem proposta formal', materia: 'moises-santos-novorizontino-sondagem-vitoria-fortaleza-juventude', data: '2026-12-13' },
   { id: 'carlos-eduardo', nome: 'Carlos Eduardo', posicao: 'Atacante', origem: 'Perfil Transferências 24h', apuracao: 'Confirmado: anunciado pelo clube em 14/12', materia: 'mercado-novorizontino-vinicius-nautico-carlos-eduardo-mirassol', data: '2026-12-10' },
   { id: 'patrick-de-paula', nome: 'Patrick de Paula', posicao: 'Meio-campista', origem: 'Perfil de torcida nas redes', apuracao: 'Sem confirmação do clube ou da imprensa', materia: 'checagem-patrick-de-paula-reinaldo-bolasie-novorizontino', data: '2026-12-02' },
