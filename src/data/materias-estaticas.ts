@@ -2293,7 +2293,72 @@ const AMPLIADA_CARLOS_EDUARDO = `<p>O FURIA Novorizontino anunciou na noite de s
 <p>Todas as chegadas, saídas e negociações estão no <a href="/mercado">Placar do Mercado 2027</a>.</p>`;
 
 
+const EXCLUSIVO_JOGADOR_DE_NOME = `<p>O FURIA Novorizontino segue montando o elenco para a primeira Série A da sua história, e a torcida já sabe que um “jogador de nome” está nos planos. O que ainda não se sabia é a condição para que ele venha. O Novorizontino apurou com uma fonte da diretoria que esse reforço só vai ser contratado se se encaixar muito bem na parceria entre o Grêmio Novorizontino e a FURIA.</p>
+<blockquote class="m-citacao">Estamos trabalhando. Referente ao jogador de nome, só se encaixar muito bem na parceria Grêmio x FURIA. Caso contrário, não iremos trazer.</blockquote>
+<p>A frase foi dita ao portal nesta quarta-feira (16). É curta, mas diz muito sobre o momento do clube. O nome de peso não vai chegar só pelo currículo ou pelo impacto do anúncio: ele precisa caber no projeto que o Tigre e a FURIA começaram a construir para 2027. Se não couber, a diretoria prefere não fazer a contratação. A fonte não detalhou quantos atletas já têm acordo encaminhado nem quem seria esse jogador.</p>
+<h2>O que é a parceria Grêmio x FURIA</h2>
+<p>Para entender o critério, é preciso entender a parceria. Ela foi oficializada em 30 de novembro, em evento na sede da Federação Paulista de Futebol, e deu ao clube o nome de FURIA Novorizontino. Pelo acordo, a FURIA lidera marca, marketing, patrocínios, comunicação, produção de conteúdo e desenvolvimento comercial. A gestão esportiva continua com a estrutura do Novorizontino, e os jogos seguem no Estádio Jorge Ismael de Biasi, em Novo Horizonte.</p>
+<p>A ambição foi dita com todas as letras no lançamento. Sandro Cabrera, conselheiro da FURIA Novorizontino SAF, falou em levar a marca “não só para o Brasil, mas para o mundo”. Em entrevista à ESPN, André Akkari, CEO da holding dona da FURIA, foi além: “Vamos ter que enfrentar esses impérios que estão sendo construídos”, disse, em referência a Flamengo e Palmeiras. Para isso, segundo ele, o clube precisa “de audiência, de grandes marcas, de projeto, de conteúdo”.</p>
+<p>A ESPN também revelou que o contrato tem uma cláusula que dá à FURIA a opção de comprar a SAF no futuro. Akkari, porém, disse que essa não é a ideia inicial: “Nossa intenção é construir uma sociedade e ficar pro resto da vida juntos”. Os detalhes do acordo estão em <a href="/noticias/novorizontino-anuncia-parceria-furia-novo-nome-2027">nossa matéria sobre a parceria</a>.</p>
+<h2>O que significa “encaixar no projeto”</h2>
+<p>Na leitura do O Novorizontino, a frase da fonte aponta para dois filtros ao mesmo tempo.</p>
+<div class="m-duo">
+<div class="m-painel"><h3>Filtro de campo</h3><p>A comissão técnica de Enderson Moreira, campeão da Série B e mantido para 2027, segue no comando, e qualquer reforço precisa resolver uma carência real do time. Um nome famoso que não se encaixa no jeito de jogar do Tigre pesa na folha e pouco ajuda dentro das quatro linhas.</p></div>
+<div class="m-painel"><h3>Filtro de marca</h3><p>Com a FURIA cuidando de conteúdo, audiência e patrocínios, um jogador de peso também vale pelo que gera fora de campo: visibilidade, engajamento nas redes e interesse de novos parceiros. É o tipo de ativo que Akkari citou ao falar dos “impérios” de Flamengo e Palmeiras.</p></div>
+</div>
+<p>Há ainda um terceiro elemento, que é a história recente do clube. O Novorizontino chegou à elite com planejamento e organização, como o presidente Genilson Rocha Santos fez questão de lembrar após o acesso: “foi um acesso que veio premiar o futebol, o planejamento, a organização, o trabalho”. A cautela da fonte combina com esse perfil. A diretoria não parece disposta a fazer uma contratação só para dar manchete.</p>
+<h2>Quem já chegou</h2>
+<p>Enquanto avalia o reforço de impacto, o clube já oficializou quatro contratações para 2027:</p>
+<ul>
+<li><strong>Jefferson Maciel:</strong> zagueiro de 23 anos, ex-Avaí, com contrato definitivo até o fim de 2028. Tem passagens por Botafogo, Portimonense, de Portugal, e Kapaz, do Azerbaijão.</li>
+<li><strong>Carlos Eduardo:</strong> atacante de 30 anos, ex-Mirassol. Revelado pelo Goiás, jogou no Palmeiras em 2019 e 2020 e também por Athletico-PR, Red Bull Bragantino, Estoril e Vitória.</li>
+<li><strong>Lucas Ribeiro:</strong> zagueiro de 27 anos, ex-Goiás. Passou por Vitória, Hoffenheim, da Alemanha, Internacional e Ceará, e defendeu a Seleção Brasileira sub-20.</li>
+<li><strong>Marcelo Hermes:</strong> lateral-esquerdo de 31 anos, ex-Criciúma, onde ficou cinco temporadas, com passagens por Grêmio e Cruzeiro.</li>
+</ul>
+<p>O clube também segurou peças importantes. O técnico Enderson Moreira segue no comando, e o volante Léo Naldi, campeão da Série B, renovou contrato até 2029, como o clube anunciou nas redes sociais.</p>
+<p>O desenho das contratações até aqui mostra uma linha clara: jogadores com rodagem na Série A ou no exterior, como Lucas Ribeiro, Marcelo Hermes e Carlos Eduardo, ao lado de um zagueiro jovem, Jefferson Maciel, com espaço para crescer. É um elenco que se reforça em experiência sem abrir mão de quem conquistou o título.</p>
+<h2>Os nomes ligados ao Tigre no mercado</h2>
+<p>O Novorizontino não confirmou com a fonte quem seria o “jogador de nome”. Nos últimos dias, porém, a imprensa ligou alguns atletas ao clube.</p>
+<p><strong>Deyverson.</strong> É o nome mais quente. O atacante de 35 anos oficializou sua saída da LDU, do Equador, nesta terça-feira (15), depois de 48 jogos, nove gols e quatro assistências pelo clube, segundo o 365Scores. Segundo a ESPN, ele está na mira do FURIA Novorizontino e do Vila Nova, os dois clubes que subiram para a Série A. Deyverson é conhecido do torcedor brasileiro pelo Palmeiras: foi dele o gol do título da Libertadores de 2021, na prorrogação da final contra o Flamengo, em Montevidéu. A disputa com o clube goiano está aberta. O ge e o jornalista Venê Casagrande chegaram a noticiar conversas do Vila Nova com o atacante, mas o jornal O Popular apurou com a diretoria colorada, no domingo (14), que os nomes foram consultados e que não há nenhuma negociação em andamento. Livre no mercado, Deyverson pode assinar com quem fizer a melhor proposta.</p>
+<p><strong>Vinícius.</strong> É o único caso com interesse confirmado publicamente pela diretoria. O atacante de 33 anos, revelado pelo Palmeiras, foi o principal destaque do Náutico na temporada, segundo o Lance. Até setembro, já tinha 10 gols no ano, sete deles na Série B, segundo o Diario de Pernambuco. Em entrevista ao jornalista Tharcys Michel, o presidente Genilson Rocha Santos disse que Vinícius “dispensa comentários” e que “nos interessa e muito”. Ele confirmou um contato inicial, mas ressaltou que nada está fechado.</p>
+<p><strong>Moisés.</strong> O atacante do Santos, que se destacou no Fortaleza entre 2022 e 2023 e pode jogar pelos dois lados do campo, também aparece no radar. Segundo o ge, o FURIA Novorizontino está entre os quatro clubes que consultaram o Santos sobre as condições de um possível acordo, ao lado de Vitória, Juventude e Fortaleza. Os prós e contras estão <a href="/noticias/moises-santos-furia-novorizontino-pros-contras-sondagem">nesta análise</a>.</p>
+<p><strong>Hereda.</strong> Para a lateral direita, o nome é o de Hereda, do CRB. De acordo com o ge, o clube está perto de acertar a contratação. <a href="/noticias/hereda-acerta-com-furia-novorizontino-2027">Veja os números do lateral</a>.</p>
+<p>Nenhum desses nomes foi oficializado pelo clube até a publicação desta matéria. Todas as chegadas, saídas e negociações estão no <a href="/mercado">Placar do Mercado 2027</a>.</p>
+<h2>Análise: vale a pena trazer um nome de peso?</h2>
+<p>Há bons argumentos dos dois lados.</p>
+<p>A favor, pesa o momento. O FURIA Novorizontino vai estrear na Série A e, ao mesmo tempo, lançar uma marca nova para o país inteiro. Um jogador conhecido nacionalmente ajudaria a atrair atenção, vender camisas, gerar conteúdo e abrir portas para patrocinadores, exatamente o terreno em que a FURIA quer jogar. Para o torcedor, também seria um sinal de que o clube chega à elite para competir.</p>
+<p>Contra, pesa o risco. Nomes de peso costumam ter salários mais altos, e um erro de contratação em ano de estreia na Série A custa caro, dentro e fora de campo. No caso de jogadores mais experientes, como Deyverson, aos 35 anos, a idade também entra na conta. E um reforço que chega pelo nome, mas não se encaixa no grupo, pode atrapalhar um vestiário que vem de um título.</p>
+<p>A resposta da fonte indica que a diretoria escolheu o meio do caminho: o jogador de nome é desejado, mas não a qualquer preço. Se vier, vai ser porque reforça o time de Enderson Moreira e, ao mesmo tempo, conversa com o projeto de marca da FURIA. Se não houver alguém que reúna as duas coisas, o clube vai seguir com o elenco que está montando.</p>
+<p>E você, torcedor: quem seria o nome ideal para vestir a camisa do Tigre na Série A? Vote na enquete abaixo.</p>
+<h2>Próximos passos</h2>
+<p>O elenco se reapresenta nesta quarta-feira (16). A estreia na temporada vai ser no dia 10 de janeiro, contra o Corinthians, fora de casa, pelo Paulistão. A estreia no Brasileirão está prevista para o fim de janeiro.</p>
+<p class="m-credito">Capa: montagem ilustrativa; os jogadores não foram anunciados pelo clube · Camisa: Divulgação/FURIA Novorizontino · Fotos: reprodução · Arte: Portal O Novorizontino</p>`;
+
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-exclusivo-jogador-de-nome-parceria',
+    titulo: 'Exclusivo: FURIA Novorizontino só vai trazer “jogador de nome” se ele se encaixar no projeto da parceria',
+    slug: 'exclusivo-furia-novorizontino-jogador-de-nome-parceria-deyverson-vinicius-moises-hereda',
+    categoria: 'Mercado',
+    resumo_ia: 'Fonte da diretoria disse ao O Novorizontino que o reforço de peso só vem se encaixar muito bem na parceria Grêmio x FURIA. Deyverson, Vinícius, Moisés e Hereda estão entre os nomes ligados ao Tigre.',
+    titulo_seo: 'Exclusivo: jogador de nome no Novorizontino só se encaixar',
+    descricao_seo: 'O Novorizontino apurou com uma fonte da diretoria que o “jogador de nome” só vem se encaixar na parceria Grêmio x FURIA. Veja os nomes ligados ao Tigre: Deyverson, Vinícius, Moisés e Hereda.',
+    palavras_chave: ['jogador de nome Novorizontino', 'Deyverson Novorizontino', 'Vinícius Náutico Novorizontino', 'Moisés Novorizontino', 'Hereda Novorizontino', 'reforços Novorizontino 2027', 'parceria FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'O FURIA Novorizontino vai contratar um jogador de nome?', resposta: 'Segundo uma fonte da diretoria ouvida pelo O Novorizontino, só se ele se encaixar muito bem na parceria Grêmio x FURIA. Caso contrário, o clube não vai trazer.' },
+      { pergunta: 'Deyverson vai jogar no Novorizontino?', resposta: 'Não há acordo anunciado. Segundo a ESPN, o atacante, livre após deixar a LDU, está na mira do FURIA Novorizontino e do Vila Nova.' },
+    ],
+    enquete: { pergunta: 'Quem seria o jogador de nome ideal para o Tigre?', opcoes: ['Deyverson', 'Vinícius', 'Moisés', 'Outro nome'] },
+    conteudo: EXCLUSIVO_JOGADOR_DE_NOME.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/exclusivo-furia-novorizontino-jogador-de-nome-parceria-deyverson-vinicius-moises-hereda.webp',
+    capa_mobile: '/img/materias/exclusivo-furia-novorizontino-jogador-de-nome-parceria-deyverson-vinicius-moises-hereda-mobile.webp',
+    credito_capa: 'Montagem ilustrativa · Camisa: Divulgação/FURIA Novorizontino · Fotos: reprodução · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-16T07:40:00-03:00',
+    fonte_nome: 'Apuração O Novorizontino, ESPN, ge, O Popular, Lance!, 365Scores e Diario de Pernambuco',
+    fonte_url: 'https://www.onovorizontino.com.br/mercado',
+  },
   {
     id: 'estatica-quatro-reforcos-oficiais-serie-a-2027',
     titulo: 'FURIA Novorizontino já tem quatro reforços oficiais para a Série A de 2027; veja quem são e o que falta',
