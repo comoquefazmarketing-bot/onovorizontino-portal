@@ -2160,7 +2160,278 @@ const REAPRESENTACAO_TRES_OFICIAIS = `<p>O elenco do FURIA Novorizontino se reap
 </ul>
 <p>São 25 dias de trabalho até a estreia. Quem tem contrato terminando em dezembro e o que observar no primeiro dia estão no <a href="/noticias/guia-reapresentacao-furia-novorizontino-16-dezembro-quem-volta-quem-chega">guia da reapresentação</a>. Todas as chegadas e saídas estão no <a href="/mercado">Placar do Mercado 2027</a>, e o time da estreia você já monta no <a href="/tigre-fc">Tigre FC</a>.</p>`;
 
+const AMPLIADA_REFORCOS_OFICIAIS = `<p>O FURIA Novorizontino fechou a primeira leva de contratações para a estreia na Série A. Em dois dias, entre segunda (14) e terça-feira (15), o clube anunciou quatro reforços: o zagueiro Jefferson Maciel, o atacante Carlos Eduardo, o zagueiro Lucas Ribeiro e o lateral-esquerdo Marcelo Hermes. O elenco se reapresenta nesta quarta-feira (16) para começar a pré-temporada.</p>
+<h2>Quem chega</h2>
+<ul>
+<li><strong>Jefferson Maciel (zagueiro, 23 anos):</strong> ex-Avaí, com contrato até 2028. Natural de Santa Luzia (PB) e com 1,92 m, foi formado no Ceará, passou pelo Botafogo e jogou na Europa, com 14 jogos pelo Portimonense, de Portugal, e 16 pelo FK Kapaz, do Azerbaijão. Em 2026, disputou a Série B e a Copa Sul-Sudeste pelo Avaí. Foi o primeiro reforço anunciado. <a href="/noticias/jefferson-maciel-oficial-furia-novorizontino-zagueiro">Leia a matéria do anúncio</a>.</li>
+<li><strong>Carlos Eduardo (atacante, 30 anos):</strong> ex-Mirassol, onde fez 62 jogos, com 4 gols e 7 assistências, e disputou duas temporadas de Série A e a Libertadores. Campeão da Copa Sul-Americana de 2021 pelo Athletico, chega livre, com pré-contrato. É, por enquanto, o único atacante oficializado. <a href="/noticias/carlos-eduardo-oficial-furia-novorizontino-atacante">Leia a matéria do anúncio</a>.</li>
+<li><strong>Lucas Ribeiro (zagueiro, 27 anos):</strong> ex-Goiás, onde jogou três temporadas e fez 43 jogos em 2026, ano em que foi campeão goiano. Revelado pelo Vitória, teve passagens por Hoffenheim, da Alemanha, Internacional e Ceará, onde ganhou o Cearense de 2024, segundo a Itatiaia.</li>
+<li><strong>Marcelo Hermes (lateral-esquerdo, 31 anos):</strong> ex-Criciúma, onde passou cinco temporadas, ganhou títulos catarinenses e fez 51 jogos em 2026, 49 como titular. Canhoto, nascido em Sarandi (RS), foi revelado pelo Grêmio, jogou no Benfica e no Cruzeiro, campeão da Copa do Brasil de 2018, e disputou a Série A de 2025 emprestado ao Juventude. A duração do contrato não foi divulgada. <a href="/noticias/marcelo-hermes-furia-novorizontino-2027">Leia mais sobre ele</a>.</li>
+</ul>
+<h2>Quem fica</h2>
+<p>Além das chegadas, o clube segurou peças do elenco do título da Série B. O volante Léo Naldi, que pertencia ao Vitória, foi comprado e renovou até 2029. O atacante Ronald Barcellos também renovou, e o lateral Sander, de 36 anos, assinou até o fim de 2027. O técnico Enderson Moreira e o executivo Edgard Montemor também seguem.</p>
+<h2>Como fica o grupo</h2>
+<p>Pelos contratos informados até aqui, o grupo para 2027 tem os goleiros Jordi e César, os laterais Madson, Sander e Marcelo Hermes, os zagueiros Patrick, Eduardo Brock, Jefferson Maciel e Lucas Ribeiro, os volantes Luís Oyama, Juninho e Léo Naldi, os meias Diego Galo e Tavinho e os atacantes Carlos Eduardo e Ronald Barcellos. A situação de outros jogadores do elenco campeão que tinham contrato até o fim de 2026 ainda não foi anunciada pelo clube.</p>
+<p>O tamanho da reformulação ajuda a entender a pressa. Segundo a NSC Total, cerca de 60% dos contratos do elenco de 2026 estavam perto do fim, e a diretoria confirmou dez saídas, segundo a Placar.</p>
+<h2>O que muda no time</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>A defesa foi a primeira prioridade: dois zagueiros com perfis diferentes, um jovem de 1,92 m e um mais rodado, campeão estadual no ano passado. Marcelo Hermes traz experiência de Série A, pelo Juventude em 2025, para uma posição que pede reposição. São contratações que dão segurança, mais do que impacto imediato.</p>
+<p>O ataque é onde o elenco mais perdeu. Segundo a Placar, seis atacantes deixaram o clube, entre eles Vinícius Paiva, Carlão e Nicolas Careca. Por enquanto, só Carlos Eduardo chegou para o setor.</p>
+<h2>O que ainda pode chegar</h2>
+<p>O trabalho não terminou. A diretoria projeta pelo menos dez reforços para 2027, como contou ao Portal O Novorizontino o assessor executivo Marcio Flores. <a href="/noticias/exclusivo-marcio-flores-novorizontino-dez-reforcos-2027">Leia a entrevista</a>. Fora os quatro anunciados, nenhum outro nome foi oficializado até a manhã desta quarta-feira (16). Segundo a imprensa:</p>
+<ul>
+<li><strong>Perotti (centroavante, ex-Sport):</strong> acerto noticiado pelo jornalista Lucas Rossaffa; segundo o Boa Informação, as conversas seguem, com otimismo da diretoria.</li>
+<li><strong>Hereda (lateral-direito, CRB):</strong> contratação encaminhada, segundo o ge. <a href="/noticias/hereda-acerta-com-furia-novorizontino-2027">Saiba mais</a>.</li>
+<li><strong>Yago Felipe (meia, ex-Chapecoense):</strong> apontado pelo ogol entre os primeiros reforços. <a href="/noticias/yago-felipe-furia-novorizontino-2027">Saiba mais</a>.</li>
+<li><strong>Moisés (ponta, Santos):</strong> sondado pelo Tigre e por outros três clubes da Série A, segundo o ge.</li>
+<li><strong>Vinícius (atacante, Náutico):</strong> interesse confirmado pelo presidente da SAF, segundo o Lance!.</li>
+</ul>
+<p>Acompanhe todas as movimentações no <a href="/mercado">Placar do Mercado 2027</a>. A estreia oficial é em 10 de janeiro, contra o Corinthians, na Neo Química Arena, pelo Paulistão.</p>`;
+
+const AMPLIADA_PATROCINIO_MASTER = `<p>A pouco mais de um mês da estreia do Brasileirão de 2027, marcada para 27 de janeiro, só 5 dos 20 clubes da Série A têm patrocinador máster confirmado para a camisa. O FURIA Novorizontino é um deles. O levantamento foi publicado pelo MKT Esportivo e detalhado pela Máquina do Esporte no domingo (14).</p>
+<p>Além do Tigre, com a Trident, estão na lista o Palmeiras (Pierre Finance), o Mirassol (Bebidas Poty), o RB Bragantino (Red Bull) e o Vila Nova, que tem a BYD no peito por meio de uma concessionária local. Os outros 15 clubes da elite ainda não têm marca no espaço principal do uniforme: Athletico, Atlético-MG, Bahia, Corinthians, Coritiba, Cruzeiro, Flamengo, Fluminense, Fortaleza, Grêmio, Juventude, Santos, São Paulo, Vasco e Vitória.</p>
+<h2>Por que o peito ficou vazio</h2>
+<p>O motivo principal é a saída das casas de apostas, que eram as maiores patrocinadoras do futebol brasileiro. A Medida Provisória 1.394/2026, em vigor desde 25 de setembro, proibiu a exposição das bets nas camisas. Segundo a Máquina do Esporte, o Flamengo teve o contrato com a Betano suspenso em outubro, e o Vasco tem vínculo com a Sportingbet até o fim de 2027, mas não pode exibir a marca.</p>
+<p>A própria Máquina do Esporte lembra que a medida vale até 4 de março. Se não for votada pelo Congresso até lá, perde a validade, e as apostas podem voltar às camisas. Por isso, parte dos clubes prefere esperar antes de fechar um novo máster.</p>
+<h2>Quanto valia o espaço</h2>
+<p>Para ter uma ideia do tamanho do buraco: o acordo do Palmeiras com a Sportingbet em 2026 era de R$ 100 milhões por temporada, segundo a Máquina do Esporte. O valor do contrato com a Pierre Finance não foi divulgado, mas o site diz que é próximo. Em outra frente, o Banrisul paga R$ 60 milhões por três anos para estampar as costas das camisas de Grêmio e Internacional.</p>
+<h2>A Trident no peito do Tigre</h2>
+<p>A Trident apareceu no centro da camisa de 2027 na sexta-feira (11), no lançamento do uniforme. No Brasil, a marca pertence à Mondelēz, dona de Lacta, Oreo e Bis. A empresa já era parceira da FURIA, que tem o Bis nas camisas de todas as suas equipes, e o acordo com o Novorizontino veio dentro desse ecossistema. Pela parceria anunciada em 26 de novembro, a FURIA cuida de marca, marketing, patrocínios e desenvolvimento comercial do clube. Os valores do contrato com a Trident não foram divulgados. <a href="/noticias/trident-patrocinadora-master-furia-novorizontino-2027-mondelez">Leia a história da marca</a>.</p>
+<h2>O que isso significa para o Tigre</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>Um clube estreante na Série A chegar à temporada com o peito vendido, enquanto Flamengo, Corinthians e São Paulo seguem procurando marca, é um feito comercial. A parceria com a FURIA mostrou serviço em menos de três semanas, e o Tigre ganha um argumento de credibilidade para negociar os outros espaços da camisa e as placas do Jorjão.</p>
+<p>Há também o efeito de vitrine. Em um campeonato com 15 camisas sem marca no peito, a da Trident vai aparecer em todos os jogos do Tigre, contra os grandes, na TV e nas redes. Para a Mondelēz, é uma exposição rara em um momento de pouca concorrência.</p>
+<h2>Os limites da vantagem</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>É preciso olhar com cuidado. O valor não foi revelado, e um patrocínio máster de clube estreante tende a ser bem menor que os contratos dos grandes. A vantagem também pode ser passageira: se a medida provisória cair em março, as bets podem voltar ao mercado com cheques que um clube do interior dificilmente acompanha, e os grandes voltam a ter marca no peito.</p>
+<p>O teste real vem depois: transformar a visibilidade da Série A em mais patrocinadores, mais sócios e mais receita fixa.</p>`;
+
+const AMPLIADA_MOISES = `<p>O FURIA Novorizontino é um dos quatro clubes da Série A de 2027 que procuraram o Santos para saber a situação do atacante Moisés, de 30 anos. A informação foi publicada pelo ge no domingo (13) e repercutida por outros veículos. Além do Tigre, Vitória, Fortaleza e Juventude também fizeram consultas.</p>
+<p>Por enquanto, é sondagem. Segundo as reportagens, os clubes pediram informações, mas não há proposta formal nem acordo. O Novorizontino não se manifestou. Do lado santista, a diretoria já iniciou conversas depois de ser procurada e considera provável uma negociação nesta janela, por causa do pouco uso recente do jogador, segundo o Jornal Cruzeiro.</p>
+<h2>Quem é Moisés</h2>
+<p>Ponta de origem, Moisés tem contrato com o Santos até 31 de dezembro de 2028, mas perdeu espaço no segundo semestre e está fora dos planos do clube paulista. Em 2026, foram 21 jogos, três gols e uma assistência, segundo os números do ge. A última partida foi no começo de setembro, no empate sem gols com o Palmeiras pela Copa do Brasil.</p>
+<p>Catarinense de Morro da Fumaça, ele fez carreira em clubes como Hercílio Luz, Brusque, Ponte Preta e Fortaleza, onde ganhou a Copa do Nordeste e o Campeonato Cearense. Também passou pelo Cruz Azul, do México, e chegou ao Santos em fevereiro de 2026.</p>
+<h2>Ele já enfrentou o Tigre</h2>
+<p>O torcedor aurinegro já viu Moisés em campo. Ele entrou no segundo tempo do jogo das quartas de final do Paulistão de 2026 em que o Novorizontino venceu o Santos por 2 a 1, com o gol de Léo Naldi no último lance, a caminho da final do estadual.</p>
+<h2>Por que o nome faz sentido</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>A sondagem conversa com uma carência clara. O ataque foi o setor que mais perdeu jogadores do elenco campeão: segundo a Placar, seis atacantes saíram, entre eles Vinícius Paiva, Carlão e Nicolas Careca. Moisés é um jogador de lado de campo, com rodagem em clubes grandes e títulos no Nordeste.</p>
+<p>O momento também ajuda. Um jogador que não entra em campo desde setembro e está fora dos planos do Santos tende a aceitar um projeto em que será protagonista. Para o Tigre, a vitrine da estreia na Série A e a parceria com a FURIA são argumentos que o clube não tinha há um ano.</p>
+<h2>O que pode atrapalhar</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>O contrato até 2028 é o primeiro obstáculo. O Santos não precisa liberar o jogador de graça, e a solução pode passar por empréstimo ou por uma divisão de salário, detalhes que ainda não foram noticiados. O segundo é a concorrência: Vitória, Fortaleza e Juventude disputam a mesma Série A e podem oferecer mais.</p>
+<p>Há ainda a fase. Três gols em 21 jogos e quatro meses sem atuar pesam para um atleta de 30 anos. Quem aposta em Moisés aposta na retomada, não no momento atual.</p>
+<h2>Outros nomes no radar</h2>
+<p>O ataque é o setor em que o Tigre mais procura reforços. Vinícius, do Náutico, teve o interesse confirmado pelo presidente da SAF do clube pernambucano, segundo o Lance!. O centroavante Perotti, ex-Sport, tem acerto noticiado pelo jornalista Lucas Rossaffa, ainda sem anúncio oficial. Por enquanto, o único atacante oficializado é Carlos Eduardo, ex-Mirassol.</p>
+<p>Veja quem fica, quem chega e quem sai no <a href="/noticias/raio-x-mercado-furia-novorizontino-2027-reforcos-especulacoes-saidas">raio-x do mercado</a> e no <a href="/mercado">Placar do Mercado</a>. E crave o seu palpite no <a href="/tigre-fc/vem-ou-nao-vem">Vem ou Não Vem</a> do Tigre FC.</p>`;
+
+const AMPLIADA_PEROTTI = `<p>A contratação do centroavante Perotti, de 29 anos, pelo FURIA Novorizontino avança, mas ainda não foi oficializada. Na segunda-feira (14), o jornalista Lucas Rossaffa publicou, pelo site MeuSport, que o Tigre já tinha acertado com o atacante. Na terça (15), o site Boa Informação tratou o assunto com mais cautela: segundo a publicação, o clube mantém as conversas e a diretoria vê com otimismo a finalização do negócio.</p>
+<p>Nenhum dos dois veículos informou valores ou duração de contrato. Até a manhã desta quarta-feira (16), não havia anúncio oficial.</p>
+<h2>Livre no mercado</h2>
+<p>Se o negócio for concluído, Perotti vai chegar sem custo de transferência. Ele defendia o Sport por empréstimo da Chapecoense e encerrou o vínculo com o clube catarinense no fim de novembro, segundo o MeuSport e o Diário do Iguaçu. Na Chape, onde foi revelado, deixou a marca de 49 gols em 182 jogos, o que o coloca entre os maiores artilheiros do clube, segundo o jornal catarinense.</p>
+<p>No Recife, não houve renovação. Ele se despediu do Sport no sábado (12), segundo o Boa Informação. O nome dele também era especulado no Fortaleza para 2027.</p>
+<h2>Os números no Sport</h2>
+<p>Os números da temporada variam conforme a fonte. Segundo o MeuSport, foram 50 partidas e 18 gols, 15 deles na Série B. O Boa Informação contabiliza 17 gols em 42 jogos e diz que os 15 gols na Série B, em 37 partidas, deram a ele a artilharia da competição, empatado com Chrystian Barletta. As duas contas concordam no essencial: foi um dos atacantes mais eficientes da Série B.</p>
+<p>Um desses gols o torcedor do Tigre conhece bem. Foi dele, com assistência de Carlos de Pena, o gol da vitória do Sport por 1 a 0 sobre o Novorizontino na Ilha do Retiro, em abril, pela 6ª rodada da Série B.</p>
+<p>Formado na Chapecoense, Perotti também jogou no exterior, por Nacional (Portugal), FC Tokyo (Japão) e Radomiak Radom (Polônia).</p>
+<h2>Por que ele faz sentido</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>O ataque foi o setor mais mexido na reformulação. Seis atacantes deixaram o elenco campeão, segundo a Placar, entre eles Carlão, que era o reserva imediato de Robson. Um centroavante que acabou de terminar a Série B entre os artilheiros preenche exatamente esse buraco, e chega sem custo de transferência, algo valioso para um dos menores orçamentos da elite.</p>
+<p>Há também o perfil. Até aqui, o único atacante oficializado é Carlos Eduardo, ex-Mirassol, que no vizinho deu mais assistências do que fez gols. Perotti é um jogador de área. Os dois podem se completar, e a concorrência com Robson tende a deixar o setor mais forte do que no fim de 2026.</p>
+<h2>O que pesa contra</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>A dúvida é o salto de nível. Fazer gols na Série B não garante o mesmo rendimento na Série A, onde as defesas são mais organizadas e o Tigre deve ter menos a bola. Aos 29 anos, Perotti chega no auge físico, mas vai precisar provar contra adversários mais fortes o que mostrou na segunda divisão.</p>
+<p>E há a disputa no mercado. Se o Fortaleza, também na Série A, entrar de verdade na briga, o Tigre pode ter de melhorar a proposta. Enquanto o clube não anunciar, o acerto segue sendo informação de bastidor.</p>
+<h2>O que vem agora</h2>
+<p>O elenco se reapresenta nesta quarta-feira (16). Se Perotti for anunciado nos próximos dias, ainda terá quase quatro semanas de pré-temporada antes da estreia no Paulistão, em 10 de janeiro, contra o Corinthians.</p>
+<p>O Portal O Novorizontino vai publicar a confirmação quando o clube anunciar. Todas as chegadas, saídas e negociações estão no <a href="/mercado">Placar do Mercado 2027</a>.</p>`;
+
+const AMPLIADA_LEO_NALDI = `<p>Léo Naldi fica. O FURIA Novorizontino anunciou na segunda-feira (14) a renovação do volante até 2029, com a arte "Renovado até 2029" nas redes oficiais do clube. Ele estava emprestado pelo Vitória e, segundo a Gazeta Esportiva, a diretoria oficializou a compra em definitivo. O Vitória também confirmou a venda, segundo o Boa Informação. Os valores não foram divulgados.</p>
+<p>A permanência confirma o que o ge havia adiantado: o Tigre exerceria a cláusula de compra prevista no empréstimo. Agora, o volante de 25 anos tem contrato pelas próximas três temporadas.</p>
+<h2>Peça do título</h2>
+<p>Léo Naldi chegou ao Tigre no começo de 2026, emprestado pelo Vitória, e foi presença constante no meio-campo do time campeão da Série B. Foram 42 jogos na campanha, com 2 gols e 2 assistências, segundo o Boa Informação. Antes do título nacional, ele também esteve no vice-campeonato paulista.</p>
+<p>No Paulistão, foi dele um dos gols mais marcantes do ano. Nas quartas de final, no Jorjão, cabeceou o cruzamento de Vinícius Paiva no último lance para virar sobre o Santos por 2 a 1 e colocar o Tigre na semifinal.</p>
+<h2>Trajetória</h2>
+<p>Natural de Pindamonhangaba (SP), Léo Naldi foi formado na Ponte Preta, onde fez 132 jogos e marcou 9 gols, segundo o Lance!. Em 2024 foi vendido ao Vitória, que pagou R$ 3 milhões, segundo o Boa Informação. Depois, foi emprestado ao Atlético-GO e ao Criciúma antes de chegar a Novo Horizonte.</p>
+<h2>O que a compra significa</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>A renovação vale mais pelo recado do que pelo nome. O elenco campeão está sendo desmontado em boa parte: a diretoria confirmou dez saídas, segundo a Placar, e cerca de 60% dos jogadores de 2026 tinham contrato perto do fim. No meio dessa reformulação, segurar um titular do acesso dá ao técnico Enderson Moreira uma base que já conhece o trabalho e o vestiário.</p>
+<p>A forma do negócio também chama atenção. O elenco do acesso tinha vários emprestados, e três desses empréstimos terminaram sem renovação, segundo a Placar. Exercer uma opção de compra e assinar até 2029 mostra que o clube passou a pensar em patrimônio: aos 25 anos, Léo Naldi pode crescer na Série A e, no futuro, render uma venda. É o tipo de movimento que combina com o discurso de profissionalização da parceria com a FURIA, embora os valores não tenham sido revelados.</p>
+<h2>O desafio na elite</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>Há quem vá cobrar mais presença ofensiva: dois gols e duas assistências em 42 jogos são números modestos, mesmo para um volante. Mas a função dele é outra. Na Série A, o Tigre vai passar muito tempo sem a bola contra adversários mais fortes, e um meio-campista que já conhece o sistema e a cobrança do título tende a ser ainda mais importante do que foi na Série B.</p>
+<p>A pergunta é se ele vai manter a vaga com a chegada de reforços. Até aqui, os quatro contratados oficiais são dois zagueiros, um lateral e um atacante: nenhum volante. Por enquanto, a concorrência no setor vem de quem já estava no elenco.</p>
+<h2>O que vem agora</h2>
+<p>Léo Naldi se reapresenta com o grupo nesta quarta-feira (16), em Novo Horizonte. A estreia no Paulistão será em 10 de janeiro, contra o Corinthians, fora de casa.</p>
+<p>O anúncio veio no mesmo dia das chegadas do zagueiro Jefferson Maciel e do atacante Carlos Eduardo. Todas as movimentações estão no <a href="/mercado">Placar do Mercado 2027</a>.</p>`;
+
+const AMPLIADA_CARLOS_EDUARDO = `<p>O FURIA Novorizontino anunciou na noite de segunda-feira (14) a contratação do atacante Carlos Eduardo, de 30 anos, que estava no Mirassol. Ele chega livre no mercado, com pré-contrato assinado, para a temporada de 2027, a da primeira Série A da história do clube. A duração do vínculo não foi divulgada.</p>
+<p>Foi o segundo reforço anunciado no mesmo dia. Horas antes, o clube havia oficializado o zagueiro Jefferson Maciel, ex-Avaí, com contrato até 2028. Na terça-feira (15), segundo a Itatiaia, vieram mais dois: o zagueiro Lucas Ribeiro, ex-Goiás, e o lateral-esquerdo Marcelo Hermes, ex-Criciúma. Carlos Eduardo é, até aqui, o único atacante entre os reforços oficiais.</p>
+<h2>Ficha do reforço</h2>
+<ul>
+<li><strong>Nome:</strong> Carlos Eduardo Ferreira de Souza</li>
+<li><strong>Posição:</strong> atacante</li>
+<li><strong>Nascimento:</strong> 10 de outubro de 1996, em Nerópolis (GO)</li>
+<li><strong>Altura:</strong> 1,73 m</li>
+<li><strong>Último clube:</strong> Mirassol</li>
+</ul>
+<h2>Uma carreira de altos e baixos</h2>
+<p>Revelado nas categorias de base do Goiás, Carlos Eduardo ganhou projeção nacional no clube goiano e foi negociado com o Pyramids, do Egito. No fim de 2018, foi contratado pelo Palmeiras, numa das maiores transferências da história do clube à época, mas teve passagem discreta em 2019.</p>
+<p>O melhor momento veio no Athletico-PR, onde conquistou o Campeonato Paranaense de 2020 e a Copa Sul-Americana de 2021. Depois, passou por Red Bull Bragantino, Estoril (Portugal), Alanyaspor (Turquia) e Vitória.</p>
+<p>No Mirassol desde junho de 2025, fez 62 partidas, com 4 gols e 7 assistências. Fez parte do elenco nas duas primeiras temporadas do vizinho na Série A e na primeira Copa Libertadores do clube, em 2026. Os números e a trajetória foram publicados pela Gazeta Esportiva e pelo ogol, a partir do anúncio do clube.</p>
+<h2>Por que ele interessa ao Tigre</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>O primeiro ponto é a experiência recente na elite. O elenco campeão da Série B tem pouca rodagem de Série A, e Carlos Eduardo acabou de viver exatamente o caminho que o Tigre começa agora: o de um clube do interior paulista que sobe e precisa se firmar entre os grandes. Ele conhece o ritmo do Brasileirão, os estádios e a pressão de jogar contra elencos muito mais caros.</p>
+<p>O segundo é o custo. Ele chega livre, sem taxa de transferência. Para um clube que segue entre os menores orçamentos da Série A, trazer um jogador com título continental no currículo sem pagar pelo passe é o tipo de negócio que a diretoria precisa fazer várias vezes nesta janela.</p>
+<p>O terceiro é o perfil de quem também serve os companheiros: no Mirassol, foram mais assistências (7) do que gols (4). Num ataque que perdeu seis jogadores na reformulação, entre eles Vinícius Paiva, Carlão e Nicolas Careca, segundo a Placar, ter alguém que cria jogadas para os outros pode valer tanto quanto um goleador.</p>
+<h2>O que ainda precisa provar</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>Há o outro lado. Quatro gols em 62 jogos é pouco para quem chega como reforço de ataque, e a passagem pelo Palmeiras mostrou que ele oscila quando a expectativa é alta. Aos 30 anos, Carlos Eduardo precisa de sequência para voltar ao nível do Athletico, e o Tigre precisa que esse nível apareça logo, porque o Paulistão começa em 10 de janeiro contra o Corinthians, fora de casa.</p>
+<p>Outra questão é a disputa interna. O Tigre ainda procura nomes para o ataque: o centroavante Perotti, ex-Sport, tem acerto noticiado pelo jornalista Lucas Rossaffa, e Moisés, do Santos, foi sondado, segundo o ge. Se essas negociações avançarem, Carlos Eduardo vai disputar posição com gente de perfil diferente, o que pode ser bom para o elenco e exigente para ele.</p>
+<h2>O que a torcida pode esperar</h2>
+<p>O elenco se reapresenta nesta quarta-feira (16) em Novo Horizonte, e Carlos Eduardo deve estar entre os rostos novos da pré-temporada. São 25 dias até a estreia no Paulistão. O primeiro jogo em casa será em 13 de janeiro, contra o Capivariano, no Jorjão.</p>
+<p>Todas as chegadas, saídas e negociações estão no <a href="/mercado">Placar do Mercado 2027</a>.</p>`;
+
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-quatro-reforcos-oficiais-serie-a-2027',
+    titulo: 'FURIA Novorizontino já tem quatro reforços oficiais para a Série A de 2027; veja quem são e o que falta',
+    slug: 'furia-novorizontino-quatro-reforcos-oficiais-serie-a-2027-quem-sao-o-que-falta',
+    categoria: 'Mercado',
+    resumo_ia: 'Jefferson Maciel, Carlos Eduardo, Lucas Ribeiro e Marcelo Hermes chegam. Léo Naldi, Ronald Barcellos e Sander renovaram. O que cada um acrescenta e onde o elenco ainda precisa de peças.',
+    titulo_seo: 'Reforços do Novorizontino 2027: os 4 oficiais e o que falta',
+    descricao_seo: 'O FURIA Novorizontino já anunciou Jefferson Maciel, Carlos Eduardo, Lucas Ribeiro e Marcelo Hermes para a Série A de 2027. Veja quem são e onde o elenco ainda precisa de peças.',
+    palavras_chave: ['reforços Novorizontino 2027', 'FURIA Novorizontino contratações', 'Lucas Ribeiro Novorizontino', 'Marcelo Hermes Novorizontino', 'Jefferson Maciel Novorizontino', 'Carlos Eduardo Novorizontino', 'mercado Novorizontino Série A'],
+    faq: [
+      { pergunta: 'Quais reforços o FURIA Novorizontino já anunciou para 2027?', resposta: 'O zagueiro Jefferson Maciel, ex-Avaí, o atacante Carlos Eduardo, ex-Mirassol, o zagueiro Lucas Ribeiro, ex-Goiás, e o lateral-esquerdo Marcelo Hermes, ex-Criciúma.' },
+      { pergunta: 'Quem renovou com o Novorizontino para 2027?', resposta: 'O volante Léo Naldi, comprado do Vitória e renovado até 2029, o atacante Ronald Barcellos e o lateral Sander, até o fim de 2027. O técnico Enderson Moreira e o executivo Edgard Montemor também seguem.' },
+    ],
+    enquete: { pergunta: 'Qual setor mais precisa de reforço agora?', opcoes: ['Ataque', 'Meio-campo', 'Defesa', 'Laterais'] },
+    conteudo: AMPLIADA_REFORCOS_OFICIAIS.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/reapresentacao-furia-novorizontino-quarta-16-carlos-eduardo-jefferson-maciel-leo-naldi.webp',
+    capa_mobile: '/img/materias/reapresentacao-furia-novorizontino-quarta-16-carlos-eduardo-jefferson-maciel-leo-naldi-mobile.webp',
+    credito_capa: 'Fotos: Reprodução/Instagram @furianovorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-16T07:00:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (Instagram oficial), Itatiaia, Placar, ge, ogol, Lance!, Boa Informação e NSC Total',
+    fonte_url: 'https://www.instagram.com/furianovorizontino/',
+  },
+  {
+    id: 'estatica-patrocinio-master-bets-trident-analise',
+    titulo: 'Com as bets fora das camisas, 15 clubes da Série A seguem sem patrocínio máster; o que a Trident significa para o Tigre',
+    slug: 'bets-fora-camisas-15-clubes-serie-a-sem-patrocinio-master-trident-furia-novorizontino',
+    categoria: 'Clube',
+    resumo_ia: 'Só 5 dos 20 clubes da Série A têm marca no peito para 2027, entre eles o FURIA Novorizontino, com a Trident. Por que tantos grandes estão sem máster, quanto valia o espaço e quais são os limites da vantagem do Tigre.',
+    titulo_seo: 'Patrocínio máster 2027: o que a Trident vale para o Tigre',
+    descricao_seo: 'Com as bets proibidas nas camisas, 15 clubes da Série A 2027 seguem sem patrocínio máster. Veja por que, quanto valia o espaço e o que a Trident significa para o FURIA Novorizontino.',
+    palavras_chave: ['patrocínio máster Série A 2027', 'Novorizontino Trident', 'clubes sem patrocínio máster', 'MP 1.394 bets futebol', 'FURIA Novorizontino patrocínio', 'Mondelēz futebol'],
+    faq: [
+      { pergunta: 'Quais clubes da Série A têm patrocínio máster para 2027?', resposta: 'Segundo o levantamento do MKT Esportivo detalhado pela Máquina do Esporte, apenas Palmeiras (Pierre Finance), Mirassol (Bebidas Poty), RB Bragantino (Red Bull), Vila Nova (BYD) e FURIA Novorizontino (Trident).' },
+      { pergunta: 'As bets podem voltar às camisas?', resposta: 'A Medida Provisória 1.394/2026 vale até 4 de março. Se não for votada pelo Congresso até lá, perde a validade, e as apostas podem voltar, segundo a Máquina do Esporte.' },
+    ],
+    enquete: { pergunta: 'A FURIA vai trazer mais marcas para o Tigre em 2027?', opcoes: ['Sim, muitas', 'Algumas', 'Só a Trident por enquanto'] },
+    conteudo: AMPLIADA_PATROCINIO_MASTER.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/furia-novorizontino-entre-cinco-clubes-serie-a-com-patrocinio-master-2027.webp',
+    capa_mobile: '/img/materias/furia-novorizontino-entre-cinco-clubes-serie-a-com-patrocinio-master-2027-mobile.webp',
+    credito_capa: 'Camisas: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-16T06:57:00-03:00',
+    fonte_nome: 'Máquina do Esporte e MKT Esportivo',
+    fonte_url: 'https://maquinadoesporte.com.br/',
+  },
+  {
+    id: 'estatica-moises-santos-analise-pros-contras',
+    titulo: 'Moisés no Tigre? Os prós e contras do atacante do Santos sondado pelo FURIA Novorizontino',
+    slug: 'moises-santos-furia-novorizontino-pros-contras-sondagem',
+    categoria: 'Mercado',
+    resumo_ia: 'O ponta de 30 anos perdeu espaço no Santos, tem contrato até 2028 e interessa também a Vitória, Fortaleza e Juventude. Por enquanto, é sondagem. Por que o nome combina com o que o Tigre perdeu e o que pode atrapalhar.',
+    titulo_seo: 'Moisés no Novorizontino? Prós e contras da sondagem',
+    descricao_seo: 'O FURIA Novorizontino é um dos quatro clubes que consultaram o Santos sobre o atacante Moisés, de 30 anos. Veja por que o nome faz sentido e o que pode atrapalhar.',
+    palavras_chave: ['Moisés Novorizontino', 'Moisés Santos', 'reforços Novorizontino 2027', 'mercado Novorizontino', 'atacante Novorizontino'],
+    faq: [
+      { pergunta: 'O Novorizontino fez proposta por Moisés?', resposta: 'Não há proposta formal informada. Segundo o ge, o clube consultou o Santos sobre a situação do jogador, assim como Vitória, Fortaleza e Juventude.' },
+      { pergunta: 'O Santos vai negociar Moisés?', resposta: 'Segundo o Jornal Cruzeiro, a diretoria santista já iniciou conversas depois das consultas e considera provável uma negociação nesta janela. O contrato vai até 31 de dezembro de 2028.' },
+    ],
+    enquete: { pergunta: 'Moisés no Tigre: vem ou não vem?', opcoes: ['Quero ele no Tigre', 'Não quero', 'Depende do salário'] },
+    conteudo: AMPLIADA_MOISES.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/moises-santos-novorizontino-sondagem-vitoria-fortaleza-juventude.webp',
+    capa_mobile: '/img/materias/moises-santos-novorizontino-sondagem-vitoria-fortaleza-juventude-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-16T06:54:00-03:00',
+    fonte_nome: 'ge e Jornal Cruzeiro',
+    fonte_url: 'https://ge.globo.com/',
+  },
+  {
+    id: 'estatica-perotti-negociacao-avanca',
+    titulo: 'Perotti: negociação com o FURIA Novorizontino avança, mas ainda não está fechada',
+    slug: 'perotti-negociacao-furia-novorizontino-avanca-ainda-nao-fechada',
+    categoria: 'Mercado',
+    resumo_ia: 'Um dos artilheiros da Série B de 2026, o centroavante de 29 anos está livre no mercado. Jornalista fala em acerto, outro veículo diz que as conversas seguem. O que se sabe, o que falta e o que ele pode acrescentar ao Tigre.',
+    titulo_seo: 'Perotti no Novorizontino: negociação avança, sem anúncio',
+    descricao_seo: 'O centroavante Perotti, ex-Sport e um dos artilheiros da Série B de 2026, negocia com o FURIA Novorizontino. Veja o que se sabe, os números e por que ele faz sentido.',
+    palavras_chave: ['Perotti Novorizontino', 'Perotti Sport', 'centroavante Novorizontino 2027', 'reforços Novorizontino 2027', 'mercado Novorizontino'],
+    faq: [
+      { pergunta: 'Perotti já foi anunciado pelo Novorizontino?', resposta: 'Não. Até a manhã de 16 de dezembro, não havia anúncio oficial. O jornalista Lucas Rossaffa publicou que houve acerto; o Boa Informação diz que as conversas seguem, com otimismo da diretoria.' },
+      { pergunta: 'Quantos gols Perotti fez em 2026?', resposta: 'Segundo o Boa Informação, 17 gols em 42 jogos pelo Sport, 15 deles na Série B, em que dividiu a artilharia com Chrystian Barletta. O MeuSport contabiliza 18 gols em 50 partidas.' },
+    ],
+    enquete: { pergunta: 'Perotti no Tigre: vem ou não vem?', opcoes: ['Vem', 'Não vem', 'Quero ver o anúncio primeiro'] },
+    conteudo: AMPLIADA_PEROTTI.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/perotti-acerta-furia-novorizontino-atacante-sport.webp',
+    capa_mobile: '/img/materias/perotti-acerta-furia-novorizontino-atacante-sport-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-16T06:51:00-03:00',
+    fonte_nome: 'MeuSport (Lucas Rossaffa), Boa Informação e Diário do Iguaçu',
+    fonte_url: 'https://boainformacao.com.br/2026/12/novorizontino-oficializa-leo-naldi-e-busca-perotti/',
+  },
+  {
+    id: 'estatica-leo-naldi-compra-analise',
+    titulo: 'Por que a compra de Léo Naldi até 2029 diz muito sobre o novo momento do FURIA Novorizontino',
+    slug: 'leo-naldi-compra-ate-2029-novo-momento-furia-novorizontino-analise',
+    categoria: 'Mercado',
+    resumo_ia: 'O volante de 25 anos, peça do título da Série B e autor do gol que eliminou o Santos no Paulistão, deixa de ser emprestado e vira patrimônio do clube. A trajetória, os números e o que a compra revela sobre o Tigre.',
+    titulo_seo: 'Léo Naldi até 2029: o que a compra revela sobre o Tigre',
+    descricao_seo: 'O FURIA Novorizontino comprou Léo Naldi do Vitória e renovou até 2029. Veja a trajetória do volante, os números do título e o que o negócio diz sobre o clube.',
+    palavras_chave: ['Léo Naldi Novorizontino', 'Léo Naldi 2029', 'Léo Naldi Vitória', 'volante Novorizontino', 'renovação Novorizontino 2027'],
+    faq: [
+      { pergunta: 'Até quando vai o contrato de Léo Naldi?', resposta: 'Até 2029. O FURIA Novorizontino comprou o volante do Vitória, que confirmou a venda. Os valores não foram divulgados.' },
+      { pergunta: 'Quais os números de Léo Naldi em 2026?', resposta: 'Segundo o Boa Informação, foram 42 jogos na campanha do título da Série B, com 2 gols e 2 assistências.' },
+    ],
+    enquete: { pergunta: 'Léo Naldi vai ser titular na Série A?', opcoes: ['Sim, absoluto', 'Vai disputar posição', 'Vai ser reserva'] },
+    conteudo: AMPLIADA_LEO_NALDI.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/leo-naldi-compra-definitiva-renova-ate-2029-novorizontino.webp',
+    capa_mobile: '/img/materias/leo-naldi-compra-definitiva-renova-ate-2029-novorizontino-mobile.webp',
+    credito_capa: 'Foto: Reprodução/Instagram @furianovorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-16T06:48:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (Instagram oficial), Gazeta Esportiva, Boa Informação, Lance! e Placar',
+    fonte_url: 'https://www.instagram.com/furianovorizontino/',
+  },
+  {
+    id: 'estatica-carlos-eduardo-analise',
+    titulo: 'Carlos Eduardo no Tigre: o que o atacante ex-Mirassol acrescenta e o que ainda precisa provar',
+    slug: 'carlos-eduardo-furia-novorizontino-o-que-acrescenta-o-que-precisa-provar',
+    categoria: 'Mercado',
+    resumo_ia: 'Aos 30 anos, campeão da Sul-Americana pelo Athletico e com duas temporadas de Série A pelo vizinho Mirassol, ele chega livre, com pré-contrato, para a estreia do Tigre na elite. A ficha, a carreira e a análise do reforço.',
+    titulo_seo: 'Carlos Eduardo no Novorizontino: o que ele acrescenta',
+    descricao_seo: 'O atacante Carlos Eduardo, ex-Mirassol, Palmeiras e Athletico, chega livre ao FURIA Novorizontino para 2027. Veja a ficha, a carreira e o que ele ainda precisa provar.',
+    palavras_chave: ['Carlos Eduardo Novorizontino', 'Carlos Eduardo Mirassol', 'atacante Novorizontino 2027', 'reforços Novorizontino 2027', 'FURIA Novorizontino contratações'],
+    faq: [
+      { pergunta: 'De onde vem Carlos Eduardo?', resposta: 'Do Mirassol, onde estava desde junho de 2025 e fez 62 partidas, com 4 gols e 7 assistências. Ele chega livre, com pré-contrato, para 2027.' },
+      { pergunta: 'Quais títulos Carlos Eduardo tem?', resposta: 'O Campeonato Paranaense de 2020 e a Copa Sul-Americana de 2021, pelo Athletico-PR.' },
+    ],
+    enquete: { pergunta: 'Carlos Eduardo chega como titular?', opcoes: ['Sim', 'Vai disputar posição', 'Chega como opção'] },
+    conteudo: AMPLIADA_CARLOS_EDUARDO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/carlos-eduardo-oficial-furia-novorizontino-atacante.webp',
+    capa_mobile: '/img/materias/carlos-eduardo-oficial-furia-novorizontino-atacante-mobile.webp',
+    credito_capa: 'Foto: Reprodução/Instagram @furianovorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-16T06:45:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (Instagram oficial), Gazeta Esportiva, ogol e Placar',
+    fonte_url: 'https://www.instagram.com/furianovorizontino/',
+  },
   {
     id: 'estatica-reapresentacao-tres-oficiais',
     titulo: 'FURIA Novorizontino se reapresenta nesta quarta com quatro novidades oficiais: Carlos Eduardo, Jefferson Maciel, Marcelo Hermes e Léo Naldi',
