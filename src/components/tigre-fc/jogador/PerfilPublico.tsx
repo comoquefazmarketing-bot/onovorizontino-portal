@@ -1,7 +1,7 @@
 'use client';
 // Perfil público do torcedor, com cara de card de game: patente, ranking, números, conquistas e as interações
 // que puxam a volta (seguir, mandar moral, desafiar para duelo). Cada interação vira aviso para o outro torcedor.
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import EmblemaPatente from './EmblemaPatente';
@@ -9,6 +9,8 @@ import BotaoGoogle from './BotaoGoogle';
 import BotaoDenunciar from './BotaoDenunciar';
 import { CapturarConvite } from './Convite';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
+import { registrarEvento } from '@/lib/analytics';
+import { comOrigem } from '@/lib/origem';
 import { CONQUISTAS } from '@/lib/tigre-fc/pontuacao';
 import type { perfilPublico, circulo, TipoMoral } from '@/lib/tigre-fc/perfis';
 
@@ -81,16 +83,55 @@ export default function PerfilPublico({ id }: { id: string }) {
     finally { setOcupado(null); }
   };
 
-  const compartilhar = async () => {
-    if (!d) return;
+  // Texto do convite com o link do perfil (a prévia do link mostra a carta do torcedor) e a origem marcada
+  const textoPerfil = (fonte: 'whatsapp' | 'compartilhar' | 'story') => {
+    if (!d) return '';
     const meu = d.eu.souEu;
-    const url = `${window.location.origin}/tigre-fc/jogador/${id}${meu ? `?convite=${id}` : ''}`;
-    const texto = meu
+    const url = comOrigem(`${window.location.origin}/tigre-fc/jogador/${id}${meu ? `?convite=${id}` : ''}`, fonte, 'perfil');
+    return meu
       ? `Olha meu perfil no Tigre FC 🐯 ${d.perfil.rotulo}, ${fmt(d.perfil.xp)} XP. Duvido me passar! ${url}`
       : `Olha o perfil de ${d.perfil.nome} no Tigre FC 🐯 ${url}`;
+  };
+  const compartilhar = async () => {
+    if (!d) return;
+    registrarEvento('share', { method: 'menu', content_type: 'perfil', item_id: id });
     const nav = navigator as Navigator & { share?: (x: unknown) => Promise<void> };
-    if (nav.share) { try { await nav.share({ title: 'Tigre FC', text: texto }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; } }
-    window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    if (nav.share) { try { await nav.share({ title: 'Tigre FC', text: textoPerfil('compartilhar') }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; } }
+    window.open(`https://wa.me/?text=${encodeURIComponent(textoPerfil('whatsapp'))}`, '_blank', 'noopener');
+  };
+
+  // Carta do torcedor para o Story: gerada ao abrir o próprio perfil, porque o iPhone só abre o compartilhamento
+  // com arquivo se ele for chamado direto no toque. A prévia do link (WhatsApp) também já fica pronta.
+  const carta = useRef<{ chave: string; arquivo: File } | null>(null);
+  const [gerandoCarta, setGerandoCarta] = useState(false);
+  const chaveCarta = d?.eu.souEu ? `${d.perfil.xp}` : '';
+  const carregarCarta = (k: string) => fetch(`/tigre-fc/jogador/${id}/card?v=${k}`)
+    .then((r) => { if (!r.ok) throw new Error('carta'); return r.blob(); })
+    .then((b) => { const arquivo = new File([b], 'carta-tigre-fc.png', { type: 'image/png' }); carta.current = { chave: k, arquivo }; return arquivo; });
+  useEffect(() => {
+    if (!chaveCarta) return;
+    carregarCarta(chaveCarta).catch(() => undefined);
+    fetch(`/tigre-fc/jogador/${id}/card?formato=og`).catch(() => undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chaveCarta, id]);
+  const postarStory = async () => {
+    setMsg(null);
+    registrarEvento('share', { method: 'story', content_type: 'perfil', item_id: id });
+    const pronta = carta.current?.chave === chaveCarta ? carta.current.arquivo : null;
+    if (!pronta) setGerandoCarta(true);
+    try {
+      const arquivo = pronta ?? await carregarCarta(chaveCarta);
+      const nav = navigator as Navigator & { canShare?: (x: unknown) => boolean };
+      if (nav.canShare?.({ files: [arquivo] })) {
+        try { await nav.share({ files: [arquivo], text: textoPerfil('story') }); setMsg('Pronto! No Instagram, escolha Story e cole o link do perfil no adesivo de link.'); return; }
+        catch (e) { if ((e as Error).name === 'AbortError') return; }
+      }
+      const url = URL.createObjectURL(arquivo);
+      const a = document.createElement('a'); a.href = url; a.download = arquivo.name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      setMsg('Carta baixada. Poste no Story e cole o link do perfil no adesivo de link.');
+    } catch { setMsg('Não deu para gerar a carta agora. Tente de novo.'); }
+    finally { setGerandoCarta(false); }
   };
 
   if (erro) {
@@ -152,8 +193,14 @@ export default function PerfilPublico({ id }: { id: string }) {
         <div className="-mt-4 relative flex gap-2">
           {eu.souEu ? (
             <>
-              <Link href="/tigre-fc/perfil" className="flex-1 border border-white/15 bg-black py-3 text-center text-[11px] font-black uppercase tracking-widest" style={{ clipPath: corte(8) }}>Meu painel</Link>
-              <button type="button" onClick={compartilhar} className="flex-1 bg-yellow-500 py-3 text-[11px] font-black uppercase tracking-widest text-black" style={{ clipPath: corte(8) }}>Compartilhar perfil</button>
+              <Link href="/tigre-fc/perfil" className="border border-white/15 bg-black px-3 py-3 text-center text-[11px] font-black uppercase tracking-widest" style={{ clipPath: corte(8) }}>Painel</Link>
+              <a href={`https://wa.me/?text=${encodeURIComponent(textoPerfil('whatsapp'))}`} target="_blank" rel="noopener noreferrer"
+                onClick={() => registrarEvento('share', { method: 'whatsapp', content_type: 'perfil', item_id: id })}
+                className="flex flex-1 items-center justify-center bg-[#25D366] py-3 text-[11px] font-black uppercase tracking-widest text-black" style={{ clipPath: corte(8) }}>WhatsApp</a>
+              <button type="button" disabled={gerandoCarta} onClick={postarStory} className="flex-1 bg-yellow-500 py-3 text-[11px] font-black uppercase tracking-widest text-black disabled:opacity-60" style={{ clipPath: corte(8) }}>
+                {gerandoCarta ? 'Gerando…' : 'Carta no Story'}
+              </button>
+              <button type="button" onClick={compartilhar} aria-label="Mais opções para compartilhar" className="border border-white/15 bg-black px-4 text-lg" style={{ clipPath: corte(8) }}>↗</button>
             </>
           ) : eu.logado ? (
             <>

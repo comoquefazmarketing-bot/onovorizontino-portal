@@ -33,7 +33,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ codi
   const s = lerSessao(req);
   if (!s) {
     // Repassa a origem marcada no link (utm_*) para a página de login, onde a visita é contada
-    const utm = [...req.nextUrl.searchParams].filter(([k]) => /^utm_[a-z]+$/.test(k)).map(([k, v]) => `&${k}=${encodeURIComponent(v.slice(0, 40))}`).join('');
+    const utm = Array.from(req.nextUrl.searchParams.entries()).filter(([k]) => /^utm_[a-z]+$/.test(k)).map(([k, v]) => `&${k}=${encodeURIComponent(v.slice(0, 40))}`).join('');
     const login = `${base}/tigre-fc/entrar?volta=${encodeURIComponent(`/tigre-fc/ligas/entrar/${cod}`)}${utm}`;
     const res = PREVIA.test(req.headers.get('user-agent') ?? '') ? await paginaDaPrevia(cod, login) : NextResponse.redirect(login);
     // Quem criou a liga ganha o XP de convite se a pessoa for nova no jogo
