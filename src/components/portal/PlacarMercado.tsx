@@ -98,12 +98,14 @@ export default function PlacarMercado({ variante = 'home' }: { variante?: 'home'
           <div className="rounded-2xl border border-emerald-400/20 bg-panel p-4">
             <h3 className="px-2 text-[11px] font-black uppercase tracking-[0.25em] text-emerald-300">Chegadas</h3>
             {chegadas.length ? (
+              <>
               <ul className="mt-1 divide-y divide-white/5">{chegadas.slice(0, limite).map((m) => <Linha key={m.nome} m={m} />)}</ul>
               {chegadas.length > limite && (
                 <Link href="/mercado" className="mt-2 block px-2 py-2 text-xs font-black uppercase tracking-widest text-yellow-500 hover:text-white">
                   + {chegadas.length - limite} chegadas · ver todas →
                 </Link>
               )}
+              </>
             ) : (
               <div className="px-2 py-5">
                 <p className="text-sm leading-relaxed text-zinc-400">Nenhum reforço anunciado ainda.</p>
