@@ -8,6 +8,7 @@ import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 import ArteStory from './ArteStory';
 import { capturarPng } from '@/lib/tigre-fc/captura';
+import { compartilharArte, ehAndroid, prepararArte, type ArteCompartilhavel } from '@/lib/tigre-fc/compartilhar-arte';
 
 type Estado = 'certo' | 'perto' | 'errado';
 type Comparacao = {
@@ -53,6 +54,9 @@ export default function QuemEoTigre() {
   const [aviso, setAviso] = useState<string | null>(null);
   const [gerando, setGerando] = useState(false);
   const arteRef = useRef<HTMLDivElement>(null);
+  // Arte do story gerada assim que o resultado aparece, para o toque abrir o menu de compartilhar na hora
+  const arteProntaRef = useRef<{ chave: string; arte: ArteCompartilhavel } | null>(null);
+  const gerandoArteRef = useRef<Promise<ArteCompartilhavel | null> | null>(null);
 
   const chave = (n: number) => `tfc27:quem-e:${n}`;
 
@@ -127,25 +131,47 @@ export default function QuemEoTigre() {
     } catch (e) { if ((e as Error)?.name !== 'AbortError') setAviso('Não consegui compartilhar. Tente o botão do WhatsApp.'); }
   }
 
+  const chaveArte = jogo?.fim ? `${jogo.numero}-${jogo.chutes.length}-${jogo.fim}-${stats.sequencia}` : null;
+
+  const gerarArte = useCallback(async (chaveAtual: string, numero: number): Promise<ArteCompartilhavel | null> => {
+    if (arteProntaRef.current?.chave === chaveAtual) return arteProntaRef.current.arte;
+    if (!arteRef.current) return null;
+    const png = await capturarPng(arteRef.current, { width: 1080, height: 1920, backgroundColor: '#000' });
+    const arte = await prepararArte(png, `quem-e-o-tigre-${numero}`, '#000');
+    arteProntaRef.current = { chave: chaveAtual, arte };
+    return arte;
+  }, []);
+
+  // Pré-gera a arte quando o jogo termina (e de novo se a sequência mudar)
+  useEffect(() => {
+    if (!chaveArte || !jogo) return;
+    let vivo = true;
+    const t = setTimeout(() => {
+      if (!vivo) return;
+      const p = gerarArte(chaveArte, jogo.numero).catch(() => null);
+      gerandoArteRef.current = p;
+    }, 400);
+    return () => { vivo = false; clearTimeout(t); };
+  }, [chaveArte, jogo, gerarArte]);
+
   async function compartilharStory() {
-    if (!arteRef.current || !jogo) return;
-    setGerando(true); setAviso(null);
-    try {
-      const url = await capturarPng(arteRef.current, { width: 1080, height: 1920, backgroundColor: '#000' });
-      const nome = `quem-e-o-tigre-${jogo.numero}.png`;
-      const blob = await (await fetch(url)).blob();
-      const file = new File([blob], nome, { type: 'image/png' });
-      const nav = navigator as Navigator & { canShare?: (d: unknown) => boolean };
-      if (nav.canShare?.({ files: [file] })) {
-        await nav.share({ files: [file], title: `Quem é o Tigre? #${jogo.numero}`, text: 'Jogue em onovorizontino.com.br/tigre-fc/quem-e' });
-      } else {
-        const a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
-        setAviso('Story salvo! Poste no Instagram e marque @o_novorizontino.');
-      }
-    } catch (e) {
-      if ((e as Error)?.name !== 'AbortError') setAviso('Não consegui gerar a imagem agora. Tente de novo.');
+    if (!jogo || !chaveArte) return;
+    setAviso(null);
+    const texto = 'Jogue em onovorizontino.com.br/tigre-fc/quem-e';
+    let arte = arteProntaRef.current?.chave === chaveArte ? arteProntaRef.current.arte : null;
+    if (!arte) {
+      // Ainda gerando (ou falhou): espera e tenta assim mesmo
+      setGerando(true);
+      try {
+        arte = (await gerandoArteRef.current) ?? null;
+        if (!arte || arteProntaRef.current?.chave !== chaveArte) arte = await gerarArte(chaveArte, jogo.numero);
+      } catch { arte = null; }
+      setGerando(false);
+      if (!arte) { setAviso('Não consegui gerar a imagem agora. Tente de novo.'); return; }
     }
-    setGerando(false);
+    const r = await compartilharArte(arte, { titulo: `Quem é o Tigre? #${jogo.numero}`, texto });
+    if (r === 'baixado') setAviso('Story salvo na galeria! Poste no Instagram e marque @o_novorizontino.');
+    else if (r === 'enviado' && ehAndroid()) setAviso('Link do jogo copiado: é só colar na legenda.');
   }
 
   if (!info || !jogo) {
