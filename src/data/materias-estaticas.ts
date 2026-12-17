@@ -2450,7 +2450,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes.webp',
     capa_mobile: '/img/materias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes-mobile.webp',
     credito_capa: 'Foto: Higor Basso/Novorizontino · Arte: Portal O Novorizontino',
-    criado_em: '2026-12-17T12:30:00-03:00',
+    criado_em: '2026-12-17T12:45:00-03:00',
     fonte_nome: 'Entrevista exclusiva ao Portal O Novorizontino; Folha de Pernambuco, CNN, O Liberal, Placar, Mix Vale, Gazeta Esportiva, TMC e Meu Timão',
     fonte_url: 'https://www.onovorizontino.com.br/mercado',
   },
