@@ -2335,7 +2335,125 @@ const EXCLUSIVO_JOGADOR_DE_NOME = `<p>O FURIA Novorizontino segue montando o ele
 <p class="m-credito">Capa: montagem ilustrativa; os jogadores não foram anunciados pelo clube · Camisa: Divulgação/FURIA Novorizontino · Fotos: reprodução · Arte: Portal O Novorizontino</p>`;
 
 
+const EXCLUSIVO_EDGARD_MONTEMOR = `<p class="m-credito">Entrevista exclusiva ao Portal O Novorizontino · Arte: Portal O Novorizontino · Foto do Jorjão: Divulgação/FURIA Novorizontino</p>
+
+<p>Na noite da reapresentação do elenco, enquanto o FURIA Novorizontino dava o primeiro passo rumo à primeira Série A da sua história, o homem que monta o time parou a correria para responder, uma a uma, às perguntas do <strong>Portal O Novorizontino</strong>. Em cinco áudios enviados com exclusividade ao portal na quarta-feira (16), o executivo de futebol <strong>Edgard Montemor</strong> falou de orçamento, da parceria com a FURIA, do perfil dos reforços, da reposição de Robson e deixou um recado direto para Novo Horizonte.</p>
+<p>A frase que mais vai mexer com o torcedor veio na resposta sobre o ataque: <strong>"A gente deve trazer dois centroavantes pra suprir a saída do Robson"</strong>. Não é especulação de bastidor nem informação de terceiros. É a palavra de quem conduz o mercado do Tigre, gravada na voz dele e publicada apenas aqui.</p>
+
+<div class="m-stats">
+  <div><b>5</b><span>respostas exclusivas</span></div>
+  <div><b>2</b><span>centroavantes na mira, segundo Montemor</span></div>
+  <div><b>10/01</b><span>estreia, contra o Corinthians</span></div>
+</div>
+
+<h2>Quem é Edgard Montemor</h2>
+<p>Edgard Montemor é o executivo de futebol do FURIA Novorizontino e segue no cargo para 2027, assim como o técnico Enderson Moreira. É ele quem cuida da montagem do elenco, da busca por atletas e das conversas com empresários e clubes. Natural de Mirassol, no interior paulista, tem uma longa estrada no futebol brasileiro: ajudou a fundar o São Bernardo, onde passou 15 anos e chegou a ser presidente, e trabalhou em clubes como Vitória, Ferroviária, Santo André, Botafogo-PB, Portuguesa e Náutico, segundo a Folha de Pernambuco. No Vitória, ajudou a montar o elenco que subiu para a Série B em 2022.</p>
+<p>Nas últimas semanas, Montemor já tinha dado pistas do que pensa. Ao programa CNN Esportes S/A, em 6 de dezembro, disse que manter Enderson foi "um ganho enorme" e que "o problema principal é financeiro" quando se fala dos clubes que sobem e caem logo em seguida, como o portal mostrou em <a href="/noticias/edgard-montemor-enderson-efeito-ioio-novorizontino">"O problema principal é financeiro"</a>. Agora, ao O Novorizontino, ele foi mais fundo no que interessa ao torcedor: quem vem, para onde e com qual perfil.</p>
+
+<h2>1. O desafio de montar um time de Série A sem orçamento de Série A</h2>
+<p>A primeira pergunta foi sobre o maior desafio de gestão para manter o clube competitivo na elite sem abrir mão da responsabilidade financeira que sempre marcou o Novorizontino. Montemor respondeu sem rodeios.</p>
+<blockquote class="m-citacao">"O principal desafio em montagem é a gente montar uma equipe competitiva com um orçamento muito inferior à maioria dos times que jogam a Série A, principalmente os clubes gigantes, os clubes grandes." Edgard Montemor, ao Portal O Novorizontino</blockquote>
+<p>Segundo o executivo, a saída é garimpar. "É tentar achar atleta num perfil bacana, perfil técnico, físico, principalmente de vontade", disse. O objetivo, nas palavras dele, é "poder trazer pro Enderson, pra comissão aqui, o que a gente precisa e entende o que é melhor ali em relação a uma equipe na Série A".</p>
+<p>A resposta conversa com o que ele já tinha dito na CNN. Para Montemor, o dinheiro é o centro da questão: o Tigre não vai entrar em leilão com os gigantes e não pretende comprometer as contas para fazer barulho no mercado. O caminho é outro: acertar no perfil, com a comissão técnica participando da escolha.</p>
+<p><em>Análise do Portal O Novorizontino:</em> repare na ordem das palavras. Técnico e físico aparecem, mas o executivo destaca "principalmente de vontade". É a mesma receita que levou o Tigre ao título da Série B: um time intenso, que corre e compete. Na Série A, onde o Novorizontino deve ter menos a bola do que teve em 2026, essa característica tende a pesar ainda mais.</p>
+
+<h2>2. O que a FURIA muda dentro do departamento de futebol</h2>
+<p>A segunda pergunta foi sobre a parceria com a FURIA, anunciada em 30 de novembro, e o que ela já traz de novidade prática para a rotina do futebol. Montemor começou pela vitrine.</p>
+<blockquote class="m-citacao">"A FURIA, ela traz muita visibilidade, né? É algo que eles são fera, são top. Trazem um olhar muito maior pro Novorizontino." Edgard Montemor</blockquote>
+<p>Mas o executivo foi além do marketing. Ele citou a troca de experiência e de tecnologia entre o futebol e os outros esportes em que a FURIA atua: "Sempre vai haver troca de conversa, tecnologia usada ali por eles nos esportes deles, que muitas coisas ali podem nos ajudar e vice-versa".</p>
+<p>E revelou um ponto que interessa diretamente ao mercado: a FURIA também vai participar da montagem do elenco. "Em relação ao departamento de futebol, claro, são mais pessoas ali dentro da FURIA que podem contribuir pra montagem de um elenco, pra falar de um atleta, pra ajudar numa abordagem", afirmou. Para ele, é "uma parceria que vai agregar muito em vários setores".</p>
+<p><em>Análise do Portal O Novorizontino:</em> a frase "ajudar numa abordagem" é a mais reveladora. A FURIA, que pertence à holding TMG, tem alcance nacional, presença enorme nas redes e uma marca conhecida entre os jovens. Na hora de convencer um jogador a trocar um centro maior por Novo Horizonte, ter esse peso do lado pode fazer diferença. A fala combina com o que uma fonte da diretoria disse ao portal na quarta-feira (16): o <a href="/noticias/exclusivo-furia-novorizontino-jogador-de-nome-parceria-deyverson-vinicius-moises-hereda">"jogador de nome" só vai vir se encaixar na parceria</a>. Em 1º de dezembro, ao jornal O Liberal, Montemor já tinha mostrado abertura ao novo, ao dizer que não descarta nem jogadores da Kings League: "Nada é impossível".</p>
+
+<h2>3. O perfil dos reforços: fome de Série A e todas as posições</h2>
+<p>Na terceira pergunta, o portal quis saber que tipo de jogador e quais posições são prioridade nesta janela. A resposta desenha com clareza o retrato do reforço que o torcedor deve esperar.</p>
+<blockquote class="m-citacao">"O perfil dos reforços é aquele atleta que quer vencer com a camisa do Novorizontino, que tem qualidade técnica pra jogar uma Série A, mas que muitas vezes ainda não teve uma oportunidade, ou, se teve, voltou a jogar ali uma outra competição e agora está pronto pra novamente jogar uma Série A." Edgard Montemor</blockquote>
+<p>Sobre as posições, o recado também foi direto: o clube busca jogadores em todas as posições, <strong>menos goleiro, num primeiro momento</strong>. E todos com o mesmo DNA do time campeão: "atletas com um perfil competitivo, agressivo, da mesma forma que foi esse ano".</p>
+<p>Os anúncios feitos até aqui seguem essa linha. O clube já oficializou os zagueiros Jefferson Maciel, ex-Avaí, e Lucas Ribeiro, ex-Goiás, o lateral-esquerdo Marcelo Hermes, ex-Criciúma, e os atacantes Carlos Eduardo, ex-Mirassol, e Perotti, ex-Sport, que assinou pré-contrato para 2027 e 2028, segundo publicação do clube. São jogadores que buscam espaço ou retomada na elite, o perfil exato que Montemor descreveu.</p>
+<p><em>Análise do Portal O Novorizontino:</em> o "menos goleiro" é uma informação valiosa. Indica que a diretoria está satisfeita com o setor, que tem Jordi e César no grupo para 2027. Todo o resto do campo está aberto. Para quem acompanha o <a href="/mercado">Placar do Mercado</a>, isso significa que ainda vem muita gente: o planejamento de pelo menos dez reforços, revelado pelo assessor executivo Márcio Flores em <a href="/noticias/exclusivo-marcio-flores-novorizontino-dez-reforcos-2027">entrevista ao portal</a>, está só na metade.</p>
+
+<h2>4. Dois centroavantes para o lugar de Robson</h2>
+<p>A quarta pergunta tocou na ferida da torcida: com a saída de peças importantes do ataque, como Robson, o clube vai atrás de um camisa 9 de referência ou vai dar mais espaço aos jovens? A resposta trouxe a informação mais forte da entrevista.</p>
+<blockquote class="m-citacao">"A gente deve trazer dois centroavantes pra suprir a saída do Robson. Jogadores aí que possam vir e honrar e vestir a camisa da forma como o Robson fez, com a qualidade que ele fez." Edgard Montemor</blockquote>
+<p>O tamanho do buraco explica o plano. Robson foi o artilheiro do Tigre em 2026, com 25 gols em 49 jogos, além de ter sido o goleador do Paulistão, com 7 gols, e o vice-artilheiro da Série B, com 17, segundo o site Mix Vale. Ele recusou a proposta de renovação, segundo a revista Placar, com informação do jornalista Lucas Rossafa, e fica livre com o fim do contrato, em 31 de dezembro. Até esta entrevista, a saída tinha sido noticiada pela imprensa, sem comunicado do clube. Ao portal, Montemor tratou a saída como fato e fez questão de elogiar o atacante.</p>
+<p>O executivo, porém, não esqueceu da casa. "Mas sempre olhando pra nossa base também, temos bons atletas. Então, fazer uma mescla, não só no camisa 9, mas no elenco todo", completou.</p>
+<p><strong>E quem são os dois?</strong> Montemor não citou nomes. A entrevista foi gravada na noite de quarta-feira (16), horas depois de o clube anunciar Perotti, centroavante de 29 anos que fez 18 gols em 2026, 15 deles na Série B, segundo a Gazeta Esportiva. Se Perotti é um dos dois, ainda falta um. E o mercado já se mexe: nesta quinta-feira (17), a TMC e o Meu Timão noticiaram que o Novorizontino disputa com o Internacional o atacante Gui Negão, de 19 anos, do Corinthians. Segundo a TMC, o Tigre ofereceu um empréstimo de um ano com pagamento de R$ 1 milhão e vê a negociação como avançada. O clube não se manifestou sobre o assunto, e Montemor não falou do jogador na entrevista.</p>
+<p><em>Análise do Portal O Novorizontino:</em> "dois centroavantes" muda a leitura do mercado. Não se trata de achar um substituto único para Robson, mas de dividir a responsabilidade entre dois jogadores de área, o que dá à comissão técnica opção de rodízio num calendário que vai ter Paulistão e Série A colados. Ao mesmo tempo, a menção à base é um sinal para os garotos do clube: a porta não está fechada. O risco está no outro lado da balança. Robson era decisivo, e nenhum reforço chega com a garantia de repetir 25 gols num nível de competição mais alto.</p>
+
+<h2>5. O recado para quem vai lotar o Jorjão</h2>
+<p>Na última pergunta, o portal pediu uma mensagem ao torcedor que vai viver o momento inédito em 2027, num calendário que já começa pesado. Montemor não escondeu a dificuldade.</p>
+<p>"O Campeonato Paulista vai ser difícil, como sempre foi. Depois já tem o Campeonato Brasileiro da Série A, mais difícil ainda", disse. E fez um chamado direto à arquibancada.</p>
+<blockquote class="m-citacao">"O que eu deixo pro torcedor é que sempre possa lotar o Jorjão. Com eles a gente é mais forte." Edgard Montemor</blockquote>
+<p>Para o executivo, o estádio Jorge Ismael de Biasi pode ser uma arma. "É difícil jogar em Novo Horizonte, principalmente se a torcida estiver presente, estiver apoiando, trazendo aquela energia, aquela torcida", afirmou. E terminou com uma promessa: "O torcedor de Novo Horizonte pode esperar uma equipe que vai vestir a camisa e vai suar e doar sangue pra cada ponto que a gente precisa conquistar dentro e fora de Novo Horizonte".</p>
+<p><em>Análise do Portal O Novorizontino:</em> nos clubes que sobem com orçamento menor, a força em casa costuma decidir quem fica na elite. O apelo de Montemor não é protocolar. Ele sabe que, para competir com quem gasta muito mais, o Jorjão cheio é um reforço que não custa nada ao caixa do clube.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/jorjao-drone-foto.webp" alt="Vista aérea do estádio Jorge Ismael de Biasi, com o gramado e as arquibancadas em preto e amarelo" loading="lazy">
+  <figcaption>O Jorjão, que Montemor quer ver lotado em 2027 · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>O que a entrevista revela sobre o plano do Tigre</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que Montemor confirmou</h3>
+    <ul>
+      <li>O orçamento é muito inferior ao da maioria da Série A.</li>
+      <li>A FURIA vai ajudar a avaliar e abordar jogadores.</li>
+      <li>Reforços em todas as posições, menos goleiro, num primeiro momento.</li>
+      <li>Dois centroavantes para suprir a saída de Robson.</li>
+      <li>A base vai ter espaço, numa mescla com quem chega.</li>
+    </ul>
+  </div>
+  <div class="m-painel">
+    <h3>O que ainda está em aberto</h3>
+    <ul>
+      <li>Quem é o segundo centroavante.</li>
+      <li>Quantos reforços ainda faltam até a estreia.</li>
+      <li>Se o "jogador de nome" vai mesmo chegar.</li>
+      <li>Quais jovens da base ganham chance no Paulistão.</li>
+    </ul>
+  </div>
+</div>
+<p>Juntas, as cinco respostas mostram uma diretoria que sabe o tamanho do desafio e não promete o que não pode cumprir. Não há anúncio de contratação milionária nem conversa de time para brigar por título. Há um plano: garimpar jogadores com fome de Série A, usar a FURIA como vitrine e como argumento, manter o perfil competitivo do time campeão e contar com a força do Jorjão.</p>
+<p>Há quem veja nisso pouca ambição. Para parte da torcida, o acesso inédito pedia um investimento mais agressivo, com nomes conhecidos já no Paulistão. O outro lado do argumento está na própria fala do executivo na CNN: muitos clubes que sobem e gastam além da conta voltam para a Série B, e o problema, para ele, é financeiro. O Novorizontino escolheu crescer sem dar o passo maior que a perna. Se a escolha vai dar certo, o campo começa a responder em 10 de janeiro.</p>
+
+<h2>O que vem agora</h2>
+<p>O elenco está em pré-temporada desde quarta-feira (16), no Centro de Treinamentos Gino de Biasi, em Novo Horizonte. A estreia em 2027 vai ser no dia 10 de janeiro, contra o Corinthians, na Neo Química Arena, pelo Paulistão. Três dias depois, em 13 de janeiro, o Tigre recebe o Capivariano no Jorjão, no primeiro jogo em casa do ano. Até lá, a promessa de Montemor é de mais chegadas, entre elas os dois centroavantes.</p>
+<p>O Portal O Novorizontino vai acompanhar cada anúncio. Confira as chegadas, saídas e negociações no <a href="/mercado">Placar do Mercado 2027</a>, veja o <a href="/elenco">Elenco 2027</a> e monte o seu time no <a href="/tigre-fc">Tigre FC</a>.</p>
+
+<div class="m-chips">
+  <span class="m-urgente">Exclusivo</span><span>Edgard Montemor</span><span>Série A 2027</span><span>Robson</span><span>FURIA</span><span>Reforços</span>
+</div>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta entrevista</h3>
+  <p>Edgard Montemor respondeu às perguntas do Portal O Novorizontino por áudio, na noite de 16 de dezembro de 2026. As citações foram transcritas dos áudios, com pequenos cortes de hesitações da fala, sem alterar o sentido. Informações de outros veículos estão atribuídas às fontes no texto.</p>
+</div>`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-exclusivo-edgard-montemor-entrevista',
+    titulo: 'Exclusivo: Edgard Montemor revela o plano do Tigre para a Série A e avisa: “A gente deve trazer dois centroavantes”',
+    slug: 'exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes',
+    categoria: 'Mercado',
+    resumo_ia: 'Em entrevista exclusiva ao O Novorizontino, o executivo de futebol fala do orçamento muito inferior ao da Série A, do papel da FURIA no mercado, dos reforços em todas as posições menos goleiro e dos dois centroavantes para o lugar de Robson.',
+    titulo_seo: 'Edgard Montemor: Novorizontino vai trazer dois centroavantes',
+    descricao_seo: 'Exclusivo: Edgard Montemor, executivo do FURIA Novorizontino, diz que o clube deve trazer dois centroavantes para o lugar de Robson e reforços em todas as posições.',
+    palavras_chave: ['Edgard Montemor', 'Edgard Montemor entrevista', 'reforços Novorizontino 2027', 'centroavante Novorizontino', 'Robson Novorizontino', 'FURIA Novorizontino Série A', 'mercado Novorizontino'],
+    faq: [
+      { pergunta: 'Quantos centroavantes o Novorizontino vai contratar?', resposta: 'Ao Portal O Novorizontino, o executivo de futebol Edgard Montemor disse: “A gente deve trazer dois centroavantes pra suprir a saída do Robson”. Ele não citou nomes.' },
+      { pergunta: 'Em quais posições o Novorizontino busca reforços?', resposta: 'Segundo Edgard Montemor, em todas as posições, menos goleiro, num primeiro momento, sempre com atletas de perfil competitivo e agressivo.' },
+      { pergunta: 'O que a FURIA muda no futebol do Novorizontino?', resposta: 'Para Montemor, a FURIA traz visibilidade, troca de tecnologia e mais pessoas que podem ajudar na montagem do elenco, na avaliação de atletas e na abordagem a jogadores.' },
+    ],
+    enquete: { pergunta: 'O Tigre deve trazer dois centroavantes ou apostar mais na base?', opcoes: ['Dois centroavantes', 'Um centroavante e a base', 'Mais espaço para a base'] },
+    conteudo: EXCLUSIVO_EDGARD_MONTEMOR.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes.webp',
+    capa_mobile: '/img/materias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes-mobile.webp',
+    credito_capa: 'Foto do Jorjão: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-17T12:30:00-03:00',
+    fonte_nome: 'Entrevista exclusiva ao Portal O Novorizontino; Folha de Pernambuco, CNN, O Liberal, Placar, Mix Vale, Gazeta Esportiva, TMC e Meu Timão',
+    fonte_url: 'https://www.onovorizontino.com.br/mercado',
+  },
   {
     id: 'estatica-exclusivo-jogador-de-nome-parceria',
     titulo: 'Exclusivo: FURIA Novorizontino só vai trazer “jogador de nome” se ele se encaixar no projeto da parceria',
