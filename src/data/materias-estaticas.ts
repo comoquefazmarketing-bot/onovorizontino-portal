@@ -2335,7 +2335,7 @@ const EXCLUSIVO_JOGADOR_DE_NOME = `<p>O FURIA Novorizontino segue montando o ele
 <p class="m-credito">Capa: montagem ilustrativa; os jogadores não foram anunciados pelo clube · Camisa: Divulgação/FURIA Novorizontino · Fotos: reprodução · Arte: Portal O Novorizontino</p>`;
 
 
-const EXCLUSIVO_EDGARD_MONTEMOR = `<p class="m-credito">Entrevista exclusiva ao Portal O Novorizontino · Arte: Portal O Novorizontino · Foto do Jorjão: Divulgação/FURIA Novorizontino</p>
+const EXCLUSIVO_EDGARD_MONTEMOR = `<p class="m-credito">Entrevista exclusiva ao Portal O Novorizontino · Foto de capa: Higor Basso/Novorizontino · Arte: Portal O Novorizontino · Foto do Jorjão: Divulgação/FURIA Novorizontino</p>
 
 <p>Na noite da reapresentação do elenco, enquanto o FURIA Novorizontino dava o primeiro passo rumo à primeira Série A da sua história, o homem que monta o time parou a correria para responder, uma a uma, às perguntas do <strong>Portal O Novorizontino</strong>. Em cinco áudios enviados com exclusividade ao portal na quarta-feira (16), o executivo de futebol <strong>Edgard Montemor</strong> falou de orçamento, da parceria com a FURIA, do perfil dos reforços, da reposição de Robson e deixou um recado direto para Novo Horizonte.</p>
 <p>A frase que mais vai mexer com o torcedor veio na resposta sobre o ataque: <strong>"A gente deve trazer dois centroavantes pra suprir a saída do Robson"</strong>. Não é especulação de bastidor nem informação de terceiros. É a palavra de quem conduz o mercado do Tigre, gravada na voz dele e publicada apenas aqui.</p>
@@ -2449,7 +2449,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes.webp',
     capa_mobile: '/img/materias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes-mobile.webp',
-    credito_capa: 'Foto do Jorjão: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Higor Basso/Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-17T12:30:00-03:00',
     fonte_nome: 'Entrevista exclusiva ao Portal O Novorizontino; Folha de Pernambuco, CNN, O Liberal, Placar, Mix Vale, Gazeta Esportiva, TMC e Meu Timão',
     fonte_url: 'https://www.onovorizontino.com.br/mercado',
