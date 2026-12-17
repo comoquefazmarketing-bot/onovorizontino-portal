@@ -69,8 +69,8 @@ export default function Adversarios() {
       ) : (
         <>
           <p className="mb-6 max-w-2xl text-zinc-400">
-            A primeira Série A da história do clube. Remo e Chapecoense já caíram; mais dois rebaixados saem da última rodada
-            de 2026, e a quarta vaga do acesso sai entre Fortaleza e Criciúma.
+            A primeira Série A da história do clube. Os 20 já estão definidos: Fortaleza ficou com a quarta vaga do acesso, e
+            Botafogo, Internacional, Remo e Chapecoense caíram para a Série B.
           </p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
             {SERIE_A_2027.map((c) => (
@@ -83,7 +83,7 @@ export default function Adversarios() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-xs text-zinc-600">Situação em {SERIE_A_ATUALIZADO_EM}. A lista fecha depois da última rodada da Série A 2026.</p>
+          <p className="mt-4 text-xs text-zinc-600">Lista final, fechada em {SERIE_A_ATUALIZADO_EM} com o fim da Série A 2026.</p>
         </>
       )}
     </div>

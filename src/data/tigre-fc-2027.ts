@@ -23,9 +23,9 @@ export interface Atleta2027 {
 }
 
 /** Data da última conferência do elenco (saídas e renovações). */
-export const ATUALIZADO_EM = '14/12/2026';
+export const ATUALIZADO_EM = '17/12/2026';
 /** Data da situação da Série A 2027 em SERIE_A_2027 (lista separada do elenco). */
-export const SERIE_A_ATUALIZADO_EM = '29/11/2026, 21h';
+export const SERIE_A_ATUALIZADO_EM = '03/12/2026';
 
 export const TECNICO_2027 = {
   nome: 'Enderson Moreira',
@@ -46,6 +46,14 @@ const F = '/tigre-fc/atletas';
 // da base do portal (abr/26), confirmar com o clube. Reforços anunciados: Jefferson Maciel (zagueiro, ex-Avaí, 14/12/2026,
 // contrato para 2027 e 2028; número ainda não divulgado; foto da divulgação do clube) e Carlos Eduardo (atacante, ex-Mirassol,
 // 14/12/2026, pré-contrato; duração do vínculo e número não divulgados; foto da divulgação do clube no Instagram, recorte com fundo transparente).
+// Conferido em 17/12/2026 (site oficial do clube, texto da reapresentação de 16/12; X do clube; Itatiaia; Mais Goiás; Placar):
+// reforços Lucas Ribeiro (zagueiro, ex-Goiás, oficial 15/12, contrato não divulgado; homônimo do goleiro, por isso o id
+// lucas-ribeiro-zagueiro), Marcelo Hermes (lateral-esquerdo, ex-Criciúma, já integra o elenco segundo o clube, contrato
+// não divulgado) e Perotti (centroavante, ex-Sport, pré-contrato para 2027 e 2028, X do clube 16/12). Kauan Alemão
+// (zagueiro) volta do empréstimo ao Athletico-PR e integra o elenco, segundo o clube. Ronald Barcellos renovou, segundo o
+// site do clube (duração não divulgada). Robson saiu do elenco: recusou a renovação e não se reapresentou (Placar, com
+// informação de Lucas Rossafa, 15/12; ge citado pela Band); o clube não publicou comunicado. Os reforços sem foto oficial
+// de estúdio ficam com o card sem foto até a divulgação do clube.
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
   ({ id, nome, posicao, numero, status, contratoAte, ...extra, foto: extra.foto === undefined ? `${F}/${id}.webp` : (extra.foto || undefined) });
 
@@ -60,11 +68,14 @@ export const ELENCO_2027: Atleta2027[] = [
   a('madson', 'Madson', 'LAT', undefined, 'renovado', '2027-12', { detalhe: 'Lateral-direito' }),
   a('sander', 'Sander', 'LAT', 5, 'renovado', '2027-12', { detalhe: 'Lateral-esquerdo' }),
   a('arthur-barbosa', 'Arthur Barbosa', 'LAT', undefined, 'definir', '2026-12', { detalhe: 'Lateral-direito' }),
+  a('marcelo-hermes', 'Marcelo Hermes', 'LAT', undefined, 'reforco', '', { detalhe: 'Lateral-esquerdo · ex-Criciúma', foto: '' }),
   // Zagueiros
   a('jefferson-maciel', 'Jefferson Maciel', 'ZAG', undefined, 'reforco', '2028-12', { detalhe: 'Zagueiro · ex-Avaí' }),
+  a('lucas-ribeiro-zagueiro', 'Lucas Ribeiro', 'ZAG', undefined, 'reforco', '', { detalhe: 'Zagueiro · ex-Goiás', foto: '' }),
   a('patrick', 'Patrick', 'ZAG', 4, 'contrato', '2027-12'),
   a('eduardo-brock', 'Eduardo Brock', 'ZAG', 14, 'contrato', '2027-12'),
   a('gabriel-bahia', 'Gabriel Bahia', 'ZAG', 26, 'definir', '2026-12'),
+  a('kauan-alemao', 'Kauan Alemão', 'ZAG', undefined, 'contrato', '', { detalhe: 'Zagueiro · volta de empréstimo ao Athletico-PR', foto: '' }),
   // Volantes
   a('luis-oyama', 'Luís Oyama', 'VOL', 6, 'renovado', '2027-12'),
   a('juninho', 'Juninho', 'VOL', 50, 'contrato', '2028-12', { detalhe: 'Volante · gol do título' }),
@@ -78,9 +89,9 @@ export const ELENCO_2027: Atleta2027[] = [
   a('hector-bianchi', 'Hector', 'MEI', 35, 'definir', '2026-12'),
   // Atacantes
   a('carlos-eduardo', 'Carlos Eduardo', 'ATA', undefined, 'reforco', '', { detalhe: 'Atacante · ex-Mirassol' }),
-  a('robson', 'Robson', 'ATA', 11, 'definir', '2026-12'),
+  a('perotti', 'Perotti', 'ATA', undefined, 'reforco', '2028-12', { detalhe: 'Centroavante · ex-Sport', foto: '' }),
   a('reidiney', 'Reidiney', 'ATA', undefined, 'definir', '2026-12'),
-  a('ronald-barcellos', 'Ronald Barcellos', 'ATA', 7, 'definir', '2026-11'),
+  a('ronald-barcellos', 'Ronald Barcellos', 'ATA', 7, 'renovado', ''),
   a('jardiel', 'Jardiel', 'ATA', 40, 'definir', '2026-12'),
 ];
 
@@ -140,7 +151,7 @@ export const FORMACOES: Record<string, Slot[]> = {
 };
 
 /* ── Série A 2027 ───────────────────────────────────────────────────────── */
-// Situação em 28/11/2026. Atualize após a última rodada da Série A 2026 e o playoff Fortaleza × Criciúma.
+// Lista final: Fortaleza venceu o playoff contra o Criciúma (29/11/2026); Botafogo, Internacional, Remo e Chapecoense caíram (fim da Série A 2026, 03/12/2026).
 export type SituacaoSerieA = 'subiu' | 'playoff' | 'risco' | 'garantido';
 
 export interface ClubeSerieA { nome: string; uf: string; situacao: SituacaoSerieA }
@@ -149,8 +160,7 @@ export const SERIE_A_2027: ClubeSerieA[] = [
   { nome: CLUBE,    uf: 'SP', situacao: 'subiu' },
   { nome: 'Juventude',        uf: 'RS', situacao: 'subiu' },
   { nome: 'Vila Nova',        uf: 'GO', situacao: 'subiu' },
-  { nome: 'Fortaleza',        uf: 'CE', situacao: 'playoff' },
-  { nome: 'Criciúma',         uf: 'SC', situacao: 'playoff' },
+  { nome: 'Fortaleza',        uf: 'CE', situacao: 'subiu' },
   { nome: 'Flamengo',         uf: 'RJ', situacao: 'garantido' },
   { nome: 'Palmeiras',        uf: 'SP', situacao: 'garantido' },
   { nome: 'Cruzeiro',         uf: 'MG', situacao: 'garantido' },
@@ -164,11 +174,9 @@ export const SERIE_A_2027: ClubeSerieA[] = [
   { nome: 'Vitória',          uf: 'BA', situacao: 'garantido' },
   { nome: 'Coritiba',         uf: 'PR', situacao: 'garantido' },
   { nome: 'Athletico-PR',     uf: 'PR', situacao: 'garantido' },
-  { nome: 'Botafogo',         uf: 'RJ', situacao: 'risco' },
-  { nome: 'Corinthians',      uf: 'SP', situacao: 'risco' },
-  { nome: 'Grêmio',           uf: 'RS', situacao: 'risco' },
-  { nome: 'Mirassol',         uf: 'SP', situacao: 'risco' },
-  { nome: 'Internacional',    uf: 'RS', situacao: 'risco' },
+  { nome: 'Corinthians',      uf: 'SP', situacao: 'garantido' },
+  { nome: 'Grêmio',           uf: 'RS', situacao: 'garantido' },
+  { nome: 'Mirassol',         uf: 'SP', situacao: 'garantido' },
 ];
 
 export const SITUACAO_LABEL: Record<SituacaoSerieA, string> = {

@@ -27,13 +27,30 @@ export function numeroDoDia(dia = diaSP()) {
   return Math.floor((Date.parse(`${dia}T12:00:00Z`) - Date.parse(`${INICIO}T12:00:00Z`)) / 86400000) + 1;
 }
 
+// Ciclo 1 (desafios #1 a #25, de 29/11 a 23/12/2026): congelado com o elenco em que foi sorteado, para a mudança do
+// elenco de 17/12 não trocar o desafio do dia nem os já jogados. Robson saiu do elenco e Ronald Barcellos renovou
+// (contrato não divulgado); aqui ficam como estavam no sorteio. O elenco novo vale a partir do desafio #26 (24/12).
+const CICLO_1 = ['jordi', 'cesar-augusto', 'joao-scapin', 'lucas-ribeiro', 'paulo-henrique', 'madson', 'sander', 'arthur-barbosa',
+  'jefferson-maciel', 'patrick', 'eduardo-brock', 'gabriel-bahia', 'luis-oyama', 'juninho', 'leo-naldi', 'miguel-contiero',
+  'diego-galo', 'tavinho', 'romulo', 'matheus-bianqui', 'hector-bianchi', 'robson', 'reidiney', 'ronald-barcellos', 'jardiel'];
+const COMO_NO_CICLO_1: Record<string, Atleta2027> = {
+  robson: { id: 'robson', nome: 'Robson', posicao: 'ATA', numero: 11, status: 'definir', contratoAte: '2026-12', foto: '/tigre-fc/atletas/robson.webp' },
+  'ronald-barcellos': { id: 'ronald-barcellos', nome: 'Ronald Barcellos', posicao: 'ATA', numero: 7, status: 'definir', contratoAte: '2026-11', foto: '/tigre-fc/atletas/ronald-barcellos.webp' },
+};
+
 /** Jogador do desafio n. Cada ciclo embaralha o elenco inteiro: ninguém repete antes de todos saírem. */
 export function jogadorDoDesafio(n: number): Atleta2027 {
-  // Só entra no sorteio quem tem o fim do contrato divulgado (a pista do contrato precisa de um ano).
-  const lista = ELENCO_2027.filter((a) => a.contratoAte);
-  const ciclo = Math.floor((n - 1) / lista.length);
+  if (n >= 1 && n <= CICLO_1.length) {
+    const ordem = [...CICLO_1].sort((a, b) => hash(`tigre:0:${a}`) - hash(`tigre:0:${b}`));
+    const id = ordem[n - 1];
+    return COMO_NO_CICLO_1[id] ?? ELENCO_2027.find((a) => a.id === id)!;
+  }
+  // Só entra no sorteio quem tem o fim do contrato divulgado (a pista do contrato precisa de um ano) e foto (a pista da imagem).
+  const lista = ELENCO_2027.filter((a) => a.contratoAte && a.foto);
+  const m = n - CICLO_1.length;
+  const ciclo = Math.floor((m - 1) / lista.length) + 1;
   const ordem = [...lista].sort((a, b) => hash(`tigre:${ciclo}:${a.id}`) - hash(`tigre:${ciclo}:${b.id}`));
-  return ordem[(((n - 1) % lista.length) + lista.length) % lista.length];
+  return ordem[(((m - 1) % lista.length) + lista.length) % lista.length];
 }
 
 const ano = (a: Atleta2027) => Number(a.contratoAte.slice(0, 4));

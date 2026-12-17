@@ -27,25 +27,27 @@ export interface Movimento {
   atletaId?: string;
 }
 
-export const MERCADO_ATUALIZADO_EM = '2026-12-16';
+export const MERCADO_ATUALIZADO_EM = '2026-12-17';
 
 /** Projeção da diretoria, mostrada enquanto não há chegadas anunciadas. */
 export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez reforços, alguns já com pré-contrato, segundo o assessor executivo Marcio Flores ao portal.', materia: 'exclusivo-marcio-flores-novorizontino-dez-reforcos-2027' };
 
 export const MERCADO_2027: Movimento[] = [
   // ── Chegadas (mais recentes primeiro)
+  { nome: 'Perotti', posicao: 'Centroavante', tipo: 'chegada', status: 'oficial', clube: 'Sport', detalhe: '29 anos; pré-contrato para 2027 e 2028', fonte: 'FURIA Novorizontino (X e site oficial, 16/12)', materia: 'perotti-acerta-furia-novorizontino-atacante-sport', data: '2026-12-16' },
+  { nome: 'Kauan Alemão', posicao: 'Zagueiro', tipo: 'chegada', status: 'oficial', clube: 'Athletico-PR', detalhe: 'Volta de empréstimo e integra o elenco 2027', fonte: 'FURIA Novorizontino (site oficial, 16/12)', data: '2026-12-16' },
   { nome: 'Marcelo Hermes', posicao: 'Lateral-esquerdo', tipo: 'chegada', status: 'oficial', clube: 'Criciúma', detalhe: '31 anos; contrato não divulgado', fonte: 'FURIA Novorizontino (Itatiaia, 15/12)', materia: 'marcelo-hermes-furia-novorizontino-2027', data: '2026-12-15' },
   { nome: 'Lucas Ribeiro', posicao: 'Zagueiro', tipo: 'chegada', status: 'oficial', clube: 'Goiás', detalhe: '27 anos; contrato não divulgado', fonte: 'FURIA Novorizontino (Mais Goiás e Itatiaia, 15/12)', materia: 'furia-novorizontino-quatro-reforcos-oficiais-serie-a-2027-quem-sao-o-que-falta', data: '2026-12-15', atletaId: 'lucas-ribeiro-zagueiro' },
   { nome: 'Carlos Eduardo', posicao: 'Atacante', tipo: 'chegada', status: 'oficial', clube: 'Mirassol', detalhe: '30 anos; pré-contrato, vínculo não divulgado', fonte: 'FURIA Novorizontino', materia: 'carlos-eduardo-oficial-furia-novorizontino-atacante', data: '2026-12-14' },
   { nome: 'Jefferson Maciel', posicao: 'Zagueiro', tipo: 'chegada', status: 'oficial', clube: 'Avaí', detalhe: '23 anos, 1,92 m; contrato até 2028', fonte: 'FURIA Novorizontino', materia: 'jefferson-maciel-oficial-furia-novorizontino-zagueiro', data: '2026-12-14' },
 
   // ── Renovações (quem fica)
+  { nome: 'Ronald Barcellos', posicao: 'Atacante', tipo: 'renovacao', status: 'oficial', detalhe: 'Renovou; duração não divulgada', fonte: 'FURIA Novorizontino (site oficial, 16/12)', data: '2026-12-16' },
   { nome: 'Léo Naldi', posicao: 'Volante', tipo: 'renovacao', status: 'oficial', detalhe: 'Comprado do Vitória; renovou até 2029', fonte: 'FURIA Novorizontino (redes oficiais, 14/12)', materia: 'leo-naldi-compra-definitiva-renova-ate-2029-novorizontino', data: '2026-12-14' },
   { nome: 'Sander', posicao: 'Lateral-esquerdo', tipo: 'renovacao', status: 'oficial', detalhe: 'Renovou até o fim de 2027', fonte: 'FURIA Novorizontino (Agenda do Poder, 15/12)', data: '2026-11-30' },
   { nome: 'Madson', posicao: 'Lateral-direito', tipo: 'renovacao', status: 'oficial', detalhe: 'Renovou para 2027', fonte: 'FURIA Novorizontino (Agenda do Poder, 15/12)', data: '2026-11-30' },
 
   // ── Em negociação / em aberto
-  { nome: 'Perotti', posicao: 'Centroavante', tipo: 'negociacao', status: 'negociacao', clube: 'Sport', detalhe: '29 anos, livre no mercado. Lucas Rossafa noticiou acerto em 14/12; sem anúncio do clube, e a diretoria vê com otimismo a finalização, segundo o Boa Informação (15/12)', fonte: 'Lucas Rossafa e Boa Informação', materia: 'perotti-negociacao-furia-novorizontino-avanca-ainda-nao-fechada', data: '2026-12-16' },
   { nome: 'Hereda', posicao: 'Lateral-direito', tipo: 'negociacao', status: 'negociacao', clube: 'CRB', detalhe: 'Contratação encaminhada, segundo a imprensa; sem anúncio do clube', fonte: 'ge, Placar e Lucas Rossafa', materia: 'hereda-acerta-com-furia-novorizontino-2027', data: '2026-12-15' },
   { nome: 'Yago Felipe', posicao: 'Meio-campista', tipo: 'negociacao', status: 'negociacao', clube: 'Chapecoense', detalhe: 'Encaminhado, segundo o ogol; livre no mercado e sem anúncio do clube', fonte: 'ogol', materia: 'yago-felipe-furia-novorizontino-2027', data: '2026-12-08' },
   { nome: 'David Braga', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Remo', detalhe: 'Conversas entre os clubes em andamento; contrato com o Remo até 2027', fonte: 'O Liberal', data: '2026-12-11' },
