@@ -1,6 +1,10 @@
 'use client';
 import { useState } from 'react';
 
+// Texto da foto para o Google e leitores de tela, a partir do título do slide.
+const descricao = (titulo: string) =>
+  `CT do Novorizontino: ${titulo.charAt(0)}${titulo.slice(1).toLowerCase().replace('fifa', 'FIFA')}`;
+
 export default function CTCarousel() {
   const localPath = "/assets/images/";
   
@@ -26,7 +30,7 @@ export default function CTCarousel() {
           key={active}
           src={`${localPath}${photos[active].name}`} 
           className="w-full h-full object-cover transition-opacity duration-300"
-          alt={photos[active].title}
+          alt={descricao(photos[active].title)}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent flex flex-col justify-end p-4 md:p-6">
           <h2 className="text-white text-lg md:text-3xl font-black uppercase italic leading-tight drop-shadow-2xl">
@@ -44,11 +48,12 @@ export default function CTCarousel() {
           <button
             key={i}
             onClick={() => setActive(i)}
+            aria-label={`Ver foto: ${descricao(img.title)}`}
             className={`relative flex-shrink-0 w-24 md:w-[90px] h-16 md:h-[60px] rounded-lg md:rounded-xl overflow-hidden border-2 transition-all snap-start ${
               active === i ? 'border-yellow-500 scale-95 z-10' : 'border-transparent opacity-40 hover:opacity-100'
             }`}
           >
-            <img src={`${localPath}${img.name}`} className="w-full h-full object-cover" alt="Mini" />
+            <img src={`${localPath}${img.name}`} className="w-full h-full object-cover" alt={descricao(img.title)} />
           </button>
         ))}
       </div>

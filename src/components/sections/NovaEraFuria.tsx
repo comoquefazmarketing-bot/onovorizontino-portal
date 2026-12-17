@@ -63,9 +63,9 @@ export default function NovaEraFuria() {
           {MARCOS.map((m, i) => (
             <li key={m.titulo} className="relative rounded-2xl border border-white/10 bg-zinc-950/80 p-5">
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-black italic text-yellow-500">{m.data}</span>
-                <span className="text-[10px] font-bold text-zinc-500">{m.ano}</span>
-                <span className="ml-auto text-[10px] font-black text-white/20">0{i + 1}</span>
+                <span className="text-2xl font-black italic text-yellow-500">{m.data}</span>{' '}
+                <span className="text-[10px] font-bold text-zinc-500">{m.ano}</span>{' '}
+                <span aria-hidden className="ml-auto text-[10px] font-black text-white/20">0{i + 1}</span>
               </div>
               <p className="mt-2 text-lg font-black uppercase italic leading-tight text-white">{m.titulo}</p>
               <p className="mt-1 text-sm leading-relaxed text-zinc-400">{m.texto}</p>

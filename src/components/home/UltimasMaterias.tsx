@@ -35,7 +35,7 @@ export default async function UltimasMaterias() {
                   md:transition-all md:duration-300 md:hover:-translate-y-0.5 md:hover:border-gold/25 motion-reduce:md:hover:translate-y-0">
                 <div className="relative w-[38%] max-w-[180px] shrink-0 overflow-hidden rounded-sm bg-black md:w-full md:max-w-none md:rounded-none"
                   style={{ aspectRatio: '16/9' }}>
-                  <Image src={m.imagem_capa || FALLBACK} alt="" fill
+                  <Image src={m.imagem_capa || FALLBACK} alt={m.titulo} fill
                     loading={i < 3 ? 'eager' : 'lazy'}
                     unoptimized={/^https?:/.test(m.imagem_capa ?? '')}
                     sizes="(max-width: 768px) 38vw, 33vw"

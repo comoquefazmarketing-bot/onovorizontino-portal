@@ -95,14 +95,14 @@ export function LinhaGame({ p, eu = false, extra, unidade = 'XP' }: { p: ItemRan
   );
 }
 
-/** Cabeçalho HUD do placar (título inclinado + selo "ao vivo"). */
+/** Cabeçalho HUD do placar (título inclinado + selo "em disputa"). */
 export function CabecalhoGame({ titulo, sub, extra }: { titulo: string; sub: string; extra?: string }) {
   return (
     <div>
       <div className="flex items-center justify-between gap-3">
         <p className="min-w-0 truncate text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">{sub}</p>
-        <span className="flex shrink-0 items-center gap-2 rounded-sm border border-red-500/40 bg-red-500/10 px-2 py-1 text-[10px] font-black uppercase tracking-widest text-red-300">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" /> Ao vivo
+        <span className="flex shrink-0 items-center gap-2 rounded-sm border border-yellow-500/40 bg-yellow-500/10 px-2 py-1 text-[10px] font-black uppercase tracking-widest text-yellow-300">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-yellow-500" /> Em disputa
         </span>
       </div>
       <h2 className="mt-2 text-[clamp(1.7rem,8vw,2.8rem)] font-black uppercase italic leading-[.9] tracking-tight">{titulo}</h2>

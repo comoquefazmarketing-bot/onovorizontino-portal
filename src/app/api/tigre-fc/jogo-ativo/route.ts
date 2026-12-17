@@ -1,20 +1,9 @@
-// Retorna o próximo jogo escalável para o client
+// Rota antiga do próximo jogo. O banco que ela consultava foi desligado e nenhuma página usa mais esta rota;
+// ela responde vazio para não gerar erro em quem ainda a chamar. A rodada do Tigre FC vem de /api/tigre-fc/rodada.
 import { NextResponse } from 'next/server';
-import { getProximoJogoEscalavel, getJogoAtivo } from '@/lib/tigre-fc/jogo-estado';
 
-export const revalidate = 60; // cache de 60s no edge
+export const revalidate = 3600;
 
-export async function GET() {
-  try {
-    const escalavel = await getProximoJogoEscalavel();
-    if (escalavel) return NextResponse.json(escalavel);
-
-    const ativo = await getJogoAtivo();
-    if (ativo) return NextResponse.json(ativo);
-
-    return NextResponse.json(null);
-  } catch (err) {
-    console.error('[jogo-ativo]', err);
-    return NextResponse.json({ error: 'Erro interno' }, { status: 500 });
-  }
+export function GET() {
+  return NextResponse.json(null);
 }

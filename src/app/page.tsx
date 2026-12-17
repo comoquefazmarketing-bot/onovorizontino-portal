@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { OG_PADRAO } from '@/lib/seo/og';
 import HomeHero      from '@/components/home/HomeHero';
 import UltimasMaterias from '@/components/home/UltimasMaterias';
-import ProximoJogo, { type JogoData } from '@/components/portal/ProximoJogo';
 import Manifesto        from '@/components/sections/Manifesto';
 import CTSection        from '@/components/sections/CTSection';
 import TigreFCShowcase  from '@/components/sections/TigreFCShowcase';
@@ -92,68 +91,8 @@ const jsonLd = {
   ],
 };
 
-/* ── Fetch dados ────────────────────────────────────────────────────────── */
-const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const SUPA_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-
-const HEADERS = {
-  apikey:        SUPA_KEY,
-  Authorization: `Bearer ${SUPA_KEY}`,
-  Accept:        'application/json',
-};
-
-async function fetchProximoJogo(): Promise<JogoData | null> {
-  try {
-    const cutoff = new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString();
-    const base = `${SUPA_URL}/rest/v1/jogos`
-      + `?select=id,competicao,rodada,data_hora,finalizado,mandante_slug,visitante_slug,placar_mandante,placar_visitante`
-      + `&finalizado=eq.false`;
-
-    let res = await fetch(
-      `${base}&data_hora=gte.${encodeURIComponent(cutoff)}&order=data_hora.asc&limit=1`,
-      { headers: HEADERS, next: { revalidate: 60 }, signal: AbortSignal.timeout(2500) },
-    );
-    let jogos: any[] = await res.json();
-
-    if (!jogos?.length) {
-      res = await fetch(`${base}&order=data_hora.asc&limit=1`, {
-        headers: HEADERS, next: { revalidate: 60 }, signal: AbortSignal.timeout(2500),
-      });
-      jogos = await res.json();
-    }
-
-    if (!jogos?.length) return null;
-    const jogo = jogos[0];
-
-    const slugs = [jogo.mandante_slug, jogo.visitante_slug]
-      .filter(Boolean).map((s: string) => `"${s}"`).join(',');
-    const timesRes = await fetch(
-      `${SUPA_URL}/rest/v1/times_serie_b?select=slug,nome,escudo_url&slug=in.(${slugs})`,
-      { headers: HEADERS, next: { revalidate: 3600 }, signal: AbortSignal.timeout(2500) },
-    );
-    const times: any[] = await timesRes.json();
-    const bySlug: Record<string, any> = Object.fromEntries((times ?? []).map(t => [t.slug, t]));
-
-    return {
-      id: jogo.id,
-      competicao: jogo.competicao,
-      rodada: jogo.rodada,
-      data_hora: jogo.data_hora,
-      finalizado: jogo.finalizado,
-      placar_mandante: jogo.placar_mandante,
-      placar_visitante: jogo.placar_visitante,
-      mandante:  bySlug[jogo.mandante_slug]  ?? { nome: jogo.mandante_slug  ?? '?', escudo_url: null },
-      visitante: bySlug[jogo.visitante_slug] ?? { nome: jogo.visitante_slug ?? '?', escudo_url: null },
-    };
-  } catch {
-    return null;
-  }
-}
-
 /* ── Página ─────────────────────────────────────────────────────────────── */
-export default async function Home() {
-  const jogo = await fetchProximoJogo();
-
+export default function Home() {
   return (
     <>
       {/* JSON-LD — injetado no <head> via script */}
@@ -167,7 +106,6 @@ export default async function Home() {
         {/* Título da página para o Google e leitores de tela; o visual segue o mesmo. */}
         <h1 className="sr-only">O Novorizontino: notícias do FURIA Novorizontino, mercado e Tigre FC</h1>
         <ContagemJogo />
-        <ProximoJogo jogo={jogo} />
         <HomeHero />
         <UltimasMaterias />
         <PlacarMercado />

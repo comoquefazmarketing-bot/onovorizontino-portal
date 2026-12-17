@@ -13,7 +13,7 @@ export default function ListaMaterias({ materias }: { materias: MateriaEstatica[
           <Link href={`/noticias/${m.slug}`} className="group block overflow-hidden rounded-2xl border border-white/10 bg-white/[.03] hover:border-[#F5C400]/60">
             {m.imagem_capa && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={m.imagem_capa} alt="" loading="lazy" className="aspect-video w-full object-cover" style={m.foco ? { objectPosition: m.foco } : undefined} />
+              <img src={m.imagem_capa} alt={m.titulo} loading="lazy" className="aspect-video w-full object-cover" style={m.foco ? { objectPosition: m.foco } : undefined} />
             )}
             <div className="p-4">
               <p className="text-[10px] font-black uppercase tracking-widest text-[#F5C400]">{m.categoria} · {data(m.criado_em)}</p>
