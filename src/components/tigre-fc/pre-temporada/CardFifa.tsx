@@ -59,8 +59,11 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
   const nome = atleta?.nome ?? sonho?.nome ?? '';
   const pos = atleta?.posicao ?? sonho?.posicao ?? '';
   const MESES = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
-  const selo = (rar === 'ouro' || rar === 'prata') && atleta?.contratoAte
-    ? `ATÉ ${MESES[Number(atleta.contratoAte.slice(5, 7)) - 1] ?? ''}/${atleta.contratoAte.slice(2, 4)}`
+  // Sem a duração do contrato divulgada, o selo não pode mostrar um ano (antes caía no "ATÉ 2028" padrão do ouro).
+  const selo = (rar === 'ouro' || rar === 'prata') && atleta
+    ? atleta.contratoAte
+      ? `ATÉ ${MESES[Number(atleta.contratoAte.slice(5, 7)) - 1] ?? ''}/${atleta.contratoAte.slice(2, 4)}`
+      : atleta.status === 'reforco' ? 'REFORÇO' : 'NO ELENCO'
     : R.selo;
 
   return (
