@@ -1,6 +1,7 @@
 // Dados estruturados de jogo (schema.org SportsEvent) com os campos que o Google recomenda para eventos:
 // description, image, endDate, eventStatus, eventAttendanceMode, location com endereço, organizer e performer.
-// "offers" fica de fora de propósito: o portal não vende ingresso, e inventar oferta seria informação falsa.
+// "superEvent" saiu: o Google lia o campeonato como um segundo evento sem data e sem local e acusava erro.
+// A competição já aparece no nome e na descrição. "offers" fica de fora de propósito: o portal não vende ingresso, e inventar oferta seria informação falsa.
 import { CLUBE } from '@/data/clube';
 import { PAULISTAO_2027 } from '@/data/tigre-fc-2027';
 
@@ -40,6 +41,5 @@ export function eventoJogo(j: {
       '@type': 'Place', name: j.local || (casa ? 'Estádio Jorge Ismael de Biasi (Jorjão)' : `Estádio do ${j.adversario}`),
       address: { '@type': 'PostalAddress', ...(cidade ? { addressLocality: cidade } : {}), addressRegion: 'SP', addressCountry: 'BR' },
     },
-    superEvent: { '@type': 'SportsEvent', name: j.nomeCompeticao },
   };
 }
