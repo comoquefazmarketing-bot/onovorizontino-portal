@@ -2429,7 +2429,460 @@ const EXCLUSIVO_EDGARD_MONTEMOR = `<p class="m-credito">Entrevista exclusiva ao 
   <p>Edgard Montemor respondeu às perguntas do Portal O Novorizontino por áudio, na noite de 16 de dezembro de 2026. As citações foram transcritas dos áudios, com pequenos cortes de hesitações da fala, sem alterar o sentido. Informações de outros veículos estão atribuídas às fontes no texto.</p>
 </div>`;
 
+const PATRICK_SAO_PAULO = `
+<p class="m-credito">Mercado · informação do Lance!, que cita a ESPN como primeira a noticiar</p>
+
+<p>O primeiro pedido de um clube da Série A por um titular do título da Série B chegou. Segundo o <strong>Lance!</strong>, o <strong>São Paulo fez uma proposta formal pelo zagueiro Patrick</strong>, do FURIA Novorizontino, pensando na temporada de 2027. A informação foi publicada na manhã desta sexta-feira (18), às 10h46, e o próprio Lance! atribui a primeira notícia à ESPN.</p>
+
+<div class="m-stats">
+  <div><b>27</b><span>anos</span></div>
+  <div><b>116</b><span>jogos pelo Tigre</span></div>
+  <div><b>46</b><span>jogos em 2026</span></div>
+</div>
+
+<h2>O que se sabe da proposta</h2>
+<p>Segundo o Lance!, o pedido tem o aval de <strong>Rafael Guanaes</strong>, que assinou contrato de dois anos com o São Paulo na quarta-feira (16). A conversa entre os clubes, ainda de acordo com o veículo, deveria avançar nesta sexta-feira. A formalização de qualquer acerto também passa pelo presidente eleito do São Paulo, <strong>Marcelo Portugal Gouvêa</strong>, que assume o cargo em 1º de janeiro.</p>
+<p>O que o Lance! não informa é tão importante quanto o que informa: <strong>não há valor divulgado</strong>, não se sabe se a proposta é de compra ou de empréstimo e <strong>o FURIA Novorizontino não se manifestou</strong> publicamente sobre o assunto até a publicação desta matéria. Na base de contratos do portal, o vínculo de Patrick com o Tigre vai até dezembro de 2027.</p>
+
+<div class="m-painel">
+  <h3>Situação em 18/12</h3>
+  <p><b>Proposta feita</b>, segundo o Lance! e a ESPN. <b>Sem resposta pública</b> do FURIA Novorizontino. <b>Sem valores</b> e sem formato do negócio divulgados.</p>
+</div>
+
+<h2>Quem é Patrick</h2>
+<p>Paulistano, Patrick tem 27 anos e chegou a Novo Horizonte depois de passagens por Portuguesa e ABC. Virou titular a partir de 2025 e, segundo os números reunidos pelo Lance!, fez <strong>46 jogos em 2026, com um gol e duas assistências</strong>, na campanha do título da Série B. Pelo Novorizontino, são <strong>116 jogos, dois gols e três assistências</strong>. O Lance! também lembra que o zagueiro despertou interesse de clubes da MLS, a liga dos Estados Unidos, mas seguiu no Brasil.</p>
+
+<h2>Por que a proposta pesa para o Tigre</h2>
+<p>A defesa é justamente o setor em que o FURIA Novorizontino mais mexeu até agora. Dos cinco reforços oficiais, dois são zagueiros: <strong>Jefferson Maciel</strong> e <strong>Lucas Ribeiro</strong>, ex-Goiás. O clube também recebeu de volta <strong>Kauan Alemão</strong>, que estava emprestado ao Athletico-PR, e segue com <strong>Eduardo Brock</strong>. Do outro lado, o elenco já perdeu Carlinhos, que voltou ao Noroeste ao fim do empréstimo, entre as dez saídas confirmadas no começo de dezembro.</p>
+<p>Ou seja: se Patrick sair, o Tigre não fica sem zagueiros, mas perde o jogador com mais rodagem no sistema de Enderson Moreira justamente no ano da estreia na Série A. Os reforços chegam com currículo, mas ainda vão precisar de tempo de entrosamento, e a pré-temporada começou só na quarta-feira (16).</p>
+
+<h2>Análise: vender agora faz sentido?</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O lado de vender</h3>
+    <p>Com contrato até o fim de 2027, este pode ser o melhor momento de receber por Patrick. Um jogador valorizado pelo título e com uma Série A pela frente rende mais agora do que daqui a um ano, a meses do fim do vínculo.</p>
+  </div>
+  <div class="m-painel">
+    <h3>O lado de segurar</h3>
+    <p>O clube vai disputar a primeira Série A da história e precisa de jogadores que conheçam a casa. Trocar um titular por um reforço novo, a três semanas da estreia, aumenta o risco num setor que já está em reconstrução.</p>
+  </div>
+</div>
+<p>Na visão do portal, a resposta vai depender de dois números que ainda não são públicos: o valor que o São Paulo vai oferecer e o custo de repor o zagueiro no mercado. Se a proposta for de empréstimo, o negócio interessa muito menos ao Tigre. Se for de compra, a diretoria vai ter uma decisão de verdade nas mãos.</p>
+
+<h2>O que observar nos próximos dias</h2>
+<ul>
+  <li><strong>Resposta do clube:</strong> até agora, nenhuma nota oficial. O portal publica assim que houver.</li>
+  <li><strong>Formato do negócio:</strong> compra ou empréstimo muda tudo para o Tigre.</li>
+  <li><strong>Reposição:</strong> se Patrick sair, a busca por mais um zagueiro entra na lista do executivo Edgard Montemor, que já disse ao portal que o clube deve trazer dois centroavantes.</li>
+</ul>
+
+<blockquote class="m-citacao">Uma proposta não é uma venda. Por enquanto, Patrick é jogador do FURIA Novorizontino.</blockquote>
+`;
+
+const TREINOS_PRE_TEMPORADA = `
+<p class="m-credito">Pré-temporada · com informações da assessoria de imprensa do FURIA Novorizontino</p>
+
+<p>A primeira pré-temporada de Série A da história do clube entrou no terceiro dia nesta sexta-feira (18). Desde quarta-feira (16), o elenco do FURIA Novorizontino divide o tempo entre a academia e o campo do <strong>Centro de Treinamentos Gino de Biasi</strong>, em Novo Horizonte, e já tem dois convidados especiais da FURIA: <strong>Dedo e Leleti</strong>, campeões da Kings League. O portal reuniu tudo o que o clube divulgou sobre a semana de trabalho.</p>
+
+<div class="m-stats">
+  <div><b>16/12</b><span>reapresentação</span></div>
+  <div><b>2</b><span>períodos por dia</span></div>
+  <div><b>23</b><span>dias até a estreia</span></div>
+</div>
+
+<h2>Dia a dia da primeira semana</h2>
+<ol class="m-linha">
+  <li><time>16.12</time><div><b>Avaliações</b>Na tarde de quarta, o elenco se apresentou e passou por avaliações físicas e exames médicos, divididos em cinco grupos: avaliação bioquímica e termografia, fisioterapia, mobilidade, resistência e força.</div></li>
+  <li><time>17.12</time><div><b>Primeiro treino</b>Na quinta, pequenas avaliações e percentual de gordura pela manhã, trabalho de força na academia e, à tarde, o primeiro treino em campo com Enderson Moreira. Dedo e Leleti estrearam no mesmo dia.</div></li>
+  <li><time>18.12</time><div><b>Bola rolando</b>Na manhã desta sexta, o clube mostrou nas redes sociais fotos de mais uma atividade em campo, com Enderson Moreira e Dedo entre os retratados.</div></li>
+</ol>
+
+<h2>O que a comissão técnica planejou</h2>
+<p>Segundo o clube, a previsão é de <strong>treinos em dois períodos</strong> no restante da semana, com agenda de <strong>exames cardiológicos e isocinéticos</strong>, trabalho físico de força e atividades técnicas. O coordenador de saúde e performance, <strong>Anselmo Sbragia</strong>, explicou ao site do clube a lógica do início: um dia inteiro de avaliações em cinco grupos, depois percentual de gordura e só então o treino propriamente dito, com força na academia pela manhã e campo com Enderson Moreira à tarde.</p>
+<p>Na reapresentação, Enderson Moreira deu o tom da temporada: "Acho que é o maior desafio que o clube já enfrentou". O elenco reformulado vai disputar Paulistão, Copa do Brasil e Série A.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/treinos-pre-temporada-academia.webp" alt="Jogadores do FURIA Novorizontino fazem exercícios de força na academia do CT Gino de Biasi" loading="lazy">
+  <figcaption>Trabalho de força na academia do CT, na quinta-feira (17) · Foto: Ozzair Jr./FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>Dedo e Leleti no meio do elenco</h2>
+<p>A novidade da semana veio do outro lado da parceria. <strong>Dedo</strong> e <strong>Leleti</strong>, jogadores da FURIA na Kings League, foram integrados ao elenco para a pré-temporada. Na quinta, conheceram o grupo, conversaram com a comissão técnica, fizeram aquecimento e teste de força, treinaram força pela manhã e foram a campo à tarde com o restante do time.</p>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Leleti</h3>
+    <p>"Fomos muito bem recebidos pelo elenco e pela comissão. O ritmo é outro, o trabalho físico é puxado."</p>
+  </div>
+  <div class="m-painel">
+    <h3>Dedo</h3>
+    <p>"É uma experiência incrível."</p>
+  </div>
+</div>
+<p>O clube não divulgou contrato nem disse se a dupla pode ser inscrita no Paulistão. Até aqui, a informação oficial é de que os dois participam da preparação, e treinar com o elenco não significa contratação.</p>
+
+<h2>Quem já está e quem ainda chega</h2>
+<p>Na reapresentação, o clube informou que os zagueiros <strong>Jefferson Maciel</strong> e <strong>Lucas Ribeiro</strong> e o lateral-esquerdo <strong>Marcelo Hermes</strong> já estavam com o grupo, e que os atacantes <strong>Carlos Eduardo</strong> e <strong>Perotti</strong> chegariam nos dias seguintes. O zagueiro <strong>Kauan Alemão</strong>, de volta do empréstimo ao Athletico-PR, também faz parte da preparação. Na mesma semana, o mercado trouxe a notícia de uma proposta do São Paulo pelo zagueiro Patrick, segundo o Lance!.</p>
+
+<h2>Análise: o que a primeira semana diz</h2>
+<p>Começar por avaliações tão detalhadas, com termografia e testes isocinéticos, é sinal de uma comissão preocupada em montar a carga de cada jogador a partir de números, e não por estimativa. Faz sentido: o Tigre volta de férias com um calendário que não perdoa. Serão <strong>três jogos em oito dias</strong> logo no começo do Paulistão (Corinthians, Capivariano e Red Bull Bragantino), e um elenco que chega cansado em janeiro paga o preço em fevereiro.</p>
+<p>A presença de Dedo e Leleti, por sua vez, é a primeira cena prática da parceria com a FURIA dentro do campo. Para o torcedor, é o encontro de dois mundos. Para o clube, é conteúdo e vitrine. Se a experiência vai além da pré-temporada, só o tempo e a comissão técnica vão dizer.</p>
+
+<p>A estreia do FURIA Novorizontino no Paulistão é em <strong>10 de janeiro</strong>, contra o Corinthians, na Arena de Itaquera. Três dias depois, o Tigre recebe o Capivariano no Jorjão.</p>
+`;
+
+const COPINHA_JAU = `
+<p class="m-credito">Serviço · Copa São Paulo de Futebol Júnior 2027</p>
+
+<p>Enquanto o time principal se prepara para a estreia no Paulistão, a base do FURIA Novorizontino já tem endereço para começar 2027: <strong>Jaú</strong>. O Tigre está no <strong>grupo 11 da Copa São Paulo de Futebol Júnior</strong>, a Copinha, ao lado do dono da casa XV de Jaú, do Bahia e do Ji-Paraná, de Rondônia. Este guia reúne a tabela, o caminho de Novo Horizonte até lá, onde dormir, como funcionou a entrada nas últimas edições e onde assistir.</p>
+
+<div class="m-stats">
+  <div><b>3</b><span>jogos na fase de grupos</span></div>
+  <div><b>~123 km</b><span>de Novo Horizonte</span></div>
+  <div><b>25/01</b><span>final no Pacaembu</span></div>
+</div>
+
+<h2>Os jogos do Tigre no grupo 11</h2>
+<table class="m-tabela">
+  <thead><tr><th>Data</th><th>Horário</th><th>Jogo</th></tr></thead>
+  <tbody>
+    <tr><td>Seg, 04/01</td><td>21h</td><td>Bahia x <b>Novorizontino</b></td></tr>
+    <tr><td>Qui, 07/01</td><td>19h</td><td>XV de Jaú x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>Dom, 10/01</td><td>15h</td><td><b>Novorizontino</b> x Ji-Paraná</td></tr>
+  </tbody>
+</table>
+<p>Datas e horários são os da tabela detalhada da Federação Paulista de Futebol, reproduzida pelo Futebol Interior. Os outros jogos do grupo são XV de Jaú x Ji-Paraná (04/01, 18h45), Ji-Paraná x Bahia (07/01, 16h45) e XV de Jaú x Bahia (10/01, 17h15).</p>
+
+<h2>Como funciona a Copinha 2027</h2>
+<p>São <strong>128 clubes em 32 grupos de quatro</strong>. Cada time enfrenta os outros três do grupo uma vez, e os <strong>dois primeiros avançam</strong>. A partir daí, tudo é mata-mata em jogo único. Segundo o site AtletaPro, empate vai direto para os pênaltis, sem prorrogação, e o árbitro de vídeo entra a partir das semifinais. A abertura é em 2 de janeiro, em São José do Rio Preto, e a <strong>final está marcada para 25 de janeiro, no Pacaembu</strong>, no aniversário da cidade de São Paulo.</p>
+
+<div class="m-painel">
+  <h3>Atenção ao domingo, 10 de janeiro</h3>
+  <p>O último jogo do Tigre no grupo cai no mesmo dia da estreia do time principal no Paulistão, contra o Corinthians, em Itaquera. A FPF ainda não divulgou o horário do jogo do profissional. Quem pensa em ver as duas partidas precisa esperar essa definição.</p>
+</div>
+
+<h2>Como chegar a Jaú</h2>
+<p>De Novo Horizonte a Jaú são <strong>cerca de 123 km de estrada</strong>, segundo a calculadora de distâncias DistanceCalculator. Na estimativa do portal, conte com uma hora e meia de viagem ou mais. Confira o caminho no aplicativo de mapas antes de sair, porque obras e desvios mudam o tempo de viagem.</p>
+<p>Os jogos em Jaú são disputados no <strong>Estádio Zezinho Magalhães, o Jauzão</strong>, casa do XV de Jaú, que recebeu a Copinha nas últimas edições. O jornal Diário do Norte, de Rondônia, informa que o Ji-Paraná vai jogar a fase de grupos lá. A FPF ainda não detalhou o estádio de cada partida, então vale conferir na semana do jogo.</p>
+
+<h2>Onde dormir</h2>
+<p>Dois dos três jogos do Tigre são à noite (21h e 19h). Quem não quer pegar estrada de madrugada tem opções novas em Jaú:</p>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Transamerica Fit Jaú</h3>
+    <p>Começou a operar em setembro de 2026, no contorno rodoviário da cidade, com 51 apartamentos, segundo o site Brasilturis.</p>
+  </div>
+  <div class="m-painel">
+    <h3>ibis Jaú</h3>
+    <p>A rede anunciou em julho de 2026 um hotel com mais de 140 quartos na cidade, segundo a Panrotas. A data de abertura não foi informada; confirme antes de reservar.</p>
+  </div>
+</div>
+<p>Jaú também tem hotéis de rede local que aparecem nos sites de reserva. Na semana da Copinha, com delegações de quatro clubes na cidade, a procura sobe: reservar com antecedência é o conselho de sempre.</p>
+
+<h2>Ingresso: como foi nas últimas edições</h2>
+<p>A FPF ainda não divulgou as regras de entrada da Copinha 2027. Na edição de 2026, segundo o XV de Jaú, a entrada no Jauzão foi <strong>gratuita, com retirada antecipada e online</strong> na plataforma oficial da federação, com <strong>cadastro facial obrigatório</strong>, escolha de setor (mandante ou visitante) e até cinco ingressos por cadastro. O clube da casa também pedia a doação de 1 kg de alimento não perecível. O portal atualiza o torcedor com uma nova matéria assim que a regra de 2027 sair.</p>
+
+<h2>Onde assistir</h2>
+<p>A Copinha 2027 vai passar na <strong>Record</strong>, com pelo menos quatro jogos, incluindo semifinais e final, na <strong>XSports</strong>, com 56 jogos e sinal também no YouTube, na <strong>CazéTV</strong> e no <strong>Canal do Paulistão</strong>, segundo o AtletaPro. A FPF ainda vai divulgar qual emissora mostra cada jogo.</p>
+
+<h2>Análise: por que acompanhar</h2>
+<p>A Copinha é a vitrine mais vista da base no país, e chega num momento especial para o clube: o primeiro ano de Série A. Um Tigre competitivo em Jaú ajuda a mostrar que o projeto não se resume ao time principal. E um grupo com Bahia, clube de Série A com estrutura de base forte, e com o dono da casa, empurrado pela torcida, vai exigir. Passar em primeiro ou segundo é o objetivo mínimo para quem quer ser levado a sério.</p>
+<p>Por respeito às regras do portal, esta cobertura não vai publicar nomes ou fotos de atletas menores de idade.</p>
+`;
+
+const ESTREIA_ITAQUERA = `
+<p class="m-credito">Serviço · guia para a estreia do FURIA Novorizontino no Paulistão 2027</p>
+
+<p>O primeiro jogo oficial da era FURIA Novorizontino tem data e endereço: <strong>domingo, 10 de janeiro de 2027, contra o Corinthians, na Arena de Itaquera</strong>, em São Paulo. É a estreia do novo nome, da nova camisa e do elenco que vai disputar a primeira Série A da história do clube. Para quem pensa em sair de Novo Horizonte e estar lá, o portal reuniu o caminho, o transporte na capital e o que ainda falta ser divulgado.</p>
+
+<div class="m-stats">
+  <div><b>10/01</b><span>domingo</span></div>
+  <div><b>~410 km</b><span>de Novo Horizonte</span></div>
+  <div><b>Linha 3</b><span>Vermelha do metrô</span></div>
+</div>
+
+<h2>O que ainda não foi divulgado</h2>
+<div class="m-painel">
+  <h3>Antes de planejar, saiba</h3>
+  <p>A Federação Paulista de Futebol ainda não divulgou o <b>horário</b> do jogo, que depende da grade de TV. O Corinthians também não abriu a <b>venda de ingressos</b> nem informou o setor e a carga para a torcida visitante. O portal publica uma nova matéria assim que essas informações saírem.</p>
+</div>
+
+<h2>De carro</h2>
+<p>De Novo Horizonte à capital são <strong>cerca de 410 km</strong>, com <strong>sete praças de pedágio</strong>, segundo o guia de estradas EmSampa. Confira o caminho no aplicativo de mapas antes de sair. A Arena fica na zona leste, do outro lado da cidade para quem chega pela Bandeirantes, então conte com o trânsito da Marginal e da Radial Leste num domingo de jogo.</p>
+<p>Segundo o Lance!, os estacionamentos da Arena ficam nos bolsões E2/E3, E4 e E5, com acesso pela Avenida Miguel Ignácio Curi. Em dia de jogo grande, a orientação é chegar cedo.</p>
+
+<h2>De ônibus e metrô</h2>
+<p>A Piracicabana liga a rodoviária de Novo Horizonte ao <strong>Terminal Tietê</strong>. Na consulta feita pelo portal em 14 de dezembro, eram três saídas diretas por dia, com a viagem mais rápida em cerca de 7h20. Do Tietê, o caminho é de metrô: Linha 1-Azul até a estação Sé e, de lá, Linha 3-Vermelha até a última parada, <strong>Corinthians-Itaquera</strong>. A estação também recebe a Linha 11-Coral da CPTM. Segundo o Lance!, a caminhada até o estádio leva de 10 a 15 minutos.</p>
+<p>Atenção à volta: um jogo à tarde, numa viagem de mais de sete horas, pode exigir pernoite na capital. Confira o horário do último ônibus antes de comprar a passagem.</p>
+
+<h2>Onde fica a Arena</h2>
+<p>O endereço é <strong>Avenida Miguel Ignácio Curi, 111, Itaquera</strong>. Segundo o guia do Lance!, o estádio tem portões nos quatro lados: oeste (A, B e D), leste (H a N), norte (O, P e Q, das organizadas cadastradas na FPF) e sul (E e F). O setor e o portão da torcida visitante vão constar no anúncio de ingressos.</p>
+
+<h2>Caravana: vale organizar?</h2>
+<p>Com mais de 400 km de estrada e a volta no mesmo dia, a forma mais prática de levar a torcida de Novo Horizonte a Itaquera costuma ser a caravana. Se você está organizando uma caravana, mande para o portal: a gente divulga.</p>
+
+<h2>Análise: o peso da estreia</h2>
+<p>Estrear contra o Corinthians, fora de casa, é ao mesmo tempo um teste duro e uma vitrine enorme. É o jogo de maior audiência que o Tigre pode ter na primeira rodada, com o novo nome e a nova camisa diante de um estádio cheio. Um bom resultado em Itaquera dá confiança para a sequência de dois jogos no Jorjão (Capivariano no dia 13 e Red Bull Bragantino no dia 17). Um tropeço, por outro lado, não define nada: o vice-campeão paulista de 2026 sabe que o Paulistão se decide nas oito rodadas, e não na primeira.</p>
+<p>No mesmo domingo, a base do Tigre fecha a fase de grupos da Copinha contra o Ji-Paraná, em Jaú. Vai ser um dia cheio para quem é aurinegro.</p>
+`;
+
+const PAULISTAO_TABELA = `
+<p class="m-credito">Paulistão 2027 · tabela da primeira fase divulgada pela Federação Paulista de Futebol</p>
+
+<p>Faltam três semanas para o FURIA Novorizontino estrear com o novo nome. O Tigre do Vale, <strong>vice-campeão paulista de 2026</strong>, já conhece os oito adversários da primeira fase do Paulistão 2027: quatro jogos no Jorjão e quatro fora de casa, com o Corinthians logo na estreia e o São Paulo fechando a fase. O portal analisa a tabela, o formato e onde o campeonato vai ser decidido.</p>
+
+<div class="m-stats">
+  <div><b>8</b><span>jogos na 1ª fase</span></div>
+  <div><b>4</b><span>no Jorjão</span></div>
+  <div><b>8</b><span>vagas nas quartas</span></div>
+</div>
+
+<h2>A tabela do Tigre</h2>
+<table class="m-tabela">
+  <thead><tr><th>Rodada</th><th>Data</th><th>Jogo</th></tr></thead>
+  <tbody>
+    <tr><td>1ª</td><td>Dom, 10/01</td><td>Corinthians x <b>FURIA Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>2ª</td><td>Qua, 13/01</td><td><b>FURIA Novorizontino</b> x Capivariano</td></tr>
+    <tr class="m-destaque"><td>3ª</td><td>Dom, 17/01</td><td><b>FURIA Novorizontino</b> x Red Bull Bragantino</td></tr>
+    <tr><td>4ª</td><td>Qua, 20/01</td><td>São Bernardo x <b>FURIA Novorizontino</b></td></tr>
+    <tr><td>5ª</td><td>Dom, 24/01</td><td>Botafogo-SP x <b>FURIA Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>6ª</td><td>Dom, 31/01</td><td><b>FURIA Novorizontino</b> x Portuguesa</td></tr>
+    <tr><td>7ª</td><td>Sáb, 06/02</td><td>Juventus x <b>FURIA Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>8ª</td><td>Dom, 14/02</td><td><b>FURIA Novorizontino</b> x São Paulo</td></tr>
+  </tbody>
+</table>
+<p>Em destaque, os jogos no Jorjão. Os horários e as transmissões ainda vão ser definidos pela FPF; cada partida tem a sua página no portal, que é atualizada quando eles saírem.</p>
+
+<h2>Como funciona o campeonato</h2>
+<p>Segundo a Gazeta Esportiva, o Paulistão 2027 mantém o formato de 2026. São <strong>16 clubes divididos em quatro potes</strong>. Cada um faz oito jogos na primeira fase: três contra times do próprio pote e cinco contra clubes de outros potes, definidos em sorteio dirigido. Apesar dos potes, a classificação é uma <strong>tabela única com os 16 clubes</strong>.</p>
+<ul>
+  <li><strong>Os oito primeiros</strong> vão às quartas de final, que cruzam 1º x 8º, 2º x 7º, 3º x 6º e 4º x 5º, em jogo único com mando da melhor campanha.</li>
+  <li><strong>Os dois últimos</strong> caem para a Série A2 de 2028.</li>
+  <li><strong>A final</strong> está prevista para 7 de março. A FPF ainda tenta voltar à decisão em dois jogos, como em 2026, mas o formato não foi fechado.</li>
+</ul>
+<p>Outra mudança: os intervalos vão ter <strong>18 minutos</strong>, e não mais 15.</p>
+
+<h2>Jogo a jogo: a leitura do portal</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Largada pesada</h3>
+    <p>Corinthians fora, Capivariano e Red Bull Bragantino em casa: três jogos em oito dias, logo depois da pré-temporada. É onde a preparação física vai ser testada de verdade.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Meio de tabela fora de casa</h3>
+    <p>São Bernardo e Botafogo-SP, em sequência e longe do Jorjão, são o trecho em que a campanha costuma ganhar ou perder fôlego. Pontuar fora aqui vale como vitória.</p>
+  </div>
+</div>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Portuguesa no Jorjão</h3>
+    <p>Na sexta rodada, o jogo em casa contra a Lusa tem cara de confronto direto pela classificação. Com 16 clubes e oito vagas, é o tipo de partida que define o mata-mata.</p>
+  </div>
+  <div class="m-painel">
+    <h3>São Paulo na despedida</h3>
+    <p>A última rodada traz um grande da capital ao Jorjão. Se a classificação estiver encaminhada, vira jogo de briga por mando nas quartas; se não estiver, vira final antecipada.</p>
+  </div>
+</div>
+
+<h2>Análise: o que esperar do Tigre</h2>
+<p>O FURIA Novorizontino chega ao Paulistão com o título da Série B e o vice estadual de 2026 nas costas. Isso muda o olhar dos adversários: o Tigre deixou de ser surpresa. Por outro lado, o calendário de 2027 é o mais cheio da história do clube, com Paulistão, Copa do Brasil e a primeira Série A. A tendência é Enderson Moreira usar o estadual para dar minutos aos reforços e encontrar o time-base para o Brasileirão, sem abrir mão de classificar.</p>
+<p>Na conta do portal, quatro vitórias em casa e alguns pontos fora devem bastar para ficar entre os oito, mas, num campeonato curto, cada tropeço no Jorjão pesa o dobro. A meta realista é a classificação; a meta do torcedor, depois de 2026, é voltar à final.</p>
+
+<p>Vai ao Jorjão? Leia o guia de <a href="/noticias/como-chegar-novo-horizonte-jorjao-carro-onibus-aviao">como chegar a Novo Horizonte</a> e de <a href="/noticias/onde-se-hospedar-novo-horizonte-jogo-jorjao-catanduva-rio-preto">onde se hospedar</a>. A tabela completa e as páginas de cada jogo estão em <a href="/tabela">Tabela</a>.</p>
+`;
+
+const ELENCO_POR_SETOR = `
+<p class="m-credito">Elenco 2027 · com informações oficiais do FURIA Novorizontino e da imprensa, sempre com a fonte</p>
+
+<p>A três semanas da estreia no Paulistão, o elenco do FURIA Novorizontino já tem outra cara. Saíram dez jogadores do grupo campeão da Série B, chegaram cinco reforços oficiais, quatro renovaram e um voltou de empréstimo, enquanto o mercado ainda mexe na defesa e no ataque. O portal passou o elenco a limpo, setor por setor, para mostrar onde o Tigre está pronto e onde ainda faltam peças.</p>
+
+<div class="m-stats">
+  <div><b>5</b><span>reforços oficiais</span></div>
+  <div><b>4</b><span>renovações</span></div>
+  <div><b>10</b><span>saídas confirmadas</span></div>
+</div>
+
+<h2>Gol</h2>
+<p>O setor que menos mudou. <strong>Jordi</strong>, <strong>César</strong> e <strong>João Scapin</strong> seguem no grupo, e o clube não anunciou contratação de goleiro até aqui. É a posição em que o Tigre mais aposta na continuidade.</p>
+
+<h2>Laterais</h2>
+<p>Os dois lados renovaram: <strong>Madson</strong> e <strong>Sander</strong> tiveram os contratos estendidos, segundo o clube. Pela esquerda, chegou também <strong>Marcelo Hermes</strong>, um dos reforços que já estavam no grupo na reapresentação. Uma peça a mais para os lados não seria surpresa num ano de três competições.</p>
+
+<h2>Zaga</h2>
+<p>O setor mais movimentado. Chegaram <strong>Jefferson Maciel</strong> e <strong>Lucas Ribeiro</strong>, ex-Goiás. Voltou <strong>Kauan Alemão</strong>, que defendeu o Athletico-PR por empréstimo, e seguem <strong>Patrick</strong> e <strong>Eduardo Brock</strong>. Saiu Carlinhos, de volta ao Noroeste. A dúvida é Patrick: segundo o Lance!, o São Paulo fez proposta formal pelo zagueiro, e o clube ainda não se manifestou.</p>
+
+<h2>Volantes e meio-campo</h2>
+<p>A principal notícia foi a renovação de <strong>Léo Naldi</strong>, que, na base de contratos do portal, tem vínculo até 2029. <strong>Luís Oyama</strong>, também renovado, e <strong>Juninho</strong> seguem no grupo. No meio mais ofensivo estão <strong>Diego Galo</strong>, <strong>Tavinho</strong>, <strong>Rômulo</strong> e <strong>Matheus Bianqui</strong>.</p>
+
+<h2>Ataque</h2>
+<p>Foi onde a reformulação mais pesou. O artilheiro <strong>Robson</strong> não fica: segundo a revista Placar, recusou a renovação, e o clube ainda não anunciou a saída. Para repor, chegaram <strong>Carlos Eduardo</strong> e <strong>Perotti</strong>, e renovou <strong>Ronald Barcellos</strong>. Em entrevista exclusiva ao portal, o executivo Edgard Montemor avisou: "A gente deve trazer dois centroavantes". Segundo a CNN, o Novorizontino também disputa com o Internacional o empréstimo do atacante Gui Negão, do Corinthians, mas nada está fechado.</p>
+
+<div class="m-painel">
+  <h3>E Dedo e Leleti?</h3>
+  <p>Os campeões da Kings League treinam com o elenco desde 17 de dezembro, mas o clube não divulgou contrato nem inscrição. Por enquanto, fazem a pré-temporada com o grupo.</p>
+</div>
+
+<h2>Quem chegou, quem renovou, quem saiu</h2>
+<table class="m-tabela">
+  <thead><tr><th>Movimento</th><th>Jogadores</th></tr></thead>
+  <tbody>
+    <tr><td>Chegaram</td><td>Jefferson Maciel, Lucas Ribeiro, Marcelo Hermes, Carlos Eduardo, Perotti</td></tr>
+    <tr><td>Voltou</td><td>Kauan Alemão (Athletico-PR)</td></tr>
+    <tr><td>Renovaram</td><td>Léo Naldi, Ronald Barcellos, Madson, Sander</td></tr>
+    <tr><td>Saíram (Placar)</td><td>Alvariño, Nicolas Careca, Hélio Borges, Carlinhos, Diego Mathias, Maykon Jesus, Carlão, Vinícius Paiva, Titi Ortiz, Jhilmar Lora</td></tr>
+  </tbody>
+</table>
+
+<h2>Análise: onde ainda faltam peças</h2>
+<p>Na leitura do portal, o elenco tem base para o Paulistão, mas ainda não tem tamanho de Série A. Três pontos merecem atenção:</p>
+<ol>
+  <li><strong>Centroavante:</strong> sem Robson, o próprio executivo fala em dois nomes para a posição.</li>
+  <li><strong>Zaga:</strong> se Patrick for vendido, a zaga perde o jogador mais experiente no sistema de Enderson, mesmo com três chegadas.</li>
+  <li><strong>Profundidade:</strong> com Paulistão, Copa do Brasil e Série A, o Tigre vai precisar de mais opções do que o elenco que subiu.</li>
+</ol>
+<p>A boa notícia é que boa parte da espinha dorsal do título foi mantida, junto com o técnico Enderson Moreira. Com reforços pontuais, o Tigre chega a janeiro como um time que se conhece, e isso, num campeonato curto como o Paulistão, vale muito.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-patrick-sao-paulo-proposta',
+    titulo: 'São Paulo faz proposta por Patrick, zagueiro do título da Série B; o que está em jogo para o Tigre',
+    slug: 'patrick-sao-paulo-proposta-zagueiro-furia-novorizontino',
+    categoria: 'Mercado',
+    resumo_ia: 'Segundo o Lance!, o São Paulo fez proposta formal pelo zagueiro Patrick, com aval de Rafael Guanaes. Valor e formato não foram divulgados, e o FURIA Novorizontino ainda não se manifestou. O portal analisa o peso da saída na zaga reformulada.',
+    titulo_seo: 'São Paulo faz proposta por Patrick, do Novorizontino',
+    descricao_seo: 'Segundo o Lance!, o São Paulo fez proposta formal pelo zagueiro Patrick, do FURIA Novorizontino. Veja o que se sabe, os números e o que muda na zaga do Tigre.',
+    palavras_chave: ['Patrick Novorizontino', 'Patrick São Paulo', 'zagueiro Patrick', 'proposta São Paulo Novorizontino', 'Rafael Guanaes', 'mercado Novorizontino', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'O São Paulo fez proposta por Patrick?', resposta: 'Segundo o Lance!, que cita a ESPN como primeira a noticiar, o São Paulo fez uma proposta formal pelo zagueiro, com aval do técnico Rafael Guanaes. O FURIA Novorizontino não se manifestou.' },
+      { pergunta: 'Qual o valor da proposta por Patrick?', resposta: 'O valor e o formato do negócio, compra ou empréstimo, não foram divulgados.' },
+      { pergunta: 'Até quando vai o contrato de Patrick com o Novorizontino?', resposta: 'Na base de contratos do Portal O Novorizontino, o vínculo vai até dezembro de 2027.' },
+    ],
+    enquete: { pergunta: 'O Tigre deve vender Patrick ao São Paulo?', opcoes: ['Sim, se a proposta for boa', 'Não, ele é peça da Série A', 'Só com reposição garantida'] },
+    conteudo: PATRICK_SAO_PAULO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/patrick-sao-paulo-proposta-zagueiro-furia-novorizontino.webp',
+    capa_mobile: '/img/materias/patrick-sao-paulo-proposta-zagueiro-furia-novorizontino-mobile.webp',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-18T11:05:00-03:00' /* agendar: 2026-12-18T15:00:00-03:00 */,
+    fonte_nome: 'Lance! (com informação da ESPN); FURIA Novorizontino',
+    fonte_url: 'https://www.onovorizontino.com.br/mercado',
+  },
+  {
+    id: 'estatica-pre-temporada-tres-dias',
+    titulo: 'Avaliações, academia, campo e os campeões da Kings League: como foram os três primeiros dias da pré-temporada do Tigre',
+    slug: 'pre-temporada-furia-novorizontino-tres-dias-treinos-dedo-leleti',
+    categoria: 'Clube',
+    resumo_ia: 'Desde a reapresentação, o elenco do FURIA Novorizontino passou por avaliações em cinco grupos, treina em dois períodos no CT Gino de Biasi e tem Dedo e Leleti, da FURIA, no grupo. O portal reúne o dia a dia e analisa a preparação para a estreia em 10 de janeiro.',
+    titulo_seo: 'Pré-temporada do Novorizontino: os três primeiros dias',
+    descricao_seo: 'Avaliações, academia, treinos em dois períodos e Dedo e Leleti no grupo: veja como foram os três primeiros dias da pré-temporada do FURIA Novorizontino.',
+    palavras_chave: ['pré-temporada Novorizontino', 'treino Novorizontino', 'Dedo Novorizontino', 'Leleti Novorizontino', 'Enderson Moreira', 'CT Gino de Biasi', 'FURIA Novorizontino 2027'],
+    faq: [
+      { pergunta: 'Quando o Novorizontino se reapresentou?', resposta: 'Na quarta-feira, 16 de dezembro, no CT Gino de Biasi, com avaliações físicas e exames médicos divididos em cinco grupos.' },
+      { pergunta: 'Dedo e Leleti foram contratados pelo Novorizontino?', resposta: 'O clube informou que os dois treinam com o elenco desde 17 de dezembro, mas não divulgou contrato nem inscrição em competições.' },
+    ],
+    enquete: { pergunta: 'Dedo e Leleti merecem chance no profissional?', opcoes: ['Sim, os dois', 'Só um deles', 'Ainda é cedo'] },
+    conteudo: TREINOS_PRE_TEMPORADA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/pre-temporada-furia-novorizontino-tres-dias-treinos-dedo-leleti.webp',
+    capa_mobile: '/img/materias/pre-temporada-furia-novorizontino-tres-dias-treinos-dedo-leleti-mobile.webp',
+    credito_capa: 'Fotos: Ozzair Jr. e Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-18T11:04:00-03:00' /* agendar: 2026-12-19T10:00:00-03:00 */,
+    fonte_nome: 'FURIA Novorizontino (site oficial e redes sociais)',
+    fonte_url: 'https://www.onovorizontino.com.br/elenco',
+  },
+  {
+    id: 'estatica-copinha-2027-jau-guia',
+    titulo: 'Copinha 2027 em Jaú: tabela do Tigre, como chegar, onde ficar, ingresso e onde assistir',
+    slug: 'copinha-2027-jau-novorizontino-tabela-como-chegar-onde-ficar-ingressos',
+    categoria: 'Serviço',
+    resumo_ia: 'O FURIA Novorizontino está no grupo 11 da Copa São Paulo, em Jaú, contra Bahia (04/01), XV de Jaú (07/01) e Ji-Paraná (10/01). Guia com tabela, distância, hotéis, como foi a entrada em 2026 e transmissão.',
+    titulo_seo: 'Copinha 2027 em Jaú: guia do Novorizontino',
+    descricao_seo: 'Tabela do Novorizontino na Copinha 2027 em Jaú (grupo 11), distância de Novo Horizonte, onde ficar, como foi o ingresso em 2026 e onde assistir.',
+    palavras_chave: ['Copinha 2027', 'Copinha Jaú', 'Novorizontino Copinha', 'Copa São Paulo 2027 grupo 11', 'Bahia x Novorizontino', 'XV de Jaú x Novorizontino', 'Novorizontino x Ji-Paraná'],
+    faq: [
+      { pergunta: 'Quando o Novorizontino joga na Copinha 2027?', resposta: 'Segundo a tabela da FPF: Bahia x Novorizontino em 04/01, às 21h; XV de Jaú x Novorizontino em 07/01, às 19h; e Novorizontino x Ji-Paraná em 10/01, às 15h.' },
+      { pergunta: 'Quanto custa o ingresso da Copinha em Jaú?', resposta: 'A FPF ainda não divulgou as regras de 2027. Em 2026, a entrada no Jauzão foi gratuita, com retirada online, cadastro facial e doação de 1 kg de alimento.' },
+      { pergunta: 'Qual a distância de Novo Horizonte a Jaú?', resposta: 'Cerca de 123 km de estrada, segundo a calculadora DistanceCalculator.' },
+    ],
+    enquete: { pergunta: 'Até onde o Tigre vai na Copinha 2027?', opcoes: ['Fase de grupos', 'Mata-mata inicial', 'Quartas ou semi', 'Final no Pacaembu'] },
+    conteudo: COPINHA_JAU.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/copinha-2027-jau-novorizontino-tabela-como-chegar-onde-ficar-ingressos.webp',
+    capa_mobile: '/img/materias/copinha-2027-jau-novorizontino-tabela-como-chegar-onde-ficar-ingressos-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-18T11:03:00-03:00' /* agendar: 2026-12-19T18:00:00-03:00 */,
+    fonte_nome: 'FPF (tabela via Futebol Interior), AtletaPro, Diário do Norte, XV de Jaú, Brasilturis, Panrotas, DistanceCalculator',
+    fonte_url: 'https://www.onovorizontino.com.br/base',
+  },
+  {
+    id: 'estatica-paulistao-2027-oito-jogos',
+    titulo: 'Paulistão 2027: os oito jogos do Tigre na primeira fase, o formato e onde o campeonato vai ser decidido',
+    slug: 'paulistao-2027-tabela-novorizontino-oito-jogos-analise',
+    categoria: 'Análise',
+    resumo_ia: 'Vice-campeão paulista, o FURIA Novorizontino estreia contra o Corinthians em 10/01 e faz quatro jogos no Jorjão e quatro fora na primeira fase. O portal explica o formato com 16 clubes e analisa a tabela rodada a rodada.',
+    titulo_seo: 'Paulistão 2027: tabela e análise do Novorizontino',
+    descricao_seo: 'Os oito jogos do FURIA Novorizontino no Paulistão 2027, o formato com 16 clubes e quartas em jogo único, e a análise do portal rodada a rodada.',
+    palavras_chave: ['Paulistão 2027', 'tabela Paulistão 2027', 'Novorizontino Paulistão', 'Corinthians x Novorizontino', 'jogos do Novorizontino', 'formato Paulistão 2027'],
+    faq: [
+      { pergunta: 'Quando o Novorizontino estreia no Paulistão 2027?', resposta: 'Em 10 de janeiro, contra o Corinthians, na Arena de Itaquera. O horário ainda vai ser definido pela FPF.' },
+      { pergunta: 'Como funciona o Paulistão 2027?', resposta: 'Segundo a Gazeta Esportiva, são 16 clubes em quatro potes e uma tabela única. Os oito primeiros vão às quartas, em jogo único, e os dois últimos caem para a A2.' },
+    ],
+    enquete: { pergunta: 'Qual o objetivo do Tigre no Paulistão 2027?', opcoes: ['Classificar', 'Semifinal', 'Voltar à final', 'Ser campeão'] },
+    conteudo: PAULISTAO_TABELA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/paulistao-2027-tabela-novorizontino-oito-jogos-analise.webp',
+    capa_mobile: '/img/materias/paulistao-2027-tabela-novorizontino-oito-jogos-analise-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-18T11:02:00-03:00' /* agendar: 2026-12-20T10:00:00-03:00 */,
+    fonte_nome: 'Federação Paulista de Futebol; Gazeta Esportiva; Placar',
+    fonte_url: 'https://www.onovorizontino.com.br/tabela',
+  },
+  {
+    id: 'estatica-estreia-itaquera-guia',
+    titulo: 'Estreia em Itaquera: como ir de Novo Horizonte à Arena para Corinthians x FURIA Novorizontino',
+    slug: 'estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar',
+    categoria: 'Serviço',
+    resumo_ia: 'Guia para a estreia do FURIA Novorizontino no Paulistão, em 10 de janeiro, na Arena de Itaquera: estrada, ônibus até o Tietê, metrô até Corinthians-Itaquera, estacionamento e o que ainda falta ser divulgado.',
+    titulo_seo: 'Como ir de Novo Horizonte a Itaquera na estreia',
+    descricao_seo: 'Carro, ônibus e metrô: como ir de Novo Horizonte à Arena de Itaquera para Corinthians x FURIA Novorizontino, em 10/01. Horário e ingressos ainda a definir.',
+    palavras_chave: ['Corinthians x Novorizontino', 'como chegar Arena de Itaquera', 'Novo Horizonte São Paulo ônibus', 'estreia Novorizontino Paulistão', 'Neo Química Arena', 'caravana Novorizontino'],
+    faq: [
+      { pergunta: 'Qual o horário de Corinthians x Novorizontino?', resposta: 'A Federação Paulista de Futebol ainda não divulgou o horário. O jogo é no domingo, 10 de janeiro, na Arena de Itaquera.' },
+      { pergunta: 'Como chegar de metrô à Arena de Itaquera?', resposta: 'Pela Linha 3-Vermelha até a estação Corinthians-Itaquera, que também recebe a Linha 11-Coral da CPTM. Segundo o Lance!, a caminhada até o estádio leva de 10 a 15 minutos.' },
+    ],
+    enquete: { pergunta: 'Você vai a Itaquera ver a estreia?', opcoes: ['Vou de carro', 'Vou de caravana ou ônibus', 'Vou ver pela TV'] },
+    conteudo: ESTREIA_ITAQUERA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar.webp',
+    capa_mobile: '/img/materias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-18T11:01:00-03:00' /* agendar: 2026-12-20T14:00:00-03:00 */,
+    fonte_nome: 'Federação Paulista de Futebol; Lance!; EmSampa; Omio',
+    fonte_url: 'https://www.onovorizontino.com.br/tabela',
+  },
+  {
+    id: 'estatica-elenco-setor-por-setor',
+    titulo: 'O elenco do Tigre setor por setor a três semanas da estreia: quem chegou, quem renovou, quem saiu e onde faltam peças',
+    slug: 'elenco-furia-novorizontino-2027-setor-por-setor',
+    categoria: 'Análise',
+    resumo_ia: 'Cinco reforços, quatro renovações, uma volta de empréstimo e dez saídas: o portal passa o elenco do FURIA Novorizontino a limpo, do gol ao ataque, e aponta centroavante, zaga e profundidade como os pontos que ainda pedem reforço.',
+    titulo_seo: 'Elenco do Novorizontino 2027 setor por setor',
+    descricao_seo: 'Quem chegou, quem renovou e quem saiu do FURIA Novorizontino, setor por setor, e onde ainda faltam peças a três semanas da estreia no Paulistão.',
+    palavras_chave: ['elenco Novorizontino 2027', 'reforços Novorizontino', 'saídas Novorizontino', 'FURIA Novorizontino elenco', 'centroavante Novorizontino', 'Patrick Novorizontino'],
+    faq: [
+      { pergunta: 'Quais são os reforços do Novorizontino para 2027?', resposta: 'Até 20 de dezembro, o clube anunciou Jefferson Maciel, Lucas Ribeiro, Marcelo Hermes, Carlos Eduardo e Perotti, e recebeu de volta Kauan Alemão.' },
+      { pergunta: 'Quem renovou com o Novorizontino?', resposta: 'Léo Naldi, Ronald Barcellos, Madson e Sander, segundo o clube.' },
+    ],
+    enquete: { pergunta: 'Qual setor mais precisa de reforço agora?', opcoes: ['Centroavante', 'Zaga', 'Laterais', 'Meio-campo'] },
+    conteudo: ELENCO_POR_SETOR.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/elenco-furia-novorizontino-2027-setor-por-setor.webp',
+    capa_mobile: '/img/materias/elenco-furia-novorizontino-2027-setor-por-setor-mobile.webp',
+    credito_capa: 'Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-18T11:00:00-03:00' /* agendar: 2026-12-20T18:00:00-03:00 */,
+    fonte_nome: 'FURIA Novorizontino; Placar; Lance!; CNN; entrevista exclusiva ao Portal O Novorizontino',
+    fonte_url: 'https://www.onovorizontino.com.br/elenco',
+  },
   {
     id: 'estatica-exclusivo-edgard-montemor-entrevista',
     titulo: 'Exclusivo: Edgard Montemor revela o plano do Tigre para a Série A e avisa: “A gente deve trazer dois centroavantes”',
