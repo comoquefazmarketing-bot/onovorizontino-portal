@@ -59,6 +59,7 @@ const F = '/tigre-fc/atletas';
 // Cup Nations com a Seleção, treinam com o elenco na pré-temporada do Paulistão desde 17/12, segundo o site do clube.
 // O clube não falou em contrato nem em inscrição em competição oficial; por isso o status 'integrado' e contrato vazio.
 // Posições: Dedo é defensor (Bahia Notícias e TV Sim, 17/12; Flashscore), Leleti é atacante (Bahia Notícias 17/12; O Povo, jul/26).
+// Fotos de Dedo e Leleti: recorte da foto do treino de 17/12 no site do clube (crédito Ozzair Jr. / FURIA Novorizontino); quem é quem confirmado pelo Felipe.
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
   ({ id, nome, posicao, numero, status, contratoAte, ...extra, foto: extra.foto === undefined ? `${F}/${id}.webp` : (extra.foto || undefined) });
 
@@ -80,7 +81,7 @@ export const ELENCO_2027: Atleta2027[] = [
   a('patrick', 'Patrick', 'ZAG', 4, 'contrato', '2027-12'),
   a('eduardo-brock', 'Eduardo Brock', 'ZAG', 14, 'contrato', '2027-12'),
   a('gabriel-bahia', 'Gabriel Bahia', 'ZAG', 26, 'definir', '2026-12'),
-  a('dedo', 'Dedo', 'ZAG', undefined, 'integrado', '', { detalhe: 'Defensor · FURIA na Kings League', foto: '' }),
+  a('dedo', 'Dedo', 'ZAG', undefined, 'integrado', '', { detalhe: 'Defensor · FURIA na Kings League' }),
   a('kauan-alemao', 'Kauan Alemão', 'ZAG', undefined, 'contrato', '', { detalhe: 'Zagueiro · volta de empréstimo ao Athletico-PR', foto: '' }),
   // Volantes
   a('luis-oyama', 'Luís Oyama', 'VOL', 6, 'renovado', '2027-12'),
@@ -96,7 +97,7 @@ export const ELENCO_2027: Atleta2027[] = [
   // Atacantes
   a('carlos-eduardo', 'Carlos Eduardo', 'ATA', undefined, 'reforco', '', { detalhe: 'Atacante · ex-Mirassol' }),
   a('perotti', 'Perotti', 'ATA', undefined, 'reforco', '2028-12', { detalhe: 'Centroavante · ex-Sport', foto: '' }),
-  a('leleti', 'Leleti', 'ATA', undefined, 'integrado', '', { detalhe: 'Atacante · FURIA na Kings League', foto: '' }),
+  a('leleti', 'Leleti', 'ATA', undefined, 'integrado', '', { detalhe: 'Atacante · FURIA na Kings League' }),
   a('reidiney', 'Reidiney', 'ATA', undefined, 'definir', '2026-12'),
   a('ronald-barcellos', 'Ronald Barcellos', 'ATA', 7, 'renovado', ''),
   a('jardiel', 'Jardiel', 'ATA', 40, 'definir', '2026-12'),
