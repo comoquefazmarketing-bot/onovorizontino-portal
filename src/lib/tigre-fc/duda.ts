@@ -21,6 +21,7 @@ import { diaSP } from './progresso';
 import { alertasDosRelatos, saudeDoSite, limparRelatos } from './sentinela';
 import { varrerRadar, limparRadar } from './radar';
 import { publicarVerdes } from '@/lib/publicacao-auto';
+import { alertasDaRedacao } from './vigia-redacao';
 
 const MIN = 60_000, H = 3_600_000;
 export type Nivel = 'critico' | 'atencao' | 'info';
@@ -317,6 +318,8 @@ export async function rodarDuda(o: { forcar?: boolean } = {}) {
   const agora = Date.now();
   const respondidas = await responderPendentes(3).catch(() => 0);
   const { alertas, correcoes } = await vigiar(agora);
+  // Vigia da Redação (elenco e revisão das automáticas): roda na própria rota e deixa a lista no Redis
+  alertas.push(...(await alertasDaRedacao().catch(() => [])));
   const sinc = await sincronizarAlertas(alertas);
   await boletins(await partidasDaVigia(), agora).catch((e) => registrar(`Duda boletins: ${(e as Error).message}`));
 
@@ -358,10 +361,10 @@ export async function painelDuda() {
   await garantirSchema();
   const alertas = await sql(`SELECT * FROM tfc_alertas WHERE resolvido_em IS NULL ORDER BY CASE nivel WHEN 'critico' THEN 0 WHEN 'atencao' THEN 1 ELSE 2 END, criado_em`);
   const resolvidos = await sql(`SELECT chave, nivel, texto, resolvido_em FROM tfc_alertas WHERE resolvido_em > now() - interval '3 days' ORDER BY resolvido_em DESC LIMIT 15`);
-  let ultimo: unknown = null, resumo: unknown = null;
+  let ultimo: unknown = null, resumo: unknown = null, boletim: unknown = null;
   if (kvDisponivel) {
-    const [a, b] = (await kvPipeline([['GET', 'tfc:duda:ultimo'], ['GET', 'tfc:duda:resumo']]).catch(() => [null, null])) as [string | null, string | null];
-    try { ultimo = a ? JSON.parse(a) : null; resumo = b ? JSON.parse(b) : null; } catch { /* ok */ }
+    const [a, b, c] = (await kvPipeline([['GET', 'tfc:duda:ultimo'], ['GET', 'tfc:duda:resumo'], ['GET', 'tfc:redacao:boletim']]).catch(() => [null, null, null])) as [string | null, string | null, string | null];
+    try { ultimo = a ? JSON.parse(a) : null; resumo = b ? JSON.parse(b) : null; boletim = c ? JSON.parse(c) : null; } catch { /* ok */ }
   }
   // Jogadores ainda sem reconhecer (para associar à mão)
   const pend: { partida: string; nome: string; numero: number | null }[] = [];
@@ -371,6 +374,6 @@ export async function painelDuda() {
     config: { ia: iaDisponivel, provedor: provedorIa, whatsapp: whatsappDisponivel, push: pushDisponivel, redis: kvDisponivel },
     alertas: alertas.map((a) => ({ chave: a.chave, nivel: a.nivel, texto: a.texto, acao: a.acao, desde: a.criado_em })),
     resolvidos: resolvidos.map((a) => ({ chave: a.chave, nivel: a.nivel, texto: a.texto, em: a.resolvido_em })),
-    ultimo, resumo, pendentesElenco: pend,
+    ultimo, resumo, boletim, pendentesElenco: pend,
   };
 }

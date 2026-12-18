@@ -13,6 +13,9 @@ jobs:
       - name: Chamar a automação
         run: |
           curl -fsS --max-time 90 -A "tigre-fc-agendador" "https://www.onovorizontino.com.br/api/tigre-fc/auto" || echo "falhou (tenta de novo em 10 min)"
+      - name: Vigia da redação (elenco, revisão das automáticas e boletins)
+        run: |
+          curl -fsS --max-time 70 -A "tigre-fc-agendador" "https://www.onovorizontino.com.br/api/tigre-fc/redacao" || echo "falhou (tenta de novo em 10 min)"
       - name: Programação de e-mails (Bom dia, Tigre)
         run: |
           curl -fsS --max-time 70 -A "tigre-fc-agendador" "https://www.onovorizontino.com.br/api/newsletter/programa" || echo "falhou (tenta de novo em 10 min)"

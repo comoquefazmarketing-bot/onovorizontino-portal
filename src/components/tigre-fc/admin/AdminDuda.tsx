@@ -10,6 +10,7 @@ type Painel = {
   alertas: Alerta[]; resolvidos: Alerta[];
   ultimo: { t: string; correcoes: string[]; respondidas: number } | null;
   resumo: { t: string; texto: string } | null;
+  boletim?: { t: string; titulo: string; texto: string } | null;
   pendentesElenco: { partida: string; nome: string; numero: number | null }[];
   caixa: { contagem: Record<string, number>; mensagens: Msg[] };
 };
@@ -104,6 +105,14 @@ export default function AdminDuda({ avisar }: { avisar: (ok: boolean, t: string)
         <details className="mt-4 rounded-xl border border-white/10 p-3">
           <summary className="cursor-pointer text-xs font-black uppercase tracking-widest text-zinc-300">📊 Último resumo · {fmt(p.resumo.t)}</summary>
           <pre className="mt-2 whitespace-pre-wrap font-sans text-sm text-zinc-300">{p.resumo.texto}</pre>
+        </details>
+      )}
+
+      {/* Boletim da redação (vigia: 6h40, 14h20, 21h10) */}
+      {p?.boletim && (
+        <details className="mt-4 rounded-xl border border-white/10 p-3">
+          <summary className="cursor-pointer text-xs font-black uppercase tracking-widest text-zinc-300">📰 {p.boletim.titulo} · {fmt(p.boletim.t)}</summary>
+          <pre className="mt-2 whitespace-pre-wrap font-sans text-sm text-zinc-300">{p.boletim.texto}</pre>
         </details>
       )}
 

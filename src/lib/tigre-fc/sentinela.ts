@@ -63,7 +63,7 @@ async function sondar(url: string, init: RequestInit = {}, ms = 6000): Promise<{
   } finally { clearTimeout(t); }
 }
 
-const PAGINAS = ['/', '/tigre-fc', '/tigre-fc/entrar', '/api/tigre-fc/rodada'];
+const PAGINAS = ['/', '/noticias', '/mercado', '/tabela', '/elenco', '/apoie', '/tigre-fc', '/tigre-fc/entrar', '/api/tigre-fc/rodada'];
 
 /** Confere páginas principais, login e dependências externas. Guarda o resultado 10 min no Redis. */
 export async function saudeDoSite(): Promise<Alerta[]> {
