@@ -242,14 +242,14 @@ async function linkResponde(url: string): Promise<boolean | null> {
 export type ResultadoRevisao = { revisadas: Revisao[]; comProblema: Revisao[]; ia: boolean; alertas: Alerta[] };
 
 /** Revisa cada matéria automática das últimas 26 h uma vez; problemas ficam em aberto por 48 h. */
-export async function revisarMaterias(o: { simular?: boolean; limite?: number } = {}): Promise<ResultadoRevisao> {
+export async function revisarMaterias(o: { simular?: boolean; limite?: number; horas?: number } = {}): Promise<ResultadoRevisao> {
   const simular = Boolean(o.simular);
   await garantirSchema();
   const feitas = new Set(await kvJson<string[]>('tfc:redacao:revisadas', []));
   const linhas = await sql(`SELECT slug, titulo, conteudo, imagem_capa, fonte_nome, fonte_url, criado_em FROM tfc_materias_auto
     WHERE criado_em > now() - interval '7 days' ORDER BY criado_em DESC LIMIT 80`);
   const titulos = linhas.map((l) => l.titulo ?? '');
-  const alvo = linhas.filter((l) => Date.parse(l.criado_em!) > Date.now() - 26 * H && Date.parse(l.criado_em!) <= Date.now() && (simular || !feitas.has(l.slug!)))
+  const alvo = linhas.filter((l) => Date.parse(l.criado_em!) > Date.now() - (o.horas ?? 26) * H && Date.parse(l.criado_em!) <= Date.now() && (simular || !feitas.has(l.slug!)))
     .slice(0, o.limite ?? 4);
   const revisadas: Revisao[] = [];
   for (const l of alvo) {
@@ -296,11 +296,11 @@ export async function montarBoletim(nome: string, desde: Date, ctx: { elenco?: R
   const sim = (v: unknown) => v === true || v === 't' || v === 'true';
   const furos = itens.filter((i) => sim(i.furo));
   const oficiais = itens.filter((i) => sim(i.oficial) || i.categoria === 'oficial');
-  const linha = (i: Record<string, unknown>) => `• ${i.faixa === 'verde' ? '🟢' : i.faixa === 'amarelo' ? '🟡' : '⚪'} ${i.termometro ?? '–'} · ${i.titulo} (${i.fonte}${sim(i.furo) ? ', possível furo' : sim(i.oficial) ? ', oficial' : ''})${i.publicado_slug ? ' · já publicada' : ''}\n  ${i.link}`;
+  const linha = (i: Record<string, unknown>) => `• ${i.faixa === 'verde' ? '🟢' : i.faixa === 'amarelo' ? '🟡' : '⚪'} ${i.termometro ?? '–'} · ${i.titulo} (${i.fonte}${sim(i.furo) ? ', possível furo' : sim(i.oficial) ? ', oficial' : ''})${i.publicado_slug ? ' · já publicada' : ''}`;
 
   const partes = [
     `📰 Boletim ${nome} · ${fmt(new Date())} (desde ${fmt(desde)})`,
-    itens.length ? `\n📡 ${itens.length} notícia(s) nova(s) no Radar${furos.length ? `, ${furos.length} possível(is) furo(s)` : ''}${oficiais.length ? `, ${oficiais.length} oficial(is)` : ''}:\n${itens.slice(0, 10).map(linha).join('\n')}${itens.length > 10 ? `\n…e mais ${itens.length - 10} no Radar.` : ''}`
+    itens.length ? `\n📡 ${itens.length} notícia(s) nova(s) no Radar${furos.length ? `, ${furos.length} possível(is) furo(s)` : ''}${oficiais.length ? `, ${oficiais.length} oficial(is)` : ''}:\n${itens.slice(0, 10).map(linha).join('\n')}${itens.length > 10 ? `\n…e mais ${itens.length - 10} no Radar.` : ''}\nOs links estão no Radar da Redação, no painel.`
       : '\n📡 Nada novo no Radar desde o último boletim.',
     auto.length ? `\n✅ Publicadas sozinhas: ${auto.map((a) => `${a.titulo} (${BASE_SITE}/noticias/${a.slug})`).join(' | ')}` : '\n✅ Nenhuma matéria publicada sozinha no período.',
   ];
@@ -374,11 +374,11 @@ export async function rodarVigiaRedacao(avisar: (chave: string, curto: string, c
 }
 
 /** Ensaio sem gravar nada e sem avisar ninguém: o que a vigia faria agora. */
-export async function simularVigia(o: { boletim?: boolean } = {}) {
+export async function simularVigia(o: { boletim?: boolean; horas?: number } = {}) {
   const t0 = Date.now();
   const [elenco, revisao] = await Promise.all([
     checarElenco({ simular: true }).catch((e) => ({ erro: (e as Error).message })),
-    revisarMaterias({ simular: true, limite: 3 }).catch((e) => ({ erro: (e as Error).message })),
+    revisarMaterias({ simular: true, limite: 3, horas: Math.min(168, o.horas ?? 26) }).catch((e) => ({ erro: (e as Error).message })),
   ]);
   const boletim = o.boletim ? await montarBoletim('(ensaio)', new Date(Date.now() - 8 * H), {
     elenco: 'erro' in elenco ? undefined : elenco, revisao: 'erro' in revisao ? undefined : revisao,

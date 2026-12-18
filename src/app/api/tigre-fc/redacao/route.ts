@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
     const s = lerSessao(req);
     if (!previa && (!s || !ehAdmin(s.email))) return NextResponse.json({ ok: false }, { status: 403 });
     try {
-      return NextResponse.json({ ok: true, ...(await simularVigia({ boletim: req.nextUrl.searchParams.get('boletim') === '1' })) },
+      return NextResponse.json({ ok: true, ...(await simularVigia({ boletim: req.nextUrl.searchParams.get('boletim') === '1', horas: Number(req.nextUrl.searchParams.get('horas')) || undefined })) },
         { headers: { 'Cache-Control': 'private, no-store' } });
     } catch (e) { return NextResponse.json({ ok: false, motivo: String((e as Error).message).slice(0, 160) }, { status: 500 }); }
   }
