@@ -63,7 +63,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
   const selo = (rar === 'ouro' || rar === 'prata') && atleta
     ? atleta.contratoAte
       ? `ATÉ ${MESES[Number(atleta.contratoAte.slice(5, 7)) - 1] ?? ''}/${atleta.contratoAte.slice(2, 4)}`
-      : atleta.status === 'reforco' ? 'REFORÇO' : 'NO ELENCO'
+      : atleta.status === 'reforco' ? 'REFORÇO' : atleta.status === 'integrado' ? 'INTEGRADO' : 'NO ELENCO'
     : R.selo;
 
   return (

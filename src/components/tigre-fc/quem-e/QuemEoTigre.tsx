@@ -25,7 +25,7 @@ type Stats = { jogos: number; vitorias: number; sequencia: number; melhor: numbe
 const DESFOQUE = [26, 20, 14, 9, 5, 2];
 const MAX = 6;
 const STATS0: Stats = { jogos: 0, vitorias: 0, sequencia: 0, melhor: 0, dist: [0, 0, 0, 0, 0, 0], ultimo: 0 };
-const SITUACAO: Record<string, string> = { renovado: 'Renovou', contrato: 'Contrato 27+', definir: 'A definir', reforco: 'Reforço' };
+const SITUACAO: Record<string, string> = { renovado: 'Renovou', contrato: 'Contrato 27+', definir: 'A definir', reforco: 'Reforço', integrado: 'Integrado' };
 const COR: Record<Estado, string> = { certo: 'bg-green-500 text-black border-green-400', perto: 'bg-yellow-400 text-black border-yellow-300', errado: 'bg-zinc-800 text-zinc-300 border-zinc-700' };
 const EMOJI: Record<Estado, string> = { certo: '🟩', perto: '🟨', errado: '⬛' };
 
