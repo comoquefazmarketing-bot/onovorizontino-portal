@@ -29,12 +29,13 @@ export function numeroDoDia(dia = diaSP()) {
 
 // Ciclo 1 (desafios #1 a #25, de 29/11 a 23/12/2026): congelado com o elenco em que foi sorteado, para a mudança do
 // elenco de 17/12 não trocar o desafio do dia nem os já jogados. Robson saiu do elenco e Ronald Barcellos renovou
-// (contrato não divulgado); aqui ficam como estavam no sorteio. O elenco novo vale a partir do desafio #26 (24/12).
+// (contrato não divulgado); Rômulo saiu em 19/12 (volta ao Palmeiras). Aqui ficam como estavam no sorteio. O elenco novo vale a partir do desafio #26 (24/12).
 const CICLO_1 = ['jordi', 'cesar-augusto', 'joao-scapin', 'lucas-ribeiro', 'paulo-henrique', 'madson', 'sander', 'arthur-barbosa',
   'jefferson-maciel', 'patrick', 'eduardo-brock', 'gabriel-bahia', 'luis-oyama', 'juninho', 'leo-naldi', 'miguel-contiero',
   'diego-galo', 'tavinho', 'romulo', 'matheus-bianqui', 'hector-bianchi', 'robson', 'reidiney', 'ronald-barcellos', 'jardiel'];
 const COMO_NO_CICLO_1: Record<string, Atleta2027> = {
   robson: { id: 'robson', nome: 'Robson', posicao: 'ATA', numero: 11, status: 'definir', contratoAte: '2026-12', foto: '/tigre-fc/atletas/robson.webp' },
+  romulo: { id: 'romulo', nome: 'Rômulo', posicao: 'MEI', numero: 10, status: 'definir', contratoAte: '2026-12', foto: '/tigre-fc/atletas/romulo.webp', detalhe: 'Meia-atacante · Seleção da Série B' },
   'ronald-barcellos': { id: 'ronald-barcellos', nome: 'Ronald Barcellos', posicao: 'ATA', numero: 7, status: 'definir', contratoAte: '2026-11', foto: '/tigre-fc/atletas/ronald-barcellos.webp' },
 };
 
