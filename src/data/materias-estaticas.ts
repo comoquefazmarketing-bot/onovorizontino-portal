@@ -2530,6 +2530,186 @@ const TREINOS_PRE_TEMPORADA = `
 <p>A estreia do FURIA Novorizontino no Paulistão é em <strong>10 de janeiro</strong>, contra o Corinthians, na Arena de Itaquera. Três dias depois, o Tigre recebe o Capivariano no Jorjão.</p>
 `;
 
+const BAHIA_X_NOVORIZONTINO_COPINHA = `
+<p class="m-credito">Copa São Paulo de Futebol Júnior 2027 · grupo 11 · 1ª rodada</p>
+
+<p>A estreia da base do FURIA Novorizontino na Copinha 2027 é logo contra o adversário mais pesado do grupo. <strong>Bahia x Novorizontino</strong> abre a campanha do Tigre na <strong>segunda-feira, 4 de janeiro, às 21h (horário de Brasília), no Estádio Zezinho Magalhães, o Jauzão, em Jaú</strong>. O portal reuniu tudo o que o torcedor precisa saber: onde assistir, como funciona a entrada, como chegar de Novo Horizonte, a tabela do grupo 11, quem é o Bahia sub-20 e por que este primeiro jogo pesa tanto na classificação.</p>
+
+<div class="m-stats">
+  <div><b>04/01</b><span>segunda-feira</span></div>
+  <div><b>21h</b><span>horário de Brasília</span></div>
+  <div><b>Jauzão</b><span>Jaú (SP)</span></div>
+</div>
+
+<div class="m-painel">
+  <h3>Ficha do jogo</h3>
+  <ul>
+    <li><b>Jogo:</b> Bahia x Novorizontino</li>
+    <li><b>Competição:</b> Copa São Paulo de Futebol Júnior 2027, grupo 11, 1ª rodada</li>
+    <li><b>Data e hora:</b> segunda-feira, 4 de janeiro de 2027, às 21h (Brasília)</li>
+    <li><b>Local:</b> Estádio Zezinho Magalhães (Jauzão), em Jaú (SP)</li>
+    <li><b>Transmissão:</b> a FPF ainda não confirmou qual emissora mostra este jogo</li>
+    <li><b>Ingresso:</b> as regras de entrada da Copinha 2027 ainda não foram divulgadas</li>
+  </ul>
+</div>
+<p>Data, horário e estádio são os da tabela da Federação Paulista de Futebol, publicados pelo site Bahia Notícias em 16 de dezembro e pela reprodução da tabela no Futebol Interior.</p>
+
+<h2>Onde assistir Bahia x Novorizontino</h2>
+<p>A Copinha 2027 tem quatro casas de transmissão anunciadas. Segundo o site AtletaPro e o The Rio Times, a <strong>Record</strong> vai mostrar ao menos quatro jogos na TV aberta, incluindo as semifinais e a final. A <strong>XSports</strong> prevê 56 partidas, com sinal também no YouTube. A <strong>CazéTV</strong> e o <strong>canal do Paulistão</strong> transmitem jogos no YouTube. O próprio Bahia, em seu site oficial, cita CazéTV, canal do Paulistão e Record como as transmissões da competição.</p>
+<p>O que ainda falta é a definição jogo a jogo. Para alguns clubes, a tabela da FPF já traz a emissora de cada partida: segundo a Tribuna de Jundiaí, a estreia do Corinthians, por exemplo, vai passar na Record. Para Bahia x Novorizontino, o portal não encontrou até agora nenhuma indicação oficial de transmissão. Por isso, a recomendação é conferir a programação das quatro emissoras no dia. O portal informa o torcedor assim que a transmissão estiver confirmada.</p>
+
+<h2>Ingresso: o que se sabe</h2>
+<p>A FPF ainda não publicou as regras de entrada da Copinha 2027, e nenhum dos sites consultados pelo portal até 19 de dezembro trazia preço ou canal de retirada. A referência é a edição passada. Em 2026, segundo o XV de Jaú, a entrada no Jauzão foi <strong>gratuita</strong>, com retirada antecipada e online na plataforma oficial da federação, <strong>cadastro facial obrigatório</strong>, escolha de setor e até cinco ingressos por cadastro. O clube da casa também pedia a doação de 1 kg de alimento não perecível.</p>
+<p>Se o modelo se repetir, o torcedor de Novo Horizonte precisa fazer o cadastro com antecedência, antes de pegar a estrada. Um jogo às 21h de uma segunda-feira tende a ter público menor do que os do XV de Jaú, o que costuma facilitar a entrada, mas não dispensa a retirada do ingresso.</p>
+
+<h2>Como chegar ao Jauzão saindo de Novo Horizonte</h2>
+<p>De Novo Horizonte a Jaú são <strong>cerca de 123 km de estrada</strong>, segundo a calculadora de distâncias DistanceCalculator. Na estimativa do portal, a viagem leva uma hora e meia ou mais. Para chegar ao estádio, basta procurar por Estádio Zezinho Magalhães no aplicativo de mapas, que mostra o caminho e o trânsito do momento.</p>
+<p>O ponto de atenção é a volta. Com a bola rolando às 21h, o jogo termina perto das 23h, e quem voltar no mesmo dia chega a Novo Horizonte depois da 0h30. Para quem prefere dormir em Jaú, o <a href="/noticias/copinha-2027-jau-novorizontino-tabela-como-chegar-onde-ficar-ingressos">guia da Copinha em Jaú</a> traz as opções de hotel da cidade e o restante da tabela.</p>
+
+<h2>A tabela do grupo 11</h2>
+<table class="m-tabela">
+  <thead><tr><th>Data</th><th>Horário</th><th>Jogo</th></tr></thead>
+  <tbody>
+    <tr><td>Seg, 04/01</td><td>18h45</td><td>XV de Jaú x Ji-Paraná</td></tr>
+    <tr class="m-destaque"><td>Seg, 04/01</td><td>21h</td><td>Bahia x <b>Novorizontino</b></td></tr>
+    <tr><td>Qui, 07/01</td><td>16h45</td><td>Ji-Paraná x Bahia</td></tr>
+    <tr class="m-destaque"><td>Qui, 07/01</td><td>19h</td><td>XV de Jaú x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>Dom, 10/01</td><td>15h</td><td><b>Novorizontino</b> x Ji-Paraná</td></tr>
+    <tr><td>Dom, 10/01</td><td>17h15</td><td>XV de Jaú x Bahia</td></tr>
+  </tbody>
+</table>
+<p>Todos os jogos do grupo são no Jauzão, segundo a tabela da FPF. A Copinha 2027 tem <strong>128 clubes em 32 grupos de quatro</strong>: cada time enfrenta os outros três uma vez, e os <strong>dois primeiros avançam</strong> para o mata-mata em jogo único. Segundo o AtletaPro, empate no mata-mata vai direto para os pênaltis. A competição começa em 2 de janeiro e a final está marcada para 25 de janeiro, aniversário da cidade de São Paulo.</p>
+
+<h2>Quem é o Bahia na Copinha</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>A campanha de 2026</h3>
+    <p>Segundo o Bahia Notícias, o Bahia passou invicto pela primeira fase da Copinha 2026 e caiu na segunda fase, nos pênaltis, para o Atlético do Piauí. Uma eliminação dolorosa para quem chegou entre os favoritos do grupo.</p>
+  </div>
+  <div class="m-painel">
+    <h3>O melhor resultado</h3>
+    <p>A melhor campanha do clube baiano foi em 2011, quando chegou à final e perdeu para o Flamengo por 2 a 1. O próprio Bahia diz, em seu site, que vai a Jaú em busca do primeiro título da competição.</p>
+  </div>
+</div>
+<p>O time sub-20 é comandado pelo técnico <strong>Gustavo Almeida</strong>, segundo o Bahia Notícias. Clube de Série A e com a gestão do Grupo City desde 2023, o Bahia chega a Jaú como o adversário de maior porte do grupo. Na tabela, ainda tem a vantagem de estrear contra o Tigre antes de encarar o Ji-Paraná e o dono da casa.</p>
+
+<h2>O Tigre na Copinha: de onde a base vem</h2>
+<p>A base do Novorizontino tem histórico recente de campanhas fortes. Na <strong>Copinha 2024</strong>, o Tigre chegou às <strong>quartas de final</strong>, depois de vencer o São Paulo de virada, por 3 a 2, nas oitavas, em Araraquara, segundo o Soccerway. No mesmo ano, o sub-20 foi <strong>finalista do Campeonato Paulista da categoria</strong>, contra o São Paulo, segundo o Lance!.</p>
+<p>Na <strong>Copinha 2026</strong>, o caminho foi mais curto. O Tigre passou da fase de grupos e caiu na segunda fase para o Fortaleza, por 2 a 1, no Estádio Nogueirão, em Mogi das Cruzes, em 13 de janeiro, segundo o jornal O Povo. Em 2027, a base estreia com o novo nome do clube e no primeiro ano da história do time principal na Série A, o que aumenta a atenção sobre quem pode ser observado pela comissão técnica de Enderson Moreira.</p>
+
+<h2>Análise: por que a estreia pesa tanto</h2>
+<p>Num grupo de quatro com duas vagas, a primeira rodada costuma desenhar o resto. Pelo porte, Bahia e Novorizontino aparecem como os candidatos naturais às vagas, com o XV de Jaú empurrado pela torcida e o Ji-Paraná, de Rondônia, como a incógnita. Por isso, Bahia x Novorizontino tem cara de jogo que vale a liderança do grupo logo na largada.</p>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Se o Tigre vencer</h3>
+    <p>Chega à segunda rodada com três pontos sobre o rival mais forte e pode jogar por um empate com o XV de Jaú. A classificação fica perto de ser resolvida antes do domingo.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Se o Tigre perder</h3>
+    <p>Não está fora, mas passa a depender de vencer o XV de Jaú, com o estádio a favor do adversário, e o Ji-Paraná no domingo. A margem de erro some na quinta-feira.</p>
+  </div>
+</div>
+<p>Um empate, na leitura do portal, não seria mau resultado: mantém o Tigre na briga direta pela vaga e transfere a pressão para o jogo contra o dono da casa.</p>
+<p>Para o clube, a Copinha é a maior vitrine da base no país. Para o torcedor, é a chance de ver de perto quem pode subir ao profissional nos próximos anos. E, para o projeto da FURIA, que fala em formar e revelar, um Tigre competitivo em Jaú ajuda a mostrar que a era nova não se resume ao time de cima.</p>
+
+<h2>Enquanto isso, no profissional</h2>
+<p>Seis dias depois da estreia em Jaú, o time principal estreia no Paulistão contra o Corinthians, em Itaquera, no mesmo domingo do último jogo da base no grupo. No <a href="/tigre-fc">Tigre FC</a>, o jogo do portal, a escalação para a primeira rodada já pode ser montada com o <a href="/elenco">elenco 2027</a>. Todos os jogos do Tigre estão na <a href="/tabela">Tabela</a>, e as notícias da base ficam na página <a href="/base">Base</a>.</p>
+
+<p>Por respeito às regras do portal, esta cobertura não publica nomes nem fotos de atletas menores de idade.</p>
+`;
+
+const CORINTHIANS_X_FURIA_ESTREIA = `
+<p class="m-credito">Paulistão 2027 · 1ª rodada · a estreia oficial do FURIA Novorizontino</p>
+
+<p>É o jogo que abre a era FURIA Novorizontino. <strong>Corinthians x FURIA Novorizontino</strong> é no <strong>domingo, 10 de janeiro de 2027, na Neo Química Arena, em Itaquera</strong>, pela primeira rodada do Paulistão. Dez meses depois de o Tigre eliminar o Corinthians na semifinal do estadual, os dois voltam a se encontrar, agora com o Novorizontino de nome novo, camisa nova e vaga garantida na Série A. O portal reuniu o que já se sabe sobre horário, transmissão e ingressos, o retrospecto, o momento de cada time e como o Tigre pode entrar em campo.</p>
+
+<div class="m-stats">
+  <div><b>10/01</b><span>domingo</span></div>
+  <div><b>1ª</b><span>rodada do Paulistão</span></div>
+  <div><b>Itaquera</b><span>Neo Química Arena</span></div>
+</div>
+
+<div class="m-painel">
+  <h3>Ficha do jogo</h3>
+  <ul>
+    <li><b>Jogo:</b> Corinthians x FURIA Novorizontino</li>
+    <li><b>Competição:</b> Campeonato Paulista 2027, 1ª rodada</li>
+    <li><b>Data:</b> domingo, 10 de janeiro de 2027</li>
+    <li><b>Horário:</b> ainda não divulgado pela FPF</li>
+    <li><b>Local:</b> Neo Química Arena, Avenida Miguel Ignácio Curi, 111, Itaquera, São Paulo</li>
+    <li><b>Transmissão:</b> emissora do jogo ainda não definida; HBO Max tem todos os jogos</li>
+    <li><b>Ingressos:</b> venda ainda não aberta</li>
+  </ul>
+</div>
+
+<h2>Qual o horário de Corinthians x FURIA Novorizontino?</h2>
+<p>A Federação Paulista de Futebol ainda não divulgou o horário. A tabela da primeira fase, publicada em novembro, trouxe só as datas, e a própria FPF informou que os horários seriam definidos depois, junto com as emissoras. Na consulta mais recente do portal, em 19 de dezembro, o site Itatiaia ainda registrava que "os horários ainda serão definidos pela FPF".</p>
+<p>Há um precedente que ajuda a planejar: em 2026, a federação divulgou a tabela detalhada, com dia e hora de cada jogo, em 20 de dezembro, segundo a Gazeta Esportiva. Por isso, a expectativa é que o horário da estreia saia nas próximas semanas. Assim que ele for anunciado, o portal publica uma nova matéria.</p>
+
+<h2>Onde assistir ao vivo</h2>
+<p>Os direitos do Paulistão não mudaram para 2027. Segundo o Diário do Grande ABC, o campeonato vai passar na <strong>Record</strong>, na TV aberta, na <strong>TNT</strong>, na TV fechada, na <strong>CazéTV</strong>, no YouTube, e no <strong>HBO Max</strong>, que transmite todas as partidas. O site Meio &amp; Mensagem também cita Record, CazéTV e TNT Sports entre as transmissoras atuais do estadual.</p>
+<div class="m-painel">
+  <h3>O que dá para garantir hoje</h3>
+  <p>Pelo que o Diário do Grande ABC publicou, quem assina o <b>HBO Max</b> vai conseguir ver Corinthians x FURIA Novorizontino, porque o serviço tem todos os jogos. Se o jogo também vai estar na Record, na TNT ou na CazéTV, só a grade da FPF vai dizer. Na leitura do portal, jogos dos grandes da capital costumam ganhar espaço na grade, o que pesa a favor de uma transmissão em mais de uma tela.</p>
+</div>
+
+<h2>Ingressos e torcida visitante</h2>
+<p>O Corinthians ainda não abriu a venda de ingressos nem informou o setor, o portão e a carga destinados à torcida do FURIA Novorizontino. O que se sabe, pelo guia do Lance!, é que a Arena tem portões nos quatro lados: oeste (A, B e D), leste (H a N), norte (O, P e Q, das organizadas cadastradas na FPF) e sul (E e F). O setor visitante vai constar no anúncio oficial.</p>
+<p>Quem pensa em ir precisa ficar atento a dois pontos. O primeiro é a data da abertura da venda, que costuma sair na semana do jogo. O segundo é o cadastro: a Lei Geral do Esporte exige reconhecimento facial na entrada dos estádios com mais de 20 mil lugares, e a Arena está nesse grupo, então vale deixar o cadastro pronto assim que a venda for anunciada.</p>
+
+<h2>Como chegar a Itaquera</h2>
+<p>De Novo Horizonte à capital são <strong>cerca de 410 km</strong>, com sete praças de pedágio, segundo o guia de estradas EmSampa. De transporte público, o caminho é a rodoviária até o Terminal Tietê e, de lá, o metrô até a estação <strong>Corinthians-Itaquera</strong>, na Linha 3-Vermelha. O passo a passo completo, com ônibus, estacionamento e dicas para a volta, está no <a href="/noticias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar">guia de como ir de Novo Horizonte a Itaquera</a>.</p>
+
+<h2>Retrospecto: o Corinthians leva vantagem, mas o último jogo foi do Tigre</h2>
+<p>Segundo a Gazeta Esportiva, antes da semifinal de 2026 os dois clubes tinham <strong>30 jogos</strong>, com <strong>16 vitórias do Corinthians</strong>, <strong>7 do Novorizontino</strong> e <strong>7 empates</strong>. Nos 11 duelos anteriores à semifinal, o Corinthians tinha vencido oito, contra duas vitórias do Tigre e um empate.</p>
+<div class="m-painel">
+  <h3>28 de fevereiro de 2026 · Novorizontino 1 × 0 Corinthians</h3>
+  <p>Na semifinal do Paulistão 2026, no Jorjão, Mayk fez o gol da vitória aos 28 minutos do segundo tempo, segundo a Band. O resultado levou o Tigre à sua primeira final estadual em 36 anos. Na decisão, o Palmeiras ficou com o título, e o Novorizontino terminou como vice-campeão paulista.</p>
+</div>
+<p>Pela conta do portal, a partir dos números da Gazeta, a vitória na semifinal deixou o confronto em 31 jogos, com 16 vitórias do Corinthians, 8 do Novorizontino e 7 empates. Agora, o reencontro é em Itaquera, onde a pressão está toda do lado de lá.</p>
+
+<h2>O momento do Corinthians</h2>
+<p>O adversário chega à estreia em transição. O técnico é o holandês <strong>Clarence Seedorf</strong>, anunciado em outubro de 2026 com contrato até o fim de 2027, no lugar de Fernando Diniz, segundo o jornal O Povo e o site Bem Paraná. Segundo a Revista Oeste, o Corinthians terminou o Brasileirão de 2026 em 12º lugar, com 47 pontos, longe do rebaixamento e com vaga na Copa Sul-Americana.</p>
+<ul>
+  <li><strong>Reapresentação:</strong> o elenco deve voltar aos treinos em 26 de dezembro, no CT Joaquim Grava, segundo a Revista Oeste. Serão cerca de duas semanas de preparação até a estreia.</li>
+  <li><strong>Nova gestão:</strong> a nova diretoria assume em 4 de janeiro, seis dias antes do jogo, e pretende contratar um executivo de futebol, segundo a mesma publicação.</li>
+  <li><strong>Elenco indefinido:</strong> a Revista Oeste informa que o contrato de Jesse Lingard termina em 31 de dezembro, que Yuri Alberto pediu rescisão na Justiça do Trabalho e que o empréstimo de Kaio César acaba em dezembro.</li>
+</ul>
+<p>O Corinthians também está no centro de uma negociação que interessa ao torcedor do Tigre: o atacante Gui Negão, de 19 anos, é disputado por FURIA Novorizontino e Internacional para um empréstimo, segundo a imprensa. O portal explicou o caso na matéria sobre a <a href="/noticias/gui-negao-corinthians-furia-novorizontino-internacional-disputa-proposta">disputa por Gui Negão</a>.</p>
+
+<h2>O momento do FURIA Novorizontino</h2>
+<p>O Tigre chega com a base do trabalho mantida. Enderson Moreira, técnico do título da Série B, renovou até o fim de 2027. O elenco se reapresentou em 16 de dezembro, com cinco reforços oficiais até aqui: Jefferson Maciel, Lucas Ribeiro, Marcelo Hermes, Carlos Eduardo e Perotti. Léo Naldi, Ronald Barcellos, Madson e Sander renovaram, e Kauan Alemão voltou de empréstimo.</p>
+<p>O mercado segue aberto. Segundo o ge e o jornalista Lucas Rossafa, o clube encaminhou o meia Eduardo e o volante Neto Moura, do Mirassol, que ainda não foram anunciados; o portal detalhou o caso na matéria sobre a <a href="/noticias/eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados">dupla do Mirassol</a>. E, em entrevista exclusiva ao portal, o executivo de futebol Edgard Montemor avisou que o clube deve trazer dois centroavantes. O que for anunciado até 10 de janeiro pode mudar o time da estreia.</p>
+
+<h2>Prováveis escalações: o que dá para dizer hoje</h2>
+<p>A três semanas do jogo, nenhum veículo publicou provável escalação de nenhum dos dois times, e nem o Corinthians nem o Tigre fizeram jogo-treino aberto. Qualquer lista agora seria chute. O que o portal pode fazer é mostrar com que peças o Tigre conta hoje, pelo <a href="/elenco">elenco 2027</a>, e como elas se encaixam na ideia de jogo que levou o time ao título da Série B.</p>
+<div class="m-painel">
+  <h3>Um time possível do Tigre, na leitura do portal</h3>
+  <p class="m-ficha">Jordi; Madson, Jefferson Maciel, Eduardo Brock e Sander; Luís Oyama, Léo Naldi e Matheus Bianqui; Diego Galo, Carlos Eduardo e Perotti.</p>
+  <p class="m-ficha-tec">Exercício do portal com os jogadores do elenco atual. Não é escalação divulgada pelo clube nem por outro veículo.</p>
+</div>
+<p>O exercício parte da espinha dorsal do título: Jordi no gol, Madson e Sander nas laterais, Oyama e Bianqui no meio. As mudanças estão onde o elenco mais perdeu. Na zaga, sai Carlinhos, que voltou ao Noroeste, e Jefferson Maciel aparece como opção natural ao lado de Brock, com Lucas Ribeiro, Kauan Alemão e Patrick na disputa. Patrick, aliás, é dúvida: segundo o Lance!, o São Paulo fez proposta formal pelo zagueiro. No ataque, sem o artilheiro Robson, que segundo a Placar recusou a renovação, Perotti e Carlos Eduardo são os reforços para a frente.</p>
+<p>Do lado do Corinthians, com contratos terminando, um pedido de rescisão na Justiça e a nova diretoria chegando seis dias antes do jogo, o portal não arrisca nomes. O mais provável é que Seedorf só defina o time na semana da estreia.</p>
+
+<h2>Análise: o que está em jogo em Itaquera</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Pelo lado do Tigre</h3>
+    <p>É a estreia oficial do novo nome e da nova camisa, diante de um estádio cheio e de uma das maiores audiências que o clube pode ter numa primeira rodada. Um bom resultado vira cartão de visita da era FURIA. E o Tigre leva uma vantagem que não aparece na tabela: entra com um time que se conhece e com o técnico do título da Série B.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Pelo lado do Corinthians</h3>
+    <p>Diretoria nova, elenco em mudança e a lembrança da eliminação em casa do Tigre em 2026. A estreia em casa pesa: o torcedor vai cobrar resposta imediata. Ao mesmo tempo, é o adversário com mais recursos, e jogar em Itaquera continua sendo um dos desafios mais duros do estado.</p>
+  </div>
+</div>
+<p>Na leitura do portal, um empate fora de casa seria um bom começo para o Tigre, que recebe Capivariano e Red Bull Bragantino no Jorjão nas duas rodadas seguintes. Com 16 clubes numa tabela única e oito vagas nas quartas, os pontos em casa costumam decidir a classificação, e um tropeço em Itaquera não define nada. Mas, depois de eliminar o Corinthians em 2026, o torcedor tem direito de sonhar com mais.</p>
+<p>Há também quem veja a estreia de outro jeito: para parte da torcida, o jogo é menos sobre os três pontos e mais sobre mostrar, logo no primeiro domingo do ano, que o vice-campeão paulista não foi acaso. É essa a régua que o Tigre leva a São Paulo.</p>
+<p>No mesmo domingo, a base do Tigre fecha a fase de grupos da Copinha contra o Ji-Paraná, às 15h, em Jaú. Vai ser um dia cheio para quem é aurinegro.</p>
+
+<h2>Jogue com o portal</h2>
+<p>No <a href="/tigre-fc">Tigre FC</a>, o jogo do portal, você monta o seu time para a primeira rodada do Paulistão e crava o placar de Corinthians x FURIA Novorizontino antes do prazo. A <a href="/jogo/paulistao-2027-r1-corinthians">página do jogo</a> reúne a ficha e o acompanhamento, e os oito jogos da primeira fase estão na <a href="/tabela">Tabela</a>.</p>
+`;
+
 const COPINHA_JAU = `
 <p class="m-credito">Serviço · Copa São Paulo de Futebol Júnior 2027</p>
 
@@ -3139,6 +3319,58 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     credito_capa: 'Arte: Portal O Novorizontino',
     criado_em: '2026-12-20T14:00:00-03:00',
     fonte_nome: 'Federação Paulista de Futebol; Lance!; EmSampa; Omio',
+    fonte_url: 'https://www.onovorizontino.com.br/tabela',
+  },
+  {
+    id: 'estatica-bahia-x-novorizontino-copinha-2027',
+    titulo: 'Bahia x Novorizontino na Copinha 2027: horário, onde assistir, ingresso e como chegar ao Jauzão',
+    slug: 'bahia-x-novorizontino-copinha-2027-horario-onde-assistir-ingresso-jauzao',
+    categoria: 'Base',
+    resumo_ia: 'A base do FURIA Novorizontino estreia na Copinha 2027 contra o Bahia, segunda-feira, 04/01, às 21h, no Jauzão, em Jaú. Veja onde assistir, como foi a entrada em 2026, como chegar de Novo Horizonte, a tabela do grupo 11 e a análise do jogo.',
+    titulo_seo: 'Bahia x Novorizontino na Copinha: horário e onde assistir',
+    descricao_seo: 'Bahia x Novorizontino pela Copinha 2027: segunda, 04/01, às 21h, no Jauzão, em Jaú. Onde assistir, ingresso, como chegar e a tabela do grupo 11.',
+    palavras_chave: ['Bahia x Novorizontino', 'Bahia x Novorizontino Copinha', 'Copinha 2027', 'Novorizontino Copinha 2027', 'Copinha Jaú', 'Jauzão Copinha', 'onde assistir Copinha', 'Bahia sub-20 Copinha', 'grupo 11 Copinha 2027'],
+    faq: [
+      { pergunta: 'Quando é Bahia x Novorizontino na Copinha 2027?', resposta: 'Na segunda-feira, 4 de janeiro de 2027, às 21h (horário de Brasília), pela primeira rodada do grupo 11, segundo a tabela da FPF.' },
+      { pergunta: 'Onde é o jogo Bahia x Novorizontino?', resposta: 'No Estádio Zezinho Magalhães, o Jauzão, em Jaú (SP), sede do grupo 11 da Copinha 2027.' },
+      { pergunta: 'Onde assistir Bahia x Novorizontino?', resposta: 'A FPF ainda não confirmou a emissora deste jogo. A Copinha 2027 tem transmissões de Record, XSports, CazéTV e do canal do Paulistão no YouTube.' },
+      { pergunta: 'Quanto custa o ingresso da Copinha em Jaú?', resposta: 'As regras de 2027 ainda não foram divulgadas. Em 2026, a entrada no Jauzão foi gratuita, com retirada online, cadastro facial e doação de 1 kg de alimento.' },
+    ],
+    enquete: { pergunta: 'Qual o seu palpite para Bahia x Novorizontino?', opcoes: ['Vitória do Tigre', 'Empate', 'Vitória do Bahia'] },
+    conteudo: BAHIA_X_NOVORIZONTINO_COPINHA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/bahia-x-novorizontino-copinha-2027-horario-onde-assistir-ingresso-jauzao.webp',
+    capa_mobile: '/img/materias/bahia-x-novorizontino-copinha-2027-horario-onde-assistir-ingresso-jauzao-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    /* agendar: sugestão sáb 02/01/2027 10h (abertura da Copinha). Prévia com data no passado só para aparecer. */
+    criado_em: '2026-12-19T14:35:00-03:00',
+    fonte_nome: 'FPF (tabela via Bahia Notícias e Futebol Interior), EC Bahia, AtletaPro, The Rio Times, Tribuna de Jundiaí, XV de Jaú, Soccerway, Lance!, O Povo, DistanceCalculator',
+    fonte_url: 'https://www.onovorizontino.com.br/base',
+  },
+  {
+    id: 'estatica-corinthians-x-furia-novorizontino-estreia-2027',
+    titulo: 'Corinthians x FURIA Novorizontino: onde assistir, horário, ingressos e prováveis escalações da estreia no Paulistão 2027',
+    slug: 'corinthians-x-furia-novorizontino-onde-assistir-horario-ingressos-escalacoes-paulistao-2027',
+    categoria: 'Paulistão',
+    resumo_ia: 'O FURIA Novorizontino estreia no Paulistão 2027 contra o Corinthians, domingo, 10/01, na Neo Química Arena. Veja onde assistir, o que falta sobre horário e ingressos, o retrospecto, o momento dos dois times e com que peças o Tigre conta.',
+    titulo_seo: 'Corinthians x Novorizontino: onde assistir e horário',
+    descricao_seo: 'Corinthians x FURIA Novorizontino, 10/01, na Neo Química Arena, pela 1ª rodada do Paulistão 2027: onde assistir, horário, ingressos e escalações.',
+    palavras_chave: ['Corinthians x Novorizontino', 'Corinthians x FURIA Novorizontino', 'onde assistir Corinthians x Novorizontino', 'horário Corinthians x Novorizontino', 'Paulistão 2027 1ª rodada', 'estreia Novorizontino Paulistão 2027', 'ingressos Corinthians x Novorizontino', 'escalação Novorizontino', 'Neo Química Arena'],
+    faq: [
+      { pergunta: 'Quando é Corinthians x FURIA Novorizontino?', resposta: 'No domingo, 10 de janeiro de 2027, na Neo Química Arena, em Itaquera, pela primeira rodada do Paulistão 2027.' },
+      { pergunta: 'Qual o horário de Corinthians x Novorizontino?', resposta: 'A Federação Paulista de Futebol ainda não divulgou o horário do jogo.' },
+      { pergunta: 'Onde assistir Corinthians x Novorizontino?', resposta: 'Segundo o Diário do Grande ABC, o HBO Max transmite todos os jogos do Paulistão 2027. Record, TNT e CazéTV também têm direitos, mas a FPF ainda não definiu quem mostra este jogo.' },
+      { pergunta: 'Qual o retrospecto entre Corinthians e Novorizontino?', resposta: 'Segundo a Gazeta Esportiva, eram 30 jogos antes da semifinal de 2026, com 16 vitórias do Corinthians, 7 do Novorizontino e 7 empates. Na semifinal, o Tigre venceu por 1 a 0.' },
+    ],
+    enquete: { pergunta: 'Qual o seu palpite para a estreia em Itaquera?', opcoes: ['Vitória do Tigre', 'Empate', 'Vitória do Corinthians'] },
+    conteudo: CORINTHIANS_X_FURIA_ESTREIA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/corinthians-x-furia-novorizontino-onde-assistir-horario-ingressos-escalacoes-paulistao-2027.webp',
+    capa_mobile: '/img/materias/corinthians-x-furia-novorizontino-onde-assistir-horario-ingressos-escalacoes-paulistao-2027-mobile.webp',
+    credito_capa: 'Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    /* agendar: sugestão sex 08/01/2027 10h. Antes, conferir horário, transmissão e ingressos. Prévia com data no passado só para aparecer. */
+    criado_em: '2026-12-19T14:30:00-03:00',
+    fonte_nome: 'FPF (tabela via Itatiaia e Placar), Diário do Grande ABC, Meio & Mensagem, Gazeta Esportiva, Band, Lance!, Revista Oeste, O Povo, Bem Paraná, Placar, EmSampa',
     fonte_url: 'https://www.onovorizontino.com.br/tabela',
   },
   {
