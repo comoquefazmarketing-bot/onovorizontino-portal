@@ -2783,7 +2783,222 @@ const FURIA_VISITA_UNIFORMES = `
 <p>Para o torcedor, a mudança é visível: a camisa da estreia contra o Corinthians, em 10 de janeiro, pode não ser exatamente a mesma do fim da temporada. Para Novo Horizonte, a notícia é boa: o clube que leva o nome da cidade para a elite vai ter parte do seu uniforme finalizada aqui. O portal vai acompanhar a visita e trazer novidades assim que houver.</p>
 `;
 
+const DUPLA_MIRASSOL = `
+<p class="m-credito">Mercado · informação do ge e do jornalista Lucas Rossafa, publicada em 18/12</p>
+
+<p>O FURIA Novorizontino encaminhou a contratação de dois jogadores do Mirassol para a temporada 2027: o meia <strong>Eduardo</strong>, de 37 anos, artilheiro do time do Vale em 2026, e o volante <strong>Neto Moura</strong>, de 30, o jogador que mais vezes vestiu a camisa do Mirassol na história. As informações foram publicadas na quinta-feira (18) pelo jornalista Lucas Rossafa e pelo <strong>ge</strong>, e repercutidas por O Dia, FogãoNET e outros veículos. <strong>O clube ainda não anunciou nenhum dos dois.</strong></p>
+
+<p>Se os acertos forem confirmados, o Tigre vai tirar do principal rival regional duas peças que ajudaram o Mirassol a viver a melhor fase da sua história, com o 4º lugar no Brasileirão de 2025 e a estreia na Libertadores em 2026. E vai somar experiência de Série A a um elenco que se prepara para a primeira temporada na elite.</p>
+
+<div class="m-stats">
+  <div><b>11</b><span>gols de Eduardo em 2026</span></div>
+  <div><b>37</b><span>anos de Eduardo</span></div>
+  <div><b>200</b><span>jogos de Neto Moura pelo Mirassol</span></div>
+  <div><b>30</b><span>anos de Neto Moura</span></div>
+</div>
+
+<h2>O que se sabe até agora</h2>
+<p>Os dois casos têm a mesma origem: contratos que terminam em dezembro e renovações que não aconteceram.</p>
+<ul>
+  <li><strong>Neto Moura:</strong> segundo o ge, o Mirassol tentou renovar, mas as partes não chegaram a um acordo salarial. O Novorizontino entrou na negociação e encaminhou o acerto para 2027.</li>
+  <li><strong>Eduardo:</strong> também não teve o contrato renovado pelo Mirassol. Segundo o FogãoNET, que cita o ge, o acerto com o Tigre está encaminhado, com contrato até dezembro de 2027. O Dia também fala em vínculo de uma temporada.</li>
+</ul>
+<p>Nenhum veículo informou valores. Como os dois deixam o Mirassol ao fim do contrato, a tendência é que cheguem sem custo de transferência, o que combina com o que o executivo Edgard Montemor disse ao portal em <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">entrevista exclusiva</a>: o orçamento do Tigre para a Série A é "muito inferior" ao da maioria dos rivais.</p>
+
+<div class="m-painel">
+  <h3>Situação em 19/12</h3>
+  <p><b>Acertos encaminhados</b>, segundo o ge. <b>Sem anúncio oficial</b> do FURIA Novorizontino. <b>Sem valores</b> divulgados.</p>
+</div>
+
+<h2>Quem é Eduardo</h2>
+<p>Eduardo foi o artilheiro do Mirassol em 2026, com <strong>11 gols em 44 partidas</strong>, somando Brasileirão, Libertadores e Paulistão. Aos 37 anos, terminou a temporada como o jogador que mais balançou as redes num time que disputou três competições e se manteve na Série A, com o 15º lugar.</p>
+<p>Antes do Mirassol, viveu o auge no Botafogo, onde foi <strong>campeão brasileiro e da Libertadores em 2024</strong>. O FogãoNET e o ge tratam Eduardo como meia; O Dia se refere a ele como atacante. Para o Novorizontino, um jogador que transita entre as duas funções e ainda termina o ano como artilheiro é exatamente o que o elenco perdeu.</p>
+
+<h2>Quem é Neto Moura</h2>
+<p>Neto Moura tem <strong>200 partidas pelo Mirassol</strong>, marca que faz dele o jogador com mais jogos na história do clube. Em 2026, entrou em campo 42 vezes, 34 delas como titular, segundo o ge.</p>
+<p>Revelado pelo Sport, chegou ao Mirassol em 2019 para a disputa da Copa Paulista e ficou. Esteve no título da Série D de 2020, no acesso à elite, no 4º lugar do Brasileirão de 2025 e na estreia do clube na Libertadores. Antes, passou por América-MG, Vila Nova, Ponte Preta, Remo e Cruzeiro.</p>
+<p>Os números mostram um volante de regularidade, o tipo de jogador que raramente aparece nos melhores momentos, mas quase sempre aparece na escalação.</p>
+
+<h2>Onde os dois se encaixam no Tigre</h2>
+<p>O elenco campeão da Série B perdeu peças importantes justamente no meio e no ataque. Rômulo, camisa 10 do acesso, voltou ao Palmeiras, dono dos direitos. Robson, artilheiro, não chegou a um acordo financeiro e deixou o clube, segundo o próprio Novorizontino. Marlon se despediu depois de quatro temporadas.</p>
+<p>Para repor, o clube já anunciou cinco reforços: os zagueiros Jefferson Maciel (ex-Avaí) e Lucas Ribeiro (ex-Goiás), o lateral-esquerdo Marcelo Hermes (ex-Criciúma) e os atacantes Carlos Eduardo (ex-Mirassol) e Pedro Perotti (ex-Sport). No meio, a principal notícia até aqui foi a compra de Léo Naldi, que renovou até 2029.</p>
+<p>Neto Moura chega para disputar posição com Naldi ou jogar ao lado dele, numa dupla de volantes de muito fôlego. Eduardo chega para o espaço que Rômulo deixou: o jogador que liga o meio ao ataque e que aparece para finalizar.</p>
+<p>Há ainda um detalhe que chama atenção. Com Eduardo e Neto Moura, o Novorizontino vai ter três jogadores que estavam no Mirassol em 2026, já que Carlos Eduardo também veio de lá. Os três conhecem a Série A, o calor do interior paulista e o jeito de jogar de um clube de cidade pequena que compete com orçamento menor. É exatamente o perfil que Montemor descreveu.</p>
+
+<h2>O que disse a diretoria</h2>
+<p>O clube não se manifestou sobre os dois nomes. Mas, em entrevista publicada no site oficial na sexta-feira (18), Montemor deu pistas do tamanho da reformulação:</p>
+<blockquote class="m-citacao">"Acredito que vamos ter de 11 a 12 nomes, nessa faixa, não tenho como cravar."</blockquote>
+<p>Ele também disse que novos anúncios devem sair "nos próximos dias", ainda pensando no Paulistão. Na mesma entrevista, explicou o método, "Trabalhamos igual o ano de 2026, pegando bastante informação extracampo", e definiu o time que quer ver em campo: "Um time que não entrega uma derrota de forma nenhuma".</p>
+<p>Se Eduardo e Neto Moura forem confirmados, o Tigre vai chegar a sete reforços, além do retorno do zagueiro Kauan Alemão, que estava emprestado ao Athletico-PR. Pela conta do próprio Montemor, ainda faltariam quatro ou cinco nomes.</p>
+
+<h2>O mercado do Tigre até aqui</h2>
+<table class="m-tabela">
+  <thead><tr><th>Data</th><th>Movimento</th><th>Situação</th></tr></thead>
+  <tbody>
+    <tr><td>18/11</td><td>Edgard Montemor renova como executivo</td><td>Oficial</td></tr>
+    <tr><td>30/11</td><td>Enderson Moreira renova como técnico</td><td>Oficial</td></tr>
+    <tr><td>14/12</td><td>Jefferson Maciel e Carlos Eduardo chegam; Léo Naldi é comprado e renova até 2029</td><td>Oficial</td></tr>
+    <tr><td>15/12</td><td>Lucas Ribeiro e Marcelo Hermes são anunciados</td><td>Oficial</td></tr>
+    <tr><td>16/12</td><td>Pedro Perotti assina pré-contrato para 2027 e 2028</td><td>Oficial</td></tr>
+    <tr><td>17/12</td><td>Tigre disputa Gui Negão, do Corinthians, com o Inter</td><td>Negociação, segundo a imprensa</td></tr>
+    <tr class="m-destaque"><td>18/12</td><td><b>Eduardo e Neto Moura encaminhados</b></td><td><b>Acerto encaminhado, segundo o ge</b></td></tr>
+  </tbody>
+</table>
+<p>Em um mês, o Novorizontino segurou o técnico e o executivo do acesso, manteve Léo Naldi e trocou quase todo o setor ofensivo. A dupla do Mirassol seria o primeiro movimento forte no meio-campo desde a saída de Rômulo.</p>
+
+<h2>Os pontos de vista</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>A favor</h3>
+    <p><b>Experiência de Série A:</b> os dois disputaram o Brasileirão de 2025 e de 2026 num time de orçamento modesto. <b>Gols e regularidade:</b> Eduardo fez 11 gols numa temporada de três competições; Neto Moura foi titular em 34 dos 42 jogos. <b>Custo:</b> chegam ao fim do contrato, sem taxa de transferência. <b>Adaptação rápida:</b> conhecem a região, o clima e o calendário do Paulistão.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Contra</h3>
+    <p><b>Idade de Eduardo:</b> aos 37 anos, ele vai ser um dos jogadores mais velhos da Série A de 2027, numa temporada com Paulistão, Brasileirão e Copa do Brasil. <b>Contratos curtos:</b> o vínculo dele, segundo o ge, vai até dezembro de 2027. <b>Mesmo perfil:</b> três jogadores do mesmo clube ajudam na adaptação, mas repetem um time que terminou em 15º.</p>
+  </div>
+</div>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Para o portal, a dupla do Mirassol é uma contratação coerente com o que o Novorizontino sempre fez: buscar jogadores experientes, que conhecem o futebol do interior e que chegam com fome de provar que ainda têm lenha para queimar. Foi assim que o Tigre montou o time do acesso.</p>
+<p>Neto Moura é a aposta mais segura. Aos 30 anos, chega no auge físico, com história de regularidade e liderança num clube que, como o Novorizontino, cresceu degrau por degrau. Pode ser o parceiro ideal para Léo Naldi.</p>
+<p>Eduardo é a aposta mais ousada, e também a mais interessante. Um jogador que foi artilheiro do time aos 37 anos e que ganhou a Libertadores há dois anos não é um veterano de despedida. Mas o Tigre vai precisar administrar a carga de jogos dele com cuidado, e não pode depender só dele para criar.</p>
+<p>O recado mais importante, porém, é outro. Em 2026, o Mirassol era o vizinho que estava um degrau acima. Em 2027, os dois vão estar na Série A, e o Novorizontino vai buscar no rival justamente as peças que fizeram o Mirassol chegar lá. Para a torcida do Tigre, isso tem um sabor especial.</p>
+
+<h2>O que vem agora</h2>
+<p>O próximo passo é o anúncio oficial, que pode sair nos próximos dias, como sugeriu Montemor. O elenco segue em pré-temporada no CT Gino de Biasi, em Novo Horizonte, e a estreia vai ser em 10 de janeiro, contra o Corinthians, em Itaquera, pelo Paulistão.</p>
+<p>O portal vai acompanhar. E você, torcedor: Eduardo e Neto Moura fazem o Tigre mais forte? Vote na enquete abaixo.</p>
+
+<p class="m-credito">Fontes: ge e Lucas Rossafa (via Agência Razão e Jornal Opinião), FogãoNET citando o ge, O Dia, site oficial do FURIA Novorizontino. Fotos dos jogadores: reprodução.</p>
+`;
+
+const GUI_NEGAO_DISPUTA = `
+<p class="m-credito">Mercado · informações de CNN Brasil, TMC, Meu Timão e Esporte News Mundo</p>
+
+<p>O FURIA Novorizontino está numa queda de braço com o Internacional pelo atacante <strong>Gui Negão</strong>, de 19 anos, do Corinthians. Segundo a CNN Brasil, a TMC e o Meu Timão, os dois clubes já acertaram as bases salariais com o jogador, e a escolha agora está com a diretoria corintiana, que tinha a expectativa de definir o destino dele até o fim desta semana. <strong>Até a tarde deste sábado (19), nenhum dos três clubes havia anunciado acordo.</strong></p>
+
+<p>Para o Tigre, que se prepara para a primeira temporada na Série A, a negociação é a mais ousada do mercado até aqui: um jovem campeão da Copa do Brasil, com contrato longo num clube grande e multa de R$ 140 milhões para o mercado nacional.</p>
+
+<div class="m-stats">
+  <div><b>19</b><span>anos</span></div>
+  <div><b>48</b><span>jogos pelo Corinthians</span></div>
+  <div><b>7</b><span>gols</span></div>
+  <div><b>2030</b><span>fim do contrato</span></div>
+</div>
+
+<h2>Quem é Gui Negão</h2>
+<p>Gui Negão tem 19 anos, <strong>48 jogos e 7 gols pelo Corinthians</strong>, segundo a CNN Brasil. Participou da campanha do título da Copa do Brasil de 2025 e tem contrato com o clube paulista até agosto de 2030. As multas rescisórias são de R$ 140 milhões para clubes brasileiros e de 100 milhões de euros para o exterior, segundo o Meu Timão.</p>
+<p>No Corinthians, o entendimento, segundo a Rádio Bandeirantes, é que ele precisa de mais minutos para amadurecer. Daí a ideia de emprestá-lo em 2027.</p>
+
+<h2>O que cada clube oferece</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>FURIA Novorizontino</h3>
+    <p><b>Empréstimo de um ano</b>, com cerca de <b>R$ 1 milhão</b> ao Corinthians pela cessão (Pedro Ramiro, TMC e Meu Timão). <b>Opção de compra</b>, sem obrigação, e <b>salário de cerca de R$ 200 mil</b> por mês, ante os R$ 120 mil que ele recebe hoje (Esporte News Mundo). E a vitrine da <b>Série A</b>.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Internacional</h3>
+    <p><b>Troca</b> com o meia Alan Patrick, de 35 anos, contrato até o fim de 2027 (Meu Timão). Empréstimo com <b>obrigação de compra de 4 milhões de euros</b>, cerca de R$ 24 milhões, se o atacante cumprir metas (Esporte News Mundo). O Inter vai jogar a <b>Série B</b> em 2027.</p>
+  </div>
+</div>
+<p>Segundo o Meu Timão, o Novorizontino vê o cenário como avançado. Mas, segundo o Esporte News Mundo, o Corinthians prefere a proposta do Inter. O VAVEL, citando o Meu Timão, chegou a dizer na quinta (17) que o clube deu aval ao interesse colorado.</p>
+
+<div class="m-painel">
+  <h3>Situação em 19/12</h3>
+  <p><b>Negociação aberta.</b> Corinthians e o jogador preferem o Inter, segundo a imprensa. <b>Nenhum anúncio</b> de Corinthians, Inter ou FURIA Novorizontino.</p>
+</div>
+
+<h2>O que pode decidir a disputa</h2>
+<ol>
+  <li><strong>Dinheiro no médio prazo:</strong> a obrigação de compra do Inter garante ao Corinthians uma venda futura, se as metas forem cumpridas. A proposta do Tigre traz dinheiro agora, R$ 1 milhão, mas deixa a compra como opção.</li>
+  <li><strong>As punições da Fifa:</strong> o Corinthians tem dois transfer bans ativos na Fifa e uma suspensão cautelar de punições na CNRD. Segundo a TMC e o Meu Timão, isso pode travar uma troca: se o Corinthians receber Alan Patrick e não puder registrá-lo, a operação fica presa. A proposta do Tigre, só em dinheiro, não esbarra nesse problema. E o próprio Inter, segundo o Gávea News, ainda precisa resolver punições da Fifa que impedem a inscrição de jogadores.</li>
+  <li><strong>O que o jogador quer:</strong> os dois clubes já acertaram salário com ele, segundo a TMC. O Novorizontino oferece mais salário e a Série A; o Inter oferece a camisa de um clube grande, ainda que na Série B. Segundo o Terra, que reproduz o Gávea News citando a CNN Brasil, o jogador prioriza o Inter, onde veria mais chance de ser titular com Jair Ventura, e o técnico do Corinthians, Clarence Seedorf, apoia a saída.</li>
+</ol>
+
+<h2>Por que o Tigre quer um atacante</h2>
+<p>O Novorizontino perdeu o artilheiro Robson, que não chegou a um acordo financeiro para renovar, segundo o clube. Para repor, já anunciou Carlos Eduardo, ex-Mirassol, e Pedro Perotti, ex-Sport, que fez 18 gols em 2026, 15 deles na Série B, segundo a Gazeta Esportiva.</p>
+<p>Em <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">entrevista exclusiva ao portal</a>, o executivo Edgard Montemor avisou: "A gente deve trazer dois centroavantes". No site oficial, na sexta (18), ele projetou de 11 a 12 reforços no total e disse que novos anúncios devem sair "nos próximos dias".</p>
+<p>Gui Negão seria um nome de outro perfil: jovem, de clube grande e com margem para crescer, ao lado de atacantes experientes como Perotti e Carlos Eduardo.</p>
+
+<h2>O Tigre já fez isso antes</h2>
+<p>Apostar em jogador jovem de clube grande por empréstimo não é novidade em Novo Horizonte. O caso mais recente é o de Rômulo: emprestado pelo Palmeiras, ele foi o camisa 10 do acesso, com 12 gols e 10 assistências na campanha do título da Série B, segundo o ABC do ABC. No fim do ano, voltou ao Palmeiras, que agora usa o meia como moeda numa proposta pelo volante Danilo, do Botafogo.</p>
+<p>O exemplo mostra os dois lados de um empréstimo. O Tigre ganha um jogador decisivo por uma temporada. Mas, se ele brilhar, quem lucra é o dono dos direitos, a não ser que a opção de compra seja viável. Por isso, no caso de Gui Negão, o valor dessa opção, que ainda não foi divulgado, é tão importante quanto o salário.</p>
+
+<h2>Os pontos de vista</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Por que vale a pena</h3>
+    <p><b>Potencial:</b> aos 19 anos, já tem título nacional e quase 50 jogos por um dos maiores clubes do país. <b>Custo controlado:</b> empréstimo de um ano, sem obrigação de compra. <b>Mensagem ao mercado:</b> disputar um jovem do Corinthians com o Inter mostra que a parceria com a FURIA aumentou o poder de atração do clube.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Por que pode não dar certo</h3>
+    <p><b>Salário fora do padrão:</b> R$ 200 mil por mês seria alto para quem admite ter orçamento "muito inferior" ao da maioria da Série A, nas palavras de Montemor. <b>Pouco tempo de clube:</b> ele pode voltar ao Corinthians no fim de 2027. <b>Concorrência pesada:</b> a preferência, segundo a imprensa, é pelo Inter.</p>
+  </div>
+</div>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Para o portal, o simples fato de o Novorizontino estar nessa disputa já diz muito sobre o novo momento do clube. Há um ano, era difícil imaginar o Tigre disputando um atacante do Corinthians, campeão da Copa do Brasil, com um clube do tamanho do Internacional, e oferecendo mais salário.</p>
+<p>A proposta do Tigre é inteligente: sem troca, sem jogador envolvido e sem esbarrar no transfer ban, ela resolve o problema do Corinthians hoje. Se o Corinthians pensar no caixa de curto prazo e no risco de uma troca travada, o Tigre tem chance. Mas o cenário, hoje, é desfavorável: o Corinthians prefere o Inter e, segundo a imprensa, o próprio jogador também.</p>
+<p>O lado preocupante é o salário. Se o valor de R$ 200 mil se confirmar, vai ser um salário alto para um clube que admite ter orçamento menor que o dos rivais, e ele vai precisar caber nas contas sem desequilibrar o vestiário.</p>
+<p>Vencendo ou perdendo, a disputa por Gui Negão mostra que o Tigre de 2027 não quer só veteranos em busca de uma última chance. Quer também apostas com futuro.</p>
+
+<h2>Um detalhe de calendário</h2>
+<p>O Corinthians é justamente o primeiro adversário do Tigre em 2027: a estreia no Paulistão vai ser em 10 de janeiro, em Itaquera. Contratos de empréstimo costumam ter cláusula que impede o jogador de enfrentar o clube dono dos direitos, mas não há informação pública sobre isso neste caso.</p>
+
+<h2>O que vem agora</h2>
+<p>A decisão do Corinthians era esperada para o fim desta semana, segundo a TMC e o Meu Timão. Se houver anúncio de qualquer um dos clubes, o portal publica a definição em uma nova matéria. Enquanto isso, diga na enquete abaixo o que você acha.</p>
+
+<p class="m-credito">Fontes: CNN Brasil, TMC, Meu Timão, Esporte News Mundo (Terra), Gávea News (Terra), VAVEL, Band, Gazeta Esportiva, ABC do ABC, site oficial do FURIA Novorizontino. Foto do jogador: reprodução.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-dupla-mirassol-eduardo-neto-moura',
+    titulo: 'Do rival para o Tigre: FURIA Novorizontino encaminha Eduardo, artilheiro do Mirassol, e Neto Moura, recordista de jogos do vizinho',
+    slug: 'eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados',
+    categoria: 'Mercado',
+    resumo_ia: 'Segundo o ge e o jornalista Lucas Rossafa, o FURIA Novorizontino encaminhou o meia Eduardo, de 37 anos, artilheiro do Mirassol em 2026, e o volante Neto Moura, de 30, recordista de jogos do clube. Os dois deixam o Mirassol ao fim do contrato, e o Tigre ainda não anunciou.',
+    titulo_seo: 'Eduardo e Neto Moura, do Mirassol, encaminhados com o Novorizontino',
+    descricao_seo: 'Segundo o ge, o FURIA Novorizontino encaminhou Eduardo, artilheiro do Mirassol, e Neto Moura, recordista de jogos. Veja números, encaixe e análise.',
+    palavras_chave: ['Eduardo Novorizontino', 'Neto Moura Novorizontino', 'Eduardo Mirassol', 'Neto Moura Mirassol', 'reforços Novorizontino 2027', 'mercado Novorizontino', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Eduardo e Neto Moura já foram anunciados pelo Novorizontino?', resposta: 'Não. Até 19 de dezembro, o clube não tinha anunciado. Segundo o ge, os acertos estão encaminhados.' },
+      { pergunta: 'Quantos gols Eduardo fez em 2026?', resposta: '11 gols em 44 jogos pelo Mirassol, segundo o FogãoNET, que cita o ge. Foi o artilheiro do time na temporada.' },
+      { pergunta: 'Quantos jogos Neto Moura tem pelo Mirassol?', resposta: '200, o recorde do clube, segundo o ge.' },
+    ],
+    enquete: { pergunta: 'Eduardo e Neto Moura no Tigre: aprova?', opcoes: ['Aprovo os dois', 'Só o Neto Moura', 'Só o Eduardo', 'Não aprovo'] },
+    conteudo: DUPLA_MIRASSOL.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados.webp',
+    capa_mobile: '/img/materias/eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados-mobile.webp',
+    credito_capa: 'Fotos: reprodução · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-19T16:00:00-03:00',
+    fonte_nome: 'ge; Lucas Rossafa; FogãoNET; O Dia; FURIA Novorizontino',
+    fonte_url: 'https://www.agenciarazao.com.br/noticia/5101/esporte/recordista-de-jogos-no-mirassol-neto-moura-encaminha-acerto-com-rival-novorizontino.html',
+  },
+  {
+    id: 'estatica-gui-negao-disputa-inter',
+    titulo: 'Gui Negão: o que o FURIA Novorizontino oferece, por que o Corinthians prefere o Inter e o que pode decidir a disputa',
+    slug: 'gui-negao-corinthians-furia-novorizontino-internacional-disputa-proposta',
+    categoria: 'Mercado',
+    resumo_ia: 'O Tigre propôs empréstimo de um ano, cerca de R$ 1 milhão ao Corinthians e salário maior ao atacante de 19 anos, segundo a imprensa. O Inter acena com troca e obrigação de compra, e o Corinthians prefere a proposta colorada. Veja o que pode decidir.',
+    titulo_seo: 'Gui Negão: a proposta do Novorizontino e a disputa com o Inter',
+    descricao_seo: 'O FURIA Novorizontino disputa Gui Negão, do Corinthians, com o Inter. Veja o que cada clube oferece, o que pode decidir e a análise do portal.',
+    palavras_chave: ['Gui Negão Novorizontino', 'Gui Negão Inter', 'Gui Negão Corinthians', 'proposta Novorizontino Gui Negão', 'mercado Novorizontino', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'O Novorizontino vai contratar Gui Negão?', resposta: 'Ainda não há acordo. Segundo a imprensa, o Tigre ofereceu empréstimo de um ano e disputa o jogador com o Internacional, preferido pelo Corinthians.' },
+      { pergunta: 'Quanto o Novorizontino ofereceu por Gui Negão?', resposta: 'Cerca de R$ 1 milhão pela cessão, segundo TMC e Meu Timão, e salário de cerca de R$ 200 mil, segundo o Esporte News Mundo.' },
+      { pergunta: 'Quantos gols Gui Negão tem pelo Corinthians?', resposta: 'Sete gols em 48 jogos, segundo a CNN Brasil.' },
+    ],
+    enquete: { pergunta: 'Gui Negão no Tigre: vale R$ 200 mil por mês?', opcoes: ['Vale, é aposta com futuro', 'Não, prefiro experientes', 'Só com opção de compra barata'] },
+    conteudo: GUI_NEGAO_DISPUTA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/gui-negao-corinthians-furia-novorizontino-internacional-disputa-proposta.webp',
+    capa_mobile: '/img/materias/gui-negao-corinthians-furia-novorizontino-internacional-disputa-proposta-mobile.webp',
+    credito_capa: 'Foto: reprodução · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-19T20:00:00-03:00',
+    fonte_nome: 'CNN Brasil; TMC; Meu Timão; Esporte News Mundo; Gávea News',
+    fonte_url: 'https://www.cnnbrasil.com.br/esportes/futebol/corinthians/gui-negao-fica-perto-de-deixar-o-corinthians-por-emprestimo/',
+  },
   {
     id: 'estatica-furia-visita-uniformes-patches',
     titulo: 'A FURIA vem a Novo Horizonte pelo uniforme: fornecedor local vai aplicar os patches dos patrocinadores',
