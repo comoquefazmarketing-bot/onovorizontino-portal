@@ -2742,7 +2742,74 @@ const ELENCO_POR_SETOR = `
 <p>A boa notícia é que boa parte da espinha dorsal do título foi mantida, junto com o técnico Enderson Moreira. Com reforços pontuais, o Tigre chega a janeiro como um time que se conhece, e isso, num campeonato curto como o Paulistão, vale muito.</p>
 `;
 
+const FURIA_VISITA_UNIFORMES = `
+<p class="m-credito">Clube · apuração do Portal O Novorizontino</p>
+
+<p>A camisa que o torcedor do Tigre viu pela primeira vez na noite de 11 de dezembro está entrando na reta final, e uma parte importante desse trabalho vai acontecer em Novo Horizonte. O <strong>Portal O Novorizontino apurou</strong> que integrantes da <strong>FURIA</strong>, a empresa que assumiu a operação comercial do clube e deu o novo nome ao time, vão estar na cidade na próxima semana para tratar dos uniformes de 2027 com um <strong>fornecedor local</strong>.</p>
+
+<p>Segundo a apuração, esse fornecedor vai ser o responsável por aplicar os <strong>patches dos patrocinadores</strong> nas camisas, e a aplicação vai acontecer aos poucos, <strong>à medida que os acordos de patrocínio forem fechados</strong>. As camisas em si, ainda de acordo com o que o portal apurou, provavelmente já estão em fase final de produção, mas sem as marcas dos patrocinadores.</p>
+
+<div class="m-painel">
+  <h3>O que o portal apurou</h3>
+  <p><b>Visita:</b> integrantes da FURIA em Novo Horizonte na semana que vem. <b>Pauta:</b> os uniformes de 2027. <b>Fornecedor local:</b> vai aplicar os patches dos patrocinadores conforme os contratos forem assinados. <b>Camisas:</b> devem estar quase prontas, ainda sem as marcas. O portal não divulga, por enquanto, o nome da empresa nem quem vem da FURIA.</p>
+</div>
+
+<h2>Por que patch, e não camisa pronta</h2>
+<p>O modelo faz sentido para o momento que o clube vive. Uma camisa de futebol costuma sair da fábrica com todas as marcas já estampadas. Quando ainda há espaços em negociação, essa conta não fecha: cada novo patrocinador exigiria um lote novo ou deixaria um lote inteiro desatualizado. Com o patch aplicado depois, a camisa pode ficar pronta antes, e cada marca entra no uniforme no dia em que o contrato for assinado.</p>
+<p>É também um sinal de que a <strong>FURIA vai seguir negociando espaços</strong> no uniforme ao longo da temporada. Nas imagens oficiais divulgadas pelo clube, a camisa de 2027 já traz a <strong>Trident</strong> no centro do peito, a <strong>Canção</strong> nos dois lados do alto do peito e a <strong>Logitech</strong> nas costas, acima do número, com a <strong>Physicus</strong> como fornecedora de material esportivo. O patrocínio da Canção foi anunciado para o <strong>Paulistão de 2027</strong>, segundo a Máquina do Esporte, o que reforça a ideia de um uniforme que vai mudar de acordo com a competição e com os acordos que forem chegando.</p>
+
+<figure>
+  <img src="/img/materias/uniforme-1-2027.webp" alt="Uniforme 1 do FURIA Novorizontino 2027, camisa listrada amarela e preta com Trident, Canção, Physicus e Logitech, frente e costas, e calção escuro" loading="lazy">
+  <figcaption>O uniforme 1 de 2027 nas imagens oficiais, com as marcas já anunciadas · Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>Onde os patches costumam entrar</h2>
+<p>Na camisa apresentada, os espaços mais nobres já estão ocupados. Ficam livres pontos que, no futebol brasileiro, costumam receber patrocinadores secundários: as <strong>mangas</strong>, a parte de baixo da frente, a <strong>barra das costas</strong> e o <strong>calção</strong>. Quais desses espaços vão ser vendidos, e para quem, a FURIA ainda não anunciou. Na capa desta matéria, os círculos amarelos marcam alguns desses pontos apenas como ilustração.</p>
+
+<h2>Novo Horizonte dentro da camisa</h2>
+<p>Se a apuração se confirmar como o portal ouviu, a cidade ganha mais um papel no manto de 2027. A participação local já vinha desde a criação: segundo a Tribuna de Jundiaí, em reportagem de 12 de dezembro, o desenvolvimento inicial foi feito pelo marketing da FURIA, e a etapa final teve um processo colaborativo com <strong>designers de Novo Horizonte</strong>, estudantes, influenciadores locais e torcedores. O portal contou essa história em <a href="/noticias/camisa-furia-novorizontino-2027-torcedores-cocriacao">matéria sobre a cocriação da camisa</a>.</p>
+<p>Agora, o acabamento também deve passar por mãos da cidade. Na apresentação da cocriação, Akkari, da FURIA, disse que o objetivo é construir o FURIA Novorizontino junto com as pessoas que fazem parte da história dos dois clubes. Ter um fornecedor local cuidando dos patches vai na mesma linha e aproxima a marca do torcedor que vê a camisa nascer na própria cidade. Para quem trabalha com estamparia e personalização em Novo Horizonte, é uma vitrine rara: a camisa de um clube da Série A do Brasileirão.</p>
+
+<h2>E a venda da camisa?</h2>
+<p>A pergunta que a torcida mais faz continua sem data exata. No release oficial das camisas, o clube informou que os uniformes vão estar à venda <strong>ainda em dezembro, nas lojas autorizadas</strong>, sem preço nem lista de lojas. O portal reuniu tudo o que se sabe em <a href="/noticias/onde-comprar-camisa-furia-novorizontino-2027-loja-online-preco">onde comprar a camisa 2027</a>. A apuração desta matéria não muda essa promessa, mas ajuda a entender o que pode estar por trás do ritmo: uma camisa pronta e um uniforme que vai ganhando marcas aos poucos.</p>
+
+<div class="m-painel">
+  <h3>O que ainda falta saber</h3>
+  <p>Quem da FURIA vem a Novo Horizonte e em que dia. Quais espaços da camisa vão ser negociados e com quais marcas. Se a camisa vendida ao torcedor vai trazer os mesmos patches do uniforme de jogo. E quando, de fato, a venda começa.</p>
+</div>
+
+<h2>Análise: o uniforme como vitrine em construção</h2>
+<p>Na leitura do portal, o modelo de patches diz muito sobre a estratégia da FURIA no futebol. A empresa chegou com experiência em transformar camisa em produto de marca nos esports e entra no Paulistão com o peito já vendido para uma multinacional. Deixar parte do uniforme aberto, e preparado para receber novas marcas rapidamente, é uma forma de aproveitar o interesse que a estreia na Série A pode gerar ao longo do ano.</p>
+<p>Para o torcedor, a mudança é visível: a camisa da estreia contra o Corinthians, em 10 de janeiro, pode não ser exatamente a mesma do fim da temporada. Para Novo Horizonte, a notícia é boa: o clube que leva o nome da cidade para a elite vai ter parte do seu uniforme finalizada aqui. O portal vai acompanhar a visita e trazer novidades assim que houver.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-furia-visita-uniformes-patches',
+    titulo: 'A FURIA vem a Novo Horizonte pelo uniforme: fornecedor local vai aplicar os patches dos patrocinadores',
+    slug: 'furia-visita-novo-horizonte-uniformes-patches-patrocinadores-fornecedor-local',
+    categoria: 'Clube',
+    resumo_ia: 'O Portal O Novorizontino apurou que integrantes da FURIA vão estar em Novo Horizonte na próxima semana para tratar dos uniformes de 2027 com um fornecedor local, que vai aplicar os patches dos patrocinadores à medida que os acordos forem fechados.',
+    titulo_seo: 'FURIA vem a Novo Horizonte tratar dos uniformes 2027',
+    descricao_seo: 'Apuração do portal: integrantes da FURIA vêm a Novo Horizonte tratar dos uniformes com um fornecedor local, que vai aplicar os patches dos patrocinadores.',
+    palavras_chave: ['FURIA Novo Horizonte', 'uniforme FURIA Novorizontino 2027', 'patrocinadores Novorizontino 2027', 'camisa Novorizontino patch', 'fornecedor local camisa Novorizontino', 'camisa FURIA Novorizontino venda', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'A FURIA vem a Novo Horizonte?', resposta: 'Segundo apuração do Portal O Novorizontino, integrantes da FURIA vão estar na cidade na próxima semana para tratar dos uniformes de 2027 com um fornecedor local.' },
+      { pergunta: 'O que o fornecedor local vai fazer nas camisas?', resposta: 'Segundo a apuração do portal, vai aplicar os patches dos patrocinadores à medida que os acordos forem fechados. As camisas devem estar em fase final, ainda sem as marcas.' },
+      { pergunta: 'Quais patrocinadores já aparecem na camisa 2027 do Novorizontino?', resposta: 'Nas imagens oficiais, Trident no centro do peito, Canção no alto do peito e Logitech nas costas, com a Physicus como fornecedora de material esportivo.' },
+      { pergunta: 'Quando a camisa 2027 começa a ser vendida?', resposta: 'O clube informou que ainda em dezembro, nas lojas autorizadas, sem data exata nem preço divulgados.' },
+    ],
+    enquete: { pergunta: 'Qual marca você quer ver na manga do Tigre em 2027?', opcoes: ['Uma empresa de Novo Horizonte', 'Uma marca grande nacional', 'Uma marca ligada aos games', 'Prefiro a manga limpa'] },
+    conteudo: FURIA_VISITA_UNIFORMES.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/furia-visita-novo-horizonte-uniformes-patches-patrocinadores-fornecedor-local.webp',
+    capa_mobile: '/img/materias/furia-visita-novo-horizonte-uniformes-patches-patrocinadores-fornecedor-local-mobile.webp',
+    credito_capa: 'Camisa: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    /* agendar: horário final no sim do Felipe (sugestão sáb 19/12 14h) */
+    criado_em: '2026-12-19T01:30:00-03:00',
+    fonte_nome: 'Apuração do Portal O Novorizontino; FURIA Novorizontino; Tribuna de Jundiaí; Máquina do Esporte',
+    fonte_url: 'https://www.onovorizontino.com.br/noticias/furia-novorizontino-apresenta-camisas-2027-physicus-trident',
+  },
   {
     id: 'estatica-patrick-sao-paulo-proposta',
     titulo: 'São Paulo faz proposta por Patrick, zagueiro do título da Série B; o que está em jogo para o Tigre',
