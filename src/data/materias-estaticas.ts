@@ -2548,7 +2548,7 @@ const BAHIA_X_NOVORIZONTINO_COPINHA = `
     <li><b>Competição:</b> Copa São Paulo de Futebol Júnior 2027, grupo 11, 1ª rodada</li>
     <li><b>Data e hora:</b> segunda-feira, 4 de janeiro de 2027, às 21h (Brasília)</li>
     <li><b>Local:</b> Estádio Zezinho Magalhães (Jauzão), em Jaú (SP)</li>
-    <li><b>Transmissão:</b> a FPF ainda não confirmou qual emissora mostra este jogo</li>
+    <li><b>Transmissão:</b> canal do Paulistão no YouTube, segundo o site ECBahia, a partir da tabela da FPF</li>
     <li><b>Ingresso:</b> as regras de entrada da Copinha 2027 ainda não foram divulgadas</li>
   </ul>
 </div>
@@ -2556,7 +2556,7 @@ const BAHIA_X_NOVORIZONTINO_COPINHA = `
 
 <h2>Onde assistir Bahia x Novorizontino</h2>
 <p>A Copinha 2027 tem quatro casas de transmissão anunciadas. Segundo o site AtletaPro e o The Rio Times, a <strong>Record</strong> vai mostrar ao menos quatro jogos na TV aberta, incluindo as semifinais e a final. A <strong>XSports</strong> prevê 56 partidas, com sinal também no YouTube. A <strong>CazéTV</strong> e o <strong>canal do Paulistão</strong> transmitem jogos no YouTube. O próprio Bahia, em seu site oficial, cita CazéTV, canal do Paulistão e Record como as transmissões da competição.</p>
-<p>O que ainda falta é a definição jogo a jogo. Para alguns clubes, a tabela da FPF já traz a emissora de cada partida: segundo a Tribuna de Jundiaí, a estreia do Corinthians, por exemplo, vai passar na Record. Para Bahia x Novorizontino, o portal não encontrou até agora nenhuma indicação oficial de transmissão. Por isso, a recomendação é conferir a programação das quatro emissoras no dia. O portal informa o torcedor assim que a transmissão estiver confirmada.</p>
+<p>A tabela da FPF já indica a transmissão de cada partida. Segundo o site ECBahia, que acompanha o clube baiano, <strong>Bahia x Novorizontino vai passar só no canal do Paulistão no YouTube</strong>, de graça e sem necessidade de assinatura. Como a grade pode mudar até a semana da competição, vale conferir o canal do Paulistão perto das 21h.</p>
 
 <h2>Ingresso: o que se sabe</h2>
 <p>A FPF ainda não publicou as regras de entrada da Copinha 2027, e nenhum dos sites consultados pelo portal até 19 de dezembro trazia preço ou canal de retirada. A referência é a edição passada. Em 2026, segundo o XV de Jaú, a entrada no Jauzão foi <strong>gratuita</strong>, com retirada antecipada e online na plataforma oficial da federação, <strong>cadastro facial obrigatório</strong>, escolha de setor e até cinco ingressos por cadastro. O clube da casa também pedia a doação de 1 kg de alimento não perecível.</p>
@@ -2674,6 +2674,7 @@ const CORINTHIANS_X_FURIA_ESTREIA = `
   <li><strong>Reapresentação:</strong> o elenco deve voltar aos treinos em 26 de dezembro, no CT Joaquim Grava, segundo a Revista Oeste. Serão cerca de duas semanas de preparação até a estreia.</li>
   <li><strong>Nova gestão:</strong> a nova diretoria assume em 4 de janeiro, seis dias antes do jogo, e pretende contratar um executivo de futebol, segundo a mesma publicação.</li>
   <li><strong>Elenco indefinido:</strong> a Revista Oeste informa que o contrato de Jesse Lingard termina em 31 de dezembro, que Yuri Alberto pediu rescisão na Justiça do Trabalho e que o empréstimo de Kaio César acaba em dezembro.</li>
+  <li><strong>Punições da Fifa:</strong> segundo o jornal O Liberal, a Fifa registrou em 1º de dezembro seis novos transfer bans contra o Corinthians, por dívidas de R$ 6,6 milhões. O clube corre o risco de perder seis pontos no Brasileirão se não pagar até 31 de dezembro, e o presidente Osmar Stábile disse que pretende quitar a dívida antes do dia 25. Enquanto as punições valem, o clube não pode registrar reforços.</li>
 </ul>
 <p>O Corinthians também está no centro de uma negociação que interessa ao torcedor do Tigre: o atacante Gui Negão, de 19 anos, é disputado por FURIA Novorizontino e Internacional para um empréstimo, segundo a imprensa. O portal explicou o caso na matéria sobre a <a href="/noticias/gui-negao-corinthians-furia-novorizontino-internacional-disputa-proposta">disputa por Gui Negão</a>.</p>
 
@@ -2689,7 +2690,7 @@ const CORINTHIANS_X_FURIA_ESTREIA = `
   <p class="m-ficha-tec">Exercício do portal com os jogadores do elenco atual. Não é escalação divulgada pelo clube nem por outro veículo.</p>
 </div>
 <p>O exercício parte da espinha dorsal do título: Jordi no gol, Madson e Sander nas laterais, Oyama e Bianqui no meio. As mudanças estão onde o elenco mais perdeu. Na zaga, sai Carlinhos, que voltou ao Noroeste, e Jefferson Maciel aparece como opção natural ao lado de Brock, com Lucas Ribeiro, Kauan Alemão e Patrick na disputa. Patrick, aliás, é dúvida: segundo o Lance!, o São Paulo fez proposta formal pelo zagueiro. No ataque, sem o artilheiro Robson, que segundo a Placar recusou a renovação, Perotti e Carlos Eduardo são os reforços para a frente.</p>
-<p>Do lado do Corinthians, com contratos terminando, um pedido de rescisão na Justiça e a nova diretoria chegando seis dias antes do jogo, o portal não arrisca nomes. O mais provável é que Seedorf só defina o time na semana da estreia.</p>
+<p>Do lado do Corinthians, com contratos terminando, um pedido de rescisão na Justiça, punições da Fifa e a nova diretoria chegando seis dias antes do jogo, o portal não arrisca nomes. O mais provável é que Seedorf só defina o time na semana da estreia.</p>
 
 <h2>Análise: o que está em jogo em Itaquera</h2>
 <div class="m-duo">
@@ -3333,7 +3334,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     faq: [
       { pergunta: 'Quando é Bahia x Novorizontino na Copinha 2027?', resposta: 'Na segunda-feira, 4 de janeiro de 2027, às 21h (horário de Brasília), pela primeira rodada do grupo 11, segundo a tabela da FPF.' },
       { pergunta: 'Onde é o jogo Bahia x Novorizontino?', resposta: 'No Estádio Zezinho Magalhães, o Jauzão, em Jaú (SP), sede do grupo 11 da Copinha 2027.' },
-      { pergunta: 'Onde assistir Bahia x Novorizontino?', resposta: 'A FPF ainda não confirmou a emissora deste jogo. A Copinha 2027 tem transmissões de Record, XSports, CazéTV e do canal do Paulistão no YouTube.' },
+      { pergunta: 'Onde assistir Bahia x Novorizontino?', resposta: 'Segundo o site ECBahia, a partir da tabela da FPF, o jogo vai passar no canal do Paulistão no YouTube.' },
       { pergunta: 'Quanto custa o ingresso da Copinha em Jaú?', resposta: 'As regras de 2027 ainda não foram divulgadas. Em 2026, a entrada no Jauzão foi gratuita, com retirada online, cadastro facial e doação de 1 kg de alimento.' },
     ],
     enquete: { pergunta: 'Qual o seu palpite para Bahia x Novorizontino?', opcoes: ['Vitória do Tigre', 'Empate', 'Vitória do Bahia'] },
@@ -3342,9 +3343,8 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/bahia-x-novorizontino-copinha-2027-horario-onde-assistir-ingresso-jauzao.webp',
     capa_mobile: '/img/materias/bahia-x-novorizontino-copinha-2027-horario-onde-assistir-ingresso-jauzao-mobile.webp',
     credito_capa: 'Arte: Portal O Novorizontino',
-    /* agendar: sugestão sáb 02/01/2027 10h (abertura da Copinha). Prévia com data no passado só para aparecer. */
-    criado_em: '2026-12-19T14:35:00-03:00',
-    fonte_nome: 'FPF (tabela via Bahia Notícias e Futebol Interior), EC Bahia, AtletaPro, The Rio Times, Tribuna de Jundiaí, XV de Jaú, Soccerway, Lance!, O Povo, DistanceCalculator',
+    criado_em: '2027-01-02T10:00:00-03:00',
+    fonte_nome: 'FPF (tabela via Bahia Notícias, ECBahia e Futebol Interior), EC Bahia, AtletaPro, The Rio Times, Tribuna de Jundiaí, XV de Jaú, Soccerway, Lance!, O Povo, DistanceCalculator',
     fonte_url: 'https://www.onovorizontino.com.br/base',
   },
   {
@@ -3368,9 +3368,8 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/corinthians-x-furia-novorizontino-onde-assistir-horario-ingressos-escalacoes-paulistao-2027.webp',
     capa_mobile: '/img/materias/corinthians-x-furia-novorizontino-onde-assistir-horario-ingressos-escalacoes-paulistao-2027-mobile.webp',
     credito_capa: 'Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
-    /* agendar: sugestão sex 08/01/2027 10h. Antes, conferir horário, transmissão e ingressos. Prévia com data no passado só para aparecer. */
-    criado_em: '2026-12-19T14:30:00-03:00',
-    fonte_nome: 'FPF (tabela via Itatiaia e Placar), Diário do Grande ABC, Meio & Mensagem, Gazeta Esportiva, Band, Lance!, Revista Oeste, O Povo, Bem Paraná, Placar, EmSampa',
+    criado_em: '2027-01-08T10:00:00-03:00',
+    fonte_nome: 'FPF (tabela via Itatiaia e Placar), Diário do Grande ABC, Meio & Mensagem, Gazeta Esportiva, Band, Lance!, Revista Oeste, O Liberal, O Povo, Bem Paraná, Placar, EmSampa',
     fonte_url: 'https://www.onovorizontino.com.br/tabela',
   },
   {
