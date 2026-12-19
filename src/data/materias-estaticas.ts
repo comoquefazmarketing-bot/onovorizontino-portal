@@ -2805,8 +2805,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/furia-visita-novo-horizonte-uniformes-patches-patrocinadores-fornecedor-local.webp',
     capa_mobile: '/img/materias/furia-visita-novo-horizonte-uniformes-patches-patrocinadores-fornecedor-local-mobile.webp',
     credito_capa: 'Camisa: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
-    /* agendar: horário final no sim do Felipe (sugestão sáb 19/12 14h) */
-    criado_em: '2026-12-19T01:30:00-03:00',
+    criado_em: '2026-12-19T14:00:00-03:00',
     fonte_nome: 'Apuração do Portal O Novorizontino; FURIA Novorizontino; Tribuna de Jundiaí; Máquina do Esporte',
     fonte_url: 'https://www.onovorizontino.com.br/noticias/furia-novorizontino-apresenta-camisas-2027-physicus-trident',
   },
