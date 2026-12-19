@@ -24,7 +24,7 @@ export interface Atleta2027 {
 }
 
 /** Data da última conferência do elenco (saídas e renovações). */
-export const ATUALIZADO_EM = '18/12/2026';
+export const ATUALIZADO_EM = '19/12/2026';
 /** Data da situação da Série A 2027 em SERIE_A_2027 (lista separada do elenco). */
 export const SERIE_A_ATUALIZADO_EM = '03/12/2026';
 
@@ -60,6 +60,9 @@ const F = '/tigre-fc/atletas';
 // O clube não falou em contrato nem em inscrição em competição oficial; por isso o status 'integrado' e contrato vazio.
 // Posições: Dedo é defensor (Bahia Notícias e TV Sim, 17/12; Flashscore), Leleti é atacante (Bahia Notícias 17/12; O Povo, jul/26).
 // Fotos de Dedo e Leleti: recorte da foto do treino de 17/12 no site do clube (crédito Ozzair Jr. / FURIA Novorizontino); quem é quem confirmado pelo Felipe.
+// Conferido em 19/12/2026: Rômulo saiu do elenco. No site do clube (18/12, planejamento de 2027), o executivo Edgard Montemor
+// diz: "a gente perdeu ali o Rômulo que tem contrato com o Palmeiras". Lucas Ribeiro aparece duas vezes porque são dois
+// jogadores: o goleiro (camisa 1 em 2026) e o zagueiro ex-Goiás, reforço anunciado em 15/12.
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
   ({ id, nome, posicao, numero, status, contratoAte, ...extra, foto: extra.foto === undefined ? `${F}/${id}.webp` : (extra.foto || undefined) });
 
@@ -91,7 +94,6 @@ export const ELENCO_2027: Atleta2027[] = [
   // Meias
   a('diego-galo', 'Diego Galo', 'MEI', 19, 'contrato', '2028-12'),
   a('tavinho', 'Tavinho', 'MEI', 15, 'contrato', '2028-12', { detalhe: 'Meia-atacante' }),
-  a('romulo', 'Rômulo', 'MEI', 10, 'definir', '2026-12', { detalhe: 'Meia-atacante · Seleção da Série B' }),
   a('matheus-bianqui', 'Matheus Bianqui', 'MEI', 17, 'definir', '2026-12'),
   a('hector-bianchi', 'Hector', 'MEI', 35, 'definir', '2026-12'),
   // Atacantes

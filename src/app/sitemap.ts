@@ -59,6 +59,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/apoie`,                        changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/anuncie`,                      changeFrequency: 'monthly', priority: 0.4 },
     { url: `${BASE}/tigre-fc/quem-e`,              changeFrequency: 'daily',   priority: 0.5 },
+    { url: `${BASE}/tigre-fc/sobre`,               changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE}/base`,                         changeFrequency: 'weekly',  priority: 0.6 },
     ...TABELA_PAULISTAO_2027.map((j) => ({ url: `${BASE}/jogo/paulistao-2027-r${j.rodada}-${j.adversario.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`, changeFrequency: 'daily' as const, priority: 0.7 })),
     { url: `${BASE}/elenco`,                       changeFrequency: 'weekly',  priority: 0.8 },
     ...ELENCO_2027.map((a) => ({ url: `${BASE}/elenco/${a.id}`, changeFrequency: 'weekly' as const, priority: 0.6 })),
