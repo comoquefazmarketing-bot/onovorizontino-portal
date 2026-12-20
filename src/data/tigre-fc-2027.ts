@@ -117,6 +117,11 @@ export const POSICAO_LABEL: Record<Posicao, string> = {
   GOL: 'Goleiro', ZAG: 'Zagueiro', LAT: 'Lateral', VOL: 'Volante', MEI: 'Meia', ATA: 'Atacante',
 };
 
+/** Título de cada setor no plural ("Laterais", não "Laterals"). */
+export const POSICAO_PLURAL: Record<Posicao, string> = {
+  GOL: 'Goleiros', ZAG: 'Zagueiros', LAT: 'Laterais', VOL: 'Volantes', MEI: 'Meias', ATA: 'Atacantes',
+};
+
 export const STATUS_LABEL: Record<StatusAtleta, string> = {
   renovado: 'Renovou para 2027',
   contrato: 'Contrato até o fim de 2027 ou mais',
