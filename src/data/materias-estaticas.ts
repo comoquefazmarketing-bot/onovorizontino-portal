@@ -3796,7 +3796,114 @@ const REGRAS_SERIE_A_2027 = `
 <p class="m-credito">Fontes: CBF (Conselho Técnico da Série A 2027, 18/12/2026, e tabela básica, 19/12/2026) e Diário do Nordeste (15/12).</p>
 `;
 
+const EXAMES_CARDIO_2027 = `<p class="m-credito">Fotos: Ozzair Jr./FURIA Novorizontino</p>
+
+<p>O FURIA Novorizontino fechou a primeira semana de pré-temporada com o coração do elenco passado a limpo. Na tarde de sábado (19), os jogadores fizeram o ecocardiograma, divididos em grupos, e concluíram a bateria de exames cardiológicos que abre a preparação para a temporada de 2027, a da estreia do clube na Série A. As informações são da assessoria de imprensa do clube.</p>
+
+<p>Os exames foram acompanhados pelos médicos cardiologistas Guilherme Ferreira e Ricardo Marques. Além do eletrocardiograma e do ecocardiograma, a semana incluiu exames de sangue, avaliações físicas, testes de força, avaliação isocinética e análise de composição corporal.</p>
+
+<figure class="m-foto">
+  <img src="https://www.gremionovorizontino.com.br/wp-content/uploads/2026/12/exames-eco_19-12-26-20.webp" alt="Atleta do FURIA Novorizontino faz o ecocardiograma na pré-temporada" loading="lazy">
+  <figcaption>Ecocardiograma na tarde de sábado (19), no encerramento da primeira semana de pré-temporada · Foto: Ozzair Jr./FURIA Novorizontino</figcaption>
+</figure>
+
+<div class="m-stats">
+  <div><b>19.12</b><span>dia do ecocardiograma, no fim da 1ª semana</span></div>
+  <div><b>2</b><span>cardiologistas acompanharam os exames</span></div>
+  <div><b>6</b><span>tipos de avaliação na semana</span></div>
+  <div><b>21</b><span>dias até a estreia no Paulistão, em 10/01</span></div>
+</div>
+
+<h2>Por que os exames vêm primeiro</h2>
+<p>Não é uma escolha do clube. A Confederação Brasileira de Futebol (CBF) determina que os clubes apresentem atestado de aptidão física e a relação dos exames realizados antes de registrar o contrato de cada atleta. Sem essa documentação em dia, o jogador não pode ser inscrito.</p>
+<p>Por isso a avaliação cardiológica costuma abrir a pré-temporada em todo o futebol profissional. É ela que confirma que o atleta pode encarar a carga de treinos e de jogos que vem pela frente, e é também a etapa que pode identificar alguma alteração que exija acompanhamento antes que ela vire um problema em campo.</p>
+
+<blockquote class="m-citacao">No esporte de alto rendimento, a saúde também faz parte da performance.<cite>Guilherme Ferreira, médico cardiologista</cite></blockquote>
+
+<p>Segundo o especialista, a avaliação cardíaca serve para identificar doenças, prevenir eventos cardíacos e dar segurança aos atletas, preservando a saúde e o desempenho de cada um.</p>
+
+<div class="m-painel">
+  <h3>Entenda os exames</h3>
+  <p><b>Eletrocardiograma.</b> Registra a atividade elétrica do coração. É rápido, feito com eletrodos no peito, e mostra o ritmo e o funcionamento elétrico do músculo cardíaco.</p>
+  <p><b>Ecocardiograma.</b> É um ultrassom do coração. Mostra a estrutura, o tamanho das câmaras, as válvulas e como o coração bombeia o sangue.</p>
+  <p><b>Avaliação isocinética.</b> Mede, em um aparelho específico, a força dos músculos em velocidade controlada e compara os dois lados do corpo, o que ajuda a apontar desequilíbrios que aumentam o risco de lesão.</p>
+  <p><b>Composição corporal.</b> Separa o que é massa muscular, gordura e água no corpo do atleta, para orientar a preparação e a alimentação.</p>
+</div>
+
+<figure class="m-foto">
+  <img src="https://www.gremionovorizontino.com.br/wp-content/uploads/2026/12/exames-eco_19-12-26-79-scaled.webp" alt="Jogador do FURIA Novorizontino durante avaliação cardiológica" loading="lazy">
+  <figcaption>Os atletas foram divididos em grupos para os exames · Foto: Ozzair Jr./FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>O que o clube faz com os resultados</h2>
+<p>Os dados não ficam só na pasta da CBF. De acordo com o clube, as informações vão servir para definir as cargas de treino, montar os protocolos de prevenção de lesões e fazer ajustes individuais na preparação física de cada jogador para o início da temporada.</p>
+<p>Na prática, é o retrato de como cada atleta voltou das férias. Quem chega mais pesado, quem perdeu força em uma perna, quem precisa de um trabalho específico: tudo isso aparece nesta primeira semana e orienta o que a comissão técnica de Enderson Moreira vai fazer até a estreia.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O calendário apertado</h3>
+    <p>Entre a reapresentação, em <b>16 de dezembro</b>, e a estreia no Paulistão, em <b>10 de janeiro</b>, são menos de quatro semanas de preparação, com as festas de fim de ano no meio.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Ano de Série A</h3>
+    <p>O Tigre vai jogar a primeira divisão pela primeira vez na história. Um elenco bem avaliado desde o primeiro dia é parte do plano para aguentar uma temporada mais longa e mais exigente.</p>
+  </div>
+</div>
+
+<h2>E os reforços?</h2>
+<p>O clube lembrou que já anunciou cinco reforços que ainda não se integraram ao elenco. Como a exigência da CBF vale para o registro de todos os contratos, eles também vão passar pela avaliação médica quando chegarem a Novo Horizonte.</p>
+
+<p class="m-chips-titulo">Reforços anunciados, ainda fora do grupo</p>
+<div class="m-chips">
+  <span><a href="/noticias/jefferson-maciel-oficial-furia-novorizontino-zagueiro">Jefferson Maciel · ZAG</a></span>
+  <span><a href="/noticias/furia-novorizontino-quatro-reforcos-oficiais-serie-a-2027-quem-sao-o-que-falta">Lucas Ribeiro · ZAG</a></span>
+  <span><a href="/noticias/marcelo-hermes-furia-novorizontino-2027">Marcelo Hermes · LAT</a></span>
+  <span><a href="/noticias/carlos-eduardo-oficial-furia-novorizontino-atacante">Carlos Eduardo · ATA</a></span>
+  <span><a href="/noticias/perotti-acerta-furia-novorizontino-atacante-sport">Perotti · ATA</a></span>
+</div>
+
+<p>Enquanto isso, a base é a mesma que levantou a taça: o clube manteve a espinha dorsal do time campeão da Série B de 2026.</p>
+
+<figure class="m-foto">
+  <img src="https://www.gremionovorizontino.com.br/wp-content/uploads/2026/12/exames-eco_19-12-26-81-scaled.webp" alt="Exame cardiológico de atleta do FURIA Novorizontino" loading="lazy">
+  <figcaption>A bateria de exames abre a preparação para a primeira Série A da história do clube · Foto: Ozzair Jr./FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>Os próximos passos</h2>
+<ol class="m-linha">
+  <li><time>16.12</time><div><b>Reapresentação</b>O elenco voltou das férias e começou a primeira semana de trabalho.</div></li>
+  <li><time>19.12</time><div><b>Exames cardiológicos</b>Ecocardiograma encerra a bateria de avaliações da primeira semana.</div></li>
+  <li><time>10.01</time><div><b>Estreia no Paulistão</b>Corinthians x FURIA Novorizontino, em Itaquera, na primeira rodada.</div></li>
+</ol>
+
+<p>A pré-temporada segue intensa nas próximas semanas, e a expectativa do clube é de um Tigre competitivo desde a primeira rodada. Para quem vai acompanhar a estreia, o portal já reuniu <a href="/noticias/corinthians-x-furia-novorizontino-onde-assistir-horario-ingressos-escalacoes-paulistao-2027">horário, onde assistir e ingressos de Corinthians x FURIA Novorizontino</a> e <a href="/noticias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar">como chegar a Itaquera</a>.</p>
+
+<p>Leia também: <a href="/noticias/reapresentacao-furia-novorizontino-quarta-16-carlos-eduardo-jefferson-maciel-leo-naldi">como foi a reapresentação do elenco</a>.</p>`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'exames-cardiologicos-pre-temporada-2027',
+    titulo: 'FURIA Novorizontino conclui exames cardiológicos e fecha a primeira semana de pré-temporada',
+    slug: 'furia-novorizontino-exames-cardiologicos-pre-temporada-2027',
+    categoria: 'Clube',
+    resumo_ia: 'Elenco fez o ecocardiograma no sábado (19), sob os cuidados dos cardiologistas Guilherme Ferreira e Ricardo Marques. Exames são exigência da CBF para registrar contratos e orientam as cargas de treino até a estreia no Paulistão, em 10 de janeiro.',
+    titulo_seo: 'FURIA Novorizontino conclui exames cardiológicos na pré-temporada 2027',
+    descricao_seo: 'Elenco do FURIA Novorizontino fez eletro e ecocardiograma na primeira semana de pré-temporada. Entenda os exames, a exigência da CBF e os próximos passos até a estreia.',
+    palavras_chave: ['FURIA Novorizontino', 'pré-temporada', 'exames cardiológicos', 'ecocardiograma', 'eletrocardiograma', 'CBF', 'Paulistão 2027', 'Série A 2027'],
+    faq: [
+      { pergunta: 'Por que o FURIA Novorizontino fez exames cardiológicos?', resposta: 'A CBF exige que os clubes apresentem atestado de aptidão física e a relação dos exames realizados antes do registro dos contratos dos atletas. Os dados também orientam as cargas de treino e a prevenção de lesões.' },
+      { pergunta: 'Quais exames o elenco fez na primeira semana?', resposta: 'Eletrocardiograma, ecocardiograma, exames de sangue, avaliações físicas, testes de força, avaliação isocinética e composição corporal, segundo o clube.' },
+      { pergunta: 'Quando o FURIA Novorizontino estreia em 2027?', resposta: 'Em 10 de janeiro, contra o Corinthians, em Itaquera, pela primeira rodada do Campeonato Paulista.' },
+    ],
+    conteudo: EXAMES_CARDIO_2027.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/furia-novorizontino-exames-cardiologicos-pre-temporada-2027.webp',
+    capa_mobile: '/img/materias/furia-novorizontino-exames-cardiologicos-pre-temporada-2027-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-20T13:34:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (assessoria de imprensa)',
+    fonte_url: 'https://www.gremionovorizontino.com.br/2026/12/20/furia-novorizontino-conclui-exames-cardiologicos-na-primeira-semana-de-pre-temporada/',
+  },
   {
     id: 'estatica-patrick-sao-paulo-encaminhado',
     titulo: 'Patrick está perto do São Paulo: ESPN fala em R$ 7,27 milhões, duas parcelas e contrato de três anos',
