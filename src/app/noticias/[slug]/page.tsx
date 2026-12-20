@@ -190,12 +190,33 @@ export default async function NoticiaSlugPage({ params }: Props) {
     datePublished: dataISO,
     dateModified: seo.atualizado_em ?? dataISO,
     ...(seo.palavras_chave?.length ? { keywords: seo.palavras_chave.join(', ') } : {}),
-    image: {
-      '@type': 'ImageObject',
-      url: ogLd ?? imageUrl,
-      width: 1200,
-      height: 630,
-    },
+    image: [
+      {
+        '@type': 'ImageObject',
+        url: ogLd ?? imageUrl,
+        width: 1200,
+        height: 630,
+      },
+      // Fotos originais da redação: autoria e licença para o Google Imagens tratá-las como originais.
+      ...(seo.fotos_originais ?? []).map((f) => ({
+        '@type': 'ImageObject',
+        contentUrl: `${SITE_URL}${f.src}`,
+        url: `${SITE_URL}${f.src}`,
+        name: f.legenda,
+        caption: f.alt,
+        creditText: SITE_NAME,
+        creator: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME },
+        copyrightHolder: { '@id': ORG_ID },
+        copyrightNotice: `© ${SITE_NAME}`,
+        acquireLicensePage: `${SITE_URL}/creditos-e-direitos-de-imagem`,
+        datePublished: dataISO,
+        contentLocation: {
+          '@type': 'Place',
+          name: 'Estádio Dr. Jorge Ismael de Biasi (Jorjão)',
+          address: { '@type': 'PostalAddress', addressLocality: 'Novo Horizonte', addressRegion: 'SP', addressCountry: 'BR' },
+        },
+      })),
+    ],
     author: {
       '@type': 'Organization',
       '@id': ORG_ID,

@@ -39,7 +39,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(m.atualizado_em ?? m.criado_em),
     changeFrequency: 'daily' as const,
     priority: 0.8,
-    ...(m.imagem_capa ? { images: [`${BASE}${m.imagem_capa}`] } : {}),
+    ...(m.imagem_capa || m.fotos_originais?.length
+      ? { images: [...(m.imagem_capa ? [m.imagem_capa] : []), ...(m.fotos_originais ?? []).map((f) => f.src)].map((src) => `${BASE}${src}`) }
+      : {}),
   }));
   // Home e lista de notícias mudam quando sai matéria; as outras páginas não ganham data falsa de "hoje",
   // que faz o Google desconfiar do sitemap inteiro.
