@@ -3411,10 +3411,8 @@ const REFORCOS_ONZE_DOZE = `
 
 <h2>O que disse o executivo</h2>
 <p>No texto do site oficial, Montemor explicou o critério das contratações: necessidade de posição, encaixe no modelo de jogo de Enderson Moreira e histórico de jogos nas últimas temporadas. Sobre o perfil, foi claro: atletas "que realmente queiram estar em Novo Horizonte" e que vejam o Paulistão, a Série A e a Copa do Brasil "como chances de mudar de vida, de patamar".</p>
-<div class="m-citacao">
-  <p>"Acredito que vamos ter de 11 a 12 nomes, nessa faixa, não tenho como cravar, mas talvez um pouco menos ou um pouco mais, mas como disse a base foi mantida."</p>
-  <cite>Edgard Montemor, diretor executivo de futebol, ao site do clube</cite>
-</div>
+<blockquote class="m-citacao">Acredito que vamos ter de 11 a 12 nomes, nessa faixa, não tenho como cravar, mas talvez um pouco menos ou um pouco mais.</blockquote>
+<p>A frase é de Edgard Montemor, diretor executivo de futebol, no texto publicado pelo clube.</p>
 <p>O clube também informou que a diretoria planeja anunciar mais reforços nos próximos dias, de olho na estreia no Paulistão, em 10 de janeiro. Em entrevista exclusiva ao portal, no dia 17, Montemor já tinha antecipado uma prioridade: <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">"A gente deve trazer dois centroavantes"</a>.</p>
 
 <h2>Quem está a caminho, segundo a imprensa</h2>
