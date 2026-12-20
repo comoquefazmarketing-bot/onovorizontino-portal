@@ -21,7 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pos = a.detalhe?.split('·')[0].trim() || POSICAO_LABEL[a.posicao];
   const titulo = `${a.nome}, ${pos.toLowerCase()} do ${CLUBE}: números, notas e notícias`;
   const descricao = `Tudo sobre ${a.nome}${a.numero ? `, camisa ${a.numero}` : ''} do ${CLUBE}: contrato, números da temporada, notas da torcida e as últimas notícias.`;
+  // Enquanto o jogador não entrou em campo a página é quase só números zerados: fica fora do Google
+  // (o AdSense e o Google tratam como página de pouco conteúdo). Volta sozinha ao índice no primeiro jogo dele.
+  const n = await numerosDoAtleta(a.id);
+  const semNumeros = n.jogos === 0;
   return {
+    ...(semNumeros ? { robots: { index: false, follow: true } } : {}),
     title: `${titulo} | Portal O Novorizontino`,
     description: descricao,
     alternates: { canonical: `${SITE}/elenco/${a.id}` },

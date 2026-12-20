@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { OG_PADRAO } from '@/lib/seo/og';
 import Link from 'next/link';
 import PlacarMercado from '@/components/portal/PlacarMercado';
-import Footer from '@/components/layout/Footer';
 import { MERCADO_2027 } from '@/data/mercado-2027';
 
 const saidas = MERCADO_2027.filter((m) => m.tipo === 'saida').length;
@@ -44,7 +43,6 @@ export default function PaginaMercado() {
           <span className="shrink-0 bg-yellow-500 px-5 py-3 text-[11px] font-black uppercase tracking-widest text-black group-hover:bg-white">Dar palpite</span>
         </Link>
       </section>
-      <Footer />
     </main>
   );
 }

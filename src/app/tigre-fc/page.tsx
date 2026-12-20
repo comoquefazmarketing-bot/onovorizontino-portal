@@ -4,7 +4,6 @@ import PlacarTorcida from '@/components/tigre-fc/jogador/PlacarTorcida';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import EspacoPatrocinado from '@/components/patrocinio/EspacoPatrocinado';
-import Footer from '@/components/layout/Footer';
 import CardFifa from '@/components/tigre-fc/pre-temporada/CardFifa';
 import TimeDosSonhos from '@/components/tigre-fc/pre-temporada/TimeDosSonhos';
 import MercadoTorcida from '@/components/tigre-fc/pre-temporada/MercadoTorcida';
@@ -209,8 +208,6 @@ export default function TigreFC2027Page() {
             </a>
           </div>
         </section>
-
-        <Footer />
       </main>
     </>
   );

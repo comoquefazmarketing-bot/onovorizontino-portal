@@ -32,7 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const descricao = antes
     ? `${confronto} pelo ${nomeCompeticao(p.competicao)} (${p.rodada}ª rodada), em ${dia}: horário, local e onde assistir, atualizados até o apito, e o lance a lance ao vivo no dia.`
     : `Acompanhe ${confronto} pelo ${nomeCompeticao(p.competicao)} (rodada ${p.rodada}): placar ao vivo, lances, estatísticas, escalação e as notas da torcida no fim do jogo.`;
+  // Jogo a mais de 7 dias é só uma ficha com "a confirmar": fica fora do Google até a semana do jogo,
+  // quando ganha horário, transmissão e depois o lance a lance (o AdSense trata ficha vazia como pouco conteúdo).
+  const longe = new Date(p.inicio).getTime() - Date.now() > 7 * 24 * 60 * 60 * 1000;
   return {
+    ...(longe ? { robots: { index: false, follow: true } } : {}),
     title: `${titulo} | Portal O Novorizontino`,
     description: descricao,
     alternates: { canonical: `https://www.onovorizontino.com.br/jogo/${p.id}` },

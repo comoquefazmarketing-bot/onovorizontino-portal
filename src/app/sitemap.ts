@@ -61,9 +61,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/tigre-fc/quem-e`,              changeFrequency: 'daily',   priority: 0.5 },
     { url: `${BASE}/tigre-fc/sobre`,               changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/base`,                         changeFrequency: 'weekly',  priority: 0.6 },
-    ...TABELA_PAULISTAO_2027.map((j) => ({ url: `${BASE}/jogo/paulistao-2027-r${j.rodada}-${j.adversario.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`, changeFrequency: 'daily' as const, priority: 0.7 })),
+    // Só os jogos da semana em diante (os mais distantes estão com noindex, ver src/app/jogo/[id]/page.tsx).
+    ...TABELA_PAULISTAO_2027.filter((j) => new Date(`${j.data}T23:59:00-03:00`).getTime() - Date.now() <= 7 * 24 * 60 * 60 * 1000).map((j) => ({ url: `${BASE}/jogo/paulistao-2027-r${j.rodada}-${j.adversario.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`, changeFrequency: 'daily' as const, priority: 0.7 })),
     { url: `${BASE}/elenco`,                       changeFrequency: 'weekly',  priority: 0.8 },
-    ...ELENCO_2027.map((a) => ({ url: `${BASE}/elenco/${a.id}`, changeFrequency: 'weekly' as const, priority: 0.6 })),
+    // Fichas dos jogadores entram quando a temporada começa (antes disso estão zeradas e com noindex).
+    ...(Date.now() >= new Date(`${TABELA_PAULISTAO_2027[0].data}T23:59:00-03:00`).getTime() ? ELENCO_2027 : []).map((a) => ({ url: `${BASE}/elenco/${a.id}`, changeFrequency: 'weekly' as const, priority: 0.6 })),
     { url: `${BASE}/tabela`,                       changeFrequency: 'daily',   priority: 0.7 },
     { url: `${BASE}/sobre`,                        changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/politica-de-privacidade`,      changeFrequency: 'monthly', priority: 0.3 },

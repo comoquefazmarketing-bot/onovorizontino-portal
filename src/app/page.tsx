@@ -7,7 +7,6 @@ import Manifesto        from '@/components/sections/Manifesto';
 import CTSection        from '@/components/sections/CTSection';
 import TigreFCShowcase  from '@/components/sections/TigreFCShowcase';
 import NovaEraFuria     from '@/components/sections/NovaEraFuria';
-import Footer        from '@/components/layout/Footer';
 import PartidaEncontrada from '@/components/home/PartidaEncontrada';
 import { jsonLdSeguro } from '@/lib/html-seguro';
 import ContagemJogo from '@/components/tigre-fc/ContagemJogo';
@@ -114,7 +113,6 @@ export default function Home() {
         <TigreFCShowcase />
         <Manifesto />
         <CTSection />
-        <Footer />
       </main>
       {/* O convite do Tigre FC espera o torcedor passar pelas últimas matérias: nada cobre a página na chegada */}
       <PartidaEncontrada gatilho="fim-ultimas" />
