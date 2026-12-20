@@ -3796,14 +3796,14 @@ const REGRAS_SERIE_A_2027 = `
 <p class="m-credito">Fontes: CBF (Conselho Técnico da Série A 2027, 18/12/2026, e tabela básica, 19/12/2026) e Diário do Nordeste (15/12).</p>
 `;
 
-const EXAMES_CARDIO_2027 = `<p class="m-credito">Fotos: Ozzair Jr./FURIA Novorizontino</p>
+const EXAMES_CARDIO_2027 = `<p class="m-credito">Fotos: Ozzair Jr./FURIA Novorizontino · Fonte: Assessoria de Imprensa do FURIA Novorizontino · Capa: foto de Ozzair Jr./FURIA Novorizontino, arte do Portal O Novorizontino</p>
 
 <p>O FURIA Novorizontino fechou a primeira semana de pré-temporada com o coração do elenco passado a limpo. Na tarde de sábado (19), os jogadores fizeram o ecocardiograma, divididos em grupos, e concluíram a bateria de exames cardiológicos que abre a preparação para a temporada de 2027, a da estreia do clube na Série A. As informações são da assessoria de imprensa do clube.</p>
 
 <p>Os exames foram acompanhados pelos médicos cardiologistas Guilherme Ferreira e Ricardo Marques. Além do eletrocardiograma e do ecocardiograma, a semana incluiu exames de sangue, avaliações físicas, testes de força, avaliação isocinética e análise de composição corporal.</p>
 
 <figure class="m-foto">
-  <img src="https://www.gremionovorizontino.com.br/wp-content/uploads/2026/12/exames-eco_19-12-26-20.webp" alt="Atleta do FURIA Novorizontino faz o ecocardiograma na pré-temporada" loading="lazy">
+  <img src="/img/materias/exames-cardio-2027-1.webp" alt="Atleta do FURIA Novorizontino faz o ecocardiograma na pré-temporada" loading="lazy">
   <figcaption>Ecocardiograma na tarde de sábado (19), no encerramento da primeira semana de pré-temporada · Foto: Ozzair Jr./FURIA Novorizontino</figcaption>
 </figure>
 
@@ -3824,6 +3824,7 @@ const EXAMES_CARDIO_2027 = `<p class="m-credito">Fotos: Ozzair Jr./FURIA Novoriz
 
 <div class="m-painel">
   <h3>Entenda os exames</h3>
+  <p class="m-credito">Explicação: Redação O Novorizontino, com base em descrições gerais dos exames; os exames feitos no clube constam da nota oficial.</p>
   <p><b>Eletrocardiograma.</b> Registra a atividade elétrica do coração. É rápido, feito com eletrodos no peito, e mostra o ritmo e o funcionamento elétrico do músculo cardíaco.</p>
   <p><b>Ecocardiograma.</b> É um ultrassom do coração. Mostra a estrutura, o tamanho das câmaras, as válvulas e como o coração bombeia o sangue.</p>
   <p><b>Avaliação isocinética.</b> Mede, em um aparelho específico, a força dos músculos em velocidade controlada e compara os dois lados do corpo, o que ajuda a apontar desequilíbrios que aumentam o risco de lesão.</p>
@@ -3831,7 +3832,7 @@ const EXAMES_CARDIO_2027 = `<p class="m-credito">Fotos: Ozzair Jr./FURIA Novoriz
 </div>
 
 <figure class="m-foto">
-  <img src="https://www.gremionovorizontino.com.br/wp-content/uploads/2026/12/exames-eco_19-12-26-79-scaled.webp" alt="Jogador do FURIA Novorizontino durante avaliação cardiológica" loading="lazy">
+  <img src="/img/materias/exames-cardio-2027-2.webp" alt="Jogador do FURIA Novorizontino durante avaliação cardiológica" loading="lazy">
   <figcaption>Os atletas foram divididos em grupos para os exames · Foto: Ozzair Jr./FURIA Novorizontino</figcaption>
 </figure>
 
@@ -3864,10 +3865,6 @@ const EXAMES_CARDIO_2027 = `<p class="m-credito">Fotos: Ozzair Jr./FURIA Novoriz
 
 <p>Enquanto isso, a base é a mesma que levantou a taça: o clube manteve a espinha dorsal do time campeão da Série B de 2026.</p>
 
-<figure class="m-foto">
-  <img src="https://www.gremionovorizontino.com.br/wp-content/uploads/2026/12/exames-eco_19-12-26-81-scaled.webp" alt="Exame cardiológico de atleta do FURIA Novorizontino" loading="lazy">
-  <figcaption>A bateria de exames abre a preparação para a primeira Série A da história do clube · Foto: Ozzair Jr./FURIA Novorizontino</figcaption>
-</figure>
 
 <h2>Os próximos passos</h2>
 <ol class="m-linha">
@@ -3878,7 +3875,10 @@ const EXAMES_CARDIO_2027 = `<p class="m-credito">Fotos: Ozzair Jr./FURIA Novoriz
 
 <p>A pré-temporada segue intensa nas próximas semanas, e a expectativa do clube é de um Tigre competitivo desde a primeira rodada. Para quem vai acompanhar a estreia, o portal já reuniu <a href="/noticias/corinthians-x-furia-novorizontino-onde-assistir-horario-ingressos-escalacoes-paulistao-2027">horário, onde assistir e ingressos de Corinthians x FURIA Novorizontino</a> e <a href="/noticias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar">como chegar a Itaquera</a>.</p>
 
-<p>Leia também: <a href="/noticias/reapresentacao-furia-novorizontino-quarta-16-carlos-eduardo-jefferson-maciel-leo-naldi">como foi a reapresentação do elenco</a>.</p>`;
+<p>Leia também: <a href="/noticias/reapresentacao-furia-novorizontino-quarta-16-carlos-eduardo-jefferson-maciel-leo-naldi">como foi a reapresentação do elenco</a>.</p>
+
+<p class="m-credito">Fonte: <a href="https://www.gremionovorizontino.com.br/2026/12/20/furia-novorizontino-conclui-exames-cardiologicos-na-primeira-semana-de-pre-temporada/" target="_blank" rel="noopener">Assessoria de Imprensa do FURIA Novorizontino (nota de 20/12/2026)</a> · Fotos: Ozzair Jr./FURIA Novorizontino</p>
+`;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
   {
@@ -3899,7 +3899,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/furia-novorizontino-exames-cardiologicos-pre-temporada-2027.webp',
     capa_mobile: '/img/materias/furia-novorizontino-exames-cardiologicos-pre-temporada-2027-mobile.webp',
-    credito_capa: 'Arte: Portal O Novorizontino',
+    credito_capa: 'Foto: Ozzair Jr./FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-20T13:34:00-03:00',
     fonte_nome: 'FURIA Novorizontino (assessoria de imprensa)',
     fonte_url: 'https://www.gremionovorizontino.com.br/2026/12/20/furia-novorizontino-conclui-exames-cardiologicos-na-primeira-semana-de-pre-temporada/',
