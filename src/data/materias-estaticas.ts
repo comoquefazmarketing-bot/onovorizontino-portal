@@ -3131,7 +3131,417 @@ const GUI_NEGAO_DISPUTA = `
 <p class="m-credito">Fontes: CNN Brasil, TMC, Meu Timão, Esporte News Mundo (Terra), Gávea News (Terra), VAVEL, Band, Gazeta Esportiva, ABC do ABC, site oficial do FURIA Novorizontino. Foto do jogador: reprodução.</p>
 `;
 
+const TABELA_SERIE_A_2027 = `
+<p class="m-credito">Brasileirão Série A 2027 · tabela básica divulgada pela CBF em 19 de dezembro de 2026</p>
+
+<p>O FURIA Novorizontino já sabe como vai ser a primeira Série A da sua história. A CBF divulgou neste sábado (19) a tabela básica das 38 rodadas do Brasileirão 2027, e a estreia do Tigre na elite vai ser em casa, no Jorjão, contra o <strong>Coritiba</strong>, na rodada de abertura marcada para 27 e 28 de janeiro. A última rodada está prevista para 1º de dezembro, contra o Juventude, em Caxias do Sul. O portal reuniu os 38 jogos do Tigre, explica o que ainda falta definir e analisa os trechos que podem decidir a temporada.</p>
+
+<div class="m-stats">
+  <div><b>38</b><span>jogos na Série A</span></div>
+  <div><b>19</b><span>no Jorjão</span></div>
+  <div><b>12</b><span>clássicos paulistas</span></div>
+  <div><b>27.01</b><span>estreia na elite</span></div>
+</div>
+
+<h2>A estreia: Novorizontino x Coritiba, no Jorjão</h2>
+<p>O primeiro jogo de Série A da história do clube vai ser em Novo Horizonte. Pela tabela da CBF, a rodada de abertura tem dez jogos distribuídos entre quarta-feira (27) e quinta-feira (28) de janeiro, e o Tigre recebe o Coritiba. O dia exato e o horário ainda não foram definidos.</p>
+<p>A estreia em casa tem peso, e a diretoria já deixou claro que o estádio é prioridade. Na coletiva que oficializou a parceria com a FURIA, o conselheiro Sandro Cabrera garantiu que todos os jogos como mandante vão ser em Novo Horizonte, e o investidor Roberto de Biasi completou que, dentro de casa, está a maior chance de somar pontos: "disso nós não abrimos mão". Quem pensa em viajar para ver o jogo histórico pode começar o planejamento pelos guias do portal: <a href="/noticias/como-chegar-novo-horizonte-jorjao-carro-onibus-aviao">como chegar a Novo Horizonte e ao Jorjão</a> e <a href="/noticias/onde-se-hospedar-novo-horizonte-jogo-jorjao-catanduva-rio-preto">onde se hospedar</a>.</p>
+
+<div class="m-painel">
+  <h3>O que já se sabe e o que falta</h3>
+  <p><b>Já definido:</b> os 380 confrontos, a ordem das rodadas, o mando de campo e as datas previstas de cada rodada.</p>
+  <p><b>Ainda falta:</b> o dia exato de cada jogo, o horário e a transmissão. Essas informações saem na tabela detalhada, que a CBF costuma divulgar aos poucos, a partir das primeiras rodadas, depois de acertar com as emissoras, como explica a Trivela. Mesmo depois, as datas podem mudar por causa de Copa do Brasil e competições continentais.</p>
+</div>
+
+<h2>Os 38 jogos do Tigre na Série A 2027</h2>
+<p>Os jogos em casa estão destacados. As datas são as previstas pela CBF para cada rodada; cada partida vai cair em um desses dias.</p>
+
+<h3>Primeiro turno</h3>
+<table class="m-tabela">
+  <thead><tr><th>Rodada</th><th>Data prevista</th><th>Jogo</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td>1ª</td><td>27 ou 28/01</td><td><b>Novorizontino</b> x Coritiba</td></tr>
+    <tr><td>2ª</td><td>03 ou 04/02</td><td>Bahia x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>3ª</td><td>10 ou 11/02</td><td><b>Novorizontino</b> x Santos</td></tr>
+    <tr><td>4ª</td><td>17 ou 18/02</td><td>Vasco x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>5ª</td><td>10 ou 11/03</td><td><b>Novorizontino</b> x Red Bull Bragantino</td></tr>
+    <tr><td>6ª</td><td>13, 14 ou 15/03</td><td>Corinthians x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>7ª</td><td>20 ou 21/03</td><td><b>Novorizontino</b> x Vitória</td></tr>
+    <tr><td>8ª</td><td>31/03 ou 01/04</td><td>Athletico-PR x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>9ª</td><td>03, 04 ou 05/04</td><td><b>Novorizontino</b> x Mirassol</td></tr>
+    <tr><td>10ª</td><td>10, 11 ou 12/04</td><td>São Paulo x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>11ª</td><td>17, 18 ou 19/04</td><td><b>Novorizontino</b> x Palmeiras</td></tr>
+    <tr><td>12ª</td><td>24, 25 ou 26/04</td><td>Fortaleza x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>13ª</td><td>01, 02 ou 03/05</td><td><b>Novorizontino</b> x Fluminense</td></tr>
+    <tr class="m-destaque"><td>14ª</td><td>08, 09 ou 10/05</td><td><b>Novorizontino</b> x Vila Nova</td></tr>
+    <tr><td>15ª</td><td>15, 16 ou 17/05</td><td>Flamengo x <b>Novorizontino</b></td></tr>
+    <tr><td>16ª</td><td>22, 23 ou 24/05</td><td>Grêmio x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>17ª</td><td>29, 30 ou 31/05</td><td><b>Novorizontino</b> x Atlético-MG</td></tr>
+    <tr><td>18ª</td><td>05 ou 06/06</td><td>Cruzeiro x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>19ª</td><td>16 ou 17/06</td><td><b>Novorizontino</b> x Juventude</td></tr>
+  </tbody>
+</table>
+
+<h3>Segundo turno</h3>
+<table class="m-tabela">
+  <thead><tr><th>Rodada</th><th>Data prevista</th><th>Jogo</th></tr></thead>
+  <tbody>
+    <tr><td>20ª</td><td>28 ou 29/07</td><td>Coritiba x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>21ª</td><td>31/07, 01 ou 02/08</td><td><b>Novorizontino</b> x Bahia</td></tr>
+    <tr><td>22ª</td><td>04 ou 05/08</td><td>Santos x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>23ª</td><td>07, 08 ou 09/08</td><td><b>Novorizontino</b> x Vasco</td></tr>
+    <tr><td>24ª</td><td>14, 15 ou 16/08</td><td>Red Bull Bragantino x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>25ª</td><td>25 ou 26/08</td><td><b>Novorizontino</b> x Corinthians</td></tr>
+    <tr><td>26ª</td><td>01 ou 02/09</td><td>Vitória x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>27ª</td><td>04, 05 ou 06/09</td><td><b>Novorizontino</b> x Athletico-PR</td></tr>
+    <tr><td>28ª</td><td>11, 12 ou 13/09</td><td>Mirassol x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>29ª</td><td>18 ou 19/09</td><td><b>Novorizontino</b> x São Paulo</td></tr>
+    <tr><td>30ª</td><td>06 ou 07/10</td><td>Palmeiras x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>31ª</td><td>09, 10 ou 11/10</td><td><b>Novorizontino</b> x Fortaleza</td></tr>
+    <tr><td>32ª</td><td>16, 17 ou 18/10</td><td>Fluminense x <b>Novorizontino</b></td></tr>
+    <tr><td>33ª</td><td>23, 24 ou 25/10</td><td>Vila Nova x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>34ª</td><td>27 ou 28/10</td><td><b>Novorizontino</b> x Flamengo</td></tr>
+    <tr class="m-destaque"><td>35ª</td><td>03 ou 04/11</td><td><b>Novorizontino</b> x Grêmio</td></tr>
+    <tr><td>36ª</td><td>20, 21 ou 22/11</td><td>Atlético-MG x <b>Novorizontino</b></td></tr>
+    <tr class="m-destaque"><td>37ª</td><td>27 ou 28/11</td><td><b>Novorizontino</b> x Cruzeiro</td></tr>
+    <tr><td>38ª</td><td>01/12</td><td>Juventude x <b>Novorizontino</b></td></tr>
+  </tbody>
+</table>
+<p>Fonte: tabela básica da CBF, divulgada em 19/12, e reprodução do ge. Datas sujeitas à tabela detalhada.</p>
+
+<h2>Janeiro e fevereiro: Paulistão e Série A ao mesmo tempo</h2>
+<p>O começo de temporada vai ser apertado. O Paulistão vai de 10 de janeiro a 7 de março, e as quatro primeiras rodadas da Série A caem no meio da primeira fase do estadual. Juntando as duas tabelas, o Tigre vai fazer oito jogos entre 24 de janeiro e 18 de fevereiro:</p>
+<ol class="m-linha">
+  <li><time>24.01</time><div><b>Paulistão</b>Botafogo-SP x FURIA Novorizontino, em Ribeirão Preto.</div></li>
+  <li><time>27-28.01</time><div><b>Série A · 1ª rodada</b>Novorizontino x Coritiba, no Jorjão. A estreia na elite.</div></li>
+  <li><time>31.01</time><div><b>Paulistão</b>FURIA Novorizontino x Portuguesa, no Jorjão.</div></li>
+  <li><time>03-04.02</time><div><b>Série A · 2ª rodada</b>Bahia x Novorizontino, em Salvador.</div></li>
+  <li><time>06.02</time><div><b>Paulistão</b>Juventus x FURIA Novorizontino, em São Paulo.</div></li>
+  <li><time>10-11.02</time><div><b>Série A · 3ª rodada</b>Novorizontino x Santos, no Jorjão.</div></li>
+  <li><time>14.02</time><div><b>Paulistão</b>FURIA Novorizontino x São Paulo, no Jorjão, fechando a primeira fase.</div></li>
+  <li><time>17-18.02</time><div><b>Série A · 4ª rodada</b>Vasco x Novorizontino, no Rio de Janeiro.</div></li>
+</ol>
+<p>Depois da 4ª rodada, a Série A só volta em 10 e 11 de março, quando o Paulistão já tiver terminado. É nesse intervalo que entram as fases finais do estadual e a Copa do Brasil: segundo a Trivela, os clubes da Série A entram na competição pela quinta fase, que em 2027 tem datas em 24 de fevereiro, 3 de março, 17 de março e 21 de abril. A tabela completa do estadual está na <a href="/tabela">página da tabela do Tigre no Paulistão</a>, e a análise dos oito jogos da primeira fase, <a href="/noticias/paulistao-2027-tabela-novorizontino-oito-jogos-analise">nesta matéria</a>.</p>
+
+<h2>Os clássicos paulistas: 12 jogos contra seis vizinhos</h2>
+<p>A Série A 2027 vai ter sete clubes de São Paulo, o maior número entre os estados: Corinthians, Palmeiras, Santos, São Paulo, Red Bull Bragantino, Mirassol e o próprio Novorizontino. Isso quer dizer 12 jogos contra paulistas, seis em casa e seis fora.</p>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>No Jorjão</h3>
+    <p>Santos (3ª), Bragantino (5ª), Mirassol (9ª), Palmeiras (11ª), Corinthians (25ª) e São Paulo (29ª).</p>
+  </div>
+  <div class="m-painel">
+    <h3>Fora de casa</h3>
+    <p>Corinthians (6ª), São Paulo (10ª), Santos (22ª), Bragantino (24ª), Mirassol (28ª) e Palmeiras (30ª).</p>
+  </div>
+</div>
+<p>O duelo com o Mirassol tem sabor especial. São vizinhos de região, e o Tigre está trazendo dois nomes do rival para 2027: segundo o ge, o meia Eduardo e o volante Neto Moura estão encaminhados. Os detalhes estão <a href="/noticias/eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados">nesta matéria</a>.</p>
+
+<h2>Os rivais diretos: quem subiu junto</h2>
+<p>Juventude, Vila Nova e Fortaleza subiram com o Tigre e, na leitura do portal, devem estar entre os adversários diretos na briga para ficar na Série A. A tabela coloca dois desses confrontos no fim do campeonato:</p>
+<table class="m-tabela">
+  <thead><tr><th>Adversário</th><th>Turno</th><th>Returno</th></tr></thead>
+  <tbody>
+    <tr><td>Fortaleza</td><td>12ª, fora</td><td>31ª, em casa</td></tr>
+    <tr><td>Vila Nova</td><td>14ª, em casa</td><td>33ª, fora</td></tr>
+    <tr><td>Juventude</td><td>19ª, em casa</td><td>38ª, fora</td></tr>
+  </tbody>
+</table>
+<p>A última rodada, contra o Juventude, em Caxias do Sul, pode ser decisiva para os dois clubes. E a reta final é pesada: depois do Vila Nova, fora, o Tigre recebe Flamengo e Grêmio, visita o Atlético-MG, recebe o Cruzeiro e fecha no Sul.</p>
+
+<h2>A pausa e as janelas</h2>
+<ul>
+  <li><strong>Copa do Mundo Feminina:</strong> a Série A para depois da 19ª rodada, em 16 e 17 de junho, e volta em 28 e 29 de julho. A Copa vai ser disputada no Brasil.</li>
+  <li><strong>Janelas de transferências:</strong> segundo a Trivela, a primeira janela vai de 4 de janeiro a 2 de março e a segunda, de 19 de julho a 10 de setembro.</li>
+  <li><strong>Regras novas:</strong> o regulamento de 2027 acabou com o limite de jogos para um atleta trocar de clube dentro da Série A e com o teto de contratações vindas de outros clubes da divisão, segundo o ge e a Revista Oeste. Cada clube pode inscrever 30 jogadores na Lista A e 20 na Lista B.</li>
+</ul>
+
+<h2>Análise: onde a temporada pode ser decidida</h2>
+<p>Na leitura do portal, a tabela tem três trechos que merecem atenção.</p>
+<ol>
+  <li><strong>O começo em casa:</strong> o Tigre faz três dos cinco primeiros jogos no Jorjão (Coritiba, Santos e Bragantino). Somar pontos cedo, ainda com a empolgação da estreia, dá margem para o resto do ano.</li>
+  <li><strong>Maio:</strong> entre a 13ª e a 18ª rodada vêm Fluminense, Vila Nova, Flamengo, Grêmio, Atlético-MG e Cruzeiro, em sequência. O jogo com o Vila Nova, em casa, é o mais importante desse bloco para a meta de permanência.</li>
+  <li><strong>Outubro e novembro:</strong> a reta final tem Vila Nova fora e Juventude fora, dois rivais diretos, entre jogos contra quatro clubes grandes. O elenco vai precisar chegar inteiro a essa fase.</li>
+</ol>
+<p>O outro lado da conta é o Jorjão. O estádio vai receber 19 jogos, incluindo Palmeiras, Corinthians, São Paulo, Santos, Flamengo e Grêmio. Para a cidade, são datas históricas; para o time, a principal arma na luta para ficar na elite.</p>
+
+<div class="m-painel">
+  <h3>Para acompanhar o Tigre</h3>
+  <p>Quem está no elenco para a Série A está na página do <a href="/elenco">elenco do FURIA Novorizontino 2027</a>, com os reforços e as notas da torcida. Todas as matérias sobre a estreia na elite ficam no <a href="/assunto/serie-a-2027">assunto Série A 2027</a>. E no <a href="/tigre-fc">Tigre FC</a>, o jogo do portal, você escala o seu time a cada rodada, aposta no placar e disputa o ranking com a torcida.</p>
+</div>
+
+<p class="m-credito">Fontes: CBF (tabela básica da Série A 2027, 19/12/2026), ge, Lance!, Trivela, Revista Oeste e Federação Paulista de Futebol.</p>
+`;
+
+const FAQ_FURIA_NOVORIZONTINO = `
+<p class="m-credito">Guia · com informações oficiais do clube e da FURIA e reportagens da imprensa, sempre com a fonte</p>
+
+<p>Em menos de um mês, o Novorizontino ganhou nome novo, uma pantera no peito, uma patrocinadora multinacional e dois campeões da Kings League treinando no CT. Para quem chega agora, ou para o torcedor que ainda tem dúvidas, o Portal O Novorizontino reuniu as perguntas mais buscadas sobre o <strong>FURIA Novorizontino</strong> e responde cada uma com o que é oficial, o que a imprensa apurou e o que ainda está em aberto.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/coletiva-furia-dirigentes-foto.webp" alt="Dirigentes do Novorizontino e da FURIA posam diante de um painel do FURIA Novorizontino" loading="lazy">
+  <figcaption>Dirigentes na coletiva de 30 de novembro, na sede da FPF, que oficializou a parceria · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
+<div class="m-stats">
+  <div><b>26.11</b><span>parceria anunciada</span></div>
+  <div><b>30.11</b><span>coletiva oficial</span></div>
+  <div><b>10.01</b><span>estreia do nome</span></div>
+  <div><b>27.01</b><span>estreia na Série A</span></div>
+</div>
+
+<h2>1. O que é o FURIA Novorizontino?</h2>
+<p>É o novo nome do Grêmio Novorizontino, clube de Novo Horizonte, no interior de São Paulo, campeão da Série B de 2026. A mudança faz parte de uma parceria com a FURIA, organização brasileira de esportes eletrônicos, anunciada pelo clube em 26 de novembro e oficializada em 30 de novembro, numa coletiva na sede da Federação Paulista de Futebol. Segundo o comunicado oficial, a parceria marca a entrada da FURIA no futebol profissional brasileiro.</p>
+
+<h2>2. Por que o Novorizontino mudou de nome?</h2>
+<p>A troca de nome está no centro do acordo. Pelo comunicado do clube, o novo nome une "a força global da organização FURIA" à gestão esportiva do Novorizontino. Na prática, o nome e a marca da FURIA passam a acompanhar o time em todas as competições, com a ideia de levar o clube a um público nacional e internacional. Para o conselheiro de administração Sandro Cabrera, expandir a marca do Novorizontino para o Brasil e o mundo "era dificultoso" antes da parceria.</p>
+<p>Segundo a ESPN, a FURIA conversou antes com o Botafogo de Ribeirão Preto, que não aceitou mudar nome e uniforme. O Novorizontino topou o projeto completo.</p>
+
+<h2>3. Quando o nome novo começa a valer?</h2>
+<p>Em janeiro de 2027. A primeira partida como FURIA Novorizontino vai ser a estreia no Paulistão, contra o Corinthians, em 10 de janeiro, na Neo Química Arena. A estreia na Série A vai ser no Jorjão, contra o Coritiba, em 27 ou 28 de janeiro, pela tabela que a CBF divulgou em 19 de dezembro. Os guias do portal explicam <a href="/noticias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar">como ir a Itaquera</a> e trazem <a href="/noticias/tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos">os 38 jogos do Tigre na Série A</a>.</p>
+
+<h2>4. O que é a FURIA?</h2>
+<p>A FURIA é uma organização de esportes eletrônicos criada em 2017, em Uberlândia (MG). É dona de times em vários jogos e, em 13 de dezembro, conquistou o título mais importante da sua história: o Major de Singapura de Counter-Strike 2, o campeonato mundial do jogo, sendo a primeira organização brasileira campeã de um Major. A FURIA pertence à holding TMG, que tem André Akkari como CEO. A história completa da conquista está <a href="/noticias/furia-campea-major-singapura-cs2-jogadores-socios-neymar-novorizontino">nesta matéria</a>.</p>
+
+<h2>5. Quem manda no futebol do Tigre agora?</h2>
+<p>O Novorizontino. Pelo comunicado oficial, a equipe do clube continua à frente de todas as decisões do futebol: gestão esportiva, comissões técnicas, formação de atletas e operações de campo. A FURIA lidera marca, marketing, patrocínios, comunicação, conteúdo e área comercial.</p>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Com o Novorizontino</h3>
+    <p>Elenco, contratações, comissão técnica, base e operação de jogo. O diretor executivo de futebol é <b>Edgard Montemor</b>, e o técnico, <b>Enderson Moreira</b>.</p>
+  </div>
+  <div class="m-painel m-painel-furia">
+    <h3>Com a FURIA</h3>
+    <p>Marca, marketing, patrocínios, comunicação, produção de conteúdo e desenvolvimento comercial.</p>
+  </div>
+</div>
+
+<h2>6. A FURIA comprou o Novorizontino?</h2>
+<p>Não. É uma parceria. Segundo o Brazil Journal e o Sport Insider, o contrato dá à FURIA uma <strong>opção de compra</strong> do clube, que pode ser exercida no futuro. Ou seja, a compra é uma possibilidade prevista, não um negócio fechado. O comunicado oficial informa que a operação teve assessoria financeira do Itaú BBA.</p>
+
+<h2>7. Neymar é dono do FURIA Novorizontino?</h2>
+<div class="m-chips"><span class="m-urgente">Não</span></div>
+<p>Esta é a dúvida mais repetida, e a resposta de todos os lados é a mesma. Neymar não é dono do clube nem sócio da FURIA, segundo as partes envolvidas:</p>
+<ul>
+  <li><strong>André Akkari, CEO da FURIA:</strong> ao Futebol Interior, afirmou que "o Neymar não é sócio oficial da Fúria" e explicou que o jogador tem um contrato com a empresa.</li>
+  <li><strong>Assessoria de Neymar:</strong> segundo o Terra, esclareceu que ele é patrocinado e embaixador da marca, sem vínculo societário.</li>
+  <li><strong>ge:</strong> informou que o atacante não integra o quadro societário da FURIA nem tem função administrativa.</li>
+</ul>
+<p>Então, por que o nome dele aparece tanto? Neymar é embaixador da FURIA, torcedor declarado da organização e presidente do time da FURIA na Kings League. Um dos fundadores, Cris Guedes, é amigo de infância do jogador. Na época do anúncio, Akkari brincou que o FURIA Novorizontino tem tudo para virar o "segundo time dele", segundo o Globo Esporte. Brincadeira à parte, nenhuma das partes fala em participação de Neymar no clube.</p>
+<p>O portal já tinha checado essa e outras teorias em <a href="/noticias/furia-novorizontino-verdade-ou-boato-10-teorias">FURIA Novorizontino: verdade ou boato?</a>.</p>
+
+<h2>8. Quem são os dirigentes?</h2>
+<p>Pela lista oficial da coletiva de 30 de novembro:</p>
+<ul>
+  <li><strong>Sandro Cabrera</strong>, conselheiro de administração da FURIA Novorizontino SAF;</li>
+  <li><strong>Genilson Rocha</strong>, diretor-presidente da FURIA Novorizontino;</li>
+  <li><strong>Roberto de Biasi</strong> e <strong>Jorge de Biasi Filho</strong>, investidores do Novorizontino;</li>
+  <li><strong>Edgard Montemor</strong>, diretor executivo de futebol;</li>
+  <li><strong>André Akkari</strong>, CEO da TMG, holding dona da FURIA;</li>
+  <li><strong>Gustavo Chamati</strong>, COO da FURIA, e <strong>Cris Guedes</strong>, cofundador da FURIA.</li>
+</ul>
+
+<h2>9. O escudo mudou?</h2>
+<p>O escudo do Grêmio Novorizontino continua na camisa, agora ao lado da pantera da FURIA. Nos uniformes de 2027, apresentados em 11 de dezembro, os dois símbolos aparecem lado a lado no peito. Segundo o release do clube, a posição dos escudos e ajustes no escudo do Grêmio Novorizontino foram discutidos num processo de cocriação com designers de Novo Horizonte, estudantes, influenciadores e torcedores.</p>
+<p>A solução dividiu a torcida. Há quem veja a pantera como símbolo da nova fase e há quem ache que o peito ficou carregado, com dois escudos, patrocínio máster e a marca da fornecedora. O portal ouviu os dois lados em <a href="/noticias/dois-escudos-camisa-furia-novorizontino-2027-torcida-repercussao">Dois escudos no peito dividem a torcida</a>.</p>
+
+<h2>10. As cores e a camisa continuam?</h2>
+<p>Sim. A camisa principal segue listrada em preto e amarelo. Os uniformes de 2027 são da fornecedora Physicus e têm a Trident, marca do grupo Mondelēz, como patrocinadora máster. Segundo levantamento do MKT Esportivo, o Tigre está entre os cinco dos 20 clubes da Série A que já tinham patrocinador máster confirmado para 2027. Veja <a href="/noticias/furia-novorizontino-camisas-2027-detalhes-oficiais-jacquard-estreia-corinthians">os detalhes oficiais das camisas</a>.</p>
+
+<h2>11. O time vai continuar jogando em Novo Horizonte?</h2>
+<p>Sim. Na coletiva, Sandro Cabrera foi direto: "Os jogos serão mandados em Novo Horizonte. Não tem nenhuma expectativa de jogo fora". O Estádio Jorge Ismael de Biasi, o Jorjão, segue como casa do Tigre, e a ideia de levar jogos ao Pacaembu, que circulou depois do anúncio, foi descartada para 2027.</p>
+
+<h2>12. O que a Kings League tem a ver com o Tigre?</h2>
+<p>A FURIA tem um time na Kings League Brazil, a liga de futebol de sete criada por Gerard Piqué, e é aí que entra a ligação mais curiosa da parceria. Desde 17 de dezembro, dois jogadores da FURIA na Kings League, <strong>Matheus "Dedo"</strong> e <strong>Leonardo Garcia, o Leleti</strong>, campeões da Kings World Cup Nations com a Seleção Brasileira, treinam com o elenco na pré-temporada, segundo o clube.</p>
+<p>Por enquanto, não há contrato nem inscrição divulgados. Edgard Montemor admitiu que a transição é difícil, porque os estímulos físicos e técnicos são diferentes, mas disse que os dois são "atletas que já tiveram experiência no futebol de campo" e terminou com uma provocação: "quem sabe a gente não tem mais surpresas pela frente". Leia como foram <a href="/noticias/pre-temporada-furia-novorizontino-tres-dias-treinos-dedo-leleti">os primeiros dias de Dedo e Leleti com o elenco</a>.</p>
+
+<h2>13. O técnico continua?</h2>
+<p>Sim. Enderson Moreira, técnico do título da Série B, renovou para 2027. A renovação foi anunciada na própria coletiva da parceria, com o treinador ao vivo por videoconferência.</p>
+
+<h2>14. O que muda para o torcedor?</h2>
+<p>A promessa das duas partes é mais visibilidade, mais conteúdo e mais dinheiro entrando por patrocínios. Gustavo Chamati, da FURIA, resumiu o objetivo como criar conteúdo e experiências que aproximem as novas gerações do futebol. Para o torcedor de Novo Horizonte, o primeiro efeito visível foi a camisa nova com patrocínio máster de uma multinacional, algo que a maioria dos clubes da Série A ainda não tinha em dezembro.</p>
+
+<h2>Análise: o que a parceria já entregou e o que ainda precisa provar</h2>
+<p>Na leitura do portal, o saldo do primeiro mês é positivo, com ressalvas.</p>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que já entregou</h3>
+    <p>Patrocínio máster da Trident antes da maioria da Série A, exposição nacional do nome do clube, uma divisão de funções clara no papel e a manutenção do futebol com quem montou o time campeão.</p>
+  </div>
+  <div class="m-painel">
+    <h3>O que ainda precisa provar</h3>
+    <p>Que o dinheiro novo vira elenco competitivo para ficar na Série A, que a identidade do Tigre não se perde com o nome novo e que a opção de compra, se um dia for exercida, preserve o que fez o clube chegar até aqui.</p>
+  </div>
+</div>
+<p>O ponto de atenção é a torcida tradicional. A reação aos dois escudos mostrou que parte dela ainda olha a mudança com desconfiança. A FURIA sabe engajar o público jovem dos games; o desafio agora é conquistar quem lota o Jorjão há anos.</p>
+
+<div class="m-painel">
+  <h3>Continue acompanhando</h3>
+  <p>Veja quem está no <a href="/elenco">elenco do FURIA Novorizontino 2027</a>, os jogos na <a href="/tabela">tabela do Paulistão</a> e todas as matérias sobre a parceria na página do <a href="/assunto/furia">assunto FURIA</a>. E escale seu time no <a href="/tigre-fc">Tigre FC</a>, o jogo da torcida.</p>
+</div>
+
+<p class="m-credito">Fontes: comunicados oficiais do Grêmio Novorizontino (26/11 e 30/11/2026), release dos uniformes (11/12), site do clube (17/12 e 18/12), Brazil Journal, Sport Insider, ESPN, Terra, ge, Futebol Interior, Globo Esporte, MKT Esportivo e CBF.</p>
+`;
+
+const REFORCOS_ONZE_DOZE = `
+<p class="m-credito">Mercado 2027 · reforços oficiais confirmados pelo clube e negociações publicadas pela imprensa, sempre com a fonte</p>
+
+<p>O FURIA Novorizontino começou a pré-temporada da primeira Série A da sua história com cinco reforços confirmados, e o próprio clube avisa que a lista vai crescer. Em texto publicado no site oficial na sexta-feira (18), o diretor executivo de futebol Edgard Montemor projetou o tamanho do pacote: <strong>"Acredito que vamos ter de 11 a 12 nomes"</strong>. A conta, portanto, aponta para mais seis ou sete contratações até o fim da janela. O portal reuniu quem já chegou, quem está encaminhado segundo a imprensa e o que muda com as regras novas da CBF.</p>
+
+<div class="m-stats">
+  <div><b>5</b><span>reforços oficiais</span></div>
+  <div><b>11 a 12</b><span>projeção do executivo</span></div>
+  <div><b>6 a 7</b><span>ainda por vir</span></div>
+  <div><b>4</b><span>renovações</span></div>
+</div>
+
+<h2>Os cinco que já chegaram</h2>
+<p>Segundo o site do clube, já integram o grupo:</p>
+<table class="m-tabela">
+  <thead><tr><th>Jogador</th><th>Posição</th><th>Veio do</th></tr></thead>
+  <tbody>
+    <tr><td><b>Jefferson Maciel</b></td><td>Zagueiro</td><td>Avaí</td></tr>
+    <tr><td><b>Lucas Ribeiro</b></td><td>Zagueiro</td><td>Goiás</td></tr>
+    <tr><td><b>Marcelo Hermes</b></td><td>Lateral-esquerdo</td><td>Criciúma</td></tr>
+    <tr><td><b>Carlos Eduardo</b></td><td>Atacante</td><td>Mirassol</td></tr>
+    <tr><td><b>Pedro Perotti</b></td><td>Atacante</td><td>Sport</td></tr>
+  </tbody>
+</table>
+<p>Além deles, o zagueiro <strong>Kauan Alemão</strong> voltou do empréstimo ao Athletico-PR, e o clube renovou com o volante <strong>Léo Naldi</strong>, o atacante <strong>Ronald Barcellos</strong> e os laterais <strong>Madson</strong> e <strong>Sander</strong>. O técnico Enderson Moreira e toda a comissão técnica seguem para 2027. Quando o portal contou os <a href="/noticias/furia-novorizontino-quatro-reforcos-oficiais-serie-a-2027-quem-sao-o-que-falta">quatro primeiros reforços oficiais</a>, em 16 de dezembro, Perotti ainda não tinha sido anunciado; a chegada foi oficializada pelo clube no mesmo dia.</p>
+
+<h2>O que disse o executivo</h2>
+<p>No texto do site oficial, Montemor explicou o critério das contratações: necessidade de posição, encaixe no modelo de jogo de Enderson Moreira e histórico de jogos nas últimas temporadas. Sobre o perfil, foi claro: atletas "que realmente queiram estar em Novo Horizonte" e que vejam o Paulistão, a Série A e a Copa do Brasil "como chances de mudar de vida, de patamar".</p>
+<div class="m-citacao">
+  <p>"Acredito que vamos ter de 11 a 12 nomes, nessa faixa, não tenho como cravar, mas talvez um pouco menos ou um pouco mais, mas como disse a base foi mantida."</p>
+  <cite>Edgard Montemor, diretor executivo de futebol, ao site do clube</cite>
+</div>
+<p>O clube também informou que a diretoria planeja anunciar mais reforços nos próximos dias, de olho na estreia no Paulistão, em 10 de janeiro. Em entrevista exclusiva ao portal, no dia 17, Montemor já tinha antecipado uma prioridade: <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">"A gente deve trazer dois centroavantes"</a>.</p>
+
+<h2>Quem está a caminho, segundo a imprensa</h2>
+<p>Nenhum dos nomes abaixo foi anunciado pelo clube até a publicação desta matéria. Cada informação é atribuída a quem a publicou.</p>
+<table class="m-tabela">
+  <thead><tr><th>Jogador</th><th>Posição</th><th>Situação</th></tr></thead>
+  <tbody>
+    <tr><td><b>Eduardo</b> (Mirassol)</td><td>Meia</td><td>Encaminhado, segundo o ge e o jornalista Lucas Rossafa</td></tr>
+    <tr><td><b>Neto Moura</b> (Mirassol)</td><td>Volante</td><td>Encaminhado, segundo o ge</td></tr>
+    <tr><td><b>Hereda</b> (CRB)</td><td>Lateral-direito</td><td>Acerto próximo, segundo a Placar, em 5 de dezembro</td></tr>
+    <tr><td><b>Yago Felipe</b> (Chapecoense)</td><td>Meio-campista</td><td>Encaminhado, segundo o ogol</td></tr>
+    <tr><td><b>Gui Negão</b> (Corinthians)</td><td>Atacante</td><td>Disputa com o Internacional por empréstimo, segundo a CNN Brasil; o Corinthians prefere a proposta do Inter</td></tr>
+    <tr><td><b>David Braga</b> (Remo)</td><td>Atacante</td><td>Conversas entre os clubes, segundo O Liberal</td></tr>
+    <tr><td><b>Vinícius</b> (Náutico)</td><td>Atacante</td><td>Interesse confirmado pelo presidente do Náutico ao Lance!, sem acordo</td></tr>
+  </tbody>
+</table>
+<p>Se os quatro primeiros nomes da lista forem confirmados, o Tigre chega a nove reforços, dentro da margem que o executivo chamou de "um pouco menos" da faixa de 11 a 12. Os casos de <a href="/noticias/eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados">Eduardo e Neto Moura</a> e de <a href="/noticias/gui-negao-corinthians-furia-novorizontino-internacional-disputa-proposta">Gui Negão</a> estão detalhados em matérias próprias, e o andamento de cada negociação fica no <a href="/mercado">Placar do Mercado</a> do portal.</p>
+
+<h2>As regras novas ajudam o Tigre</h2>
+<p>O regulamento do Brasileirão 2027, divulgado pela CBF em 14 de dezembro, muda o mercado dentro da Série A. Segundo o ge e a Revista Oeste:</p>
+<ul>
+  <li><strong>Fim do limite de jogos:</strong> até 2026, quem disputasse mais de 12 partidas por um clube da Série A não podia jogar por outro na mesma edição. Em 2027, essa trava acaba; o limite passa a ser de dois clubes por edição.</li>
+  <li><strong>Fim do teto de contratações:</strong> antes, cada clube podia contratar até cinco jogadores de outros times da Série A, no máximo três de um mesmo clube. Esse limite também caiu.</li>
+  <li><strong>Inscrição:</strong> cada clube inscreve até 30 jogadores na Lista A e 20 na Lista B.</li>
+</ul>
+<p>Na prática, isso facilita negociações como as de Eduardo e Neto Moura, que saem do Mirassol, outro clube da Série A, e abre espaço para o Tigre buscar mais jogadores em clubes da elite, inclusive no meio do ano. Segundo a Trivela, a primeira janela de transferências vai de 4 de janeiro a 2 de março, e a segunda, de 19 de julho a 10 de setembro.</p>
+
+<h2>Onde ainda faltam peças</h2>
+<p>Cruzando as chegadas com as saídas, o portal vê quatro pontos em aberto:</p>
+<ol>
+  <li><strong>Centroavante:</strong> Robson, que fez 25 gols em 49 jogos em 2026, segundo o Mix Vale, não renovou, segundo a Placar, e o próprio executivo fala em dois centroavantes. Perotti é um; Gui Negão seria outro, se o Tigre vencer a disputa com o Inter.</li>
+  <li><strong>Meio criativo:</strong> sem Rômulo, que volta ao Palmeiras, o time perdeu o principal articulador do acesso. Eduardo, artilheiro do Mirassol em 2026, é o nome que a imprensa liga a essa função.</li>
+  <li><strong>Lateral-direita:</strong> Madson renovou, mas Hereda segue sem anúncio duas semanas depois da notícia do acerto.</li>
+  <li><strong>Zaga:</strong> chegaram Jefferson Maciel e Lucas Ribeiro, e Kauan Alemão voltou, mas, segundo o Lance!, o São Paulo fez proposta por Patrick. Se ele sair, a reposição entra na conta.</li>
+</ol>
+
+<h2>Análise: pouca pressa, muito critério</h2>
+<p>Na leitura do portal, o ritmo do Tigre no mercado reflete o discurso de Montemor desde novembro: manter a base campeã e trazer peças que se encaixem, em vez de um pacote grande de uma vez. É uma aposta coerente com o que deu certo em 2026, quando o elenco foi montado com o mesmo critério e terminou com a taça da Série B.</p>
+<p>O risco é o calendário. Com a Série A começando em 27 de janeiro, no meio do Paulistão, quem chegar depois da estreia terá pouco tempo para entrar no ritmo do time. Por isso, os anúncios dos próximos dias, prometidos pelo próprio clube, são importantes: quanto antes os seis ou sete nomes que faltam estiverem em Novo Horizonte, maior a chance de o Tigre chegar à estreia na elite, contra o Coritiba, com o time que Enderson quer. Os 38 jogos estão <a href="/noticias/tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos">nesta matéria</a>.</p>
+
+<div class="m-painel">
+  <h3>Elenco atualizado</h3>
+  <p>O elenco completo, com os reforços, está na página do <a href="/elenco">elenco do FURIA Novorizontino 2027</a>, e a análise setor por setor, em <a href="/noticias/elenco-furia-novorizontino-2027-setor-por-setor">O elenco do Tigre setor por setor</a>. No <a href="/tigre-fc">Tigre FC</a>, os reforços entram no seu time assim que forem oficializados.</p>
+</div>
+
+<p class="m-credito">Fontes: site oficial do FURIA Novorizontino (18/12/2026), entrevista exclusiva de Edgard Montemor ao portal (17/12), ge, Lucas Rossafa, Placar, ogol, CNN Brasil, O Liberal, Lance!, Revista Oeste e Trivela.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-tabela-serie-a-2027-coritiba',
+    titulo: 'Tabela do FURIA Novorizontino na Série A 2027: estreia no Jorjão contra o Coritiba e os 38 jogos rodada a rodada',
+    slug: 'tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos',
+    categoria: 'Brasileirão',
+    resumo_ia: 'A CBF divulgou a tabela básica do Brasileirão 2027. O Tigre estreia na elite em casa, contra o Coritiba, em 27 ou 28 de janeiro, e fecha contra o Juventude, em 1º de dezembro. Veja os 38 jogos, o aperto com o Paulistão e a análise do portal.',
+    titulo_seo: 'Tabela do Novorizontino na Série A 2027: os 38 jogos',
+    descricao_seo: 'O FURIA Novorizontino estreia na Série A 2027 contra o Coritiba, no Jorjão. Veja os 38 jogos rodada a rodada, as datas previstas e a análise do portal.',
+    palavras_chave: ['tabela Novorizontino Série A 2027', 'jogos do Novorizontino Brasileirão 2027', 'Novorizontino x Coritiba', 'estreia Novorizontino Série A', 'tabela Brasileirão 2027', 'quando começa o Brasileirão 2027', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Quando o Novorizontino estreia na Série A 2027?', resposta: 'Na rodada de abertura, em 27 ou 28 de janeiro, contra o Coritiba, no Jorjão, em Novo Horizonte. O dia e o horário ainda vão ser definidos pela CBF.' },
+      { pergunta: 'Quando começa e termina o Brasileirão 2027?', resposta: 'A primeira rodada está prevista para 27 e 28 de janeiro e a última, para 1º de dezembro, segundo a tabela básica da CBF.' },
+      { pergunta: 'Quando o Novorizontino enfrenta os grandes de São Paulo na Série A?', resposta: 'Em casa: Santos (3ª rodada), Palmeiras (11ª), Corinthians (25ª) e São Paulo (29ª). Fora: Corinthians (6ª), São Paulo (10ª), Santos (22ª) e Palmeiras (30ª).' },
+      { pergunta: 'Já tem horário e transmissão dos jogos do Novorizontino na Série A?', resposta: 'Ainda não. Horários e canais saem na tabela detalhada, que a CBF divulga aos poucos depois de acertar com as emissoras.' },
+    ],
+    enquete: { pergunta: 'Qual jogo da Série A você mais quer ver no Jorjão?', opcoes: ['Estreia contra o Coritiba', 'Palmeiras', 'Corinthians', 'Flamengo', 'São Paulo'] },
+    conteudo: TABELA_SERIE_A_2027.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos.webp',
+    capa_mobile: '/img/materias/tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos-mobile.webp',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    /* agendar: '2026-12-20T12:00:00-03:00' */
+    criado_em: '2026-12-20T01:10:00-03:00',
+    fonte_nome: 'CBF; ge; Lance!; Trivela; Revista Oeste',
+    fonte_url: 'https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/cbf-divulga-tabela-do-campeonato-brasileiro-serie-a-2027',
+  },
+  {
+    id: 'estatica-faq-furia-novorizontino',
+    titulo: 'FURIA Novorizontino: perguntas e respostas sobre o nome novo, o escudo, a Kings League e se Neymar é dono do clube',
+    slug: 'furia-novorizontino-perguntas-e-respostas-parceria-neymar-escudo-kings-league',
+    categoria: 'FURIA',
+    resumo_ia: 'O que é o FURIA Novorizontino, por que o nome mudou, quem manda no futebol, se a FURIA comprou o clube, se Neymar é dono, o que muda no escudo e o que a Kings League tem a ver. As 14 respostas, com fonte, e a análise do portal.',
+    titulo_seo: 'FURIA Novorizontino: perguntas e respostas sobre a parceria',
+    descricao_seo: 'Neymar é dono do FURIA Novorizontino? Por que o nome mudou? Quem manda no futebol? As respostas, com fonte, sobre a parceria entre a FURIA e o Tigre.',
+    palavras_chave: ['FURIA Novorizontino', 'o que é FURIA Novorizontino', 'Neymar é dono do Novorizontino', 'Neymar Novorizontino', 'por que o Novorizontino mudou de nome', 'escudo FURIA Novorizontino', 'Kings League Novorizontino', 'FURIA comprou o Novorizontino'],
+    faq: [
+      { pergunta: 'Neymar é dono do FURIA Novorizontino?', resposta: 'Não. Segundo André Akkari, CEO da FURIA, ao Futebol Interior, Neymar não é sócio oficial da organização e tem um contrato com a empresa. A assessoria do jogador disse ao Terra que ele é patrocinado e embaixador da marca, sem vínculo societário.' },
+      { pergunta: 'Por que o Novorizontino mudou de nome?', resposta: 'A troca para FURIA Novorizontino faz parte da parceria com a FURIA, anunciada em 26 de novembro de 2026. O nome passa a valer em janeiro de 2027, na estreia do Paulistão.' },
+      { pergunta: 'A FURIA comprou o Novorizontino?', resposta: 'Não. É uma parceria. Segundo o Brazil Journal e o Sport Insider, o contrato dá à FURIA uma opção de compra que pode ser exercida no futuro.' },
+      { pergunta: 'Quem manda no futebol do FURIA Novorizontino?', resposta: 'A estrutura do Novorizontino, segundo o comunicado oficial. A FURIA cuida de marca, marketing, patrocínios, comunicação, conteúdo e área comercial.' },
+      { pergunta: 'O FURIA Novorizontino vai jogar fora de Novo Horizonte?', resposta: 'Não. Na coletiva oficial, o conselheiro Sandro Cabrera afirmou que os jogos como mandante vão ser em Novo Horizonte, no Jorjão.' },
+    ],
+    enquete: { pergunta: 'O que você acha da parceria com a FURIA até aqui?', opcoes: ['Aprovo', 'Aprovo com ressalvas', 'Ainda não sei', 'Não aprovo'] },
+    conteudo: FAQ_FURIA_NOVORIZONTINO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/furia-novorizontino-perguntas-e-respostas-parceria-neymar-escudo-kings-league.webp',
+    capa_mobile: '/img/materias/furia-novorizontino-perguntas-e-respostas-parceria-neymar-escudo-kings-league-mobile.webp',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Escudos: marcas de seus titulares · Arte: Portal O Novorizontino',
+    /* agendar: '2026-12-21T10:00:00-03:00' */
+    criado_em: '2026-12-20T01:05:00-03:00',
+    fonte_nome: 'Grêmio Novorizontino; Brazil Journal; Sport Insider; ESPN; Terra; ge; Futebol Interior',
+    fonte_url: 'https://www.gremionovorizontino.com.br/2026/11/26/gremio-novorizontino-e-furia-se-unem-em-parceria-inedita-no-futebol-brasileiro/',
+  },
+  {
+    id: 'estatica-reforcos-onze-doze-previstos',
+    titulo: 'Cinco reforços confirmados e mais seis ou sete a caminho: a conta do FURIA Novorizontino para montar o elenco da Série A',
+    slug: 'reforcos-furia-novorizontino-2027-cinco-oficiais-onze-doze-previstos-quem-falta',
+    categoria: 'Mercado',
+    resumo_ia: 'O clube confirmou cinco reforços, e o executivo Edgard Montemor projeta de 11 a 12 nomes. Veja quem chegou, quem está encaminhado segundo a imprensa, como as regras novas da CBF ajudam e onde ainda faltam peças.',
+    titulo_seo: 'Reforços do Novorizontino 2027: 5 oficiais e 11 a 12 previstos',
+    descricao_seo: 'O FURIA Novorizontino tem cinco reforços oficiais e o executivo prevê de 11 a 12. Veja quem chegou, quem está a caminho e onde ainda faltam peças.',
+    palavras_chave: ['reforços Novorizontino 2027', 'contratações Novorizontino', 'FURIA Novorizontino reforços', 'Edgard Montemor reforços', 'Perotti Novorizontino', 'Hereda Novorizontino', 'mercado Novorizontino Série A'],
+    faq: [
+      { pergunta: 'Quantos reforços o Novorizontino já tem para 2027?', resposta: 'Cinco confirmados pelo clube: Jefferson Maciel, Lucas Ribeiro, Marcelo Hermes, Carlos Eduardo e Pedro Perotti. O zagueiro Kauan Alemão voltou de empréstimo.' },
+      { pergunta: 'Quantos reforços o Novorizontino ainda vai contratar?', resposta: 'O executivo Edgard Montemor disse ao site do clube que acredita em 11 a 12 nomes no total, o que indica mais seis ou sete.' },
+      { pergunta: 'Quem está encaminhado com o Novorizontino?', resposta: 'Segundo a imprensa, Eduardo e Neto Moura, do Mirassol (ge), Hereda, do CRB (Placar), e Yago Felipe, ex-Chapecoense (ogol). Nenhum foi anunciado pelo clube.' },
+    ],
+    enquete: { pergunta: 'Qual posição o Tigre deve priorizar nos próximos reforços?', opcoes: ['Centroavante', 'Meia criativo', 'Lateral', 'Zagueiro'] },
+    conteudo: REFORCOS_ONZE_DOZE.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/reforcos-furia-novorizontino-2027-cinco-oficiais-onze-doze-previstos-quem-falta.webp',
+    capa_mobile: '/img/materias/reforcos-furia-novorizontino-2027-cinco-oficiais-onze-doze-previstos-quem-falta-mobile.webp',
+    credito_capa: 'Fotos: Reprodução/Instagram @furianovorizontino · Arte: Portal O Novorizontino',
+    /* agendar: '2026-12-21T18:00:00-03:00' */
+    criado_em: '2026-12-20T01:00:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (site oficial); ge; Placar; CNN Brasil; Revista Oeste; Trivela',
+    fonte_url: 'https://www.gremionovorizontino.com.br/2026/12/18/planejamento-metodo-e-integracao-como-o-furia-novorizontino-estrutura-a-temporada-2027/',
+  },
   {
     id: 'estatica-dupla-mirassol-eduardo-neto-moura',
     titulo: 'Do rival para o Tigre: FURIA Novorizontino encaminha Eduardo, artilheiro do Mirassol, e Neto Moura, recordista de jogos do vizinho',
