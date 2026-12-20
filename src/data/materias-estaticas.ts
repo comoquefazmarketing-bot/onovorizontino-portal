@@ -36,6 +36,9 @@ export interface MateriaEstatica {
   faq?: { pergunta: string; resposta: string }[];
   /** Enquete rápida no fim do texto (2 a 5 opções). O voto conta uma vez por torcedor e dá XP a quem está logado. */
   enquete?: { pergunta: string; opcoes: string[] };
+  /** Fotos originais do portal (feitas pela redação). Viram ImageObject no JSON-LD, com autoria
+   *  e licença, e entram no sitemap de imagens, para o Google tratá-las como originais. */
+  fotos_originais?: { src: string; alt: string; legenda: string }[];
   fonte_nome: string;
   fonte_url: string;
 }
@@ -4158,7 +4161,147 @@ const EXCLUSIVO_ESCUDO_SEM_GREMIO = `<p class="m-credito">Apuração exclusiva d
 <p class="m-credito">Fontes: apuração do Portal O Novorizontino no site oficial do clube (<a href="https://www.gremionovorizontino.com.br/" target="_blank" rel="noopener">gremionovorizontino.com.br</a>, consultado em 20/12/2026); <a href="https://www.gremionovorizontino.com.br/2026/12/11/furia-novorizontino-apresenta-camisa-que-une-tradicao-identidade-e-inovacao-para-a-estreia-no-paulistao-2027/" target="_blank" rel="noopener">nota oficial do clube sobre a camisa (11/12)</a>; <a href="https://www.gremionovorizontino.com.br/2026/12/09/furia-novorizontino-reune-torcedores-influenciadores-e-designers-locais-para-co-criar-suas-camisas-oficiais-para-2027/" target="_blank" rel="noopener">nota oficial sobre a cocriação (09/12)</a>; <a href="https://www.gremionovorizontino.com.br/2026/11/30/furia-novorizontino-oficializa-parceria-apresenta-projeto-para-2027-anuncia-renovacao-com-o-tecnico-enderson-moreira/" target="_blank" rel="noopener">nota oficial da parceria (30/11)</a>; <a href="https://www.gremionovorizontino.com.br/o-clube/" target="_blank" rel="noopener">história do clube no site oficial</a>; <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/11/27/novorizontino-furia-escudo-mudanca.ghtm" target="_blank" rel="noopener">UOL (27/11)</a>; <a href="https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/12/01/entenda-por-que-o-novorizontino-aceitou-mudar-de-nome.ghtml" target="_blank" rel="noopener">ge (01/12)</a>; <a href="https://www.vavel.com/br/futebol/2026/12/01/1281745-furia-novorizontino-novo-escudo-neymar-e-sede-em-2027.html" target="_blank" rel="noopener">Vavel (01/12)</a>. Imagens: escudos reproduzidos do site oficial do clube; camisa: Divulgação e reprodução/Instagram FURIA Novorizontino; artes: Portal O Novorizontino.</p>
 `;
 
+const JORJAO_SERIE_A_2027 = `
+<p class="m-credito">Fotos: Portal O Novorizontino · Projeções: estudo conceitual do portal, sem vínculo com o clube</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Antes de ler</h3>
+  <p>As imagens marcadas como <strong>projeção</strong> são estudos conceituais feitos pelo portal O Novorizontino a partir de fotos reais do estádio. Não são um projeto do clube, não há obra anunciada e os patrocínios aparecem só como hipótese. As fotos marcadas como <strong>hoje</strong> são registros originais da nossa redação.</p>
+</div>
+
+<p>A chegada à elite coloca o FURIA Novorizontino diante de um desafio de engenharia e de operação: adequar o <strong>Estádio Dr. Jorge Ismael de Biasi</strong>, o Jorjão, ao caderno de encargos da CBF para a Série A de 2027. O sócio e conselheiro <strong>Sandro Cabrera</strong> afirmou que os jogos do Brasileirão serão mandados em Novo Horizonte, sem mudança de sede.</p>
+
+<p>Para atender às exigências de transmissão, hospitalidade e segurança sem demolir arquibancadas, o portal reuniu cinco frentes de modernização e percorreu o entorno do estádio para mostrar, setor por setor, como ele é hoje e como poderia ficar.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/estadio-jorge-ismael-de-biasi-jorjao-fachada-principal-panoramica-novo-horizonte.webp" alt="Foto panorâmica da fachada principal do Estádio Dr. Jorge Ismael de Biasi (Jorjão), em Novo Horizonte (SP), amarela e preta, com o escudo do clube, a estátua e a loja" width="1600" height="674" loading="lazy">
+  <figcaption><b>Hoje</b> · Fachada principal do Jorjão, em vista panorâmica a partir do estacionamento · Foto: Portal O Novorizontino</figcaption>
+</figure>
+
+<figure class="m-foto">
+  <img src="/img/materias/projecao-jorjao-serie-a-2027-vista-aerea-setores.webp" alt="Projeção conceitual em vista aérea do Jorjão para a Série A 2027, com cobertura nas cadeiras, camarotes nos cantos e na Geral, Portão 3 e vidro no lugar do alambrado" width="1344" height="756" loading="lazy">
+  <figcaption><b>Projeção conceitual</b> · Visão geral dos cinco setores · Arte: Portal O Novorizontino</figcaption>
+</figure>
+
+<h2>1. Fachada e Cadeiras Inferiores: cobertura integral e imprensa de Série A</h2>
+
+<div class="m-duo">
+  <div class="m-painel"><h3>Hoje</h3><p>A marquise metálica cobre só o miolo central das Cadeiras Inferiores e deixa as alas Norte e Sul descobertas. As cabines de imprensa atendem a Série B, mas ficam abaixo do volume esperado na elite.</p></div>
+  <div class="m-painel m-painel-furia"><h3>Como pode ficar</h3><p>Cobertura de ponta a ponta com telhas termoacústicas, cerca de 100 posições de imprensa num pavimento técnico envidraçado, brises metálicos em preto e amarelo e catracas com reconhecimento facial. O nome oficial e a estátua do fundador continuam.</p></div>
+</div>
+
+<figure class="m-foto">
+  <img src="/img/materias/estadio-jorjao-fachada-lateral-portao-1-estatua-novo-horizonte.webp" alt="Fachada lateral do Estádio Jorjão em Novo Horizonte, com o Portão 1, a estátua do fundador e a parede amarela com faixas pretas" width="1600" height="900" loading="lazy">
+  <figcaption><b>Hoje</b> · Ala lateral da fachada, com o Portão 1 e a estátua · Foto: Portal O Novorizontino</figcaption>
+</figure>
+
+<figure class="m-foto">
+  <img src="/img/materias/projecao-jorjao-serie-a-2027-fachada-cobertura-biometria.webp" alt="Projeção conceitual da fachada do Estádio Dr. Jorge Ismael de Biasi com cobertura de ponta a ponta, brises ventilados, biometria facial e loja oficial" width="1344" height="756" loading="lazy">
+  <figcaption><b>Projeção conceitual</b> · Mesma fachada, com cobertura contínua, brises e acesso por biometria · Arte: Portal O Novorizontino</figcaption>
+</figure>
+
+<h2>2. Cantos das Inferiores: camarotes permanentes</h2>
+
+<div class="m-duo">
+  <div class="m-painel"><h3>Hoje</h3><p>Os recuos planos nas pontas das Cadeiras Inferiores, perto das bandeirinhas de escanteio, recebem estruturas tubulares provisórias com tendas em jogos de grande apelo.</p></div>
+  <div class="m-painel m-painel-furia"><h3>Como pode ficar</h3><p>Dois blocos pré-moldados permanentes de dois andares, nos cantos Norte e Sul, ligados à nova cobertura. Com cerca de seis camarotes por andar, seriam até 24 camarotes, de 180 a 360 convidados, com piso elevado para enxergar por cima dos bancos de reservas.</p></div>
+</div>
+
+<figure class="m-foto">
+  <img src="/img/materias/estadio-jorjao-muro-lateral-entrada-ambulancia-refletor-novo-horizonte.webp" alt="Muro lateral amarelo do Estádio Jorjão em Novo Horizonte, com o portão da entrada de ambulância, a torre de iluminação e o placar" width="1600" height="900" loading="lazy">
+  <figcaption><b>Hoje</b> · Lateral do estádio na entrada de ambulância, área próxima de um dos cantos · Foto: Portal O Novorizontino</figcaption>
+</figure>
+
+<h2>3. Portão 3, acesso da Geral: biometria, FURIA Standard e patrocinadores</h2>
+
+<div class="m-duo">
+  <div class="m-painel"><h3>Hoje</h3><p>O acesso pelo Portão 3 tem rampa com corrimão, piso de brita no recuo lateral, portões tradicionais e quase nenhuma estrutura de pré-jogo na rua.</p></div>
+  <div class="m-painel m-painel-furia"><h3>Como pode ficar</h3><p>Praça com piso intertravado, pórtico em preto e amarelo e catracas com reconhecimento facial na rampa. O recuo vira uma vila de experiências para o dia de jogo, com a Loja FURIA Standard e um espaço de ativação para patrocinadores como a Trident, patrocinadora máster da camisa.</p></div>
+</div>
+
+<figure class="m-foto">
+  <img src="/img/materias/estadio-jorjao-rampa-acesso-geral-portao-3-rua-novo-horizonte.webp" alt="Rampa de acesso à arquibancada Geral do Estádio Jorjão, vista da rua em Novo Horizonte, com a placa Estádio Jorjão, os anúncios no alambrado e o Portão 3 ao fundo" width="1600" height="900" loading="lazy">
+  <figcaption><b>Hoje</b> · Rampa de acesso à Geral, vista da rua, com o Portão 3 ao fundo · Foto: Portal O Novorizontino</figcaption>
+</figure>
+
+<div class="m-duo">
+  <figure class="m-foto">
+    <img src="/img/materias/estadio-jorjao-portao-3-geral-vista-da-rampa-novo-horizonte.webp" alt="Portão 3 da Geral do Estádio Jorjão visto do alto da rampa, com o pátio de brita e os postes de luz" width="900" height="1600" loading="lazy">
+    <figcaption><b>Hoje</b> · O Portão 3 visto da rampa · Foto: Portal O Novorizontino</figcaption>
+  </figure>
+  <figure class="m-foto">
+    <img src="/img/materias/estadio-jorjao-portao-3-geral-fechado-torre-de-iluminacao-novo-horizonte.webp" alt="Portões pretos fechados do Portão 3 do Estádio Jorjão em Novo Horizonte, com a torre de iluminação atrás" width="900" height="1600" loading="lazy">
+    <figcaption><b>Hoje</b> · Portões da Geral e a torre de iluminação · Foto: Portal O Novorizontino</figcaption>
+  </figure>
+</div>
+
+<figure class="m-foto">
+  <img src="/img/materias/projecao-jorjao-serie-a-2027-portao-3-vila-de-experiencias.webp" alt="Projeção conceitual do acesso do Portão 3 do Jorjão com Loja FURIA Standard, espaço de patrocinador, pórtico de acesso geral e camarotes pré-moldados" width="864" height="1152" loading="lazy">
+  <figcaption><b>Projeção conceitual</b> · Mesmo trecho, com a vila de experiências e o novo pórtico · Arte: Portal O Novorizontino</figcaption>
+</figure>
+
+<h2>4. Arquibancada Geral: camarotes sobre a laje</h2>
+
+<div class="m-duo">
+  <div class="m-painel"><h3>Hoje</h3><p>A Geral sobe até o corredor superior. Logo atrás fica a edificação térrea dos banheiros e cantinas, e a arquibancada recebe o sol da tarde de frente.</p></div>
+  <div class="m-painel m-painel-furia"><h3>Como pode ficar</h3><p>Módulos pré-moldados leves apoiados na laje dos banheiros e cantinas, sem mexer nos degraus. Brises quebra-sol e vidros de controle solar contra o sol poente, e um módulo central para DJ, bateria e criadores de conteúdo da FURIA.</p></div>
+</div>
+
+<h2>5. Dentro das quatro linhas: sem alambrado e com tecnologia</h2>
+
+<ul>
+  <li><strong>Vidro no perímetro:</strong> no lugar do alambrado metálico, painéis de vidro laminado, que melhoram a visão das câmeras baixas e aproximam a torcida.</li>
+  <li><strong>Impedimento semiautomático e energia:</strong> hastes para as câmeras de rastreamento, iluminação LED aferida para transmissão e geradores de backup.</li>
+</ul>
+
+<h2>Resumo das mudanças</h2>
+
+<table class="m-tabela">
+  <thead><tr><th>Setor</th><th>Hoje</th><th>Projeção para 2027</th></tr></thead>
+  <tbody>
+    <tr><td>Cadeiras Inferiores</td><td>Cobertura só no centro</td><td>Cobertura de ponta a ponta e cerca de 100 posições de imprensa</td></tr>
+    <tr><td>Cantos das Inferiores</td><td>Espaço livre e tendas provisórias</td><td>2 blocos permanentes de 2 andares, até 24 camarotes</td></tr>
+    <tr><td>Arquibancada Geral</td><td>Laje térrea de banheiros e cantinas</td><td>Camarotes pré-moldados sobre a laje, com proteção contra o sol</td></tr>
+    <tr><td>Portão 3 (Geral)</td><td>Pátio de brita e portões comuns</td><td>Praça pavimentada, biometria facial, Loja FURIA Standard e ativações</td></tr>
+    <tr><td>Perímetro do campo</td><td>Alambrado metálico</td><td>Vidro, placas de LED e hastes do impedimento semiautomático</td></tr>
+  </tbody>
+</table>
+
+<p class="m-credito">As fotos desta matéria são originais do Portal O Novorizontino. Para reproduzir, cite a fonte com link. Veja a <a href="/creditos-e-direitos-de-imagem">política de créditos e direitos de imagem</a>.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-jorjao-serie-a-2027-projecao',
+    titulo: 'Do alambrado à arena conectada: como o Jorjão pode se transformar para a Série A de 2027',
+    slug: 'como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi',
+    categoria: 'Clube',
+    resumo_ia: 'Com fotos originais do Estádio Dr. Jorge Ismael de Biasi e projeções conceituais do portal, mostramos como o Jorjão pode ganhar cobertura de ponta a ponta, 100 posições de imprensa, camarotes modulares, biometria facial e ativações da FURIA para a Série A de 2027.',
+    titulo_seo: 'Jorjão na Série A 2027: fotos e como o estádio pode ficar',
+    descricao_seo: 'Fotos inéditas do Estádio Dr. Jorge Ismael de Biasi, o Jorjão, e projeções de como ele pode ficar para a Série A 2027: cobertura, camarotes, Portão 3 e biometria.',
+    palavras_chave: ['Jorjão', 'Estádio Jorjão', 'Estádio Dr. Jorge Ismael de Biasi', 'Jorjão Novo Horizonte', 'fotos do Jorjão', 'Portão 3 Jorjão', 'estádio do Novorizontino', 'Jorjão Série A 2027', 'reforma Jorjão', 'FURIA Novorizontino estádio'],
+    faq: [
+      { pergunta: 'Qual o nome oficial do Jorjão?', resposta: 'Estádio Dr. Jorge Ismael de Biasi, em Novo Horizonte (SP), casa do FURIA Novorizontino.' },
+      { pergunta: 'O Jorjão vai passar por reforma para a Série A 2027?', resposta: 'As imagens desta matéria são projeções conceituais do portal O Novorizontino. Não são um projeto do clube e não há obra anunciada.' },
+      { pergunta: 'Por onde a torcida da Geral entra no Jorjão?', resposta: 'Pelo Portão 3, que tem uma rampa de acesso a partir da rua, como mostram as fotos da matéria.' },
+    ],
+    enquete: { pergunta: 'O que o Jorjão precisa primeiro para a Série A?', opcoes: ['Cobertura em todo o estádio', 'Camarotes e hospitalidade', 'Acesso e biometria no Portão 3', 'Vidro no lugar do alambrado'] },
+    conteudo: JORJAO_SERIE_A_2027.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi.webp',
+    credito_capa: 'Foto: Portal O Novorizontino',
+    criado_em: '2026-12-20T17:10:00-03:00',
+    fotos_originais: [
+      { src: '/img/materias/estadio-jorge-ismael-de-biasi-jorjao-fachada-principal-panoramica-novo-horizonte.webp', alt: 'Fachada principal do Estádio Dr. Jorge Ismael de Biasi (Jorjão), em Novo Horizonte (SP), em vista panorâmica', legenda: 'Fachada principal do Jorjão, vista panorâmica' },
+      { src: '/img/materias/estadio-jorjao-fachada-lateral-portao-1-estatua-novo-horizonte.webp', alt: 'Fachada lateral do Estádio Jorjão, em Novo Horizonte (SP), com o Portão 1 e a estátua do fundador', legenda: 'Fachada lateral do Jorjão com o Portão 1' },
+      { src: '/img/materias/estadio-jorjao-muro-lateral-entrada-ambulancia-refletor-novo-horizonte.webp', alt: 'Muro lateral do Estádio Jorjão, em Novo Horizonte (SP), com a entrada de ambulância e a torre de iluminação', legenda: 'Lateral do Jorjão na entrada de ambulância' },
+      { src: '/img/materias/estadio-jorjao-rampa-acesso-geral-portao-3-rua-novo-horizonte.webp', alt: 'Rampa de acesso à arquibancada Geral e ao Portão 3 do Estádio Jorjão, em Novo Horizonte (SP)', legenda: 'Rampa de acesso à Geral do Jorjão' },
+      { src: '/img/materias/estadio-jorjao-portao-3-geral-vista-da-rampa-novo-horizonte.webp', alt: 'Portão 3 da Geral do Estádio Jorjão, em Novo Horizonte (SP), visto do alto da rampa', legenda: 'Portão 3 do Jorjão visto da rampa' },
+      { src: '/img/materias/estadio-jorjao-portao-3-geral-fechado-torre-de-iluminacao-novo-horizonte.webp', alt: 'Portões do Portão 3 da Geral do Estádio Jorjão, em Novo Horizonte (SP), com a torre de iluminação', legenda: 'Portão 3 da Geral do Jorjão' },
+    ],
+    fonte_nome: 'Portal O Novorizontino (fotos e projeções); ge (patrocínio da Trident)',
+    fonte_url: 'https://www.onovorizontino.com.br/noticias/como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi',
+  },
   {
     id: 'exclusivo-escudo-sem-gremio',
     titulo: 'Exclusivo: sem o “Grêmio”, escudo redesenhado já é o símbolo do FURIA Novorizontino no site oficial',
