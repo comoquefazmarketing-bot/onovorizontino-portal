@@ -4162,7 +4162,7 @@ const EXCLUSIVO_ESCUDO_SEM_GREMIO = `<p class="m-credito">Apuração exclusiva d
 `;
 
 const JORJAO_SERIE_A_2027 = `
-<p class="m-credito">Fotos: Portal O Novorizontino · Projeções: estudo conceitual do portal, sem vínculo com o clube</p>
+<p class="m-credito">Capa: projeção conceitual em vista aérea · Fotos: Portal O Novorizontino · Projeções: estudo conceitual do portal, sem vínculo com o clube</p>
 
 <div class="m-painel m-painel-nota">
   <h3>Antes de ler</h3>
@@ -4294,7 +4294,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     conteudo: JORJAO_SERIE_A_2027.trim(),
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi.webp',
-    credito_capa: 'Foto: Portal O Novorizontino',
+    credito_capa: 'Projeção conceitual · Arte: Portal O Novorizontino',
     criado_em: '2026-12-20T17:10:00-03:00',
     fotos_originais: [
       { src: '/img/materias/estadio-jorge-ismael-de-biasi-jorjao-fachada-principal-panoramica-novo-horizonte.webp', alt: 'Fachada principal do Estádio Dr. Jorge Ismael de Biasi (Jorjão), em Novo Horizonte (SP), em vista panorâmica', legenda: 'Fachada principal do Jorjão, vista panorâmica' },
