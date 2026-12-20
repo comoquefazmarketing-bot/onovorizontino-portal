@@ -38,8 +38,8 @@ export default function Manifesto() {
           className="font-black uppercase italic leading-none tracking-tighter text-white mb-6"
           style={{ fontSize: 'clamp(3rem, 8vw, 7rem)', maxWidth: '800px' }}
         >
-          ERA QUESTÃO<br />
-          DE HONRA.<br />
+          ERA QUESTÃO{' '}<br />
+          DE HONRA.{' '}<br />
           <span className="text-yellow-500">CUMPRIMOS.</span>
         </h2>
 

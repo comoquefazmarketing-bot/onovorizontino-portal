@@ -41,7 +41,7 @@ export default function NovaEraFuria() {
         {/* Título: quebra em duas linhas, nunca estoura a largura */}
         <h2 className="mt-8 text-center font-black uppercase italic leading-[0.9] tracking-tighter text-white"
           style={{ fontSize: 'clamp(2.4rem, 7.5vw, 6rem)' }}>
-          FURIA<br /><span className="text-yellow-500">Novorizontino</span>
+          FURIA{' '}<br /><span className="text-yellow-500">Novorizontino</span>
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-center text-lg leading-relaxed text-zinc-300">
           Campeão da Série B e garantido na elite, o Grêmio Novorizontino anunciou parceria com a FURIA, organização brasileira

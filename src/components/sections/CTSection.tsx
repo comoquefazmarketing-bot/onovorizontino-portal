@@ -21,8 +21,8 @@ export default function CTSection() {
               className="font-black uppercase italic leading-none tracking-tighter text-white mb-6"
               style={{ fontSize: 'clamp(2.2rem, 5vw, 4.5rem)' }}
             >
-              O CT QUE<br />
-              <span className="text-yellow-500">PREPARA</span><br />
+              O CT QUE{' '}<br />
+              <span className="text-yellow-500">PREPARA</span>{' '}<br />
               CAMPEÕES.
             </h2>
 
