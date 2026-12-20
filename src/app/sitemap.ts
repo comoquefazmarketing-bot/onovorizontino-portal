@@ -51,6 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/noticias`,                     lastModified: ultima, changeFrequency: 'hourly',  priority: 0.9 },
     { url: `${BASE}/novorizontino`,                lastModified: ultima, changeFrequency: 'hourly',  priority: 0.95 },
     { url: `${BASE}/novo-horizonte`,               lastModified: new Date('2026-12-20T12:15:00-03:00'), changeFrequency: 'weekly', priority: 0.9 },
+    ...['rio-preto', 'catanduva'].map((c) => ({ url: `${BASE}/novo-horizonte/saindo-de-${c}`, lastModified: new Date('2026-12-20T12:30:00-03:00'), changeFrequency: 'weekly' as const, priority: 0.8 })),
     { url: `${BASE}/tigre-fc`,                     changeFrequency: 'daily',   priority: 0.85 },
     { url: `${BASE}/assunto`,                      changeFrequency: 'daily',   priority: 0.6 },
     ...ASSUNTOS.map((a) => ({ url: `${BASE}/assunto/${a.slug}`, changeFrequency: 'daily' as const, priority: 0.6 })),

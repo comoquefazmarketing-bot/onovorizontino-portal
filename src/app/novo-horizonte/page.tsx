@@ -109,7 +109,7 @@ export default function Page() {
           <h2 id="aviao">De avião: qual é o aeroporto mais próximo</h2>
           <p>Novo Horizonte tem um aeródromo (código SDNH), mas o portal não encontrou voos comerciais para ele. O aeroporto com voos regulares mais próximo é o de <strong>São José do Rio Preto (SJP)</strong>, a 93 km do Jorjão, segundo o ge.</p>
           <ul>
-            <li><strong>Voo:</strong> cerca de 1h12 de Congonhas, segundo o Rome2Rio. A oferta de voos diretos é limitada.</li>
+            <li><strong>Voo:</strong> cerca de 1h12 de Congonhas, segundo o Rome2Rio. A oferta de voos diretos é limitada: <Link href="/novo-horizonte/saindo-de-rio-preto">veja quais cidades têm voo e quanto custa o Uber</Link>.</li>
             <li><strong>Do aeroporto à cidade:</strong> cerca de 1h30 por estrada. Não há ônibus direto conhecido, então combine carro alugado, táxi ou transporte por aplicativo antes.</li>
             <li><strong>Plano B:</strong> Bauru e Ribeirão Preto também têm aeroporto, e o restante da viagem é por terra.</li>
           </ul>
@@ -118,8 +118,8 @@ export default function Page() {
           <table className="m-tabela">
             <thead><tr><th>Saindo de</th><th>Distância</th><th>Caminho</th></tr></thead>
             <tbody>
-              <tr><td>Catanduva</td><td>52 km (50 min)</td><td>SP-321</td></tr>
-              <tr><td>São José do Rio Preto</td><td>87 a 100 km</td><td>Vicinal por Urupês ou SP-321</td></tr>
+              <tr><td><Link href="/novo-horizonte/saindo-de-catanduva">Catanduva</Link></td><td>52 km (50 min)</td><td>SP-321</td></tr>
+              <tr><td><Link href="/novo-horizonte/saindo-de-rio-preto">São José do Rio Preto</Link></td><td>85 a 100 km</td><td>Vicinal por Urupês ou SP-321</td></tr>
               <tr><td>Jaú</td><td>123 km</td><td>Confira no mapa</td></tr>
               <tr><td>Ribeirão Preto</td><td>169 km</td><td>SP-322, SP-333 e SP-304</td></tr>
               <tr><td>São Paulo</td><td>404 a 419 km</td><td>SP-348, SP-310, SP-331 e SP-304</td></tr>
