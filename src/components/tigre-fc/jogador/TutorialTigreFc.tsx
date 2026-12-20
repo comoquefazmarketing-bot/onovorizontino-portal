@@ -3,7 +3,11 @@
 // e explica item por item. Abre sozinho na 1ª visita; o botão "Como jogar" (evento tfc:tutorial) reabre.
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 
-type Passo = { curto?: boolean; alvo?: string; icone: string; titulo: string; texto: string; dica?: string };
+/** `alvo`: seletores CSS em ordem de preferência; vale o primeiro que estiver visível nesta tela. */
+type Passo = { curto?: boolean; alvo?: string | string[]; icone: string; titulo: string; texto: string; dica?: string };
+
+// Barra inferior (só no celular) ou, no PC, o menu do Tigre FC no topo: o tour é o mesmo nas duas telas.
+const NO_MENU = (href: string) => [`nav[aria-label="Navegação rápida"] a[href="${href}"]`, `nav[aria-label="Tigre FC"] a[href="${href}"]`];
 
 const PASSOS: Passo[] = [
   { curto: true, icone: '🐯', titulo: 'Bem-vindo ao Tigre FC',
@@ -26,10 +30,10 @@ const PASSOS: Passo[] = [
     dica: 'Ali também tem o Vem ou Não Vem?: crave se os boatos do mercado vão se confirmar e ganhe +25 XP por acerto.' },
   { alvo: '#adversarios', icone: '⚔️', titulo: 'Conheça os rivais',
     texto: 'Os adversários do Paulistão e da primeira Série A da história do clube, com quem é clássico e quem subiu junto.' },
-  { curto: true, alvo: 'nav[aria-label="Navegação rápida"] a[href="/tigre-fc/escalar"]', icone: '🎯', titulo: 'Escalação da rodada',
+  { curto: true, alvo: NO_MENU('/tigre-fc/escalar'), icone: '🎯', titulo: 'Escalação da rodada',
     texto: 'Antes de cada jogo, escale os 11 que você acha que o técnico vai mandar a campo, escolha capitão e herói, monte o banco com 5 reservas e crave o placar. Trava no apito inicial.',
     dica: 'Reserva seu que entrar em campo também pontua. E acertar os 11 titulares vale +15.' },
-  { alvo: 'nav[aria-label="Navegação rápida"] a[href="/tigre-fc/ranking"]', icone: '🏆', titulo: 'Ranking da Torcida',
+  { alvo: NO_MENU('/tigre-fc/ranking'), icone: '🏆', titulo: 'Ranking da Torcida',
     texto: 'Aqui você vê quem está na frente. Na pré-temporada vale o XP; a partir da estreia, os pontos das rodadas.' },
   { curto: true, icone: '👥', titulo: 'Ligas com a turma',
     texto: 'Entrando no nível 3 você cria sua liga, manda o convite no WhatsApp e disputa com os amigos. Entrar na liga de alguém é livre. Tem também o ranking da sua cidade.',
@@ -47,6 +51,14 @@ function visivel(el: Element | null): el is HTMLElement {
   return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
 }
 
+/** O primeiro alvo visível do passo, ou o primeiro que existir. */
+function achar(alvo: Passo['alvo']): Element | null {
+  if (!alvo) return null;
+  const lista = Array.isArray(alvo) ? alvo : [alvo];
+  for (const sel of lista) { const el = document.querySelector(sel); if (visivel(el)) return el; }
+  return document.querySelector(lista[0]);
+}
+
 export default function TutorialTigreFc() {
   const [aberto, setAberto] = useState(false);
   const [i, setI] = useState(0);
@@ -57,7 +69,7 @@ export default function TutorialTigreFc() {
   // Passos cujo alvo não existe nesta tela (ex.: barra inferior só no celular) são pulados.
   // Primeira visita: tour curto (4 passos). Botão "Como jogar": tour completo.
   const passosValidos = useCallback(
-    (curto = false) => PASSOS.filter((p) => (!curto || p.curto) && (!p.alvo || visivel(document.querySelector(p.alvo)))), []);
+    (curto = false) => PASSOS.filter((p) => (!curto || p.curto) && (!p.alvo || visivel(achar(p.alvo)))), []);
   const [passos, setPassos] = useState<Passo[]>(PASSOS);
 
   const abrir = useCallback((curto = false) => { setPassos(passosValidos(curto)); setI(0); setAberto(true); }, [passosValidos]);
@@ -84,13 +96,13 @@ export default function TutorialTigreFc() {
     if (!aberto || !passo) return;
     const medir = () => {
       setVw(window.innerWidth); setVh(window.innerHeight);
-      const el = passo.alvo ? document.querySelector(passo.alvo) : null;
+      const el = achar(passo.alvo);
       if (!visivel(el)) { setCaixa(null); return; }
       const r = el.getBoundingClientRect();
       const top = Math.max(r.top, 64), bottom = Math.min(r.bottom, window.innerHeight);
       setCaixa({ top: top - MARGEM, left: r.left - MARGEM, width: r.width + MARGEM * 2, height: Math.max(40, bottom - top) + MARGEM * 2 });
     };
-    const el = passo.alvo ? document.querySelector(passo.alvo) : null;
+    const el = achar(passo.alvo);
     if (visivel(el) && !el.closest('nav')) {
       const r = el.getBoundingClientRect();
       // Seções altas: mostra o começo delas; baixas: centraliza.
