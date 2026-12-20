@@ -3147,6 +3147,11 @@ const TABELA_SERIE_A_2027 = `
 <p>O primeiro jogo de Série A da história do clube vai ser em Novo Horizonte. Pela tabela da CBF, a rodada de abertura tem dez jogos distribuídos entre quarta-feira (27) e quinta-feira (28) de janeiro, e o Tigre recebe o Coritiba. O dia exato e o horário ainda não foram definidos.</p>
 <p>A estreia em casa tem peso, e a diretoria já deixou claro que o estádio é prioridade. Na coletiva que oficializou a parceria com a FURIA, o conselheiro Sandro Cabrera garantiu que todos os jogos como mandante vão ser em Novo Horizonte, e o investidor Roberto de Biasi completou que, dentro de casa, está a maior chance de somar pontos: "disso nós não abrimos mão". Quem pensa em viajar para ver o jogo histórico pode começar o planejamento pelos guias do portal: <a href="/noticias/como-chegar-novo-horizonte-jorjao-carro-onibus-aviao">como chegar a Novo Horizonte e ao Jorjão</a> e <a href="/noticias/onde-se-hospedar-novo-horizonte-jogo-jorjao-catanduva-rio-preto">onde se hospedar</a>.</p>
 
+<figure class="m-foto">
+  <img src="/img/materias/jorjao-drone-foto.webp" alt="Vista aérea do estádio Jorge Ismael de Biasi, com o gramado e as arquibancadas em preto e amarelo" loading="lazy">
+  <figcaption>O Jorjão, que vai receber o primeiro jogo de Série A da história do clube · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
 <div class="m-painel">
   <h3>O que já se sabe e o que falta</h3>
   <p><b>Já definido:</b> os 380 confrontos, a ordem das rodadas, o mando de campo e as datas previstas de cada rodada.</p>
@@ -3257,6 +3262,10 @@ const TABELA_SERIE_A_2027 = `
 </ul>
 
 <h2>Análise: onde a temporada pode ser decidida</h2>
+<figure class="m-foto">
+  <img src="/img/materias/titulo-serie-b-2026-foto.webp" alt="Jogadores do Novorizontino levantam a taça de campeão da Série B no Jorjão" loading="lazy">
+  <figcaption>O elenco levanta a taça da Série B no Jorjão, em 15 de novembro: a base do título segue para a Série A · Foto: Juan Rodrigues e Rainier Moura/Novorizontino</figcaption>
+</figure>
 <p>Na leitura do portal, a tabela tem três trechos que merecem atenção.</p>
 <ol>
   <li><strong>O começo em casa:</strong> o Tigre faz três dos cinco primeiros jogos no Jorjão (Coritiba, Santos e Bragantino). Somar pontos cedo, ainda com a empolgação da estreia, dá margem para o resto do ano.</li>
@@ -3343,16 +3352,28 @@ const FAQ_FURIA_NOVORIZONTINO = `
 
 <h2>9. O escudo mudou?</h2>
 <p>O escudo do Grêmio Novorizontino continua na camisa, agora ao lado da pantera da FURIA. Nos uniformes de 2027, apresentados em 11 de dezembro, os dois símbolos aparecem lado a lado no peito. Segundo o release do clube, a posição dos escudos e ajustes no escudo do Grêmio Novorizontino foram discutidos num processo de cocriação com designers de Novo Horizonte, estudantes, influenciadores e torcedores.</p>
+<figure class="m-foto">
+  <img src="/img/materias/camisas-paulistao-2027-foto.webp" alt="Camisas 1 e 2 do FURIA Novorizontino para 2027, com a pantera da FURIA ao lado do escudo do Grêmio Novorizontino" loading="lazy">
+  <figcaption>As camisas 1 e 2 do FURIA Novorizontino para o Paulistão 2027 · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
 <p>A solução dividiu a torcida. Há quem veja a pantera como símbolo da nova fase e há quem ache que o peito ficou carregado, com dois escudos, patrocínio máster e a marca da fornecedora. O portal ouviu os dois lados em <a href="/noticias/dois-escudos-camisa-furia-novorizontino-2027-torcida-repercussao">Dois escudos no peito dividem a torcida</a>.</p>
 
 <h2>10. As cores e a camisa continuam?</h2>
 <p>Sim. A camisa principal segue listrada em preto e amarelo. Os uniformes de 2027 são da fornecedora Physicus e têm a Trident, marca do grupo Mondelēz, como patrocinadora máster. Segundo levantamento do MKT Esportivo, o Tigre está entre os cinco dos 20 clubes da Série A que já tinham patrocinador máster confirmado para 2027. Veja <a href="/noticias/furia-novorizontino-camisas-2027-detalhes-oficiais-jacquard-estreia-corinthians">os detalhes oficiais das camisas</a>.</p>
 
 <h2>11. O time vai continuar jogando em Novo Horizonte?</h2>
+<figure class="m-foto">
+  <img src="/img/materias/jorjao-drone-foto.webp" alt="Vista aérea do estádio Jorge Ismael de Biasi, com o gramado e as arquibancadas em preto e amarelo" loading="lazy">
+  <figcaption>O Jorjão segue como casa do Tigre na era FURIA · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
 <p>Sim. Na coletiva, Sandro Cabrera foi direto: "Os jogos serão mandados em Novo Horizonte. Não tem nenhuma expectativa de jogo fora". O Estádio Jorge Ismael de Biasi, o Jorjão, segue como casa do Tigre, e a ideia de levar jogos ao Pacaembu, que circulou depois do anúncio, foi descartada para 2027.</p>
 
 <h2>12. O que a Kings League tem a ver com o Tigre?</h2>
 <p>A FURIA tem um time na Kings League Brazil, a liga de futebol de sete criada por Gerard Piqué, e é aí que entra a ligação mais curiosa da parceria. Desde 17 de dezembro, dois jogadores da FURIA na Kings League, <strong>Matheus "Dedo"</strong> e <strong>Leonardo Garcia, o Leleti</strong>, campeões da Kings World Cup Nations com a Seleção Brasileira, treinam com o elenco na pré-temporada, segundo o clube.</p>
+<figure class="m-foto">
+  <img src="/img/materias/dedo-leleti-treino-17-12-foto.webp" alt="Leleti e Dedo, com o uniforme de treino do Novorizontino, na academia do CT Gino de Biasi" loading="lazy">
+  <figcaption>Leleti (à esquerda) e Dedo (à direita, de cabelo cacheado) no treino de 17 de dezembro, no CT · Foto: Ozzair Jr./FURIA Novorizontino</figcaption>
+</figure>
 <p>Por enquanto, não há contrato nem inscrição divulgados. Edgard Montemor admitiu que a transição é difícil, porque os estímulos físicos e técnicos são diferentes, mas disse que os dois são "atletas que já tiveram experiência no futebol de campo" e terminou com uma provocação: "quem sabe a gente não tem mais surpresas pela frente". Leia como foram <a href="/noticias/pre-temporada-furia-novorizontino-tres-dias-treinos-dedo-leleti">os primeiros dias de Dedo e Leleti com o elenco</a>.</p>
 
 <h2>13. O técnico continua?</h2>
@@ -3395,6 +3416,11 @@ const REFORCOS_ONZE_DOZE = `
   <div><b>4</b><span>renovações</span></div>
 </div>
 
+<figure class="m-foto">
+  <img src="/img/materias/pre-temporada-avaliacao-ct-18-12-foto.webp" alt="Jogador do FURIA Novorizontino faz teste de força em aparelho no CT, acompanhado por um profissional da comissão" loading="lazy">
+  <figcaption>Avaliações no CT Gino de Biasi na primeira semana da pré-temporada · Foto: Juan Rodrigues/FURIA Novorizontino</figcaption>
+</figure>
+
 <h2>Os cinco que já chegaram</h2>
 <p>Segundo o site do clube, já integram o grupo:</p>
 <table class="m-tabela">
@@ -3408,6 +3434,11 @@ const REFORCOS_ONZE_DOZE = `
   </tbody>
 </table>
 <p>Além deles, o zagueiro <strong>Kauan Alemão</strong> voltou do empréstimo ao Athletico-PR, e o clube renovou com o volante <strong>Léo Naldi</strong>, o atacante <strong>Ronald Barcellos</strong> e os laterais <strong>Madson</strong> e <strong>Sander</strong>. O técnico Enderson Moreira e toda a comissão técnica seguem para 2027. Quando o portal contou os <a href="/noticias/furia-novorizontino-quatro-reforcos-oficiais-serie-a-2027-quem-sao-o-que-falta">quatro primeiros reforços oficiais</a>, em 16 de dezembro, Perotti ainda não tinha sido anunciado; a chegada foi oficializada pelo clube no mesmo dia.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/treinos-pre-temporada-academia.webp" alt="Jogadores do FURIA Novorizontino fazem exercícios de força na academia do CT Gino de Biasi" loading="lazy">
+  <figcaption>Trabalho de força na academia do CT, em 17 de dezembro · Foto: Ozzair Jr./FURIA Novorizontino</figcaption>
+</figure>
 
 <h2>O que disse o executivo</h2>
 <p>No texto do site oficial, Montemor explicou o critério das contratações: necessidade de posição, encaixe no modelo de jogo de Enderson Moreira e histórico de jogos nas últimas temporadas. Sobre o perfil, foi claro: atletas "que realmente queiram estar em Novo Horizonte" e que vejam o Paulistão, a Série A e a Copa do Brasil "como chances de mudar de vida, de patamar".</p>
@@ -3446,7 +3477,7 @@ const REFORCOS_ONZE_DOZE = `
   <li><strong>Centroavante:</strong> Robson, que fez 25 gols em 49 jogos em 2026, segundo o Mix Vale, não renovou, segundo a Placar, e o próprio executivo fala em dois centroavantes. Perotti é um; Gui Negão seria outro, se o Tigre vencer a disputa com o Inter.</li>
   <li><strong>Meio criativo:</strong> sem Rômulo, que volta ao Palmeiras, o time perdeu o principal articulador do acesso. Eduardo, artilheiro do Mirassol em 2026, é o nome que a imprensa liga a essa função.</li>
   <li><strong>Lateral-direita:</strong> Madson renovou, mas Hereda segue sem anúncio duas semanas depois da notícia do acerto.</li>
-  <li><strong>Zaga:</strong> chegaram Jefferson Maciel e Lucas Ribeiro, e Kauan Alemão voltou, mas, segundo o Lance!, o São Paulo fez proposta por Patrick. Se ele sair, a reposição entra na conta.</li>
+  <li><strong>Zaga:</strong> chegaram Jefferson Maciel e Lucas Ribeiro, e Kauan Alemão voltou, mas o Tigre pode perder Patrick. Segundo o jornalista André Hernan, da ESPN, o São Paulo formalizou proposta pelo zagueiro, e a negociação avança e pode ser concluída nos próximos dias. O clube não se manifestou. Se ele sair, a reposição entra na conta e o número de reforços pode passar dos 12.</li>
 </ol>
 
 <h2>Análise: pouca pressa, muito critério</h2>
@@ -3458,7 +3489,7 @@ const REFORCOS_ONZE_DOZE = `
   <p>O elenco completo, com os reforços, está na página do <a href="/elenco">elenco do FURIA Novorizontino 2027</a>, e a análise setor por setor, em <a href="/noticias/elenco-furia-novorizontino-2027-setor-por-setor">O elenco do Tigre setor por setor</a>. No <a href="/tigre-fc">Tigre FC</a>, os reforços entram no seu time assim que forem oficializados.</p>
 </div>
 
-<p class="m-credito">Fontes: site oficial do FURIA Novorizontino (18/12/2026), entrevista exclusiva de Edgard Montemor ao portal (17/12), ge, Lucas Rossafa, Placar, ogol, CNN Brasil, O Liberal, Lance!, Revista Oeste e Trivela.</p>
+<p class="m-credito">Fontes: site oficial do FURIA Novorizontino (18/12/2026), entrevista exclusiva de Edgard Montemor ao portal (17/12), ge, Lucas Rossafa, Placar, ogol, CNN Brasil, ESPN (André Hernan, via Boca Notícias), O Liberal, Lance!, Revista Oeste e Trivela.</p>
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
@@ -3482,9 +3513,8 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos.webp',
     capa_mobile: '/img/materias/tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos-mobile.webp',
-    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
-    /* agendar: '2026-12-20T12:00:00-03:00' */
-    criado_em: '2026-12-20T01:10:00-03:00',
+    credito_capa: 'Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-20T12:00:00-03:00',
     fonte_nome: 'CBF; ge; Lance!; Trivela; Revista Oeste',
     fonte_url: 'https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/cbf-divulga-tabela-do-campeonato-brasileiro-serie-a-2027',
   },
@@ -3509,9 +3539,8 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: 'Redação O Novorizontino',
     imagem_capa: '/img/materias/furia-novorizontino-perguntas-e-respostas-parceria-neymar-escudo-kings-league.webp',
     capa_mobile: '/img/materias/furia-novorizontino-perguntas-e-respostas-parceria-neymar-escudo-kings-league-mobile.webp',
-    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Escudos: marcas de seus titulares · Arte: Portal O Novorizontino',
-    /* agendar: '2026-12-21T10:00:00-03:00' */
-    criado_em: '2026-12-20T01:05:00-03:00',
+    credito_capa: 'Fotos: Divulgação e Ozzair Jr./FURIA Novorizontino · Escudos: marcas de seus titulares · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-21T10:00:00-03:00',
     fonte_nome: 'Grêmio Novorizontino; Brazil Journal; Sport Insider; ESPN; Terra; ge; Futebol Interior',
     fonte_url: 'https://www.gremionovorizontino.com.br/2026/11/26/gremio-novorizontino-e-furia-se-unem-em-parceria-inedita-no-futebol-brasileiro/',
   },
@@ -3535,9 +3564,8 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/reforcos-furia-novorizontino-2027-cinco-oficiais-onze-doze-previstos-quem-falta.webp',
     capa_mobile: '/img/materias/reforcos-furia-novorizontino-2027-cinco-oficiais-onze-doze-previstos-quem-falta-mobile.webp',
     credito_capa: 'Fotos: Reprodução/Instagram @furianovorizontino · Arte: Portal O Novorizontino',
-    /* agendar: '2026-12-21T18:00:00-03:00' */
-    criado_em: '2026-12-20T01:00:00-03:00',
-    fonte_nome: 'FURIA Novorizontino (site oficial); ge; Placar; CNN Brasil; Revista Oeste; Trivela',
+    criado_em: '2026-12-21T18:00:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (site oficial); ge; Placar; CNN Brasil; ESPN; Revista Oeste; Trivela',
     fonte_url: 'https://www.gremionovorizontino.com.br/2026/12/18/planejamento-metodo-e-integracao-como-o-furia-novorizontino-estrutura-a-temporada-2027/',
   },
   {
