@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
 import { kv, kvPipeline, kvDisponivel } from '@/lib/kv';
 import { todasMaterias } from '@/lib/materias-auto';
 import type { MateriaEstatica } from '@/data/materias-estaticas';
+import { registrar } from '@/lib/tigre-fc/automacao';
 
 const SITE = 'https://www.onovorizontino.com.br';
 const CLIENT_ID = process.env.X_CLIENT_ID ?? '';
@@ -20,6 +21,8 @@ const K_POSTADAS = 'x:postadas';
 const K_INICIO = 'x:inicio';
 const K_TOKEN = 'x:oauth2'; // { access, expira, refresh, semente }
 const JANELA_MS = 48 * 3600 * 1000; // só matérias das últimas 48 h
+// Matérias já publicadas que devem ir para o X uma vez, mesmo sendo do acervo (estreia do perfil).
+const ESTREIA = ['como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi'];
 const LIMITE_DIA = Number(process.env.X_LIMITE_DIA ?? 10);
 
 export function xConfigurado() {
@@ -106,11 +109,18 @@ export async function rodarX(): Promise<string | null> {
     if (Number((await kv(['GET', kDia])) ?? 0) >= LIMITE_DIA) return null;
 
     const agora = Date.now();
+    const estreia = [];
+    for (const slug of ESTREIA) {
+      const m = materias.find((x) => x.slug === slug);
+      if (m && !(await kv(['SISMEMBER', 'x:estreia', slug]))) estreia.push(m);
+    }
     const novas = materias
       .filter((m) => agora - new Date(m.criado_em).getTime() < JANELA_MS)
       .sort((a, b) => a.criado_em.localeCompare(b.criado_em));
-    for (const m of novas) {
-      if (await kv(['SISMEMBER', K_POSTADAS, m.slug])) continue;
+    for (const m of [...estreia, ...novas]) {
+      const daEstreia = estreia.includes(m);
+      if (!daEstreia && (await kv(['SISMEMBER', K_POSTADAS, m.slug]))) continue;
+      if (daEstreia) await kv(['SADD', 'x:estreia', m.slug]); // tenta uma vez só
       const r = await postarNoX(textoDoPost(m));
       // Duplicado (403) também conta como postado, para não insistir.
       if (r.ok || r.status === 403) {
@@ -122,4 +132,13 @@ export async function rodarX(): Promise<string | null> {
   } finally {
     await kv(['DEL', 'x:trava']).catch(() => null);
   }
+}
+
+/** Chamada a cada visita do site: roda no máximo uma vez a cada 5 minutos. */
+export async function rodarXSeHora() {
+  if (process.env.X_AUTOPOST === 'off' || !xConfigurado() || !kvDisponivel) return null;
+  if ((await kv(['SET', 'x:relogio', '1', 'NX', 'EX', 300])) !== 'OK') return null;
+  const r = await rodarX();
+  if (r) await registrar(r).catch(() => null);
+  return r;
 }
