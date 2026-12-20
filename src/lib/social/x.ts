@@ -1,5 +1,9 @@
 // Postagem automática no X (@ONovorizontino): cada matéria nova do portal vira um post.
-// Fica DESLIGADA até as 4 chaves estarem na Vercel (X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET).
+// Autenticação: OAuth 2.0 com o token do próprio perfil (apps criados depois de 1º/12/2026 não têm OAuth 1.0a).
+// Fica DESLIGADA até estas variáveis estarem na Vercel:
+//   X_CLIENT_ID, X_CLIENT_SECRET (Chaves OAuth 2.0 do app) e X_REFRESH_TOKEN (gerado em "Token de acesso").
+// O token de acesso vale ~2 h e é renovado sozinho; o X troca o refresh token a cada renovação,
+// por isso o atual fica guardado no Redis. Se X_REFRESH_TOKEN mudar na Vercel, o novo passa a valer.
 // Para pausar sem apagar as chaves: X_AUTOPOST=off. Teto diário: X_LIMITE_DIA (padrão 10).
 // Regras: só posta matéria já publicada (agendadas esperam a hora), nunca repete,
 // não posta o acervo antigo e não responde ninguém. Um post por rodada (o agendador roda a cada 10 min).
@@ -9,46 +13,53 @@ import { todasMaterias } from '@/lib/materias-auto';
 import type { MateriaEstatica } from '@/data/materias-estaticas';
 
 const SITE = 'https://www.onovorizontino.com.br';
-const CHAVES = {
-  key: process.env.X_API_KEY ?? '',
-  secret: process.env.X_API_SECRET ?? '',
-  token: process.env.X_ACCESS_TOKEN ?? '',
-  tokenSecret: process.env.X_ACCESS_SECRET ?? '',
-};
+const CLIENT_ID = process.env.X_CLIENT_ID ?? '';
+const CLIENT_SECRET = process.env.X_CLIENT_SECRET ?? '';
+const REFRESH_ENV = process.env.X_REFRESH_TOKEN ?? '';
 const K_POSTADAS = 'x:postadas';
 const K_INICIO = 'x:inicio';
+const K_TOKEN = 'x:oauth2'; // { access, expira, refresh, semente }
 const JANELA_MS = 48 * 3600 * 1000; // só matérias das últimas 48 h
 const LIMITE_DIA = Number(process.env.X_LIMITE_DIA ?? 10);
 
 export function xConfigurado() {
-  return Boolean(CHAVES.key && CHAVES.secret && CHAVES.token && CHAVES.tokenSecret);
+  return Boolean(CLIENT_ID && CLIENT_SECRET && REFRESH_ENV);
 }
 
-const pct = (s: string) =>
-  encodeURIComponent(s).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+type Token = { access: string; expira: number; refresh: string; semente: string };
+const hash = (t: string) => crypto.createHash('sha256').update(t).digest('hex').slice(0, 16);
 
-/** Cabeçalho OAuth 1.0a (contexto do usuário). O corpo JSON não entra na assinatura. */
-function oauth(metodo: string, url: string) {
-  const p: Record<string, string> = {
-    oauth_consumer_key: CHAVES.key,
-    oauth_nonce: crypto.randomBytes(16).toString('hex'),
-    oauth_signature_method: 'HMAC-SHA1',
-    oauth_timestamp: String(Math.floor(Date.now() / 1000)),
-    oauth_token: CHAVES.token,
-    oauth_version: '1.0',
-  };
-  const params = Object.keys(p).sort().map((k) => `${pct(k)}=${pct(p[k])}`).join('&');
-  const base = [metodo.toUpperCase(), pct(url), pct(params)].join('&');
-  const chave = `${pct(CHAVES.secret)}&${pct(CHAVES.tokenSecret)}`;
-  p.oauth_signature = crypto.createHmac('sha1', chave).update(base).digest('base64');
-  return 'OAuth ' + Object.keys(p).sort().map((k) => `${pct(k)}="${pct(p[k])}"`).join(', ');
+/** Devolve um token de acesso válido, renovando com o refresh token quando preciso. */
+async function tokenDeAcesso(): Promise<string> {
+  const salvo = (await kv(['GET', K_TOKEN])) as string | null;
+  let t: Token | null = salvo ? JSON.parse(salvo) : null;
+  // Refresh token novo na Vercel (gerado de novo no console): recomeça por ele.
+  if (!t || t.semente !== hash(REFRESH_ENV)) t = { access: '', expira: 0, refresh: REFRESH_ENV, semente: hash(REFRESH_ENV) };
+  if (t.access && Date.now() < t.expira - 120_000) return t.access;
+
+  const res = await fetch('https://api.x.com/2/oauth2/token', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      Authorization: `Basic ${Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString('base64')}`,
+    },
+    body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: t.refresh, client_id: CLIENT_ID }),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(15000),
+  });
+  const r = (await res.json().catch(() => ({}))) as { access_token?: string; refresh_token?: string; expires_in?: number; error_description?: string; error?: string };
+  if (!res.ok || !r.access_token) {
+    throw new Error(`renovar token do X falhou (${res.status}): ${r.error_description ?? r.error ?? ''} — gere um novo token de acesso no console e atualize X_REFRESH_TOKEN`);
+  }
+  const novo: Token = { access: r.access_token, expira: Date.now() + (r.expires_in ?? 7200) * 1000, refresh: r.refresh_token ?? t.refresh, semente: t.semente };
+  await kv(['SET', K_TOKEN, JSON.stringify(novo)]);
+  return novo.access;
 }
 
 export async function postarNoX(texto: string): Promise<{ ok: boolean; id?: string; status: number; motivo?: string }> {
-  const url = 'https://api.x.com/2/tweets';
-  const res = await fetch(url, {
+  const res = await fetch('https://api.x.com/2/tweets', {
     method: 'POST',
-    headers: { Authorization: oauth('POST', url), 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${await tokenDeAcesso()}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ text: texto }),
     cache: 'no-store',
     signal: AbortSignal.timeout(15000),
