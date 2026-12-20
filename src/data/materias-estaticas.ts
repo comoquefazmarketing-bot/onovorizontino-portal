@@ -4169,7 +4169,7 @@ const JORJAO_SERIE_A_2027 = `
   <p>As imagens marcadas como <strong>projeção</strong> são estudos conceituais feitos pelo portal O Novorizontino a partir de fotos reais do estádio. Não são um projeto do clube, não há obra anunciada e os patrocínios aparecem só como hipótese. As fotos marcadas como <strong>hoje</strong> são registros originais da nossa redação.</p>
 </div>
 
-<p>A chegada à elite coloca o FURIA Novorizontino diante de um desafio de engenharia e de operação: adequar o <strong>Estádio Dr. Jorge Ismael de Biasi</strong>, o Jorjão, ao caderno de encargos da CBF para a Série A de 2027. O sócio e conselheiro <strong>Sandro Cabrera</strong> afirmou que os jogos do Brasileirão serão mandados em Novo Horizonte, sem mudança de sede.</p>
+<p>A chegada à elite coloca o FURIA Novorizontino diante de um desafio de engenharia e de operação: adequar o <strong>Estádio Dr. Jorge Ismael de Biasi</strong>, o Jorjão, ao caderno de encargos da CBF para a Série A de 2027. Na coletiva de apresentação da parceria, na sede da Federação Paulista de Futebol, ao lado dos demais sócios e do CEO da FURIA, o conselheiro da SAF <strong>Sandro Cabrera</strong> garantiu que todos os jogos como mandante em 2027 serão em Novo Horizonte, no Jorjão. A garantia também está no comunicado oficial do clube (<a href="/noticias/repercussao-coletiva-furia-novorizontino">veja a repercussão da coletiva</a>).</p>
 
 <p>Para atender às exigências de transmissão, hospitalidade e segurança sem demolir arquibancadas, o portal reuniu cinco frentes de modernização e percorreu o entorno do estádio para mostrar, setor por setor, como ele é hoje e como poderia ficar.</p>
 
@@ -4299,7 +4299,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
       { src: '/img/materias/estadio-jorjao-portao-3-geral-vista-da-rampa-novo-horizonte.webp', alt: 'Portão 3 da Geral do Estádio Jorjão, em Novo Horizonte (SP), visto do alto da rampa', legenda: 'Portão 3 do Jorjão visto da rampa' },
       { src: '/img/materias/estadio-jorjao-portao-3-geral-fechado-torre-de-iluminacao-novo-horizonte.webp', alt: 'Portões do Portão 3 da Geral do Estádio Jorjão, em Novo Horizonte (SP), com a torre de iluminação', legenda: 'Portão 3 da Geral do Jorjão' },
     ],
-    fonte_nome: 'Portal O Novorizontino (fotos e projeções); ge (patrocínio da Trident)',
+    fonte_nome: 'Portal O Novorizontino (fotos e projeções); coletiva na FPF e comunicado oficial do clube (mando no Jorjão); ge (patrocínio da Trident)',
     fonte_url: 'https://www.onovorizontino.com.br/noticias/como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi',
   },
   {
