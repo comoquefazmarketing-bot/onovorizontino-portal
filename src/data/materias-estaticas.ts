@@ -3135,6 +3135,162 @@ const GUI_NEGAO_DISPUTA = `
 <p class="m-credito">Fontes: CNN Brasil, TMC, Meu Timão, Esporte News Mundo (Terra), Gávea News (Terra), VAVEL, Band, Gazeta Esportiva, ABC do ABC, site oficial do FURIA Novorizontino. Foto do jogador: reprodução.</p>
 `;
 
+const RETROSPECTO_19_RIVAIS = `
+<p class="m-credito">Brasileirão Série A 2027 · levantamento do portal com dados do Transfermarkt e do ogol, conferidos em 20 de dezembro de 2026</p>
+
+<p>A tabela da Série A 2027 já diz contra quem e quando o FURIA Novorizontino vai jogar. Faltava a outra metade da história: o que o Tigre já viveu contra cada um desses 19 adversários. O portal levantou o retrospecto confronto a confronto e o resultado é um mapa de contrastes. Há um freguês histórico, o <strong>Santos</strong>, que nunca venceu em Novo Horizonte. Há tabus pesados, como o do <strong>Palmeiras</strong>, que ganhou 9 dos 13 jogos. E há três rivais que o clube nunca enfrentou: <strong>Flamengo, Fluminense e Atlético-MG</strong>. A estreia, contra o Coritiba, no Jorjão, é contra um adversário que o Tigre ainda não conseguiu derrotar.</p>
+
+<div class="m-stats">
+  <div><b>16</b><span>rivais já enfrentados</span></div>
+  <div><b>3</b><span>estreias absolutas</span></div>
+  <div><b>104</b><span>jogos contra os 19</span></div>
+  <div><b>7</b><span>vitórias sobre o Santos</span></div>
+</div>
+
+<div class="m-painel m-painel-nota">
+  <h3>Como o portal fez a conta</h3>
+  <p>Os números são do Grêmio Novorizontino atual, fundado em 2010. O antigo Grêmio Esportivo Novorizontino, de 1973 a 1999, é outra instituição, como contam a Agência Futebol Interior e o próprio portal, e por isso os jogos dele ficaram fora da conta (eles aparecem no quadro de memória, mais abaixo). A base é o Transfermarkt, que registra jogo a jogo, com data, competição e placar. Onde o Transfermarkt mistura partidas do clube antigo, o portal tirou esses jogos e conferiu o total com o ogol. Disputa por pênaltis conta como empate. No caso do Mirassol, as duas bases têm números diferentes, e o portal explica a diferença no trecho sobre o clássico regional.</p>
+</div>
+
+<h2>O quadro geral: o retrospecto contra os 19</h2>
+<p>A tabela abaixo segue a ordem do primeiro turno. O aproveitamento é a porcentagem dos pontos disputados que o Tigre conquistou, com três pontos por vitória e um por empate.</p>
+
+<table class="m-tabela">
+  <thead><tr><th>Rival (rodadas)</th><th>Jogos</th><th>V-E-D</th><th>Aprov.</th></tr></thead>
+  <tbody>
+    <tr><td>Coritiba (1ª e 20ª)</td><td>4</td><td>0-3-1</td><td>25%</td></tr>
+    <tr class="m-destaque"><td>Bahia (2ª e 21ª)</td><td>2</td><td>1-1-0</td><td>67%</td></tr>
+    <tr class="m-destaque"><td>Santos (3ª e 22ª)</td><td>13</td><td>7-4-2</td><td>64%</td></tr>
+    <tr><td>Vasco (4ª e 23ª)</td><td>2</td><td>1-0-1</td><td>50%</td></tr>
+    <tr><td>Red Bull Bragantino (5ª e 24ª)</td><td>7</td><td>1-2-4</td><td>24%</td></tr>
+    <tr><td>Corinthians (6ª e 25ª)</td><td>12</td><td>3-1-8</td><td>28%</td></tr>
+    <tr><td>Vitória (7ª e 26ª)</td><td>2</td><td>0-0-2</td><td>0%</td></tr>
+    <tr><td>Athletico-PR (8ª e 27ª)</td><td>2</td><td>1-0-1</td><td>50%</td></tr>
+    <tr class="m-destaque"><td>Mirassol (9ª e 28ª)*</td><td>18</td><td>7-9-2</td><td>56%</td></tr>
+    <tr><td>São Paulo (10ª e 29ª)</td><td>8</td><td>1-4-3</td><td>29%</td></tr>
+    <tr><td>Palmeiras (11ª e 30ª)</td><td>13</td><td>2-2-9</td><td>21%</td></tr>
+    <tr><td>Fortaleza (12ª e 31ª)</td><td>2</td><td>1-0-1</td><td>50%</td></tr>
+    <tr><td>Fluminense (13ª e 32ª)</td><td colspan="3">Nunca se enfrentaram</td></tr>
+    <tr class="m-destaque"><td>Vila Nova (14ª e 33ª)</td><td>10</td><td>4-4-2</td><td>53%</td></tr>
+    <tr><td>Flamengo (15ª e 34ª)</td><td colspan="3">Nunca se enfrentaram</td></tr>
+    <tr><td>Grêmio (16ª e 35ª)</td><td>2</td><td>1-0-1</td><td>50%</td></tr>
+    <tr><td>Atlético-MG (17ª e 36ª)</td><td colspan="3">Nunca se enfrentaram</td></tr>
+    <tr><td>Cruzeiro (18ª e 37ª)</td><td>2</td><td>0-0-2</td><td>0%</td></tr>
+    <tr><td>Juventude (19ª e 38ª)</td><td>5</td><td>2-1-2</td><td>47%</td></tr>
+  </tbody>
+</table>
+<p>V-E-D: vitórias, empates e derrotas do Novorizontino. Em destaque, os confrontos em que o Tigre tem mais da metade dos pontos. *Mirassol: números do ogol; o Transfermarkt registra 15 jogos (6-8-1). Fontes: Transfermarkt e ogol, com placares conferidos no ge, na ESPN e em outros veículos citados no texto.</p>
+
+<p>Somados, são 104 jogos contra os 16 adversários já enfrentados, com 32 vitórias, 31 empates e 41 derrotas. É um saldo negativo, mas que esconde duas realidades bem diferentes: contra os clubes que dividiram a Série B com o Tigre, o equilíbrio é grande; contra os grandes de São Paulo, com exceção do Santos, a conta pesa contra.</p>
+
+<h2>O freguês: o Santos nunca venceu em Novo Horizonte</h2>
+<p>Nenhum dos 19 adversários tem um retrospecto tão ruim contra o Tigre quanto o Santos. Em 13 jogos, o Novorizontino venceu 7, empatou 4 e perdeu só 2, com 22 gols marcados e 17 sofridos. Pelos registros do Transfermarkt, em sete jogos em Novo Horizonte o Santos nunca saiu com a vitória: foram cinco vitórias do Tigre e dois empates.</p>
+<p>A série tem capítulos recentes. Na Série B de 2024, os dois times se encontraram como rivais de divisão, e o Tigre venceu por 3 a 1 no Jorjão antes de empatar por 1 a 1 na Vila Belmiro. No Paulistão de 2026, o Santos venceu a primeira, por 2 a 1, na Vila, na estreia do estadual. A resposta veio nas quartas de final: o Novorizontino ganhou por 2 a 1, no Jorjão, com gol no último lance, e eliminou o Santos, segundo a Gazeta Esportiva e o BOL.</p>
+<p>Na Série A, o reencontro vai ser logo na 3ª rodada, entre 10 e 11 de fevereiro, em Novo Horizonte. Na leitura do portal, é o jogo do começo do campeonato em que o histórico mais favorece o Tigre.</p>
+
+<h2>Os tabus: Palmeiras, Corinthians e São Paulo</h2>
+<p>O outro lado do mapa está nos três grandes da capital. Juntos, Palmeiras, Corinthians e São Paulo somam 33 jogos contra o Tigre, com só 6 vitórias do Novorizontino, 7 empates e 20 derrotas.</p>
+
+<h3>Palmeiras: 9 derrotas em 13 jogos, mas a maior vitória da história do confronto é recente</h3>
+<p>O Palmeiras é o adversário que mais venceu o Tigre: 9 vezes em 13 jogos, com 28 gols contra 10. Boa parte veio em mata-mata: o Palmeiras eliminou o Novorizontino nas quartas do Paulistão em 2017, 2018 e 2019, na semifinal de 2024 e na final de 2026. A final foi a mais dolorosa: depois de perder a ida por 1 a 0, fora de casa, o Tigre caiu por 2 a 1 no Jorjão, em 8 de março, sob muita chuva, com gols de Murilo e Vitor Roque, e o Palmeiras levantou a taça, segundo o ge e a Gazeta Esportiva.</p>
+<p>O mesmo campeonato, porém, trouxe a maior vitória do Tigre na história do duelo: <strong>4 a 0 sobre o Palmeiras</strong>, no Jorjão, em 20 de janeiro de 2026, segundo a ESPN. E, em 2025, o Novorizontino já tinha vencido o Palmeiras fora de casa por 2 a 1, pelo registro do Transfermarkt. As duas vitórias do Tigre na série são das duas últimas temporadas. Na Série A, o jogo em casa é na 11ª rodada, em abril, e o de fora, na 30ª, em outubro.</p>
+
+<h3>Corinthians: três vitórias, duas delas memoráveis</h3>
+<p>Contra o Corinthians, são 12 jogos, com 3 vitórias do Tigre, 1 empate e 8 derrotas, e 7 gols marcados contra 13 sofridos. Os números são do Transfermarkt sem os jogos do clube antigo, e batem com o ogol. Duas das vitórias entraram para a história recente: os 3 a 1 em Itaquera, no Paulistão de 2024, e o 1 a 0 na semifinal de 2026, no Jorjão, que tirou o Corinthians da decisão. Em 2025, o Corinthians eliminou o Tigre na terceira fase da Copa do Brasil, com duas vitórias por 1 a 0, a segunda com gol no fim, como registrou o jornal O Regional.</p>
+<p>O primeiro jogo da Série A vai ser na 6ª rodada, em São Paulo, em meados de março. Antes disso, os dois se enfrentam na estreia do Paulistão, em 10 de janeiro, em Itaquera, e o portal explica <a href="/noticias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar">como chegar a Itaquera</a>.</p>
+
+<h3>São Paulo: uma vitória no tempo normal e uma classificação histórica</h3>
+<p>Metade dos jogos contra o São Paulo terminou empatada. Em 8 jogos, foram 1 vitória, 4 empates e 3 derrotas, com 6 gols marcados e 11 sofridos no tempo normal. A única vitória em 90 minutos foi por 2 a 1, no Jorjão, em 2021. O jogo mais lembrado, porém, conta como empate: nas quartas do Paulistão de 2024, o Tigre segurou o 1 a 1 no Morumbis e venceu nos pênaltis por 5 a 4, segundo o ge. Em 2025, o São Paulo deu o troco nas quartas, com 1 a 0 em casa. Na Série A, o Tigre visita o São Paulo na 10ª rodada e recebe o rival na 29ª.</p>
+
+<h2>Os vizinhos do interior: Mirassol e Bragantino</h2>
+<h3>Mirassol: o rival mais enfrentado, com vantagem do Tigre</h3>
+<p>Pelo levantamento do ogol, nenhum adversário da Série A enfrentou tanto o Tigre quanto o Mirassol, em 18 jogos, com 7 vitórias do Novorizontino, 9 empates e 2 do Mirassol. O Transfermarkt registra menos partidas, 15, com 6 vitórias do Tigre, 8 empates e 1 derrota. A diferença está nos jogos que cada base inclui, e o portal não encontrou uma terceira fonte para desempatar; o certo é que, nas duas, o Tigre tem larga vantagem.</p>
+<p>Os jogos recentes mostram o equilíbrio. Na Série B de 2024, os dois empataram por 1 a 1 no Jorjão, e o Mirassol venceu a volta por 1 a 0, quebrando um jejum de seis anos sem ganhar do vizinho, como destacou o ge. No Paulistão de 2025, o Tigre venceu por 2 a 1 e garantiu vaga nas quartas, segundo a Band. Em 2026, o jogo terminou 1 a 1, em Mirassol, de acordo com a ESPN. Na Série A, o clássico regional vai ser na 9ª rodada, no Jorjão, e na 28ª, em Mirassol. O confronto ganha um tempero extra porque o Tigre está trazendo o meia Eduardo e o volante Neto Moura do rival, segundo o ge, como o portal contou <a href="/noticias/eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados">nesta matéria</a>.</p>
+
+<h3>Red Bull Bragantino: uma vitória em sete jogos</h3>
+<p>Contra o Bragantino, são 7 jogos, com 1 vitória do Tigre, 2 empates e 4 derrotas, e 4 gols marcados contra 12 sofridos, segundo o Transfermarkt e o ogol. A única vitória foi por 2 a 1, em Bragança Paulista, no Paulistão de 2025. O último encontro, em fevereiro de 2026, terminou 3 a 0 para o Bragantino. Na Série A, o primeiro duelo vai ser na 5ª rodada, no Jorjão, quando o campeonato voltar da pausa do Paulistão, em 10 ou 11 de março.</p>
+
+<div class="m-painel m-painel-furia">
+  <h3>Memória: a Final Caipira de 1990</h3>
+  <p>Quem olha só o clube atual não vê o capítulo mais famoso entre Novo Horizonte e Bragança Paulista. Em 1990, o antigo Grêmio Esportivo Novorizontino decidiu o Paulistão com o Bragantino, na chamada Final Caipira. Segundo a Agência Futebol Interior, o Bragantino ficou com o título por ter feito a melhor campanha, porque os duelos entre os dois, na fase anterior e na própria final, terminaram empatados. O clube antigo foi extinto em 1999, e o Grêmio Novorizontino atual nasceu em 2010. Por isso, esses jogos não entram na conta da tabela acima, mas fazem parte da memória da cidade.</p>
+</div>
+
+<h2>Os velhos conhecidos da Série B</h2>
+<p>Dez dos 19 adversários já cruzaram com o Tigre na Série B, entre 2022 e 2026. É aí que o retrospecto fica mais equilibrado.</p>
+
+<h3>Coritiba, o rival da estreia: quatro jogos e nenhuma vitória</h3>
+<p>O primeiro jogo da história do Tigre na Série A vai ser contra um adversário que ele ainda não venceu. Foram 4 jogos, todos pela Série B, com 3 empates e 1 derrota, e 3 gols marcados contra 4 sofridos, segundo o Transfermarkt. Em 2024, os dois empataram por 0 a 0 em Novo Horizonte e por 2 a 2 no Couto Pereira, num jogo em que o Tigre buscou o empate duas vezes e chegou à liderança da Série B, segundo a Gazeta Esportiva. Em 2025, houve um 0 a 0 em Curitiba, e o Coritiba venceu por 2 a 1 no Jorjão, com dois gols de Lucas Ronier, como registrou a Itatiaia.</p>
+<p>Na leitura do portal, a estreia é a chance de quebrar o tabu no jogo mais simbólico do ano, diante da torcida, em 27 ou 28 de janeiro. Os dois voltam a se encontrar na 20ª rodada, em Curitiba, no fim de julho.</p>
+
+<h3>Vila Nova: invicto em casa e com mais vitórias</h3>
+<p>O Vila Nova é um dos adversários mais frequentes do Tigre, porque os dois dividiram a Série B em todas as temporadas de 2022 a 2026. Em 10 jogos, o Novorizontino venceu 4, empatou 4 e perdeu 2, com 14 gols marcados e 10 sofridos, segundo o Transfermarkt e o ogol. Em Novo Horizonte, o Vila nunca venceu: foram 3 vitórias do Tigre e 2 empates. O último encontro foi um 2 a 2 em Goiânia, em outubro de 2026. Na Série A, o Vila Nova, que subiu junto, aparece como rival direto na briga para ficar na elite, com jogos na 14ª rodada, em casa, e na 33ª, fora.</p>
+
+<h3>Juventude e Fortaleza: os outros companheiros de acesso</h3>
+<p>Contra o <strong>Juventude</strong>, que também subiu em 2026, são 5 jogos, com 2 vitórias do Tigre, 1 empate e 2 derrotas, segundo o Transfermarkt. A conta inclui uma vitória por 2 a 0 fora de casa, pela Copa Sul-Sudeste de 2026. Pela Série B do mesmo ano, houve um 0 a 0 no Sul e uma vitória do Juventude por 1 a 0 no Jorjão. Os dois se enfrentam na 19ª rodada, em casa, e na 38ª, a última do campeonato, em Caxias do Sul.</p>
+<p>Contra o <strong>Fortaleza</strong>, são só 2 jogos, ambos na Série B de 2026: uma derrota por 1 a 0 no Ceará e a vitória por 2 a 1, de virada, no Jorjão, em 7 de novembro, que garantiu o acesso inédito à Série A, segundo o Correio do Povo. É o adversário ligado ao dia mais importante da história recente do clube. Na Série A, o Tigre vai a Fortaleza na 12ª rodada e recebe o rival na 31ª.</p>
+
+<h3>Bahia, Vasco, Grêmio e Cruzeiro: as lembranças de 2022</h3>
+<p>Os quatro estiveram na Série B de 2022, o primeiro ano do Tigre na divisão, e cada um tem só dois jogos contra o Novorizontino.</p>
+<ul>
+  <li><strong>Bahia (1-1-0):</strong> o Tigre venceu por 1 a 0 na Fonte Nova, com gol do argentino Diego Torres aos 43 minutos do segundo tempo, segundo o ge, e empatou por 1 a 1 em casa. É o único dos 16 adversários já enfrentados contra quem o Novorizontino nunca perdeu. Na Série A, o Tigre visita o Bahia já na 2ª rodada.</li>
+  <li><strong>Vasco (1-0-1):</strong> vitória por 2 a 0 no Jorjão e derrota por 3 a 0 no Rio, segundo o Transfermarkt. O jogo fora vai ser na 4ª rodada, em fevereiro.</li>
+  <li><strong>Grêmio (1-0-1):</strong> derrota por 2 a 0 em Porto Alegre e vitória por 2 a 0 no Jorjão, em setembro de 2022, que impôs a primeira derrota a Renato Gaúcho naquela passagem pelo Grêmio, como registrou o UOL. Na Série A, os jogos são na 16ª rodada, fora, e na 35ª, em casa.</li>
+  <li><strong>Cruzeiro (0-0-2):</strong> derrotas por 2 a 1 no Mineirão e por 4 a 1, de virada, no Jorjão, segundo o ge. É um dos dois rivais que o Tigre nunca venceu nem empatou.</li>
+</ul>
+
+<h3>Vitória e Athletico-PR</h3>
+<p>Contra o <strong>Vitória</strong>, rival da Série B de 2023, são duas derrotas, ambas por 2 a 1, uma em Salvador e outra no Jorjão, segundo o Transfermarkt. Ao lado do Cruzeiro, é o outro adversário com 100% de vitórias sobre o Tigre. Contra o <strong>Athletico-PR</strong>, o histórico é de 1 vitória e 1 derrota, as duas por 2 a 1, na Série B de 2025: o Tigre ganhou em casa e perdeu em Curitiba.</p>
+
+<h2>Os inéditos: Flamengo, Fluminense e Atlético-MG</h2>
+<p>Três adversários vão ser novidade absoluta. Pelos registros do Transfermarkt e do ogol, o Grêmio Novorizontino nunca enfrentou Flamengo, Fluminense e Atlético-MG em jogos oficiais. E os três primeiros encontros caem num mesmo mês:</p>
+<ol class="m-linha">
+  <li><time>01-03.05</time><div><b>13ª rodada · Novorizontino x Fluminense</b>A primeira vez contra o Fluminense vai ser no Jorjão.</div></li>
+  <li><time>15-17.05</time><div><b>15ª rodada · Flamengo x Novorizontino</b>A estreia contra o Flamengo vai ser no Rio de Janeiro. O jogo de volta vai ser na 34ª rodada, no fim de outubro, no Jorjão.</div></li>
+  <li><time>29-31.05</time><div><b>17ª rodada · Novorizontino x Atlético-MG</b>O primeiro duelo com o Atlético-MG fecha o mês das estreias, no Jorjão.</div></li>
+</ol>
+<p>Na leitura do portal, maio vai ser o mês mais duro do primeiro turno: entre a 13ª e a 18ª rodada, o Tigre enfrenta Fluminense, Vila Nova, Flamengo, Grêmio, Atlético-MG e Cruzeiro em sequência. Contra três desses seis, não existe histórico; contra o Cruzeiro, só derrotas.</p>
+
+<h2>A largada, confronto a confronto</h2>
+<p>As seis primeiras rodadas resumem o contraste do retrospecto:</p>
+<table class="m-tabela">
+  <thead><tr><th>Rodada</th><th>Jogo</th><th>O que diz o histórico</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td>1ª</td><td>Novorizontino x Coritiba</td><td>Nunca venceu: 3 empates e 1 derrota</td></tr>
+    <tr><td>2ª</td><td>Bahia x Novorizontino</td><td>Nunca perdeu; venceu na Fonte Nova</td></tr>
+    <tr class="m-destaque"><td>3ª</td><td>Novorizontino x Santos</td><td>Santos nunca venceu em Novo Horizonte</td></tr>
+    <tr><td>4ª</td><td>Vasco x Novorizontino</td><td>Perdeu por 3 a 0 no único jogo no Rio</td></tr>
+    <tr class="m-destaque"><td>5ª</td><td>Novorizontino x Bragantino</td><td>1 vitória em 7 jogos</td></tr>
+    <tr><td>6ª</td><td>Corinthians x Novorizontino</td><td>Venceu em Itaquera em 2024</td></tr>
+  </tbody>
+</table>
+
+<h2>Os jogos que marcaram</h2>
+<ul>
+  <li><strong>Novorizontino 4 x 0 Palmeiras (2026):</strong> a maior vitória do Tigre contra um dos 19 adversários, no Jorjão, pelo Paulistão.</li>
+  <li><strong>Novorizontino 1 x 0 Corinthians (2026):</strong> a semifinal que levou o Tigre à decisão do estadual.</li>
+  <li><strong>São Paulo 1 x 1 Novorizontino, 4 a 5 nos pênaltis (2024):</strong> a classificação no Morumbis lotado, nas quartas do Paulistão.</li>
+  <li><strong>Novorizontino 2 x 1 Fortaleza (2026):</strong> a virada que confirmou o acesso inédito à Série A.</li>
+  <li><strong>Novorizontino 2 x 1 Santos (2026):</strong> o gol no último lance que eliminou o Santos do Paulistão.</li>
+  <li><strong>Bahia 0 x 1 Novorizontino (2022):</strong> a vitória na Fonte Nova no primeiro ano de Série B.</li>
+</ul>
+
+<h2>Análise: o que os números dizem para 2027</h2>
+<p>Na leitura do portal, o retrospecto aponta três caminhos para a temporada.</p>
+<ol>
+  <li><strong>O Jorjão como fortaleza:</strong> contra Santos e Vila Nova, dois adversários frequentes, o Tigre nunca perdeu em casa. Fazer do estádio um lugar difícil para os rivais diretos e para os grandes que chegam em má fase pode valer a permanência.</li>
+  <li><strong>Os rivais de Série B são o termômetro:</strong> contra os clubes que conheceu na segunda divisão, o histórico é equilibrado. Somar pontos contra Vila Nova, Juventude, Fortaleza, Coritiba e Athletico é a base de qualquer projeto de permanência.</li>
+  <li><strong>Os tabus estão caindo:</strong> a maioria das vitórias sobre Palmeiras, Corinthians e São Paulo veio nas últimas três temporadas, com o trabalho que levou ao acesso. Os números antigos pesam na tabela, mas o time recente já mostrou que sabe jogar contra os grandes.</li>
+</ol>
+<p>Os números também lembram o tamanho do salto. Em 104 jogos contra esses adversários, o Tigre nunca disputou uma partida de Série A. Cada rodada de 2027 vai ser a primeira de alguma coisa.</p>
+
+<div class="m-painel">
+  <h3>Para acompanhar o Tigre</h3>
+  <p>Os 38 jogos com as datas previstas estão na <a href="/noticias/tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos">matéria da tabela da Série A 2027</a>. Quem está no elenco para a temporada aparece na página do <a href="/elenco">elenco do FURIA Novorizontino 2027</a>. Todas as matérias sobre a estreia na elite ficam no <a href="/assunto/serie-a-2027">assunto Série A 2027</a>. E no <a href="/tigre-fc">Tigre FC</a>, o jogo do portal, você escala o seu time a cada rodada e disputa o ranking com a torcida.</p>
+</div>
+
+<p class="m-credito">Fontes: Transfermarkt (retrospecto jogo a jogo do Grêmio Novorizontino), ogol (resumos de confrontos), CBF (tabela básica da Série A 2027, 19/12/2026), ge, ESPN, Gazeta Esportiva, BOL/UOL, Band, Itatiaia, Correio do Povo, O Regional e Agência Futebol Interior. Imagens: fotos de divulgação do FURIA Novorizontino; arte do Portal O Novorizontino.</p>
+`;
+
 const TABELA_SERIE_A_2027 = `
 <p class="m-credito">Brasileirão Série A 2027 · tabela básica divulgada pela CBF em 19 de dezembro de 2026</p>
 
@@ -4123,6 +4279,32 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     criado_em: '2026-12-20T12:06:00-03:00',
     fonte_nome: 'CBF; Diário do Nordeste',
     fonte_url: 'https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/conselho-tecnico-cbf-apresenta-novidades-do-brasileirao-de-2027',
+  },
+  {
+    id: 'estatica-retrospecto-19-rivais-serie-a-2027',
+    titulo: 'Raio-x da Série A: o retrospecto do FURIA Novorizontino contra cada um dos 19 adversários de 2027',
+    slug: 'retrospecto-furia-novorizontino-19-adversarios-serie-a-2027-confrontos',
+    categoria: 'Brasileirão',
+    resumo_ia: 'O Tigre já enfrentou 16 dos 19 adversários da Série A 2027. O Santos nunca venceu em Novo Horizonte, o Palmeiras ganhou 9 de 13 jogos e Flamengo, Fluminense e Atlético-MG vão ser estreias absolutas. Veja o retrospecto confronto a confronto, os jogos marcantes e a análise do portal.',
+    titulo_seo: 'Novorizontino x rivais da Série A 2027: o retrospecto',
+    descricao_seo: 'Retrospecto do FURIA Novorizontino contra os 19 adversários da Série A 2027: freguesias, tabus, jogos marcantes e os três rivais que o Tigre nunca enfrentou.',
+    palavras_chave: ['retrospecto Novorizontino', 'Novorizontino x Santos retrospecto', 'Novorizontino x Palmeiras retrospecto', 'Novorizontino x Coritiba', 'confrontos Novorizontino Série A 2027', 'adversários Novorizontino Brasileirão 2027', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'O Novorizontino já venceu o Coritiba, adversário da estreia na Série A?', resposta: 'Ainda não. Foram 4 jogos, todos pela Série B de 2024 e 2025, com 3 empates e 1 vitória do Coritiba, segundo o Transfermarkt.' },
+      { pergunta: 'Qual é o retrospecto do Novorizontino contra o Santos?', resposta: 'Em 13 jogos, o Tigre venceu 7, empatou 4 e perdeu 2, com 22 gols a favor e 17 contra. Pelos registros do Transfermarkt, o Santos nunca venceu em Novo Horizonte.' },
+      { pergunta: 'Quais adversários da Série A 2027 o Novorizontino nunca enfrentou?', resposta: 'Flamengo, Fluminense e Atlético-MG. Os três primeiros encontros vão ser em maio, na 13ª, 15ª e 17ª rodadas.' },
+      { pergunta: 'Qual o retrospecto do Novorizontino contra o Palmeiras?', resposta: 'São 13 jogos, com 2 vitórias do Tigre, 2 empates e 9 vitórias do Palmeiras. A maior vitória do Novorizontino no confronto foi o 4 a 0 no Jorjão, em janeiro de 2026.' },
+    ],
+    enquete: { pergunta: 'Qual tabu o Tigre quebra primeiro na Série A?', opcoes: ['Vencer o Coritiba na estreia', 'Vencer o Palmeiras de novo', 'Vencer o Cruzeiro', 'Vencer o Vitória'] },
+    conteudo: RETROSPECTO_19_RIVAIS.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/retrospecto-furia-novorizontino-19-adversarios-serie-a-2027-confrontos.webp',
+    capa_mobile: '/img/materias/retrospecto-furia-novorizontino-19-adversarios-serie-a-2027-confrontos-mobile.webp',
+    credito_capa: 'Fotos: Divulgação/FURIA Novorizontino · Dados: Transfermarkt e ogol · Arte: Portal O Novorizontino',
+    /* agendar: '2026-12-21T14:00:00-03:00' */
+    criado_em: '2026-12-20T14:10:00-03:00',
+    fonte_nome: 'Transfermarkt; ogol; ge; ESPN; Gazeta Esportiva',
+    fonte_url: 'https://www.transfermarkt.com/gremio-novorizontino-sp-/bilanz/verein/37474',
   },
   {
     id: 'estatica-tabela-serie-a-2027-coritiba',
