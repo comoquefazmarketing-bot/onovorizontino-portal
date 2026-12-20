@@ -19,3 +19,6 @@ jobs:
       - name: Programação de e-mails (Bom dia, Tigre)
         run: |
           curl -fsS --max-time 70 -A "tigre-fc-agendador" "https://www.onovorizontino.com.br/api/newsletter/programa" || echo "falhou (tenta de novo em 10 min)"
+      - name: Postagem automática no X (@ONovorizontino; desligada sem as chaves)
+        run: |
+          curl -fsS --max-time 40 -A "tigre-fc-agendador" "https://www.onovorizontino.com.br/api/social/x" || echo "falhou (tenta de novo em 10 min)"
