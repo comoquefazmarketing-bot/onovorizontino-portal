@@ -3880,7 +3880,154 @@ const EXAMES_CARDIO_2027 = `<p class="m-credito">Fotos: Ozzair Jr./FURIA Novoriz
 <p class="m-credito">Fonte: <a href="https://www.gremionovorizontino.com.br/2026/12/20/furia-novorizontino-conclui-exames-cardiologicos-na-primeira-semana-de-pre-temporada/" target="_blank" rel="noopener">Assessoria de Imprensa do FURIA Novorizontino (nota de 20/12/2026)</a> · Fotos: Ozzair Jr./FURIA Novorizontino</p>
 `;
 
+const EXCLUSIVO_ESCUDO_SEM_GREMIO = `<p class="m-credito">Apuração exclusiva do Portal O Novorizontino · Escudos: reprodução do site oficial do clube · Foto da camisa: Divulgação/FURIA Novorizontino · Artes: Portal O Novorizontino</p>
+
+<p>O portal apurou que o FURIA Novorizontino já trocou o escudo no próprio site oficial. Desde a manhã de sábado (19), o símbolo que aparece no topo de gremionovorizontino.com.br e ao lado do nome do time na tabela de jogos não traz mais a palavra <strong>“Grêmio”</strong>. Na faixa preta que corta o escudo, onde antes se lia “Grêmio Novorizontino”, agora está escrito apenas <strong>“Novorizontino”</strong>. A data de fundação, 01-03-2010, continua no círculo do alto, e as listras amarelas e pretas seguem no lugar.</p>
+
+<p>A troca não foi anunciada. Até a tarde deste domingo (20), não havia nota no site oficial nem notícia em outros veículos sobre um escudo novo. O que existe é o registro técnico da mudança, que fica público no sistema do site do clube, e uma pista que estava à vista de todos desde o dia 11: o escudo bordado na camisa de 2027 já é esse mesmo desenho, sem o “Grêmio”.</p>
+
+<div class="m-stats">
+  <div><b>19.12</b><span>dia em que o arquivo novo entrou no site oficial</span></div>
+  <div><b>11h53</b><span>horário do cadastro do arquivo “LOGO NOVORIZONTINO ATUALIZADO”</span></div>
+  <div><b>1</b><span>palavra a menos na faixa: sai o “Grêmio”</span></div>
+  <div><b>2010</b><span>ano de fundação, mantido no círculo do escudo</span></div>
+</div>
+
+<figure class="m-foto">
+  <img src="/img/materias/escudo-sem-gremio-comparativo.webp" alt="Comparação entre o escudo antigo, com Grêmio Novorizontino na faixa, e o escudo publicado no site oficial em 19 de dezembro, só com Novorizontino" loading="lazy">
+  <figcaption>À esquerda, o escudo que o site usava; à direita, o arquivo publicado em 19/12 · Escudos: reprodução do site oficial do clube · Arte: Portal O Novorizontino</figcaption>
+</figure>
+
+<h2>O registro da troca</h2>
+<p>O site oficial do clube funciona em WordPress, e o sistema guarda a data de cada arquivo enviado. Foi aí que a mudança apareceu. No sábado, às 11h53 (horário de Brasília), entrou no site um arquivo de imagem com o título <strong>“LOGO NOVORIZONTINO ATUALIZADO”</strong>. Um minuto depois, às 11h54, o cadastro do time no sistema de jogos do site foi atualizado: a ficha, criada em fevereiro de 2022 e que ainda tem o endereço “gremio-novorizontino”, passou a usar o escudo novo e aparece com o nome <strong>FURIA Novorizontino</strong>. O servidor do site confirma o horário: as versões do arquivo foram gravadas às 14h53 no horário de Greenwich, que são 11h53 em Brasília.</p>
+
+<p>É por isso que, desde sábado, qualquer torcedor que abre o calendário de jogos no site vê o Tigre listado com o escudo sem o “Grêmio”. O título do arquivo também diz muito: o clube não o chamou de rascunho nem de versão de teste, mas de logo “atualizado”.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/escudo-sem-gremio-registro.webp" alt="Ficha com os dados do arquivo do escudo novo no site oficial: cadastrado em 19 de dezembro, às 11h53, com o time chamado FURIA Novorizontino" loading="lazy">
+  <figcaption>Os dados públicos do sistema do site oficial, consultados pelo portal em 20/12 · Arte: Portal O Novorizontino</figcaption>
+</figure>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que já mudou no site</h3>
+    <p>O escudo do topo da página e o escudo do time na tabela de jogos. O nome do time no calendário, que já é <b>FURIA Novorizontino</b>.</p>
+  </div>
+  <div class="m-painel">
+    <h3>O que ainda não mudou</h3>
+    <p>O endereço do site, gremionovorizontino.com.br, o título da página, “Grêmio Novorizontino”, e a imagem que aparece quando alguém compartilha o site, que ainda é o escudo com o “Grêmio”, num arquivo de 2022.</p>
+  </div>
+</div>
+
+<h2>O que mudou no desenho</h2>
+<p>O portal comparou, ponto a ponto, o escudo novo com o arquivo do escudo antigo, que o próprio site do clube ainda guarda. A estrutura é a mesma: o formato de brasão, o círculo com a data de fundação, a faixa preta na diagonal e as listras verticais em amarelo e preto. As diferenças estão nos detalhes, e são quatro.</p>
+
+<ol class="m-linha">
+  <li><time>1</time><div><b>Sai o “Grêmio”</b>A faixa diagonal agora traz só “NOVORIZONTINO”. Com uma palavra a menos, as letras ficaram maiores e ocupam a faixa quase de ponta a ponta.</div></li>
+  <li><time>2</time><div><b>Fica a data de fundação</b>O círculo com 01-03-2010 continua no alto, à esquerda, com uma fonte mais limpa.</div></li>
+  <li><time>3</time><div><b>Cores novas</b>O amarelo ficou mais quente, quase dourado (de #FAEC24 para #F5DC35), e o preto absoluto deu lugar a um grafite escuro (de #000000 para #282626), segundo a medição do portal nos arquivos.</div></li>
+  <li><time>4</time><div><b>Traço mais leve</b>Some a sombra que dava um efeito 3D à borda inferior, e o contorno ficou mais largo: a proporção entre largura e altura passou de cerca de 1,02 para 1,10.</div></li>
+</ol>
+
+<p>Não é um escudo novo do zero, mas um redesenho. A identidade que o torcedor reconhece de longe, o aurinegro listrado, está toda lá. O que muda é o nome escrito nela e o acabamento, que ficou mais parecido com o de uma marca pensada para telas, aplicativos e transmissões.</p>
+
+<h2>A pista estava na camisa</h2>
+<p>O desenho não surgiu agora. Ele já estava no peito do novo uniforme, apresentado pelo clube na noite de 11 de dezembro. Na camisa 1 de 2027, feita pela Physicus, a pantera da FURIA aparece bordada ao lado do escudo do Tigre, e esse escudo já mostra só “NOVORIZONTINO” na faixa, com a data 01-03-2010 no círculo. Na época, a atenção ficou toda na convivência dos dois símbolos no peito, e a mudança dentro do escudo passou quase despercebida.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/camisas-2027-escudos.webp" alt="Detalhe da camisa do FURIA Novorizontino 2027 com a pantera da FURIA bordada ao lado do escudo com a faixa escrita Novorizontino" loading="lazy">
+  <figcaption>No detalhe da camisa de 2027, o escudo bordado já aparece só com “Novorizontino” na faixa · Reprodução/Instagram FURIA Novorizontino</figcaption>
+</figure>
+
+<p>O próprio texto oficial do lançamento deixou a pista. Segundo a nota da assessoria do clube, de 11 de dezembro, o processo de criação dos uniformes foi liderado pelo marketing da FURIA Novorizontino e, nos detalhes finais, “para definir as posições do escudo FURIA e as modificações no escudo do Grêmio Novorizontino”, envolveu designers de Novo Horizonte, estudantes de Jornalismo e Publicidade da região, influenciadores locais e torcedores de diferentes gerações.</p>
+
+<blockquote class="m-citacao">A nova camisa e os elementos da identidade visual serão apresentados nas próximas semanas a partir desse processo criativo.<cite>Nota oficial do clube sobre a cocriação dos uniformes, 9 de dezembro</cite></blockquote>
+
+<p>Ou seja: o clube falou em “modificações no escudo” e em “elementos da identidade visual” a apresentar, mas não detalhou quais seriam. A troca do arquivo no site, no sábado, é a primeira vez que o desenho modificado aparece como o escudo do time fora da camisa, sozinho, no canal oficial do clube.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/release-uniforme-1.webp" alt="Uniforme 1 do FURIA Novorizontino 2027 com a pantera da FURIA e o escudo do Novorizontino no peito" loading="lazy">
+  <figcaption>O uniforme 1 de 2027, com os dois símbolos lado a lado · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>O que já se falava sobre o escudo</h2>
+<p>A mudança no escudo era esperada desde o anúncio da parceria. Três veículos trataram do tema, cada um com uma versão:</p>
+<ul>
+  <li><b>UOL, 27 de novembro:</b> o UOL apurou que o logo da FURIA deveria ser incorporado ao do Novorizontino, que ainda não havia protótipo e que a mudança precisaria ser aprovada pela SAF do clube e pelo conselho de administração.</li>
+  <li><b>ge, 1º de dezembro:</b> na reportagem sobre a coletiva da parceria, o ge publicou que o escudo estava em processo de mudança e que o novo desenho deveria incluir características da FURIA, mantendo a identidade visual do time de Novo Horizonte.</li>
+  <li><b>Vavel, 1º de dezembro:</b> o site publicou que a reformulação do escudo foi revelada pelo streamer Luqueta, presidente do Dendele FC, durante uma transmissão ao vivo.</li>
+</ul>
+<p>O que o site oficial mostra hoje não bate exatamente com nenhuma dessas versões. O escudo publicado no sábado não tem a pantera nem qualquer elemento da FURIA dentro dele. A FURIA aparece ao lado, como um segundo símbolo, do jeito que está na camisa. A diferença é que o nome antigo saiu.</p>
+
+<h2>Por que o “Grêmio” pesa</h2>
+<p>A palavra não está no escudo por acaso. Segundo a história contada pelo próprio clube no site oficial, o Grêmio Novorizontino surgiu em 2010 como uma nova associação para preencher a lacuna deixada pelo fechamento do extinto Grêmio Esportivo Novorizontino, em 1999. O “Grêmio” é, portanto, o fio que liga o Tigre de hoje ao time que a cidade perdeu no fim dos anos 1990. Foi com esse nome que o clube subiu da Segunda Divisão paulista até a Série A do Brasileiro, com o título da Série B em 2026.</p>
+
+<p>A ligação também é de família. O estádio do Tigre leva o nome de Jorge Ismael de Biasi, que o ge descreveu como o lendário presidente do antigo Grêmio Esportivo Novorizontino. Os donos da SAF de hoje são da família Biasi, e foi Roberto de Biasi quem contou, na coletiva da parceria, como o clube renasceu em 2010:</p>
+
+<blockquote class="m-citacao">Em 2010, vendo aquele elefante branco, totalmente estragado, que era o nosso estádio, aquilo doía no coração, sabendo que meu tio Jorge fez tanto e aquilo estava detonado. (...) Fizemos uma parceria e trouxemos o Novorizontino de volta.<cite>Roberto de Biasi, investidor e dono da SAF do Novorizontino, ao ge, em 30 de novembro</cite></blockquote>
+
+<p>Repare na frase: “trouxemos o Novorizontino de volta”. É o nome da cidade, e não o “Grêmio”, que o próprio dirigente usa para falar do clube. É também a palavra que ficou no escudo.</p>
+
+<p>Com a parceria, o nome que vai a campo muda em janeiro: o time passa a se chamar FURIA Novorizontino na estreia do Paulistão, em 10 de janeiro, contra o Corinthians. Manter “Grêmio Novorizontino” escrito no escudo criaria uma situação curiosa, com três nomes no peito: FURIA na pantera, Grêmio e Novorizontino no escudo. Tirar o “Grêmio” deixa o escudo coerente com o nome novo, já que a parte que ficou, “Novorizontino”, é justamente a que está em “FURIA Novorizontino”.</p>
+
+<div class="m-painel">
+  <h3>O que ainda não se sabe</h3>
+  <p><b>Se é definitivo.</b> O clube não anunciou o escudo novo, e o desenho pode ser uma etapa antes de outro, com elementos da FURIA, como UOL e ge chegaram a publicar.</p>
+  <p><b>Se muda o nome da empresa.</b> Nada indica, até aqui, mudança na razão social. O UOL se referiu à SAF como Grêmio Novorizontino SAF, e a nota oficial de 30 de novembro chamou o conselheiro Sandro Cabrera de conselheiro de administração da FURIA Novorizontino SAF.</p>
+  <p><b>Se vale para todo lugar.</b> Ainda não há sinal de troca no estádio, nos perfis oficiais ou nos documentos da federação.</p>
+</div>
+
+<h2>Análise: três leituras da mudança</h2>
+<p><b>A leitura de marca.</b> A FURIA assumiu, pela parceria, marca, marketing, comunicação e conteúdo do clube. Simplificar o escudo, deixar o nome mais legível e tirar a sombra 3D é o tipo de ajuste que faz sentido para quem trabalha com redes sociais, transmissões e jogos digitais, onde o escudo aparece pequeno, numa tela de celular. Um escudo com menos texto funciona melhor num ícone de aplicativo, num placar de TV ou num avatar.</p>
+
+<p><b>A leitura do passo a passo.</b> O clube já mostrou que prefere revelar a identidade nova aos poucos: primeiro o nome, depois a camisa com os dois símbolos e agora o escudo sem o “Grêmio” no site. A nota de 9 de dezembro falava em “elementos da identidade visual” a serem apresentados “nas próximas semanas”. A troca no site pode ser só o primeiro desses elementos a aparecer, antes de um anúncio formal, que ainda pode vir com mais novidades.</p>
+
+<p><b>A leitura da arquibancada.</b> A reação aos dois escudos na camisa mostrou que parte da torcida tradicional olha as mudanças com desconfiança, como o portal contou em <a href="/noticias/dois-escudos-camisa-furia-novorizontino-2027-torcida-repercussao">Dois escudos no peito dividem a torcida</a>. Para quem cresceu com o “Grêmio Novorizontino”, a palavra é parte da memória do clube. Para o torcedor mais novo, que chegou com a FURIA e a Kings League, o escudo mais limpo combina com o nome novo. O cuidado do clube, até aqui, foi manter tudo o que identifica o Tigre de longe: as cores, as listras, o formato e a data de fundação.</p>
+
+<p>Para o portal, a mudança é coerente com o rumo da parceria, mas pede explicação. Um escudo é o símbolo mais sensível de um clube, e o torcedor merece saber, pela voz do clube, se o “Grêmio” saiu de vez e por quê.</p>
+
+<h2>A linha do tempo</h2>
+<ol class="m-linha">
+  <li><time>26.11</time><div><b>Parceria anunciada</b>FURIA e Grêmio Novorizontino anunciam a união e o nome FURIA Novorizontino a partir de 2027.</div></li>
+  <li><time>27.11</time><div><b>UOL fala em escudo novo</b>Segundo o UOL, o logo da FURIA deveria ser incorporado ao do Novorizontino.</div></li>
+  <li><time>30.11</time><div><b>Oficialização na FPF</b>A FURIA fica com marca, marketing e comunicação; o futebol segue com a estrutura do Novorizontino.</div></li>
+  <li><time>09.12</time><div><b>Cocriação com a cidade</b>Clube reúne designers, estudantes, influenciadores e torcedores de Novo Horizonte na sede da FURIA.</div></li>
+  <li><time>11.12</time><div><b>Camisa de 2027</b>Uniforme sai com a pantera ao lado do escudo, já sem o “Grêmio” na faixa.</div></li>
+  <li><time>19.12</time><div><b>Troca no site</b>Às 11h53, o escudo sem o “Grêmio” entra no site oficial como o escudo do time.</div></li>
+  <li><time>10.01</time><div><b>Estreia do nome novo</b>Corinthians x FURIA Novorizontino, em Itaquera, na primeira rodada do Paulistão.</div></li>
+</ol>
+
+<p>Até a estreia, o portal vai acompanhar se o clube anuncia oficialmente o escudo e se a mudança chega ao estádio, aos perfis oficiais e aos documentos do campeonato. Quer entender o resto da parceria? O portal reuniu <a href="/noticias/furia-novorizontino-perguntas-e-respostas-parceria-neymar-escudo-kings-league">as perguntas e respostas sobre o FURIA Novorizontino</a> e contou <a href="/noticias/furia-novorizontino-apresenta-camisas-2027-physicus-trident">como foi o lançamento das camisas de 2027</a>.</p>
+
+<p class="m-credito">Fontes: apuração do Portal O Novorizontino no site oficial do clube (<a href="https://www.gremionovorizontino.com.br/" target="_blank" rel="noopener">gremionovorizontino.com.br</a>, consultado em 20/12/2026); <a href="https://www.gremionovorizontino.com.br/2026/12/11/furia-novorizontino-apresenta-camisa-que-une-tradicao-identidade-e-inovacao-para-a-estreia-no-paulistao-2027/" target="_blank" rel="noopener">nota oficial do clube sobre a camisa (11/12)</a>; <a href="https://www.gremionovorizontino.com.br/2026/12/09/furia-novorizontino-reune-torcedores-influenciadores-e-designers-locais-para-co-criar-suas-camisas-oficiais-para-2027/" target="_blank" rel="noopener">nota oficial sobre a cocriação (09/12)</a>; <a href="https://www.gremionovorizontino.com.br/2026/11/30/furia-novorizontino-oficializa-parceria-apresenta-projeto-para-2027-anuncia-renovacao-com-o-tecnico-enderson-moreira/" target="_blank" rel="noopener">nota oficial da parceria (30/11)</a>; <a href="https://www.gremionovorizontino.com.br/o-clube/" target="_blank" rel="noopener">história do clube no site oficial</a>; <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/11/27/novorizontino-furia-escudo-mudanca.ghtm" target="_blank" rel="noopener">UOL (27/11)</a>; <a href="https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/12/01/entenda-por-que-o-novorizontino-aceitou-mudar-de-nome.ghtml" target="_blank" rel="noopener">ge (01/12)</a>; <a href="https://www.vavel.com/br/futebol/2026/12/01/1281745-furia-novorizontino-novo-escudo-neymar-e-sede-em-2027.html" target="_blank" rel="noopener">Vavel (01/12)</a>. Imagens: escudos reproduzidos do site oficial do clube; camisa: Divulgação e reprodução/Instagram FURIA Novorizontino; artes: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'exclusivo-escudo-sem-gremio',
+    titulo: 'Exclusivo: sem o “Grêmio”, escudo redesenhado já é o símbolo do FURIA Novorizontino no site oficial',
+    slug: 'exclusivo-escudo-furia-novorizontino-sem-gremio-site-oficial',
+    categoria: 'FURIA',
+    resumo_ia: 'O portal apurou que o site oficial trocou o escudo do time no sábado (19), às 11h53, sem anúncio. O desenho novo tira a palavra Grêmio da faixa, mantém a data de fundação e é o mesmo que já aparecia bordado na camisa de 2027. Veja o que mudou, o que o clube disse e três leituras da mudança.',
+    titulo_seo: 'Escudo do FURIA Novorizontino sem o Grêmio já está no site oficial',
+    descricao_seo: 'Exclusivo: o site oficial do clube trocou o escudo em 19/12 e tirou a palavra Grêmio. Veja o antes e depois, o que já se sabia e o que falta o clube explicar.',
+    palavras_chave: ['escudo FURIA Novorizontino', 'novo escudo Novorizontino', 'escudo Novorizontino 2027', 'Grêmio Novorizontino escudo', 'Novorizontino tira Grêmio do escudo', 'FURIA Novorizontino', 'identidade visual Novorizontino'],
+    faq: [
+      { pergunta: 'O FURIA Novorizontino mudou o escudo?', resposta: 'O site oficial do clube passou a exibir, em 19 de dezembro de 2026, um escudo redesenhado sem a palavra Grêmio na faixa. O clube não fez anúncio oficial até a tarde de 20 de dezembro.' },
+      { pergunta: 'O que mudou no escudo do Novorizontino?', resposta: 'A faixa diagonal traz só Novorizontino, sem o Grêmio. A data de fundação, 01-03-2010, e as listras amarelas e pretas continuam. As cores ficaram mais quentes, sem a sombra 3D, segundo a comparação do portal.' },
+      { pergunta: 'O escudo novo tem a pantera da FURIA?', resposta: 'Não. O escudo publicado no site não tem elementos da FURIA. Na camisa de 2027, a pantera aparece ao lado do escudo, como um segundo símbolo.' },
+      { pergunta: 'Por que o clube se chamava Grêmio Novorizontino?', resposta: 'Segundo o site oficial, o Grêmio Novorizontino surgiu em 2010 para preencher a lacuna deixada pelo fechamento do Grêmio Esportivo Novorizontino, em 1999.' },
+    ],
+    enquete: { pergunta: 'O que você achou do escudo sem o “Grêmio”?', opcoes: ['Aprovei', 'Gosto, mas sinto falta do Grêmio', 'Preferia o antigo', 'Quero ver a versão final'] },
+    conteudo: EXCLUSIVO_ESCUDO_SEM_GREMIO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/exclusivo-escudo-furia-novorizontino-sem-gremio-site-oficial.webp',
+    capa_mobile: '/img/materias/exclusivo-escudo-furia-novorizontino-sem-gremio-site-oficial-mobile.webp',
+    credito_capa: 'Escudos: reprodução do site oficial do clube · Foto do Jorjão: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-20T14:30:00-03:00', /* agendar: 2026-12-20T20:00:00-03:00 (prévia) */
+    fonte_nome: 'Apuração do Portal O Novorizontino no site oficial do clube; FURIA Novorizontino; UOL; ge; Vavel',
+    fonte_url: 'https://www.gremionovorizontino.com.br/',
+  },
   {
     id: 'exames-cardiologicos-pre-temporada-2027',
     titulo: 'FURIA Novorizontino conclui exames cardiológicos e fecha a primeira semana de pré-temporada',
