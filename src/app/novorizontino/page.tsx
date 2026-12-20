@@ -6,7 +6,7 @@ import { jsonLdSeguro } from '@/lib/html-seguro';
 import { proximosJogos } from '@/lib/proximos-jogos';
 import { PROSA } from '@/lib/seo/prosa';
 import { todasMaterias } from '@/lib/materias-auto';
-import { ELENCO_2027, POSICAO_LABEL, TECNICO_2027, type Posicao } from '@/data/tigre-fc-2027';
+import { ELENCO_2027, POSICAO_PLURAL, TECNICO_2027, type Posicao } from '@/data/tigre-fc-2027';
 import { JOGOS_SERIE_A_2027 } from '@/data/serie-a-2027';
 import { MERCADO_2027, ROTULO_STATUS } from '@/data/mercado-2027';
 import { CLUBE, CLUBE_ANTIGO } from '@/data/clube';
@@ -66,7 +66,7 @@ export default async function Page() {
           <h2 id="elenco">Elenco do Novorizontino 2027</h2>
           <p>Técnico: <strong>{TECNICO_2027.nome}</strong>. Na base do portal constam também jogadores com situação ainda a definir.</p>
           <table className="m-tabela"><thead><tr><th>Posição</th><th>Jogadores</th></tr></thead>
-            <tbody>{ORDEM.map((p) => <tr key={p}><td>{POSICAO_LABEL[p]}s</td><td>{ELENCO_2027.filter((a) => a.posicao === p).map((a, i) => <span key={a.id}>{i > 0 && ', '}<Link href={`/elenco/${a.id}`}>{a.nome}</Link></span>)}</td></tr>)}</tbody></table>
+            <tbody>{ORDEM.map((p) => <tr key={p}><td>{POSICAO_PLURAL[p]}</td><td>{ELENCO_2027.filter((a) => a.posicao === p).map((a, i) => <span key={a.id}>{i > 0 && ', '}<Link href={`/elenco/${a.id}`}>{a.nome}</Link></span>)}</td></tr>)}</tbody></table>
           <p><Link href="/elenco">Ver o elenco com fotos</Link></p>
 
           <h2 id="mercado">Mercado da bola</h2>
