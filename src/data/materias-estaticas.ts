@@ -4024,7 +4024,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/exclusivo-escudo-furia-novorizontino-sem-gremio-site-oficial.webp',
     capa_mobile: '/img/materias/exclusivo-escudo-furia-novorizontino-sem-gremio-site-oficial-mobile.webp',
     credito_capa: 'Escudos: reprodução do site oficial do clube · Foto do Jorjão: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
-    criado_em: '2026-12-20T14:30:00-03:00', /* agendar: 2026-12-20T20:00:00-03:00 (prévia) */
+    criado_em: '2026-12-20T14:00:00-03:00', /* agendar: 2026-12-20T20:00:00-03:00 (prévia) */
     fonte_nome: 'Apuração do Portal O Novorizontino no site oficial do clube; FURIA Novorizontino; UOL; ge; Vavel',
     fonte_url: 'https://www.gremionovorizontino.com.br/',
   },
