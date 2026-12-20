@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Tipografia das matérias (classes prose): sem esta linha os subtítulos e parágrafos saíam sem estilo. */
+@plugin "@tailwindcss/typography";
 
 /* ============================================================
    DESIGN TOKENS — sistema aurinegro do portal

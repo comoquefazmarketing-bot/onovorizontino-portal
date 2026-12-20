@@ -15,6 +15,12 @@ export default function Footer() {
             <br />CNPJ 43.945.464/0001-83
           </p>
           <div className="flex flex-wrap justify-center md:justify-start gap-x-4 gap-y-2 mt-5">
+            <Link href="/novorizontino" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+              Novorizontino
+            </Link>
+            <Link href="/novo-horizonte" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+              Como chegar em Novo Horizonte
+            </Link>
             <Link href="/sobre" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
               Sobre
             </Link>

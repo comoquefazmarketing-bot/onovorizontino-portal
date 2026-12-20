@@ -1,0 +1,2 @@
+// Classes de texto das matérias, para as páginas fixas usarem o mesmo padrão visual.
+export const PROSA = `materia prose prose-invert prose-lg max-w-none prose-headings:font-black prose-headings:uppercase prose-headings:italic prose-headings:tracking-tighter prose-h2:text-[#F5C400] prose-h2:text-2xl prose-h2:mt-12 prose-h3:text-white prose-h3:text-xl prose-p:text-zinc-300 prose-p:leading-relaxed prose-strong:text-white prose-strong:font-black prose-a:text-[#F5C400] prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl`;

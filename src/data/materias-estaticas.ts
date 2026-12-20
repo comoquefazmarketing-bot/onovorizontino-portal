@@ -2011,7 +2011,7 @@ const PEROTTI_ACERTO = `<p>O FURIA Novorizontino acertou a contratação do cent
 const COMO_CHEGAR_JORJAO = `
 <p class="m-credito">Serviço · guia para quem vem ver o FURIA Novorizontino no Jorjão</p>
 
-<p>O Paulistão 2027 traz quatro jogos do FURIA Novorizontino em Novo Horizonte na primeira fase: <strong>Capivariano (13/01)</strong>, <strong>Red Bull Bragantino (17/01)</strong>, <strong>Portuguesa (31/01)</strong> e <strong>São Paulo (14/02)</strong>. Na coletiva da parceria com a FURIA, o clube garantiu que todos os jogos como mandante em 2027 serão no Jorjão. Este guia reúne o que você precisa saber para chegar à cidade e ao estádio, de carro, de ônibus ou de avião.</p>
+<p>O Paulistão 2027 traz quatro jogos do FURIA Novorizontino em Novo Horizonte na primeira fase: <strong>Capivariano (13/01)</strong>, <strong>Red Bull Bragantino (17/01)</strong>, <strong>Portuguesa (31/01)</strong> e <strong>São Paulo (14/02)</strong>. Na coletiva da parceria com a FURIA, o clube garantiu que todos os jogos como mandante em 2027 serão no Jorjão. Este guia reúne o que você precisa saber para chegar à cidade e ao estádio, de carro, de ônibus ou de avião. Para mapa, distâncias e o que fazer na cidade, veja também <a href="/novo-horizonte">como chegar em Novo Horizonte (SP)</a>.</p>
 
 <div class="m-stats">
   <div><b>~410 km</b><span>de São Paulo</span></div>
@@ -2060,7 +2060,7 @@ const COMO_CHEGAR_JORJAO = `
 const ONDE_FICAR = `
 <p class="m-credito">Serviço · guia para quem vem ver o FURIA Novorizontino no Jorjão</p>
 
-<p>Quem vem de longe para ver o FURIA Novorizontino no Jorjão precisa planejar a hospedagem com antecedência. Novo Horizonte tem poucas vagas, e quem não acha lugar na cidade costuma ficar em Catanduva ou em São José do Rio Preto, como fazem os próprios times visitantes.</p>
+<p>Quem vem de longe para ver o FURIA Novorizontino no Jorjão precisa planejar a hospedagem com antecedência. Novo Horizonte tem poucas vagas, e quem não acha lugar na cidade costuma ficar em Catanduva ou em São José do Rio Preto, como fazem os próprios times visitantes. Antes de reservar, veja <a href="/novo-horizonte">como chegar em Novo Horizonte (SP)</a>.</p>
 
 <div class="m-stats">
   <div><b>4</b><span>hospedagens no cadastro da cidade</span></div>
@@ -4487,7 +4487,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     slug: 'como-chegar-novo-horizonte-jorjao-carro-onibus-aviao',
     categoria: 'Serviço',
     resumo_ia: 'O Tigre recebe Capivariano, Bragantino, Portuguesa e São Paulo no Jorjão pelo Paulistão 2027. Veja rotas e pedágios saindo da capital e da região, a rodoviária, o aeroporto mais próximo e o endereço do estádio.',
-    titulo_seo: 'Como chegar a Novo Horizonte e ao Jorjão',
+    titulo_seo: 'Como chegar ao Jorjão, estádio do Novorizontino',
     descricao_seo: 'Rotas de carro de São Paulo, Catanduva, Rio Preto e Ribeirão, ônibus para a rodoviária, aeroporto mais próximo e endereço do Jorjão, casa do FURIA Novorizontino.',
     palavras_chave: ['como chegar Novo Horizonte', 'como chegar ao Jorjão', 'Novo Horizonte SP distância São Paulo', 'ônibus São Paulo Novo Horizonte', 'aeroporto mais próximo Novo Horizonte', 'Estádio Jorge Ismael de Biasi endereço', 'FURIA Novorizontino Paulistão 2027'],
     faq: [

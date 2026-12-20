@@ -49,6 +49,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const estaticas: MetadataRoute.Sitemap = [
     { url: BASE,                                   lastModified: ultima, changeFrequency: 'hourly',  priority: 1.0 },
     { url: `${BASE}/noticias`,                     lastModified: ultima, changeFrequency: 'hourly',  priority: 0.9 },
+    { url: `${BASE}/novorizontino`,                lastModified: ultima, changeFrequency: 'hourly',  priority: 0.95 },
+    { url: `${BASE}/novo-horizonte`,               lastModified: new Date('2026-12-20T12:15:00-03:00'), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE}/tigre-fc`,                     changeFrequency: 'daily',   priority: 0.85 },
     { url: `${BASE}/assunto`,                      changeFrequency: 'daily',   priority: 0.6 },
     ...ASSUNTOS.map((a) => ({ url: `${BASE}/assunto/${a.slug}`, changeFrequency: 'daily' as const, priority: 0.6 })),

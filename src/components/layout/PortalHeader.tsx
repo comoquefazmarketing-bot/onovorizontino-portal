@@ -7,6 +7,7 @@ import { usePathname, useRouter } from 'next/navigation';
 
 const NAV_LINKS = [
   { label: 'Notícias',  href: '/noticias' },
+  { label: 'O time',    href: '/novorizontino' },
   { label: 'Ao vivo',   href: '/jogo' },
   { label: 'Mercado',   href: '/mercado' },
   { label: 'Elenco',    href: '/elenco' },
