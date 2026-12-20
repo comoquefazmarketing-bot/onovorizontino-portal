@@ -4166,7 +4166,7 @@ const JORJAO_SERIE_A_2027 = `
 
 <div class="m-painel m-painel-nota">
   <h3>Antes de ler</h3>
-  <p>As imagens marcadas como <strong>projeção</strong> são estudos conceituais feitos pelo portal O Novorizontino a partir de fotos reais do estádio. Não são um projeto do clube, não há obra anunciada e os patrocínios aparecem só como hipótese. As fotos marcadas como <strong>hoje</strong> são registros originais da nossa redação.</p>
+  <p>As imagens marcadas como <strong>projeção</strong> são estudos conceituais feitos pelo portal O Novorizontino a partir de fotos reais do estádio. Não são um projeto do clube, não há obra anunciada, e o Espaço Trident é uma proposta do portal, não uma ação anunciada pela marca. As fotos marcadas como <strong>hoje</strong> são registros originais da nossa redação.</p>
 </div>
 
 <p>A chegada à elite coloca o FURIA Novorizontino diante de um desafio de engenharia e de operação: adequar o <strong>Estádio Dr. Jorge Ismael de Biasi</strong>, o Jorjão, ao caderno de encargos da CBF para a Série A de 2027. Na coletiva de apresentação da parceria, na sede da Federação Paulista de Futebol, ao lado dos demais sócios e do CEO da FURIA, o conselheiro da SAF <strong>Sandro Cabrera</strong> garantiu que todos os jogos como mandante em 2027 serão em Novo Horizonte, no Jorjão. A garantia também está no comunicado oficial do clube (<a href="/noticias/repercussao-coletiva-furia-novorizontino">veja a repercussão da coletiva</a>).</p>
@@ -4212,11 +4212,16 @@ const JORJAO_SERIE_A_2027 = `
   <figcaption><b>Hoje</b> · Lateral do estádio na entrada de ambulância, área próxima de um dos cantos · Foto: Portal O Novorizontino</figcaption>
 </figure>
 
-<h2>3. Portão 3, acesso da Geral: biometria, FURIA Standard e patrocinadores</h2>
+<h2>3. Portão 3, acesso da Geral: biometria, FURIA Standard e Espaço Trident</h2>
 
 <div class="m-duo">
   <div class="m-painel"><h3>Hoje</h3><p>O acesso pelo Portão 3 tem rampa com corrimão, piso de brita no recuo lateral, portões tradicionais e quase nenhuma estrutura de pré-jogo na rua.</p></div>
-  <div class="m-painel m-painel-furia"><h3>Como pode ficar</h3><p>Praça com piso intertravado, pórtico em preto e amarelo e catracas com reconhecimento facial na rampa. O recuo vira uma vila de experiências para o dia de jogo, com a Loja FURIA Standard e um espaço de ativação para patrocinadores como a Trident, patrocinadora máster da camisa.</p></div>
+  <div class="m-painel m-painel-furia"><h3>Como pode ficar</h3><p>Praça com piso intertravado, pórtico em preto e amarelo e catracas com reconhecimento facial na rampa. O recuo vira uma vila de experiências para o dia de jogo, com a Loja FURIA Standard e o <strong>Espaço Trident</strong>, de ativação e degustação.</p></div>
+</div>
+
+<div class="m-painel m-painel-nota">
+  <h3>Por que a Trident</h3>
+  <p>A Trident é a <strong>patrocinadora máster</strong> da camisa do FURIA Novorizontino e é uma marca da <strong>Mondelēz International</strong>. Levar a marca do peito da camisa para a entrada do estádio, com degustação e ações antes do jogo, transforma o patrocínio em experiência para o torcedor. É a mesma lógica das vilas de patrocinadores das arenas da Série A.</p>
 </div>
 
 <figure class="m-foto">
@@ -4236,8 +4241,8 @@ const JORJAO_SERIE_A_2027 = `
 </div>
 
 <figure class="m-foto">
-  <img src="/img/materias/projecao-jorjao-serie-a-2027-portao-3-vila-de-experiencias.webp" alt="Projeção conceitual do acesso do Portão 3 do Jorjão com Loja FURIA Standard, espaço de patrocinador, pórtico de acesso geral e camarotes pré-moldados" width="864" height="1152" loading="lazy">
-  <figcaption><b>Projeção conceitual</b> · Mesmo trecho, com a vila de experiências e o novo pórtico · Arte: Portal O Novorizontino</figcaption>
+  <img src="/img/materias/projecao-jorjao-serie-a-2027-portao-3-vila-de-experiencias.webp" alt="Projeção conceitual do acesso do Portão 3 do Jorjão com Loja FURIA Standard, Espaço Trident (Mondelēz), pórtico de acesso geral e camarotes pré-moldados" width="864" height="1152" loading="lazy">
+  <figcaption><b>Projeção conceitual</b> · Mesmo trecho, com a Loja FURIA Standard, o Espaço Trident e o novo pórtico · Arte: Portal O Novorizontino</figcaption>
 </figure>
 
 <h2>4. Arquibancada Geral: camarotes sobre a laje</h2>
@@ -4262,7 +4267,7 @@ const JORJAO_SERIE_A_2027 = `
     <tr><td>Cadeiras Inferiores</td><td>Cobertura só no centro</td><td>Cobertura de ponta a ponta e cerca de 100 posições de imprensa</td></tr>
     <tr><td>Cantos das Inferiores</td><td>Espaço livre e tendas provisórias</td><td>2 blocos permanentes de 2 andares, até 24 camarotes</td></tr>
     <tr><td>Arquibancada Geral</td><td>Laje térrea de banheiros e cantinas</td><td>Camarotes pré-moldados sobre a laje, com proteção contra o sol</td></tr>
-    <tr><td>Portão 3 (Geral)</td><td>Pátio de brita e portões comuns</td><td>Praça pavimentada, biometria facial, Loja FURIA Standard e ativações</td></tr>
+    <tr><td>Portão 3 (Geral)</td><td>Pátio de brita e portões comuns</td><td>Praça pavimentada, biometria facial, Loja FURIA Standard e Espaço Trident (Mondelēz)</td></tr>
     <tr><td>Perímetro do campo</td><td>Alambrado metálico</td><td>Vidro, placas de LED e hastes do impedimento semiautomático</td></tr>
   </tbody>
 </table>
@@ -4276,10 +4281,10 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     titulo: 'Do alambrado à arena conectada: como o Jorjão pode se transformar para a Série A de 2027',
     slug: 'como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi',
     categoria: 'Clube',
-    resumo_ia: 'Com fotos originais do Estádio Dr. Jorge Ismael de Biasi e projeções conceituais do portal, mostramos como o Jorjão pode ganhar cobertura de ponta a ponta, 100 posições de imprensa, camarotes modulares, biometria facial e ativações da FURIA para a Série A de 2027.',
+    resumo_ia: 'Com fotos originais do Estádio Dr. Jorge Ismael de Biasi e projeções conceituais do portal, mostramos como o Jorjão pode ganhar cobertura de ponta a ponta, 100 posições de imprensa, camarotes modulares, biometria facial e ativações da FURIA e da Trident para a Série A de 2027.',
     titulo_seo: 'Jorjão na Série A 2027: fotos e como o estádio pode ficar',
     descricao_seo: 'Fotos inéditas do Estádio Dr. Jorge Ismael de Biasi, o Jorjão, e projeções de como ele pode ficar para a Série A 2027: cobertura, camarotes, Portão 3 e biometria.',
-    palavras_chave: ['Jorjão', 'Estádio Jorjão', 'Estádio Dr. Jorge Ismael de Biasi', 'Jorjão Novo Horizonte', 'fotos do Jorjão', 'Portão 3 Jorjão', 'estádio do Novorizontino', 'Jorjão Série A 2027', 'reforma Jorjão', 'FURIA Novorizontino estádio'],
+    palavras_chave: ['Jorjão', 'Estádio Jorjão', 'Estádio Dr. Jorge Ismael de Biasi', 'Jorjão Novo Horizonte', 'fotos do Jorjão', 'Portão 3 Jorjão', 'estádio do Novorizontino', 'Jorjão Série A 2027', 'reforma Jorjão', 'FURIA Novorizontino estádio', 'Trident FURIA Novorizontino', 'Mondelēz Novorizontino'],
     faq: [
       { pergunta: 'Qual o nome oficial do Jorjão?', resposta: 'Estádio Dr. Jorge Ismael de Biasi, em Novo Horizonte (SP), casa do FURIA Novorizontino.' },
       { pergunta: 'O Jorjão vai passar por reforma para a Série A 2027?', resposta: 'As imagens desta matéria são projeções conceituais do portal O Novorizontino. Não são um projeto do clube e não há obra anunciada.' },
@@ -4299,7 +4304,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
       { src: '/img/materias/estadio-jorjao-portao-3-geral-vista-da-rampa-novo-horizonte.webp', alt: 'Portão 3 da Geral do Estádio Jorjão, em Novo Horizonte (SP), visto do alto da rampa', legenda: 'Portão 3 do Jorjão visto da rampa' },
       { src: '/img/materias/estadio-jorjao-portao-3-geral-fechado-torre-de-iluminacao-novo-horizonte.webp', alt: 'Portões do Portão 3 da Geral do Estádio Jorjão, em Novo Horizonte (SP), com a torre de iluminação', legenda: 'Portão 3 da Geral do Jorjão' },
     ],
-    fonte_nome: 'Portal O Novorizontino (fotos e projeções); coletiva na FPF e comunicado oficial do clube (mando no Jorjão); ge (patrocínio da Trident)',
+    fonte_nome: 'Portal O Novorizontino (fotos e projeções); coletiva na FPF e comunicado oficial do clube (mando no Jorjão); ge (Trident como patrocinadora máster)',
     fonte_url: 'https://www.onovorizontino.com.br/noticias/como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi',
   },
   {
