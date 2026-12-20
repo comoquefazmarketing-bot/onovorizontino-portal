@@ -2874,28 +2874,29 @@ const PAULISTAO_TABELA = `
 const ELENCO_POR_SETOR = `
 <p class="m-credito">Elenco 2027 · com informações oficiais do FURIA Novorizontino e da imprensa, sempre com a fonte</p>
 
-<p>A três semanas da estreia no Paulistão, o elenco do FURIA Novorizontino já tem outra cara. Saíram dez jogadores do grupo campeão da Série B, chegaram cinco reforços oficiais, quatro renovaram e um voltou de empréstimo, enquanto o mercado ainda mexe na defesa e no ataque. O portal passou o elenco a limpo, setor por setor, para mostrar onde o Tigre está pronto e onde ainda faltam peças.</p>
+<p>A três semanas da estreia no Paulistão, o elenco do FURIA Novorizontino já tem outra cara. Catorze jogadores do elenco de 2026 não ficam, chegaram cinco reforços oficiais, quatro renovaram e um voltou de empréstimo, enquanto o mercado ainda mexe na defesa e no ataque. O portal passou o elenco a limpo, setor por setor, para mostrar onde o Tigre está pronto e onde ainda faltam peças.</p>
 
 <div class="m-stats">
   <div><b>5</b><span>reforços oficiais</span></div>
   <div><b>4</b><span>renovações</span></div>
-  <div><b>10</b><span>saídas confirmadas</span></div>
+  <div><b>14</b><span>saídas confirmadas</span></div>
 </div>
 
 <h2>Gol</h2>
-<p>O setor que menos mudou. <strong>Jordi</strong>, <strong>César</strong> e <strong>João Scapin</strong> seguem no grupo, e o clube não anunciou contratação de goleiro até aqui. É a posição em que o Tigre mais aposta na continuidade.</p>
+<p>O setor que menos mudou. <strong>Jordi</strong>, <strong>César</strong> e <strong>João Scapin</strong> são os nomes do setor na base de contratos do portal, embora o vínculo de Scapin termine em dezembro e a situação dele ainda não tenha sido divulgada. O clube não anunciou contratação de goleiro até aqui. É a posição em que o Tigre mais aposta na continuidade.</p>
 
 <h2>Laterais</h2>
 <p>Os dois lados renovaram: <strong>Madson</strong> e <strong>Sander</strong> tiveram os contratos estendidos, segundo o clube. Pela esquerda, chegou também <strong>Marcelo Hermes</strong>, um dos reforços que já estavam no grupo na reapresentação. Uma peça a mais para os lados não seria surpresa num ano de três competições.</p>
 
 <h2>Zaga</h2>
-<p>O setor mais movimentado. Chegaram <strong>Jefferson Maciel</strong> e <strong>Lucas Ribeiro</strong>, ex-Goiás. Voltou <strong>Kauan Alemão</strong>, que defendeu o Athletico-PR por empréstimo, e seguem <strong>Patrick</strong> e <strong>Eduardo Brock</strong>. Saiu Carlinhos, de volta ao Noroeste. A dúvida é Patrick: segundo o Lance!, o São Paulo fez proposta formal pelo zagueiro, e o clube ainda não se manifestou.</p>
+<p>O setor mais movimentado. Chegaram <strong>Jefferson Maciel</strong> e <strong>Lucas Ribeiro</strong>, ex-Goiás. Voltou <strong>Kauan Alemão</strong>, que defendeu o Athletico-PR por empréstimo, e seguem <strong>Patrick</strong> e <strong>Eduardo Brock</strong>. Saiu Carlinhos, de volta ao Noroeste. Patrick, porém, deve sair: segundo a ESPN, a venda ao São Paulo está encaminhada, em duas parcelas, e falta a assinatura. Não há anúncio oficial. Os detalhes estão <a href="/noticias/patrick-sao-paulo-encaminhado-valores-furia-novorizontino">nesta matéria</a>.</p>
 
 <h2>Volantes e meio-campo</h2>
-<p>A principal notícia foi a renovação de <strong>Léo Naldi</strong>, que, na base de contratos do portal, tem vínculo até 2029. <strong>Luís Oyama</strong>, também renovado, e <strong>Juninho</strong> seguem no grupo. No meio mais ofensivo estão <strong>Diego Galo</strong>, <strong>Tavinho</strong>, <strong>Rômulo</strong> e <strong>Matheus Bianqui</strong>.</p>
+<p>A principal notícia foi a renovação de <strong>Léo Naldi</strong>, que, na base de contratos do portal, tem vínculo até 2029. <strong>Luís Oyama</strong>, também renovado, e <strong>Juninho</strong> seguem no grupo. No meio mais ofensivo estão <strong>Diego Galo</strong> e <strong>Tavinho</strong>. <strong>Matheus Bianqui</strong> tem contrato até dezembro na base do portal, e a situação dele ainda não foi divulgada.</p>
+<p>A grande perda é <strong>Rômulo</strong>, camisa 10 do acesso, que tem contrato com o Palmeiras e não fica, como o executivo Edgard Montemor confirmou no site oficial, na sexta (18). Para o setor, o ge informou que o meia <strong>Eduardo</strong> e o volante <strong>Neto Moura</strong>, ambos do Mirassol, <a href="/noticias/eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados">estão encaminhados</a>. O clube ainda não anunciou nenhum dos dois.</p>
 
 <h2>Ataque</h2>
-<p>Foi onde a reformulação mais pesou. O artilheiro <strong>Robson</strong> não fica: segundo a revista Placar, recusou a renovação, e o clube ainda não anunciou a saída. Para repor, chegaram <strong>Carlos Eduardo</strong> e <strong>Perotti</strong>, e renovou <strong>Ronald Barcellos</strong>. Em entrevista exclusiva ao portal, o executivo Edgard Montemor avisou: "A gente deve trazer dois centroavantes". Segundo a CNN, o Novorizontino também disputa com o Internacional o empréstimo do atacante Gui Negão, do Corinthians, mas nada está fechado.</p>
+<p>Foi onde a reformulação mais pesou. O artilheiro <strong>Robson</strong> não fica: segundo Montemor, no site oficial, não houve acordo financeiro. Para repor, chegaram <strong>Carlos Eduardo</strong> e <strong>Perotti</strong>, e renovou <strong>Ronald Barcellos</strong>. Em entrevista exclusiva ao portal, o executivo Edgard Montemor avisou: "A gente deve trazer dois centroavantes". Segundo o Bolavip, o Tigre também passou a ter prioridade pelo empréstimo do atacante <a href="/noticias/gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe">Gui Negão</a>, do Corinthians, mas nada está fechado.</p>
 
 <div class="m-painel">
   <h3>E Dedo e Leleti?</h3>
@@ -2910,6 +2911,9 @@ const ELENCO_POR_SETOR = `
     <tr><td>Voltou</td><td>Kauan Alemão (Athletico-PR)</td></tr>
     <tr><td>Renovaram</td><td>Léo Naldi, Ronald Barcellos, Madson, Sander</td></tr>
     <tr><td>Saíram (Placar)</td><td>Alvariño, Nicolas Careca, Hélio Borges, Carlinhos, Diego Mathias, Maykon Jesus, Carlão, Vinícius Paiva, Titi Ortiz, Jhilmar Lora</td></tr>
+    <tr><td>Não ficam (clube, 18/12)</td><td>Rômulo (volta ao Palmeiras) e Robson</td></tr>
+    <tr><td>Despediram-se</td><td>Marlon, depois de quatro temporadas, e Renato Palm, que encerrou a carreira</td></tr>
+    <tr><td>Encaminhados (imprensa)</td><td>Chegadas: Eduardo e Neto Moura, do Mirassol. Saída: Patrick, para o São Paulo</td></tr>
   </tbody>
 </table>
 
@@ -2917,7 +2921,7 @@ const ELENCO_POR_SETOR = `
 <p>Na leitura do portal, o elenco tem base para o Paulistão, mas ainda não tem tamanho de Série A. Três pontos merecem atenção:</p>
 <ol>
   <li><strong>Centroavante:</strong> sem Robson, o próprio executivo fala em dois nomes para a posição.</li>
-  <li><strong>Zaga:</strong> se Patrick for vendido, a zaga perde o jogador mais experiente no sistema de Enderson, mesmo com três chegadas.</li>
+  <li><strong>Zaga:</strong> se a venda de Patrick for assinada, o setor vai perder um titular com 116 jogos pelo clube, e a dupla da estreia pode ser quase toda nova.</li>
   <li><strong>Profundidade:</strong> com Paulistão, Copa do Brasil e Série A, o Tigre vai precisar de mais opções do que o elenco que subiu.</li>
 </ol>
 <p>A boa notícia é que boa parte da espinha dorsal do título foi mantida, junto com o técnico Enderson Moreira. Com reforços pontuais, o Tigre chega a janeiro como um time que se conhece, e isso, num campeonato curto como o Paulistão, vale muito.</p>
@@ -2967,7 +2971,7 @@ const FURIA_VISITA_UNIFORMES = `
 const DUPLA_MIRASSOL = `
 <p class="m-credito">Mercado · informação do ge e do jornalista Lucas Rossafa, publicada em 18/12</p>
 
-<p>O FURIA Novorizontino encaminhou a contratação de dois jogadores do Mirassol para a temporada 2027: o meia <strong>Eduardo</strong>, de 37 anos, artilheiro do time do Vale em 2026, e o volante <strong>Neto Moura</strong>, de 30, o jogador que mais vezes vestiu a camisa do Mirassol na história. As informações foram publicadas na quinta-feira (18) pelo jornalista Lucas Rossafa e pelo <strong>ge</strong>, e repercutidas por O Dia, FogãoNET e outros veículos. <strong>O clube ainda não anunciou nenhum dos dois.</strong></p>
+<p>O FURIA Novorizontino encaminhou a contratação de dois jogadores do Mirassol para a temporada 2027: o meia <strong>Eduardo</strong>, de 37 anos, artilheiro do time do Vale em 2026, e o volante <strong>Neto Moura</strong>, de 30, o jogador que mais vezes vestiu a camisa do Mirassol na história. As informações foram publicadas na sexta-feira (18) pelo jornalista Lucas Rossafa e pelo <strong>ge</strong>, e repercutidas por O Dia, FogãoNET e outros veículos. <strong>O clube ainda não anunciou nenhum dos dois.</strong></p>
 
 <p>Se os acertos forem confirmados, o Tigre vai tirar do principal rival regional duas peças que ajudaram o Mirassol a viver a melhor fase da sua história, com o 4º lugar no Brasileirão de 2025 e a estreia na Libertadores em 2026. E vai somar experiência de Série A a um elenco que se prepara para a primeira temporada na elite.</p>
 
@@ -3455,12 +3459,12 @@ const REFORCOS_ONZE_DOZE = `
     <tr><td><b>Neto Moura</b> (Mirassol)</td><td>Volante</td><td>Encaminhado, segundo o ge</td></tr>
     <tr><td><b>Hereda</b> (CRB)</td><td>Lateral-direito</td><td>Acerto próximo, segundo a Placar, em 5 de dezembro</td></tr>
     <tr><td><b>Yago Felipe</b> (Chapecoense)</td><td>Meio-campista</td><td>Encaminhado, segundo o ogol</td></tr>
-    <tr><td><b>Gui Negão</b> (Corinthians)</td><td>Atacante</td><td>Disputa com o Internacional por empréstimo, segundo a CNN Brasil; o Corinthians prefere a proposta do Inter</td></tr>
+    <tr><td><b>Gui Negão</b> (Corinthians)</td><td>Atacante</td><td>Em negociação por empréstimo; o Tigre ganhou prioridade, segundo o Bolavip, mas o Inter e o Göztepe, da Turquia, seguem interessados</td></tr>
     <tr><td><b>David Braga</b> (Remo)</td><td>Atacante</td><td>Conversas entre os clubes, segundo O Liberal</td></tr>
     <tr><td><b>Vinícius</b> (Náutico)</td><td>Atacante</td><td>Interesse confirmado pelo presidente do Náutico ao Lance!, sem acordo</td></tr>
   </tbody>
 </table>
-<p>Se os quatro primeiros nomes da lista forem confirmados, o Tigre chega a nove reforços, dentro da margem que o executivo chamou de "um pouco menos" da faixa de 11 a 12. Os casos de <a href="/noticias/eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados">Eduardo e Neto Moura</a> e de <a href="/noticias/gui-negao-corinthians-furia-novorizontino-internacional-disputa-proposta">Gui Negão</a> estão detalhados em matérias próprias, e o andamento de cada negociação fica no <a href="/mercado">Placar do Mercado</a> do portal.</p>
+<p>Se os quatro primeiros nomes da lista forem confirmados, o Tigre chega a nove reforços, dentro da margem que o executivo chamou de "um pouco menos" da faixa de 11 a 12. Os casos de <a href="/noticias/eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados">Eduardo e Neto Moura</a> e de <a href="/noticias/gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe">Gui Negão</a> estão detalhados em matérias próprias, e o andamento de cada negociação fica no <a href="/mercado">Placar do Mercado</a> do portal.</p>
 
 <h2>As regras novas ajudam o Tigre</h2>
 <p>O regulamento do Brasileirão 2027, divulgado pela CBF em 14 de dezembro, muda o mercado dentro da Série A. Segundo o ge e a Revista Oeste:</p>
@@ -3477,7 +3481,7 @@ const REFORCOS_ONZE_DOZE = `
   <li><strong>Centroavante:</strong> Robson, que fez 25 gols em 49 jogos em 2026, segundo o Mix Vale, não renovou, segundo a Placar, e o próprio executivo fala em dois centroavantes. Perotti é um; Gui Negão seria outro, se o Tigre vencer a disputa com o Inter.</li>
   <li><strong>Meio criativo:</strong> sem Rômulo, que volta ao Palmeiras, o time perdeu o principal articulador do acesso. Eduardo, artilheiro do Mirassol em 2026, é o nome que a imprensa liga a essa função.</li>
   <li><strong>Lateral-direita:</strong> Madson renovou, mas Hereda segue sem anúncio duas semanas depois da notícia do acerto.</li>
-  <li><strong>Zaga:</strong> chegaram Jefferson Maciel e Lucas Ribeiro, e Kauan Alemão voltou, mas o Tigre pode perder Patrick. Segundo o jornalista André Hernan, da ESPN, o São Paulo formalizou proposta pelo zagueiro, e a negociação avança e pode ser concluída nos próximos dias. O clube não se manifestou. Se ele sair, a reposição entra na conta e o número de reforços pode passar dos 12.</li>
+  <li><strong>Zaga:</strong> chegaram Jefferson Maciel e Lucas Ribeiro, e Kauan Alemão voltou, mas o Tigre pode perder Patrick. Segundo a ESPN, a venda do zagueiro ao São Paulo está encaminhada, por cerca de R$ 7,27 milhões em duas parcelas, e faltava a assinatura em 20 de dezembro. <a href="/noticias/patrick-sao-paulo-encaminhado-valores-furia-novorizontino">Veja os detalhes</a>. Se ele sair, a reposição entra na conta e o número de reforços pode passar dos 12.</li>
 </ol>
 
 <h2>Análise: pouca pressa, muito critério</h2>
@@ -3492,7 +3496,380 @@ const REFORCOS_ONZE_DOZE = `
 <p class="m-credito">Fontes: site oficial do FURIA Novorizontino (18/12/2026), entrevista exclusiva de Edgard Montemor ao portal (17/12), ge, Lucas Rossafa, Placar, ogol, CNN Brasil, ESPN (André Hernan, via Boca Notícias), O Liberal, Lance!, Revista Oeste e Trivela.</p>
 `;
 
+const PATRICK_ENCAMINHADO = `
+<p class="m-credito">Mercado · informações da ESPN, do SPFC.net, do Avante Meu Tricolor e da Gazeta Esportiva</p>
+
+<p>O zagueiro <strong>Patrick</strong>, titular na campanha do título da Série B, está a uma assinatura de trocar o FURIA Novorizontino pelo São Paulo. Segundo a ESPN, em reportagem publicada neste domingo (20), o clube da capital vai pagar <strong>1,2 milhão de euros, cerca de R$ 7,27 milhões</strong>, em duas parcelas, e o jogador vai assinar por três temporadas. Ainda de acordo com a emissora, todas as partes já deram o OK e falta a assinatura dos documentos. <strong>Até a publicação desta matéria, o portal não encontrou anúncio oficial de nenhum dos dois clubes.</strong></p>
+
+<div class="m-stats">
+  <div><b>27</b><span>anos</span></div>
+  <div><b>116</b><span>jogos pelo Tigre</span></div>
+  <div><b>46</b><span>jogos em 2026</span></div>
+  <div><b>2</b><span>parcelas</span></div>
+</div>
+
+<h2>O que mudou desde sexta-feira</h2>
+<p>Na sexta (18), o portal contou que <a href="/noticias/patrick-sao-paulo-proposta-zagueiro-furia-novorizontino">o São Paulo tinha feito uma proposta formal</a>, ainda sem valor conhecido. De lá para cá, a conversa andou rápido:</p>
+<ol class="m-linha">
+  <li><time>18.12</time><div><b>A proposta</b>A ESPN noticiou a oferta, com aval do técnico Rafael Guanaes. A Gazeta Esportiva confirmou a negociação e informou que outros clubes também tinham interesse no zagueiro.</div></li>
+  <li><time>19.12</time><div><b>O sinal verde</b>A ESPN publicou que o negócio estava encaminhado e que o Novorizontino tinha aceitado vender e receber em duas vezes.</div></li>
+  <li><time>20.12</time><div><b>Os valores</b>A emissora detalhou o preço e as datas: a primeira parcela em janeiro de 2027 e a segunda em julho.</div></li>
+</ol>
+
+<div class="m-painel">
+  <h3>Situação em 20/12</h3>
+  <p><b>Encaminhado, segundo a ESPN.</b> Falta assinar. Sem anúncio oficial de São Paulo ou FURIA Novorizontino. Enquanto os documentos não forem assinados, Patrick é jogador do Tigre.</p>
+</div>
+
+<h2>Quanto o Tigre vai receber</h2>
+<p>Aqui as fontes não batem, e é importante dizer isso ao torcedor:</p>
+<table class="m-tabela">
+  <thead><tr><th>Veículo</th><th>Valor informado</th><th>Pagamento</th></tr></thead>
+  <tbody>
+    <tr><td>ESPN (20/12)</td><td>1,2 milhão de euros, cerca de R$ 7,27 milhões</td><td>Duas parcelas: janeiro e julho de 2027</td></tr>
+    <tr><td>SPFC.net (19/12)</td><td>Em torno de 1 milhão de dólares, cerca de R$ 6 milhões</td><td>Duas parcelas ao longo de 2027</td></tr>
+    <tr><td>Avante Meu Tricolor (20/12)</td><td>Pouco mais de R$ 6 milhões</td><td>Duas parcelas</td></tr>
+  </tbody>
+</table>
+<p>Nenhum dos três informa se o Novorizontino vai ficar com todo o valor ou se há outros donos de parte dos direitos, nem se o clube vai manter uma porcentagem de uma venda futura. São dois pontos que podem mudar bastante o tamanho real do negócio para o Tigre.</p>
+<p>O parcelamento tem um contexto. Segundo a ESPN, os dois clubes tiveram um atrito por uma pendência de R$ 1 milhão do São Paulo com o Novorizontino, ligada ao volante Djhordney, resolvida em setembro. Mesmo assim, de acordo com a emissora, o Tigre aceitou receber em duas vezes.</p>
+
+<h2>Até quando vai o contrato</h2>
+<p>Outra divergência: a base de contratos do portal e a Tribuna de Jundiaí apontam vínculo até o fim de 2027; a Gazeta Esportiva fala em 2029. O clube não detalhou a informação publicamente. A diferença importa: quanto mais longo o contrato, mais força o vendedor tem para pedir.</p>
+
+<h2>O que o Tigre vai perder em campo</h2>
+<p>Patrick chegou a Novo Horizonte depois de passagens por Portuguesa e ABC e virou titular a partir de 2025. Em 2026, fez 46 jogos, com um gol e duas assistências. No total, são 116 partidas pelo clube, segundo o Lance!.</p>
+<p>Os números ajudam a entender o interesse. Segundo levantamento do Sofascore citado pelo Avante Meu Tricolor, em 2026 o zagueiro:</p>
+<ul>
+  <li>venceu <strong>211 duelos</strong> e teve 66% de aproveitamento pelo alto;</li>
+  <li>foi driblado <strong>apenas quatro vezes</strong> em toda a temporada;</li>
+  <li>não cometeu <strong>nenhum erro</strong> que terminasse em gol do adversário;</li>
+  <li>acertou 81% dos passes.</li>
+</ul>
+<p>É o retrato de um defensor regular, que raramente vira notícia. E é justamente esse tipo de jogador que um time costuma sentir falta quando sai.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/titulo-serie-b-2026-foto.webp" alt="Jogadores do Novorizontino levantam a taça de campeão da Série B no Jorjão" loading="lazy">
+  <figcaption>A festa do título da Série B no Jorjão: Patrick foi titular na campanha · Foto: Juan Rodrigues e Rainier Moura/Novorizontino</figcaption>
+</figure>
+
+<h2>Como vai ficar a zaga</h2>
+<p>O setor já era o mais mexido do elenco. Sem Patrick, as opções vão ser estas:</p>
+<table class="m-tabela">
+  <thead><tr><th>Zagueiro</th><th>Situação</th></tr></thead>
+  <tbody>
+    <tr><td><b>Eduardo Brock</b></td><td>Remanescente do time campeão</td></tr>
+    <tr><td><b>Jefferson Maciel</b></td><td>Reforço oficial, ex-Avaí, contrato até 2028</td></tr>
+    <tr><td><b>Lucas Ribeiro</b></td><td>Reforço oficial, ex-Goiás</td></tr>
+    <tr><td><b>Kauan Alemão</b></td><td>Voltou de empréstimo ao Athletico-PR</td></tr>
+  </tbody>
+</table>
+<p>Carlinhos, que também fez parte do grupo campeão, voltou ao Noroeste no começo do mês. Na prática, a dupla de zaga que vai estrear em Itaquera pode ser quase toda nova. Com a estreia marcada para 10 de janeiro, Enderson Moreira vai ter cerca de três semanas para montá-la.</p>
+<p>No site oficial, na sexta (18), o executivo Edgard Montemor projetou de 11 a 12 reforços para a temporada. Ele não falou de Patrick. Se a venda se confirmar, a reposição na zaga deve entrar nessa conta.</p>
+
+<h2>Os pontos de vista</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Por que vender faz sentido</h3>
+    <p><b>Caixa:</b> o próprio Montemor admitiu ao portal que o orçamento do Tigre é "muito inferior" ao da maioria da Série A. <b>Momento:</b> o zagueiro sai valorizado pelo título. <b>Reposição já começou:</b> dois zagueiros foram contratados e um voltou de empréstimo.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Por que preocupa</h3>
+    <p><b>Entrosamento:</b> sai um titular a três semanas da estreia. <b>Experiência de casa:</b> são 116 jogos no clube. <b>Reforço para um rival:</b> o São Paulo vai estar no Paulistão e na Série A, e o Tigre vai cruzar com ele pelo menos três vezes em 2027.</p>
+  </div>
+</div>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Na opinião do portal, a venda é compreensível, mas o preço não parece alto. Pelo valor da ESPN, o São Paulo vai levar por pouco mais de R$ 7 milhões um titular campeão nacional, de 27 anos, que quase não falhou em 2026. Para um clube que vai disputar a primeira Série A da história, esse dinheiro ajuda, mas só vai valer a pena se virar reposição rapidamente.</p>
+<p>O lado positivo é que a diretoria parece ter se antecipado: trouxe dois zagueiros antes de a venda avançar. O risco é de tempo. Defesa é o setor que mais depende de repetição, e o Tigre vai abrir o ano contra o Corinthians, fora de casa, com outros dois jogos na semana seguinte.</p>
+<p>Também há uma leitura maior. Em um mês, o Novorizontino viu Rômulo voltar ao Palmeiras, Robson sair e agora pode perder Patrick. É o preço de ser campeão: o mercado olha para quem ganha. A resposta vai estar na qualidade de quem chega.</p>
+
+<h2>O reencontro já tem data</h2>
+<p>Se a transferência for assinada, o torcedor não vai esperar muito para rever o zagueiro. O FURIA Novorizontino recebe o São Paulo no Jorjão em <strong>14 de fevereiro</strong>, na última rodada da primeira fase do <a href="/tabela">Paulistão</a>. Na Série A, os times se enfrentam na 10ª rodada, na capital, e na 29ª, em Novo Horizonte, segundo <a href="/noticias/tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos">a tabela da CBF</a>.</p>
+
+<h2>O que vem agora</h2>
+<p>Segundo a ESPN, o São Paulo trabalha para concluir o negócio ainda neste domingo. Depois devem vir os exames médicos, a assinatura e o anúncio. Quando algum dos clubes confirmar, o portal publica uma nova matéria. O andamento de todas as negociações fica no <a href="/mercado">Placar do Mercado</a>.</p>
+
+<p class="m-credito">Fontes: ESPN (18, 19 e 20/12), Gazeta Esportiva, SPFC.net, Avante Meu Tricolor (com dados do Sofascore), Tribuna de Jundiaí, Lance! e site oficial do FURIA Novorizontino.</p>
+`;
+
+const GUI_NEGAO_PRIORIDADE = `
+<p class="m-credito">Mercado · informações de Bolavip, ESPN, Diário do Grande ABC e Gávea News</p>
+
+<p>A disputa por <strong>Gui Negão</strong> mudou de figura. Segundo o Bolavip, a negociação do Corinthians com o Internacional não avançou, e o <strong>FURIA Novorizontino passou a ter prioridade</strong> para levar o atacante de 19 anos por empréstimo. O site também publicou o número que faltava: uma opção de compra de <strong>2 milhões de euros</strong>. Mas o caso não está resolvido. Neste domingo (20), o Diário do Grande ABC ainda trata a conversa com o Inter como aberta, e a ESPN informou que um clube da Turquia também estuda uma oferta.</p>
+
+<p><strong>Até a publicação desta matéria, o portal não encontrou anúncio de nenhum dos clubes.</strong></p>
+
+<div class="m-stats">
+  <div><b>R$ 1 mi</b><span>pelo empréstimo</span></div>
+  <div><b>€ 2 mi</b><span>opção de compra</span></div>
+  <div><b>15%</b><span>taxa de vitrine</span></div>
+  <div><b>1</b><span>ano de contrato</span></div>
+</div>
+<p class="m-credito">Valores da proposta do Novorizontino publicados pelo Bolavip em 19/12; o site não informa a origem dos números.</p>
+
+<h2>O que muda em relação à primeira matéria</h2>
+<p>Na <a href="/noticias/gui-negao-corinthians-furia-novorizontino-internacional-disputa-proposta">matéria anterior</a>, o portal mostrou que, segundo a imprensa, o Corinthians e o próprio jogador preferiam a proposta do Inter. Três informações publicadas neste fim de semana mexem nesse quadro:</p>
+<ol>
+  <li><strong>O Inter perdeu espaço.</strong> Segundo o Bolavip, o Corinthians descartou o acordo com o clube gaúcho porque outras equipes ofereceram condições melhores.</li>
+  <li><strong>O Inter já se mexeu por outro nome.</strong> De acordo com a ESPN, o clube acertou o empréstimo por um ano do centroavante Pedro Raul, também do Corinthians.</li>
+  <li><strong>Apareceu um concorrente de fora.</strong> A ESPN apurou que o Göztepe, da Turquia, está interessado em Gui Negão e estuda um pedido de empréstimo, ainda sem oferta oficial.</li>
+</ol>
+
+<div class="m-painel">
+  <h3>Situação em 20/12</h3>
+  <p><b>Tigre com prioridade, segundo o Bolavip.</b> Inter com conversa travada na questão salarial, segundo o Diário do Grande ABC. Göztepe interessado, sem proposta formal, segundo a ESPN. <b>Nada assinado.</b></p>
+</div>
+
+<h2>A proposta do Tigre, ponto a ponto</h2>
+<table class="m-tabela">
+  <thead><tr><th>Item</th><th>O que foi publicado</th><th>Fonte</th></tr></thead>
+  <tbody>
+    <tr><td>Formato</td><td>Empréstimo de um ano</td><td>Bolavip e Meu Timão</td></tr>
+    <tr><td>Pagamento ao Corinthians</td><td>R$ 1 milhão pela cessão</td><td>Bolavip e Meu Timão</td></tr>
+    <tr><td>Opção de compra</td><td>2 milhões de euros, ao fim do empréstimo</td><td>Bolavip</td></tr>
+    <tr><td>Taxa de vitrine</td><td>15% de uma venda feita a outro clube durante o empréstimo</td><td>Bolavip e Gávea News</td></tr>
+    <tr><td>Salário</td><td>Cerca de R$ 200 mil por mês, ante os R$ 120 mil atuais</td><td>Esporte News Mundo</td></tr>
+  </tbody>
+</table>
+
+<h3>O que é a taxa de vitrine</h3>
+<p>É uma compensação para o clube que dá espaço ao jogador. Se Gui Negão estiver no Tigre e o Corinthians vender o atacante a um terceiro clube, o Novorizontino vai ficar com uma parte do dinheiro: 15%, pelos números publicados. É uma forma de o clube não sair de mãos vazias se o jogador brilhar e for embora antes do fim do empréstimo.</p>
+
+<h3>E a opção de 2 milhões de euros?</h3>
+<p>No câmbio usado pela ESPN em outra negociação deste domingo, o valor dá cerca de R$ 12 milhões. É metade dos 4 milhões de euros que o Inter ofereceu, segundo o Esporte News Mundo, numa obrigação de compra ligada a metas. Para o Tigre, a diferença é de natureza: opção é escolha, obrigação é compromisso. Se o atacante não render, o clube devolve o jogador sem pagar a compra.</p>
+
+<h2>Por que o Inter travou</h2>
+<p>Segundo o Diário do Grande ABC, o nó é salarial. O Inter ofereceu o meia Alan Patrick, de 35 anos, dono de um dos maiores salários do elenco, e acenou com Vitinho. O Corinthians quer dividir custos ou readequar esse salário. Além disso, há pendências de registro de jogadores na Fifa que precisam ser resolvidas.</p>
+<p>O Novorizontino, segundo o mesmo jornal, oferece empréstimo com aumento de salário e a vitrine da Série A. Nenhuma das fontes consultadas cita jogadores do Tigre como parte do negócio.</p>
+
+<h2>O que ainda pode dar errado</h2>
+<ul>
+  <li><strong>O Corinthians prefere vender.</strong> A ESPN apurou que a prioridade do clube é uma venda, e não um empréstimo. Uma oferta de compra vinda do exterior pode mudar tudo.</li>
+  <li><strong>O jogador também escolhe.</strong> Até sexta-feira (18), parte da imprensa apontava que ele via com bons olhos o projeto do Inter. O portal não encontrou declaração pública dele sobre o assunto.</li>
+  <li><strong>O Göztepe.</strong> O interesse existe, segundo a ESPN, mas ainda não virou proposta.</li>
+</ul>
+
+<h2>O momento do atacante</h2>
+<p>Gui Negão teve um 2026 de poucos gols: foram dois em 26 partidas pelo Corinthians, segundo a ESPN. A emissora também informa que ele não vai ter espaço com o técnico Clarence Seedorf em 2027. O contrato com o clube paulista vai até 2030.</p>
+<p>Os números pedem cautela, mas explicam a oportunidade. Um atacante de 19 anos, campeão da Copa do Brasil de 2025, só fica disponível por empréstimo quando precisa jogar mais. No Tigre, ele entraria num setor que perdeu Robson, artilheiro do time, e que já recebeu Carlos Eduardo e Perotti. Em entrevista ao portal, Edgard Montemor disse que o clube <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">deve trazer dois centroavantes</a>.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/pre-temporada-avaliacao-ct-18-12-foto.webp" alt="Jogador do FURIA Novorizontino faz teste de força em aparelho no CT, acompanhado por um profissional da comissão" loading="lazy">
+  <figcaption>O elenco já trabalha no CT Gino de Biasi: quem chegar agora vai ter três semanas até a estreia · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>Uma vantagem no regulamento</h2>
+<p>Há um detalhe que joga a favor do negócio. Pelas <a href="/noticias/regras-serie-a-2027-o-que-muda-furia-novorizontino">novas regras da Série A 2027</a>, cada clube vai ter uma Lista B só para jogadores Sub-23, com 20 vagas e trocas sem limite. Com 19 anos, Gui Negão pode entrar nela e não ocupar uma das 30 vagas da lista principal.</p>
+
+<h2>Os pontos de vista</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>A favor</h3>
+    <p><b>Risco controlado:</b> R$ 1 milhão pelo ano e compra só se o clube quiser. <b>Proteção:</b> a taxa de vitrine garante algum retorno em caso de venda. <b>Perfil:</b> juventude num ataque que tem nomes mais experientes.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Contra</h3>
+    <p><b>Salário:</b> R$ 200 mil por mês pesa para quem tem orçamento menor que o dos rivais. <b>Produção:</b> dois gols na temporada é pouco para resolver o problema de centroavante. <b>Compra cara:</b> cerca de R$ 12 milhões seria um valor alto para o padrão do clube.</p>
+  </div>
+</div>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Na opinião do portal, se os números do Bolavip se confirmarem, o Tigre montou uma boa proposta. Ela não depende de troca, coloca dinheiro no caixa do Corinthians e deixa o risco maior para depois, quando o clube já vai saber se o jogador deu certo.</p>
+<p>Mas o torcedor precisa segurar a expectativa. Prioridade não é acordo, e a informação da prioridade vem de um veículo, enquanto outro ainda vê o Inter na conversa. Também não dá para tratar Gui Negão como o substituto de Robson. Ele seria uma aposta, e das boas, para dividir o ataque com um centroavante pronto.</p>
+
+<h2>O que vem agora</h2>
+<p>A decisão está com o Corinthians, que volta aos treinos em 26 de dezembro, segundo a Tribuna de Jundiaí. Há uma coincidência no caminho: o clube é o primeiro adversário do Tigre em 2027, em 10 de janeiro, em Itaquera. Não há informação pública sobre uma cláusula que impeça o atacante de jogar essa partida em caso de empréstimo.</p>
+<p>Se houver definição, o portal publica uma nova matéria. Acompanhe também o <a href="/mercado">Placar do Mercado</a>.</p>
+
+<p class="m-credito">Fontes: Bolavip (19/12), ESPN (19 e 20/12), Diário do Grande ABC (20/12), Gávea News e Esporte News Mundo (via Terra), Meu Timão e Tribuna de Jundiaí. Foto do jogador na capa: reprodução.</p>
+`;
+
+const REGRAS_SERIE_A_2027 = `
+<p class="m-credito">Brasileirão Série A 2027 · com informações oficiais da CBF, divulgadas em 18 de dezembro de 2026</p>
+
+<p>A primeira Série A do FURIA Novorizontino vai ser disputada com regras novas. No Conselho Técnico realizado na sexta-feira (18), no Rio de Janeiro, a CBF apresentou aos 20 clubes as mudanças do regulamento de 2027. Há novidades no mercado, na montagem do elenco, no uso do VAR e até na estrutura dos estádios, com um prazo que atinge diretamente o Jorjão: <strong>os clubes que subiram precisam ter o impedimento semiautomático instalado até 19 de janeiro</strong>. O portal explica cada ponto e o que ele significa para o Tigre.</p>
+
+<div class="m-stats">
+  <div><b>50</b><span>inscritos por clube</span></div>
+  <div><b>8</b><span>estrangeiros por jogo</span></div>
+  <div><b>19.01</b><span>prazo para a tecnologia no estádio</span></div>
+  <div><b>27.01</b><span>1ª rodada</span></div>
+</div>
+
+<h2>1. Acabou o limite de 12 jogos para trocar de clube</h2>
+<p>Até 2026, um jogador que passasse de 12 partidas por um clube no Brasileirão não podia defender outro na mesma edição. Esse limite caiu. Também deixou de existir o teto de cinco atletas que cada time podia contratar de outros clubes da Série A durante o campeonato.</p>
+<p>Uma trava continua: <strong>cada atleta só pode jogar por mais um clube</strong> no mesmo Brasileirão.</p>
+<div class="m-painel">
+  <h3>O que muda para o Tigre</h3>
+  <p>É uma regra de dois lados. O clube vai poder buscar, no meio do ano, jogadores que estejam sem espaço em outros times da elite, mesmo que já tenham jogado bastante. Mas também pode ver um destaque seu sair para um rival da própria Série A em pleno campeonato.</p>
+</div>
+
+<h2>2. Elenco dividido em duas listas</h2>
+<p>Cada clube vai poder inscrever até 50 jogadores:</p>
+<table class="m-tabela">
+  <thead><tr><th>Lista</th><th>Vagas</th><th>Quem pode</th><th>Trocas</th></tr></thead>
+  <tbody>
+    <tr><td><b>A</b></td><td>30</td><td>Qualquer idade</td><td>Até 8 no campeonato</td></tr>
+    <tr><td><b>B</b></td><td>20</td><td>Sub-23, nascidos a partir de 2004</td><td>Sem limite</td></tr>
+  </tbody>
+</table>
+<p>Mudar um atleta de uma lista para a outra não conta como substituição. A partir de 2030, a divisão vai ser de 25 e 25.</p>
+<p>Um esclarecimento: a primeira comunicação da CBF deu a entender que a Lista A era só para jogadores acima de 23 anos, e parte da imprensa publicou assim. A própria entidade corrigiu: a lista principal não tem restrição de idade.</p>
+<div class="m-painel">
+  <h3>O que muda para o Tigre</h3>
+  <p>Jovens passam a valer mais. Um reforço Sub-23 pode entrar na Lista B e deixar livre uma das 30 vagas principais. É o caso de <a href="/noticias/gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe">Gui Negão</a>, de 19 anos, que o clube negocia com o Corinthians. A regra também abre caminho para o aproveitamento da base.</p>
+</div>
+
+<h2>3. As datas das janelas</h2>
+<ul>
+  <li><strong>Primeira janela:</strong> de 4 de janeiro a 2 de março.</li>
+  <li><strong>Exceção dos estaduais:</strong> de 3 de março a 2 de abril, só dentro do país e para jogadores que comprovem participação nos estaduais.</li>
+  <li><strong>Segunda janela:</strong> de 19 de julho a 10 de setembro.</li>
+  <li><strong>Último dia para inscrever:</strong> a véspera da 30ª rodada, prevista para 7 de outubro.</li>
+  <li><strong>Último dia para substituir na lista:</strong> até o início da 32ª rodada, prevista para 17 de outubro.</li>
+</ul>
+<p>A exceção de março é interessante para quem sobe. O Paulistão termina em 7 de março e costuma revelar jogadores de clubes menores, que o Tigre vai poder buscar logo depois do estadual.</p>
+
+<h2>4. Menos estrangeiros a cada ano</h2>
+<p>Em 2027, cada time vai poder relacionar até <strong>oito estrangeiros por jogo</strong>. O número vai cair ano a ano: sete em 2028, seis em 2029 e cinco em 2030. Segundo a CBF, o objetivo é dar mais espaço a brasileiros Sub-23.</p>
+
+<h2>5. A tecnologia que o Jorjão vai precisar ter</h2>
+<p>Todos os jogos da Série A vão ter impedimento semiautomático, sistema que ajuda a arbitragem a marcar a posição dos jogadores com mais rapidez. Para os estádios de quem subiu, a instalação deve ser feita até <strong>19 de janeiro</strong>, oito dias antes da data prevista para a primeira rodada.</p>
+<p>O Novorizontino estreia justamente em casa, contra o Coritiba, em 27 ou 28 de janeiro. Ou seja, o Jorjão vai precisar estar pronto já na rodada de abertura. O portal não encontrou informação pública do clube sobre o andamento da instalação.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/jorjao-drone-foto.webp" alt="Vista aérea do estádio Jorge Ismael de Biasi, com o gramado e as arquibancadas em preto e amarelo" loading="lazy">
+  <figcaption>O Jorjão vai receber a tecnologia de impedimento semiautomático antes da estreia · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>6. O que muda dentro de campo</h2>
+<ul>
+  <li><strong>VAR em escanteio:</strong> o árbitro de vídeo vai poder corrigir um escanteio marcado por engano, desde que isso não atrase o reinício do jogo.</li>
+  <li><strong>Parada para hidratação:</strong> pausa de três minutos aos 22 minutos de cada tempo, em todos os jogos, até 31 de março. Vai valer nas primeiras rodadas, no auge do calor.</li>
+</ul>
+
+<h2>7. Desempate: a ordem continua a mesma</h2>
+<p>Para quem vai brigar para ficar na elite, cada critério conta:</p>
+<ol>
+  <li>Número de vitórias</li>
+  <li>Saldo de gols</li>
+  <li>Gols marcados</li>
+  <li>Confronto direto (só quando o empate é entre dois clubes)</li>
+  <li>Menos cartões vermelhos</li>
+  <li>Menos cartões amarelos</li>
+  <li>Sorteio</li>
+</ol>
+<p>O primeiro item tem um recado claro: com os mesmos pontos, quem venceu mais fica na frente. Um time que empata muito sai perdendo.</p>
+
+<h2>8. Dívidas podem tirar pontos</h2>
+<p>A CBF também endureceu as regras para clubes em recuperação judicial. A partir de 2027, quem atrasar por mais de 60 dias uma parcela devida a credores do futebol, como clubes, atletas e comissão técnica, vai perder <strong>seis pontos</strong>. Antes da punição, o clube tem dez dias para provar que não há atraso. A partir de 2028, o próprio pedido de recuperação vai custar nove pontos.</p>
+<p>É uma mudança que pode mexer na tabela de rivais ao longo do ano e, por isso, interessa a todos que lutam contra a queda.</p>
+
+<h2>9. Técnicos com licença</h2>
+<p>O treinador precisa ter a Licença PRO da CBF, ou estar matriculado no curso. Para os auxiliares, a exigência é a Licença A. Profissionais estrangeiros vão precisar de licenças homologadas pela CBF Academy.</p>
+
+<h2>10. A pausa no meio do ano</h2>
+<p>O campeonato vai parar para a Copa do Mundo Feminina, que o Brasil vai receber. A última rodada antes da pausa é a 19ª, em 16 e 17 de junho, e a volta vai ser em 28 de julho. No intervalo, os clubes têm recesso de 24 de junho a 11 de julho e uma nova pré-temporada de 12 a 26 de julho.</p>
+<p>Repare na coincidência: a segunda janela abre em 19 de julho, no meio dessa preparação. Quem precisar corrigir o elenco vai ter tempo de treinar com os reforços.</p>
+
+<h2>Os pontos de vista</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Onde o Tigre pode ganhar</h3>
+    <p><b>Mercado interno mais aberto</b> para achar oportunidades no meio do ano. <b>Lista B</b> que valoriza jovens, mais baratos. <b>Pausa longa</b> para ajustar o time antes do returno.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Onde pode perder</h3>
+    <p><b>Assédio dos mais ricos</b>, que agora podem tirar um destaque do elenco durante o campeonato. <b>Só oito trocas</b> na lista principal: errar contratação custa caro. <b>Prazo curto</b> para a tecnologia no estádio.</p>
+  </div>
+</div>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Na opinião do portal, o fim do limite de 12 jogos é a mudança mais importante para um clube do tamanho do Novorizontino. No papel, a regra é igual para todos. Na prática, quem tem mais dinheiro escolhe primeiro. Um atacante que fizer um grande primeiro turno pelo Tigre pode virar alvo de um concorrente direto em julho.</p>
+<p>A defesa contra isso é contratual: vínculos mais longos e multas altas. As renovações recentes, como a de Léo Naldi até 2029, vão nessa direção.</p>
+<p>Já as listas premiam o planejamento. Com apenas oito trocas na Lista A, o elenco de janeiro precisa nascer perto do que vai terminar o ano. É mais um motivo para acompanhar de perto os reforços que ainda vão chegar.</p>
+
+<h2>O que vem agora</h2>
+<p>A CBF prevê para o início de janeiro a "Rodada 0", encontro em que os clubes vão discutir e votar as diretrizes de arbitragem. Para saber quando e contra quem o Tigre joga, veja <a href="/noticias/tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos">os 38 jogos da Série A 2027</a>.</p>
+
+<p class="m-credito">Fontes: CBF (Conselho Técnico da Série A 2027, 18/12/2026, e tabela básica, 19/12/2026) e Diário do Nordeste (15/12).</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-patrick-sao-paulo-encaminhado',
+    titulo: 'Patrick está perto do São Paulo: ESPN fala em R$ 7,27 milhões, duas parcelas e contrato de três anos',
+    slug: 'patrick-sao-paulo-encaminhado-valores-furia-novorizontino',
+    categoria: 'Mercado',
+    resumo_ia: 'Segundo a ESPN, o FURIA Novorizontino aceitou vender o zagueiro Patrick ao São Paulo por 1,2 milhão de euros, em duas parcelas. Falta assinar, e não há anúncio oficial. Veja os valores, o que o Tigre perde e como vai ficar a zaga.',
+    titulo_seo: 'Patrick no São Paulo: valores e o que falta para fechar',
+    descricao_seo: 'Segundo a ESPN, o São Paulo vai pagar R$ 7,27 milhões ao FURIA Novorizontino pelo zagueiro Patrick, em duas parcelas. Veja o que falta e como fica a zaga.',
+    palavras_chave: ['Patrick São Paulo', 'Patrick Novorizontino', 'zagueiro Patrick valores', 'São Paulo reforço 2027', 'venda Patrick Novorizontino', 'mercado Novorizontino', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Patrick já foi vendido ao São Paulo?', resposta: 'Ainda não há anúncio oficial. Segundo a ESPN, em 20 de dezembro, as partes já deram o OK e falta a assinatura dos documentos.' },
+      { pergunta: 'Quanto o São Paulo vai pagar por Patrick?', resposta: 'Segundo a ESPN, 1,2 milhão de euros, cerca de R$ 7,27 milhões, em duas parcelas. O SPFC.net e o Avante Meu Tricolor falam em cerca de R$ 6 milhões.' },
+      { pergunta: 'Quem são os zagueiros do Novorizontino para 2027 sem Patrick?', resposta: 'Eduardo Brock, Jefferson Maciel, Lucas Ribeiro e Kauan Alemão.' },
+    ],
+    enquete: { pergunta: 'Vender Patrick por cerca de R$ 7 milhões: bom negócio?', opcoes: ['Sim, valor justo', 'Não, saiu barato', 'Só se vier reposição', 'Não vendia'] },
+    conteudo: PATRICK_ENCAMINHADO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/patrick-sao-paulo-encaminhado-valores-furia-novorizontino.webp',
+    capa_mobile: '/img/materias/patrick-sao-paulo-encaminhado-valores-furia-novorizontino-mobile.webp',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-20T12:08:00-03:00',
+    fonte_nome: 'ESPN; Gazeta Esportiva; SPFC.net; Avante Meu Tricolor',
+    fonte_url: 'https://www.espn.com.br/futebol/mercado-da-bola/artigo/_/id/17661086/sao-paulo-ajusta-detalhes-finais-patrick-novorizontino-valores',
+  },
+  {
+    id: 'estatica-gui-negao-prioridade',
+    titulo: 'Gui Negão: Tigre ganha prioridade, segundo o Bolavip, com opção de compra de 2 milhões de euros; Inter e clube turco seguem no páreo',
+    slug: 'gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe',
+    categoria: 'Mercado',
+    resumo_ia: 'Segundo o Bolavip, a conversa do Corinthians com o Inter não avançou e o FURIA Novorizontino passou à frente por Gui Negão. A ESPN cita o interesse do Göztepe, da Turquia. Nada está assinado. Veja a proposta ponto a ponto.',
+    titulo_seo: 'Gui Negão: Novorizontino ganha prioridade na disputa',
+    descricao_seo: 'Segundo o Bolavip, o FURIA Novorizontino tem prioridade por Gui Negão, do Corinthians. Veja a opção de compra, a taxa de vitrine e o que falta.',
+    palavras_chave: ['Gui Negão Novorizontino', 'Gui Negão Corinthians', 'Gui Negão Göztepe', 'Gui Negão Inter', 'opção de compra Gui Negão', 'mercado Novorizontino', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Gui Negão vai jogar no Novorizontino?', resposta: 'Ainda não há acordo anunciado. Segundo o Bolavip, o Tigre passou a ter prioridade na negociação com o Corinthians.' },
+      { pergunta: 'Qual a opção de compra de Gui Negão?', resposta: '2 milhões de euros ao fim do empréstimo de um ano, segundo o Bolavip.' },
+      { pergunta: 'O que é a taxa de vitrine?', resposta: 'É a parte que o clube que recebe o jogador emprestado ganha se ele for vendido a outro time no período. Neste caso, 15%, segundo o Bolavip e o Gávea News.' },
+    ],
+    enquete: { pergunta: 'Opção de compra de € 2 milhões por Gui Negão: vale?', opcoes: ['Vale, é aposta certa', 'Só se ele render em 2027', 'Cara demais para o Tigre'] },
+    conteudo: GUI_NEGAO_PRIORIDADE.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe.webp',
+    capa_mobile: '/img/materias/gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe-mobile.webp',
+    credito_capa: 'Foto: reprodução · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-20T12:07:00-03:00',
+    fonte_nome: 'Bolavip; ESPN; Diário do Grande ABC; Gávea News; Esporte News Mundo',
+    fonte_url: 'https://br.bolavip.com/corinthians/novorizontino-gui-negao-corinthians-prioridade',
+  },
+  {
+    id: 'estatica-regras-serie-a-2027',
+    titulo: 'As novas regras da Série A 2027 e o que muda para o FURIA Novorizontino: mercado, listas, estrangeiros e a tecnologia no Jorjão',
+    slug: 'regras-serie-a-2027-o-que-muda-furia-novorizontino',
+    categoria: 'Brasileirão',
+    resumo_ia: 'Fim do limite de 12 jogos, elenco em duas listas, oito estrangeiros por partida e impedimento semiautomático em todos os estádios. O portal explica as regras da CBF para 2027 e o que cada uma significa para o Tigre.',
+    titulo_seo: 'Regras da Série A 2027: o que muda para o Novorizontino',
+    descricao_seo: 'Transferências sem limite de 12 jogos, listas A e B, estrangeiros, VAR e impedimento semiautomático no Jorjão: as regras da Série A 2027 explicadas.',
+    palavras_chave: ['regras Série A 2027', 'regulamento Brasileirão 2027', 'limite de 12 jogos Brasileirão', 'Lista A e Lista B CBF', 'impedimento semiautomático', 'janela de transferências 2027', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Acabou o limite de 12 jogos para trocar de clube no Brasileirão?', resposta: 'Sim. A partir de 2027, segundo a CBF, não há mais limite de partidas. Cada atleta, porém, só pode atuar por mais um clube na mesma edição.' },
+      { pergunta: 'Quantos jogadores cada clube pode inscrever na Série A 2027?', resposta: 'Até 50: 30 na Lista A, sem restrição de idade, e 20 na Lista B, para jogadores Sub-23 nascidos a partir de 2004.' },
+      { pergunta: 'Quando abre a janela de transferências em 2027?', resposta: 'A primeira vai de 4 de janeiro a 2 de março e a segunda, de 19 de julho a 10 de setembro, segundo a CBF.' },
+      { pergunta: 'O Jorjão vai ter impedimento semiautomático?', resposta: 'A CBF informou que todos os jogos da Série A vão ter a tecnologia e que os estádios dos clubes que subiram devem recebê-la até 19 de janeiro.' },
+    ],
+    enquete: { pergunta: 'Qual mudança mais afeta o Tigre em 2027?', opcoes: ['Fim do limite de 12 jogos', 'Listas A e B', 'Menos estrangeiros', 'Impedimento semiautomático'] },
+    conteudo: REGRAS_SERIE_A_2027.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/regras-serie-a-2027-o-que-muda-furia-novorizontino.webp',
+    capa_mobile: '/img/materias/regras-serie-a-2027-o-que-muda-furia-novorizontino-mobile.webp',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-20T12:06:00-03:00',
+    fonte_nome: 'CBF; Diário do Nordeste',
+    fonte_url: 'https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/conselho-tecnico-cbf-apresenta-novidades-do-brasileirao-de-2027',
+  },
   {
     id: 'estatica-tabela-serie-a-2027-coritiba',
     titulo: 'Tabela do FURIA Novorizontino na Série A 2027: estreia no Jorjão contra o Coritiba e os 38 jogos rodada a rodada',
@@ -3813,7 +4190,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     titulo: 'O elenco do Tigre setor por setor a três semanas da estreia: quem chegou, quem renovou, quem saiu e onde faltam peças',
     slug: 'elenco-furia-novorizontino-2027-setor-por-setor',
     categoria: 'Análise',
-    resumo_ia: 'Cinco reforços, quatro renovações, uma volta de empréstimo e dez saídas: o portal passa o elenco do FURIA Novorizontino a limpo, do gol ao ataque, e aponta centroavante, zaga e profundidade como os pontos que ainda pedem reforço.',
+    resumo_ia: 'Cinco reforços, quatro renovações, uma volta de empréstimo e catorze saídas: o portal passa o elenco do FURIA Novorizontino a limpo, do gol ao ataque, e aponta centroavante, zaga e profundidade como os pontos que ainda pedem reforço.',
     titulo_seo: 'Elenco do Novorizontino 2027 setor por setor',
     descricao_seo: 'Quem chegou, quem renovou e quem saiu do FURIA Novorizontino, setor por setor, e onde ainda faltam peças a três semanas da estreia no Paulistão.',
     palavras_chave: ['elenco Novorizontino 2027', 'reforços Novorizontino', 'saídas Novorizontino', 'FURIA Novorizontino elenco', 'centroavante Novorizontino', 'Patrick Novorizontino'],
@@ -3828,7 +4205,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     capa_mobile: '/img/materias/elenco-furia-novorizontino-2027-setor-por-setor-mobile.webp',
     credito_capa: 'Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-20T18:00:00-03:00',
-    fonte_nome: 'FURIA Novorizontino; Placar; Lance!; CNN; entrevista exclusiva ao Portal O Novorizontino',
+    fonte_nome: 'FURIA Novorizontino; Placar; ESPN; ge; Bolavip; entrevista exclusiva ao Portal O Novorizontino',
     fonte_url: 'https://www.onovorizontino.com.br/elenco',
   },
   {

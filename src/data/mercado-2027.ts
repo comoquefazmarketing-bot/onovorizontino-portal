@@ -27,7 +27,7 @@ export interface Movimento {
   atletaId?: string;
 }
 
-export const MERCADO_ATUALIZADO_EM = '2026-12-19';
+export const MERCADO_ATUALIZADO_EM = '2026-12-20';
 
 /** Projeção da diretoria, mostrada enquanto não há chegadas anunciadas. */
 export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez reforços, alguns já com pré-contrato, segundo o assessor executivo Marcio Flores ao portal.', materia: 'exclusivo-marcio-flores-novorizontino-dez-reforcos-2027' };
@@ -48,6 +48,10 @@ export const MERCADO_2027: Movimento[] = [
   { nome: 'Madson', posicao: 'Lateral-direito', tipo: 'renovacao', status: 'oficial', detalhe: 'Renovou para 2027', fonte: 'FURIA Novorizontino (Agenda do Poder, 15/12)', data: '2026-11-30' },
 
   // ── Em negociação / em aberto
+  { nome: 'Gui Negão', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Corinthians', detalhe: 'Empréstimo; o Tigre tem prioridade, segundo o Bolavip. Inter e Göztepe também interessados; nada assinado', fonte: 'Bolavip e ESPN (19/12); Diário do Grande ABC (20/12)', materia: 'gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe', data: '2026-12-20' },
+  { nome: 'Eduardo', posicao: 'Meia', tipo: 'negociacao', status: 'encaminhado', clube: 'Mirassol', detalhe: '37 anos; encaminhado, segundo o ge; sem anúncio do clube', fonte: 'ge e Lucas Rossafa (18/12)', materia: 'eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados', data: '2026-12-18' },
+  { nome: 'Neto Moura', posicao: 'Volante', tipo: 'negociacao', status: 'encaminhado', clube: 'Mirassol', detalhe: '30 anos; encaminhado, segundo o ge; sem anúncio do clube', fonte: 'ge e Lucas Rossafa (18/12)', materia: 'eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados', data: '2026-12-18' },
+  { nome: 'Patrick', posicao: 'Zagueiro', tipo: 'negociacao', status: 'encaminhado', detalhe: 'Saída encaminhada ao São Paulo, segundo a ESPN; falta assinar', fonte: 'ESPN (20/12)', materia: 'patrick-sao-paulo-encaminhado-valores-furia-novorizontino', data: '2026-12-20' },
   { nome: 'Hereda', posicao: 'Lateral-direito', tipo: 'negociacao', status: 'negociacao', clube: 'CRB', detalhe: 'Contratação encaminhada, segundo a imprensa; sem anúncio do clube', fonte: 'ge, Placar e Lucas Rossafa', materia: 'hereda-acerta-com-furia-novorizontino-2027', data: '2026-12-15' },
   { nome: 'Yago Felipe', posicao: 'Meio-campista', tipo: 'negociacao', status: 'negociacao', clube: 'Chapecoense', detalhe: 'Encaminhado, segundo o ogol; livre no mercado e sem anúncio do clube', fonte: 'ogol', materia: 'yago-felipe-furia-novorizontino-2027', data: '2026-12-08' },
   { nome: 'David Braga', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Remo', detalhe: 'Conversas entre os clubes em andamento; contrato com o Remo até 2027', fonte: 'O Liberal', data: '2026-12-11' },
@@ -55,7 +59,7 @@ export const MERCADO_2027: Movimento[] = [
 
   // ── Saídas (mais recentes primeiro)
   { nome: 'Rômulo', posicao: 'Meia-atacante', tipo: 'saida', status: 'diretoria', clube: 'Palmeiras', detalhe: 'Fim do empréstimo; volta ao Palmeiras, dono do contrato', fonte: 'Edgard Montemor, executivo, no site do clube (18/12)', materia: 'romulo-futuro-novorizontino-palmeiras-fluminense', data: '2026-12-18' },
-  { nome: 'Robson', posicao: 'Atacante', tipo: 'saida', status: 'encaminhado', detalhe: 'Recusou a renovação e fica livre com o fim do contrato, em dezembro; não se reapresentou. Sem comunicado do clube', fonte: 'Placar (informação de Lucas Rossafa), 15/12', materia: 'reapresentacao-furia-novorizontino-quarta-16-carlos-eduardo-jefferson-maciel-leo-naldi', data: '2026-12-15' },
+  { nome: 'Robson', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', detalhe: 'Não houve acordo financeiro para renovar', fonte: 'Edgard Montemor, executivo, no site do clube (18/12)', materia: 'reapresentacao-furia-novorizontino-quarta-16-carlos-eduardo-jefferson-maciel-leo-naldi', data: '2026-12-18' },
   { nome: 'Nicolas Careca', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', clube: 'Ceará', detalhe: 'Anunciado pelo Ceará em 04/12, contrato até dez/2027', fonte: 'Placar e Ceará (Diário do Nordeste)', materia: 'mercado-carlao-nicolas-careca-ceara', data: '2026-12-05' },
   { nome: 'Hélio Borges', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', clube: 'Santa Cruz', fonte: 'Placar', materia: 'novorizontino-confirma-saida-de-10-jogadores', data: '2026-12-05' },
   { nome: 'Carlão', posicao: 'Atacante', tipo: 'saida', status: 'diretoria', detalhe: 'Saída confirmada pela diretoria (Placar). Destino Ceará só segundo a imprensa cearense (O Povo, 01/12); sem anúncio', fonte: 'Placar e O Povo', materia: 'mercado-carlao-nicolas-careca-ceara', data: '2026-12-05' },
