@@ -3156,30 +3156,30 @@ const RETROSPECTO_19_RIVAIS = `
 <p>A tabela abaixo segue a ordem do primeiro turno. O aproveitamento é a porcentagem dos pontos disputados que o Tigre conquistou, com três pontos por vitória e um por empate.</p>
 
 <table class="m-tabela">
-  <thead><tr><th>Rival (rodadas)</th><th>Jogos</th><th>V-E-D</th><th>Aprov.</th></tr></thead>
+  <thead><tr><th>Rival (rodadas)</th><th>Jogos</th><th>Resultado do Tigre</th><th>Aprov.</th></tr></thead>
   <tbody>
-    <tr><td>Coritiba (1ª e 20ª)</td><td>4</td><td>0-3-1</td><td>25%</td></tr>
-    <tr class="m-destaque"><td>Bahia (2ª e 21ª)</td><td>2</td><td>1-1-0</td><td>67%</td></tr>
-    <tr class="m-destaque"><td>Santos (3ª e 22ª)</td><td>13</td><td>7-4-2</td><td>64%</td></tr>
-    <tr><td>Vasco (4ª e 23ª)</td><td>2</td><td>1-0-1</td><td>50%</td></tr>
-    <tr><td>Red Bull Bragantino (5ª e 24ª)</td><td>7</td><td>1-2-4</td><td>24%</td></tr>
-    <tr><td>Corinthians (6ª e 25ª)</td><td>12</td><td>3-1-8</td><td>28%</td></tr>
-    <tr><td>Vitória (7ª e 26ª)</td><td>2</td><td>0-0-2</td><td>0%</td></tr>
-    <tr><td>Athletico-PR (8ª e 27ª)</td><td>2</td><td>1-0-1</td><td>50%</td></tr>
-    <tr class="m-destaque"><td>Mirassol (9ª e 28ª)*</td><td>18</td><td>7-9-2</td><td>56%</td></tr>
-    <tr><td>São Paulo (10ª e 29ª)</td><td>8</td><td>1-4-3</td><td>29%</td></tr>
-    <tr><td>Palmeiras (11ª e 30ª)</td><td>13</td><td>2-2-9</td><td>21%</td></tr>
-    <tr><td>Fortaleza (12ª e 31ª)</td><td>2</td><td>1-0-1</td><td>50%</td></tr>
-    <tr><td>Fluminense (13ª e 32ª)</td><td colspan="3">Nunca se enfrentaram</td></tr>
-    <tr class="m-destaque"><td>Vila Nova (14ª e 33ª)</td><td>10</td><td>4-4-2</td><td>53%</td></tr>
-    <tr><td>Flamengo (15ª e 34ª)</td><td colspan="3">Nunca se enfrentaram</td></tr>
-    <tr><td>Grêmio (16ª e 35ª)</td><td>2</td><td>1-0-1</td><td>50%</td></tr>
-    <tr><td>Atlético-MG (17ª e 36ª)</td><td colspan="3">Nunca se enfrentaram</td></tr>
-    <tr><td>Cruzeiro (18ª e 37ª)</td><td>2</td><td>0-0-2</td><td>0%</td></tr>
-    <tr><td>Juventude (19ª e 38ª)</td><td>5</td><td>2-1-2</td><td>47%</td></tr>
+    <tr><td>Coritiba (1ª e 20ª)</td><td>4</td><td>0 vitórias, 3 empates e 1 derrota</td><td>25%</td></tr>
+    <tr class="m-destaque"><td>Bahia (2ª e 21ª)</td><td>2</td><td>1 vitória, 1 empate e 0 derrotas</td><td>67%</td></tr>
+    <tr class="m-destaque"><td>Santos (3ª e 22ª)</td><td>13</td><td>7 vitórias, 4 empates e 2 derrotas</td><td>64%</td></tr>
+    <tr><td>Vasco (4ª e 23ª)</td><td>2</td><td>1 vitória, 0 empates e 1 derrota</td><td>50%</td></tr>
+    <tr><td>Red Bull Bragantino (5ª e 24ª)</td><td>7</td><td>1 vitória, 2 empates e 4 derrotas</td><td>24%</td></tr>
+    <tr><td>Corinthians (6ª e 25ª)</td><td>12</td><td>3 vitórias, 1 empate e 8 derrotas</td><td>28%</td></tr>
+    <tr><td>Vitória (7ª e 26ª)</td><td>2</td><td>0 vitórias, 0 empates e 2 derrotas</td><td>0%</td></tr>
+    <tr><td>Athletico-PR (8ª e 27ª)</td><td>2</td><td>1 vitória, 0 empates e 1 derrota</td><td>50%</td></tr>
+    <tr class="m-destaque"><td>Mirassol (9ª e 28ª)*</td><td>18</td><td>7 vitórias, 9 empates e 2 derrotas</td><td>56%</td></tr>
+    <tr><td>São Paulo (10ª e 29ª)</td><td>8</td><td>1 vitória, 4 empates e 3 derrotas</td><td>29%</td></tr>
+    <tr><td>Palmeiras (11ª e 30ª)</td><td>13</td><td>2 vitórias, 2 empates e 9 derrotas</td><td>21%</td></tr>
+    <tr><td>Fortaleza (12ª e 31ª)</td><td>2</td><td>1 vitória, 0 empates e 1 derrota</td><td>50%</td></tr>
+    <tr><td>Fluminense (13ª e 32ª)</td><td>0</td><td colspan="2">Nunca se enfrentaram</td></tr>
+    <tr class="m-destaque"><td>Vila Nova (14ª e 33ª)</td><td>10</td><td>4 vitórias, 4 empates e 2 derrotas</td><td>53%</td></tr>
+    <tr><td>Flamengo (15ª e 34ª)</td><td>0</td><td colspan="2">Nunca se enfrentaram</td></tr>
+    <tr><td>Grêmio (16ª e 35ª)</td><td>2</td><td>1 vitória, 0 empates e 1 derrota</td><td>50%</td></tr>
+    <tr><td>Atlético-MG (17ª e 36ª)</td><td>0</td><td colspan="2">Nunca se enfrentaram</td></tr>
+    <tr><td>Cruzeiro (18ª e 37ª)</td><td>2</td><td>0 vitórias, 0 empates e 2 derrotas</td><td>0%</td></tr>
+    <tr><td>Juventude (19ª e 38ª)</td><td>5</td><td>2 vitórias, 1 empate e 2 derrotas</td><td>47%</td></tr>
   </tbody>
 </table>
-<p>V-E-D: vitórias, empates e derrotas do Novorizontino. Em destaque, os confrontos em que o Tigre tem mais da metade dos pontos. *Mirassol: números do ogol; o Transfermarkt registra 15 jogos (6-8-1). Fontes: Transfermarkt e ogol, com placares conferidos no ge, na ESPN e em outros veículos citados no texto.</p>
+<p>Em destaque, os confrontos em que o Tigre tem mais da metade dos pontos. *Mirassol: números do ogol; o Transfermarkt registra 15 jogos, com 6 vitórias, 8 empates e 1 derrota. Fontes: Transfermarkt e ogol, com placares conferidos no ge, na ESPN e em outros veículos citados no texto.</p>
 
 <p>Somados, são 104 jogos contra os 16 adversários já enfrentados, com 32 vitórias, 31 empates e 41 derrotas. É um saldo negativo, mas que esconde duas realidades bem diferentes: contra os clubes que dividiram a Série B com o Tigre, o equilíbrio é grande; contra os grandes de São Paulo, com exceção do Santos, a conta pesa contra.</p>
 
@@ -3232,10 +3232,10 @@ const RETROSPECTO_19_RIVAIS = `
 <h3>Bahia, Vasco, Grêmio e Cruzeiro: as lembranças de 2022</h3>
 <p>Os quatro estiveram na Série B de 2022, o primeiro ano do Tigre na divisão, e cada um tem só dois jogos contra o Novorizontino.</p>
 <ul>
-  <li><strong>Bahia (1-1-0):</strong> o Tigre venceu por 1 a 0 na Fonte Nova, com gol do argentino Diego Torres aos 43 minutos do segundo tempo, segundo o ge, e empatou por 1 a 1 em casa. É o único dos 16 adversários já enfrentados contra quem o Novorizontino nunca perdeu. Na Série A, o Tigre visita o Bahia já na 2ª rodada.</li>
-  <li><strong>Vasco (1-0-1):</strong> vitória por 2 a 0 no Jorjão e derrota por 3 a 0 no Rio, segundo o Transfermarkt. O jogo fora vai ser na 4ª rodada, em fevereiro.</li>
-  <li><strong>Grêmio (1-0-1):</strong> derrota por 2 a 0 em Porto Alegre e vitória por 2 a 0 no Jorjão, em setembro de 2022, que impôs a primeira derrota a Renato Gaúcho naquela passagem pelo Grêmio, como registrou o UOL. Na Série A, os jogos são na 16ª rodada, fora, e na 35ª, em casa.</li>
-  <li><strong>Cruzeiro (0-0-2):</strong> derrotas por 2 a 1 no Mineirão e por 4 a 1, de virada, no Jorjão, segundo o ge. É um dos dois rivais que o Tigre nunca venceu nem empatou.</li>
+  <li><strong>Bahia (1 vitória, 1 empate e 0 derrotas):</strong> o Tigre venceu por 1 a 0 na Fonte Nova, com gol do argentino Diego Torres aos 43 minutos do segundo tempo, segundo o ge, e empatou por 1 a 1 em casa. É o único dos 16 adversários já enfrentados contra quem o Novorizontino nunca perdeu. Na Série A, o Tigre visita o Bahia já na 2ª rodada.</li>
+  <li><strong>Vasco (1 vitória, 0 empates e 1 derrota):</strong> vitória por 2 a 0 no Jorjão e derrota por 3 a 0 no Rio, segundo o Transfermarkt. O jogo fora vai ser na 4ª rodada, em fevereiro.</li>
+  <li><strong>Grêmio (1 vitória, 0 empates e 1 derrota):</strong> derrota por 2 a 0 em Porto Alegre e vitória por 2 a 0 no Jorjão, em setembro de 2022, que impôs a primeira derrota a Renato Gaúcho naquela passagem pelo Grêmio, como registrou o UOL. Na Série A, os jogos são na 16ª rodada, fora, e na 35ª, em casa.</li>
+  <li><strong>Cruzeiro (0 vitórias, 0 empates e 2 derrotas):</strong> derrotas por 2 a 1 no Mineirão e por 4 a 1, de virada, no Jorjão, segundo o ge. É um dos dois rivais que o Tigre nunca venceu nem empatou.</li>
 </ul>
 
 <h3>Vitória e Athletico-PR</h3>
