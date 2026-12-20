@@ -66,8 +66,8 @@ const F = '/tigre-fc/atletas';
 // Fotos (20/12/2026): todas 600×600 com fundo branco. Dedo, Leleti e Carlos Eduardo tinham fundo transparente e
 // ganharam fundo branco. Miguel Contiero e Kauan Alemão: card oficial do elenco no site do clube (MIGUEL.jpg e ALEMAO.jpg,
 // jun/2026), metade esquerda. Marcelo Hermes: foto da reapresentação de 16/12 (legenda do clube; Juan Rodrigues /
-// FURIA Novorizontino), com o fundo removido. Perotti e Lucas Ribeiro (zagueiro) seguem sem foto: o clube ainda não publicou
-// foto identificada deles.
+// FURIA Novorizontino), com o fundo removido. Perotti e Lucas Ribeiro (zagueiro): artes "Bem-vindo à FURIA Novorizontino"
+// do clube (com o nome de cada um), recortadas e com o fundo removido.
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
   ({ id, nome, posicao, numero, status, contratoAte, ...extra, foto: extra.foto === undefined ? `${F}/${id}.webp` : (extra.foto || undefined) });
 
@@ -85,7 +85,7 @@ export const ELENCO_2027: Atleta2027[] = [
   a('marcelo-hermes', 'Marcelo Hermes', 'LAT', undefined, 'reforco', '', { detalhe: 'Lateral-esquerdo · ex-Criciúma' }),
   // Zagueiros
   a('jefferson-maciel', 'Jefferson Maciel', 'ZAG', undefined, 'reforco', '2028-12', { detalhe: 'Zagueiro · ex-Avaí' }),
-  a('lucas-ribeiro-zagueiro', 'Lucas Ribeiro', 'ZAG', undefined, 'reforco', '', { detalhe: 'Zagueiro · ex-Goiás', foto: '' }),
+  a('lucas-ribeiro-zagueiro', 'Lucas Ribeiro', 'ZAG', undefined, 'reforco', '', { detalhe: 'Zagueiro · ex-Goiás' }),
   a('patrick', 'Patrick', 'ZAG', 4, 'contrato', '2027-12'),
   a('eduardo-brock', 'Eduardo Brock', 'ZAG', 14, 'contrato', '2027-12'),
   a('gabriel-bahia', 'Gabriel Bahia', 'ZAG', 26, 'definir', '2026-12'),
@@ -103,7 +103,7 @@ export const ELENCO_2027: Atleta2027[] = [
   a('hector-bianchi', 'Hector', 'MEI', 35, 'definir', '2026-12'),
   // Atacantes
   a('carlos-eduardo', 'Carlos Eduardo', 'ATA', undefined, 'reforco', '', { detalhe: 'Atacante · ex-Mirassol' }),
-  a('perotti', 'Perotti', 'ATA', undefined, 'reforco', '2028-12', { detalhe: 'Centroavante · ex-Sport', foto: '' }),
+  a('perotti', 'Perotti', 'ATA', undefined, 'reforco', '2028-12', { detalhe: 'Centroavante · ex-Sport' }),
   a('leleti', 'Leleti', 'ATA', undefined, 'integrado', '', { detalhe: 'Atacante · FURIA na Kings League' }),
   a('reidiney', 'Reidiney', 'ATA', undefined, 'definir', '2026-12'),
   a('ronald-barcellos', 'Ronald Barcellos', 'ATA', 7, 'renovado', ''),
