@@ -4301,8 +4301,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/retrospecto-furia-novorizontino-19-adversarios-serie-a-2027-confrontos.webp',
     capa_mobile: '/img/materias/retrospecto-furia-novorizontino-19-adversarios-serie-a-2027-confrontos-mobile.webp',
     credito_capa: 'Fotos: Divulgação/FURIA Novorizontino · Dados: Transfermarkt e ogol · Arte: Portal O Novorizontino',
-    /* agendar: '2026-12-21T14:00:00-03:00' */
-    criado_em: '2026-12-20T14:10:00-03:00',
+    criado_em: '2026-12-21T14:00:00-03:00',
     fonte_nome: 'Transfermarkt; ogol; ge; ESPN; Gazeta Esportiva',
     fonte_url: 'https://www.transfermarkt.com/gremio-novorizontino-sp-/bilanz/verein/37474',
   },
