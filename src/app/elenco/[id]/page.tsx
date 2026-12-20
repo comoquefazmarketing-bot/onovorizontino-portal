@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import { compartilhamento } from '@/lib/seo/og';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 import { ELENCO_2027, POSICAO_LABEL, STATUS_LABEL } from '@/data/tigre-fc-2027';
 import { CLUBE } from '@/data/clube';
 import { atleta, materiasDoAtleta, mercadoDoAtleta, numerosDoAtleta } from '@/lib/elenco-publico';
@@ -36,7 +36,8 @@ function Num({ v, r }: { v: string | number; r: string }) {
 
 export default async function Page({ params }: Props) {
   const a = atleta((await params).id);
-  if (!a) notFound();
+  // Jogador que saiu do elenco (ou endereço errado) vai para a lista do elenco, em vez de dar página não encontrada no Google.
+  if (!a) permanentRedirect('/elenco');
   const [n, materias] = [await numerosDoAtleta(a.id), materiasDoAtleta(a.nome)];
   const merc = mercadoDoAtleta(a.nome, a.id);
   const pos = a.detalhe ?? POSICAO_LABEL[a.posicao];
