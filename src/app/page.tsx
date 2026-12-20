@@ -1,5 +1,6 @@
 // Server Component — home do portal
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { OG_PADRAO } from '@/lib/seo/og';
 import HomeHero      from '@/components/home/HomeHero';
 import UltimasMaterias from '@/components/home/UltimasMaterias';
@@ -104,13 +105,20 @@ export default function Home() {
       <main className="min-h-screen bg-bg">
         {/* Título da página para o Google e leitores de tela; o visual segue o mesmo. */}
         <h1 className="sr-only">O Novorizontino: notícias do FURIA Novorizontino, mercado e Tigre FC</h1>
-        <ContagemJogo />
+        {/* Quem chega pelo Google precisa saber logo que não é o site oficial do clube */}
+        <p className="border-b border-white/5 bg-black px-4 py-1.5 text-center text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+          <span className="sm:hidden">Mídia independente da torcida · não é o site oficial ·</span>
+          <span className="hidden sm:inline">Mídia independente feita por torcedores · sem vínculo oficial com o clube ou com a FURIA ·</span>{' '}
+          <Link href="/sobre" className="text-zinc-300 underline decoration-yellow-500/60 underline-offset-2 hover:text-yellow-400">quem somos</Link>
+        </p>
+        <ContagemJogo explicar />
         <HomeHero />
         <UltimasMaterias />
         <PlacarMercado />
+        {/* Primeiro explica o Tigre FC, depois mostra o ranking */}
+        <TigreFCShowcase />
         <PlacarTorcida variante="home" />
         <NovaEraFuria />
-        <TigreFCShowcase />
         <Manifesto />
         <CTSection />
       </main>

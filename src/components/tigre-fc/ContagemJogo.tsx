@@ -12,7 +12,8 @@ type Partida = {
 };
 const COMP: Record<string, string> = { 'paulistao-2027': 'Paulistão', 'serie-a-2027': 'Série A', 'copa-do-brasil-2027': 'Copa do Brasil' };
 
-export default function ContagemJogo({ variante = 'faixa' }: { variante?: 'faixa' | 'cartao' }) {
+/** `explicar`: mostra uma linha dizendo o que é o Tigre FC (para quem chega pela home e nunca jogou). */
+export default function ContagemJogo({ variante = 'faixa', explicar = false }: { variante?: 'faixa' | 'cartao'; explicar?: boolean }) {
   const [p, setP] = useState<Partida | null>(null);
   const [participantes, setParticipantes] = useState(0);
   const [jaEscalei, setJaEscalei] = useState(false);
@@ -46,7 +47,9 @@ export default function ContagemJogo({ variante = 'faixa' }: { variante?: 'faixa
   );
 
   return (
-    <Link href="/tigre-fc/escalar" className={`group relative block overflow-hidden border-white/10 bg-gradient-to-r from-black via-zinc-950 to-black ${variante === 'cartao' ? 'rounded-3xl border' : 'border-b'}`}>
+    <div className={`group relative block overflow-hidden border-white/10 bg-gradient-to-r from-black via-zinc-950 to-black ${variante === 'cartao' ? 'rounded-3xl border' : 'border-b'}`}>
+      {/* O card inteiro leva à escalação; o "Como funciona" fica por cima, sem link dentro de link */}
+      <Link href="/tigre-fc/escalar" aria-label={`Tigre FC: escalar para ${mandante} × ${visitante}`} className="absolute inset-0 z-10" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(245,196,0,.22),transparent_60%)]" />
       <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-3 px-4 py-4 md:justify-between md:px-6">
         <div className="flex items-center gap-3">
@@ -71,7 +74,14 @@ export default function ContagemJogo({ variante = 'faixa' }: { variante?: 'faixa
         <span className={`shrink-0 px-4 py-3 text-[11px] font-black uppercase tracking-widest transition-colors ${jaEscalei ? 'border border-yellow-500/60 text-yellow-400' : 'bg-yellow-500 text-black group-hover:bg-white'}`}>
           {depois ? (p.status === 'processada' ? 'Ver meus pontos →' : 'Pontos saindo…') : aoVivo ? 'Acompanhar →' : jaEscalei ? '✓ Escalado · editar' : `Escalar agora${participantes ? ` · ${participantes} já escalaram` : ''}`}
         </span>
+
+        {explicar && !aoVivo && !depois && !jaEscalei && (
+          <p className="basis-full text-center text-[11px] leading-snug text-zinc-400 md:text-left">
+            <b className="font-black uppercase tracking-widest text-yellow-500">Tigre FC</b> · o fantasy grátis da torcida: escale seus 11 para este jogo e ganhe pontos com gols, assistências e o capitão.{' '}
+            <Link href="/tigre-fc/sobre" className="relative z-20 whitespace-nowrap font-black text-white underline decoration-yellow-500 underline-offset-2 hover:text-yellow-400">Como funciona →</Link>
+          </p>
+        )}
       </div>
-    </Link>
+    </div>
   );
 }

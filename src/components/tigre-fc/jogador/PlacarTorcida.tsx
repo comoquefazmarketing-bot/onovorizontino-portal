@@ -5,7 +5,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import EmblemaPatente from './EmblemaPatente';
-import { rotuloPatente } from '@/lib/tigre-fc/progresso';
+import { rotuloPatente, PATENTES } from '@/lib/tigre-fc/progresso';
 import { useAoVoltar } from './useAoVoltar';
 
 export type ItemRanking = { posicao: number; id: string; nome: string; avatar: string | null; xp: number; nivel: number; patente: string; pontos?: number };
@@ -127,6 +127,13 @@ export default function PlacarTorcida({ variante = 'home' }: { variante?: 'home'
 
         <div className="relative">
           <CabecalhoGame titulo="Ranking da Torcida" sub="Tigre FC · Pré-temporada 2027" extra={eu?.total ? `${fmt(eu.total)} torcedores na disputa` : undefined} />
+
+          {variante === 'home' && (
+            <p className="mt-3 max-w-xl text-sm leading-snug text-zinc-400">
+              O reduto da torcida: tudo o que você faz no portal dá XP (escalar, palpitar, cravar boatos, missões da semana). O XP sobe seu nível e sua patente, de {PATENTES[PATENTES.length - 1].nome} a {PATENTES[0].nome}.{' '}
+              <Link href="/tigre-fc/sobre" className="whitespace-nowrap font-black text-white underline decoration-yellow-500 underline-offset-2 hover:text-yellow-400">Ver patentes e como ganhar XP →</Link>
+            </p>
+          )}
 
           {lista === null && <div className="mt-6 h-56 animate-pulse bg-white/5" style={{ clipPath: corte(14) }} />}
 

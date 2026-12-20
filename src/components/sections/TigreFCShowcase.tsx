@@ -68,8 +68,8 @@ export default function TigreFCShowcase() {
 
             {/* Headline */}
             <h2 style={{ fontSize:'clamp(44px,6.5vw,76px)', fontWeight:900, fontStyle:'italic', textTransform:'uppercase', lineHeight:.9, margin:'0 0 6px', letterSpacing:-2 }}>
-              <span style={{ display:'block', color:'#fff' }}>VOCÊ</span>
-              <span style={{ display:'block', color:'#fff' }}>COMANDA</span>
+              <span style={{ display:'block', color:'#fff' }}>VOCÊ</span>{' '}
+              <span style={{ display:'block', color:'#fff' }}>COMANDA</span>{' '}
               <span style={{ display:'block', background:'linear-gradient(90deg,#F5C400,#fff8a0,#F5C400)', backgroundSize:'200% auto', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', animation:'sc-shimmer 2.5s linear infinite' }}>O TIGRE</span>
             </h2>
 
