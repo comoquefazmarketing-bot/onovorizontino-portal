@@ -35,8 +35,7 @@ export default function CardQuemE({ variante = 'hub', origem }: { variante?: 'hu
             <span className="mt-0.5 block text-lg font-black uppercase italic leading-tight text-white sm:text-xl">{jogou ? 'Quem é o Tigre?' : 'Quem é o Tigre de hoje?'}</span>
             <span className="mt-0.5 block text-[13px] leading-snug text-zinc-400">{texto}</span>
           </span>
-          <span className="hidden shrink-0 bg-yellow-500 px-4 py-3 text-[11px] font-black uppercase tracking-widest text-black transition-colors group-hover:bg-white sm:block">{jogou ? 'Ver' : 'Jogar'}</span>
-          <span className="shrink-0 text-2xl font-black text-yellow-500 sm:hidden" aria-hidden="true">→</span>
+          <span className="shrink-0 bg-yellow-500 px-4 py-3 text-[11px] font-black uppercase tracking-widest text-black transition-colors group-hover:bg-white">{jogou ? 'Ver' : 'Jogar'}</span>
         </div>
       </Link>
     );

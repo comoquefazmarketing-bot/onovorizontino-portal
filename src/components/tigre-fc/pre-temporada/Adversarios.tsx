@@ -42,9 +42,8 @@ export default function Adversarios() {
                     <span aria-hidden="true" className="mt-1 block text-[15px] font-black uppercase leading-tight [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden sm:text-base">{j.adversario}</span>
                   </span>
                   <a href="/tigre-fc/escalar" aria-label={`Escalar para o jogo contra ${j.adversario}`}
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-yellow-500/40 text-yellow-500 sm:h-auto sm:w-auto sm:rounded-none sm:border-0 sm:py-3 sm:pl-1 sm:text-[10px] sm:font-black sm:uppercase sm:tracking-widest">
-                    <span className="hidden sm:inline">Escalar →</span>
-                    <svg className="sm:hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    className="flex min-h-11 shrink-0 items-center whitespace-nowrap py-3 pl-1 text-[10px] font-black uppercase tracking-widest text-yellow-500">
+                    Escalar →
                   </a>
                 </li>
               );
