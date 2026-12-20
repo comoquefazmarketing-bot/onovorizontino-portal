@@ -2874,12 +2874,12 @@ const PAULISTAO_TABELA = `
 const ELENCO_POR_SETOR = `
 <p class="m-credito">Elenco 2027 · com informações oficiais do FURIA Novorizontino e da imprensa, sempre com a fonte</p>
 
-<p>A três semanas da estreia no Paulistão, o elenco do FURIA Novorizontino já tem outra cara. Saíram dez jogadores do grupo campeão da Série B, chegaram cinco reforços oficiais, quatro renovaram e um voltou de empréstimo, enquanto o mercado ainda mexe na defesa e no ataque. O portal passou o elenco a limpo, setor por setor, para mostrar onde o Tigre está pronto e onde ainda faltam peças.</p>
+<p>A três semanas da estreia no Paulistão, o elenco do FURIA Novorizontino já tem outra cara. Saíram onze jogadores do grupo campeão da Série B, chegaram cinco reforços oficiais, quatro renovaram e um voltou de empréstimo, enquanto o mercado ainda mexe na defesa e no ataque. O portal passou o elenco a limpo, setor por setor, para mostrar onde o Tigre está pronto e onde ainda faltam peças.</p>
 
 <div class="m-stats">
   <div><b>5</b><span>reforços oficiais</span></div>
   <div><b>4</b><span>renovações</span></div>
-  <div><b>10</b><span>saídas confirmadas</span></div>
+  <div><b>11</b><span>saídas confirmadas</span></div>
 </div>
 
 <h2>Gol</h2>
@@ -2889,13 +2889,13 @@ const ELENCO_POR_SETOR = `
 <p>Os dois lados renovaram: <strong>Madson</strong> e <strong>Sander</strong> tiveram os contratos estendidos, segundo o clube. Pela esquerda, chegou também <strong>Marcelo Hermes</strong>, um dos reforços que já estavam no grupo na reapresentação. Uma peça a mais para os lados não seria surpresa num ano de três competições.</p>
 
 <h2>Zaga</h2>
-<p>O setor mais movimentado. Chegaram <strong>Jefferson Maciel</strong> e <strong>Lucas Ribeiro</strong>, ex-Goiás. Voltou <strong>Kauan Alemão</strong>, que defendeu o Athletico-PR por empréstimo, e seguem <strong>Patrick</strong> e <strong>Eduardo Brock</strong>. Saiu Carlinhos, de volta ao Noroeste. A dúvida é Patrick: segundo o Lance!, o São Paulo fez proposta formal pelo zagueiro, e o clube ainda não se manifestou.</p>
+<p>O setor mais movimentado. Chegaram <strong>Jefferson Maciel</strong> e <strong>Lucas Ribeiro</strong>, ex-Goiás. Voltou <strong>Kauan Alemão</strong>, que defendeu o Athletico-PR por empréstimo, e seguem <strong>Patrick</strong> e <strong>Eduardo Brock</strong>. Saiu Carlinhos, de volta ao Noroeste. E Patrick deve ser a próxima baixa: segundo a ESPN, o São Paulo encaminhou a contratação do zagueiro neste sábado (19). Pelo que apurou a emissora, o pagamento vai ser dividido em duas parcelas e Patrick vai assinar por três temporadas. O negócio ainda não foi anunciado por nenhum dos dois clubes.</p>
 
 <h2>Volantes e meio-campo</h2>
-<p>A principal notícia foi a renovação de <strong>Léo Naldi</strong>, que, na base de contratos do portal, tem vínculo até 2029. <strong>Luís Oyama</strong>, também renovado, e <strong>Juninho</strong> seguem no grupo. No meio mais ofensivo estão <strong>Diego Galo</strong>, <strong>Tavinho</strong>, <strong>Rômulo</strong> e <strong>Matheus Bianqui</strong>.</p>
+<p>A principal notícia foi a renovação de <strong>Léo Naldi</strong>, que, na base de contratos do portal, tem vínculo até 2029. <strong>Luís Oyama</strong>, também renovado, e <strong>Juninho</strong> seguem no grupo. No meio mais ofensivo estão <strong>Diego Galo</strong>, <strong>Tavinho</strong> e <strong>Matheus Bianqui</strong>. Rômulo, que estava emprestado, não fica: no site do clube, o executivo Edgard Montemor confirmou que o meia volta ao Palmeiras, dono do contrato. O setor também pode ganhar dois nomes do Mirassol: segundo o ge e o jornalista Lucas Rossafa, o Tigre encaminhou o meia Eduardo e o volante Neto Moura, que deixam o vizinho ao fim do contrato. O clube ainda não anunciou os dois.</p>
 
 <h2>Ataque</h2>
-<p>Foi onde a reformulação mais pesou. O artilheiro <strong>Robson</strong> não fica: segundo a revista Placar, recusou a renovação, e o clube ainda não anunciou a saída. Para repor, chegaram <strong>Carlos Eduardo</strong> e <strong>Perotti</strong>, e renovou <strong>Ronald Barcellos</strong>. Em entrevista exclusiva ao portal, o executivo Edgard Montemor avisou: "A gente deve trazer dois centroavantes". Segundo a CNN, o Novorizontino também disputa com o Internacional o empréstimo do atacante Gui Negão, do Corinthians, mas nada está fechado.</p>
+<p>Foi onde a reformulação mais pesou. O artilheiro <strong>Robson</strong> não fica: segundo a revista Placar, recusou a renovação e, segundo o jornalista Lucas Rossafa, não se apresentou no início da pré-temporada, em 16 de dezembro. O clube ainda não anunciou a saída. Para repor, chegaram <strong>Carlos Eduardo</strong> e <strong>Perotti</strong>, e renovou <strong>Ronald Barcellos</strong>. Em entrevista exclusiva ao portal, o executivo Edgard Montemor avisou: "A gente deve trazer dois centroavantes". Segundo a CNN, o Novorizontino também disputa com o Internacional o empréstimo do atacante Gui Negão, do Corinthians, mas nada está fechado.</p>
 
 <div class="m-painel">
   <h3>E Dedo e Leleti?</h3>
@@ -2910,6 +2910,8 @@ const ELENCO_POR_SETOR = `
     <tr><td>Voltou</td><td>Kauan Alemão (Athletico-PR)</td></tr>
     <tr><td>Renovaram</td><td>Léo Naldi, Ronald Barcellos, Madson, Sander</td></tr>
     <tr><td>Saíram (Placar)</td><td>Alvariño, Nicolas Careca, Hélio Borges, Carlinhos, Diego Mathias, Maykon Jesus, Carlão, Vinícius Paiva, Titi Ortiz, Jhilmar Lora</td></tr>
+    <tr><td>Saiu (clube)</td><td>Rômulo (fim do empréstimo, volta ao Palmeiras)</td></tr>
+    <tr><td>Encaminhados (imprensa)</td><td>Chegada: Eduardo e Neto Moura (ge). Saída: Patrick, para o São Paulo (ESPN)</td></tr>
   </tbody>
 </table>
 
@@ -2917,7 +2919,7 @@ const ELENCO_POR_SETOR = `
 <p>Na leitura do portal, o elenco tem base para o Paulistão, mas ainda não tem tamanho de Série A. Três pontos merecem atenção:</p>
 <ol>
   <li><strong>Centroavante:</strong> sem Robson, o próprio executivo fala em dois nomes para a posição.</li>
-  <li><strong>Zaga:</strong> se Patrick for vendido, a zaga perde o jogador mais experiente no sistema de Enderson, mesmo com três chegadas.</li>
+  <li><strong>Zaga:</strong> com a venda de Patrick encaminhada, a zaga vai perder o jogador mais experiente no sistema de Enderson, mesmo com três chegadas. Uma reposição no setor passa a ser prioridade.</li>
   <li><strong>Profundidade:</strong> com Paulistão, Copa do Brasil e Série A, o Tigre vai precisar de mais opções do que o elenco que subiu.</li>
 </ol>
 <p>A boa notícia é que boa parte da espinha dorsal do título foi mantida, junto com o técnico Enderson Moreira. Com reforços pontuais, o Tigre chega a janeiro como um time que se conhece, e isso, num campeonato curto como o Paulistão, vale muito.</p>
@@ -3377,7 +3379,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     titulo: 'O elenco do Tigre setor por setor a três semanas da estreia: quem chegou, quem renovou, quem saiu e onde faltam peças',
     slug: 'elenco-furia-novorizontino-2027-setor-por-setor',
     categoria: 'Análise',
-    resumo_ia: 'Cinco reforços, quatro renovações, uma volta de empréstimo e dez saídas: o portal passa o elenco do FURIA Novorizontino a limpo, do gol ao ataque, e aponta centroavante, zaga e profundidade como os pontos que ainda pedem reforço.',
+    resumo_ia: 'Cinco reforços, quatro renovações, uma volta de empréstimo e onze saídas: o portal passa o elenco do FURIA Novorizontino a limpo, do gol ao ataque, e aponta centroavante, zaga e profundidade como os pontos que ainda pedem reforço.',
     titulo_seo: 'Elenco do Novorizontino 2027 setor por setor',
     descricao_seo: 'Quem chegou, quem renovou e quem saiu do FURIA Novorizontino, setor por setor, e onde ainda faltam peças a três semanas da estreia no Paulistão.',
     palavras_chave: ['elenco Novorizontino 2027', 'reforços Novorizontino', 'saídas Novorizontino', 'FURIA Novorizontino elenco', 'centroavante Novorizontino', 'Patrick Novorizontino'],
@@ -3391,8 +3393,8 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/elenco-furia-novorizontino-2027-setor-por-setor.webp',
     capa_mobile: '/img/materias/elenco-furia-novorizontino-2027-setor-por-setor-mobile.webp',
     credito_capa: 'Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
-    criado_em: '2026-12-20T18:00:00-03:00',
-    fonte_nome: 'FURIA Novorizontino; Placar; Lance!; CNN; entrevista exclusiva ao Portal O Novorizontino',
+    criado_em: '2026-12-20T08:00:00-03:00' /* agendar: 2026-12-20T18:00:00-03:00 */,
+    fonte_nome: 'FURIA Novorizontino; Placar; ESPN; ge; CNN; Lucas Rossafa; entrevista exclusiva ao Portal O Novorizontino',
     fonte_url: 'https://www.onovorizontino.com.br/elenco',
   },
   {
