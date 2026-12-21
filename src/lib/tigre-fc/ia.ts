@@ -4,7 +4,7 @@
 // • Claude (Anthropic, pago): ANTHROPIC_API_KEY. Usado só se não houver chave do Gemini.
 // • Reserva: AI Gateway da Vercel (US$5/mês grátis por time, sem cartão). Entra quando o Gemini/Claude falha
 //   (ex.: 429 da faixa grátis do Google). Na Vercel autentica sozinho (token OIDC); fora dela, AI_GATEWAY_API_KEY.
-//   Modelo: AI_GATEWAY_MODEL (padrão zai/glm-5.3, modelo do Token Pass). Desligar: IA_GATEWAY=off.
+//   Modelo: AI_GATEWAY_MODEL (padrão google/gemini-2.5-flash-lite, que a cota grátis aceita). Desligar: IA_GATEWAY=off.
 // Opcional: sem chave a Duda continua funcionando com respostas prontas (faqLocal).
 // Teto diário de chamadas no Redis (IA_LIMITE_DIA, padrão 400). Limite estourado, erro ou demora → resposta pronta.
 import { kvPipeline, kvDisponivel } from '@/lib/kv';
@@ -18,7 +18,7 @@ const MODELOS_GEMINI = [...new Set([limpa(process.env.GEMINI_MODEL), 'gemini-3.5
 const MODELO_CLAUDE = process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5';
 const LIMITE_DIA = Number(process.env.IA_LIMITE_DIA ?? 400) || 400;
 const GATEWAY_KEY = limpa(process.env.AI_GATEWAY_API_KEY);
-const MODELO_GATEWAY = limpa(process.env.AI_GATEWAY_MODEL) || 'zai/glm-5.3';
+const MODELO_GATEWAY = limpa(process.env.AI_GATEWAY_MODEL) || 'google/gemini-2.5-flash-lite';
 const GATEWAY = process.env.IA_GATEWAY !== 'off' && (GATEWAY_KEY.length >= 20 || process.env.VERCEL === '1');
 
 export const provedorIa: 'gemini' | 'claude' | 'gateway' | null =
