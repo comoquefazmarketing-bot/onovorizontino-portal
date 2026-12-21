@@ -4785,7 +4785,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/gui-negao-corinthians-ok-emprestimo-furia-novorizontino-sem-opcao-compra.webp',
     capa_mobile: '/img/materias/gui-negao-corinthians-ok-emprestimo-furia-novorizontino-sem-opcao-compra-mobile.webp',
     credito_capa: 'Foto do jogador: reprodução · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
-    criado_em: '2026-12-21T14:40:00-03:00',
+    criado_em: '2026-12-21T14:05:00-03:00',
     fonte_nome: 'Rádio Itatiaia; CNN Brasil; Band',
     fonte_url: 'https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-paulista/corinthians/corinthians-da-ok-para-emprestimo-de-gui-negao-ao-novorizontino/',
   },
