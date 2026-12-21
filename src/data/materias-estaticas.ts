@@ -4403,7 +4403,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/torcida-organizada-novorizontino-guia-garra-do-tigre-furia.webp',
     capa_mobile: '/img/materias/torcida-organizada-novorizontino-guia-garra-do-tigre-furia-mobile.webp',
     credito_capa: 'Foto: Juan Rodrigues/Novorizontino (divulgação) · Arte: Portal O Novorizontino',
-    criado_em: '2026-12-21T12:00:00-03:00',
+    criado_em: '2026-12-21T07:50:00-03:00',
     fonte_nome: 'Garra do Tigre (redes); Câmara Municipal de Novo Horizonte; Estadão; Lance!; ge; Futebol Interior; Metrópoles; site oficial do clube; Lei 14.597/2023; Portal O Novorizontino',
     fonte_url: 'https://www.onovorizontino.com.br/noticias/torcida-organizada-novorizontino-guia-garra-do-tigre-furia',
   },
