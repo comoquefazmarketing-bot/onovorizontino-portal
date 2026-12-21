@@ -2,6 +2,9 @@
 // • Gemini (Google AI Studio, tem faixa grátis): GEMINI_API_KEY (ou GOOGLE_API_KEY / GOOGLE_GENERATIVE_AI_API_KEY).
 //   Modelo: GEMINI_MODEL, padrão gemini-3.5-flash-lite (com reservas, até o apelido gemini-flash-latest, se o Google aposentar o modelo).
 // • Claude (Anthropic, pago): ANTHROPIC_API_KEY. Usado só se não houver chave do Gemini.
+// • Reserva: AI Gateway da Vercel (US$5/mês grátis por time, sem cartão). Entra quando o Gemini/Claude falha
+//   (ex.: 429 da faixa grátis do Google). Na Vercel autentica sozinho (token OIDC); fora dela, AI_GATEWAY_API_KEY.
+//   Modelo: AI_GATEWAY_MODEL (padrão google/gemini-3.1-flash-lite). Desligar: IA_GATEWAY=off.
 // Opcional: sem chave a Duda continua funcionando com respostas prontas (faqLocal).
 // Teto diário de chamadas no Redis (IA_LIMITE_DIA, padrão 400). Limite estourado, erro ou demora → resposta pronta.
 import { kvPipeline, kvDisponivel } from '@/lib/kv';
@@ -14,8 +17,12 @@ const CLAUDE = limpa(process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY
 const MODELOS_GEMINI = [...new Set([limpa(process.env.GEMINI_MODEL), 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash', 'gemini-flash-latest'].filter(Boolean))];
 const MODELO_CLAUDE = process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5';
 const LIMITE_DIA = Number(process.env.IA_LIMITE_DIA ?? 400) || 400;
+const GATEWAY_KEY = limpa(process.env.AI_GATEWAY_API_KEY);
+const MODELO_GATEWAY = limpa(process.env.AI_GATEWAY_MODEL) || 'google/gemini-3.1-flash-lite';
+const GATEWAY = process.env.IA_GATEWAY !== 'off' && (GATEWAY_KEY.length >= 20 || process.env.VERCEL === '1');
 
-export const provedorIa: 'gemini' | 'claude' | null = GEMINI.length >= 20 ? 'gemini' : CLAUDE.length >= 20 ? 'claude' : null;
+export const provedorIa: 'gemini' | 'claude' | 'gateway' | null =
+  GEMINI.length >= 20 ? 'gemini' : CLAUDE.length >= 20 ? 'claude' : GATEWAY ? 'gateway' : null;
 export const iaDisponivel = provedorIa !== null;
 
 async function dentroDoTeto(): Promise<boolean> {
@@ -61,14 +68,50 @@ async function textoClaude(sistema: string, usuario: string, maxTokens: number, 
   return (d.content ?? []).filter((c) => c.type === 'text').map((c) => c.text ?? '').join('');
 }
 
+// Token do AI Gateway: chave própria, ou o token OIDC que a Vercel põe em cada requisição (o mesmo que o pacote @vercel/oidc lê).
+function tokenGateway(): string {
+  if (GATEWAY_KEY) return GATEWAY_KEY;
+  try {
+    const ctx = (globalThis as unknown as Record<symbol, { get?: () => { headers?: Record<string, string> } } | undefined>)[Symbol.for('@vercel/request-context')]?.get?.();
+    const h = ctx?.headers?.['x-vercel-oidc-token'];
+    if (h) return h;
+  } catch { /* fora da Vercel */ }
+  return limpa(process.env.VERCEL_OIDC_TOKEN);
+}
+
+async function textoGateway(sistema: string, usuario: string, maxTokens: number, timeoutMs: number): Promise<string | null> {
+  const token = tokenGateway();
+  if (!token) return null;
+  const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+    body: JSON.stringify({
+      model: MODELO_GATEWAY, max_tokens: Math.max(maxTokens, 1024), temperature: 0.2,
+      response_format: { type: 'json_object' },
+      messages: [{ role: 'system', content: sistema }, { role: 'user', content: usuario }],
+    }),
+    signal: AbortSignal.timeout(timeoutMs),
+    cache: 'no-store',
+  });
+  if (!r.ok) { console.warn(`[ia] gateway ${r.status}`); return null; } // 402/429: crédito grátis do mês acabou ou limite → resposta pronta
+  const d = (await r.json()) as { choices?: { message?: { content?: string } }[] };
+  return d.choices?.[0]?.message?.content ?? null;
+}
+
 /** Pede um JSON ao modelo. Devolve null se a IA não estiver configurada, passar do teto, demorar ou falhar. */
 export async function perguntarJson<T>(sistema: string, usuario: string, o: { maxTokens?: number; timeoutMs?: number } = {}): Promise<T | null> {
   if (!provedorIa || !(await dentroDoTeto())) return null;
   const max = o.maxTokens ?? 700, tempo = o.timeoutMs ?? 15000;
+  let texto: string | null = null;
   try {
-    const texto = provedorIa === 'gemini' ? await textoGemini(sistema, usuario, max, tempo) : await textoClaude(sistema, usuario, max, tempo);
-    return texto ? extrairJson<T>(texto) : null;
-  } catch { return null; }
+    texto = provedorIa === 'gemini' ? await textoGemini(sistema, usuario, max, tempo)
+      : provedorIa === 'claude' ? await textoClaude(sistema, usuario, max, tempo) : null;
+  } catch { texto = null; }
+  // Reserva: se o provedor principal falhou (limite grátis, fora do ar, demora), tenta o AI Gateway da Vercel.
+  if (!texto && GATEWAY) {
+    try { texto = await textoGateway(sistema, usuario, max, tempo); } catch { texto = null; }
+  }
+  return texto ? extrairJson<T>(texto) : null;
 }
 
 /** Pega o primeiro objeto JSON do texto (o modelo às vezes embrulha em ```json). */
