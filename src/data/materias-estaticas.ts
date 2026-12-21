@@ -4380,7 +4380,288 @@ const JORJAO_SERIE_A_2027 = `
 <p class="m-credito">As fotos desta matéria são originais do Portal O Novorizontino. Para reproduzir, cite a fonte com link. Veja a <a href="/creditos-e-direitos-de-imagem">política de créditos e direitos de imagem</a>.</p>
 `;
 
+const KAUAN_ALEMAO_VOLTA = `
+<p class="m-credito">Elenco · informações do FURIA Novorizontino, do ge, da Federação Paranaense de Futebol e do Transfermarkt · Foto do jogador: Divulgação/FURIA Novorizontino</p>
+
+<p>O zagueiro <strong>Kauan Alemão</strong> está de volta ao FURIA Novorizontino, e volta campeão. Depois de três meses emprestado ao Athletico-PR, o defensor de 19 anos, revelado nas categorias de base do Tigre, conquistou a <strong>Copa Paraná</strong>, estreou na Série A do Brasileiro e agora se junta ao elenco de Enderson Moreira para a primeira temporada do clube na elite. O retorno é oficial: o próprio clube confirmou a volta do jogador na reapresentação do elenco, em 16 de dezembro. Neste domingo (21), em entrevista ao <strong>ge</strong>, Alemão falou pela primeira vez sobre a nova fase: <em>"Acredito estar pronto para novas oportunidades na próxima temporada"</em>.</p>
+
+<div class="m-stats">
+  <div><b>19</b><span>anos</span></div>
+  <div><b>13</b><span>jogos pelo Tigre</span></div>
+  <div><b>11</b><span>jogos pelo Athletico</span></div>
+  <div><b>1</b><span>título</span></div>
+</div>
+
+<div class="m-painel">
+  <h3>Situação em 21/12</h3>
+  <p><b>Oficial.</b> O Athletico não exerceu a opção de compra prevista no empréstimo, que ia até 31 de dezembro, e o zagueiro voltou ao clube que o formou. Segundo o ge, ele já está integrado ao grupo que faz a pré-temporada em Novo Horizonte desde a quarta-feira (16).</p>
+</div>
+
+<h2>Quem é Kauan Alemão</h2>
+<p>O nome de registro é Kauan Felipe Klisman Rocha. Nascido em 9 de fevereiro de 2007, em Pontal, no interior paulista, o zagueiro tem 1,86 m e chuta com a perna direita, segundo o Transfermarkt. O apelido Alemão acompanha o jogador desde a base, e é assim que ele aparece nas súmulas e no site oficial do clube.</p>
+<p>Formado no Novorizontino, ele subiu ao profissional em 2026 e, segundo o ge, disputou <strong>13 partidas e marcou um gol</strong> pelo Tigre antes de ser emprestado ao Athletico, em setembro. O próprio jogador lembra que fez parte do grupo que chegou à <strong>final do Campeonato Paulista</strong> deste ano, perdida para o Palmeiras.</p>
+
+<h2>O retrospecto de 2026, competição por competição</h2>
+<p>Foi um ano cheio para um jogador que ainda nem completou 20 anos. Os números abaixo são os informados pelo ge e pelo site oficial do FURIA Novorizontino.</p>
+
+<div class="m-hud">
+  <div class="m-hud-top"><span>Pelo Novorizontino (até setembro)</span><span><b>13</b> jogos · 1 gol</span></div>
+  <div class="m-barra"><i style="width: 100%"></i></div>
+  <div class="m-hud-top"><span>Copa Paraná, pelo Athletico</span><span><b>10</b> jogos · campeão</span></div>
+  <div class="m-barra"><i style="width: 77%"></i></div>
+  <div class="m-hud-top"><span>Série A, pelo Athletico</span><span><b>1</b> jogo · estreia na elite</span></div>
+  <div class="m-barra"><i style="width: 8%"></i></div>
+  <div class="m-hud-leg"><span>Gráfico: jogos em 2026 por time e competição</span><span>Fontes: ge e FURIA Novorizontino</span></div>
+</div>
+
+<p>Somadas, são <strong>24 partidas na temporada</strong> em dois clubes e três competições diferentes. Para um zagueiro da base, a quantidade de jogos importa tanto quanto a qualidade: é o tipo de minutagem que dificilmente ele teria em Novo Horizonte, no meio de uma briga pelo acesso à Série A com uma zaga já definida.</p>
+
+<h2>A passagem pelo Athletico: titular, pênalti decisivo e título</h2>
+<p>No Athletico, Alemão foi integrado ao time de aspirantes, que disputou a Copa Paraná. Segundo o ge, ganhou a vaga de titular e foi um dos destaques da campanha. Foi dele, por exemplo, o pênalti que garantiu a classificação do Furacão à semifinal, contra o Londrina.</p>
+<p>A decisão contra o Paraná Clube foi dramática. O Athletico venceu a ida por 1 a 0, na Arena da Baixada, e perdeu a volta por 2 a 1, na Vila Capanema, em 21 de novembro. O gol que levou o jogo aos pênaltis saiu nos acréscimos. Segundo o relato da Federação Paranaense de Futebol, Alemão quase marcou no segundo tempo, de cabeça, numa bola que foi salva em cima da linha.</p>
+<p>Nos pênaltis, os 20 jogadores de linha converteram, e os dois goleiros acertaram o travessão. A ordem recomeçou, e <strong>Kauan Alemão bateu e marcou a 12ª cobrança do Athletico</strong>. Logo depois, o goleiro Matheus Soares defendeu a cobrança do Paraná e confirmou o título por 11 a 10, segundo a FPF.</p>
+
+<ol class="m-linha">
+  <li><time>09.2026</time><div><b>O empréstimo</b>Alemão é emprestado ao Athletico até 31 de dezembro, com opção de compra. O Transfermarkt registra a chegada em 11 de setembro.</div></li>
+  <li><time>Quartas</time><div><b>O pênalti da vaga</b>Ele converte a cobrança que coloca o Athletico na semifinal da Copa Paraná, contra o Londrina, segundo o ge.</div></li>
+  <li><time>21.11</time><div><b>O título</b>Na final contra o Paraná Clube, marca a 12ª cobrança na vitória por 11 a 10 nos pênaltis, segundo a FPF.</div></li>
+  <li><time>Série A</time><div><b>A estreia na elite</b>Joga uma partida pelo Brasileirão, contra o Vitória, segundo o ge.</div></li>
+  <li><time>16.12</time><div><b>A volta</b>O FURIA Novorizontino confirma, na reapresentação, o retorno do zagueiro.</div></li>
+</ol>
+
+<p>Um registro para o torcedor: no texto da reapresentação, o site oficial do clube fala em "vice-campeonato" da Copa Paraná. A Federação Paranaense de Futebol, o ge e outros veículos registram o <strong>título do Athletico</strong> na final contra o Paraná Clube. O portal segue a federação, que organiza a competição.</p>
+
+<h2>Por que o Athletico não comprou</h2>
+<p>O empréstimo tinha uma opção de compra, e o Athletico decidiu não usá-la, como confirmou o ge. O valor dessa opção não foi divulgado. Os motivos também não foram explicados publicamente pelo clube paranaense, e o portal não vai especular sobre eles. O que importa para o torcedor do Tigre é o resultado: o Novorizontino recupera um zagueiro jovem, formado em casa, que volta mais rodado e com um título no currículo.</p>
+<p>O Transfermarkt estima o valor de mercado do jogador em 150 mil euros, cerca de R$ 900 mil. É uma estimativa do site, não um preço de negociação, mas ajuda a dimensionar o ativo que o clube tem nas mãos.</p>
+
+<h2>O que ele disse</h2>
+<blockquote class="m-citacao">Este ano marcou a minha carreira de forma especial. Chegar à final do Paulista com o Novorizontino, estrear na equipe principal do Athletico e conquistar um título de nível profissional me fez amadurecer como atleta.</blockquote>
+<p>Ao ge, o zagueiro também falou do título paranaense: <em>"A Copa Paraná foi a coroação de uma temporada de muito trabalho e dedicação, tanto pessoal quanto do coletivo. Tivemos resiliência nos momentos decisivos, principalmente nas fases finais da competição, e conseguimos sair com o título"</em>. E projetou 2027: <em>"Estou ansioso para a próxima temporada. Que seja um ano de novas conquistas e oportunidades. Vou trabalhar firme para conquistar os objetivos"</em>.</p>
+
+<h2>Como fica a zaga do Tigre para 2027</h2>
+<p>A zaga é o setor mais mexido do elenco nesta janela. Com Alemão, o grupo tem hoje estes nomes:</p>
+<table class="m-tabela">
+  <thead><tr><th>Zagueiro</th><th>Situação</th></tr></thead>
+  <tbody>
+    <tr><td><b>Eduardo Brock</b></td><td>Remanescente do time campeão da Série B</td></tr>
+    <tr><td><b>Patrick</b></td><td>Titular do título; o São Paulo negocia a compra, sem acordo anunciado</td></tr>
+    <tr><td><b>Jefferson Maciel</b></td><td>Reforço oficial, ex-Avaí</td></tr>
+    <tr><td><b>Lucas Ribeiro</b></td><td>Reforço oficial, ex-Goiás</td></tr>
+    <tr class="m-destaque"><td><b>Kauan Alemão</b></td><td>Volta de empréstimo ao Athletico-PR</td></tr>
+  </tbody>
+</table>
+<p>Carlinhos, que também fez parte do grupo do acesso, voltou ao Noroeste no começo do mês. E a situação de Patrick muda bastante a leitura do setor. Segundo o ge, o estafe do zagueiro se reúne nesta segunda-feira (21) com a diretoria do Tigre para discutir a proposta do São Paulo. O portal acompanha a negociação <a href="/noticias/patrick-reuniao-decisiva-sao-paulo-a-vista-ou-parcelado-furia-novorizontino">nesta matéria</a>.</p>
+
+<h2>Projeção: qual vai ser o espaço de Alemão</h2>
+<p>A partir daqui, é análise do portal. Com Patrick no elenco, Alemão chega como a quinta opção para a zaga, atrás de dois remanescentes do título e de dois reforços contratados para a Série A. Sem Patrick, ele sobe para a quarta opção num setor em que normalmente jogam dois. Na prática, isso quer dizer que ele vai ter minutos.</p>
+<p>O calendário ajuda. O Paulistão começa em 10 de janeiro, contra o Corinthians, em Itaquera, e a Série A começa ainda durante o estadual, segundo a tabela da CBF. São duas competições ao mesmo tempo no começo do ano. É comum que treinadores usem o Paulistão para rodar o elenco e dar chances aos mais jovens, ainda mais com a primeira divisão nacional como prioridade do ano.</p>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que joga a favor</h3>
+    <p><b>Jogos nas pernas:</b> 24 partidas em 2026, com experiência de final e de Série A. <b>Pênaltis e bola aérea:</b> mostrou personalidade na cobrança do título e presença na área adversária. <b>Conhece a casa:</b> é cria da base e já trabalhou com o grupo.</p>
+  </div>
+  <div class="m-painel">
+    <h3>O que pesa contra</h3>
+    <p><b>Concorrência:</b> dois zagueiros foram contratados justamente para a Série A. <b>Idade:</b> aos 19 anos, ainda vai ser cobrado como jovem num campeonato que pune erros. <b>Pouca Série A:</b> foi só um jogo na elite até aqui.</p>
+  </div>
+</div>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Na opinião do portal, a volta de Alemão é uma boa notícia que custou pouco ao Tigre. O clube emprestou um jovem da base, ele jogou, foi campeão, estreou na Série A e voltou valorizado, sem que o Tigre perdesse o jogador. É exatamente o que um empréstimo bem feito deveria entregar.</p>
+<p>Também há um ponto de gestão. Num ano em que o mercado está levando titulares do Tigre, como mostra o interesse do São Paulo em Patrick, ter jogadores formados em casa e prontos para o profissional é uma forma de proteger o elenco. Alemão não vai ser cobrado como titular absoluto em janeiro, mas pode virar uma peça importante ao longo de uma temporada com três competições.</p>
+<p>Por fim, há o lado simbólico. O Tigre que estreia na Série A vai ter reforços de fora, a chegada da FURIA e um orçamento maior. Ver um garoto da base voltar campeão e dizer que está pronto para a elite é um recado para quem está nas categorias de base: há caminho até o time principal.</p>
+
+<h2>O reencontro com o Athletico</h2>
+<p>Alemão não vai demorar para rever o ex-clube. O Athletico também está na Série A de 2027, e os dois times se enfrentam na 8ª e na 27ª rodadas, segundo <a href="/noticias/tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos">a tabela da CBF</a>. No retrospecto, o Tigre tem uma vitória e uma derrota em dois jogos contra o Furacão, pelos números do Transfermarkt e do ogol.</p>
+
+<h2>O que vem agora</h2>
+<p>O zagueiro segue a pré-temporada com o grupo, em Novo Horizonte, até a estreia no Paulistão, em 10 de janeiro. O portal acompanha a montagem do elenco no <a href="/mercado">Placar do Mercado</a> e na página do <a href="/elenco">elenco 2027</a>.</p>
+
+<p class="m-credito">Fontes: ge (21/12, entrevista de Kauan Alemão), site oficial do FURIA Novorizontino (16/12, reapresentação), Federação Paranaense de Futebol (21/11, final da Copa Paraná), Transfermarkt (dados pessoais e valor de mercado), ogol e tabela da CBF. Foto do jogador: Divulgação/FURIA Novorizontino. Fundo da capa: Juan Rodrigues/FURIA Novorizontino. Artes: Portal O Novorizontino.</p>
+`;
+
+const PATRICK_REUNIAO_DECISIVA = `
+<p class="m-credito">Mercado · informações do ge, do UOL, do TuFutbolero e de Jorge Nicola (R7), via Blog do São Paulo · Foto do jogador: Divulgação/FURIA Novorizontino</p>
+
+<p>O futuro do zagueiro <strong>Patrick</strong> vai ser discutido nesta segunda-feira (21) numa reunião que pode decidir a venda do titular do título da Série B ao São Paulo. Segundo o <strong>ge</strong>, o estafe do jogador vai se reunir com a diretoria do FURIA Novorizontino para tentar fechar o acordo. O ponto que trava o negócio não é tanto o preço, mas a forma de pagamento: <strong>o Tigre prioriza receber à vista</strong>, e o <strong>São Paulo propõe pagar em duas parcelas, em março e em junho de 2027</strong>. Até a publicação desta matéria, nenhum dos dois clubes anunciou acordo, e Patrick segue jogador do Tigre.</p>
+
+<div class="m-stats">
+  <div><b>27</b><span>anos</span></div>
+  <div><b>116</b><span>jogos pelo Tigre</span></div>
+  <div><b>46</b><span>jogos em 2026</span></div>
+  <div><b>30%</b><span>dos direitos com a Portuguesa</span></div>
+</div>
+
+<div class="m-painel">
+  <h3>Situação em 21/12</h3>
+  <p><b>Em negociação.</b> Reunião marcada para esta segunda, segundo o ge e o UOL. O São Paulo quer parcelar; o Tigre quer o dinheiro à vista. Sem anúncio oficial de nenhum dos clubes. Enquanto não houver assinatura, Patrick é jogador do FURIA Novorizontino.</p>
+</div>
+
+<h2>O que vai ser discutido na reunião</h2>
+<p>Segundo o ge, três assuntos estão na mesa. O primeiro é o <strong>prazo de pagamento</strong>: o São Paulo quer quitar a compra em março e junho do ano que vem, e o Novorizontino prefere receber à vista. O segundo é a <strong>liberação do jogador</strong>: apesar do otimismo dos envolvidos, o Tigre ainda não liberou o zagueiro para negociar. O terceiro é a <strong>Portuguesa</strong>, que tem 30% dos direitos econômicos de Patrick e também deve conversar com o estafe do atleta.</p>
+<p>O jornalista Jorge Nicola, do R7, trouxe outros detalhes, reproduzidos pelo Blog do São Paulo. Segundo ele, o São Paulo aceita pagar a multa rescisória de <strong>1,2 milhão de euros, cerca de R$ 7,3 milhões</strong>, mas quer mudar o prazo. A cláusula prevê pagamento em duas parcelas com intervalo de no máximo 30 dias, e o clube da capital gostaria de pagar metade em março e o resto no segundo semestre. Ainda segundo Nicola, a reunião estava prevista para sábado e foi adiada para esta segunda.</p>
+
+<h2>Quanto vale Patrick, segundo cada veículo</h2>
+<p>Os valores divulgados não batem, e o portal mostra todos para o torcedor comparar:</p>
+<div class="m-hud">
+  <div class="m-hud-top"><span>Jorge Nicola, R7 (21/12)</span><span><b>R$ 7,3 mi</b> · €1,2 mi</span></div>
+  <div class="m-barra"><i style="width: 100%"></i></div>
+  <div class="m-hud-top"><span>ESPN (20/12)</span><span><b>R$ 7,27 mi</b> · €1,2 mi</span></div>
+  <div class="m-barra"><i style="width: 99%"></i></div>
+  <div class="m-hud-top"><span>UOL (20/12)</span><span><b>R$ 6,4 mi</b> · pouco mais de €1 mi</span></div>
+  <div class="m-barra"><i style="width: 88%"></i></div>
+  <div class="m-hud-top"><span>SPFC.net (19/12)</span><span><b>cerca de R$ 6 mi</b></span></div>
+  <div class="m-barra"><i style="width: 82%"></i></div>
+  <div class="m-hud-leg"><span>Gráfico: valor da negociação por veículo</span><span>Barra cheia = R$ 7,3 mi</span></div>
+</div>
+<p>A diferença entre o maior e o menor valor passa de R$ 1 milhão. Uma explicação possível é que uns falam da multa rescisória e outros da proposta inicial do São Paulo, mas nenhum dos clubes confirmou os números.</p>
+
+<h2>Quanto pode ficar com o Tigre</h2>
+<p>Aqui entra uma conta que poucos fizeram. Se a Portuguesa tiver mesmo 30% dos direitos econômicos, como informam o ge e Jorge Nicola, o FURIA Novorizontino não vai ficar com todo o dinheiro da venda. O formato do acordo com a Portuguesa não foi divulgado, então a tabela abaixo é só uma <strong>simulação do portal</strong>, que aplica os 30% sobre cada valor publicado:</p>
+<table class="m-tabela">
+  <thead><tr><th>Valor da venda</th><th>Portuguesa (30%)</th><th>Tigre (70%)</th></tr></thead>
+  <tbody>
+    <tr><td>R$ 7,3 milhões (Nicola)</td><td>cerca de R$ 2,2 milhões</td><td><b>cerca de R$ 5,1 milhões</b></td></tr>
+    <tr><td>R$ 6,4 milhões (UOL)</td><td>cerca de R$ 1,9 milhão</td><td><b>cerca de R$ 4,5 milhões</b></td></tr>
+  </tbody>
+</table>
+<p>A conta pode mudar. Segundo Nicola, o empresário do jogador cogita oferecer ao Tigre <strong>10% de uma eventual venda futura</strong> de Patrick para aproximar as partes. Se isso entrar no acordo, o Novorizontino ganha uma segunda chance de receber pelo zagueiro, caso o São Paulo o negocie mais adiante.</p>
+
+<h2>Por que o Tigre desconfia do parcelamento</h2>
+<p>A resistência tem histórico. Segundo o ge, o São Paulo deixou de pagar o Novorizontino pela contratação do volante Djhordney, e o caso chegou à Agência Nacional de Regulação e Sustentabilidade do Futebol, a Anresf, que poderia impor ao clube da capital a proibição de registrar jogadores.</p>
+<ol class="m-linha">
+  <li><time>2026</time><div><b>A dívida</b>O São Paulo atrasa o pagamento pela compra de Djhordney, e o Novorizontino leva o caso à Anresf, segundo o ge.</div></li>
+  <li><time>Acordo</time><div><b>O parcelamento</b>Depois de semanas de conversa, o Tigre aceita receber R$ 1,1 milhão em três parcelas de R$ 366,7 mil, segundo o ge.</div></li>
+  <li><time>14.12</time><div><b>A quitação</b>O São Paulo paga a última parcela, de acordo com a Anresf, citada pelo ge.</div></li>
+  <li><time>21.12</time><div><b>A nova conversa</b>A mesma pergunta volta: o Tigre vai aceitar receber em parcelas de novo?</div></li>
+</ol>
+<p>Há uma divergência que o torcedor precisa conhecer. Em 20 de dezembro, a ESPN informou que a pendência de Djhordney tinha sido resolvida em setembro. O ge, com base na Anresf, fala na última parcela paga em 14 de dezembro. De qualquer forma, as duas versões contam a mesma história: o dinheiro demorou a chegar, e isso pesa agora.</p>
+
+<h2>As datas de pagamento em disputa</h2>
+<table class="m-tabela">
+  <thead><tr><th>Versão</th><th>Como o dinheiro chega</th><th>Fonte</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td>O que o Tigre quer</td><td>À vista</td><td>ge (21/12)</td></tr>
+    <tr><td>O que a cláusula prevê</td><td>Duas parcelas, com no máximo 30 dias entre elas</td><td>Jorge Nicola (21/12)</td></tr>
+    <tr><td>O que o São Paulo propõe</td><td>Duas parcelas, em março e junho de 2027</td><td>ge (21/12)</td></tr>
+    <tr><td>Versão de domingo</td><td>Duas parcelas, em janeiro e julho de 2027</td><td>ESPN (20/12)</td></tr>
+  </tbody>
+</table>
+<p>Na versão do ge, o Tigre esperaria cerca de seis meses para receber todo o dinheiro. Num ano de estreia na Série A, com folha maior e reforços chegando, receber em janeiro ou em junho faz diferença no planejamento.</p>
+
+<h2>O retrospecto de Patrick no Tigre</h2>
+<p>Revelado pela Portuguesa, Patrick está no Novorizontino desde 2024, segundo o ge, e virou titular absoluto. Pelo levantamento do Lance!, são <strong>116 jogos pelo clube</strong>, com dois gols e três assistências. Em 2026, foram <strong>46 partidas</strong>, com um gol e duas assistências, na campanha do vice-campeonato paulista e do título da Série B.</p>
+<p>Os números de defesa ajudam a explicar o interesse. Segundo dados do Sofascore citados pelo Avante Meu Tricolor, em 2026 o zagueiro venceu <strong>211 duelos</strong>, teve 66% de aproveitamento pelo alto, foi driblado apenas quatro vezes em toda a temporada, não cometeu nenhum erro que terminasse em gol do adversário e acertou 81% dos passes.</p>
+<div class="m-hud">
+  <div class="m-hud-top"><span>Passes certos em 2026</span><span><b>81%</b></span></div>
+  <div class="m-barra"><i style="width: 81%"></i></div>
+  <div class="m-hud-top"><span>Duelos aéreos vencidos em 2026</span><span><b>66%</b></span></div>
+  <div class="m-barra"><i style="width: 66%"></i></div>
+  <div class="m-hud-leg"><span>Gráfico: aproveitamento de Patrick</span><span>Fonte: Sofascore, via Avante Meu Tricolor</span></div>
+</div>
+<p>Segundo o ge, o zagueiro recebeu quatro propostas na última temporada, de Atlético-MG, Santos, Orlando City e FC Dallas, e não saiu durante a Série B. O Dallas chegou a mandar representantes para ver a final do Paulistão contra o Palmeiras, e o Tigre recusou a investida. Ainda de acordo com Jorge Nicola, Patrick recebe hoje cerca de R$ 230 mil por mês e já aceitou a proposta salarial do São Paulo.</p>
+
+<h2>Até quando vai o contrato</h2>
+<p>O ge e o TuFutbolero informam contrato até 2029. Em matérias anteriores, o portal registrou divergência: a base de contratos do portal e a Tribuna de Jundiaí apontavam vínculo até o fim de 2027, e a Gazeta Esportiva falava em 2029. O clube não detalhou o contrato publicamente. A diferença importa: um contrato mais longo dá ao Tigre mais força para exigir o pagamento à vista.</p>
+
+<h2>Por que o São Paulo tem pressa</h2>
+<p>Segundo o UOL, a defesa é uma das prioridades do São Paulo no mercado. Rafael Tolói não vai ter o contrato renovado, Arboleda pode sair, e Sabino e Domingos Duarte se recuperam de lesões no joelho e só devem voltar na metade final do primeiro semestre. Patrick foi aprovado pelo novo técnico, Rafael Guanaes, e seria o primeiro reforço do clube para 2027, segundo o ge.</p>
+<p>Essa pressa é uma carta na mão do Tigre. Quem precisa do jogador para começar a temporada é o São Paulo.</p>
+
+<h2>Os cenários depois da reunião</h2>
+<p>Com base no que foi publicado, o portal vê três caminhos. É uma projeção, não uma informação:</p>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>1. Acordo com parcelas</h3>
+    <p>O Tigre aceita parcelar, talvez com prazos menores que março e junho e com os 10% de venda futura oferecidos pelo empresário. É o caminho mais rápido para o negócio sair.</p>
+  </div>
+  <div class="m-painel">
+    <h3>2. Dinheiro antecipado</h3>
+    <p>Segundo Nicola, se o Tigre não aceitar o parcelamento, o empresário avalia buscar um parceiro que antecipe os recursos. O Novorizontino receberia nos moldes da cláusula.</p>
+  </div>
+</div>
+<div class="m-painel">
+  <h3>3. Sem acordo</h3>
+  <p>Se ninguém ceder, Patrick segue no Tigre, com contrato longo, para a Série A. Para o torcedor, não é o pior cenário: o clube mantém o titular da zaga campeã sem perder dinheiro.</p>
+</div>
+
+<h2>Como fica a zaga, com ou sem Patrick</h2>
+<table class="m-tabela">
+  <thead><tr><th>Zagueiro</th><th>Situação</th></tr></thead>
+  <tbody>
+    <tr><td><b>Eduardo Brock</b></td><td>Remanescente do time campeão</td></tr>
+    <tr><td><b>Jefferson Maciel</b></td><td>Reforço oficial, ex-Avaí</td></tr>
+    <tr><td><b>Lucas Ribeiro</b></td><td>Reforço oficial, ex-Goiás</td></tr>
+    <tr><td><b>Kauan Alemão</b></td><td>Voltou de empréstimo ao Athletico-PR, campeão da Copa Paraná</td></tr>
+  </tbody>
+</table>
+<p>Sem Patrick, o Tigre vai ter quatro zagueiros, e a dupla da estreia em Itaquera, em 10 de janeiro, pode ser quase toda nova. O portal contou a volta de Kauan Alemão <a href="/noticias/kauan-alemao-volta-furia-novorizontino-titulo-copa-parana-athletico">nesta matéria</a>.</p>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Na opinião do portal, a posição do Tigre é correta. O clube já enfrentou um atraso do mesmo comprador neste ano e só recebeu tudo em dezembro, segundo o ge. Aceitar de novo um pagamento espalhado por seis meses, sem garantia, seria repetir o risco. Se a cláusula prevê duas parcelas em até 30 dias, é razoável que o Novorizontino cobre exatamente isso.</p>
+<p>Ao mesmo tempo, o Tigre não deve perder de vista o valor. Com a Portuguesa ficando com uma parte, a venda de um titular campeão pode render ao clube algo perto de R$ 5 milhões, pela simulação do portal. Esse dinheiro só faz sentido se virar reposição rápida. Os 10% de venda futura, se entrarem, são uma boa compensação para um jogador de 27 anos que pode ser revendido.</p>
+<p>E há o lado esportivo. Defesa é o setor que mais depende de entrosamento, e a pré-temporada já começou. Quanto antes a novela acabar, para um lado ou para o outro, melhor para Enderson Moreira montar a zaga da Série A.</p>
+
+<h2>O reencontro já tem data</h2>
+<p>Se a venda sair, o torcedor vai rever Patrick logo. O FURIA Novorizontino recebe o São Paulo no Jorjão em <strong>14 de fevereiro</strong>, na última rodada da primeira fase do <a href="/tabela">Paulistão</a>. Na Série A, os times se enfrentam na 10ª rodada, na capital, e na 29ª, em Novo Horizonte. No retrospecto, são 8 jogos, com 1 vitória do Tigre, 4 empates e 3 derrotas, pelos números do Transfermarkt e do ogol. O jogo mais lembrado é o 1 a 1 no Morumbis, nas quartas do Paulistão de 2024, com classificação do Tigre nos pênaltis, por 5 a 4.</p>
+
+<h2>O que vem agora</h2>
+<p>O resultado da reunião desta segunda deve definir o rumo do negócio. Se houver acordo, os próximos passos vão ser os exames médicos, a assinatura e o anúncio oficial. Quando algum dos clubes se manifestar, o portal publica uma nova matéria. O andamento de todas as negociações fica no <a href="/mercado">Placar do Mercado</a>.</p>
+
+<p class="m-credito">Fontes: ge (21/12), UOL (20/12), TuFutbolero (21/12, com base no ge), Jorge Nicola (R7), reproduzido pelo Blog do São Paulo (21/12), ESPN (20/12), SPFC.net (19/12), Lance!, Avante Meu Tricolor (com dados do Sofascore), Gazeta Esportiva, Tribuna de Jundiaí, Transfermarkt, ogol e tabela da CBF. Foto do jogador: Divulgação/FURIA Novorizontino. Fundo da capa: Juan Rodrigues/FURIA Novorizontino. Artes: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-patrick-reuniao-decisiva',
+    titulo: 'Patrick: reunião decisiva com o São Paulo vai discutir pagamento à vista ou em parcelas',
+    slug: 'patrick-reuniao-decisiva-sao-paulo-a-vista-ou-parcelado-furia-novorizontino',
+    categoria: 'Mercado',
+    resumo_ia: 'Segundo o ge, o FURIA Novorizontino quer receber à vista pelo zagueiro Patrick, e o São Paulo propõe pagar em março e junho. A Portuguesa tem 30% dos direitos. Veja os valores, quanto pode ficar com o Tigre e os cenários da reunião.',
+    titulo_seo: 'Patrick no São Paulo: reunião decide pagamento',
+    descricao_seo: 'Reunião desta segunda pode decidir a venda de Patrick ao São Paulo. O Tigre quer à vista; o São Paulo propõe parcelas. Valores, cenários e o que muda.',
+    palavras_chave: ['Patrick São Paulo', 'Patrick Novorizontino', 'reunião Patrick São Paulo', 'Patrick zagueiro valores', 'Patrick multa rescisória', 'Portuguesa Patrick direitos', 'mercado Novorizontino', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Patrick já foi vendido ao São Paulo?', resposta: 'Não há anúncio oficial. Segundo o ge, o estafe do zagueiro se reúne com a diretoria do FURIA Novorizontino nesta segunda-feira, 21 de dezembro, para tentar um acordo.' },
+      { pergunta: 'Por que a negociação de Patrick travou?', resposta: 'Pela forma de pagamento. Segundo o ge, o Novorizontino prefere receber à vista, e o São Paulo quer pagar em duas parcelas, em março e junho de 2027.' },
+      { pergunta: 'Quanto o São Paulo vai pagar por Patrick?', resposta: 'Os valores divergem: Jorge Nicola fala em 1,2 milhão de euros, cerca de R$ 7,3 milhões; o UOL, em pouco mais de 1 milhão de euros, cerca de R$ 6,4 milhões.' },
+      { pergunta: 'Quem mais tem direitos sobre Patrick?', resposta: 'A Portuguesa, que revelou o zagueiro, tem 30% dos direitos econômicos, segundo o ge.' },
+    ],
+    enquete: { pergunta: 'O Tigre deve aceitar receber Patrick em parcelas?', opcoes: ['Só à vista', 'Parcelado, com garantia', 'Parcelado, com 10% de venda futura', 'Não vendia'] },
+    conteudo: PATRICK_REUNIAO_DECISIVA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/patrick-reuniao-decisiva-sao-paulo-a-vista-ou-parcelado-furia-novorizontino.webp',
+    capa_mobile: '/img/materias/patrick-reuniao-decisiva-sao-paulo-a-vista-ou-parcelado-furia-novorizontino-mobile.webp',
+    credito_capa: 'Foto do jogador: Divulgação/FURIA Novorizontino · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-21T12:41:00-03:00',
+    fonte_nome: 'ge; UOL; Jorge Nicola (R7)',
+    fonte_url: 'https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/21/sao-paulo-tenta-avancar-por-patrick-e-aguarda-reuniao-decisiva-veja-o-que-falta-para-o-acordo.ghtml',
+  },
+  {
+    id: 'estatica-kauan-alemao-volta',
+    titulo: 'Kauan Alemão volta ao FURIA Novorizontino campeão da Copa Paraná: "Pronto para novas oportunidades"',
+    slug: 'kauan-alemao-volta-furia-novorizontino-titulo-copa-parana-athletico',
+    categoria: 'Elenco',
+    resumo_ia: 'O zagueiro de 19 anos, revelado no Tigre, volta do empréstimo ao Athletico-PR depois de marcar um dos pênaltis do título da Copa Paraná e estrear na Série A. Veja os números de 2026, o que ele disse e como fica a zaga para 2027.',
+    titulo_seo: 'Kauan Alemão volta ao Novorizontino após título no Athletico',
+    descricao_seo: 'Zagueiro de 19 anos, Kauan Alemão volta ao FURIA Novorizontino campeão da Copa Paraná. Números de 2026, o pênalti do título e o espaço na zaga.',
+    palavras_chave: ['Kauan Alemão', 'Kauan Alemão Novorizontino', 'Alemão zagueiro Novorizontino', 'Kauan Alemão Athletico', 'Copa Paraná 2026', 'zaga Novorizontino 2027', 'elenco FURIA Novorizontino 2027', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Kauan Alemão vai jogar no Novorizontino em 2027?', resposta: 'Sim. O Athletico não exerceu a opção de compra e o FURIA Novorizontino confirmou a volta do zagueiro na reapresentação, em 16 de dezembro.' },
+      { pergunta: 'Quantos jogos Kauan Alemão fez em 2026?', resposta: 'Segundo o ge, 13 jogos e um gol pelo Novorizontino, 10 jogos pelo Athletico na Copa Paraná e um na Série A, contra o Vitória.' },
+      { pergunta: 'Kauan Alemão foi campeão pelo Athletico?', resposta: 'Sim. O Athletico venceu a Copa Paraná de 2026 nos pênaltis, por 11 a 10, contra o Paraná Clube, e Alemão marcou a 12ª cobrança, segundo a Federação Paranaense de Futebol.' },
+    ],
+    enquete: { pergunta: 'Kauan Alemão vai ganhar espaço na zaga em 2027?', opcoes: ['Sim, já no Paulistão', 'Aos poucos, ao longo do ano', 'Vai ser reserva', 'Deveria ser emprestado de novo'] },
+    conteudo: KAUAN_ALEMAO_VOLTA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/kauan-alemao-volta-furia-novorizontino-titulo-copa-parana-athletico.webp',
+    capa_mobile: '/img/materias/kauan-alemao-volta-furia-novorizontino-titulo-copa-parana-athletico-mobile.webp',
+    credito_capa: 'Foto do jogador: Divulgação/FURIA Novorizontino · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-21T12:40:00-03:00',
+    fonte_nome: 'ge; FURIA Novorizontino; Federação Paranaense de Futebol',
+    fonte_url: 'https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/12/21/apos-titulo-pelo-athletico-alemao-retorna-ao-novorizontino-pronto-para-novas-oportunidades.ghtml',
+  },
   {
     id: 'estatica-guia-torcidas-novorizontino',
     titulo: 'Guia das torcidas do FURIA Novorizontino: da Garra do Tigre de 1985 ao Sheik do Acesso e à era FURIA',
