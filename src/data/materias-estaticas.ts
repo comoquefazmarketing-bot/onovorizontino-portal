@@ -4161,6 +4161,111 @@ const EXCLUSIVO_ESCUDO_SEM_GREMIO = `<p class="m-credito">Apuração exclusiva d
 <p class="m-credito">Fontes: apuração do Portal O Novorizontino no site oficial do clube (<a href="https://www.gremionovorizontino.com.br/" target="_blank" rel="noopener">gremionovorizontino.com.br</a>, consultado em 20/12/2026); <a href="https://www.gremionovorizontino.com.br/2026/12/11/furia-novorizontino-apresenta-camisa-que-une-tradicao-identidade-e-inovacao-para-a-estreia-no-paulistao-2027/" target="_blank" rel="noopener">nota oficial do clube sobre a camisa (11/12)</a>; <a href="https://www.gremionovorizontino.com.br/2026/12/09/furia-novorizontino-reune-torcedores-influenciadores-e-designers-locais-para-co-criar-suas-camisas-oficiais-para-2027/" target="_blank" rel="noopener">nota oficial sobre a cocriação (09/12)</a>; <a href="https://www.gremionovorizontino.com.br/2026/11/30/furia-novorizontino-oficializa-parceria-apresenta-projeto-para-2027-anuncia-renovacao-com-o-tecnico-enderson-moreira/" target="_blank" rel="noopener">nota oficial da parceria (30/11)</a>; <a href="https://www.gremionovorizontino.com.br/o-clube/" target="_blank" rel="noopener">história do clube no site oficial</a>; <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/11/27/novorizontino-furia-escudo-mudanca.ghtm" target="_blank" rel="noopener">UOL (27/11)</a>; <a href="https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/12/01/entenda-por-que-o-novorizontino-aceitou-mudar-de-nome.ghtml" target="_blank" rel="noopener">ge (01/12)</a>; <a href="https://www.vavel.com/br/futebol/2026/12/01/1281745-furia-novorizontino-novo-escudo-neymar-e-sede-em-2027.html" target="_blank" rel="noopener">Vavel (01/12)</a>. Imagens: escudos reproduzidos do site oficial do clube; camisa: Divulgação e reprodução/Instagram FURIA Novorizontino; artes: Portal O Novorizontino.</p>
 `;
 
+const GUIA_TORCIDAS = `
+<p class="m-credito">Arte de capa: Portal O Novorizontino, sobre foto de Juan Rodrigues/Novorizontino (divulgação do clube, jogo contra o Operário-PR, 1º/11/2026)</p>
+
+<p>Novo Horizonte tem cerca de 38 mil habitantes, um estádio para 16 mil pessoas e, a partir de janeiro, um time na Série A com nome novo. Quem procura “torcida do Novorizontino” ou “torcida organizada do Novorizontino” encontra pouca coisa organizada num lugar só. Este guia junta o que o portal apurou sobre quem empurra o Tigre: a organizada que nasceu antes do próprio clube atual, o torcedor que virou personagem, a arquibancada que lota nos jogos grandes e esvazia nos pequenos, o rival da 017 e a comunidade que chega com a FURIA. No fim, o que muda para a torcida na primeira temporada do <strong>FURIA Novorizontino</strong> na elite.</p>
+
+<div class="m-stats">
+  <div><b>1985</b><span>fundação da Garra do Tigre</span></div>
+  <div><b>16 mil</b><span>capacidade do Jorjão</span></div>
+  <div><b>10.899</b><span>maior público de 2026</span></div>
+  <div><b>7.529</b><span>presentes no jogo do acesso</span></div>
+</div>
+
+<h2>Garra do Tigre: a organizada que é mais velha que o clube</h2>
+<p>A principal torcida organizada do Novorizontino é a <strong>Garra do Tigre</strong>. No Instagram (@garradotigre), ela se apresenta como “torcida oficial do Novorizontino desde 1985”, e a página no Facebook usa o endereço garradotigre1985. A data diz muito: a Garra nasceu no tempo do antigo <strong>Grêmio Esportivo Novorizontino</strong>, o clube que foi vice-campeão paulista em 1990 e campeão da Série C em 1994 e que fechou as portas em 1999. O Grêmio Novorizontino atual só foi fundado em 1º de março de 2010, segundo o site oficial do clube. Ou seja, a torcida atravessou mais de uma década sem time profissional na cidade e estava lá quando o futebol voltou.</p>
+
+<p>A Garra também tem reconhecimento oficial na cidade. Os registros da Câmara Municipal de Novo Horizonte mostram ao menos três moções de aplauso para a torcida: em setembro de 2015, à “Agremiação dos Torcedores Esportivos Garra do Tigre”, pelos 30 anos de história no município; em abril de 2023, pelo apoio ao clube; e em 10 de novembro de 2026, três dias depois do acesso, “pelo apoio e incentivo ao Grêmio Novorizontino”, na mesma sessão em que a Câmara aplaudiu a diretoria pelo feito.</p>
+
+<div class="m-painel">
+  <h3>Garra do Tigre em resumo</h3>
+  <p><b>Desde:</b> 1985, segundo a própria torcida</p>
+  <p><b>Nome da associação:</b> Agremiação dos Torcedores Esportivos Garra do Tigre de Novo Horizonte (como aparece na moção da Câmara de 2015)</p>
+  <p><b>Onde encontrar:</b> Instagram @garradotigre e Facebook garradotigre1985</p>
+  <p><b>Amizade:</b> Guerreiros da Nação Galista, do Independente de Limeira</p>
+</div>
+
+<p>A história da Garra é feita de estrada. Em reportagem do Estadão sobre a torcida, publicada quando o Tigre enfrentava o Palmeiras no Paulistão e ainda planejava a estreia na Série D, o então presidente da organizada, Wanninho Sanches, dizia ter ido a mais de 700 jogos do Grêmio Novorizontino. A sede da torcida funcionava na casa dele. Ele contou ao jornal uma viagem em que a caravana chegou a uma cidade e não havia ingresso nem bilheteria: “Conversamos com os policiais, eles abriram o portão e nós entramos de graça”. Em 2016, a TV Novorizontino entrevistou Marildo, apresentado como presidente da Garra, sobre a caravana para a estreia daquele ano e as ações sociais da torcida.</p>
+
+<p>Em 2026, a Garra seguiu presente. Depois da vitória sobre o Operário-PR, em 1º de novembro, o perfil da organizada publicou: “Garra do Tigre sempre presente e apaixonada”. Em janeiro de 2025, o próprio clube anunciou a presença da Garra ao lado do mascote Tigrão no espaço montado na Praça da Fonte para receber a taça do Paulistão.</p>
+
+<h3>Uma amizade rara: Garra do Tigre e Guerreiros</h3>
+<p>No futebol do interior, organizadas costumam ter mais rivais do que amigos. A Garra é uma exceção. Ela mantém uma relação de paz com os <strong>Guerreiros da Nação Galista</strong>, torcida uniformizada do Independente de Limeira. Os dois clubes decidiram a Série A3 de 2014, vencida pelo Novorizontino, e as torcidas transformaram a final em encontro, com churrasco e batucada, como mostram vídeos publicados por torcedores na época. Em fevereiro de 2015, no reencontro em Limeira pela A2, outro vídeo registrou as duas juntas sob o título “Paz nos estádios”. A Wikipédia descreve a relação como um pacto de paz e confraternização firmado em 2014.</p>
+
+<h2>Sheik do Acesso: o torcedor que virou promessa</h2>
+<p>Se a Garra é a memória, o <strong>Sheik do Acesso</strong> é o símbolo da era recente. O personagem foi criado por <strong>Cristiano Alves Marinho</strong>, cabeleireiro nascido em Novo Horizonte, que passou a ir aos jogos decisivos vestido de sheik, com turbante, para “chamar” o acesso à Série A. Em entrevista ao Lance! na série Figuras da Torcida, em junho de 2025, ele explicou a origem: “Surgiu da fé. Quando tudo parecia distante, eu vesti o turbante e disse: ‘vamos subir!’ Alguns riram. Outros duvidaram. Mas eu segui”.</p>
+
+<blockquote class="m-citacao">“O Novorizontino é a alma de Novo Horizonte. É a camisa que as crianças desenham na escola. É o bar que para ver o jogo. É o orgulho de quem mora aqui.” Sheik do Acesso, ao Lance! (2025)</blockquote>
+
+<p>Na mesma entrevista, o Sheik cobrou uma relação mais próxima entre clube e torcida e lembrou a volta de uma semifinal do Paulistão, em São Paulo, quando a torcida esperou um aceno do time depois da derrota. O recado era de quem quer pertencer: “Que o clube suba com consciência. E que não se esqueça de quem empurrou a escada”. Em novembro de 2026, a promessa do turbante se cumpriu: o Tigre subiu no Jorjão e foi campeão da Série B uma semana depois.</p>
+
+<h2>A arquibancada em números: lota no jogo grande, esvazia no pequeno</h2>
+<p>A torcida do Tigre é conhecida na região pela paixão. A Wikipédia a define como “bem fanática”, e o Estadão contou histórias de moradores com um time só, como um colecionador com 376 camisas, todas as que o Grêmio Novorizontino já usou. Os números de público, porém, contam uma história com dois lados.</p>
+
+<table class="m-tabela">
+  <thead><tr><th>Jogo ou período</th><th>Público</th><th>Fonte</th></tr></thead>
+  <tbody>
+    <tr><td>Novorizontino x Bragantino, Paulistão 1990</td><td>22 mil (recorde histórico do Jorjão)</td><td>Site oficial do clube</td></tr>
+    <tr><td>Paulistão 2026, média em casa</td><td>6.263 por jogo</td><td>ge</td></tr>
+    <tr class="m-destaque"><td>Semifinal contra o Corinthians, 2026</td><td><b>10.899</b> (maior do ano, com muitos visitantes)</td><td>ge e Futebol Interior</td></tr>
+    <tr><td>Série B 2026, média até setembro</td><td>1.406 por jogo (3ª pior da competição)</td><td>ge, com levantamento do Gato Mestre</td></tr>
+    <tr><td>Contra o Operário-PR, 1º/11/2026</td><td>6.297 (recorde na Série B até então)</td><td>ge e Futebol Interior</td></tr>
+    <tr class="m-destaque"><td>Contra o Fortaleza, jogo do acesso, 7/11/2026</td><td><b>7.529 presentes</b> (6.103 pagantes)</td><td>Site oficial do clube</td></tr>
+  </tbody>
+</table>
+
+<p>O Paulistão puxou a média para cima porque, dos sete jogos no Jorjão, quatro foram contra grandes, como explicou o ge. Nos outros, os públicos ficaram entre 1.200 e 2.100 pessoas. Na Série B, o líder do campeonato chegou a setembro com a terceira pior média da competição, e o menor público foi de 353 pessoas numa noite fria e chuvosa de domingo, contra o Botafogo-SP.</p>
+
+<p>A virada veio na reta final. O clube lançou o <strong>Ingresso Solidário</strong>, que trocava 1 kg de alimento por uma entrada na Arquibancada Geral, com doação para entidades da cidade. “O torcedor sempre foi o nosso diferencial”, disse o diretor-presidente Genilson da Rocha Santos no anúncio. O resultado apareceu: 6.297 pessoas contra o Operário e 7.529 no jogo do acesso.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O lado do campo</h3>
+    <p>A baixa presença incomoda o clube há anos. O técnico Enderson Moreira já disse que o jogador sente “uma carga” em casa quando a corneta aparece no primeiro erro. Em julho de 2026, o meia Rômulo discutiu com torcedores e pediu apoio, como registrou o ge.</p>
+  </div>
+  <div class="m-painel">
+    <h3>O lado da arquibancada</h3>
+    <p>Do outro lado, torcedores pedem mais aproximação, como o Sheik do Acesso no Lance!. Horários de noite, frio, dia de semana e uma cidade pequena, a mais de uma hora de Rio Preto, pesam na conta de quem vem de fora.</p>
+  </div>
+</div>
+
+<h2>O rival: Mirassol e o Clássico da 017</h2>
+<p>O grande rival do Tigre é o <strong>Mirassol</strong>. As cidades ficam a cerca de 100 km uma da outra, dentro do DDD 017, por isso o jogo ganhou o apelido de <strong>Clássico da 017</strong>, como registrou o Metrópoles. O ge também o chama de “Clássico Tião”, de Tigre mais Leão. Os dois já se enfrentaram na Série C de 2021, na Série B de 2023 e 2024 e, em 2027, vão se encontrar pela primeira vez na Série A, um jogo em Novo Horizonte e outro em Mirassol.</p>
+
+<p>Segundo o ge, “as torcidas se tornaram rivais com a multiplicação dos confrontos nos últimos tempos”. A rivalidade já começou nas redes: em 11 de dezembro, quando um usuário desejou ao Tigre o rebaixamento em último, o perfil oficial do FURIA Novorizontino respondeu que “esse lugar já está reservado para o Mirassol”, como mostrou o Metrópoles. Há uma ironia no nome: a principal organizada do Mirassol se chama <strong>Fúria do Leão</strong>, segundo as páginas da própria torcida. Em 2027, o Tigre que virou FURIA vai encarar a Fúria do vizinho.</p>
+
+<p>Fora de campo, as diretorias se elogiam. Na apresentação do FURIA Novorizontino, o investidor Roberto de Biasi disse ao ge: “Fora do campo, nós somos amigos, parceiros e admiradores do trabalho que é feito pelo Júnior (Antunes) e pelo Mirassol”. A rivalidade saudável, de provocação e música, é o melhor cenário para as duas cidades.</p>
+
+<h2>A chegada da FURIA: novos torcedores, nova arquibancada</h2>
+<p>A parceria anunciada em 26 de novembro trouxe uma comunidade que não existia em Novo Horizonte: os fãs da FURIA, a organização de esportes eletrônicos que tem Neymar entre os sócios e um time na Kings League. O primeiro encontro aconteceu em 30 de novembro, quando uma caravana saiu do Jorjão rumo à Trident Arena, em São Paulo, para empurrar a FURIA FC na Kings Cup. Segundo a organização da caravana, a bateria ficou por conta da <strong>Dezorganizada</strong>, e o pedido era lotar a arena de preto e amarelo.</p>
+
+<p>O clube também chamou a cidade para dentro da mudança. Em dezembro, torcedores, influenciadores e designers de Novo Horizonte passaram um fim de semana na sede da FURIA para ajudar a criar as camisas de 2027, segundo nota oficial. A camisa saiu com a pantera da FURIA ao lado do escudo do Tigre e dividiu opiniões, como o portal mostrou em <a href="/noticias/dois-escudos-camisa-furia-novorizontino-2027-torcida-repercussao">Dois escudos no peito dividem a torcida</a>.</p>
+
+<p>É aqui que mora o maior desafio da torcida em 2027. De um lado, a tradição de 1985, o Tigre, o hino herdado do antigo Grêmio Esportivo. Do outro, um público jovem, digital, que conheceu o clube pela FURIA e pode estar em qualquer lugar do país. Como o portal defendeu em <a href="/noticias/opiniao-torcida-novorizontino-era-furia-todos-jogam-junto">Arquibancada, rádio e redes: na era FURIA, todo torcedor do Tigre joga junto</a>, ninguém é dono do Tigre. A torcida que vai dar certo é a que soma.</p>
+
+<h2>O que muda para a torcida em 2027</h2>
+<ul>
+  <li><b>A casa continua o Jorjão.</b> Na coletiva de apresentação da parceria, o clube garantiu que todos os jogos como mandante em 2027 serão em Novo Horizonte. A ideia de levar partidas ao Pacaembu, que circulou depois do anúncio, foi descartada.</li>
+  <li><b>Visitante vai encher o estádio.</b> Na volta da final do Paulistão de 2026, no Jorjão, o Palmeiras recebeu 5.964 ingressos e o Novorizontino ficou com 5.849, segundo números divulgados pelo clube e publicados pelo Palmeiras Online. Na Série A, com os grandes clubes do país no calendário, a disputa por espaço na arquibancada vai ser rotina.</li>
+  <li><b>Organizada tem regra.</b> Pela Lei Geral do Esporte (Lei 14.597/2023), toda torcida organizada precisa manter um cadastro atualizado dos membros, com foto e documentos, e responde, junto com dirigentes e membros, pelos danos causados no estádio, nos arredores ou no trajeto. A torcida que promover tumulto ou violência pode ser impedida de ir a jogos por até cinco anos.</li>
+  <li><b>Biometria.</b> A mesma lei exige identificação biométrica nos estádios com mais de 20 mil lugares. O Jorjão tem capacidade para 16 mil, segundo o clube, mas os grandes estádios onde o Tigre vai jogar como visitante já usam o sistema.</li>
+  <li><b>Ingresso e sócio.</b> A venda oficial é pela Total Ticket e pelo programa de sócio-torcedor do clube, na plataforma Eu Sou Torcedor, que promete prioridade na compra e benefícios em parceiros. Até a tarde de 21 de dezembro, o site ainda não mostrava jogos à venda.</li>
+</ul>
+
+<h3>Na estreia, em Itaquera</h3>
+<p>O primeiro jogo do FURIA Novorizontino é contra o Corinthians, em 10 de janeiro, na Neo Química Arena. O Corinthians ainda não abriu a venda nem informou o setor da torcida visitante. O portal explica <a href="/noticias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar">como chegar a Itaquera</a> e publica uma matéria nova assim que os ingressos saírem. Para quem vem de fora ver o Tigre em casa, há os guias de <a href="/noticias/como-chegar-novo-horizonte-jorjao-carro-onibus-aviao">como chegar ao Jorjão</a> e de <a href="/noticias/onde-se-hospedar-novo-horizonte-jogo-jorjao-catanduva-rio-preto">onde se hospedar</a>.</p>
+
+<h2>Análise: a torcida que a Série A pede</h2>
+<p>A história da torcida do Tigre mostra três coisas. A primeira é <b>resistência</b>: a Garra do Tigre existia antes do clube atual e atravessou os anos sem futebol profissional na cidade. A segunda é <b>potencial</b>: quando o jogo é grande ou o momento é decisivo, Novo Horizonte coloca quase um em cada cinco moradores no estádio, como mostrou o recorde de 2024 contado pelo ge e pela TV Cultura. A terceira é <b>irregularidade</b>: na rotina da Série B, a arquibancada esvaziou, e o clube precisou de campanhas para enchê-la.</p>
+
+<p>Na Série A, o ponto de vista muda. O clube terá mais visibilidade, mais dinheiro de TV e uma marca nacional, a FURIA, para atrair público. Mas o risco é real: se o torcedor da cidade não ocupar o Jorjão, quem vai ocupar é o visitante, como já aconteceu na final do Paulistão. Para o portal, o caminho passa por ingresso acessível, horários que ajudem quem trabalha na cana e no comércio, caravanas organizadas e uma relação mais próxima entre clube e organizadas, sem perder a cultura de paz que a Garra mostrou com os Guerreiros de Limeira.</p>
+
+<p>E você, de que lado da arquibancada fica? Conta pra gente no Bate-Bola da Torcida, logo abaixo, e responda a enquete. Se você faz parte de uma torcida ou grupo de torcedores do Tigre que não aparece aqui, fale com a redação: este guia vai crescer em novas matérias.</p>
+
+<p class="m-credito">Fontes: <a href="https://www.instagram.com/garradotigre/" target="_blank" rel="noopener">Instagram da Garra do Tigre</a> e <a href="https://www.facebook.com/garradotigre1985/" target="_blank" rel="noopener">página no Facebook</a>; <a href="https://novohorizonte.siscam.com.br/Vereadores/Proposituras/27?documento=141" target="_blank" rel="noopener">Câmara Municipal de Novo Horizonte (moções 87/2015 e 108/2026)</a> e registros de proposituras da Câmara (moção 21/2023); <a href="https://www.estadao.com.br/esportes/futebol/torcida-fanatica-e-trunfo-do-novorizontino-contra-o-palmeiras/" target="_blank" rel="noopener">Estadão</a>; <a href="https://www.youtube.com/watch?v=e6FsTX5P0ko" target="_blank" rel="noopener">TV Novorizontino (2016)</a>; vídeos de torcedores no YouTube sobre <a href="https://www.youtube.com/watch?v=BYOfABfuRRk" target="_blank" rel="noopener">o encontro com os Guerreiros</a> e <a href="https://www.youtube.com/watch?v=XHIqAGbKjU4" target="_blank" rel="noopener">a paz em Limeira (2015)</a>; <a href="https://pt.wikipedia.org/wiki/Gr%C3%AAmio_Novorizontino" target="_blank" rel="noopener">Wikipédia</a>; <a href="https://www.lance.com.br/futebol-nacional/figuras-da-torcida-sheik-do-acesso-e-a-voz-do-novorizontino-na-luta-para-sair-do-quase.html" target="_blank" rel="noopener">Lance! (14/06/2025)</a>; <a href="https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/09/18/lider-da-serie-b-novorizontino-tem-a-terceira-pior-media-de-publico-da-competicao.ghtml" target="_blank" rel="noopener">ge (18/09/2026)</a>, <a href="https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/03/embalado-e-cada-vez-mais-perto-do-acesso-novorizontino-bate-seu-recorde-de-publico-nesta-serie-b.ghtml" target="_blank" rel="noopener">ge (03/11/2026)</a>, <a href="https://ge.globo.com/sp/tem-esporte/futebol/noticia/2026/12/04/a-nova-rivalidade-da-serie-a-conheca-diferencas-e-semelhancas-entre-mirassol-e-novorizontino.ghtml" target="_blank" rel="noopener">ge (04/12/2026)</a> e <a href="https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2024/09/16/novorizontino-bate-seu-recorde-de-publico-e-coloca-quase-20percent-da-populacao-no-estadio-entenda.ghtml" target="_blank" rel="noopener">ge (16/09/2024)</a>; <a href="https://www.futebolinterior.com.br/torcida-bate-recorde-novorizontino/" target="_blank" rel="noopener">Futebol Interior (03/11/2026)</a>; site oficial do clube: <a href="https://www.gremionovorizontino.com.br/estrutura/" target="_blank" rel="noopener">estrutura do Jorjão</a>, <a href="https://www.gremionovorizontino.com.br/2026/10/26/novorizontino-lanca-ingresso-solidario-e-convoca-torcida-para-jogos-decisivos-da-serie-b-no-jorjao/" target="_blank" rel="noopener">Ingresso Solidário</a>, <a href="https://www.gremionovorizontino.com.br/2026/11/08/gremio-novorizontino-e-serie-a/" target="_blank" rel="noopener">jogo do acesso</a>, <a href="https://www.gremionovorizontino.com.br/2025/01/20/novorizontino-recebe-a-inter-nesta-terca-no-jorjao-taca-do-paulistao-estara-na-praca-da-fonte/" target="_blank" rel="noopener">taça na Praça da Fonte</a> e <a href="https://www.gremionovorizontino.com.br/2026/12/09/furia-novorizontino-reune-torcedores-influenciadores-e-designers-locais-para-co-criar-suas-camisas-oficiais-para-2027/" target="_blank" rel="noopener">cocriação das camisas</a>; <a href="https://www.metropoles.com/esportes/na-elite-do-brasileirao-furia-novorizontino-provoca-mirassol-nas-redes" target="_blank" rel="noopener">Metrópoles (11/12/2026)</a>; <a href="https://www.facebook.com/furiadoleaodemirassol/" target="_blank" rel="noopener">página da Torcida Fúria do Leão</a>; <a href="https://palmeirasonline.com/2026/03/03/torcida-do-palmeiras-tera-maioria-dos-ingressos-para-volta-da-final-contra-novorizontino/" target="_blank" rel="noopener">Palmeiras Online (03/03/2026)</a>; <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14597.htm" target="_blank" rel="noopener">Lei 14.597/2023, artigos 148, 178, 183 e 184</a>; <a href="https://novorizontino.eusoutorcedor.com.br/" target="_blank" rel="noopener">programa de sócio-torcedor</a>; matérias do Portal O Novorizontino sobre a <a href="/noticias/caravana-novo-horizonte-kings-cup-furia">caravana da Kings Cup</a> e a <a href="/noticias/coletiva-furia-novorizontino-ao-vivo">coletiva da parceria</a>. Imagem: foto de Juan Rodrigues/Novorizontino (divulgação do clube), tratada pelo Portal O Novorizontino.</p>
+`;
+
 const JORJAO_SERIE_A_2027 = `
 <p class="m-credito">Capa: projeção conceitual em vista aérea · Fotos: Portal O Novorizontino · Projeções: estudo conceitual do portal, sem vínculo com o clube</p>
 
@@ -4276,6 +4381,32 @@ const JORJAO_SERIE_A_2027 = `
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-guia-torcidas-novorizontino',
+    titulo: 'Guia das torcidas do FURIA Novorizontino: da Garra do Tigre de 1985 ao Sheik do Acesso e à era FURIA',
+    slug: 'torcida-organizada-novorizontino-guia-garra-do-tigre-furia',
+    categoria: 'Torcida',
+    resumo_ia: 'Quem empurra o Tigre: a Garra do Tigre, organizada fundada em 1985, antes do clube atual; o Sheik do Acesso; os números de público do Jorjão; o rival Mirassol no Clássico da 017; a chegada da comunidade FURIA e o que muda para a torcida na Série A de 2027.',
+    titulo_seo: 'Torcida organizada do Novorizontino: o guia completo 2027',
+    descricao_seo: 'Garra do Tigre, Sheik do Acesso, público do Jorjão, o rival Mirassol e a era FURIA: o guia da torcida do FURIA Novorizontino para a Série A 2027.',
+    palavras_chave: ['torcida organizada novorizontino', 'torcida novorizontino', 'torcida do novorizontino', 'Garra do Tigre', 'Garra do Tigre Novorizontino', 'Sheik do Acesso', 'torcida FURIA Novorizontino', 'Clássico da 017', 'Novorizontino x Mirassol', 'público Jorjão', 'sócio torcedor Novorizontino'],
+    faq: [
+      { pergunta: 'Qual é a torcida organizada do Novorizontino?', resposta: 'A principal é a Garra do Tigre, que se apresenta como torcida oficial do Novorizontino desde 1985, do tempo do antigo Grêmio Esportivo Novorizontino. A Câmara de Novo Horizonte aprovou moções de aplauso à torcida em 2015, 2023 e 2026.' },
+      { pergunta: 'Quem é o Sheik do Acesso?', resposta: 'É o personagem criado pelo torcedor Cristiano Alves Marinho, cabeleireiro de Novo Horizonte, que ia aos jogos decisivos vestido de sheik para chamar o acesso à Série A, como contou ao Lance! em 2025.' },
+      { pergunta: 'Qual é o maior rival do Novorizontino?', resposta: 'O Mirassol. O jogo é chamado de Clássico da 017, por causa do DDD da região, ou de Clássico Tião, de Tigre mais Leão. Em 2027 os dois se enfrentam pela primeira vez na Série A.' },
+      { pergunta: 'Qual é o recorde de público do Jorjão?', resposta: 'Segundo o clube, 22 mil pessoas, em Novorizontino x Bragantino, no Paulistão de 1990. Em 2026, o maior público foi de 10.899, na semifinal do Paulistão contra o Corinthians, e o jogo do acesso teve 7.529 presentes.' },
+      { pergunta: 'Onde o FURIA Novorizontino vai jogar em casa em 2027?', resposta: 'No Estádio Jorge Ismael de Biasi, o Jorjão, em Novo Horizonte. O clube disse na coletiva da parceria com a FURIA que todos os jogos como mandante serão na cidade.' },
+    ],
+    enquete: { pergunta: 'Como você torce pelo Tigre?', opcoes: ['Na Garra do Tigre', 'Na arquibancada, sem organizada', 'Cheguei com a FURIA', 'De longe, pela TV e redes'] },
+    conteudo: GUIA_TORCIDAS.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/torcida-organizada-novorizontino-guia-garra-do-tigre-furia.webp',
+    capa_mobile: '/img/materias/torcida-organizada-novorizontino-guia-garra-do-tigre-furia-mobile.webp',
+    credito_capa: 'Foto: Juan Rodrigues/Novorizontino (divulgação) · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-21T12:00:00-03:00',
+    fonte_nome: 'Garra do Tigre (redes); Câmara Municipal de Novo Horizonte; Estadão; Lance!; ge; Futebol Interior; Metrópoles; site oficial do clube; Lei 14.597/2023; Portal O Novorizontino',
+    fonte_url: 'https://www.onovorizontino.com.br/noticias/torcida-organizada-novorizontino-guia-garra-do-tigre-furia',
+  },
   {
     id: 'estatica-jorjao-serie-a-2027-projecao',
     titulo: 'Do alambrado à arena conectada: como o Jorjão pode se transformar para a Série A de 2027',
