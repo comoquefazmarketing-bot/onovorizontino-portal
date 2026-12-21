@@ -14,5 +14,21 @@ export async function GET() {
     'Em uma frase curta, diga o nome do estádio do Novorizontino.',
     { maxTokens: 120, timeoutMs: 20000 },
   );
-  return NextResponse.json({ ok: !!r, provedor: provedorIa, ms: Date.now() - t, r });
+  // Diagnóstico do gateway (sem expor o token).
+  let fonte = 'nenhum', tok = '';
+  try {
+    const ctx = (globalThis as unknown as Record<symbol, { get?: () => { headers?: Record<string, string> } } | undefined>)[Symbol.for('@vercel/request-context')]?.get?.();
+    if (ctx?.headers?.['x-vercel-oidc-token']) { tok = ctx.headers['x-vercel-oidc-token']; fonte = 'header'; }
+  } catch { /* */ }
+  if (!tok && process.env.VERCEL_OIDC_TOKEN) { tok = process.env.VERCEL_OIDC_TOKEN; fonte = 'env'; }
+  let status = 0, corpo = '';
+  if (tok) {
+    const g = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
+      method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${tok}` },
+      body: JSON.stringify({ model: process.env.AI_GATEWAY_MODEL || 'google/gemini-3.1-flash-lite', max_tokens: 60, messages: [{ role: 'user', content: 'Diga oi.' }] }),
+      cache: 'no-store',
+    });
+    status = g.status; corpo = (await g.text()).slice(0, 400);
+  }
+  return NextResponse.json({ ok: !!r, provedor: provedorIa, ms: Date.now() - t, r, gateway: { fonte, status, corpo } });
 }
