@@ -5,6 +5,22 @@
     {
       "path": "/api/tigre-fc/cron-processar",
       "schedule": "0 23 * * *"
+    },
+    {
+      "path": "/api/tigre-fc/auto",
+      "schedule": "*/10 * * * *"
+    },
+    {
+      "path": "/api/tigre-fc/redacao",
+      "schedule": "2-59/10 * * * *"
+    },
+    {
+      "path": "/api/newsletter/programa",
+      "schedule": "4-59/10 * * * *"
+    },
+    {
+      "path": "/api/social/x",
+      "schedule": "6-59/10 * * * *"
     }
   ],
   "git": {
