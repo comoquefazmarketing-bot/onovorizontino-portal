@@ -6,7 +6,7 @@ import { perguntarJson, provedorIa } from '@/lib/tigre-fc/ia';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 30;
 
-export async function GET() {
+export async function GET(req: Request) {
   if (process.env.VERCEL_ENV !== 'preview') return NextResponse.json({ ok: false }, { status: 404 });
   const t = Date.now();
   const r = await perguntarJson<{ resposta?: string }>(
@@ -25,7 +25,7 @@ export async function GET() {
   if (tok) {
     const g = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
       method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${tok}` },
-      body: JSON.stringify({ model: process.env.AI_GATEWAY_MODEL || 'google/gemini-3.1-flash-lite', max_tokens: 60, messages: [{ role: 'user', content: 'Diga oi.' }] }),
+      body: JSON.stringify({ model: new URL(req.url).searchParams.get('modelo') || process.env.AI_GATEWAY_MODEL || 'zai/glm-5.3', max_tokens: 60, messages: [{ role: 'user', content: 'Diga oi.' }] }),
       cache: 'no-store',
     });
     status = g.status; corpo = (await g.text()).slice(0, 400);
