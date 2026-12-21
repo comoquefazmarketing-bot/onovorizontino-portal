@@ -4712,13 +4712,13 @@ const GUI_NEGAO_OK_EMPRESTIMO = `
   <div class="m-barra"><i style="width: 29%"></i></div>
   <div class="m-hud-leg"><span>Gráfico: jogos e gols pelo Corinthians por temporada</span><span>Fontes: Itatiaia e Goal</span></div>
 </div>
-<p>No total, são <strong>48 jogos, 23 como titular, 7 gols e 2 assistências</strong> pelo Corinthians, segundo a Itatiaia. Há uma divergência pequena para 2026: a ESPN fala em 26 partidas, e a Itatiaia e o Goal, em 24. Os dois gols são consenso.</p>
+<p>No total, são <strong>48 jogos, 23 como titular, 7 gols e 2 assistências</strong> pelo Corinthians, segundo a Itatiaia. O contrato com o clube paulista vai até 2030, com multa rescisória de <strong>R$ 140 milhões</strong> para clubes brasileiros e de 100 milhões de euros para o exterior, valores divulgados na renovação e publicados pelo Meu Timão e pela Itatiaia. Há uma divergência pequena para 2026: a ESPN fala em 26 partidas, e a Itatiaia e o Goal, em 24. Os dois gols são consenso.</p>
 <p>A leitura dos números é clara. Em 2025, ele foi titular em mais da metade dos jogos e marcou um gol a cada cinco partidas. Em 2026, virou opção de banco: foi titular em menos de quatro de cada dez jogos e marcou um gol a cada 12. Segundo a ESPN, ele não vai ter espaço com o técnico Clarence Seedorf em 2027. É exatamente o perfil de jogador que um empréstimo pode recuperar.</p>
 
 <h2>Como o caso chegou até aqui</h2>
 <ol class="m-linha">
   <li><time>02.09</time><div><b>O primeiro "não"</b>O Corinthians recusa o Le Mans e, segundo a Gazeta Esportiva, também ofertas de clubes da Polônia, da Turquia, da Espanha e da MLS.</div></li>
-  <li><time>16.12</time><div><b>O Inter entra</b>O Internacional tenta o empréstimo, segundo o ge, e oferece uma troca envolvendo Alan Patrick, segundo o Meu Timão.</div></li>
+  <li><time>16.12</time><div><b>O Inter entra</b>O Internacional tenta o empréstimo, segundo o ge. Segundo o Meu Timão e a TMC, oferece uma troca envolvendo o meia Alan Patrick; segundo o UOL, as conversas também envolviam uma obrigação de compra de 4 milhões de euros ligada a metas.</div></li>
   <li><time>17.12</time><div><b>O Tigre na disputa</b>TMC e Meu Timão noticiam a proposta do Novorizontino: um ano de empréstimo e R$ 1 milhão. A CNN diz que os dois clubes já acertaram as bases com o jogador.</div></li>
   <li><time>19.12</time><div><b>A prioridade</b>O Bolavip informa que o Tigre passou à frente e cita opção de compra de 2 milhões de euros. A ESPN revela o interesse do Göztepe.</div></li>
   <li><time>20.12</time><div><b>O freio</b>O UOL fala em travas com o Inter; a Itatiaia diz que a ida ao Inter esfriou; o ABCD Jornal diz que o Corinthians espera ofertas do exterior.</div></li>
@@ -4761,7 +4761,7 @@ const GUI_NEGAO_OK_EMPRESTIMO = `
 <h2>O que vem agora</h2>
 <p>O próximo passo é o anúncio de um dos clubes, ou a notícia de que chegou proposta do exterior. Pela informação de Magrão, a data a observar é <strong>4 de janeiro</strong>. Quando houver fato novo, o portal publica uma nova matéria. O andamento de todas as negociações do Tigre fica no <a href="/mercado">Placar do Mercado</a>. Para relembrar o caso, leia as matérias sobre a <a href="/noticias/gui-negao-corinthians-furia-novorizontino-internacional-disputa-proposta">disputa com o Inter</a> e sobre a <a href="/noticias/gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe">prioridade do Tigre</a>.</p>
 
-<p class="m-credito">Fontes: Rádio Itatiaia (21/12, 12h54, e 20/12, 10h28), CNN Brasil (21/12, 13h23, com base na Itatiaia; 17/12; 27/12/2025), Band, Os Donos da Bola (21/12, 14h, e perfil oficial do programa no TikTok), Oeste Esporte (21/12), UOL (20/12), ABCD Jornal (20/12), ESPN (19/12), Bolavip (19/12), Goal (18/12), Esporte News Mundo via Terra (18/12), ge (16/12), Meu Timão, TMC e Gazeta Esportiva (02/09). Foto do jogador: reprodução. Fundo da capa: Juan Rodrigues/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
+<p class="m-credito">Fontes: Rádio Itatiaia (21/12, 12h54, e 20/12, 10h28), CNN Brasil (21/12, 13h23, com base na Itatiaia; 17/12; 27/12/2025), Band, Os Donos da Bola (21/12, 14h, e perfil oficial do programa no TikTok), Oeste Esporte (21/12), UOL (20/12), ABCD Jornal (20/12), ESPN (19/12), Bolavip (19/12), Goal (18/12), Esporte News Mundo via Terra (18/12), ge (16/12), Meu Timão, TMC (17/12) e Gazeta Esportiva (02/09). Foto do jogador: reprodução. Fundo da capa: Juan Rodrigues/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
