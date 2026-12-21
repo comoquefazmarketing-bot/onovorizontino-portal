@@ -222,6 +222,7 @@ export async function rodarX(): Promise<string | null> {
       return `X: ligado; ${slugs.length} matérias antigas ficaram de fora`;
     }
 
+    if (await kv(['EXISTS', 'x:pausa'])) return null;
     const dia = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
     const kDia = `x:dia:${dia}`;
     if (Number((await kv(['GET', kDia])) ?? 0) >= LIMITE_DIA) return null;
@@ -230,7 +231,7 @@ export async function rodarX(): Promise<string | null> {
     const estreia = [];
     for (const slug of ESTREIA) {
       const m = materias.find((x) => x.slug === slug);
-      if (m && !(await kv(['SISMEMBER', 'x:estreia', slug]))) estreia.push(m);
+      if (m && !(await kv(['SISMEMBER', 'x:estreia2', slug]))) estreia.push(m);
     }
     const novas = materias
       .filter((m) => agora - new Date(m.criado_em).getTime() < JANELA_MS)
@@ -238,12 +239,13 @@ export async function rodarX(): Promise<string | null> {
     for (const m of [...estreia, ...novas]) {
       const daEstreia = estreia.includes(m);
       if (!daEstreia && (await kv(['SISMEMBER', K_POSTADAS, m.slug]))) continue;
-      if (daEstreia) await kv(['SADD', 'x:estreia', m.slug]); // tenta uma vez só
       const r = await postarNoX(textoDoPost(m, await chamadaDaMateria(m).catch(() => null)));
       // Duplicado (403) também conta como postado, para não insistir.
       if (r.ok || r.status === 403) {
-        await kvPipeline([['SADD', K_POSTADAS, m.slug], ['INCR', kDia], ['EXPIRE', kDia, 172800]]);
+        await kvPipeline([['SADD', K_POSTADAS, m.slug], ['SADD', 'x:estreia2', m.slug], ['INCR', kDia], ['EXPIRE', kDia, 172800]]);
       }
+      // Sem crédito (402) ou limite de taxa (429): espera 1 h antes de tentar de novo.
+      if (r.status === 402 || r.status === 429) await kv(['SET', 'x:pausa', String(r.status), 'EX', 3600]);
       return r.ok ? `X: postou "${m.titulo.slice(0, 60)}"` : `X: falhou (${r.status}) ${(r.motivo ?? '').slice(0, 80)}`;
     }
     return null;
