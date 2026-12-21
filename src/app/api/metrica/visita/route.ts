@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
   const s = lerSessao(req);
   if (s) { try { await registrarTrilha(s.uid, p); } catch { /* idem */ } }
   // O agendador do GitHub atrasa horas; as visitas do site servem de relógio para o post no X
-  // (no máximo uma checagem a cada 5 min, depois da resposta, sem atrasar a página).
+  // (no máximo uma checagem a cada 15 min, depois da resposta, sem atrasar a página).
   after(() => rodarXSeHora().catch(() => null));
   return new NextResponse(null, { status: 204 });
 }

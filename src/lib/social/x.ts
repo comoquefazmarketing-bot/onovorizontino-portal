@@ -255,7 +255,7 @@ export async function rodarX(): Promise<string | null> {
 /** Chamada a cada visita do site: roda no máximo uma vez a cada 5 minutos. */
 export async function rodarXSeHora() {
   if (process.env.X_AUTOPOST === 'off' || !xConfigurado() || !kvDisponivel) return null;
-  if ((await kv(['SET', 'x:relogio', '1', 'NX', 'EX', 300])) !== 'OK') return null;
+  if ((await kv(['SET', 'x:relogio', '1', 'NX', 'EX', 900])) !== 'OK') return null;
   const r = await rodarX();
   if (r) await registrar(r).catch(() => null);
   await bomDiaX().catch((e) => registrar(`X bom dia: ${(e as Error).message}`).catch(() => null));
