@@ -9,7 +9,6 @@ import CTSection        from '@/components/sections/CTSection';
 import TigreFCShowcase  from '@/components/sections/TigreFCShowcase';
 import NovaEraFuria     from '@/components/sections/NovaEraFuria';
 import PartidaEncontrada from '@/components/home/PartidaEncontrada';
-import { jsonLdSeguro } from '@/lib/html-seguro';
 import ContagemJogo from '@/components/tigre-fc/ContagemJogo';
 import PlacarTorcida from '@/components/tigre-fc/jogador/PlacarTorcida';
 import PlacarMercado from '@/components/portal/PlacarMercado';
@@ -50,56 +49,12 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
 };
 
-/* ── JSON-LD — Organization + WebSite ──────────────────────────────────── */
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': 'https://www.onovorizontino.com.br/#organization',
-      name: 'O Novorizontino',
-      url: 'https://www.onovorizontino.com.br',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://www.onovorizontino.com.br/assets/logos/LOGO - O NOVORIZONTINO.png',
-      },
-      sameAs: ['https://www.instagram.com/o_novorizontino'],
-      contactPoint: {
-        '@type': 'ContactPoint',
-        email: 'comoquefazmarketing@gmail.com',
-        contactType: 'editorial',
-        availableLanguage: 'Portuguese',
-      },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': 'https://www.onovorizontino.com.br/#website',
-      url: 'https://www.onovorizontino.com.br',
-      name: 'O Novorizontino',
-      description: 'Mídia independente do torcedor do FURIA Novorizontino',
-      publisher: { '@id': 'https://www.onovorizontino.com.br/#organization' },
-      inLanguage: 'pt-BR',
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: 'https://www.onovorizontino.com.br/noticias?q={search_term_string}',
-        },
-        'query-input': 'required name=search_term_string',
-      },
-    },
-  ],
-};
+/* JSON-LD da organização e do site: agora no layout raiz (src/lib/seo/organizacao.ts), em todas as páginas. */
 
 /* ── Página ─────────────────────────────────────────────────────────────── */
 export default function Home() {
   return (
     <>
-      {/* JSON-LD — injetado no <head> via script */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLd) }}
-      />
 
 
       <main className="min-h-screen bg-bg">

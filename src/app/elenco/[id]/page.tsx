@@ -24,7 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Enquanto o jogador não entrou em campo a página é quase só números zerados: fica fora do Google
   // (o AdSense e o Google tratam como página de pouco conteúdo). Volta sozinha ao índice no primeiro jogo dele.
   const n = await numerosDoAtleta(a.id);
-  const semNumeros = n.jogos === 0;
+  // Exceção (mercado): jogador com pelo menos 2 matérias do portal sobre ele, ou com a chegada/negociação no Placar do
+  // Mercado, já tem conteúdo de verdade na página. É agora que a torcida busca "nome + Novorizontino".
+  const temConteudo = materiasDoAtleta(a.nome).length >= 2 || Boolean(mercadoDoAtleta(a.nome, a.id));
+  const semNumeros = n.jogos === 0 && !temConteudo;
   return {
     ...(semNumeros ? { robots: { index: false, follow: true } } : {}),
     title: `${titulo} | Portal O Novorizontino`,

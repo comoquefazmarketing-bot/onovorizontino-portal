@@ -14,6 +14,9 @@ export function garantirMetricas(): Promise<void> {
       { query: `CREATE TABLE IF NOT EXISTS tfc_visitas_online (visitante text PRIMARY KEY, visto_em timestamptz NOT NULL DEFAULT now(), caminho text)` },
       { query: `CREATE TABLE IF NOT EXISTS tfc_visitas_origem (dia date NOT NULL, origem text NOT NULL, entradas integer NOT NULL DEFAULT 0, PRIMARY KEY (dia, origem))` },
       { query: `CREATE TABLE IF NOT EXISTS tfc_visitas_paginas (dia date NOT NULL, caminho text NOT NULL, pageviews integer NOT NULL DEFAULT 0, PRIMARY KEY (dia, caminho))` },
+      // Página de entrada por origem: mostra quais páginas o Google (e as IAs, o Instagram...) trazem gente.
+      { query: `CREATE TABLE IF NOT EXISTS tfc_visitas_entradas (dia date NOT NULL, origem text NOT NULL, caminho text NOT NULL, entradas integer NOT NULL DEFAULT 0,
+                PRIMARY KEY (dia, origem, caminho))` },
     ]).then(() => undefined)).catch((e) => { pronto = null; throw e; });
   }
   return pronto;
@@ -64,6 +67,8 @@ export async function registrarVisita(req: NextRequest, caminho: string, referre
     const o = origemDe(referrer);
     if (o !== 'interno') qs.push({ query: `INSERT INTO tfc_visitas_origem (dia, origem, entradas) VALUES ($1, $2, 1)
       ON CONFLICT (dia, origem) DO UPDATE SET entradas = tfc_visitas_origem.entradas + 1`, params: [dia, o] });
+    if (o !== 'interno') qs.push({ query: `INSERT INTO tfc_visitas_entradas (dia, origem, caminho, entradas) VALUES ($1, $2, $3, 1)
+      ON CONFLICT (dia, origem, caminho) DO UPDATE SET entradas = tfc_visitas_entradas.entradas + 1`, params: [dia, o, caminho] });
   }
   if (Math.random() < 0.02) qs.push({ query: `DELETE FROM tfc_visitas_online WHERE visto_em < now() - interval '1 day'` });
   await sqlTransacao(qs);
@@ -160,3 +165,56 @@ export async function painel() {
   };
 }
 export type Painel = Awaited<ReturnType<typeof painel>>;
+
+// ─── Painel de SEO e audiência (admin) ──────────────────────────────────────────────────────────────────
+// Metas da semana da estreia (palavras do Felipe, 14/12): 750 visitantes e 4.000 páginas vistas entre 10 e 16/01/2027.
+export const META_ESTREIA = { inicio: '2027-01-10', fim: '2027-01-16', visitantes: 750, paginas: 4000, partida: { visitantes: 179, paginas: 1114, semana: '7 a 13/12' } };
+
+/** Busca orgânica, páginas de entrada, desempenho das matérias e a meta da estreia. */
+export async function painelSeo() {
+  await garantirMetricas();
+  const HOJE = `(now() AT TIME ZONE 'America/Sao_Paulo')::date`;
+  const porDia = await sql(`SELECT d.dia::date::text AS dia,
+      COALESCE((SELECT sum(entradas) FROM tfc_visitas_origem o WHERE o.dia = d.dia::date AND o.origem = 'busca'), 0) AS busca,
+      COALESCE((SELECT sum(entradas) FROM tfc_visitas_origem o WHERE o.dia = d.dia::date AND o.origem = 'ia'), 0) AS ia,
+      COALESCE((SELECT sum(entradas) FROM tfc_visitas_origem o WHERE o.dia = d.dia::date), 0) AS entradas,
+      COALESCE((SELECT sum(pageviews) FROM tfc_visitas v WHERE v.dia = d.dia::date), 0) AS pv,
+      (SELECT count(*) FROM tfc_visitas_unicos u WHERE u.dia = d.dia::date) AS unicos
+    FROM generate_series(${HOJE} - 27, ${HOJE}, interval '1 day') AS d(dia) ORDER BY 1`);
+  const entradasBusca = await sql(`SELECT caminho, sum(entradas) AS n FROM tfc_visitas_entradas WHERE origem = 'busca' AND dia > ${HOJE} - 28
+    GROUP BY caminho ORDER BY 2 DESC LIMIT 15`);
+  const entradasIa = await sql(`SELECT caminho, sum(entradas) AS n FROM tfc_visitas_entradas WHERE origem = 'ia' AND dia > ${HOJE} - 28
+    GROUP BY caminho ORDER BY 2 DESC LIMIT 8`);
+  const origens28 = await sql(`SELECT origem, sum(entradas) AS n FROM tfc_visitas_origem WHERE dia > ${HOJE} - 28 GROUP BY origem ORDER BY 2 DESC`);
+  const paginas28 = await sql(`SELECT caminho, sum(pageviews) AS pv FROM tfc_visitas_paginas WHERE dia > ${HOJE} - 28 GROUP BY caminho`);
+  const [meta] = await sql(`SELECT COALESCE((SELECT sum(pageviews) FROM tfc_visitas WHERE dia BETWEEN $1::date AND $2::date), 0) AS pv,
+      (SELECT count(*) FROM tfc_visitas_unicos WHERE dia BETWEEN $1::date AND $2::date) AS unicos`, [META_ESTREIA.inicio, META_ESTREIA.fim]);
+  const [s7] = await sql(`SELECT COALESCE((SELECT sum(pageviews) FROM tfc_visitas WHERE dia > ${HOJE} - 7), 0) AS pv,
+      (SELECT count(*) FROM tfc_visitas_unicos WHERE dia > ${HOJE} - 7) AS unicos,
+      COALESCE((SELECT sum(entradas) FROM tfc_visitas_origem WHERE origem = 'busca' AND dia > ${HOJE} - 7), 0) AS busca,
+      COALESCE((SELECT sum(entradas) FROM tfc_visitas_origem WHERE origem = 'busca' AND dia BETWEEN ${HOJE} - 13 AND ${HOJE} - 7), 0) AS busca_ant`);
+
+  // Matérias dos últimos 14 dias com as páginas vistas de cada uma (das mais lidas às que ninguém achou).
+  const { todasMaterias } = await import('@/lib/materias-auto');
+  const pvPorCaminho = new Map(paginas28.map((l) => [l.caminho!, n(l.pv)]));
+  const limite = Date.now() - 14 * 86400000;
+  const materias = (await todasMaterias()).filter((m) => new Date(m.criado_em).getTime() >= limite).map((m) => ({
+    slug: m.slug, titulo: m.titulo, criado_em: m.criado_em, categoria: m.categoria,
+    pv: pvPorCaminho.get(`/noticias/${m.slug}`) ?? 0,
+    temSeo: Boolean(m.titulo_seo && m.descricao_seo), palavras: (m.conteudo ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length,
+  })).sort((a, b) => b.pv - a.pv);
+
+  const total = (k: 'busca' | 'entradas') => porDia.reduce((t, l) => t + n(l[k]), 0);
+  return {
+    atualizadoEm: new Date().toISOString(),
+    porDia: porDia.map((l) => ({ dia: l.dia!, busca: n(l.busca), ia: n(l.ia), entradas: n(l.entradas), pv: n(l.pv), unicos: n(l.unicos) })),
+    semana: { pv: n(s7.pv), unicos: n(s7.unicos), busca: n(s7.busca), buscaAnterior: n(s7.busca_ant) },
+    fatiaBusca28: total('entradas') ? Math.round((total('busca') / total('entradas')) * 1000) / 10 : 0,
+    origens28: origens28.map((l) => ({ origem: l.origem!, n: n(l.n) })),
+    entradasBusca: entradasBusca.map((l) => ({ caminho: l.caminho!, n: n(l.n) })),
+    entradasIa: entradasIa.map((l) => ({ caminho: l.caminho!, n: n(l.n) })),
+    materias,
+    meta: { ...META_ESTREIA, atual: { pv: n(meta.pv), unicos: n(meta.unicos) } },
+  };
+}
+export type PainelSeo = Awaited<ReturnType<typeof painelSeo>>;

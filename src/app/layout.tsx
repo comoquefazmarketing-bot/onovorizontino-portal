@@ -7,6 +7,9 @@ import ContadorVisitas from '@/components/shell/ContadorVisitas';
 import AdSenseScript from '@/components/ads/AdSenseScript';
 import { ADSENSE_CLIENT } from '@/lib/adsense';
 import Script from 'next/script';
+import { grafoSiteLd } from '@/lib/seo/organizacao';
+import { OG_PADRAO } from '@/lib/seo/og';
+import { jsonLdSeguro } from '@/lib/html-seguro';
 
 const barlow = Barlow_Condensed({
   subsets: ['latin'],
@@ -27,6 +30,11 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.onovorizontino.com.br'),
   title: 'O Novorizontino',
   description: 'Mídia independente do torcedor do FURIA Novorizontino',
+  applicationName: 'Portal O Novorizontino',
+  // Padrão para as páginas que não definem a própria prévia (cada página que define openGraph substitui este bloco).
+  openGraph: { type: 'website', locale: 'pt_BR', siteName: 'O Novorizontino', images: [OG_PADRAO] },
+  twitter: { card: 'summary_large_image', site: '@ONovorizontino', images: [OG_PADRAO.url] },
+  category: 'news',
   // Google Discover só mostra imagem grande (e dá muito mais cliques) com max-image-preview:large.
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
   manifest: '/manifest.json',
@@ -54,6 +62,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="apple-touch-icon" href="/assets/icon-192.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
+        {/* Feed RSS (no head de todas as páginas; pelo metadata sumiria nas páginas que definem o canonical):
+            Google Notícias, Discover ("Seguir" no Chrome) e leitores de notícia acham as matérias novas por aqui. */}
+        <link rel="alternate" type="application/rss+xml" title="Portal O Novorizontino" href="https://www.onovorizontino.com.br/feed.xml" />
+        {/* Quem é o portal (NewsMediaOrganization + WebSite), igual em todas as páginas. Ver src/lib/seo/organizacao.ts */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(grafoSiteLd) }} />
       </head>
       <body className="bg-bg font-body antialiased">
         <AppShell>{children}</AppShell>

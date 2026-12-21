@@ -23,6 +23,7 @@ import ApoieChamada from '@/components/portal/ApoieChamada';
 import AnuncioAdSense from '@/components/ads/AnuncioAdSense';
 import CardQuemE from '@/components/tigre-fc/quem-e/CardQuemE';
 import PartidaEncontrada from '@/components/home/PartidaEncontrada';
+import { timeLd } from '@/lib/seo/organizacao';
 
 const SITE_NAME = 'Portal O Novorizontino';
 const ORG_ID    = 'https://www.onovorizontino.com.br/#organization';
@@ -248,6 +249,8 @@ export default async function NoticiaSlugPage({ params }: Props) {
       '@id': articleUrl,
     },
     articleSection: post.categoria ?? 'Notícias',
+    // Liga a matéria à entidade do time (Wikipedia + site oficial) para o Google entender de quem se fala.
+    about: timeLd,
     inLanguage: 'pt-BR',
     isAccessibleForFree: true,
   };
