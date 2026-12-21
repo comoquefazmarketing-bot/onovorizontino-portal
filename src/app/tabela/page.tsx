@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { TABELA_PAULISTAO_2027, PAULISTAO_2027, TAG_PAULISTA_LABEL } from '@/data/tigre-fc-2027';
 import { CLUBE } from '@/data/clube';
 import { jsonLdSeguro } from '@/lib/html-seguro';
+import UltimasDoAssunto from '@/components/portal/UltimasDoAssunto';
 
 export const revalidate = 600;
 const SITE = 'https://www.onovorizontino.com.br';
@@ -95,6 +96,7 @@ export default async function TabelaPage() {
           <Link href="/elenco" className="rounded-2xl border border-white/10 p-4 hover:border-[#F5C400]/60"><p className="font-black uppercase italic">Elenco 2027</p><p className="text-xs text-zinc-400">Jogadores, números e notas</p></Link>
           <Link href="/noticias/novorizontino-campeao-serie-b-2026-acesso-serie-a" className="rounded-2xl border border-white/10 p-4 hover:border-[#F5C400]/60"><p className="font-black uppercase italic">Série B 2026</p><p className="text-xs text-zinc-400">Como o Tigre foi campeão</p></Link>
         </div>
+        <UltimasDoAssunto assunto="paulistao-2027" titulo="Últimas do Paulistão 2027" />
       </div>
     </main>
   );

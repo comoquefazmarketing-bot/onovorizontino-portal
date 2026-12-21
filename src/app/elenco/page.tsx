@@ -5,10 +5,13 @@ import Link from 'next/link';
 import { ELENCO_2027, POSICAO_LABEL, POSICAO_PLURAL, type Posicao } from '@/data/tigre-fc-2027';
 import { jsonLdSeguro } from '@/lib/html-seguro';
 import { CLUBE } from '@/data/clube';
+import UltimasDoAssunto from '@/components/portal/UltimasDoAssunto';
 
 export const metadata: Metadata = {
-  title: `Elenco do ${CLUBE} 2027: jogadores, números e notas da torcida | Portal O Novorizontino`,
-  description: `Conheça todos os jogadores do elenco do ${CLUBE} para 2027: posição, camisa, contrato, notícias e as notas da torcida.`,
+  // Search Console (28 dias até 20/12): "jogadores de novorizontino" teve 147 impressões em 8º e nenhum clique.
+  // O título passa a começar pelo que a torcida digita.
+  title: `Jogadores do Novorizontino 2027: elenco completo do ${CLUBE} | O Novorizontino`,
+  description: `Todos os jogadores do Novorizontino para 2027: elenco do ${CLUBE} por posição, número da camisa, contrato, reforços e as últimas notícias de cada um.`,
   alternates: { canonical: 'https://www.onovorizontino.com.br/elenco' },  ...compartilhamento({ titulo: `Elenco do ${CLUBE} 2027`, descricao: `Conheça todos os jogadores do elenco do ${CLUBE} para 2027: posição, camisa, contrato, notícias e as notas da torcida.`, url: 'https://www.onovorizontino.com.br/elenco' }),
 };
 const ORDEM: Posicao[] = ['GOL', 'LAT', 'ZAG', 'VOL', 'MEI', 'ATA'];
@@ -32,8 +35,8 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(ld) }} />
       <div className="mx-auto max-w-5xl px-4 pt-10">
         <p className="text-[10px] font-black uppercase tracking-[0.35em] text-[#F5C400]">{CLUBE} · Temporada 2027</p>
-        <h1 className="mt-1 text-5xl font-black uppercase italic tracking-tighter">Elenco</h1>
-        <p className="mt-2 text-sm text-zinc-400">{ELENCO_2027.length} jogadores. Toque num jogador para ver números, notícias e as notas da torcida.</p>
+        <h1 className="mt-1 text-5xl font-black uppercase italic tracking-tighter">Elenco 2027</h1>
+        <p className="mt-2 text-sm text-zinc-400">Os {ELENCO_2027.length} jogadores do Novorizontino para 2027, por posição. Toque num jogador para ver números, notícias e as notas da torcida.</p>
         <Link href="/mercado" className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[#F5C400]/50 bg-[#F5C400]/10 px-4 py-2.5 text-xs font-black uppercase tracking-widest text-[#F5C400] hover:bg-[#F5C400]/20">
           Chegadas e saídas no Placar do Mercado →
         </Link>
@@ -71,6 +74,7 @@ export default function Page() {
             </ul>
           </section>
         ))}
+        <UltimasDoAssunto assunto="mercado" titulo="Últimas do mercado do Tigre" />
       </div>
     </main>
   );
