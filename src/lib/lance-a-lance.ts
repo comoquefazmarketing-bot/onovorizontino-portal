@@ -15,6 +15,7 @@ const slugify = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowe
 
 export async function depoisDaLeitura(p: Partida, ref: number, v: AoVivo) {
   if (p.simulacao) return;
+  if (v.estado !== 'post' && v.escalacao) await import('@/lib/social/x').then((x) => x.escalacaoNoX(p, v)).catch(() => null);
   if (v.estado === 'in' || v.estado === 'post') await avisarLances(p, ref, v);
   if (v.estado === 'post') await publicarResultado(p, v);
 }
@@ -35,6 +36,7 @@ async function avisarLances(p: Partida, ref: number, v: AoVivo) {
   }
   await kv(['EXPIRE', chave, 7 * 86400]).catch(() => null);
   if (!novos.length) return;
+  await import('@/lib/social/x').then((x) => x.lancesNoX(p, novos)).catch(() => null);
   const quem = await sql(`SELECT id FROM tfc_usuarios WHERE NOT banido AND NOT bot LIMIT 5000`);
   if (!quem.length) return;
   const { salvarAvisos } = await import('@/lib/tigre-fc/social');
