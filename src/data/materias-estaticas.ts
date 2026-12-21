@@ -4612,7 +4612,183 @@ const PATRICK_REUNIAO_DECISIVA = `
 <p class="m-credito">Fontes: ge (21/12), UOL (20/12), TuFutbolero (21/12, com base no ge), Jorge Nicola (R7), reproduzido pelo Blog do São Paulo (21/12), ESPN (20/12), SPFC.net (19/12), Lance!, Avante Meu Tricolor (com dados do Sofascore), Gazeta Esportiva, Tribuna de Jundiaí, Transfermarkt, ogol e tabela da CBF. Foto do jogador: Divulgação/FURIA Novorizontino. Fundo da capa: Juan Rodrigues/FURIA Novorizontino. Artes: Portal O Novorizontino.</p>
 `;
 
+const GUI_NEGAO_OK_EMPRESTIMO = `
+<p class="m-credito">Mercado · informações de Itatiaia, CNN Brasil, Band, UOL, ABCD Jornal, ESPN, Goal, Gazeta Esportiva e Oeste Esporte · Foto do jogador: reprodução</p>
+
+<p>O caso <strong>Gui Negão</strong> ganhou nesta segunda-feira (21) a notícia mais forte desde que o FURIA Novorizontino entrou na disputa. Segundo a <strong>Rádio Itatiaia</strong>, o Corinthians deu "ok" para emprestar o atacante de 19 anos ao Tigre por uma temporada. Pelo relato, o clube paulista vai receber <strong>R$ 1 milhão</strong>, o Novorizontino vai pagar <strong>todo o salário</strong> do jogador e vai ter direito a uma <strong>taxa de vitrine de 15%</strong> se ele for vendido durante o empréstimo. E há uma novidade que muda a conta: segundo a Itatiaia, o acordo <strong>não vai ter opção de compra</strong>.</p>
+
+<p>Mas o negócio ainda não está fechado. O próprio texto da Itatiaia, publicado às 12h54, diz que o Corinthians "está próximo de acertar" a cessão. E, às 14h, o comentarista Magrão, no programa Os Donos da Bola, da Band, trouxe uma condição: o empréstimo ao Novorizontino só vai sair se não chegar uma proposta do exterior até janeiro. <strong>Até a publicação desta matéria, nem o Corinthians nem o FURIA Novorizontino tinham anunciado acordo.</strong></p>
+
+<div class="m-stats">
+  <div><b>R$ 1 mi</b><span>ao Corinthians</span></div>
+  <div><b>15%</b><span>taxa de vitrine</span></div>
+  <div><b>100%</b><span>do salário com o Tigre</span></div>
+  <div><b>0</b><span>opção de compra</span></div>
+</div>
+<p class="m-credito">Termos publicados pela Itatiaia em 21/12, às 12h54. Nenhum dos clubes confirmou os números.</p>
+
+<div class="m-painel">
+  <h3>Situação em 21/12, fim da tarde</h3>
+  <p><b>Encaminhado, segundo a Itatiaia.</b> Condicionado à falta de proposta do exterior até janeiro, segundo Magrão, na Band. <b>Sem anúncio oficial</b> de Corinthians ou FURIA Novorizontino. O portal trata o caso como negociação em andamento.</p>
+</div>
+
+<h2>O que a Itatiaia publicou, ponto a ponto</h2>
+<p>A reportagem é de Iúri Medeiros, repórter da Itatiaia que acompanha o Corinthians. Segundo ele, o jovem quer ter mais minutos em campo e vê o clube do interior paulista como uma oportunidade de se desenvolver. Estes são os termos descritos:</p>
+<table class="m-tabela">
+  <thead><tr><th>Item</th><th>O que a Itatiaia publicou</th></tr></thead>
+  <tbody>
+    <tr><td>Formato</td><td>Empréstimo por uma temporada</td></tr>
+    <tr><td>Pagamento ao Corinthians</td><td>R$ 1 milhão pela cessão</td></tr>
+    <tr><td>Salário</td><td>Pago integralmente pelo Novorizontino</td></tr>
+    <tr><td>Taxa de vitrine</td><td>15% se o atacante for negociado durante o empréstimo</td></tr>
+    <tr class="m-destaque"><td>Opção de compra</td><td><b>Não vai existir</b></td></tr>
+  </tbody>
+</table>
+<p>Meia hora depois, às 13h23, a <strong>CNN Brasil</strong> publicou a mesma informação com o título "Corinthians aprova empréstimo de Gui Negão ao Novorizontino" e o verbo no passado: "acertou". Há um detalhe importante para o torcedor: a própria CNN informa, no fim do texto, que a matéria foi produzida com base no conteúdo da Itatiaia, que é parceira da emissora. Ou seja, <strong>não são duas apurações independentes</strong>, e sim uma apuração publicada em dois lugares. Por isso, o portal considera a Itatiaia como a fonte da informação e o texto original dela, que fala em "próximo de acertar", como a versão de referência.</p>
+
+<h2>A versão que pede calma</h2>
+<p>Ao mesmo tempo, dois relatos indicam que o Corinthians ainda olha para fora antes de assinar.</p>
+<ul>
+  <li><strong>Band, 21/12, 14h:</strong> no Os Donos da Bola, Magrão disse que, se Gui Negão não receber proposta do exterior até janeiro, o Corinthians vai emprestá-lo ao Novorizontino. Pela leitura do portal, a informação é compatível com a da Itatiaia: o Tigre seria o destino, mas só depois de a janela internacional passar sem uma oferta melhor.</li>
+  <li><strong>ABCD Jornal, 20/12, 11h55:</strong> no domingo, o jornal do Grande ABC escreveu que o Corinthians "engessa" as conversas e espera ofertas maiores. Segundo o texto, a diretoria prefere uma venda definitiva, por causa da crise financeira, e acredita que o mercado europeu pode oferecer mais. O jornal também registrou que o Tigre chegou a aparecer em vantagem por se dispor a pagar o salário.</li>
+  <li><strong>UOL, 20/12:</strong> segundo o UOL, o estafe do jogador não tem pressa e trabalha com a possibilidade de resolver o futuro dele na virada do ano. O portal também informou que o Novorizontino acenou com o salário integral e até com um valor maior, além da vitrine da Série A.</li>
+</ul>
+<p>Quem está do outro lado da mesa também existe. Segundo a Itatiaia, um clube da <strong>Polônia</strong> já formalizou proposta ao Corinthians, e um clube da <strong>Turquia</strong> sinalizou que vai apresentar outra. A ESPN identificou o turco como o <strong>Göztepe</strong>, que, segundo a emissora, estuda um empréstimo, ainda sem oferta oficial. O clube polonês não foi identificado nas reportagens consultadas.</p>
+
+<h2>As versões lado a lado</h2>
+<table class="m-tabela">
+  <thead><tr><th>Veículo</th><th>Quando</th><th>O que disse</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td>Itatiaia</td><td>21/12, 12h54</td><td>Corinthians dá "ok" e está próximo de acertar o empréstimo ao Tigre, sem opção de compra</td></tr>
+    <tr><td>CNN Brasil</td><td>21/12, 13h23</td><td>Mesma informação, com base na Itatiaia, tratada como acerto</td></tr>
+    <tr><td>Band (Magrão)</td><td>21/12, 14h</td><td>Empréstimo ao Tigre só sai se não houver proposta do exterior até janeiro</td></tr>
+    <tr><td>Oeste Esporte</td><td>21/12, 10h</td><td>Nenhum dos destinos estava confirmado na manhã de segunda</td></tr>
+    <tr><td>ABCD Jornal</td><td>20/12, 11h55</td><td>Corinthians prefere vender e espera ofertas maiores do exterior</td></tr>
+    <tr><td>Itatiaia</td><td>20/12, 10h28</td><td>A ida para o Internacional esfriou</td></tr>
+    <tr><td>ESPN</td><td>19/12</td><td>Göztepe estuda empréstimo; Corinthians prioriza uma venda</td></tr>
+  </tbody>
+</table>
+
+<h2>A grande mudança: sem opção de compra</h2>
+<p>No domingo (20), o portal mostrou que, segundo o Bolavip, a proposta do Tigre previa uma <strong>opção de compra de 2 milhões de euros</strong> ao fim do empréstimo. A versão da Itatiaia desta segunda diz o contrário: <strong>o contrato não vai prever compra</strong>. São duas versões diferentes, de veículos diferentes, e nenhum dos clubes esclareceu qual vale. O portal registra as duas.</p>
+<p>Se a versão da Itatiaia se confirmar, o desenho do negócio muda de natureza. Com opção de compra, o Tigre teria o direito de ficar com o atacante se ele desse certo. Sem ela, vai ser um <strong>aluguel de um ano</strong>: o Novorizontino paga pela cessão e pelo salário, aproveita o jogador em 2027 e o devolve ao Corinthians no fim. A compensação para o caso de o atacante explodir é a taxa de vitrine, que só vale para uma venda feita durante o empréstimo.</p>
+
+<h3>Quanto o empréstimo pode custar ao Tigre</h3>
+<p>O valor da cessão foi publicado. O salário, não. A única cifra que circulou foi a do Esporte News Mundo, reproduzida pelo Terra em 18 de dezembro: cerca de <strong>R$ 200 mil por mês</strong>, ante os R$ 120 mil que ele recebe hoje. Com esse número, o portal fez a conta abaixo. É uma <strong>projeção</strong>, não um dado oficial, e não inclui encargos trabalhistas.</p>
+<div class="m-hud">
+  <div class="m-hud-top"><span>Cessão ao Corinthians (Itatiaia)</span><span><b>R$ 1 milhão</b></span></div>
+  <div class="m-barra"><i style="width: 29%"></i></div>
+  <div class="m-hud-top"><span>12 meses de salário a R$ 200 mil (Esporte News Mundo)</span><span><b>R$ 2,4 milhões</b></span></div>
+  <div class="m-barra"><i style="width: 71%"></i></div>
+  <div class="m-hud-top"><span>Total projetado para a temporada</span><span><b>cerca de R$ 3,4 milhões</b></span></div>
+  <div class="m-barra"><i style="width: 100%"></i></div>
+  <div class="m-hud-leg"><span>Gráfico: projeção do portal, sem encargos</span><span>Fontes: Itatiaia e Esporte News Mundo (via Terra)</span></div>
+</div>
+<p>Para comparar: em setembro, segundo a Gazeta Esportiva, o Le Mans, da França, ofereceu 200 mil euros por um empréstimo até maio de 2027, com opção de compra de 6,2 milhões de euros, e foi recusado. No câmbio do UOL, a cessão francesa daria cerca de R$ 1,2 milhão. Ou seja, o Tigre vai pagar um valor parecido pela cessão, mas, pelos números de hoje, sem a opção de compra.</p>
+
+<h3>Quanto a vitrine pode render</h3>
+<p>A taxa de vitrine é a parte do negócio que pode fazer o empréstimo dar lucro. Ela só entra em jogo se o Corinthians vender o atacante enquanto ele estiver em Novo Horizonte. Os detalhes de cálculo não foram divulgados pela Itatiaia. A simulação abaixo parte de duas premissas publicadas: o Corinthians tem <strong>80% dos direitos econômicos</strong> do jogador, segundo a Gazeta Esportiva e a CNN Brasil, e os 15% incidiriam sobre o que o Corinthians recebesse. O câmbio é o usado pelo UOL em 20/12, de cerca de R$ 6,06 por euro.</p>
+<table class="m-tabela">
+  <thead><tr><th>Cenário de venda</th><th>Corinthians recebe (80%)</th><th>Tigre (15%)</th></tr></thead>
+  <tbody>
+    <tr><td>€ 6,2 mi (opção do Le Mans, Gazeta)</td><td>€ 4,96 mi</td><td><b>cerca de € 744 mil (R$ 4,5 mi)</b></td></tr>
+    <tr><td>€ 20 mi (maior valor sinalizado, CNN, dez/2025)</td><td>€ 16 mi</td><td><b>€ 2,4 mi (R$ 14,5 mi)</b></td></tr>
+    <tr><td>€ 25 mi (pedida do Corinthians, CNN, dez/2025)</td><td>€ 20 mi</td><td><b>€ 3 mi (R$ 18,2 mi)</b></td></tr>
+  </tbody>
+</table>
+<p class="m-credito">Simulação do portal. Os valores de venda são referências publicadas pela imprensa, não propostas atuais. A base de cálculo da taxa pode ser outra no contrato.</p>
+<p>Os números mostram por que o modelo interessa aos dois lados. O Corinthians mantém o jogador e ganha dinheiro agora. O Tigre aposta que a vitrine da Série A pode valorizar o atacante, e que parte dessa valorização volte para Novo Horizonte se ele for vendido no meio do ano.</p>
+
+<h2>O retrospecto de Gui Negão</h2>
+<p>Revelado no Corinthians, Gui Negão subiu ao profissional em 2025 e teve um primeiro ano marcante, com participação no título da Copa do Brasil. Em 2026, perdeu espaço. Os números abaixo são os publicados pela Itatiaia nesta segunda e pelo Goal. Os de titularidade e gols em 2025 resultam da diferença entre o total da carreira e o ano de 2026.</p>
+<div class="m-hud">
+  <div class="m-hud-top"><span>Jogos em 2025</span><span><b>24</b> (14 como titular)</span></div>
+  <div class="m-barra"><i style="width: 100%"></i></div>
+  <div class="m-hud-top"><span>Jogos em 2026</span><span><b>24</b> (9 como titular)</span></div>
+  <div class="m-barra"><i style="width: 100%"></i></div>
+  <div class="m-hud-top"><span>Gols em 2025</span><span><b>5</b></span></div>
+  <div class="m-barra"><i style="width: 71%"></i></div>
+  <div class="m-hud-top"><span>Gols em 2026</span><span><b>2</b></span></div>
+  <div class="m-barra"><i style="width: 29%"></i></div>
+  <div class="m-hud-leg"><span>Gráfico: jogos e gols pelo Corinthians por temporada</span><span>Fontes: Itatiaia e Goal</span></div>
+</div>
+<p>No total, são <strong>48 jogos, 23 como titular, 7 gols e 2 assistências</strong> pelo Corinthians, segundo a Itatiaia. Há uma divergência pequena para 2026: a ESPN fala em 26 partidas, e a Itatiaia e o Goal, em 24. Os dois gols são consenso.</p>
+<p>A leitura dos números é clara. Em 2025, ele foi titular em mais da metade dos jogos e marcou um gol a cada cinco partidas. Em 2026, virou opção de banco: foi titular em menos de quatro de cada dez jogos e marcou um gol a cada 12. Segundo a ESPN, ele não vai ter espaço com o técnico Clarence Seedorf em 2027. É exatamente o perfil de jogador que um empréstimo pode recuperar.</p>
+
+<h2>Como o caso chegou até aqui</h2>
+<ol class="m-linha">
+  <li><time>02.09</time><div><b>O primeiro "não"</b>O Corinthians recusa o Le Mans e, segundo a Gazeta Esportiva, também ofertas de clubes da Polônia, da Turquia, da Espanha e da MLS.</div></li>
+  <li><time>16.12</time><div><b>O Inter entra</b>O Internacional tenta o empréstimo, segundo o ge, e oferece uma troca envolvendo Alan Patrick, segundo o Meu Timão.</div></li>
+  <li><time>17.12</time><div><b>O Tigre na disputa</b>TMC e Meu Timão noticiam a proposta do Novorizontino: um ano de empréstimo e R$ 1 milhão. A CNN diz que os dois clubes já acertaram as bases com o jogador.</div></li>
+  <li><time>19.12</time><div><b>A prioridade</b>O Bolavip informa que o Tigre passou à frente e cita opção de compra de 2 milhões de euros. A ESPN revela o interesse do Göztepe.</div></li>
+  <li><time>20.12</time><div><b>O freio</b>O UOL fala em travas com o Inter; a Itatiaia diz que a ida ao Inter esfriou; o ABCD Jornal diz que o Corinthians espera ofertas do exterior.</div></li>
+  <li><time>21.12</time><div><b>O "ok"</b>A Itatiaia publica que o Corinthians deu aval ao empréstimo ao Tigre, sem opção de compra. À tarde, Magrão condiciona o negócio a janeiro.</div></li>
+</ol>
+
+<h2>Onde ele entraria no Tigre</h2>
+<p>O ataque é o setor que mais mudou no elenco para 2027. O artilheiro Robson não renovou, segundo o clube. Para o setor, o FURIA Novorizontino já anunciou <strong>Carlos Eduardo</strong> e <strong>Pedro Perotti</strong>, centroavante que fez 18 gols em 2026, segundo a Gazeta Esportiva, e renovou com <strong>Ronald Barcellos</strong>. Em entrevista exclusiva ao portal, o executivo Edgard Montemor disse que o clube deve trazer <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">dois centroavantes</a>.</p>
+<p>Gui Negão seria a peça jovem do grupo. Pelo regulamento da Série A 2027, ele poderia entrar na Lista B, reservada a atletas Sub-23, e não ocuparia uma das 30 vagas da lista principal, como o portal explicou na matéria sobre as <a href="/noticias/regras-serie-a-2027-o-que-muda-furia-novorizontino">novas regras</a>.</p>
+
+<h2>Projeção: o que pode acontecer agora</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Cenário 1: o Tigre leva</h3>
+    <p>Sem oferta do exterior, o Corinthians vai assinar o empréstimo nos termos da Itatiaia. Depois vêm os exames, a assinatura e o anúncio. O atacante vai poder ser inscrito no Paulistão e na Série A, e o Tigre vai ter um ano de vitrine para valorizá-lo.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Cenário 2: o exterior atravessa</h3>
+    <p>Se a Polônia melhorar a proposta, ou se o Göztepe formalizar uma oferta de compra, o Corinthians pode preferir vender. É o que indicam a Band e o ABCD Jornal. O Tigre perderia o jogador sem custo e voltaria ao mercado.</p>
+  </div>
+</div>
+<p>Há ainda um calendário que pressiona todo mundo. O Corinthians volta aos treinos em 26 de dezembro, segundo a Oeste Esporte, e a estreia dos dois clubes no Paulistão é justamente o confronto entre eles, no fim de semana de <strong>10 de janeiro</strong>, com mando do Corinthians, segundo a tabela-base da Federação Paulista citada pela Oeste Esporte. Se o empréstimo depender da janela internacional, a definição pode ficar para perto dessa data. Nenhuma das reportagens consultadas fala em cláusula que impeça o atacante de enfrentar o Corinthians.</p>
+
+<h2>Os pontos de vista</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Por que vale a pena</h3>
+    <p><b>Custo previsível:</b> um ano, sem compromisso de compra. <b>Vitrine que rende:</b> os 15% podem trazer dinheiro em caso de venda. <b>Perfil:</b> juventude e títulos num ataque de veteranos. <b>Sinal ao mercado:</b> o Tigre disputou e, pelos relatos, venceu o Inter na preferência por um jovem de clube grande.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Por que pode não compensar</h3>
+    <p><b>Sem opção:</b> se ele brilhar, o lucro maior fica com o Corinthians. <b>Produção recente:</b> dois gols em 2026. <b>Custo alto para o porte:</b> a projeção passa de R$ 3 milhões no ano. <b>Incerteza:</b> o negócio ainda pode cair até janeiro.</p>
+  </div>
+</div>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Na opinião do portal, a notícia de hoje é real como apuração e importante como sinal: é a primeira vez que um veículo de grande alcance diz que o Corinthians aceitou os termos do Tigre. Mas ela ainda não é um acordo assinado. A informação tem uma origem só, a Itatiaia, e a CNN apenas a reproduziu. E, horas depois, a Band trouxe uma condição que pode empurrar tudo para janeiro.</p>
+<p>Também vale olhar para o desenho do contrato. Um empréstimo sem opção de compra protege o caixa do Tigre agora, mas limita o ganho depois. Para o FURIA Novorizontino, o negócio faz mais sentido como reforço esportivo de um ano do que como investimento. Se der certo em campo, ótimo. O retorno financeiro vai depender de uma venda feita pelo Corinthians no meio do caminho.</p>
+
+<h2>O que vem agora</h2>
+<p>O próximo passo é o anúncio de um dos clubes, ou a notícia de que chegou proposta do exterior. Quando houver fato novo, o portal publica uma nova matéria. O andamento de todas as negociações do Tigre fica no <a href="/mercado">Placar do Mercado</a>. Para relembrar o caso, leia as matérias sobre a <a href="/noticias/gui-negao-corinthians-furia-novorizontino-internacional-disputa-proposta">disputa com o Inter</a> e sobre a <a href="/noticias/gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe">prioridade do Tigre</a>.</p>
+
+<p class="m-credito">Fontes: Rádio Itatiaia (21/12, 12h54, e 20/12, 10h28), CNN Brasil (21/12, 13h23, com base na Itatiaia; 17/12; 27/12/2025), Band, Os Donos da Bola (21/12, 14h), Oeste Esporte (21/12), UOL (20/12), ABCD Jornal (20/12), ESPN (19/12), Bolavip (19/12), Goal (18/12), Esporte News Mundo via Terra (18/12), ge (16/12), Meu Timão, TMC e Gazeta Esportiva (02/09). Foto do jogador: reprodução. Fundo da capa: Juan Rodrigues/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-gui-negao-ok-emprestimo',
+    titulo: 'Corinthians dá "ok" para emprestar Gui Negão ao FURIA Novorizontino, segundo a Itatiaia; Band diz que negócio depende de janeiro',
+    slug: 'gui-negao-corinthians-ok-emprestimo-furia-novorizontino-sem-opcao-compra',
+    categoria: 'Mercado',
+    resumo_ia: 'Segundo a Itatiaia, o Corinthians aceita emprestar Gui Negão ao Tigre por um ano, por R$ 1 milhão, com salário pago pelo Novorizontino, vitrine de 15% e sem opção de compra. A Band diz que o negócio só sai se não vier proposta do exterior até janeiro. Veja custo, vitrine, números e cenários.',
+    titulo_seo: 'Gui Negão no Novorizontino: Corinthians dá ok, diz Itatiaia',
+    descricao_seo: 'Corinthians aceita emprestar Gui Negão ao FURIA Novorizontino por um ano, sem opção de compra, segundo a Itatiaia. Termos, custo, vitrine e o que falta.',
+    palavras_chave: ['Gui Negão Novorizontino', 'Gui Negão empréstimo', 'Gui Negão Corinthians', 'Corinthians empresta Gui Negão', 'Gui Negão opção de compra', 'taxa de vitrine Gui Negão', 'mercado Novorizontino', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Gui Negão vai jogar no Novorizontino em 2027?', resposta: 'Segundo a Itatiaia, o Corinthians deu ok e está próximo de acertar o empréstimo por uma temporada. Até 21 de dezembro, nenhum dos clubes tinha anunciado acordo.' },
+      { pergunta: 'Quais são os termos do empréstimo de Gui Negão?', resposta: 'Segundo a Itatiaia, R$ 1 milhão ao Corinthians, salário pago integralmente pelo Novorizontino, taxa de vitrine de 15% em caso de venda durante o empréstimo e nenhuma opção de compra.' },
+      { pergunta: 'O empréstimo de Gui Negão ainda pode cair?', resposta: 'Sim. Na Band, Magrão disse que o Corinthians só vai emprestar o atacante ao Novorizontino se não chegar proposta do exterior até janeiro. Um clube da Polônia já fez proposta e um da Turquia sinalizou outra, segundo a Itatiaia.' },
+    ],
+    enquete: { pergunta: 'Empréstimo de Gui Negão sem opção de compra: vale para o Tigre?', opcoes: ['Vale, é reforço para 2027', 'Só valeria com opção de compra', 'Não vale o custo'] },
+    conteudo: GUI_NEGAO_OK_EMPRESTIMO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/gui-negao-corinthians-ok-emprestimo-furia-novorizontino-sem-opcao-compra.webp',
+    capa_mobile: '/img/materias/gui-negao-corinthians-ok-emprestimo-furia-novorizontino-sem-opcao-compra-mobile.webp',
+    credito_capa: 'Foto do jogador: reprodução · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-21T14:40:00-03:00',
+    fonte_nome: 'Rádio Itatiaia; CNN Brasil; Band',
+    fonte_url: 'https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-paulista/corinthians/corinthians-da-ok-para-emprestimo-de-gui-negao-ao-novorizontino/',
+  },
   {
     id: 'estatica-patrick-reuniao-decisiva',
     titulo: 'Patrick: reunião decisiva com o São Paulo vai discutir pagamento à vista ou em parcelas',
