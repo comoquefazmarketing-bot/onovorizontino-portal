@@ -9,7 +9,8 @@
   ],
   "git": {
     "deploymentEnabled": {
-      "ux-shell-fantasy-3d": false
+      "ux-shell-fantasy-3d": false,
+      "claude/reserva-estatica": false
     }
   }
 }

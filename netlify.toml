@@ -1,0 +1,9 @@
+# Reserva estática do portal (só para emergência, se a Vercel pausar).
+# Gera as páginas fixas em out/ sem nenhuma senha: notícias, matérias e páginas institucionais.
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"

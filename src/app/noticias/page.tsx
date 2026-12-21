@@ -37,7 +37,7 @@ export default async function NoticiasPage({
 }: {
   searchParams: Promise<{ categoria?: string; q?: string }>;
 }) {
-  const { categoria, q } = await searchParams;
+  const categoria = undefined as string | undefined; const q = undefined as string | undefined; void searchParams; // reserva estática: sem filtro
   const query = q?.trim() ?? '';
 
   let url = `${SUPA_URL}/rest/v1/postagens?select=id,titulo,slug,categoria,imagem_capa,criado_em,resumo_ia,autor_ia&order=criado_em.desc&limit=40`;

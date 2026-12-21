@@ -1,3 +1,4 @@
+export const dynamic = 'force-static';
 import { MetadataRoute } from 'next';
 import { todasMaterias } from '@/lib/materias-auto';
 import { ELENCO_2027, TABELA_PAULISTAO_2027 } from '@/data/tigre-fc-2027';
@@ -7,7 +8,7 @@ const BASE = 'https://www.onovorizontino.com.br';
 const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPA_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
-export const revalidate = 3600; // regenera a cada hora
+
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Busca postagens via REST (sem cookie/auth — compatível com edge/ISR)

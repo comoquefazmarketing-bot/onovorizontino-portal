@@ -1,3 +1,4 @@
+export const dynamic = 'force-static';
 // Sitemap do Google Notícias: só matérias das últimas 48 horas, no formato news:news.
 import { todasMaterias } from '@/lib/materias-auto';
 

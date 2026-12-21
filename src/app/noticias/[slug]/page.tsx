@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getMateriaEstatica, materiasRelacionadas, type MateriaEstatica } from '@/data/materias-estaticas';
+import { getMateriaEstatica, materiasRelacionadas, materiasPublicadas, type MateriaEstatica } from '@/data/materias-estaticas';
 import type { Metadata } from 'next';
 
 import ComentariosNoticia from '@/components/comentarios/ComentariosNoticia';
@@ -30,7 +30,8 @@ const LOGO_URL  = 'https://www.onovorizontino.com.br/assets/logos/LOGO%20-%20O%2
 const BYLINE    = 'Redação O Novorizontino';
 
 export const revalidate = 60;
-export const dynamicParams = true;
+export const dynamicParams = false;
+export function generateStaticParams() { return materiasPublicadas().map((m) => ({ slug: m.slug })); }
 
 const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPA_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
