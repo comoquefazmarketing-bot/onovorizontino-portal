@@ -27,7 +27,7 @@ export interface Movimento {
   atletaId?: string;
 }
 
-export const MERCADO_ATUALIZADO_EM = '2026-12-21';
+export const MERCADO_ATUALIZADO_EM = '2026-12-22';
 
 /** Projeção da diretoria, mostrada enquanto não há chegadas anunciadas. */
 export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez reforços, alguns já com pré-contrato, segundo o assessor executivo Marcio Flores ao portal.', materia: 'exclusivo-marcio-flores-novorizontino-dez-reforcos-2027' };
@@ -35,6 +35,7 @@ export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez re
 export const MERCADO_2027: Movimento[] = [
   // ── Chegadas (mais recentes primeiro)
   { nome: 'Neto Moura', posicao: 'Volante', tipo: 'chegada', status: 'oficial', clube: 'Mirassol', detalhe: '30 anos; recordista de jogos do Mirassol; contrato não divulgado', fonte: 'FURIA Novorizontino (Instagram oficial, 21/12)', materia: 'neto-moura-oficial-furia-novorizontino-volante-recordista-mirassol', data: '2026-12-21' },
+  { nome: 'Eduardo', posicao: 'Meia', tipo: 'chegada', status: 'oficial', clube: 'Mirassol', detalhe: '37 anos; artilheiro do Mirassol em 2026; campeão da Libertadores 2024; contrato não divulgado', fonte: 'FURIA Novorizontino (anúncio oficial, 22/12)', materia: 'eduardo-oficial-furia-novorizontino-meia-campeao-libertadores-artilheiro-mirassol', data: '2026-12-22' },
   { nome: 'Perotti', posicao: 'Centroavante', tipo: 'chegada', status: 'oficial', clube: 'Sport', detalhe: '29 anos; pré-contrato para 2027 e 2028', fonte: 'FURIA Novorizontino (X e site oficial, 16/12)', materia: 'perotti-acerta-furia-novorizontino-atacante-sport', data: '2026-12-16' },
   { nome: 'Kauan Alemão', posicao: 'Zagueiro', tipo: 'chegada', status: 'oficial', clube: 'Athletico-PR', detalhe: 'Volta de empréstimo e integra o elenco 2027', fonte: 'FURIA Novorizontino (site oficial, 16/12)', data: '2026-12-16' },
   { nome: 'Marcelo Hermes', posicao: 'Lateral-esquerdo', tipo: 'chegada', status: 'oficial', clube: 'Criciúma', detalhe: '31 anos; contrato não divulgado', fonte: 'FURIA Novorizontino (Itatiaia, 15/12)', materia: 'marcelo-hermes-furia-novorizontino-2027', data: '2026-12-15' },
@@ -50,7 +51,6 @@ export const MERCADO_2027: Movimento[] = [
 
   // ── Em negociação / em aberto
   { nome: 'Gui Negão', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Corinthians', detalhe: 'Empréstimo; o Tigre tem prioridade, segundo o Bolavip. Inter e Göztepe também interessados; nada assinado', fonte: 'Bolavip e ESPN (19/12); Diário do Grande ABC (20/12)', materia: 'gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe', data: '2026-12-20' },
-  { nome: 'Eduardo', posicao: 'Meia', tipo: 'negociacao', status: 'encaminhado', clube: 'Mirassol', detalhe: '37 anos; encaminhado, segundo o ge; sem anúncio do clube', fonte: 'ge e Lucas Rossafa (18/12)', materia: 'eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados', data: '2026-12-18' },
   { nome: 'Patrick', posicao: 'Zagueiro', tipo: 'negociacao', status: 'encaminhado', detalhe: 'Saída encaminhada ao São Paulo, segundo a ESPN; falta assinar', fonte: 'ESPN (20/12)', materia: 'patrick-sao-paulo-encaminhado-valores-furia-novorizontino', data: '2026-12-20' },
   { nome: 'Hereda', posicao: 'Lateral-direito', tipo: 'negociacao', status: 'negociacao', clube: 'CRB', detalhe: 'Contratação encaminhada, segundo a imprensa; sem anúncio do clube', fonte: 'ge, Placar e Lucas Rossafa', materia: 'hereda-acerta-com-furia-novorizontino-2027', data: '2026-12-15' },
   { nome: 'Yago Felipe', posicao: 'Meio-campista', tipo: 'negociacao', status: 'negociacao', clube: 'Chapecoense', detalhe: 'Encaminhado, segundo o ogol; livre no mercado e sem anúncio do clube', fonte: 'ogol', materia: 'yago-felipe-furia-novorizontino-2027', data: '2026-12-08' },

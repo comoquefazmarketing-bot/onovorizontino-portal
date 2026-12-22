@@ -4776,6 +4776,162 @@ const GUI_NEGAO_OK_EMPRESTIMO = `
 <p class="m-credito">Fontes: Rádio Itatiaia (21/12, 12h54, e 20/12, 10h28), ge (21/12, 17h17), CNN Brasil (21/12, 13h23, com base na Itatiaia; 17/12; 27/12/2025), Band, Os Donos da Bola (21/12, 14h, e perfil oficial do programa no TikTok), Oeste Esporte (21/12), UOL (20/12), ABCD Jornal (20/12), ESPN (19/12), Bolavip (19/12), Goal (18/12), Esporte News Mundo via Terra (18/12), ge (16/12), Meu Timão, TMC (17/12) e Gazeta Esportiva (02/09). Foto do jogador: reprodução. Fundo da capa: Juan Rodrigues/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
 `;
 
+const EDUARDO_OFICIAL = `
+<p class="m-credito">Elenco · anúncio oficial do FURIA Novorizontino (22/12) · números do Transfermarkt · repercussão do ge e do Lance! · Foto do jogador: card oficial/FURIA Novorizontino</p>
+
+<p>Tem campeão da Libertadores no Tigre. O FURIA Novorizontino anunciou nesta terça-feira (22) a contratação do meia <strong>Eduardo</strong>, de 37 anos, para a temporada de 2027. No texto oficial, o clube tratou a chegada como "mais um presente de Natal antecipado para o nosso torcedor" e abriu o anúncio com a frase <em>"Tem reforço campeão no Tigre!"</em>. O card de boas-vindas, em amarelo e preto, mostra o jogador já com a camisa 2027 do clube.</p>
+
+<p>O reforço vem, outra vez, do vizinho e rival regional. Eduardo foi o <strong>artilheiro do Mirassol em 2026</strong>, com 11 gols em 44 jogos, segundo o próprio Novorizontino, entre Libertadores, Brasileirão, Copa do Brasil e Paulistão. É o terceiro jogador do elenco do Leão de 2026 a acertar com o Tigre nesta janela, depois do atacante Carlos Eduardo, anunciado em 14 de dezembro, e do volante Neto Moura, oficializado na noite de segunda-feira (21). O portal já tinha contado que o acerto estava encaminhado <a href="/noticias/eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados">na matéria sobre a dupla do Mirassol</a>, em 19 de dezembro. Agora, é oficial.</p>
+
+<div class="m-stats">
+  <div><b>37</b><span>anos</span></div>
+  <div><b>11</b><span>gols em 2026</span></div>
+  <div><b>621</b><span>jogos na carreira</span></div>
+  <div><b>162</b><span>gols na carreira</span></div>
+</div>
+
+<div class="m-painel">
+  <h3>Situação em 22/12</h3>
+  <p><b>Oficial.</b> Anunciado pelo FURIA Novorizontino nesta terça-feira (22). <b>Duração do contrato:</b> o texto oficial do clube não informa. Em 18 de dezembro, quando o acerto ainda estava encaminhado, o ge publicou que o vínculo seria de um ano; o portal aguarda a confirmação do clube. <b>Valores:</b> não divulgados. O contrato com o Mirassol terminou com o fim da temporada, e o ge informou na segunda-feira (21) que Eduardo já tinha deixado o clube, por isso ele chega sem custo de transferência.</p>
+</div>
+
+<h2>Não confunda: são dois Carlos Eduardos</h2>
+<p>Um esclarecimento antes de seguir, porque a dúvida vai aparecer nas redes. O nome de registro do novo meia é <strong>Carlos Eduardo de Oliveira Alves</strong>. O elenco do Tigre já tem um <strong>Carlos Eduardo</strong> que veio do Mirassol: o atacante de 30 anos anunciado em 14 de dezembro, que joga pelos lados do campo. São jogadores diferentes. O reforço desta terça usa no futebol brasileiro o nome <strong>Eduardo</strong> e, no mundo árabe, ficou conhecido como <strong>"Sheik Cadu"</strong>, apelido que o próprio clube lembrou no anúncio.</p>
+
+<h2>O que diz a ficha oficial</h2>
+<p>A ficha técnica divulgada pelo FURIA Novorizontino traz estes dados: meia, nascido em <strong>17 de outubro de 1989</strong>, em <strong>Ribeirão Preto (SP)</strong>, com <strong>1,84 m</strong> e <strong>77 kg</strong>. Ou seja, ele faz 38 anos durante a temporada de 2027. O Transfermarkt registra a mesma data de nascimento e a mesma altura, e classifica o jogador como meia ofensivo.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/eduardo-card-oficial-furia-novorizontino.webp" alt="Card oficial do FURIA Novorizontino dando as boas-vindas ao meia Eduardo" loading="lazy">
+  <figcaption>Card de boas-vindas publicado pelo clube em 22/12. Arte: FURIA Novorizontino/Divulgação</figcaption>
+</figure>
+
+<p>A lista de clubes da ficha oficial ajuda a dimensionar a trajetória: Mirassol, Cruzeiro, Botafogo, Al-Ahli Jeddah (Arábia Saudita), Al-Ahli (Emirados Árabes Unidos), Al-Hilal (Arábia Saudita), Nice (França), FC Porto (Portugal), Estoril Praia (Portugal), Grêmio Barueri, Fluminense, Ituano, São Bento e Desportivo Brasil, onde foi revelado. São 14 clubes em cinco países.</p>
+
+<h2>Quem é Eduardo</h2>
+<p>Paulista de Ribeirão Preto, Eduardo começou no <strong>Desportivo Brasil</strong>, o clube-empresa de Porto Feliz, e jogou as primeiras temporadas como profissional no futebol paulista, entre o Campeonato Paulista e a Série A. Ainda jovem, foi para Portugal, onde fez carreira no <strong>Estoril</strong>, campeão da segunda divisão portuguesa em 2012, segundo o Transfermarkt, e chegou ao <strong>Porto</strong>, pelo qual disputou a Liga Europa na temporada 2013/14. Depois passou pelo <strong>Nice</strong>, da França, onde fez 10 gols em 30 jogos da Ligue 1 em 2014/15.</p>
+<p>Foi na Arábia Saudita que virou ídolo. No <strong>Al-Hilal</strong>, entre 2015 e 2020, foi capitão e tornou-se o <strong>maior artilheiro estrangeiro da história do clube</strong>, como informou o Lance! em setembro de 2019 e como o Novorizontino repetiu no anúncio. Pela soma do portal com os números do Transfermarkt, foram 78 gols em cerca de 150 jogos pelo clube saudita. Ganhou a <strong>Liga dos Campeões da Ásia de 2019</strong>, três campeonatos sauditas e disputou o Mundial de Clubes. O clube fala em 11 títulos no Al-Hilal; o Transfermarkt lista nove. Depois, ainda jogou no Shabab Al-Ahli, dos Emirados, e no Al-Ahli, de Jedá.</p>
+<p>De volta ao Brasil em 2022, viveu no <strong>Botafogo</strong> a fase mais vitoriosa da carreira no país: foi <strong>campeão da Libertadores e do Brasileirão em 2024</strong>, no ano histórico do clube carioca. Em 2025 defendeu o <strong>Cruzeiro</strong> e, em 2026, o <strong>Mirassol</strong>, onde terminou a temporada como artilheiro do time.</p>
+
+<ol class="m-linha">
+  <li><time>Base</time><div><b>Desportivo Brasil</b>Revelado no clube de Porto Feliz, segundo o FURIA Novorizontino.</div></li>
+  <li><time>2010–14</time><div><b>Estoril e Porto</b>Título da segunda divisão portuguesa com o Estoril (2012) e Liga Europa pelo Porto, segundo o Transfermarkt.</div></li>
+  <li><time>2014/15</time><div><b>Nice</b>10 gols em 30 jogos da Ligue 1, na França.</div></li>
+  <li><time>2015–20</time><div><b>Al-Hilal</b>Capitão, maior artilheiro estrangeiro da história do clube e campeão da Champions da Ásia em 2019.</div></li>
+  <li><time>2020–22</time><div><b>Emirados e Jedá</b>Shabab Al-Ahli e Al-Ahli, antes da volta ao Brasil.</div></li>
+  <li><time>2024</time><div><b>Botafogo campeão</b>Libertadores e Brasileirão no mesmo ano.</div></li>
+  <li><time>2026</time><div><b>Artilheiro do Mirassol</b>11 gols em 44 jogos na temporada da estreia do Leão na Libertadores.</div></li>
+  <li><time>22.12</time><div><b>FURIA Novorizontino</b>Anúncio oficial do Tigre.</div></li>
+</ol>
+
+<h2>Os números da carreira</h2>
+<p>Pelos dados do Transfermarkt, Eduardo soma <strong>621 partidas como profissional</strong>, com <strong>162 gols</strong> e 55 assistências, em 41.450 minutos jogados. Dá um gol a cada 256 minutos, uma marca muito alta para um meia. Onze desses gols foram de pênalti, o que sugere um jogador que também costuma ser escolhido para bater.</p>
+
+<div class="m-hud">
+  <div class="m-hud-top"><span>Al-Hilal</span><span><b>78</b> gols · cerca de 150 jogos</span></div>
+  <div class="m-barra"><i style="width: 100%"></i></div>
+  <div class="m-hud-top"><span>Botafogo</span><span><b>23</b> gols · 98 jogos</span></div>
+  <div class="m-barra"><i style="width: 29%"></i></div>
+  <div class="m-hud-top"><span>Shabab Al-Ahli</span><span><b>15</b> gols · 54 jogos</span></div>
+  <div class="m-barra"><i style="width: 19%"></i></div>
+  <div class="m-hud-top"><span>Estoril e Porto</span><span><b>14</b> gols · 123 jogos</span></div>
+  <div class="m-barra"><i style="width: 18%"></i></div>
+  <div class="m-hud-top"><span>Mirassol</span><span><b>11</b> gols · 44 jogos</span></div>
+  <div class="m-barra"><i style="width: 14%"></i></div>
+  <div class="m-hud-top"><span>Nice</span><span><b>10</b> gols · 30 jogos</span></div>
+  <div class="m-barra"><i style="width: 13%"></i></div>
+  <div class="m-hud-top"><span>Cruzeiro e Al-Ahli Jeddah</span><span><b>5</b> gols cada · 51 e 13 jogos</span></div>
+  <div class="m-barra"><i style="width: 6%"></i></div>
+  <div class="m-hud-leg"><span>Gráfico: gols por clube na carreira</span><span>Fonte: Transfermarkt (22/12), soma do portal por temporada</span></div>
+</div>
+
+<p class="m-credito">Os totais por clube são uma soma feita pelo portal a partir das temporadas listadas no Transfermarkt. Em 2020, a temporada saudita e a asiática se misturaram por causa da pandemia, por isso o número de jogos do Al-Hilal aparece arredondado.</p>
+
+<h3>Onde ele jogou</h3>
+<table class="m-tabela">
+  <thead><tr><th>Competição</th><th>Jogos</th><th>Gols</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td><b>Série A do Brasileirão</b></td><td>148</td><td>21</td></tr>
+    <tr><td><b>Campeonato Saudita</b></td><td>108</td><td>59</td></tr>
+    <tr><td><b>Liga dos Campeões da Ásia</b></td><td>39</td><td>13</td></tr>
+    <tr><td><b>Campeonato Paulista</b></td><td>36</td><td>1</td></tr>
+    <tr><td><b>Copa do Brasil</b></td><td>16</td><td>7</td></tr>
+    <tr><td><b>Sul-Americana</b></td><td>16</td><td>3</td></tr>
+    <tr><td><b>Libertadores</b></td><td>13</td><td>4</td></tr>
+  </tbody>
+</table>
+<p class="m-credito">Fonte: Transfermarkt. A linha do Paulista soma a fase de grupos e a fase final.</p>
+
+<p>Para o Tigre, a linha que mais pesa é a primeira: <strong>148 jogos de Série A</strong>. Some a isso 13 jogos e quatro gols de Libertadores, com um título, e 39 partidas de Liga dos Campeões da Ásia, também com um título. Num elenco que vai disputar a elite pela primeira vez, poucos jogadores chegam com esse currículo de jogos grandes.</p>
+
+<h2>A temporada de 2026 no Mirassol</h2>
+<p>O ano no Mirassol foi o que mais chamou a atenção do Tigre. Pelos números do Transfermarkt, que batem com os 44 jogos e 11 gols do anúncio oficial, a temporada ficou assim:</p>
+<table class="m-tabela">
+  <thead><tr><th>Competição</th><th>Jogos</th><th>Gols</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td><b>Brasileirão Série A</b></td><td>30</td><td>8</td></tr>
+    <tr><td><b>Libertadores</b></td><td>6</td><td>2</td></tr>
+    <tr><td><b>Campeonato Paulista</b></td><td>5</td><td>1</td></tr>
+    <tr><td><b>Copa do Brasil</b></td><td>3</td><td>0</td></tr>
+    <tr><td><b>Total</b></td><td><b>44</b></td><td><b>11</b></td></tr>
+  </tbody>
+</table>
+<p class="m-credito">Fonte: Transfermarkt (22/12) e FURIA Novorizontino (total da temporada).</p>
+<p>Os oito gols no Brasileirão são o dado mais forte. Num Mirassol que, depois do 4º lugar histórico em 2025, viveu um ano bem mais difícil no Brasileirão, Eduardo terminou a temporada como o artilheiro do time, como informaram o ge e o próprio Novorizontino. Os números do Transfermarkt também mostram como ele foi usado: dos 44 jogos, entrou no decorrer de 15 e saiu antes do fim em 25. Foram 2.421 minutos no ano, cerca de 55 por partida. É o retrato de um jogador experiente que o técnico dosou ao longo da temporada, e que respondeu com gols. A média, de um gol a cada 220 minutos, é de atacante.</p>
+
+<h2>Meia que pisa na área</h2>
+<p>O perfil de Eduardo é o de um meia que chega à área. Em entrevista ao Lance!, em 2019, ainda no Al-Hilal, ele resumiu o próprio jogo assim: <em>"Minha característica sempre foi chegar bem na área pra finalizar. Mesmo jogando de volante sempre procuro chegar até o gol"</em>. A frase ajuda a entender a versatilidade: no futebol saudita ele chegou a ser escalado mais recuado, como volante, sem perder o faro de gol.</p>
+<p>Esse é exatamente o tipo de peça que costuma faltar a um time que sobe de divisão: alguém que, num jogo travado, aparece de surpresa na área e resolve.</p>
+
+<h2>Como fica o meio-campo do Tigre</h2>
+<p>Eduardo chega a um setor que já tinha peças importantes do time campeão da Série B. Pelo que está confirmado e apurado até aqui, o meio do FURIA Novorizontino para 2027 fica assim:</p>
+<table class="m-tabela">
+  <thead><tr><th>Jogador</th><th>Função</th><th>Situação para 2027</th></tr></thead>
+  <tbody>
+    <tr><td><b>Léo Naldi</b></td><td>Volante</td><td>Comprado do Vitória; renovou até 2029 (oficial)</td></tr>
+    <tr><td><b>Neto Moura</b></td><td>Volante</td><td>Reforço oficial, ex-Mirassol (21/12)</td></tr>
+    <tr><td><b>Juninho</b></td><td>Volante</td><td>Autor do gol do título da Série B; contrato até 2028</td></tr>
+    <tr><td><b>Luís Oyama</b></td><td>Volante</td><td>Renovado para 2027</td></tr>
+    <tr><td><b>Matheus Bianqui</b></td><td>Meia</td><td>Permanência encaminhada até 2029, segundo o ge (21/12); sem anúncio oficial</td></tr>
+    <tr><td><b>Diego Galo</b></td><td>Meia</td><td>Contrato até 2028</td></tr>
+    <tr><td><b>Tavinho</b></td><td>Meia-atacante</td><td>Contrato até 2028</td></tr>
+    <tr class="m-destaque"><td><b>Eduardo</b></td><td>Meia</td><td>Reforço oficial, ex-Mirassol (22/12)</td></tr>
+  </tbody>
+</table>
+<p>Com Neto Moura e Eduardo, o Tigre traz do Mirassol uma dupla que se conhece. Os dois dividiram o meio-campo do Leão na temporada passada: Neto Moura como o volante que protege e distribui, Eduardo como o homem que chega à frente para finalizar. É uma parceria já testada na Série A e na Libertadores, que o técnico Enderson Moreira pode aproveitar desde o primeiro treino.</p>
+<p>A concorrência mais direta de Eduardo deve ser com <strong>Matheus Bianqui</strong>, que viveu em 2026 a temporada mais artilheira da carreira, com nove gols em 43 jogos, segundo o ge, e com Diego Galo e Tavinho na criação. Por idade e por perfil, o mais provável é que Eduardo não jogue todas as partidas do ano. A tendência é que seja usado nos jogos grandes e como a opção de experiência para virar ou segurar resultados, como aconteceu no Mirassol.</p>
+
+<h2>Projeção: o que ele acrescenta</h2>
+<p>A partir daqui, é análise do portal. A primeira coisa que Eduardo acrescenta é <strong>gol vindo do meio</strong>. Em 2026, o Novorizontino subiu com um time forte coletivamente, e a Série A vai exigir mais poder de decisão. Um meia que fez oito gols na elite no ano passado é uma resposta direta a essa necessidade.</p>
+<p>A segunda é <strong>casca de campeão</strong>. Eduardo ganhou a Libertadores e o Brasileirão em 2024 e a Champions da Ásia em 2019. Num vestiário que vai viver a primeira Série A da história do clube, isso pesa nas semanas difíceis, na pressão dos estádios grandes e nas sequências sem vitória que todo time que sobe enfrenta.</p>
+<p>A terceira é <strong>conhecimento do caminho</strong>. Eduardo e Neto Moura viveram por dentro o Mirassol que subiu do interior para a elite, se segurou e chegou à Libertadores. É exatamente o roteiro que o FURIA Novorizontino quer seguir. E os dois vão reencontrar o ex-clube cedo: Tigre e Mirassol se enfrentam na 9ª rodada da Série A, no Jorjão, e na 28ª, em Mirassol, segundo a tabela da CBF.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que joga a favor</h3>
+    <p><b>Gols:</b> 11 em 2026, oito deles no Brasileirão. <b>Títulos:</b> Libertadores e Brasileirão 2024, Champions da Ásia 2019. <b>Elite:</b> 148 jogos de Série A. <b>Custo:</b> chega sem taxa de transferência. <b>Entrosamento:</b> já jogou com Neto Moura.</p>
+  </div>
+  <div class="m-painel">
+    <h3>O que pesa contra</h3>
+    <p><b>Idade:</b> faz 38 anos em outubro de 2027. <b>Minutagem:</b> média de 55 minutos por jogo em 2026; não deve aguentar a temporada inteira como titular. <b>Disciplina:</b> uma expulsão no Brasileirão de 2026, segundo o Transfermarkt.</p>
+  </div>
+</div>
+
+<h2>O sétimo reforço da janela</h2>
+<p>Pela contagem do portal, Eduardo é o <strong>sétimo reforço vindo de fora anunciado pelo FURIA Novorizontino</strong> para 2027. Antes dele, o clube oficializou o zagueiro Jefferson Maciel, ex-Avaí, o atacante Carlos Eduardo, ex-Mirassol, o zagueiro Lucas Ribeiro, ex-Goiás, o lateral-esquerdo Marcelo Hermes, ex-Criciúma, o centroavante Pedro Perotti, ex-Sport, e o volante Neto Moura, ex-Mirassol. O zagueiro Kauan Alemão voltou de empréstimo ao Athletico-PR.</p>
+<p>O executivo de futebol Edgard Montemor falou em 11 a 12 contratações para a temporada, no site oficial do clube, em 18 de dezembro. Em entrevista exclusiva ao portal, ele avisou que o clube deve buscar <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">dois centroavantes</a>. Ou seja, ainda faltam alguns nomes. Entre as negociações em andamento, a de maior repercussão é a do atacante Gui Negão, do Corinthians, cujo empréstimo foi tratado pela imprensa nos últimos dias, mas ainda não foi anunciado pelo Tigre.</p>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Na opinião do portal, é uma contratação de impacto técnico e simbólico. Técnico, porque o Tigre traz o artilheiro de um time de Série A sem pagar transferência, num momento em que o orçamento do clube, como o próprio Montemor reconhece, é menor que o da maioria dos rivais da elite. Simbólico, porque é a terceira peça que sai do Mirassol para Novo Horizonte em poucos dias, o que mostra que o projeto FURIA Novorizontino passou a atrair jogadores estabelecidos no interior paulista.</p>
+<p>O ponto de atenção é a idade, e não dá para esconder isso. Aos 37 anos, Eduardo não chega para ser titular em todas as rodadas de um calendário com Paulistão e Série A. O segredo vai estar na gestão: usar o jogador nos momentos certos, como o Mirassol fez em 2026, quando ele foi decisivo jogando pouco mais de meio jogo por partida. Se o Tigre repetir essa receita, terá um meia que resolve jogos e que ensina pelo exemplo um grupo que nunca disputou a primeira divisão.</p>
+<p>Para o torcedor, o recado do clube no anúncio resume bem o momento. É um presente de Natal: um campeão da América vestindo amarelo e preto na estreia do Tigre na elite.</p>
+
+<h2>O que vem agora</h2>
+<p>Eduardo se junta ao grupo que faz a pré-temporada em Novo Horizonte desde 16 de dezembro. A estreia oficial do Tigre em 2027 é no dia 10 de janeiro, contra o Corinthians, na Neo Química Arena, pela primeira rodada do Paulistão. O portal acompanha a montagem do elenco no <a href="/mercado">Placar do Mercado</a> e na página do <a href="/elenco">elenco 2027</a>. Quando o clube divulgar a duração do contrato ou o número da camisa, o portal publica uma nova matéria.</p>
+
+<p class="m-credito">Fontes: FURIA Novorizontino (anúncio oficial, ficha técnica e card de boas-vindas, 22/12; site oficial, 18/12), ge (18/12, sobre o acerto encaminhado; 21/12, sobre as saídas do Mirassol e sobre Matheus Bianqui), Lance! (27/09/2019, sobre o Al-Hilal), Transfermarkt (números da carreira, temporada de 2026, títulos e altura) e tabela da CBF. Somas por clube e por competição: cálculo do portal a partir do Transfermarkt. Foto do jogador e card: FURIA Novorizontino/Divulgação.</p>
+`;
+
 const NETO_MOURA_OFICIAL = `
 <p class="m-credito">Elenco · anúncio oficial do FURIA Novorizontino no Instagram (21/12) · números do ge e do Transfermarkt · Foto do jogador: card oficial/FURIA Novorizontino</p>
 
@@ -4907,6 +5063,32 @@ const NETO_MOURA_OFICIAL = `
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-eduardo-oficial',
+    titulo: 'Tem campeão no Tigre: FURIA Novorizontino anuncia Eduardo, meia campeão da Libertadores e artilheiro do Mirassol',
+    slug: 'eduardo-oficial-furia-novorizontino-meia-campeao-libertadores-artilheiro-mirassol',
+    categoria: 'Mercado',
+    resumo_ia: 'O FURIA Novorizontino anunciou nesta terça-feira (22) o meia Eduardo, de 37 anos, artilheiro do Mirassol em 2026 com 11 gols em 44 jogos. Campeão da Libertadores e do Brasileirão pelo Botafogo em 2024 e ídolo do Al-Hilal, ele chega com 148 jogos de Série A. Veja a carreira, os números, como fica o meio-campo e a análise do portal.',
+    titulo_seo: 'Eduardo no Novorizontino: meia campeão é anunciado',
+    descricao_seo: 'Oficial: o FURIA Novorizontino anuncia o meia Eduardo, artilheiro do Mirassol em 2026 e campeão da Libertadores. Carreira, números e o que muda no meio.',
+    palavras_chave: ['Eduardo', 'Eduardo Novorizontino', 'Eduardo Mirassol', 'Eduardo meia', 'Sheik Cadu', 'Carlos Eduardo de Oliveira Alves', 'reforços Novorizontino 2027', 'contratações Novorizontino', 'mercado Novorizontino', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Eduardo foi contratado pelo Novorizontino?', resposta: 'Sim. O FURIA Novorizontino anunciou a contratação do meia em 22 de dezembro de 2026, para a temporada 2027.' },
+      { pergunta: 'Quantos gols Eduardo fez pelo Mirassol em 2026?', resposta: 'Foram 11 gols em 44 jogos, segundo o FURIA Novorizontino, entre Libertadores, Brasileirão, Copa do Brasil e Paulistão. Ele terminou a temporada como artilheiro do Mirassol.' },
+      { pergunta: 'Eduardo é o mesmo Carlos Eduardo que já tinha sido anunciado?', resposta: 'Não. O meia Eduardo se chama Carlos Eduardo de Oliveira Alves e tem 37 anos. O atacante Carlos Eduardo, de 30 anos, também ex-Mirassol, foi anunciado em 14 de dezembro. São jogadores diferentes.' },
+      { pergunta: 'Qual é a duração do contrato de Eduardo?', resposta: 'O clube não informou no anúncio. Em 18 de dezembro, o ge publicou que o vínculo seria de um ano.' },
+      { pergunta: 'Quais títulos Eduardo tem na carreira?', resposta: 'Entre outros, a Libertadores e o Brasileirão de 2024 pelo Botafogo e a Liga dos Campeões da Ásia de 2019 pelo Al-Hilal, onde também foi campeão saudita três vezes, segundo o Transfermarkt.' },
+    ],
+    enquete: { pergunta: 'Qual vai ser o papel de Eduardo no Tigre em 2027?', opcoes: ['Titular no meio', 'Arma para os jogos grandes', 'Reserva de luxo', 'Líder do vestiário'] },
+    conteudo: EDUARDO_OFICIAL.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/eduardo-oficial-furia-novorizontino-meia-campeao-libertadores-artilheiro-mirassol.webp',
+    capa_mobile: '/img/materias/eduardo-oficial-furia-novorizontino-meia-campeao-libertadores-artilheiro-mirassol-mobile.webp',
+    credito_capa: 'Foto do jogador: FURIA Novorizontino/Divulgação · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-22T14:50:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (anúncio oficial); Transfermarkt; ge; Lance!',
+    fonte_url: 'https://www.transfermarkt.com.br/eduardo/erfolge/spieler/110078',
+  },
   {
     id: 'estatica-neto-moura-oficial',
     titulo: 'Oficial: FURIA Novorizontino anuncia Neto Moura, volante recordista de jogos do Mirassol',
