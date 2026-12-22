@@ -4776,7 +4776,162 @@ const GUI_NEGAO_OK_EMPRESTIMO = `
 <p class="m-credito">Fontes: Rádio Itatiaia (21/12, 12h54, e 20/12, 10h28), ge (21/12, 17h17), CNN Brasil (21/12, 13h23, com base na Itatiaia; 17/12; 27/12/2025), Band, Os Donos da Bola (21/12, 14h, e perfil oficial do programa no TikTok), Oeste Esporte (21/12), UOL (20/12), ABCD Jornal (20/12), ESPN (19/12), Bolavip (19/12), Goal (18/12), Esporte News Mundo via Terra (18/12), ge (16/12), Meu Timão, TMC (17/12) e Gazeta Esportiva (02/09). Foto do jogador: reprodução. Fundo da capa: Juan Rodrigues/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
 `;
 
+const NETO_MOURA_OFICIAL = `
+<p class="m-credito">Elenco · anúncio oficial do FURIA Novorizontino no Instagram (21/12) · números do ge e do Transfermarkt · Foto do jogador: card oficial/FURIA Novorizontino</p>
+
+<p>Agora é oficial. O FURIA Novorizontino anunciou na noite deste domingo (21) a contratação do volante <strong>Neto Moura</strong>, de 30 anos, para a temporada de 2027. O anúncio saiu às 21h no Instagram oficial do clube, com o card "Bem-vindo à FURIA Novorizontino" e a legenda: <em>"O volante @_netomouraa chega para reforçar o elenco em 2027. Bem-vindo, guerreiro!"</em>. Meia hora depois, o clube publicou também um vídeo de boas-vindas ao jogador.</p>
+
+<p>O reforço chega do maior rival regional. Neto Moura é o jogador que mais vezes vestiu a camisa do <strong>Mirassol</strong> na história, com 200 partidas, segundo o ge. O contrato com o Leão terminava em dezembro, e as partes não chegaram a um acordo salarial para renovar. Na sexta-feira (18), o jornalista Lucas Rossafa e o ge informaram que o acerto com o Tigre estava encaminhado, como o portal contou <a href="/noticias/eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados">na matéria sobre a dupla do Mirassol</a>. Três dias depois, veio a confirmação.</p>
+
+<div class="m-stats">
+  <div><b>30</b><span>anos</span></div>
+  <div><b>200</b><span>jogos pelo Mirassol</span></div>
+  <div><b>126</b><span>jogos de Série A</span></div>
+  <div><b>412</b><span>jogos na carreira</span></div>
+</div>
+
+<div class="m-painel">
+  <h3>Situação em 21/12</h3>
+  <p><b>Oficial.</b> Anunciado pelo FURIA Novorizontino no Instagram, às 21h. <b>Duração do contrato:</b> não divulgada pelo clube até a publicação desta matéria. <b>Valores:</b> não divulgados. Como o vínculo com o Mirassol termina em dezembro, ele chega sem custo de transferência.</p>
+</div>
+
+<h2>O que diz o card oficial</h2>
+<p>O card publicado pelo clube traz a ficha do jogador: nome de registro <strong>Antônio Francisco Moura Neto</strong>, volante, nascido em <strong>6 de agosto de 1996</strong>, em <strong>Atalaia, Alagoas</strong>, com <strong>1,78 m</strong>. A arte, em amarelo e preto, mostra o reforço já com a camisa 2027 do clube, com a Trident no peito, a Physicus como fornecedora e a Canção nos ombros, e com o escudo do Novorizontino ao lado da pantera da FURIA.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/neto-moura-card-oficial-furia-novorizontino.webp" alt="Card oficial do FURIA Novorizontino anunciando o volante Neto Moura" loading="lazy">
+  <figcaption>Card de anúncio publicado no Instagram oficial do clube em 21/12. Arte: FURIA Novorizontino/Divulgação</figcaption>
+</figure>
+
+<p>Um detalhe para quem gosta de números: o Transfermarkt registra 1,76 m de altura. O portal segue o dado do clube, que é o empregador do atleta e quem divulgou a ficha oficial.</p>
+
+<h2>Quem é Neto Moura</h2>
+<p>Alagoano de Atalaia, Neto Moura foi <strong>revelado pelo Sport</strong>, onde fez 93 jogos, segundo o Transfermarkt. Passou ainda por América-MG, Vila Nova, Ponte Preta, Remo e Cruzeiro antes de virar ídolo no interior paulista. Chegou ao Mirassol em 2019, segundo o ge, e, em diferentes passagens pelo clube, viveu a maior subida de um time do interior nos últimos anos.</p>
+<p>Esteve no <strong>título da Série D de 2020</strong>, nas campanhas que levaram o Mirassol até a elite nacional pela primeira vez, no <strong>4º lugar do Brasileirão de 2025</strong> e na <strong>estreia do clube na Libertadores</strong>, em 2026. Nesta temporada, disputou 42 jogos, 34 como titular, com uma assistência, segundo o ge. Seu último gol pelo Leão foi de cabeça, contra o São Paulo.</p>
+
+<ol class="m-linha">
+  <li><time>Base</time><div><b>Sport</b>Revelado no clube pernambucano, onde fez 93 partidas e 4 gols, pelos números do Transfermarkt.</div></li>
+  <li><time>Rodagem</time><div><b>América-MG, Vila Nova, Ponte, Remo e Cruzeiro</b>Passagens por clubes de Série A, B e C, que somam 132 jogos no Transfermarkt.</div></li>
+  <li><time>2019</time><div><b>Chega ao Mirassol</b>Desembarca no interior paulista, segundo o ge, e começa a história no clube.</div></li>
+  <li><time>2020</time><div><b>Campeão da Série D</b>Primeiro título nacional da trajetória do Mirassol rumo à elite.</div></li>
+  <li><time>2025</time><div><b>4º lugar na Série A</b>Melhor campanha da história do Leão no Brasileirão.</div></li>
+  <li><time>2026</time><div><b>Libertadores e recorde</b>Estreia continental e marca de 200 jogos, a maior da história do clube, segundo o ge.</div></li>
+  <li><time>21.12</time><div><b>FURIA Novorizontino</b>Anúncio oficial do Tigre, no Instagram.</div></li>
+</ol>
+
+<h2>Os números da carreira</h2>
+<p>Pelos dados do Transfermarkt, Neto Moura soma <strong>412 partidas como profissional</strong>, com 15 gols e 8 assistências, em 26.516 minutos jogados. É uma média de cerca de 64 minutos por jogo, o que mostra um jogador que começa a maioria das partidas e costuma ficar em campo boa parte delas.</p>
+
+<div class="m-hud">
+  <div class="m-hud-top"><span>Mirassol</span><span><b>187</b> jogos · 5 gols · 3 assist.</span></div>
+  <div class="m-barra"><i style="width: 100%"></i></div>
+  <div class="m-hud-top"><span>Sport</span><span><b>93</b> jogos · 4 gols · 2 assist.</span></div>
+  <div class="m-barra"><i style="width: 50%"></i></div>
+  <div class="m-hud-top"><span>Cruzeiro</span><span><b>52</b> jogos · 3 assist.</span></div>
+  <div class="m-barra"><i style="width: 28%"></i></div>
+  <div class="m-hud-top"><span>Vila Nova</span><span><b>30</b> jogos · 3 gols</span></div>
+  <div class="m-barra"><i style="width: 16%"></i></div>
+  <div class="m-hud-top"><span>Ponte Preta</span><span><b>30</b> jogos · 1 gol</span></div>
+  <div class="m-barra"><i style="width: 16%"></i></div>
+  <div class="m-hud-top"><span>América-MG e Remo</span><span><b>10</b> jogos cada · 1 gol cada</span></div>
+  <div class="m-barra"><i style="width: 5%"></i></div>
+  <div class="m-hud-leg"><span>Gráfico: jogos por clube na carreira</span><span>Fonte: Transfermarkt (21/12)</span></div>
+</div>
+
+<p>Um esclarecimento importante: o Transfermarkt conta 187 jogos de Neto Moura pelo Mirassol, e o ge, com base no clube, fala em 200. A diferença tem explicação provável na própria lista do site, que não traz a Copa Paulista entre as competições disputadas por ele, justamente o torneio em que estreou pelo Mirassol. Para o recorde, o portal usa o número de 200, informado pelo ge.</p>
+
+<h3>Onde ele jogou</h3>
+<table class="m-tabela">
+  <thead><tr><th>Competição</th><th>Jogos</th><th>Gols</th></tr></thead>
+  <tbody>
+    <tr><td><b>Série B</b></td><td>130</td><td>6</td></tr>
+    <tr class="m-destaque"><td><b>Série A</b></td><td>126</td><td>2</td></tr>
+    <tr><td><b>Campeonato Paulista</b></td><td>52</td><td>2</td></tr>
+    <tr><td><b>Copa do Brasil</b></td><td>26</td><td>2</td></tr>
+    <tr><td><b>Libertadores e Sul-Americana</b></td><td>7</td><td>0</td></tr>
+  </tbody>
+</table>
+<p class="m-credito">Fonte: Transfermarkt. A linha do Paulista soma a fase de grupos e a fase final (50 + 2 jogos).</p>
+
+<p>O número que mais importa para o Tigre está na segunda linha: <strong>126 jogos de Série A</strong>. Num elenco que vai disputar a elite pela primeira vez, ter um volante que já passou mais de uma centena de vezes pelo Brasileirão da primeira divisão é um ativo raro. Some a isso os <strong>seis jogos de Libertadores</strong> e as 26 partidas de Copa do Brasil, e o perfil fica claro: é um jogador acostumado a jogos grandes.</p>
+
+<h2>Volante, mas não só</h2>
+<p>O registro de posições do Transfermarkt ajuda a entender o tipo de jogador que chega. Das partidas em que a função foi anotada, <strong>143 foram como volante</strong> e <strong>110 como meia central</strong>, além de 14 como meia ofensivo. Ou seja: Neto Moura não é só o cão de guarda à frente da zaga. Ele também joga como segundo homem do meio, o que chega mais à frente, e já foi usado mais adiantado.</p>
+<p>Essa versatilidade pesa na hora de montar o time. Enderson Moreira costuma trabalhar com dois volantes, e um jogador que pode fazer as duas funções dá ao técnico a chance de mudar o desenho do meio sem precisar mexer em peças.</p>
+<p>Há também o outro lado da moeda, que o torcedor precisa conhecer. Pelo Transfermarkt, ele recebeu <strong>95 cartões amarelos</strong> na carreira, além de uma expulsão direta e uma por dois amarelos. É a marca de um volante que disputa muito, mas que também exige cuidado com suspensões, como aconteceu em setembro, quando ficou fora de um jogo do Mirassol contra o Flamengo por suspensão, segundo o ge.</p>
+
+<h2>Como fica o meio-campo do Tigre</h2>
+<p>Neto Moura chega a um setor que já tinha base sólida do time campeão da Série B. Pelo que está confirmado e apurado até aqui, as opções para a função são estas:</p>
+<table class="m-tabela">
+  <thead><tr><th>Volante</th><th>Situação para 2027</th></tr></thead>
+  <tbody>
+    <tr><td><b>Léo Naldi</b></td><td>Comprado do Vitória; renovou até 2029 (oficial)</td></tr>
+    <tr><td><b>Juninho</b></td><td>Autor do gol do título da Série B; contrato até 2028</td></tr>
+    <tr><td><b>Luís Oyama</b></td><td>Remanescente do acesso; renovado para 2027</td></tr>
+    <tr><td><b>Matheus Bianqui</b></td><td>Permanência encaminhada até 2029, segundo o ge (21/12); sem anúncio oficial</td></tr>
+    <tr class="m-destaque"><td><b>Neto Moura</b></td><td>Reforço oficial, ex-Mirassol</td></tr>
+  </tbody>
+</table>
+<p>É um setor concorrido. Bianqui, que viveu em 2026 a temporada mais artilheira da carreira, com nove gols em 43 jogos, segundo o ge, tende a jogar como o homem que chega à área. Naldi é o volante de saída de bola que o clube decidiu comprar. Juninho e Oyama conhecem o grupo e foram peças do acesso.</p>
+
+<h2>Projeção: o que ele acrescenta</h2>
+<p>A partir daqui, é análise do portal. A primeira coisa que Neto Moura acrescenta é <strong>experiência de elite</strong>. Dos volantes do elenco, ele chega como o mais rodado em Série A, com 126 jogos, e como um dos poucos com jogos de Libertadores. No primeiro ano do Tigre na primeira divisão, isso vale muito nos jogos fora de casa, contra clubes grandes, quando o time precisa segurar resultado.</p>
+<p>A segunda é <strong>regularidade</strong>. Em 2026, mesmo num Mirassol que disputava três competições, ele foi titular em 34 dos 42 jogos que fez. É o tipo de jogador que treinadores escalam quando precisam de alguém que não erre o simples.</p>
+<p>A terceira é <strong>conhecimento do adversário direto</strong>. O Novorizontino tem o Mirassol como rival regional, e os dois clubes se enfrentam na 9ª rodada da Série A, no Jorjão, e na 28ª, em Mirassol, segundo a tabela da CBF que o portal publicou. Neto Moura conhece por dentro o vizinho, o calor da região e o calendário apertado do interior paulista.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que joga a favor</h3>
+    <p><b>Série A:</b> 126 jogos na elite e seis de Libertadores. <b>Versatilidade:</b> joga como primeiro ou segundo volante. <b>Custo:</b> chega sem taxa de transferência. <b>Adaptação:</b> vem da mesma região e conhece o Paulistão.</p>
+  </div>
+  <div class="m-painel">
+    <h3>O que pesa contra</h3>
+    <p><b>Concorrência:</b> o setor tem Naldi, Juninho, Oyama e Bianqui. <b>Cartões:</b> 95 amarelos na carreira pedem atenção. <b>Gols:</b> são 15 em 412 jogos; não é o volante que decide na frente.</p>
+  </div>
+</div>
+
+<h2>O sexto reforço da janela</h2>
+<p>Pela contagem do portal, Neto Moura é o <strong>sexto reforço vindo de fora anunciado pelo FURIA Novorizontino</strong> para 2027. Antes dele, o clube oficializou o zagueiro Jefferson Maciel, ex-Avaí, o atacante Carlos Eduardo, também ex-Mirassol, o zagueiro Lucas Ribeiro, ex-Goiás, o lateral-esquerdo Marcelo Hermes, ex-Criciúma, e o centroavante Pedro Perotti, ex-Sport. O zagueiro Kauan Alemão voltou de empréstimo ao Athletico-PR.</p>
+<p>O executivo de futebol Edgard Montemor já tinha falado em 11 a 12 contratações para a temporada, no site oficial do clube, em 18 de dezembro. Em entrevista exclusiva ao portal, ele avisou que o clube deve buscar <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">dois centroavantes</a>. Ou seja, ainda há metade do caminho pela frente.</p>
+<p>E o mercado com o Mirassol pode não parar aqui. O meia <strong>Eduardo</strong>, artilheiro do Leão em 2026, também teve o acerto com o Tigre informado pelo ge na sexta-feira (18), mas, até a publicação desta matéria, ainda não tinha sido anunciado pelo clube. Se for confirmado, serão três jogadores do Mirassol de 2026 no elenco do Novorizontino de 2027.</p>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Na opinião do portal, é uma contratação de baixo risco e de impacto imediato. O Tigre traz, sem pagar transferência, um jogador no auge da idade para a função, com mais de cem jogos de Série A e com a vivência de um clube que fez exatamente o caminho que o Novorizontino quer fazer agora: subir, se manter e crescer na elite. Não é um nome para encher os olhos do torcedor na hora do anúncio. É um nome que costuma aparecer na súmula toda semana.</p>
+<p>Há também um recado simbólico. Tirar do rival o seu recordista de jogos mostra que o projeto FURIA Novorizontino virou atraente para jogadores que já estavam estabelecidos no interior. O Mirassol tentou renovar e não conseguiu chegar a um acordo salarial, segundo o ge. O Tigre conseguiu. Num ano em que o próprio Montemor reconhece que o orçamento do clube é menor que o da maioria dos rivais da Série A, essa é uma vitória de mercado que merece registro.</p>
+<p>O desafio agora é de campo. Com cinco nomes para duas vagas, a briga por posição no meio vai ser uma das mais interessantes da pré-temporada. Para o torcedor, isso é boa notícia: concorrência costuma subir o nível de todo mundo.</p>
+
+<h2>O que vem agora</h2>
+<p>Neto Moura se junta ao grupo que faz a pré-temporada em Novo Horizonte desde 16 de dezembro. A estreia oficial do Tigre em 2027 é no dia 10 de janeiro, contra o Corinthians, na Neo Química Arena, pela primeira rodada do Paulistão. O portal acompanha a montagem do elenco no <a href="/mercado">Placar do Mercado</a> e na página do <a href="/elenco">elenco 2027</a>. Quando o clube divulgar a duração do contrato, ou quando houver qualquer novidade sobre Eduardo, o portal publica uma nova matéria.</p>
+
+<p class="m-credito">Fontes: FURIA Novorizontino (Instagram oficial, card de anúncio e vídeo de boas-vindas, 21/12, e site oficial, 18/12), ge (18/12, Arcílio Neto e Gabriel Castro; 21/12, sobre Matheus Bianqui; setembro de 2026, sobre a suspensão contra o Flamengo), Lucas Rossafa (18/12), Transfermarkt (números da carreira, posições e altura) e tabela da CBF. Foto do jogador e card: FURIA Novorizontino/Divulgação. Fundo das artes: Juan Rodrigues/FURIA Novorizontino. Artes: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-neto-moura-oficial',
+    titulo: 'Oficial: FURIA Novorizontino anuncia Neto Moura, volante recordista de jogos do Mirassol',
+    slug: 'neto-moura-oficial-furia-novorizontino-volante-recordista-mirassol',
+    categoria: 'Mercado',
+    resumo_ia: 'O FURIA Novorizontino anunciou neste domingo (21) o volante Neto Moura, de 30 anos, jogador com mais partidas na história do Mirassol (200, segundo o ge). Ele chega com 126 jogos de Série A e seis de Libertadores. Veja a carreira, os números, como fica o meio-campo e a análise do portal.',
+    titulo_seo: 'Neto Moura no Novorizontino: volante é anunciado',
+    descricao_seo: 'Oficial: o FURIA Novorizontino anuncia o volante Neto Moura, recordista de jogos do Mirassol, com 126 partidas de Série A. Carreira, números e o que muda.',
+    palavras_chave: ['Neto Moura', 'Neto Moura Novorizontino', 'Neto Moura Mirassol', 'Neto Moura volante', 'reforços Novorizontino 2027', 'contratações Novorizontino', 'mercado Novorizontino', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Neto Moura foi contratado pelo Novorizontino?', resposta: 'Sim. O FURIA Novorizontino anunciou a contratação do volante no Instagram oficial na noite de 21 de dezembro de 2026, para a temporada 2027.' },
+      { pergunta: 'Quantos jogos Neto Moura fez pelo Mirassol?', resposta: 'Segundo o ge, 200 partidas, o maior número da história do clube. O Transfermarkt registra 187, sem contar a Copa Paulista.' },
+      { pergunta: 'Qual é a duração do contrato de Neto Moura?', resposta: 'O clube não divulgou a duração do vínculo até a publicação da matéria.' },
+      { pergunta: 'Neto Moura tem experiência de Série A?', resposta: 'Sim. Pelos números do Transfermarkt, são 126 jogos na primeira divisão do Brasileiro, além de seis partidas de Libertadores.' },
+    ],
+    enquete: { pergunta: 'Neto Moura chega para ser titular do Tigre?', opcoes: ['Sim, ao lado de Naldi', 'Vai brigar com Bianqui pela vaga', 'Chega como opção de banco', 'Depende do esquema do Enderson'] },
+    conteudo: NETO_MOURA_OFICIAL.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/neto-moura-oficial-furia-novorizontino-volante-recordista-mirassol.webp',
+    capa_mobile: '/img/materias/neto-moura-oficial-furia-novorizontino-volante-recordista-mirassol-mobile.webp',
+    credito_capa: 'Foto do jogador: FURIA Novorizontino/Divulgação · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-21T21:50:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (Instagram oficial); ge; Transfermarkt',
+    fonte_url: 'https://www.instagram.com/p/DhOt4PNtnYX/',
+  },
   {
     id: 'estatica-gui-negao-ok-emprestimo',
     titulo: 'Gui Negão: Itatiaia e ge dizem que termos com o FURIA Novorizontino estão alinhados; estafe ainda espera oferta da Turquia',
