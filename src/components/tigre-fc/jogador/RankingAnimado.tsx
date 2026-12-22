@@ -44,7 +44,7 @@ export function NumeroRolando({ valor, ativo, reduzido = false, atraso = 0, dura
     <span className="relative inline-block">
       <span className="invisible">{txt}</span>
       <span className="sr-only">{txt}</span>
-      <span aria-hidden className="absolute inset-0 flex">
+      <span aria-hidden="true" className="absolute inset-0 flex">
         {chars.map((c, i) => {
           if (!DIGITOS.includes(c)) return <span key={i}>{c}</span>;
           const k = totalDig - 1 - dig++; // casas à direita deste dígito (0 = unidade)
@@ -60,7 +60,8 @@ export function NumeroRolando({ valor, ativo, reduzido = false, atraso = 0, dura
                 transform: ativo ? `translateY(-${(alvo / fita.length) * 100}%)` : 'translateY(0)',
                 transition: ativo ? `transform ${dur}ms cubic-bezier(.12,.75,.2,1) ${atraso}ms` : 'none',
               }}>
-                {fita.split('').map((n, j) => <span key={j} className="block text-center">{n}</span>)}
+                {/* um texto só, um dígito por linha: poucos elementos na página, leve no celular */}
+                <span className="block text-center" style={{ whiteSpace: 'pre' }}>{fita.split('').join('\n')}</span>
               </span>
             </span>
           );
