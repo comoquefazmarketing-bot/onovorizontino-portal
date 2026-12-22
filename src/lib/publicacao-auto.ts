@@ -27,12 +27,12 @@ Não cite atletas das categorias de base, nem idade, cidade, escola ou família 
 Não copie frases da fonte: reescreva com suas palavras. O tamanho vem de explorar o tema, nunca de repetir frases.`;
 
 const SECOES: { nome: string; foco: string; min: number; max: number; paragrafos: string; intertitulo?: string }[] = [
-  { nome: 'Abertura', foco: 'o fato, quem informou (cite a fonte já no primeiro parágrafo) e por que importa para o torcedor.', min: 250, max: 320, paragrafos: '3 a 4' },
-  { nome: 'Contexto', foco: 'o que o portal já publicou sobre o tema e como o assunto chegou até aqui.', min: 280, max: 350, paragrafos: '3 a 4' },
-  { nome: 'O que muda para o FURIA Novorizontino', foco: 'impacto no elenco, no clube, no calendário ou na torcida, sempre a partir do material dado.', min: 300, max: 380, paragrafos: '3 a 5' },
-  { nome: 'Pontos de vista', foco: 'os argumentos a favor e as dúvidas ou riscos, com equilíbrio.', min: 300, max: 380, paragrafos: '3 a 5', intertitulo: 'Pontos de vista' },
-  { nome: 'Análise do portal', foco: 'opinião do portal, deixando claro que é opinião e não fato; o primeiro parágrafo começa com "Na opinião do portal,".', min: 230, max: 300, paragrafos: '3', intertitulo: 'Análise do portal' },
-  { nome: 'O que vem agora', foco: 'próximos passos possíveis, no futuro e sem datas que não estejam no material; termine dizendo que o portal acompanha o assunto.', min: 180, max: 250, paragrafos: '2 a 3', intertitulo: 'O que vem agora' },
+  { nome: 'Abertura', foco: 'o fato, quem informou (cite a fonte já no primeiro parágrafo) e por que importa para o torcedor.', min: 350, max: 420, paragrafos: '3 a 4' },
+  { nome: 'Contexto', foco: 'o que o portal já publicou sobre o tema e como o assunto chegou até aqui.', min: 380, max: 450, paragrafos: '3 a 4' },
+  { nome: 'O que muda para o FURIA Novorizontino', foco: 'impacto no elenco, no clube, no calendário ou na torcida, sempre a partir do material dado.', min: 420, max: 500, paragrafos: '4 a 5' },
+  { nome: 'Pontos de vista', foco: 'os argumentos a favor e as dúvidas ou riscos, com equilíbrio.', min: 420, max: 500, paragrafos: '4 a 5', intertitulo: 'Pontos de vista' },
+  { nome: 'Análise do portal', foco: 'opinião do portal, deixando claro que é opinião e não fato; o primeiro parágrafo começa com "Na opinião do portal,".', min: 330, max: 400, paragrafos: '3 a 4', intertitulo: 'Análise do portal' },
+  { nome: 'O que vem agora', foco: 'próximos passos possíveis, no futuro e sem datas que não estejam no material; termine dizendo que o portal acompanha o assunto.', min: 260, max: 320, paragrafos: '2 a 3', intertitulo: 'O que vem agora' },
 ];
 
 const slugify = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -84,7 +84,8 @@ export async function escreverMateria(i: NovoRadar): Promise<Rascunho> {
     + (fonteTexto ? `\n\nTexto da fonte:\n${fonteTexto}` : '')
     + (contexto ? `\n\nMatérias já publicadas pelo portal sobre o tema (fatos checados, use como contexto):\n${contexto}` : '');
   // Escrita por seções, em paralelo: o modelo rápido não chega a 1.500 palavras numa resposta só
-  // (no ensaio de 22/12 parou em 700 a 1.050), mas escreve bem 250 a 400 palavras por vez.
+  // (no ensaio de 22/12 parou em 700 a 1.050). Por seção ele também entrega cerca de 2/3 do pedido, por isso as metas
+  // somam uns 2.200: o resultado fica perto de 1.500 a 1.800.
   type Secao = { intertitulo?: string; paragrafos?: string[] };
   type Cabeca = { titulo?: string; resumo?: string; palavras?: string[] };
   const pedir = (n: number) => {
