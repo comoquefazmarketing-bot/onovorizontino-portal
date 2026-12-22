@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { randomBytes } from 'node:crypto';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import { painelDuda, montarResumo, avisarResponsavel } from '@/lib/tigre-fc/duda';
-import { resumoRadar, varrerRadar, limparRadar } from '@/lib/tigre-fc/radar';
+import { resumoRadar, varrerRadar, limparRadar, listarRadar } from '@/lib/tigre-fc/radar';
 import { statusAutomacao } from '@/lib/tigre-fc/automacao';
 import { autoPublicacaoLigada } from '@/lib/publicacao-auto';
 import { xConfigurado } from '@/lib/social/x';
@@ -14,6 +14,36 @@ import { diaSP } from '@/lib/tigre-fc/progresso';
 import { kv, kvPipeline, kvDisponivel } from '@/lib/kv';
 import { dentroDoLimite } from '@/lib/seguranca';
 import { AGENTES } from '@/data/escritorio';
+import { sql } from '@/lib/db';
+import { garantirMetricas, META_ESTREIA } from '@/lib/metricas';
+import { todasMaterias } from '@/lib/materias-auto';
+
+// Telão da entrada: visitas de hoje e dos últimos 7 dias (métricas próprias do portal) e as matérias de hoje.
+async function lerTelao() {
+  const hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+  const [vis, mats] = await Promise.allSettled([
+    garantirMetricas().then(() => sql(`SELECT COALESCE((SELECT sum(pageviews) FROM tfc_visitas WHERE dia = $1::date), 0) AS pv,
+      (SELECT count(*) FROM tfc_visitas_unicos WHERE dia = $1::date) AS unicos,
+      COALESCE((SELECT sum(pageviews) FROM tfc_visitas WHERE dia > $1::date - 7), 0) AS pv7,
+      (SELECT count(*) FROM tfc_visitas_unicos WHERE dia > $1::date - 7) AS unicos7`, [hoje])),
+    todasMaterias(),
+  ]);
+  // Dia de jogo: partida do FURIA Novorizontino em andamento (começou há menos de 3 h e ainda não foi processada)
+  const jogoQ = await sql(`SELECT adversario, mando, placar_nov, placar_adv, inicio::text AS inicio FROM tfc_partidas
+     WHERE NOT simulacao AND inicio <= now() AND inicio > now() - interval '3 hours' AND status IN ('agendada', 'travada')
+     ORDER BY inicio DESC LIMIT 1`).catch(() => []);
+  const jg = jogoQ[0];
+  const jogo = jg ? { adversario: String(jg.adversario), mando: String(jg.mando), nov: Number(jg.placar_nov ?? 0), adv: Number(jg.placar_adv ?? 0) } : null;
+  const v = vis.status === 'fulfilled' ? vis.value[0] : null;
+  const agora = new Date().toISOString();
+  const materias = mats.status === 'fulfilled'
+    ? mats.value.filter((m) => m.criado_em <= agora && new Date(m.criado_em).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }) === hoje).map((m) => m.titulo)
+    : [];
+  const n = (x: unknown) => (x === null || x === undefined ? null : Number(x));
+  const dias = Math.max(0, Math.ceil((Date.parse(`${META_ESTREIA.inicio}T00:00:00-03:00`) - Date.now()) / 86_400_000));
+  return { hojeVisitantes: n(v?.unicos), hojePaginas: n(v?.pv), semanaVisitantes: n(v?.unicos7), semanaPaginas: n(v?.pv7),
+    metaVisitantes: META_ESTREIA.visitantes, metaPaginas: META_ESTREIA.paginas, diasParaEstreia: dias, materias, jogo };
+}
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -44,10 +74,13 @@ export async function GET(req: NextRequest) {
   const s = lerSessao(req);
   if (!s || !ehAdmin(s.email)) return negado();
   const st: Record<string, Status> = {};
-  const [duda, radar, auto, xDia, direcoes] = await Promise.allSettled([
+  const [duda, radar, auto, xDia, direcoes, telao, pautas] = await Promise.allSettled([
     painelDuda(), resumoRadar(), statusAutomacao(),
     kvDisponivel ? kv(['GET', `x:dia:${diaSP()}`]) : Promise.resolve(null),
-    lerDirecoes(),
+    lerDirecoes(), lerTelao(),
+    // pautas abertas do Radar (base fica de fora: nunca expor atleta menor de idade)
+    listarRadar('novos').then((l) => l.filter((x) => x.categoria !== 'base').slice(0, 8)
+      .map((x) => ({ titulo: x.titulo, fonte: x.fonte, categoria: x.categoria, furo: x.furo, termometro: x.termometro }))),
   ]);
 
   if (duda.status === 'fulfilled') {
@@ -97,6 +130,8 @@ export async function GET(req: NextRequest) {
     ok: true, lidoEm: new Date().toISOString(), status: st,
     direcoes: direcoes.status === 'fulfilled' ? direcoes.value : [],
     redis: kvDisponivel,
+    telao: telao.status === 'fulfilled' ? telao.value : null,
+    pautas: pautas.status === 'fulfilled' ? pautas.value : [],
   }, { headers: { 'Cache-Control': 'private, no-store' } });
 }
 
