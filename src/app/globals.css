@@ -453,3 +453,46 @@ html, body { overflow-x: clip; max-width: 100%; }
   .tfc-rolante-fita, .tfc-flip-miolo, .btn-arcade { transition: none; }
   .tfc-sinal::before, .tfc-sinal::after, .card-fifa[data-especial='true']::after { animation: none; }
 }
+
+/* ── Arena viva, entrada em campo e vinheta entre telas ───────────────────── */
+.tfc-cena { transform-origin: 50% 88%; }
+.tfc-cena[data-ao-vivo='false'] { transform: perspective(900px) rotateX(38deg) scale(1.9) translateY(12%); }
+.tfc-cena[data-ao-vivo='true'] { animation: tfc-camera 1.7s cubic-bezier(.16, .84, .3, 1) both; }
+@keyframes tfc-camera { from { transform: perspective(900px) rotateX(38deg) scale(1.9) translateY(12%); } to { transform: none; } }
+.tfc-flash { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 3px rgba(255,255,255,.9); opacity: 0; animation: tfc-flash 6s linear infinite; }
+@keyframes tfc-flash { 0%, 1.6%, 100% { opacity: 0; transform: scale(.4); } .8% { opacity: 1; transform: scale(1.5); } }
+.tfc-feixe { position: absolute; top: -6%; width: 26%; height: 92%; transform-origin: 50% 0; background: linear-gradient(to bottom, rgba(255,248,214,.34), rgba(255,248,214,0) 82%); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); animation: tfc-feixe 7s ease-in-out infinite alternate; }
+.tfc-feixe-d { animation-name: tfc-feixe-d; animation-duration: 8.6s; }
+@keyframes tfc-feixe { from { transform: rotate(-34deg); } to { transform: rotate(6deg); } }
+@keyframes tfc-feixe-d { from { transform: rotate(34deg); } to { transform: rotate(-6deg); } }
+.tfc-telao { position: absolute; left: 34%; width: 32%; top: 4.5%; height: 14%; background: radial-gradient(circle, rgba(255,210,31,.5), transparent 70%); animation: tfc-telao 2.8s ease-in-out infinite; }
+@keyframes tfc-telao { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
+
+.tfc-tarja { animation: tfc-tarja .4s cubic-bezier(.16, 1, .3, 1) both; }
+.tfc-tarja > span { clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%); }
+@keyframes tfc-tarja { from { transform: translateX(-105%); } }
+
+.tfc-vinheta { position: fixed; inset: 0; z-index: 3300; overflow: hidden; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+.tfc-vinheta > i { position: absolute; top: -10%; height: 120%; left: calc(var(--i) * 22% - 12%); width: 28%; background: #0a0a0a; transform: skewX(-14deg) translateY(-105%); }
+.tfc-vinheta > i:nth-child(even) { background: #f5c400; }
+.tfc-vinheta[data-fase='cobre'] > i { animation: tfc-vinheta-cobre .34s calc(var(--i) * 26ms) cubic-bezier(.6, 0, .2, 1) forwards; }
+.tfc-vinheta[data-fase='abre'] > i { animation: tfc-vinheta-abre .38s calc(var(--i) * 32ms) cubic-bezier(.6, 0, .2, 1) both; }
+@keyframes tfc-vinheta-cobre { from { transform: skewX(-14deg) translateY(-105%); } to { transform: skewX(-14deg) translateY(0); } }
+@keyframes tfc-vinheta-abre { from { transform: skewX(-14deg) translateY(0); } to { transform: skewX(-14deg) translateY(105%); } }
+.tfc-vinheta > img { position: relative; width: min(46vw, 260px); }
+.tfc-vinheta[data-fase='cobre'] > img { animation: tfc-vinheta-logo .3s .16s cubic-bezier(.2, 1.4, .4, 1) both; }
+.tfc-vinheta[data-fase='abre'] > img { animation: tfc-vinheta-logo-sai .22s ease-in both; }
+@keyframes tfc-vinheta-logo { from { transform: scale(2.4); opacity: 0; } }
+@keyframes tfc-vinheta-logo-sai { to { transform: scale(.7); opacity: 0; } }
+
+/* Seções que levantam em perspectiva com a rolagem (onde o navegador suporta) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tfc-profundo { transform-origin: 50% 100%; animation: tfc-profundo linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
+    @keyframes tfc-profundo { from { transform: perspective(1000px) rotateX(-32deg) translateY(70px) scale(.88); } to { transform: none; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tfc-cena[data-ao-vivo] { transform: none; animation: none; }
+  .tfc-flash, .tfc-feixe, .tfc-telao, .tfc-tarja { animation: none; }
+}

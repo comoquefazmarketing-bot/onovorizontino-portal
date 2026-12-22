@@ -4,6 +4,7 @@ import TigreFcNav from '@/components/tigre-fc/TigreFcNav';
 import SubidaDeNivel from '@/components/tigre-fc/subida/SubidaDeNivel';
 import BotaoDuda from '@/components/tigre-fc/ajuda/BotaoDuda';
 import SincronizarNuvem from '@/components/tigre-fc/SincronizarNuvem';
+import TransicaoTela from '@/components/tigre-fc/arena/TransicaoTela';
 import PortaoLogin from '@/components/tigre-fc/PortaoLogin';
 import CreditosTigreFc from '@/components/tigre-fc/CreditosTigreFc';
 import BannerPatrocinado from '@/components/patrocinio/BannerPatrocinado';
@@ -29,6 +30,7 @@ export default function TigreFcLayout({ children }: { children: ReactNode }) {
       <BotaoDuda />
       <SubidaDeNivel />
       <SincronizarNuvem />
+      <TransicaoTela />
       <PortaoLogin />
     </>
   );
