@@ -72,6 +72,8 @@ const F = '/tigre-fc/atletas';
 // arte "Bem-vindo à FURIA Novorizontino" do clube, recortada e com o fundo removido.
 // 22/12/2026: Patrick saiu do jogo a pedido do Felipe: acordo verbal com o São Paulo (UOL, 21/12, 1,2 milhão de euros,
 // falta o aval da Portuguesa); o clube ainda não anunciou. Eduardo (meia, ex-Mirassol) e Gui Negão seguem fora até anúncio oficial.
+// 22/12/2026: Eduardo (meia, ex-Mirassol), oficial no anúncio do clube de 22/12; contrato e número não divulgados; foto:
+// card "Bem-vindo à FURIA Novorizontino" do clube, recortado e com o fundo removido. Gui Negão segue fora até anúncio oficial.
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
   ({ id, nome, posicao, numero, status, contratoAte, ...extra, foto: extra.foto === undefined ? `${F}/${id}.webp` : (extra.foto || undefined) });
 
@@ -105,6 +107,7 @@ export const ELENCO_2027: Atleta2027[] = [
   a('tavinho', 'Tavinho', 'MEI', 15, 'contrato', '2028-12', { detalhe: 'Meia-atacante' }),
   a('matheus-bianqui', 'Matheus Bianqui', 'MEI', 17, 'definir', '2026-12'),
   a('hector-bianchi', 'Hector', 'MEI', 35, 'definir', '2026-12'),
+  a('eduardo', 'Eduardo', 'MEI', undefined, 'reforco', '', { detalhe: 'Meia · ex-Mirassol' }),
   // Atacantes
   a('carlos-eduardo', 'Carlos Eduardo', 'ATA', undefined, 'reforco', '', { detalhe: 'Atacante · ex-Mirassol' }),
   a('perotti', 'Perotti', 'ATA', undefined, 'reforco', '2028-12', { detalhe: 'Centroavante · ex-Sport' }),
