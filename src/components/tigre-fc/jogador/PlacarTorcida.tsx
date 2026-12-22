@@ -7,6 +7,7 @@ import Link from 'next/link';
 import EmblemaPatente from './EmblemaPatente';
 import { rotuloPatente, PATENTES } from '@/lib/tigre-fc/progresso';
 import { useAoVoltar } from './useAoVoltar';
+import { useEntrada, NumeroRolando } from './RankingAnimado';
 
 export type ItemRanking = { posicao: number; id: string; nome: string; avatar: string | null; xp: number; nivel: number; patente: string; pontos?: number };
 /** O que o placar mostra: XP (pré-temporada) ou pontos das rodadas. */
@@ -47,26 +48,45 @@ function Foto({ src, nome, tamanho, borda }: { src: string | null; nome: string;
 
 const MEDALHA = ['#F5C400', '#d4d4d8', '#cd7f32'];
 
-/** Pódio: 2º · 1º · 3º em painéis inclinados, o campeão mais alto e brilhando. */
+// Entrada do pódio: 3º, depois 2º, e o campeão por último (ms desde que o placar aparece)
+const SOBE_EM: Record<number, number> = { 3: 0, 2: 160, 1: 320 };
+
+// Altura de cada degrau do pódio (px), pelo lugar
+const DEGRAU = { grande: { 1: 132, 2: 100, 3: 80 }, normal: { 1: 104, 2: 80, 3: 64 } } as const;
+
+/**
+ * Pódio: 2º · 1º · 3º. Cada torcedor (foto, patente e nome) fica em cima do seu degrau; o degrau traz
+ * a posição e os pontos. Ao aparecer, os degraus sobem do chão levando a pessoa junto, e os pontos giram.
+ */
 export function PodioGame({ top, meuId, grande = false, unidade = 'XP' }: { top: ItemRanking[]; meuId?: string | null; grande?: boolean; unidade?: Unidade }) {
   const ordem = [top[1], top[0], top[2]];
+  const { ref, ativo, reduzido } = useEntrada<HTMLOListElement>();
   return (
-    <ol className="grid grid-cols-3 items-end gap-2 sm:gap-3">
+    <ol ref={ref} className="grid grid-cols-3 items-end gap-2 overflow-hidden sm:gap-3">
       {ordem.map((p, i) => {
         if (!p) return <li key={i} />;
+        const sobe = SOBE_EM[p.posicao] ?? 0;
         const campeao = p.posicao === 1;
         const cor = MEDALHA[p.posicao - 1];
-        const alt = campeao ? (grande ? 'pt-6 pb-8' : 'pt-4 pb-6') : (grande ? 'pt-5 pb-5' : 'pt-3 pb-4');
+        const altura = DEGRAU[grande ? 'grande' : 'normal'][p.posicao as 1 | 2 | 3] ?? 64;
         return (
-          <li key={p.id} className={`relative flex flex-col items-center text-center ${alt}`}
-            style={{ clipPath: corte(14), background: campeao ? 'linear-gradient(180deg, rgba(245,196,0,.28), rgba(245,196,0,.04) 70%)' : 'linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02) 70%)', borderTop: `3px solid ${cor}` }}>
+          <li key={p.id} className="relative flex flex-col items-center text-center"
+            style={reduzido ? undefined : { transform: ativo ? 'none' : `translateY(${altura + 4}px)`, transition: `transform 640ms cubic-bezier(.22,1.12,.36,1) ${sobe}ms` }}>
             <Link href={`/tigre-fc/jogador/${p.id}`} aria-label={`Ver o perfil de ${p.nome}`} className="absolute inset-0 z-10" />
-            <span className="absolute left-2 top-1 text-[clamp(1.6rem,7vw,2.6rem)] font-black italic leading-none" style={{ color: cor, textShadow: campeao ? '0 0 18px rgba(245,196,0,.7)' : undefined }}>{p.posicao}</span>
-            <Foto src={p.avatar} nome={p.nome} tamanho={campeao ? (grande ? 88 : 64) : (grande ? 68 : 50)} borda={`linear-gradient(140deg, #fff, ${cor} 45%, #000)`} />
+            {/* o torcedor, em cima do degrau */}
+            <span className="relative" style={campeao ? { filter: 'drop-shadow(0 0 14px rgba(245,196,0,.45))' } : undefined}>
+              <Foto src={p.avatar} nome={p.nome} tamanho={campeao ? (grande ? 88 : 64) : (grande ? 68 : 50)} borda={`linear-gradient(140deg, #fff, ${cor} 45%, #000)`} />
+            </span>
             <span className="-mt-3 relative"><EmblemaPatente patente={p.patente} nivel={p.nivel} tamanho={campeao ? 34 : 28} /></span>
             <span className={`mt-1 w-full truncate px-1 font-black uppercase italic ${campeao ? 'text-sm sm:text-base' : 'text-xs sm:text-sm'} ${p.id === meuId ? 'text-yellow-400' : ''}`}>{p.nome}</span>
-            <span className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Nv {p.nivel}</span>
-            <span className="mt-1 font-black italic tabular-nums" style={{ color: cor }}>{fmt(valorDe(p, unidade))} <span className="text-[10px] text-zinc-400">{unidade}</span></span>
+            <span className="mb-2 text-[9px] font-black uppercase tracking-widest text-zinc-500">Nv {p.nivel}</span>
+            {/* o degrau: posição e pontos */}
+            <span className="flex w-full flex-col items-center justify-start pt-2"
+              style={{ height: altura, clipPath: 'polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%,0 10px)', borderTop: `3px solid ${cor}`,
+                background: campeao ? 'linear-gradient(180deg, rgba(245,196,0,.34), rgba(245,196,0,.06) 85%)' : 'linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.03) 85%)' }}>
+              <span className={`${grande ? 'text-[2.6rem]' : 'text-[2rem]'} font-black italic leading-none`} style={{ color: cor, textShadow: campeao ? '0 0 18px rgba(245,196,0,.7)' : undefined }}>{p.posicao}</span>
+              <span className="mt-1 text-sm font-black italic tabular-nums" style={{ color: cor }}><NumeroRolando valor={valorDe(p, unidade)} ativo={ativo} reduzido={reduzido} atraso={sobe + 260} duracao={1150} /> <span className="text-[10px] text-zinc-400">{unidade}</span></span>
+            </span>
           </li>
         );
       })}
@@ -76,8 +96,9 @@ export function PodioGame({ top, meuId, grande = false, unidade = 'XP' }: { top:
 
 /** Linha de classificação: posição grande, emblema, nome/patente, barra de nível e XP. */
 export function LinhaGame({ p, eu = false, extra, unidade = 'XP' }: { p: ItemRanking; eu?: boolean; extra?: React.ReactNode; unidade?: Unidade }) {
+  const { ref, ativo, reduzido } = useEntrada<HTMLLIElement>();
   return (
-    <li className={`relative flex items-center gap-3 px-3 py-2.5 ${eu ? 'bg-yellow-500/[.12]' : 'odd:bg-white/[.025]'}`}
+    <li ref={ref} className={`relative flex items-center gap-3 px-3 py-2.5 ${eu ? 'bg-yellow-500/[.12]' : 'odd:bg-white/[.025]'}`}
       style={eu ? { boxShadow: 'inset 4px 0 0 #F5C400' } : undefined}>
       <Link href={`/tigre-fc/jogador/${p.id}`} aria-label={`Ver o perfil de ${p.nome}`} className="absolute inset-0 z-10 hover:bg-white/[.04]" />
       <span className={`w-9 shrink-0 text-center text-xl font-black italic tabular-nums ${eu ? 'text-yellow-400' : 'text-zinc-500'}`}>{p.posicao}</span>
@@ -89,7 +110,7 @@ export function LinhaGame({ p, eu = false, extra, unidade = 'XP' }: { p: ItemRan
         </span>
         <span className="block truncate text-[10px] font-bold uppercase tracking-widest text-zinc-500">{p.patente === 'Fundador' ? 'Fundador' : rotuloPatente(p.nivel)} · Nv {p.nivel}</span>
       </span>
-      <span className="shrink-0 text-right font-black italic tabular-nums text-yellow-400">{fmt(valorDe(p, unidade))}<span className="ml-1 text-[10px] text-zinc-500">{unidade}</span></span>
+      <span className="shrink-0 text-right font-black italic tabular-nums text-yellow-400"><NumeroRolando valor={valorDe(p, unidade)} ativo={ativo} reduzido={reduzido} atraso={p.posicao <= 10 ? 450 + Math.max(0, p.posicao - 4) * 50 : 0} duracao={950} /><span className="ml-1 text-[10px] text-zinc-500">{unidade}</span></span>
       {extra && <span className="relative z-20">{extra}</span>}
     </li>
   );
