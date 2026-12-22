@@ -34,6 +34,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   const [ocupado, setOcupado] = useState(false);
   const [cenaPronta, setCenaPronta] = useState(false);
   const [semWebgl, setSemWebgl] = useState<string | false>(false);
+  const [modo, setModo] = useState<'foto' | '3d'>('foto');
   const [ouvindo, setOuvindo] = useState(false);
   const [falado, setFalado] = useState('');
   const [entendi, setEntendi] = useState<{ ok: boolean; t: string } | null>(null);
@@ -96,6 +97,23 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   useEffect(() => {
     if (acesso !== 'ok' || !palco.current) return;
     let vivo = true;
+    setCenaPronta(false); setSemWebgl(false);
+    const opcoes = {
+      aoTocar: (id: string) => { setSel(id); setTexto(''); cena.current?.focar(id); },
+      posicao2d: (id: string, x: number, y: number, vis: boolean) => {
+        const e = etiquetas.current[id]; if (!e) return;
+        e.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`; e.style.opacity = vis ? '1' : '0'; e.style.pointerEvents = vis ? 'auto' : 'none';
+      },
+    };
+    if (modo === 'foto') {
+      // fundo renderizado: imagem realista com os agentes por cima (não precisa de WebGL)
+      import('@/lib/escritorioFoto').then(({ montarEscritorioFoto }) => {
+        if (!vivo || !palco.current) return;
+        const c = montarEscritorioFoto(palco.current, AGENTES, opcoes);
+        cena.current = c; setCenaPronta(true);
+      });
+      return () => { vivo = false; cena.current?.destruir(); cena.current = null; };
+    }
     const teste = document.createElement('canvas');
     if (!(teste.getContext('webgl2') || teste.getContext('webgl'))) { setSemWebgl('sem WebGL'); return; }
     import('@/lib/escritorio3d').then(async ({ montarEscritorio }) => {
@@ -112,7 +130,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
       cena.current = c; setCenaPronta(true);
     }).catch((e) => setSemWebgl(String((e as Error)?.message ?? e).slice(0, 120)));
     return () => { vivo = false; cena.current?.destruir(); cena.current = null; };
-  }, [acesso]);
+  }, [acesso, modo]);
 
   useEffect(() => {
     const c = cena.current; if (!c || !cenaPronta) return;
@@ -236,6 +254,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
         </div>
         <nav className="pointer-events-auto mt-3 flex gap-2 overflow-x-auto pb-1 text-[11px] font-black uppercase">
           <Chip onClick={() => vista('geral')}>Visão geral</Chip>
+          <Chip onClick={() => { setSel(null); setJogo(false); setModo(modo === 'foto' ? '3d' : 'foto'); }}>{modo === 'foto' ? '🧊 Ver em 3D' : '📷 Ver foto realista'}</Chip>
           <Chip forte onClick={() => abrir('chefe')}>♛ Minha sala</Chip>
           <Chip onClick={() => abrir('organograma')}>Organograma</Chip>
           <Chip onClick={() => abrir('telao')}>Telão</Chip>
