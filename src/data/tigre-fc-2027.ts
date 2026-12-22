@@ -24,7 +24,7 @@ export interface Atleta2027 {
 }
 
 /** Data da última conferência do elenco (saídas e renovações). */
-export const ATUALIZADO_EM = '19/12/2026';
+export const ATUALIZADO_EM = '21/12/2026';
 /** Data da situação da Série A 2027 em SERIE_A_2027 (lista separada do elenco). */
 export const SERIE_A_ATUALIZADO_EM = '03/12/2026';
 

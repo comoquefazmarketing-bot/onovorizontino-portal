@@ -181,6 +181,22 @@ html { scroll-padding-top: calc(var(--shell-top) + 12px); }
 .card-fifa[data-ativo='true'] { animation: card-fifa-pulso 2.2s ease-in-out infinite; }
 @keyframes card-fifa-pulso { 50% { filter: brightness(1.12) saturate(1.15); } }
 .card-fifa:active { transform: scale(.97); }
+/* Inclinação 3D + brilho dourado (variáveis escritas pelo CardFifa enquanto o dedo/mouse está no card) */
+.card-fifa-3d { transform: perspective(620px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.card-fifa-3d:active { transform: perspective(620px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(.97); }
+.card-fifa-holo {
+  position: absolute; inset: 0; pointer-events: none; opacity: var(--holo, 0); transition: opacity .25s; mix-blend-mode: soft-light;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), #fff 0%, #ffd700 28%, rgba(255,170,0,.35) 52%, transparent 75%);
+}
+.card-fifa[data-especial='true']:not([data-ativo='true']) .card-fifa-reflexo { animation: card-fifa-feixe 4.5s ease-in-out infinite; }
+@keyframes card-fifa-feixe { 0%, 62% { transform: translateX(-120%); } 88%, 100% { transform: translateX(120%); } }
+/* Onda de impacto no gramado (tocada pelo Campo3D quando um jogador entra) */
+.tfc-onda { position: absolute; left: 50%; top: 88%; width: 150px; height: 62px; border: 3px solid #ffd21f; border-radius: 50%; opacity: 0; pointer-events: none; transform: translate(-50%,-50%); box-shadow: 0 0 16px rgba(255,210,31,.8), inset 0 0 12px rgba(255,210,31,.5); }
+.tfc-onda-2 { border-color: #111; box-shadow: 0 0 0 1px rgba(255,210,31,.7); }
+@media (prefers-reduced-motion: reduce) {
+  .card-fifa-3d, .card-fifa-3d:active { transform: none; }
+  .card-fifa[data-especial='true'] .card-fifa-reflexo { animation: none; }
+}
 
 @keyframes tfc-pop { 0% { transform: translate(-50%,-50%) scale(.4); opacity: 0 } 70% { transform: translate(-50%,-50%) scale(1.08) } 100% { transform: translate(-50%,-50%) scale(1); opacity: 1 } }
 .tfc-pop { animation: tfc-pop .35s cubic-bezier(.2,.9,.3,1.3) both; }

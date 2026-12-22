@@ -2,6 +2,21 @@
 // Card de atleta estilo EA FC: vidro (backdrop-blur), gradiente por raridade, brilho neon e reflexo.
 import type { Atleta2027 } from '@/data/tigre-fc-2027';
 import { POSICAO_LABEL } from '@/data/tigre-fc-2027';
+import { emNegociacao } from '@/lib/tigre-fc/em-negociacao';
+
+/** Inclinação 3D: escreve só variáveis CSS no próprio card (sem re-render). O CSS cuida de "reduzir movimento". */
+function inclinar(e: React.PointerEvent<HTMLButtonElement>) {
+  const el = e.currentTarget, r = el.getBoundingClientRect();
+  const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+  el.style.setProperty('--ry', `${((x - .5) * 28).toFixed(1)}deg`);
+  el.style.setProperty('--rx', `${((.5 - y) * 28).toFixed(1)}deg`);
+  el.style.setProperty('--gx', `${(x * 100).toFixed(0)}%`);
+  el.style.setProperty('--gy', `${(y * 100).toFixed(0)}%`);
+  el.style.setProperty('--holo', '1');
+}
+function soltar(e: React.PointerEvent<HTMLButtonElement>) {
+  for (const v of ['--rx', '--ry', '--holo']) e.currentTarget.style.removeProperty(v);
+}
 
 export type Raridade = 'lenda' | 'ouro' | 'neon' | 'prata' | 'sonho' | 'vazio';
 
@@ -55,6 +70,8 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
   const mini = tamanho === 'campo';
   const rar: Raridade = atleta ? (capitao ? 'lenda' : raridadeDe(atleta)) : sonho ? 'sonho' : 'vazio';
   const R = RARIDADE[rar];
+  const inclina = !mini && !paraImagem && rar !== 'vazio';
+  const negociando = emNegociacao(atleta?.id);
   const ativo = selecionado || capitao || arrastando;
   const nome = atleta?.nome ?? sonho?.nome ?? '';
   const pos = atleta?.posicao ?? sonho?.posicao ?? '';
@@ -68,7 +85,10 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
 
   return (
     <button type="button" onClick={onClick} aria-label={nome || vazioLabel}
-      className="card-fifa group"
+      className={`card-fifa group${inclina ? ' card-fifa-3d' : ''}`}
+      onPointerMove={inclina ? inclinar : undefined} onPointerLeave={inclina ? soltar : undefined}
+      onPointerUp={inclina ? soltar : undefined} onPointerCancel={inclina ? soltar : undefined}
+      data-especial={inclina && (capitao || atleta?.status === 'reforco') ? 'true' : undefined}
       data-ativo={ativo && !paraImagem ? 'true' : 'false'}
       style={{
         width: d.w, height: d.h, borderRadius: d.r, padding: rar === 'vazio' ? 1 : 2, flexShrink: 0, position: 'relative',
@@ -107,8 +127,9 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
           </div>
         ) : null}
 
-        {/* Reflexo de vidro */}
+        {/* Reflexo de vidro + brilho dourado que segue o dedo */}
         <div className="card-fifa-reflexo" />
+        {inclina && <div className="card-fifa-holo" />}
 
         {/* Topo: posição + número */}
         {rar !== 'vazio' && (
@@ -121,7 +142,12 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
         )}
 
         {/* Selo de raridade */}
-        {!mini && selo && (
+        {negociando ? (
+          <div style={{ position: 'absolute', background: '#FFD21F', color: '#0a0a0a', fontWeight: 900, whiteSpace: 'nowrap', textAlign: 'center',
+            ...(mini ? { left: 0, right: 0, bottom: 15, fontSize: 6.5, letterSpacing: .2, padding: '1.5px 0' } : { top: 8, right: 8, fontSize: 8, letterSpacing: .6, padding: '4px 6px', borderRadius: 999, boxShadow: '0 0 10px rgba(255,210,31,.6)' }) }}>
+            NEGOCIANDO
+          </div>
+        ) : !mini && selo && (
           <div style={{ position: 'absolute', top: 8, right: 8, background: 'rgba(0,0,0,.55)', border: `1px solid ${R.brilho}`, color: R.texto, fontSize: 8, fontWeight: 900, letterSpacing: 1, padding: '3px 6px', borderRadius: 999, backdropFilter: vidro('blur(6px)') }}>
             {selo}
           </div>

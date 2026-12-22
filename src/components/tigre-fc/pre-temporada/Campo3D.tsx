@@ -66,6 +66,38 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
     return () => ro.disconnect();
   }, []);
 
+  // Jogador entrou (ou trocou) numa posição: o card cai no gramado e abre uma onda dourada. Usa a Web Animations API,
+  // sem re-render; em "auto-escalar" os cards caem em sequência.
+  const ocupantes = useRef<Record<string, string> | null>(null);
+  const nascido = useRef(0);
+  const mapa = slots.map((s) => `${s.id}=${s.atleta?.id ?? s.sonho?.nome ?? ''}`).join('|');
+  useEffect(() => {
+    if (!nascido.current) nascido.current = performance.now();
+    const agora = Object.fromEntries(slots.map((s) => [s.id, s.atleta?.id ?? s.sonho?.nome ?? '']));
+    const antes = ocupantes.current; ocupantes.current = agora;
+    // Time salvo sendo carregado ao abrir a página não conta como jogada
+    if (!antes || performance.now() - nascido.current < 900) return;
+    const novos = slots.filter((s) => agora[s.id] && agora[s.id] !== antes[s.id]);
+    if (!novos.length) return;
+    try { navigator.vibrate?.(30); } catch { /* sem vibração (iPhone) */ }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    novos.forEach((s, i) => {
+      const el = ref.current?.querySelector<HTMLElement>(`[data-slot="${s.id}"]`); if (!el) return;
+      const delay = i * 70;
+      el.querySelector('.tfc-corpo')?.animate([
+        { transform: 'translateY(-26px) scale(1.4)', opacity: 0 },
+        { transform: 'translateY(2px) scale(.94)', opacity: 1, offset: .55 },
+        { transform: 'translateY(-2px) scale(1.03)', offset: .78 },
+        { transform: 'none', opacity: 1 },
+      ], { duration: 420, delay, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'backwards' });
+      el.querySelectorAll('.tfc-onda').forEach((o, k) => o.animate([
+        { transform: 'translate(-50%,-50%) scale(.3)', opacity: 1 },
+        { transform: 'translate(-50%,-50%) scale(1)', opacity: 0 },
+      ], { duration: 620, delay: delay + 210 + k * 110, easing: 'ease-out' }));
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mapa]);
+
   function emCampo(clientX: number, clientY: number) {
     const r = ref.current!.getBoundingClientRect();
     return desprojetar(((clientX - r.left) / r.width) * 100, ((clientY - r.top) / r.height) * 100);
@@ -127,7 +159,7 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
         const q = projetar(pos.x, pos.y);
         const vazio = !s.atleta && !s.sonho;
         return (
-          <div key={s.id}
+          <div key={s.id} data-slot={s.id}
             data-arrastar onPointerDown={(e) => down(e, s.id)} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { arraste.current = null; setVivo(null); }}
             className={`absolute ${alvoAtual === s.id ? 'tfc-slot-alvo' : ''}`}
             style={{
@@ -138,7 +170,8 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
             }}>
             {/* Sombras dos holofotes no gramado */}
             {!emArraste && !vazio && <SombrasHolofote w={56} x={pos.x} />}
-            <div className="relative">
+            <span aria-hidden className="tfc-onda" /><span aria-hidden className="tfc-onda tfc-onda-2" />
+            <div className="tfc-corpo relative">
               <CardFifa tamanho="campo" atleta={s.atleta} sonho={s.sonho} capitao={capitao === s.id}
                 selecionado={selecionado === s.id} arrastando={emArraste} />
               {!vazio && <BrilhoHolofote raio={9} />}

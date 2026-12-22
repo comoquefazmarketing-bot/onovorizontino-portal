@@ -101,7 +101,17 @@ export default function MercadoTorcida() {
           {ativo && <div className="text-zinc-500 text-xs font-bold">{total} pedidos</div>}
         </div>
 
-        {ativo === null && <p className="text-zinc-500 text-sm">Carregando…</p>}
+        {ativo === null && (
+          <div role="status" aria-label="Carregando os mais pedidos" className="space-y-3 motion-safe:animate-pulse">
+            {[92, 78, 64, 50, 38].map((w) => (
+              <div key={w} className="flex items-center gap-3 px-3 py-2">
+                <span className="h-4 w-6 rounded bg-white/10" />
+                <span className="h-10 w-10 shrink-0 rounded-full border border-yellow-500/20 bg-white/10" />
+                <span className="flex-1 space-y-2"><span className="block h-3 rounded bg-white/10" style={{ width: `${w}%` }} /><span className="block h-2 w-24 rounded bg-white/5" /></span>
+              </div>
+            ))}
+          </div>
+        )}
         {ativo === false && (
           <p className="text-zinc-400 text-sm leading-relaxed">
             A contagem pública está sendo ligada. Faça seu pedido: ele fica salvo e entra no ranking assim que abrir.
