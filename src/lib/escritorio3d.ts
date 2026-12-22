@@ -907,7 +907,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   felipe.grupo.position.set(17.8, 0, -12.2 + 0.67); cena.add(felipe.grupo);
   felipe.corpo.position.y = 1.0;
   const alvoChefe = new THREE.Mesh(new THREE.BoxGeometry(9, 3.2, 7.4), new THREE.MeshBasicMaterial({ visible: false })); alvoChefe.position.set(17.8, 1.6, -12.2); alvoChefe.userData.id = 'chefe'; cena.add(alvoChefe); salasAlvo.push(alvoChefe);
-  const ancoraChefe = new THREE.Object3D(); ancoraChefe.position.set(17.8, 3.7, -8.6); cena.add(ancoraChefe);
+  const ancoraChefe = new THREE.Object3D(); ancoraChefe.position.set(17.8, 0.3, -7.9); cena.add(ancoraChefe);
 
   // Diretoria (ao lado da presidência) + gabinete em baias na frente
   const dirSup = agentes.find((a) => a.setor === 'diretoria' && a.supervisor);

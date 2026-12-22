@@ -54,7 +54,7 @@ const negado = () => NextResponse.json({ ok: false }, { status: 403 });
 const MIN = 60_000;
 
 type Status = { status: 'trabalhando' | 'parado' | 'erro' | 'aguardando'; texto: string; numero?: string };
-type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean };
+type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string };
 
 const haQuanto = (iso?: string | null) => {
   if (!iso) return null;
@@ -149,7 +149,7 @@ export async function POST(req: NextRequest) {
       if (texto.length < 3) return NextResponse.json({ ok: false, motivo: 'Escreva a direção.' }, { status: 400 });
       const total = Number(await kv(['HLEN', K_DIRECOES]).catch(() => 0));
       if (total >= 300) return NextResponse.json({ ok: false, motivo: 'Quadro cheio: conclua ou apague direções antigas.' }, { status: 400 });
-      const d: Direcao = { id: randomBytes(6).toString('hex'), agente: c.agente!, texto, em: new Date().toISOString(), feita: false };
+      const d: Direcao = { id: randomBytes(6).toString('hex'), agente: c.agente!, texto, em: new Date().toISOString(), feita: false, estado: 'recebida' };
       await kv(['HSET', K_DIRECOES, d.id, JSON.stringify(d)]);
       return NextResponse.json({ ok: true, direcao: d });
     }
@@ -159,7 +159,7 @@ export async function POST(req: NextRequest) {
       const atual = (await kv(['HGET', K_DIRECOES, c.id!])) as string | null;
       if (!atual) return NextResponse.json({ ok: false, motivo: 'Direção não encontrada.' }, { status: 404 });
       const d = JSON.parse(atual) as Direcao;
-      await kvPipeline([['HSET', K_DIRECOES, d.id, JSON.stringify({ ...d, feita: !d.feita })]]);
+      await kvPipeline([['HSET', K_DIRECOES, d.id, JSON.stringify({ ...d, feita: !d.feita, estado: d.feita ? 'recebida' : 'feita', ...(d.feita ? {} : { por: 'Felipe', atualizadaEm: new Date().toISOString() }) })]]);
       return NextResponse.json({ ok: true });
     }
     if (c.acao === 'radar-varrer') {

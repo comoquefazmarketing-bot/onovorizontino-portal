@@ -9,7 +9,7 @@ import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d
 import { interpretar, interpretarPedido } from './comandos';
 import { proximaConversa } from './conversas';
 
-type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean };
+type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string };
 type StatusVivo = { status: StatusAgente; texto: string; numero?: string };
 type Pauta = { titulo: string; fonte: string; categoria: string; furo: boolean; termometro: number | null };
 type Leitura = { lidoEm: string; status: Record<string, StatusVivo>; direcoes: Direcao[]; redis: boolean; telao: Omit<Telao, 'previa'> | null; pautas?: Pauta[] };
@@ -186,7 +186,9 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     if (!c) { pedir(frase); return; }
     const cn = cena.current;
     const tirarPausa = () => setPausados((p) => { const n = new Set(p); c.ids.forEach((i) => n.delete(i)); return n; });
-    c.ids.forEach((i) => (c.acao === 'chefe' ? naSala.current.add(i) : c.acao !== 'pausa' && naSala.current.delete(i)));
+    // quem vem para a sua sala só entra na conversa depois de chegar e sentar (~15 s de caminhada)
+    if (c.acao === 'chefe') setTimeout(() => c.ids.forEach((i) => naSala.current.add(i)), 15000);
+    else if (c.acao !== 'pausa') c.ids.forEach((i) => naSala.current.delete(i));
     if (c.acao === 'pausa') { setPausados((p) => new Set([...p, ...c.ids])); cn?.pausar(c.ids, true); }
     else if (c.acao === 'retomar') { tirarPausa(); cn?.pausar(c.ids, false); cn?.mover(c.ids, 'mesa'); }
     else { if (c.acao === 'mesa') { tirarPausa(); cn?.pausar(c.ids, false); } cn?.mover(c.ids, c.acao); }
@@ -503,6 +505,13 @@ function ComandoDirecao({ agente, texto, setTexto, ocupado, redis, salvar, claud
   );
 }
 
+const ESTADO_DIRECAO = {
+  recebida: { t: 'Recebida · na fila', cor: 'bg-zinc-200 text-zinc-700' },
+  fazendo: { t: 'Em andamento', cor: 'bg-sky-100 text-sky-800' },
+  feita: { t: 'Concluída', cor: 'bg-green-100 text-green-800' },
+  precisa_voce: { t: 'Precisa de você', cor: 'bg-red-100 text-red-700' },
+} as const;
+
 function ListaDirecoes({ lista, marcar, ocupado, comNome }: { lista: Direcao[]; marcar: (id: string, a: 'concluir' | 'apagar') => void; ocupado: boolean; comNome?: boolean }) {
   if (!lista.length) return <p className="mt-3 text-xs text-zinc-400">Nenhuma direção ainda.</p>;
   const nome = (id: string) => (id === 'equipe' ? 'Equipe toda' : AGENTES.find((a) => a.id === id)?.nome ?? id);
@@ -510,7 +519,10 @@ function ListaDirecoes({ lista, marcar, ocupado, comNome }: { lista: Direcao[]; 
     <ul className="mt-3 space-y-2">
       {lista.map((d) => (
         <li key={d.id} className={`rounded-xl border p-3 text-sm ${d.feita ? 'border-zinc-200 bg-zinc-50 text-zinc-400 line-through' : 'border-yellow-300 bg-yellow-50'}`}>
-          {comNome && <b className="mr-1">{nome(d.agente)}:</b>}{d.texto}
+          {(() => { const e = d.feita ? 'feita' : d.estado ?? 'recebida'; const E = ESTADO_DIRECAO[e];
+            return <span className={`mb-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-black uppercase no-underline ${E.cor}`} style={{ textDecoration: 'none' }}>{E.t}</span>; })()}
+          <div>{comNome && <b className="mr-1">{nome(d.agente)}:</b>}{d.texto}</div>
+          {d.resposta && <p className="mt-2 rounded-lg bg-white p-2 text-xs text-zinc-700 no-underline" style={{ textDecoration: 'none' }}><b>{d.por ?? 'Equipe'}:</b> {d.resposta}</p>}
           <div className="mt-2 flex items-center gap-3 text-[10px] font-black uppercase text-zinc-500">
             <span>{fmt(d.em)}</span>
             <button type="button" disabled={ocupado} onClick={() => marcar(d.id, 'concluir')} className="text-green-700">{d.feita ? 'Reabrir' : 'Concluída'}</button>
