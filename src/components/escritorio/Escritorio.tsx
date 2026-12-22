@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, VAGAS, type AgenteEscritorio } from '@/data/escritorio';
 import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d';
-import { interpretar } from './comandos';
+import { interpretar, interpretarPedido } from './comandos';
 
 type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean };
 type StatusVivo = { status: StatusAgente; texto: string; numero?: string };
@@ -160,13 +160,31 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   // ── Comandos (voz ou texto) ──
   function executar(frase: string) {
     const c = interpretar(frase);
-    if (!c) { setEntendi({ ok: false, t: `Não entendi "${frase}". Diga quem (um nome ou uma equipe) e para onde.` }); return; }
+    if (!c) { pedir(frase); return; }
     const cn = cena.current;
     const tirarPausa = () => setPausados((p) => { const n = new Set(p); c.ids.forEach((i) => n.delete(i)); return n; });
     if (c.acao === 'pausa') { setPausados((p) => new Set([...p, ...c.ids])); cn?.pausar(c.ids, true); }
     else if (c.acao === 'retomar') { tirarPausa(); cn?.pausar(c.ids, false); cn?.mover(c.ids, 'mesa'); }
     else { if (c.acao === 'mesa') { tirarPausa(); cn?.pausar(c.ids, false); } cn?.mover(c.ids, c.acao); }
     setEntendi({ ok: true, t: `${c.quem} → ${c.onde}` });
+  }
+  // Frase com quem, mas sem para onde: anota no quadro e, se for algo que o robô faz de verdade, ele faz agora.
+  async function pedir(frase: string) {
+    const p = interpretarPedido(frase);
+    if (!p) { setEntendi({ ok: false, t: `Não entendi "${frase}". Comece por quem: um nome (Rita, Caio…) ou uma equipe (Redação, Tigre FC…).` }); return; }
+    if (p.foco) cena.current?.mover(p.ids, 'telao');
+    const partes: string[] = [];
+    if (p.foco) partes.push('foram para o telão, onde está a meta');
+    if (!p.acaoReal) {
+      const nota = await post({ acao: 'direcao', agente: p.agente, texto: p.texto });
+      if (nota.ok) { partes.push('anotei no quadro de direções'); ler(); }
+      else partes.push(demo ? 'na prévia a anotação não é salva' : (nota.motivo ?? 'não consegui anotar'));
+    } else {
+      const r = await post({ acao: p.acaoReal });
+      partes.push(r.ok ? (r.texto ?? 'feito') : (r.motivo ?? 'a ação falhou'));
+    }
+    const robos = AGENTES.filter((a) => p.ids.includes(a.id) && a.ala === 'site').length;
+    setEntendi({ ok: true, t: `${p.quem}: ${partes.join('; ')}.${!p.acaoReal && robos ? ' A anotação não muda sozinha o que os robôs do site fazem.' : ''}` });
   }
   function falar() {
     const W = window as unknown as { SpeechRecognition?: new () => Reconhecedor; webkitSpeechRecognition?: new () => Reconhecedor };
@@ -448,12 +466,12 @@ function ComandoDirecao({ agente, texto, setTexto, ocupado, redis, salvar, claud
         className="mt-2 w-full resize-none rounded-xl border border-zinc-300 bg-white p-3 text-sm outline-none focus:border-black" />
       <div className="mt-2 flex flex-wrap gap-2">
         <button type="button" disabled={ocupado || texto.trim().length < 3 || !redis} onClick={salvar} className="rounded-xl bg-black px-4 py-2 text-xs font-black uppercase text-yellow-300 disabled:opacity-40">Salvar no quadro</button>
-        {doClaude && <button type="button" disabled={texto.trim().length < 3} onClick={claude} className="rounded-xl border-2 border-black px-4 py-2 text-xs font-black uppercase disabled:opacity-40">Levar pro Claude</button>}
+        {doClaude && <button type="button" disabled={texto.trim().length < 3} onClick={claude} className="rounded-xl border-2 border-black px-4 py-2 text-xs font-black uppercase disabled:opacity-40">Abrir no Claude (opcional)</button>}
       </div>
       <p className="mt-2 text-[11px] leading-snug text-zinc-600">
         {agente?.ala === 'site'
           ? 'A direção fica no quadro e no post-it da mesa. Os robôs do site seguem as regras do código: ela não muda sozinha o que eles fazem. Nada é publicado nem enviado.'
-          : 'A direção fica no quadro. "Levar pro Claude" copia o texto e abre o Claude Duet para você colar. Nada é publicado nem enviado sozinho.'}
+          : 'A direção fica salva no quadro, sem abrir o Claude. Quem roda no Claude ainda não lê o quadro sozinho; "Abrir no Claude" é só se você quiser falar com ele agora. Nada é publicado nem enviado sozinho.'}
       </p>
     </div>
   );

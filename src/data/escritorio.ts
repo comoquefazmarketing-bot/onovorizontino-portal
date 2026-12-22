@@ -8,6 +8,7 @@ export type Acessorio = 'fone' | 'antena' | 'bone' | 'coroa' | 'apito' | 'oculos
 
 export type SetorId = 'diretoria' | 'redacao' | 'operacoes' | 'conteudo' | 'apuracao';
 
+export type AcaoRealId = 'radar-varrer' | 'duda-resumo' | 'auto-rodar' | 'saude-site';
 export type AgenteEscritorio = {
   id: string;
   setor: SetorId;
@@ -33,7 +34,7 @@ export type AgenteEscritorio = {
   status: 'trabalhando' | 'parado' | 'erro' | 'aguardando';
   statusTexto: string;
   /** Ação real e segura disponível no painel (nada que publique). */
-  acao?: { id: 'radar-varrer' | 'duda-resumo'; rotulo: string; explica: string };
+  acao?: { id: AcaoRealId; rotulo: string; explica: string };
 };
 
 export const RETRATO_CLAUDE = '22/12/2026, 13h';
@@ -88,6 +89,7 @@ export const AGENTES: AgenteEscritorio[] = [
     horario: 'O tempo todo, pelo navegador dos torcedores',
     funcao: 'Registra layout vazando no celular, erro de script, imagem que não carrega e página fora do ar. Tudo vira alerta da Duda, que fecha sozinho quando para.',
     limite: 'Só observa e avisa.',
+    acao: { id: 'saude-site', rotulo: 'Checar o site agora', explica: 'Confere as páginas principais, o login e os relatos dos torcedores e te mostra o que estiver com problema. Não muda nada.' },
     lembretes: ['O token do robô do Telegram aparece em 4 arquivos do n8n no código público: a troca no BotFather continua sugerida.'],
     status: 'trabalhando', statusTexto: 'Lendo ao vivo…',
   },
@@ -96,6 +98,7 @@ export const AGENTES: AgenteEscritorio[] = [
     horario: 'A cada 10 min',
     funcao: 'Busca horários, escalação oficial, scouts, pontos e boatos e processa a rodada do Tigre FC: pontos, avisos, duelos e notificações.',
     limite: 'Rota idempotente, com trava própria contra rodada dupla.',
+    acao: { id: 'auto-rodar', rotulo: 'Rodar o Tigre FC agora', explica: 'Faz agora a passada que ele faria nos próximos 10 min: horários, escalação, scouts e pontos, só do que já estiver na hora. Não publica nada.' },
     responsabilidades: [
       'Manter o jogo rodando a cada 10 min: horários, escalação oficial, scouts, pontos, duelos e avisos.',
       'Fechar cada rodada sem erro e avisar quando algo travar.',

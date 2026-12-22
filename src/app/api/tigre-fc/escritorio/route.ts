@@ -6,7 +6,8 @@ import { randomBytes } from 'node:crypto';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import { painelDuda, montarResumo, avisarResponsavel } from '@/lib/tigre-fc/duda';
 import { resumoRadar, varrerRadar, limparRadar, listarRadar } from '@/lib/tigre-fc/radar';
-import { statusAutomacao } from '@/lib/tigre-fc/automacao';
+import { statusAutomacao, rodarAutomacao } from '@/lib/tigre-fc/automacao';
+import { saudeDoSite, alertasDosRelatos } from '@/lib/tigre-fc/sentinela';
 import { autoPublicacaoLigada } from '@/lib/publicacao-auto';
 import { xConfigurado } from '@/lib/social/x';
 import { emailConfigurado } from '@/lib/email';
@@ -170,6 +171,17 @@ export async function POST(req: NextRequest) {
       const r = await montarResumo();
       await avisarResponsavel(`resumo-manual:${Date.now()}`, r.curto, r.texto, '📊');
       return NextResponse.json({ ok: true, texto: 'Resumo enviado para o seu sino e celular.' });
+    }
+    if (c.acao === 'auto-rodar') {
+      // A mesma passada do agendador (idempotente, com trava no Redis): só faz o que já estiver na hora.
+      const r = (await rodarAutomacao('admin')) as { feito?: string[]; motivo?: string };
+      const feito = r.feito ?? [];
+      return NextResponse.json({ ok: true, texto: feito.length ? `Caio rodou: ${feito.join(', ')}.` : `Caio passou por tudo e não tinha nada na hora${r.motivo ? ` (${r.motivo})` : ''}.` });
+    }
+    if (c.acao === 'saude-site') {
+      const [saude, relatos] = await Promise.all([saudeDoSite().catch(() => []), alertasDosRelatos().catch(() => [])]);
+      const todos = [...saude, ...relatos];
+      return NextResponse.json({ ok: true, texto: todos.length ? `Sofia achou ${todos.length} problema(s): ${todos.slice(0, 3).map((a) => a.texto).join(' · ')}` : 'Sofia conferiu: páginas principais e login no ar, sem relato de torcedor.' });
     }
     return NextResponse.json({ ok: false }, { status: 400 });
   } catch (e) { return NextResponse.json({ ok: false, motivo: String((e as Error).message).slice(0, 160) }, { status: 500 }); }
