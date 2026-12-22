@@ -216,8 +216,8 @@ export const AGENTES: AgenteEscritorio[] = [
     horario: 'Depois de cada jogo, antes de o ranking fechar',
     funcao: 'Confere os pontos e os scouts de cada jogador do Tigre FC com a estatística oficial antes de o ranking da rodada fechar, e avisa você se algo não bater ou travar.',
     limite: 'Só confere e avisa. Se algo grave não bater, segura o fechamento por até 3 h. Nunca muda ponto, placar ou scout.',
-    lembretes: ['Contratado em 22/12. A conferência está pronta em prévia e entra no ar com o seu ok.', '10/01: primeira rodada de verdade, na estreia do Paulistão.'],
-    status: 'aguardando', statusTexto: 'Contratado em 22/12 · ainda não começou',
+    lembretes: ['No ar desde 22/12. Desliga com TIGRE_FC_CONFERENCIA=off na Vercel.', '10/01: primeira rodada de verdade, na estreia do Paulistão.'],
+    status: 'aguardando', statusTexto: 'No ar desde 22/12 · primeira rodada em 10/01',
   },
   {
     id: 'engajamento', setor: 'operacoes', nome: 'Júlia', apelido: 'Engajamento', cargo: 'Engajamento do Tigre FC', ala: 'claude', numero: 20, cor: '#4ADE80', acessorio: 'microfone',
