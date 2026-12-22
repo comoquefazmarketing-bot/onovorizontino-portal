@@ -4383,7 +4383,7 @@ const JORJAO_SERIE_A_2027 = `
 const KAUAN_ALEMAO_VOLTA = `
 <p class="m-credito">Elenco · informações do FURIA Novorizontino, do ge, da Federação Paranaense de Futebol e do Transfermarkt · Foto do jogador: Divulgação/FURIA Novorizontino</p>
 
-<p>O zagueiro <strong>Kauan Alemão</strong> está de volta ao FURIA Novorizontino, e volta campeão. Depois de três meses emprestado ao Athletico-PR, o defensor de 19 anos, revelado nas categorias de base do Tigre, conquistou a <strong>Copa Paraná</strong>, estreou na Série A do Brasileiro e agora se junta ao elenco de Enderson Moreira para a primeira temporada do clube na elite. O retorno é oficial: o próprio clube confirmou a volta do jogador na reapresentação do elenco, em 16 de dezembro. Neste domingo (21), em entrevista ao <strong>ge</strong>, Alemão falou pela primeira vez sobre a nova fase: <em>"Acredito estar pronto para novas oportunidades na próxima temporada"</em>.</p>
+<p>O zagueiro <strong>Kauan Alemão</strong> está de volta ao FURIA Novorizontino, e volta campeão. Depois de três meses emprestado ao Athletico-PR, o defensor de 19 anos, revelado nas categorias de base do Tigre, conquistou a <strong>Copa Paraná</strong>, estreou na Série A do Brasileiro e agora se junta ao elenco de Enderson Moreira para a primeira temporada do clube na elite. O retorno é oficial: o próprio clube confirmou a volta do jogador na reapresentação do elenco, em 16 de dezembro. Nesta segunda-feira (21), em entrevista ao <strong>ge</strong>, Alemão falou pela primeira vez sobre a nova fase: <em>"Acredito estar pronto para novas oportunidades na próxima temporada"</em>.</p>
 
 <div class="m-stats">
   <div><b>19</b><span>anos</span></div>

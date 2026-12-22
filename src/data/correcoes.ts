@@ -3,6 +3,12 @@ export type Correcao = { data: string; slug: string; titulo: string; oQue: strin
 export const CORRECOES: Correcao[] = [
   {
     data: '2026-12-21',
+    slug: 'kauan-alemao-volta-furia-novorizontino-titulo-copa-parana-athletico',
+    titulo: 'Kauan Alemão volta ao FURIA Novorizontino campeão da Copa Paraná: "Pronto para novas oportunidades"',
+    oQue: 'A matéria dizia que a entrevista de Kauan Alemão ao ge foi publicada no domingo (21). O dia 21 de dezembro é uma segunda-feira. O texto foi corrigido.',
+  },
+  {
+    data: '2026-12-21',
     slug: 'neto-moura-oficial-furia-novorizontino-volante-recordista-mirassol',
     titulo: 'Oficial: FURIA Novorizontino anuncia Neto Moura, volante recordista de jogos do Mirassol',
     oQue: 'A matéria dizia que o anúncio saiu na noite de domingo (21). O dia 21 de dezembro é uma segunda-feira. Também dizia que o Mirassol disputava três competições em 2026; foram quatro: Paulistão, Brasileirão, Copa do Brasil e Libertadores. O texto foi corrigido.',
