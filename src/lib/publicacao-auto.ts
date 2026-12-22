@@ -87,12 +87,25 @@ export async function escreverMateria(i: NovoRadar): Promise<Rascunho> {
   // (no ensaio de 22/12 parou em 700 a 1.050), mas escreve bem 250 a 400 palavras por vez.
   type Secao = { intertitulo?: string; paragrafos?: string[] };
   type Cabeca = { titulo?: string; resumo?: string; palavras?: string[] };
-  const partes = await Promise.all(SECOES.map((sec, n) => perguntarJson<Secao & Cabeca>(
-    `${SISTEMA_SECAO}\n\nA matéria completa tem estas seções, escritas separadamente:\n${SECOES.map((x, k) => `${k + 1}. ${x.nome}: ${x.foco}`).join('\n')}\n\n`
-    + `Escreva SÓ a seção ${n + 1} (${sec.nome}): ${sec.foco} Entre ${sec.min} e ${sec.max} palavras, em ${sec.paragrafos} parágrafos. Não repita o que é de outra seção.\n`
-    + (n === 0 ? `Responda só JSON: {"titulo":"título próprio, até 95 caracteres","resumo":"uma frase de até 200 caracteres","palavras":["4 a 6 palavras-chave de busca"],"intertitulo":"","paragrafos":["parágrafo"]}`
-      : `Responda só JSON: {"intertitulo":"${sec.intertitulo ?? 'intertítulo próprio, curto'}","paragrafos":["parágrafo"]}`),
-    entrada, { maxTokens: 2200, timeoutMs: 30000 })));
+  const pedir = (n: number) => {
+    const sec = SECOES[n];
+    return perguntarJson<Secao & Cabeca>(
+      `${SISTEMA_SECAO}\n\nA matéria completa tem estas seções, escritas separadamente:\n${SECOES.map((x, k) => `${k + 1}. ${x.nome}: ${x.foco}`).join('\n')}\n\n`
+      + `Escreva SÓ a seção ${n + 1} (${sec.nome}): ${sec.foco} Entre ${sec.min} e ${sec.max} palavras, em ${sec.paragrafos} parágrafos. Não repita o que é de outra seção.\n`
+      + (n === 0 ? `Responda só JSON: {"titulo":"título próprio, até 95 caracteres","resumo":"uma frase de até 200 caracteres","palavras":["4 a 6 palavras-chave de busca"],"intertitulo":"","paragrafos":["parágrafo"]}`
+        : `Responda só JSON: {"intertitulo":"${sec.intertitulo ?? 'intertítulo próprio, curto'}","paragrafos":["parágrafo"]}`),
+      entrada, { maxTokens: 2200, timeoutMs: 25000 });
+  };
+  // Duas levas de 3 (a faixa grátis da IA limita pedidos por minuto) e nova tentativa das seções que vierem vazias,
+  // dentro de um prazo, para caber no tempo da rotina.
+  const inicio = Date.now();
+  const partes: ((Secao & Cabeca) | null)[] = [...(await Promise.all([0, 1, 2].map(pedir))), ...(await Promise.all([3, 4, 5].map(pedir)))];
+  for (let volta = 0; volta < 2; volta++) {
+    const vazias = partes.map((x, n) => (!x || !Array.isArray(x.paragrafos) ? n : -1)).filter((n) => n >= 0);
+    if (!vazias.length || Date.now() - inicio > 30000) break;
+    await new Promise((ok) => setTimeout(ok, 4000));
+    for (const n of vazias) { if (Date.now() - inicio > 38000) break; partes[n] = await pedir(n); }
+  }
   if (partes.some((x) => !x || !Array.isArray(x.paragrafos))) return { ok: false, motivo: `a IA não respondeu (${partes.filter((x) => !x).length} de ${SECOES.length} seções vazias)` };
   const r = { titulo: partes[0]!.titulo ?? '', resumo: partes[0]!.resumo ?? '', palavras: partes[0]!.palavras ?? [],
     secoes: partes.map((x, n) => ({ intertitulo: n === 0 ? '' : SECOES[n].intertitulo ?? x!.intertitulo ?? '', paragrafos: x!.paragrafos })) as Secao[] };
