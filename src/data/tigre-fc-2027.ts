@@ -24,7 +24,7 @@ export interface Atleta2027 {
 }
 
 /** Data da última conferência do elenco (saídas e renovações). */
-export const ATUALIZADO_EM = '21/12/2026';
+export const ATUALIZADO_EM = '22/12/2026';
 /** Data da situação da Série A 2027 em SERIE_A_2027 (lista separada do elenco). */
 export const SERIE_A_ATUALIZADO_EM = '03/12/2026';
 
@@ -70,6 +70,8 @@ const F = '/tigre-fc/atletas';
 // do clube (com o nome de cada um), recortadas e com o fundo removido.
 // 21/12/2026: Neto Moura (volante, ex-Mirassol), oficial no Instagram do clube; contrato e número não divulgados; foto:
 // arte "Bem-vindo à FURIA Novorizontino" do clube, recortada e com o fundo removido.
+// 22/12/2026: Patrick saiu do jogo a pedido do Felipe: acordo verbal com o São Paulo (UOL, 21/12, 1,2 milhão de euros,
+// falta o aval da Portuguesa); o clube ainda não anunciou. Eduardo (meia, ex-Mirassol) e Gui Negão seguem fora até anúncio oficial.
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
   ({ id, nome, posicao, numero, status, contratoAte, ...extra, foto: extra.foto === undefined ? `${F}/${id}.webp` : (extra.foto || undefined) });
 
@@ -88,7 +90,6 @@ export const ELENCO_2027: Atleta2027[] = [
   // Zagueiros
   a('jefferson-maciel', 'Jefferson Maciel', 'ZAG', undefined, 'reforco', '2028-12', { detalhe: 'Zagueiro · ex-Avaí' }),
   a('lucas-ribeiro-zagueiro', 'Lucas Ribeiro', 'ZAG', undefined, 'reforco', '', { detalhe: 'Zagueiro · ex-Goiás' }),
-  a('patrick', 'Patrick', 'ZAG', 4, 'contrato', '2027-12'),
   a('eduardo-brock', 'Eduardo Brock', 'ZAG', 14, 'contrato', '2027-12'),
   a('gabriel-bahia', 'Gabriel Bahia', 'ZAG', 26, 'definir', '2026-12'),
   a('dedo', 'Dedo', 'ZAG', undefined, 'integrado', '', { detalhe: 'Defensor · FURIA na Kings League' }),

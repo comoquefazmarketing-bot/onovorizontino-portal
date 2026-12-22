@@ -39,13 +39,20 @@ const completarBanco = (r: string[] | undefined) => [...(r ?? []), ...BANCO_VAZI
 const VIZINHAS: Record<Posicao, Posicao[]> = { GOL: [], ZAG: ['VOL'], LAT: ['ZAG'], VOL: ['MEI', 'ZAG'], MEI: ['VOL', 'ATA'], ATA: ['MEI'] };
 const ATLETA = Object.fromEntries(ELENCO_2027.map((a) => [a.id, a]));
 
-function deMinha(m: Minha): Estado {
+function deMinha(m: Minha, tirarQuemSaiu = true): Estado {
+  const vale = (id: string) => !tirarQuemSaiu || Boolean(ATLETA[id]);
   const slots = FORMACOES[m.formacao] ?? FORMACOES['4-3-3'];
   const escolhas: Record<string, string> = {};
-  slots.forEach((s, i) => { if (m.atletas[i]) escolhas[s.id] = m.atletas[i]; });
-  const slotDe = (id: string) => slots.find((_, i) => m.atletas[i] === id)?.id ?? null;
-  return { formacao: m.formacao, escolhas, reservas: completarBanco(m.reservas), capitao: slotDe(m.capitaoId), heroi: slotDe(m.heroiId), nov: m.palpiteNov, adv: m.palpiteAdv };
+  // Rodada aberta: quem saiu do elenco depois de a escalação ser salva vira vaga vazia (o torcedor escolhe outro e salva
+  // de novo). Rodada travada ou jogada: a escalação aparece como foi salva.
+  slots.forEach((s, i) => { if (m.atletas[i] && vale(m.atletas[i])) escolhas[s.id] = m.atletas[i]; });
+  const slotDe = (id: string) => (vale(id) ? slots.find((_, i) => m.atletas[i] === id)?.id ?? null : null);
+  return { formacao: m.formacao, escolhas, reservas: completarBanco((m.reservas ?? []).filter(vale)), capitao: slotDe(m.capitaoId), heroi: slotDe(m.heroiId), nov: m.palpiteNov, adv: m.palpiteAdv };
 }
+
+/** A escalação salva tem jogador que saiu do elenco? */
+const temQuemSaiu = (m: Minha) => [...m.atletas, ...(m.reservas ?? [])].some((id) => id && !ATLETA[id]);
+const AVISO_SAIU = 'Um jogador da sua escalação saiu do elenco do clube. Escolha outro para a vaga vazia e salve de novo.';
 
 const fmtData = (iso: string) => new Date(iso).toLocaleString('pt-BR', {
   weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo',
@@ -82,9 +89,19 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
       const d = (await r.json()) as Resposta;
       setDados(d);
       if (d.partida) {
-        if (d.minha) setEst(deMinha(d.minha));
-        else {
-          try { const raw = localStorage.getItem(chaveRascunho(d.partida.id)); if (raw) { const e = { ...VAZIO, ...JSON.parse(raw) }; setEst({ ...e, reservas: completarBanco(e.reservas) }); } } catch { /* sem storage */ }
+        if (d.minha) {
+          setEst(deMinha(d.minha, !d.partida.travada));
+          if (!d.partida.travada && temQuemSaiu(d.minha)) setAviso({ tipo: 'erro', texto: AVISO_SAIU });
+        } else {
+          try {
+            const raw = localStorage.getItem(chaveRascunho(d.partida.id));
+            if (raw) {
+              const e = { ...VAZIO, ...JSON.parse(raw) } as Estado;
+              const escolhas = Object.fromEntries(Object.entries(e.escolhas ?? {}).filter(([, id]) => ATLETA[id]));
+              const ok = (slot: string | null) => (slot && escolhas[slot] ? slot : null);
+              setEst({ ...e, escolhas, capitao: ok(e.capitao), heroi: ok(e.heroi), reservas: completarBanco((e.reservas ?? []).map((r) => (r && ATLETA[r] ? r : ''))) });
+            }
+          } catch { /* sem storage */ }
         }
       }
     } catch { setDados({ partida: null, erro: 'rede' }); }
