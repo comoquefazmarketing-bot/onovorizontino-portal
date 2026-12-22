@@ -28,6 +28,6 @@ export async function GET(req: NextRequest) {
   const t0 = Date.now();
   const r = await escreverMateria(item);
   return NextResponse.json({ ok: true, item: { titulo: item.titulo, fonte: item.fonte, faixa: item.faixa, nota: item.nota, motivos: x.motivos },
-    ms: Date.now() - t0, resultado: r.ok ? { ok: true, titulo: r.titulo, total: r.total, inicio: r.conteudo.slice(0, 600) } : r },
+    ms: Date.now() - t0, resultado: r.ok ? { ok: true, titulo: r.titulo, resumo: r.resumo, total: r.total, conteudo: req.nextUrl.searchParams.get('completo') === '1' ? r.conteudo : r.conteudo.slice(0, 600) } : r },
     { headers: { 'Cache-Control': 'private, no-store' } });
 }
