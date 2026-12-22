@@ -20,7 +20,7 @@ export type Escritorio = {
   vista: (v: Vista) => void;
   placar: (trabalhando: number, total: number, direcoes: number) => void;
 };
-type Opcoes = { aoTocar: (id: string) => void; posicao2d: (id: string, x: number, y: number, visivel: boolean) => void };
+type Opcoes = { aoTocar: (id: string) => void; posicao2d: (id: string, x: number, y: number, visivel: boolean) => void; vagas?: { setor: SetorId; titulo: string }[] };
 
 const AMARELO = 0xf5c400, PRETO = 0x0b0b0c;
 export const COR_STATUS: Record<StatusAgente, number> = { trabalhando: 0x22c55e, aguardando: 0xf59e0b, parado: 0x6b7280, erro: 0xef4444 };
@@ -259,6 +259,22 @@ function montarPosto(a: AgenteEscritorio, i: number): Posto {
     pernas, modo: 'mesa', caminho: [], rotAlvo: 0, pausado: false, destino: 'mesa', vaga: null, manual: false, autoVolta: 0 };
 }
 
+/** Mesa vazia de uma vaga aberta: cadeira encostada e a placa com a função proposta. */
+function montarVaga(titulo: string) {
+  const g = new THREE.Group();
+  const tampo = new THREE.Mesh(G.tampo, mat(BRANCO, { ri: 0.35 })); tampo.position.set(0, 0.78, -0.35); g.add(tampo);
+  for (const [x, z] of [[-1.02, -0.85], [1.02, -0.85], [-1.02, 0.15], [1.02, 0.15]]) { const p = new THREE.Mesh(G.perna, mat(PRETO, { me: 0.4 })); p.position.set(x, 0.39, z); g.add(p); }
+  const cadeira = new THREE.Group(); cadeira.position.set(0, 0, -1.25);
+  const assento = new THREE.Mesh(G.assento, mat(PRETO, { ri: 0.5 })); assento.position.y = 0.48; cadeira.add(assento);
+  const encosto = new THREE.Mesh(G.encosto, mat(PRETO, { ri: 0.5 })); encosto.position.set(0, 0.9, -0.3); cadeira.add(encosto);
+  const pe = new THREE.Mesh(G.pe, mat(0x9ca3af, { me: 0.7, ri: 0.3 })); pe.position.y = 0.24; cadeira.add(pe);
+  g.add(cadeira);
+  const placa = new THREE.Mesh(G.placa, new THREE.MeshBasicMaterial({ map: texturaPlaca('VAGA ABERTA', titulo) })); placa.position.set(0, 0.5, 0.22); g.add(placa);
+  const aviso = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.38), new THREE.MeshBasicMaterial({ map: texturaLetreiro('VAGA ABERTA', '#f5c400', '#0b0b0c', 512, 128), side: THREE.DoubleSide }));
+  aviso.position.set(0, 1.25, -0.6); aviso.rotation.x = -0.2; g.add(aviso);
+  return g;
+}
+
 /** Sala de vidro com caixilho preto, faixa amarela e placa com o nome. Abre para a frente (+z), com vão de porta. */
 function salaDeVidro(larg: number, prof: number, placaTexto: string, corFaixa: number | string = AMARELO, altura = 2.7) {
   const g = new THREE.Group();
@@ -441,6 +457,8 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       const time = agentes.filter((a) => a.setor === s.id && !a.supervisor);
       c.fillStyle = '#374151'; c.font = '700 21px Arial';
       time.forEach((a, j) => c.fillText(`• ${a.nome}`, x + 14, 450 + j * 32));
+      c.fillStyle = '#9ca3af'; c.font = 'italic 700 18px Arial';
+      (op.vagas ?? []).filter((v) => v.setor === s.id).forEach((v, k) => c.fillText(`○ ${v.titulo} (vaga)`.slice(0, 26), x + 14, 450 + (time.length + k) * 32));
     });
     const gab = agentes.filter((a) => a.setor === 'diretoria' && !a.supervisor).map((a) => a.nome).join(' · ');
     c.fillStyle = '#6b7280'; c.font = '700 20px Arial'; c.fillText(`Gabinete: ${gab}`, 690, 250);
@@ -576,8 +594,10 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     if (sup) colocar(sup, cx, 1.7);
     const time = agentes.filter((a) => a.setor === s.id && !a.supervisor);
     time.forEach((a, j) => colocar(a, cx + ((j % 3) - 1) * 3.4, 6.6 + Math.floor(j / 3) * 4.4));
+    const vagasSetor = (op.vagas ?? []).filter((v) => v.setor === s.id).slice(0, Math.max(0, 6 - time.length));
+    vagasSetor.forEach((v, k) => { const j = time.length + k; const m = montarVaga(v.titulo); m.position.set(cx + ((j % 3) - 1) * 3.4, 0, 6.6 + Math.floor(j / 3) * 4.4); cena.add(m); });
     // divisórias baixas: entre as colunas e nas costas de cada fileira
-    const filas = Math.max(1, Math.ceil(time.length / 3));
+    const filas = Math.max(1, Math.ceil((time.length + vagasSetor.length) / 3));
     for (const dx of [-1.7, 1.7]) { const esp = divisoria(filas * 4.4 - 0.4, Math.PI / 2); esp.position.set(cx + dx, 0, 6.6 + (filas - 1) * 2.2 - 0.6); cena.add(esp); }
     for (let f = 0; f < filas; f++) { const d = divisoria(10.2, 0); d.position.set(cx, 0, 6.6 + f * 4.4 - 2.35); cena.add(d); }
     // letreiro pendurado do setor

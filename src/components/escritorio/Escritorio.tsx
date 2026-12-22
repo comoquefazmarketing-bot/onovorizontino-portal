@@ -4,7 +4,7 @@
 // uma vez ao abrir e quando o chefe toca em "Atualizar" (sem polling). Os comandos de voz só movem a equipe na cena.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, type AgenteEscritorio } from '@/data/escritorio';
+import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, VAGAS, type AgenteEscritorio } from '@/data/escritorio';
 import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d';
 import { interpretar } from './comandos';
 
@@ -88,7 +88,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   }, [status, tl]);
   // Pautas abertas do Radar, divididas pela Duda entre a equipe da Redação (só na tela)
   const divisao = useMemo(() => {
-    const time = AGENTES.filter((a) => a.setor === 'redacao' && !a.supervisor);
+    const time = AGENTES.filter((a) => a.setor === 'redacao' && !a.supervisor && a.id !== 'sentinela');
     return (leitura?.pautas ?? []).map((p, i) => ({ ...p, quem: time[i % time.length] }));
   }, [leitura]);
 
@@ -106,6 +106,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           const e = etiquetas.current[id]; if (!e) return;
           e.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`; e.style.opacity = vis ? '1' : '0'; e.style.pointerEvents = vis ? 'auto' : 'none';
         },
+        vagas: VAGAS,
       });
       if (!vivo) { c.destruir(); return; }
       cena.current = c; setCenaPronta(true);
@@ -284,6 +285,9 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
             <span><b>{pausados.has(agente.id) ? 'Em pausa na tela.' : `${ROTULO[status[agente.id].status]}.`}</b> {status[agente.id].texto}{agente.ala === 'claude' ? <span className="text-zinc-400"> (retrato de {RETRATO_CLAUDE})</span> : null}</span>
           </p>
           <Bloco t="Equipe">{agente.supervisor ? `Supervisiona: ${AGENTES.filter((a) => a.setor === agente.setor && !a.supervisor).map((a) => a.nome).join(', ') || 'ninguém ainda'}` : `Supervisor: ${supervisorDe(agente.setor)?.nome ?? '—'}`}</Bloco>
+          {agente.supervisor && VAGAS.some((v) => v.setor === agente.setor) && (
+            <Bloco t="Vagas abertas (propostas, ainda não existem)"><ul className="space-y-1">{VAGAS.filter((v) => v.setor === agente.setor).map((v) => <li key={v.titulo}><b>{v.titulo}:</b> {v.funcao}</li>)}</ul></Bloco>
+          )}
           {agente.id === 'duda' && (
             <>
               <p className="mt-4 rounded-xl bg-black p-3 text-xs font-bold text-yellow-300">{FOCO}</p>
@@ -358,7 +362,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
                 <p className="text-xs font-black uppercase">{s.nome}</p>
                 <p className="text-[11px] text-zinc-500">{s.missao}</p>
                 {sup && <button type="button" onClick={() => abrir(sup.id)} className="mt-2 block font-black">★ {sup.nome} <span className="text-xs font-bold text-zinc-500">{sup.id === 'duda' ? 'supervisora' : 'supervisor'}</span></button>}
-                <div className="mt-1 flex flex-wrap gap-1">{AGENTES.filter((a) => a.setor === s.id && !a.supervisor).map((a) => <button key={a.id} type="button" onClick={() => abrir(a.id)} className="rounded-full border border-zinc-300 px-2 py-0.5 text-xs font-bold">{a.nome}</button>)}</div>
+                <div className="mt-1 flex flex-wrap gap-1">{AGENTES.filter((a) => a.setor === s.id && !a.supervisor).map((a) => <button key={a.id} type="button" onClick={() => abrir(a.id)} className="rounded-full border border-zinc-300 px-2 py-0.5 text-xs font-bold">{a.nome}</button>)}{VAGAS.filter((v) => v.setor === s.id).map((v) => <span key={v.titulo} title={v.funcao} className="rounded-full border border-dashed border-zinc-400 px-2 py-0.5 text-xs italic text-zinc-500">vaga: {v.titulo}</span>)}</div>
               </div>); })}
           </div>
           <Bloco t="Metas e prazos"><ul className="space-y-1">{METAS.map((m) => <li key={m.texto}><b className="text-yellow-600">{m.prazo}</b> · {m.texto}</li>)}</ul></Bloco>
