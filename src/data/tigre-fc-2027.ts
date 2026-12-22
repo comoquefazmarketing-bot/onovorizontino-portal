@@ -68,6 +68,8 @@ const F = '/tigre-fc/atletas';
 // jun/2026), metade esquerda. Marcelo Hermes: foto da reapresentação de 16/12 (legenda do clube; Juan Rodrigues /
 // FURIA Novorizontino), com o fundo removido. Perotti e Lucas Ribeiro (zagueiro): artes "Bem-vindo à FURIA Novorizontino"
 // do clube (com o nome de cada um), recortadas e com o fundo removido.
+// 21/12/2026: Neto Moura (volante, ex-Mirassol), oficial no Instagram do clube; contrato e número não divulgados; foto:
+// arte "Bem-vindo à FURIA Novorizontino" do clube, recortada e com o fundo removido.
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
   ({ id, nome, posicao, numero, status, contratoAte, ...extra, foto: extra.foto === undefined ? `${F}/${id}.webp` : (extra.foto || undefined) });
 
@@ -95,6 +97,7 @@ export const ELENCO_2027: Atleta2027[] = [
   a('luis-oyama', 'Luís Oyama', 'VOL', 6, 'renovado', '2027-12'),
   a('juninho', 'Juninho', 'VOL', 50, 'contrato', '2028-12', { detalhe: 'Volante · gol do título' }),
   a('leo-naldi', 'Léo Naldi', 'VOL', 18, 'renovado', '2029-12', { detalhe: 'Volante · comprado do Vitória' }),
+  a('neto-moura', 'Neto Moura', 'VOL', undefined, 'reforco', '', { detalhe: 'Volante · ex-Mirassol' }),
   a('miguel-contiero', 'Miguel Contiero', 'VOL', undefined, 'definir', '2026-12'),
   // Meias
   a('diego-galo', 'Diego Galo', 'MEI', 19, 'contrato', '2028-12'),
