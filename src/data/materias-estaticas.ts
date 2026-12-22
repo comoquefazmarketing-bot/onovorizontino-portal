@@ -4928,7 +4928,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/neto-moura-oficial-furia-novorizontino-volante-recordista-mirassol.webp',
     capa_mobile: '/img/materias/neto-moura-oficial-furia-novorizontino-volante-recordista-mirassol-mobile.webp',
     credito_capa: 'Foto do jogador: FURIA Novorizontino/Divulgação · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
-    criado_em: '2026-12-21T21:50:00-03:00',
+    criado_em: '2026-12-21T22:04:00-03:00',
     fonte_nome: 'FURIA Novorizontino (Instagram oficial); ge; Transfermarkt',
     fonte_url: 'https://www.instagram.com/p/DhOt4PNtnYX/',
   },
