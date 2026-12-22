@@ -4779,7 +4779,7 @@ const GUI_NEGAO_OK_EMPRESTIMO = `
 const NETO_MOURA_OFICIAL = `
 <p class="m-credito">Elenco · anúncio oficial do FURIA Novorizontino no Instagram (21/12) · números do ge e do Transfermarkt · Foto do jogador: card oficial/FURIA Novorizontino</p>
 
-<p>Agora é oficial. O FURIA Novorizontino anunciou na noite deste domingo (21) a contratação do volante <strong>Neto Moura</strong>, de 30 anos, para a temporada de 2027. O anúncio saiu às 21h no Instagram oficial do clube, com o card "Bem-vindo à FURIA Novorizontino" e a legenda: <em>"O volante @_netomouraa chega para reforçar o elenco em 2027. Bem-vindo, guerreiro!"</em>. Meia hora depois, o clube publicou também um vídeo de boas-vindas ao jogador.</p>
+<p>Agora é oficial. O FURIA Novorizontino anunciou na noite desta segunda-feira (21) a contratação do volante <strong>Neto Moura</strong>, de 30 anos, para a temporada de 2027. O anúncio saiu às 21h no Instagram oficial do clube, com o card "Bem-vindo à FURIA Novorizontino" e a legenda: <em>"O volante @_netomouraa chega para reforçar o elenco em 2027. Bem-vindo, guerreiro!"</em>. Meia hora depois, o clube publicou também um vídeo de boas-vindas ao jogador.</p>
 
 <p>O reforço chega do maior rival regional. Neto Moura é o jogador que mais vezes vestiu a camisa do <strong>Mirassol</strong> na história, com 200 partidas, segundo o ge. O contrato com o Leão terminava em dezembro, e as partes não chegaram a um acordo salarial para renovar. Na sexta-feira (18), o jornalista Lucas Rossafa e o ge informaram que o acerto com o Tigre estava encaminhado, como o portal contou <a href="/noticias/eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados">na matéria sobre a dupla do Mirassol</a>. Três dias depois, veio a confirmação.</p>
 
@@ -4876,7 +4876,7 @@ const NETO_MOURA_OFICIAL = `
 
 <h2>Projeção: o que ele acrescenta</h2>
 <p>A partir daqui, é análise do portal. A primeira coisa que Neto Moura acrescenta é <strong>experiência de elite</strong>. Dos volantes do elenco, ele chega como o mais rodado em Série A, com 126 jogos, e como um dos poucos com jogos de Libertadores. No primeiro ano do Tigre na primeira divisão, isso vale muito nos jogos fora de casa, contra clubes grandes, quando o time precisa segurar resultado.</p>
-<p>A segunda é <strong>regularidade</strong>. Em 2026, mesmo num Mirassol que disputava três competições, ele foi titular em 34 dos 42 jogos que fez. É o tipo de jogador que treinadores escalam quando precisam de alguém que não erre o simples.</p>
+<p>A segunda é <strong>regularidade</strong>. Em 2026, mesmo num Mirassol que disputou quatro competições, ele foi titular em 34 dos 42 jogos que fez. É o tipo de jogador que treinadores escalam quando precisam de alguém que não erre o simples.</p>
 <p>A terceira é <strong>conhecimento do adversário direto</strong>. O Novorizontino tem o Mirassol como rival regional, e os dois clubes se enfrentam na 9ª rodada da Série A, no Jorjão, e na 28ª, em Mirassol, segundo a tabela da CBF que o portal publicou. Neto Moura conhece por dentro o vizinho, o calor da região e o calendário apertado do interior paulista.</p>
 
 <div class="m-duo">
@@ -4903,7 +4903,7 @@ const NETO_MOURA_OFICIAL = `
 <h2>O que vem agora</h2>
 <p>Neto Moura se junta ao grupo que faz a pré-temporada em Novo Horizonte desde 16 de dezembro. A estreia oficial do Tigre em 2027 é no dia 10 de janeiro, contra o Corinthians, na Neo Química Arena, pela primeira rodada do Paulistão. O portal acompanha a montagem do elenco no <a href="/mercado">Placar do Mercado</a> e na página do <a href="/elenco">elenco 2027</a>. Quando o clube divulgar a duração do contrato, ou quando houver qualquer novidade sobre Eduardo, o portal publica uma nova matéria.</p>
 
-<p class="m-credito">Fontes: FURIA Novorizontino (Instagram oficial, card de anúncio e vídeo de boas-vindas, 21/12, e site oficial, 18/12), ge (18/12, Arcílio Neto e Gabriel Castro; 21/12, sobre Matheus Bianqui; setembro de 2026, sobre a suspensão contra o Flamengo), Lucas Rossafa (18/12), Transfermarkt (números da carreira, posições e altura) e tabela da CBF. Foto do jogador e card: FURIA Novorizontino/Divulgação. Fundo das artes: Juan Rodrigues/FURIA Novorizontino. Artes: Portal O Novorizontino.</p>
+<p class="m-credito">Fontes: FURIA Novorizontino (Instagram oficial, card de anúncio e vídeo de boas-vindas, 21/12, e site oficial, 18/12), ge (18/12, Arcílio Neto e Gabriel Castro; 21/12, sobre Matheus Bianqui; setembro de 2026, sobre a suspensão contra o Flamengo), Lucas Rossafa (18/12), Transfermarkt (números da carreira, posições e altura) e tabela da CBF. Foto do jogador e card: FURIA Novorizontino/Divulgação. Artes: Portal O Novorizontino.</p>
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
@@ -4925,9 +4925,9 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     enquete: { pergunta: 'Neto Moura chega para ser titular do Tigre?', opcoes: ['Sim, ao lado de Naldi', 'Vai brigar com Bianqui pela vaga', 'Chega como opção de banco', 'Depende do esquema do Enderson'] },
     conteudo: NETO_MOURA_OFICIAL.trim(),
     autor_ia: 'Redação O Novorizontino',
-    imagem_capa: '/img/materias/neto-moura-oficial-furia-novorizontino-volante-recordista-mirassol.webp',
-    capa_mobile: '/img/materias/neto-moura-oficial-furia-novorizontino-volante-recordista-mirassol-mobile.webp',
-    credito_capa: 'Foto do jogador: FURIA Novorizontino/Divulgação · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    imagem_capa: '/img/materias/neto-moura-e-do-tigre-furia-novorizontino-200-jogos.webp',
+    capa_mobile: '/img/materias/neto-moura-e-do-tigre-furia-novorizontino-200-jogos-mobile.webp',
+    credito_capa: 'Foto do jogador: FURIA Novorizontino/Divulgação · Arte: Portal O Novorizontino',
     criado_em: '2026-12-21T22:04:00-03:00',
     fonte_nome: 'FURIA Novorizontino (Instagram oficial); ge; Transfermarkt',
     fonte_url: 'https://www.instagram.com/p/DhOt4PNtnYX/',
