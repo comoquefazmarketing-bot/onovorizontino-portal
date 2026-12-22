@@ -75,6 +75,47 @@ function horaSP() {
 
 export type ResultadoPublicacao = { publicado: false; motivo: string } | { publicado: true; slug: string; titulo: string; nota: number };
 
+export type Rascunho = { ok: false; motivo: string; palavras?: number } | {
+  ok: true; slug: string; titulo: string; resumo: string; conteudo: string; palavras: string[]; total: number;
+};
+
+/** Escreve a matéria de um item do Radar e passa pelas travas, sem gravar nada (serve para publicar e para ensaio). */
+export async function escreverMateria(i: NovoRadar): Promise<Rascunho> {
+  const [fonteTexto, contexto] = await Promise.all([i.oficial ? textoDaFonte(i.link) : Promise.resolve(''), contextoDoPortal(i.titulo)]);
+  const entrada = `Manchete: ${i.titulo}\nFonte: ${i.fonte}${i.oficial ? ' (site oficial do clube)' : ''}\nCategoria: ${i.categoria}\nDescrição: ${i.descricao || '(sem descrição)'}\nResumo: ${i.resumo || '(sem resumo)'}`
+    + (fonteTexto ? `\n\nTexto da fonte:\n${fonteTexto}` : '')
+    + (contexto ? `\n\nMatérias já publicadas pelo portal sobre o tema (fatos checados, use como contexto):\n${contexto}` : '');
+  type Secao = { intertitulo?: string; paragrafos?: string[] };
+  const r = await perguntarJson<{ titulo: string; resumo: string; secoes: Secao[]; palavras: string[] }>(SISTEMA, entrada, { maxTokens: 7000, timeoutMs: 40000 });
+  if (!r?.titulo || !Array.isArray(r.secoes) || !r.secoes.length) return { ok: false, motivo: 'a IA não respondeu' };
+
+  const titulo = String(r.titulo).replace(/\s+/g, ' ').trim().slice(0, 110);
+  const secoes = r.secoes.map((x) => ({
+    intertitulo: String(x?.intertitulo ?? '').replace(/\s+/g, ' ').trim().slice(0, 120),
+    paragrafos: (Array.isArray(x?.paragrafos) ? x.paragrafos : []).map((p) => String(p).replace(/\s+/g, ' ').trim()).filter((p) => p.length > 20),
+  })).filter((x) => x.paragrafos.length);
+  const paragrafos = secoes.flatMap((x) => x.paragrafos);
+  const texto = paragrafos.join(' ');
+  const total = contaPalavras(texto);
+  if (total < MIN_PALAVRAS) return { ok: false, motivo: `texto curto demais (${total} palavras, mínimo ${MIN_PALAVRAS})`, palavras: total };
+  // Trava de opinião: análise só entra marcada como opinião do portal
+  if (!secoes.some((x) => /análise do portal/i.test(x.intertitulo)) || !/opinião do portal/i.test(texto)) {
+    return { ok: false, motivo: 'análise sem a marca de opinião do portal', palavras: total };
+  }
+  // Trava anti-invenção: todo número do texto precisa estar na manchete, descrição, resumo, texto da fonte ou contexto
+  const permitidos = new Set([...numeros(entrada), '2026', '2027']);
+  const inventados = [...numeros(`${titulo} ${texto} ${secoes.map((x) => x.intertitulo).join(' ')}`)].filter((x) => !permitidos.has(x));
+  if (inventados.length) return { ok: false, motivo: `números sem fonte: ${inventados.join(', ')}`, palavras: total };
+  // Trava de atribuição: a fonte precisa aparecer no texto
+  const fonteCurta = i.fonte.replace(/^(o|a)\s+/i, '').split(/\s+/)[0].toLowerCase();
+  if (!(texto.toLowerCase().includes(fonteCurta) || /site oficial|o clube (anunciou|informou|confirmou)/i.test(texto))) {
+    return { ok: false, motivo: 'texto sem atribuição à fonte', palavras: total };
+  }
+  const slug = `${slugify(titulo)}-${i.id.slice(0, 6)}`;
+  const conteudo = secoes.map((x) => `${x.intertitulo ? `<h2>${esc(x.intertitulo)}</h2>\n\n` : ''}${x.paragrafos.map((p) => `<p>${esc(p)}</p>`).join('\n\n')}`).join('\n\n');
+  return { ok: true, slug, titulo, resumo: String(r.resumo ?? paragrafos[0]).slice(0, 220), conteudo, palavras: (r.palavras ?? []).map(String).slice(0, 6), total };
+}
+
 /** Tenta publicar o item VERDE de maior nota. Uma matéria por chamada. */
 export async function publicarVerdes(itens: NovoRadar[]): Promise<ResultadoPublicacao> {
   const verdes = itens.filter((i) => i.faixa === 'verde').sort((a, b) => b.nota - a.nota);
@@ -89,46 +130,15 @@ export async function publicarVerdes(itens: NovoRadar[]): Promise<ResultadoPubli
   if (Number(n) >= LIMITE_DIA) return { publicado: false, motivo: `limite de ${LIMITE_DIA} por dia atingido` };
 
   const i = verdes[0];
-  const [fonteTexto, contexto] = await Promise.all([i.oficial ? textoDaFonte(i.link) : Promise.resolve(''), contextoDoPortal(i.titulo)]);
-  const entrada = `Manchete: ${i.titulo}\nFonte: ${i.fonte}${i.oficial ? ' (site oficial do clube)' : ''}\nCategoria: ${i.categoria}\nDescrição: ${i.descricao || '(sem descrição)'}\nResumo: ${i.resumo || '(sem resumo)'}`
-    + (fonteTexto ? `\n\nTexto da fonte:\n${fonteTexto}` : '')
-    + (contexto ? `\n\nMatérias já publicadas pelo portal sobre o tema (fatos checados, use como contexto):\n${contexto}` : '');
-  type Secao = { intertitulo?: string; paragrafos?: string[] };
-  const r = await perguntarJson<{ titulo: string; resumo: string; secoes: Secao[]; palavras: string[] }>(SISTEMA, entrada, { maxTokens: 7000, timeoutMs: 40000 });
-  if (!r?.titulo || !Array.isArray(r.secoes) || !r.secoes.length) return { publicado: false, motivo: 'a IA não respondeu' };
-
-  const titulo = String(r.titulo).replace(/\s+/g, ' ').trim().slice(0, 110);
-  const secoes = r.secoes.map((x) => ({
-    intertitulo: String(x?.intertitulo ?? '').replace(/\s+/g, ' ').trim().slice(0, 120),
-    paragrafos: (Array.isArray(x?.paragrafos) ? x.paragrafos : []).map((p) => String(p).replace(/\s+/g, ' ').trim()).filter((p) => p.length > 20),
-  })).filter((x) => x.paragrafos.length);
-  const paragrafos = secoes.flatMap((x) => x.paragrafos);
-  const texto = paragrafos.join(' ');
-  const total = contaPalavras(texto);
-  if (total < MIN_PALAVRAS) return { publicado: false, motivo: `texto curto demais (${total} palavras, mínimo ${MIN_PALAVRAS})` };
-  // Trava de opinião: análise só entra marcada como opinião do portal
-  if (!secoes.some((x) => /análise do portal/i.test(x.intertitulo)) || !/opinião do portal/i.test(texto)) {
-    return { publicado: false, motivo: 'análise sem a marca de opinião do portal' };
-  }
-  // Trava anti-invenção: todo número do texto precisa estar na manchete, descrição ou resumo
-  const permitidos = new Set([...numeros(entrada), '2026', '2027']);
-  const inventados = [...numeros(`${titulo} ${texto} ${secoes.map((x) => x.intertitulo).join(' ')}`)].filter((x) => !permitidos.has(x));
-  if (inventados.length) return { publicado: false, motivo: `números sem fonte: ${inventados.join(', ')}` };
-  // Trava de atribuição: a fonte precisa aparecer no texto
-  const fonteCurta = i.fonte.replace(/^(o|a)\s+/i, '').split(/\s+/)[0].toLowerCase();
-  if (!(texto.toLowerCase().includes(fonteCurta) || /site oficial|o clube (anunciou|informou|confirmou)/i.test(texto))) {
-    return { publicado: false, motivo: 'texto sem atribuição à fonte' };
-  }
-
-  const slug = `${slugify(titulo)}-${i.id.slice(0, 6)}`;
-  const conteudo = secoes.map((x) => `${x.intertitulo ? `<h2>${esc(x.intertitulo)}</h2>\n\n` : ''}${x.paragrafos.map((p) => `<p>${esc(p)}</p>`).join('\n\n')}`).join('\n\n');
+  const m = await escreverMateria(i);
+  if (!m.ok) return { publicado: false, motivo: m.motivo };
   const novo = await salvarMateriaAuto({
-    slug, titulo, categoria: CATEGORIA_PORTAL[i.categoria] ?? 'Clube',
-    resumo: String(r.resumo ?? paragrafos[0]).slice(0, 220), conteudo,
-    imagem: `/capa/nota/${slug}`, palavras: (r.palavras ?? []).map(String).slice(0, 6),
+    slug: m.slug, titulo: m.titulo, categoria: CATEGORIA_PORTAL[i.categoria] ?? 'Clube',
+    resumo: m.resumo, conteudo: m.conteudo,
+    imagem: `/capa/nota/${m.slug}`, palavras: m.palavras,
     partidaId: `radar:${i.id}`, fonteNome: i.oficial ? 'Site oficial do clube' : i.fonte, fonteUrl: i.link,
   });
   if (!novo) return { publicado: false, motivo: 'já publicada antes' };
-  await sql(`UPDATE tfc_radar SET publicado_slug = $2, status = 'visto' WHERE id = $1`, [i.id, slug]);
-  return { publicado: true, slug, titulo, nota: i.nota };
+  await sql(`UPDATE tfc_radar SET publicado_slug = $2, status = 'visto' WHERE id = $1`, [i.id, m.slug]);
+  return { publicado: true, slug: m.slug, titulo: m.titulo, nota: i.nota };
 }
