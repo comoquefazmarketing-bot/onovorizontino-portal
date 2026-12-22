@@ -10,6 +10,7 @@ import { listarPartidas, salvarResultado, processarPartida, travarPartidasInicia
 import { resolverBoato } from './boatos';
 import { diaSP } from './progresso';
 import type { Scout } from './pontuacao';
+import { conferirRodada, deveSegurar, textoConferencia, conferenciaLigada } from './conferencia';
 
 const MIN = 60_000;
 const norm = (s: string | null | undefined) => (s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -184,6 +185,18 @@ async function sincronizarResultado(fontes: Fonte[], p: PartidaAuto) {
         scouts.push({ atletaId: id, titular: j.titular, minutos: j.minutos, gols: j.gols, assist: j.assist, amarelo: j.amarelo, vermelho: j.vermelho });
       }
       await guardarNaoMapeados(p.id, faltamRef);
+      // Rafa · Conferência da rodada: confere antes de calcular; segura por até 3 h se algo grave não bater
+      const conf = conferenciaLigada() ? conferirRodada({
+        placarNov: r.placarNov, placarAdv: r.placarAdv,
+        jogadores: r.jogadores.map((j) => ({ nome: j.nome, minutos: j.minutos, titular: j.titular, gols: j.gols, reconhecido: Boolean(mapearAtleta({ nome: j.nome, numero: j.numero })) })),
+      }) : null;
+      if (conf && deveSegurar(conf, p.inicio)) {
+        const { curto, completo } = textoConferencia(p.adversario, conf, true);
+        await registrar(`Conferência (Rafa): ${p.adversario} segurado — ${conf.problemas.map((x) => x.texto).join('; ')}.`);
+        const { avisarResponsavel } = await import('./duda');
+        await avisarResponsavel(`rafa:segurou:${p.id}`, curto, completo, '🧐').catch(() => 0);
+        return;
+      }
       await salvarResultado(p.id, {
         placarNov: r.placarNov, placarAdv: r.placarAdv, formacaoOficial: p.formacaoOficial,
         titularesOficiais: p.titularesOficiais.length === 11 ? p.titularesOficiais : scouts.filter((s) => s.titular).map((s) => s.atletaId),
@@ -192,6 +205,12 @@ async function sincronizarResultado(fontes: Fonte[], p: PartidaAuto) {
       const res = await processarPartida(p.id);
       await sql(`UPDATE tfc_partidas SET auto_status = $2, auto_em = now(), auto_passadas = auto_passadas + 1 WHERE id = $1`,
         [p.id, !comMinutos.length ? 'sem-scouts' : faltam.length ? 'parcial' : 'ok']);
+      if (conf && !conf.ok) {
+        const { curto, completo } = textoConferencia(p.adversario, conf, false);
+        await registrar(`Conferência (Rafa): ${p.adversario} fechou com ressalva — ${conf.problemas.map((x) => x.texto).join('; ')}.`);
+        const { avisarResponsavel } = await import('./duda');
+        await avisarResponsavel(`rafa:ressalva:${p.id}:${p.passadas}`, curto, completo, '🧐').catch(() => 0);
+      }
       await registrar(`Pontos de ${p.adversario} ${p.passadas ? 'recalculados' : 'calculados'} (${fonte.nome}): ${r.placarNov}×${r.placarAdv}, ${res.escalacoes} escalações, ${scouts.length} jogadores${faltam.length ? `, sem reconhecer: ${faltam.join(', ')}` : ''}${!comMinutos.length ? ' (sem estatísticas)' : ''}.`);
       return;
     } catch (e) { await registrar(`Resultado ${p.adversario} (${fonte.nome}): ${(e as Error).message}`); }

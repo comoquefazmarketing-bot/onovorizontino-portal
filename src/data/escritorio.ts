@@ -215,8 +215,8 @@ export const AGENTES: AgenteEscritorio[] = [
     id: 'conferencia', setor: 'operacoes', nome: 'Rafa', apelido: 'VAR', cargo: 'Conferência da rodada', ala: 'site', numero: 13, cor: '#E879F9', acessorio: 'apito',
     horario: 'Depois de cada jogo, antes de o ranking fechar',
     funcao: 'Confere os pontos e os scouts de cada jogador do Tigre FC com a estatística oficial antes de o ranking da rodada fechar, e avisa você se algo não bater ou travar.',
-    limite: 'Só confere e avisa. Não muda ponto nenhum sozinho.',
-    lembretes: ['Contratado em 22/12. Começa quando a conferência for criada no site, em prévia e com o seu ok.', '10/01: primeira rodada de verdade, na estreia do Paulistão.'],
+    limite: 'Só confere e avisa. Se algo grave não bater, segura o fechamento por até 3 h. Nunca muda ponto, placar ou scout.',
+    lembretes: ['Contratado em 22/12. A conferência está pronta em prévia e entra no ar com o seu ok.', '10/01: primeira rodada de verdade, na estreia do Paulistão.'],
     status: 'aguardando', statusTexto: 'Contratado em 22/12 · ainda não começou',
   },
   {
