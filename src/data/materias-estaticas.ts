@@ -4912,7 +4912,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     titulo: 'Oficial: FURIA Novorizontino anuncia Neto Moura, volante recordista de jogos do Mirassol',
     slug: 'neto-moura-oficial-furia-novorizontino-volante-recordista-mirassol',
     categoria: 'Mercado',
-    resumo_ia: 'O FURIA Novorizontino anunciou neste domingo (21) o volante Neto Moura, de 30 anos, jogador com mais partidas na história do Mirassol (200, segundo o ge). Ele chega com 126 jogos de Série A e seis de Libertadores. Veja a carreira, os números, como fica o meio-campo e a análise do portal.',
+    resumo_ia: 'O FURIA Novorizontino anunciou nesta segunda-feira (21) o volante Neto Moura, de 30 anos, jogador com mais partidas na história do Mirassol (200, segundo o ge). Ele chega com 126 jogos de Série A e seis de Libertadores. Veja a carreira, os números, como fica o meio-campo e a análise do portal.',
     titulo_seo: 'Neto Moura no Novorizontino: volante é anunciado',
     descricao_seo: 'Oficial: o FURIA Novorizontino anuncia o volante Neto Moura, recordista de jogos do Mirassol, com 126 partidas de Série A. Carreira, números e o que muda.',
     palavras_chave: ['Neto Moura', 'Neto Moura Novorizontino', 'Neto Moura Mirassol', 'Neto Moura volante', 'reforços Novorizontino 2027', 'contratações Novorizontino', 'mercado Novorizontino', 'FURIA Novorizontino'],
