@@ -50,6 +50,19 @@ const limitarY = (y: number) => Math.min(97, Math.max(0, y));
 const LIMIAR_TOQUE = 6;     // px: abaixo disso é toque, não arraste
 const RAIO_TROCA = 9;       // unidades de campo para trocar de lugar com outro card
 
+/** Vida no estádio: flashes na arquibancada, telão piscando e dois feixes varrendo o gramado. */
+function EstadioVivo() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      {Array.from({ length: 16 }, (_, i) => (
+        <i key={i} className="tfc-flash" style={{ left: `${(i * 37 + 5) % 97}%`, top: `${21.5 + ((i * 53) % 90) / 10}%`, animationDelay: `${((i * 71) % 60) / 10}s` }} />
+      ))}
+      <i className="tfc-feixe" style={{ left: '6%' }} /><i className="tfc-feixe tfc-feixe-d" style={{ right: '6%' }} />
+      <i className="tfc-telao" />
+    </div>
+  );
+}
+
 export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover, onTrocar, formacao }: Props) {
   const dy = deslocamentoPorSetor(formacao);
   const yVis = (s: { id: string; y: number }) => limitarY(s.y + (dy[s.id] ?? 0));
@@ -58,6 +71,13 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
   const [vivo, setVivo] = useState<{ id: string; x: number; y: number } | null>(null);
   // Cards crescem com o campo: ~62px no celular, até ~2,2x no desktop
   const [fator, setFator] = useState(1.1);
+  // Câmera entra voando quando o campo aparece na tela; durante o arraste a cena fica parada (o dedo manda)
+  const [aoVivo, setAoVivo] = useState(false);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setAoVivo(true); io.disconnect(); } }, { threshold: .35 });
+    io.observe(el); return () => io.disconnect();
+  }, []);
   useEffect(() => {
     const el = ref.current; if (!el) return;
     const medir = () => setFator(Math.min(2.2, Math.max(1.1, el.clientWidth / 330)));
@@ -142,6 +162,7 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
     <div ref={ref} className="relative w-full select-none overflow-hidden rounded-2xl"
       style={{ aspectRatio: '4 / 5', background: '#050805', touchAction: 'none' }}>
 
+      <div className="tfc-cena absolute inset-0" data-ao-vivo={aoVivo}>
       {/* Arena Tigre FC: arquibancada, telão e gramado vistos de trás do gol */}
       <img src="/tigre-fc/arena-tigre-fc.webp" alt="" draggable={false}
         className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
@@ -151,6 +172,7 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
       <div className="pointer-events-none absolute -top-10 left-[6%] h-40 w-40 rounded-full bg-yellow-100/10 blur-3xl" />
       <div className="pointer-events-none absolute -top-10 right-[6%] h-40 w-40 rounded-full bg-yellow-100/10 blur-3xl" />
       <TorresHolofote />
+      <EstadioVivo />
 
       {/* Jogadores */}
       {slots.map((s) => {
@@ -182,6 +204,7 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
         );
       })}
 
+      </div>
       <div className="pointer-events-none absolute bottom-2 right-3 text-[9px] font-black uppercase tracking-widest text-white/35">
         Arraste para ajustar · solte sobre outro para trocar
       </div>

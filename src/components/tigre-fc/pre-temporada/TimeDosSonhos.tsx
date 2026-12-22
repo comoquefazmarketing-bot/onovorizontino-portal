@@ -9,6 +9,7 @@ import { ELENCO_2027, FORMACOES, TECNICO_2027, type Posicao } from '@/data/tigre
 import { ganharXp } from '@/lib/tigre-fc/xp-cliente';
 import { capturarPng } from '@/lib/tigre-fc/captura';
 import SalvoNaConta from '../SalvoNaConta';
+import dynamic from 'next/dynamic';
 import NumeroRolante from '../NumeroRolante';
 import { vibrar } from '@/lib/tigre-fc/vibrar';
 
@@ -35,7 +36,10 @@ function carregar(): Estado {
   } catch { return VAZIO; }
 }
 
+const EntradaEmCampo = dynamic(() => import('../arena/EntradaEmCampo'), { ssr: false });
+
 export default function TimeDosSonhos() {
+  const [entrada, setEntrada] = useState(false);
   const [estado, setEstado] = useState<Estado>(VAZIO);
   const [pronto, setPronto] = useState(false);
   const [slotAberto, setSlotAberto] = useState<string | null>(null);
@@ -262,6 +266,12 @@ export default function TimeDosSonhos() {
             className="mt-2 w-full rounded-xl border border-white/15 bg-zinc-950 px-4 py-3 font-bold text-white outline-none focus:border-yellow-500" />
         </label>
 
+        {preenchidos === 11 && (
+          <button type="button" onClick={() => setEntrada(true)} className="tfc-gaveta btn-arcade w-full rounded-xl py-4 text-sm font-black uppercase tracking-widest">
+            ▶ Ver meu time entrar em campo
+          </button>
+        )}
+
         <button type="button" onClick={compartilhar} disabled={gerando || preenchidos === 0}
           className="btn-arcade w-full rounded-xl py-4 text-xs font-black uppercase tracking-widest">
           {gerando ? 'Gerando imagem…' : '📲 Salvar e compartilhar'}
@@ -280,6 +290,8 @@ export default function TimeDosSonhos() {
         {aviso && <p className="rounded-xl border border-yellow-500/30 bg-yellow-500/5 p-3 text-sm text-yellow-400" role="status">{aviso}</p>}
         <p className="text-[11px] text-zinc-600">Seu time fica salvo neste aparelho automaticamente.</p>
       </div>
+
+      {entrada && <EntradaEmCampo slots={slots} capitao={estado.capitao} nomeTime={estado.nomeTime} onFechar={() => setEntrada(false)} onCompartilhar={compartilhar} />}
 
       {/* Arte de compartilhamento (fora da tela) */}
       <div aria-hidden style={{ position: 'fixed', left: -20000, top: 0, pointerEvents: 'none' }}>

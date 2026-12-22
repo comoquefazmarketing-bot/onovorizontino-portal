@@ -4,6 +4,7 @@ import PlacarTorcida from '@/components/tigre-fc/jogador/PlacarTorcida';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import EspacoPatrocinado from '@/components/patrocinio/EspacoPatrocinado';
+import ArenaHero from '@/components/tigre-fc/arena/ArenaHero';
 import CardFifa from '@/components/tigre-fc/pre-temporada/CardFifa';
 import TimeDosSonhos from '@/components/tigre-fc/pre-temporada/TimeDosSonhos';
 import MercadoTorcida from '@/components/tigre-fc/pre-temporada/MercadoTorcida';
@@ -57,39 +58,37 @@ export default function TigreFC2027Page() {
   return (
     <>
       <main className="min-h-screen bg-black text-white">
+        {/* HERO */}
+        <section className="relative overflow-hidden border-b border-white/10">
+          <ArenaHero />
+          <div className="relative mx-auto flex min-h-[80svh] max-w-7xl flex-col justify-end px-6 pb-12 pt-[30svh]">
+            <div className="flex items-center gap-3 mb-6">
+              <img src="/img/tigre-fc-logo-128.webp" alt="Tigre FC" className="w-12 h-12 object-contain" />
+              <span className="tfc-sinal" aria-hidden />
+              <span className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.3em]">Pré-temporada 2027</span>
+            </div>
+            <h1 className="font-black uppercase italic leading-[0.9] tracking-tighter" style={{ fontSize: 'clamp(2.2rem, 10vw, 6rem)' }}>
+              O Tigre é Série A.<br /><span className="text-yellow-500">Monte o time dos sonhos.</span>
+            </h1>
+            <p className="text-zinc-300 text-lg max-w-2xl mt-6 leading-relaxed">
+              Escolha os 11, peça reforços e veja o seu time entrar em campo.
+            </p>
+            <div className="flex flex-wrap gap-3 mt-8">
+              <a href="#time-dos-sonhos" className="btn-arcade rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4">⚡ Montar meu time</a>
+              <a href="#mercado" className="border border-yellow-500/50 text-yellow-500 hover:bg-yellow-500/10 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🗳️ Pedir reforço</a>
+              <Link href="/tigre-fc/escalar" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🎯 Escalar rodada</Link>
+              <Link href="/tigre-fc/ligas" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">👥 Ligas</Link>
+              <BotaoComoJogar />
+            </div>
+          </div>
+        </section>
+
         <div data-tutorial="jogador"><BarraJogador /></div>
         <ContagemJogo />
         <CardQuemE />
         <PlacarTorcida variante="hub" />
         <TutorialTigreFc />
         <AbrirNoTopo />
-
-        {/* HERO */}
-        <section className="relative overflow-hidden border-b border-white/10">
-          <img src="/tigre-fc/novorizontino-furia.webp" alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/30" />
-          <div className="relative max-w-7xl mx-auto px-6 py-20">
-            <div className="flex items-center gap-3 mb-6">
-              <img src="/img/tigre-fc-logo-128.webp" alt="Tigre FC" className="w-12 h-12 object-contain" />
-              <span className="tfc-sinal" aria-hidden />
-              <span className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em]">Tigre FC · Pré-temporada 2027</span>
-            </div>
-            <h1 className="font-black uppercase italic leading-[0.9] tracking-tighter" style={{ fontSize: 'clamp(2.8rem, 7vw, 6rem)' }}>
-              O Tigre é Série A.<br /><span className="text-yellow-500">Monte o time dos sonhos.</span>
-            </h1>
-            <p className="text-zinc-300 text-lg max-w-2xl mt-6 leading-relaxed">
-              O desafio do Tigre FC é acertar a escalação da próxima rodada. Na pré-temporada, você escolhe os jogadores
-              que vão compor o time: quem já está garantido para 2027 e os reforços que quer ver no Jorjão.
-            </p>
-            <div className="flex flex-wrap gap-3 mt-8">
-              <a href="#time-dos-sonhos" className="btn-arcade rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4">⚡ Montar meu time</a>
-              <a href="#mercado" className="border border-yellow-500/50 text-yellow-500 hover:bg-yellow-500/10 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🗳️ Pedir reforço</a>
-              <a href="/tigre-fc/escalar" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🎯 Escalar rodada</a>
-              <a href="/tigre-fc/ligas" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">👥 Ligas</a>
-              <BotaoComoJogar />
-            </div>
-          </div>
-        </section>
 
         {/* ELENCO 2027 */}
         <section className="max-w-7xl mx-auto px-6 py-16" id="elenco">
@@ -123,7 +122,7 @@ export default function TigreFC2027Page() {
             {SETORES.map((setor) => {
               const atletas = ELENCO_2027.filter((a) => setor.posicoes.includes(a.posicao));
               return (
-                <div key={setor.titulo}>
+                <div key={setor.titulo} className="tfc-profundo">
                   <div className="mb-4 flex items-baseline gap-3 border-b border-white/10 pb-2">
                     <h3 className="text-xl font-black uppercase italic">{setor.titulo}</h3>
                     <span className="text-xs font-bold text-zinc-500">{atletas.length} atletas</span>

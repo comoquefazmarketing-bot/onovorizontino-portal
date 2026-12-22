@@ -1,0 +1,88 @@
+'use client';
+// "Entrada em campo": apresentação do time do torcedor em tela cheia, como transmissão de TV.
+// Refletores acendem, a câmera corre de jogador em jogador, o telão mostra o nome e o drone abre no fim.
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { vibrar } from '@/lib/tigre-fc/vibrar';
+import type { SlotCampo } from '../pre-temporada/Campo3D';
+import type { Arena3D as Arena, JogadorArena, Quadro } from '@/lib/tigre-fc/arena3d';
+
+const ORDEM: Record<string, number> = { GOL: 0, LAT: 1, ZAG: 1, VOL: 2, MEI: 3, ATA: 4 };
+const NOME: Record<string, string> = { GOL: 'Goleiro', LAT: 'Lateral', ZAG: 'Zagueiro', VOL: 'Volante', MEI: 'Meia', ATA: 'Atacante' };
+const INICIO = 2.1, PASSO = 0.92;
+
+export default function EntradaEmCampo({ slots, capitao, nomeTime, onFechar, onCompartilhar }: { slots: SlotCampo[]; capitao: string | null; nomeTime: string; onFechar: () => void; onCompartilhar: () => void }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const arena = useRef<Arena | null>(null);
+  const [atual, setAtual] = useState(-1);
+  const [fim, setFim] = useState(false);
+  const [carregando, setCarregando] = useState(true);
+  const fechar = useRef(onFechar); fechar.current = onFechar;
+  const [time] = useState<JogadorArena[]>(() => slots.filter((s) => s.atleta || s.sonho)
+    .sort((a, b) => (ORDEM[a.posicao] - ORDEM[b.posicao]) || a.x - b.x)
+    .map((s) => ({ nome: s.atleta?.nome ?? s.sonho!.nome, posicao: s.posicao, foto: s.atleta?.foto ?? s.sonho?.foto, x: s.x, y: s.y, capitao: capitao === s.id })));
+
+  useEffect(() => {
+    let vivo = true;
+    document.documentElement.style.overflow = 'hidden';
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') fechar.current(); };
+    window.addEventListener('keydown', esc);
+    (async () => {
+      try {
+        const { Arena3D, noCampo, misturar, suave, saida } = await import('@/lib/tigre-fc/arena3d');
+        if (!vivo || !ref.current) return;
+        const a = new Arena3D(ref.current); arena.current = a;
+        await a.porJogadores(time); if (!vivo) return;
+        const final = INICIO + time.length * PASSO; let ultimo = -1, acabou = false;
+        const plano = (i: number, k: number): Quadro => { const p = noCampo(time[i].x, time[i].y), l = i % 2 ? 1 : -1; return { pos: [p.x + l * (7 - k * 3), 3.4 + k * 1.4, p.z + 17 - k * 2.5], olha: [p.x + l * .6, 6.4, p.z] }; };
+        a.aoQuadro = (t) => {
+          const acende = (s: number) => { const k = t - s; return k < 0 ? 0 : k < .2 ? (Math.sin(k * 100) > 0 ? .8 : .1) : 1; };
+          a.luzes([acende(.45), acende(.8), acende(1.15), acende(1.5)]);
+          a.festa(t > final ? 1 : t > 1.5 ? .5 : .05);
+          const abre: Quadro = { pos: [0, 3 + t * 2.2, 57 - t * 3], olha: [0, 14 + t * 3, -70] };
+          if (t < INICIO) { a.camera(abre); return; }
+          const i = Math.min(time.length - 1, Math.floor((t - INICIO) / PASSO)); const k = (t - INICIO - i * PASSO) / PASSO;
+          if (t < final) {
+            if (i !== ultimo) { ultimo = i; a.entrar(i); setAtual(i); a.mostrarTelao(time[i].nome.toUpperCase(), NOME[time[i].posicao] ?? time[i].posicao); setTimeout(() => vibrar(25), 420); }
+            const antes = i ? plano(i - 1, 1) : abre; a.camera(misturar(antes, plano(i, k), saida(k / .42)));
+          } else {
+            if (!acabou) { acabou = true; time.forEach((_, n) => a.entrar(n)); a.chuva(); a.mostrarTelao(nomeTime.toUpperCase() || 'MEU TIME DOS SONHOS', 'Tigre FC 2027'); setFim(true); vibrar([40, 60, 120]); }
+            const s = t - final, alto = window.innerHeight > window.innerWidth, ang = Math.PI / 2 + Math.sin(s * .2) * (alto ? .26 : .55);
+            a.camera(misturar(plano(time.length - 1, 1), alto
+              ? { pos: [Math.cos(ang) * 96, 80 + Math.sin(s * .3) * 3, Math.sin(ang) * 96], olha: [0, 0, 15] }
+              : { pos: [Math.cos(ang) * 46, 33 + Math.sin(s * .3) * 2.5, Math.sin(ang) * 64], olha: [0, 3, 6] }, suave(s / 2.2)));
+          }
+        };
+        a.iniciar(); setCarregando(false);
+      } catch { if (vivo) { setCarregando(false); setFim(true); } }
+    })();
+    return () => { vivo = false; window.removeEventListener('keydown', esc); document.documentElement.style.overflow = ''; arena.current?.destruir(); arena.current = null; };
+  }, [time, nomeTime]);
+
+  // Pular: adianta o relógio da arena até o plano final, com todo mundo em campo
+  const pular = () => { const a = arena.current; if (a) a.tempo = Math.max(a.tempo, INICIO + time.length * PASSO); else onFechar(); };
+  const j = time[atual];
+
+  return createPortal(
+    <div role="dialog" aria-modal="true" aria-label="Entrada em campo do seu time" className="fixed inset-0 z-[3400] overflow-hidden bg-black text-white">
+      <canvas ref={ref} className="absolute inset-0 h-full w-full" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,.85),transparent_34%,transparent_84%,rgba(0,0,0,.6))]" />
+      {carregando && <p className="absolute inset-0 flex items-center justify-center text-lg font-black uppercase italic text-yellow-400">Abrindo os portões…</p>}
+      <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4" style={{ paddingTop: 'calc(16px + env(safe-area-inset-top))' }}>
+        <img src="/img/tigre-fc-logo-128.webp" alt="Tigre FC" className="h-10 w-10 object-contain" />
+        <button type="button" onClick={fim ? onFechar : pular} className="min-h-11 rounded-full border border-white/30 bg-black/50 px-5 text-sm font-black text-white">{fim ? 'Fechar' : 'Pular'}</button>
+      </div>
+      {!fim && j && (
+        <div key={atual} className="tfc-tarja absolute left-0" style={{ bottom: 'calc(72px + env(safe-area-inset-bottom))' }}>
+          <span className="block w-fit bg-black px-5 py-1.5 text-sm font-black text-yellow-400">{NOME[j.posicao] ?? j.posicao}{j.capitao ? ', capitão' : ''}</span>
+          <span className="block max-w-[96vw] truncate bg-yellow-400 py-2 pl-5 pr-9 font-black uppercase italic leading-none text-black" style={{ fontSize: `min(2.6rem, ${Math.min(11, 118 / Math.max(8, j.nome.length)).toFixed(1)}vw)` }}>{j.nome}</span>
+        </div>
+      )}
+      {fim && (
+        <div className="tfc-gaveta absolute inset-x-0 bottom-0 mx-auto max-w-md px-5 text-center" style={{ paddingBottom: 'calc(28px + env(safe-area-inset-bottom))' }}>
+          <p className="text-4xl font-black uppercase italic leading-none [text-shadow:0_4px_24px_#000]">{nomeTime || 'Meu Time dos Sonhos'}</p>
+          <button type="button" onClick={() => { onFechar(); onCompartilhar(); }} className="btn-arcade mt-4 w-full rounded-xl py-4 text-sm font-black uppercase tracking-widest">Salvar e compartilhar</button>
+        </div>
+      )}
+    </div>, document.body);
+}
