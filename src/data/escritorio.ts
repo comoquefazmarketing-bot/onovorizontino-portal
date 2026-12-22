@@ -84,7 +84,7 @@ export const AGENTES: AgenteEscritorio[] = [
     status: 'trabalhando', statusTexto: 'Lendo ao vivo…',
   },
   {
-    id: 'sentinela', setor: 'operacoes', nome: 'Sofia', apelido: 'Sentinela', cargo: 'Saúde do site', ala: 'site', numero: 1, cor: '#94A3B8', acessorio: 'apito',
+    id: 'sentinela', setor: 'redacao', nome: 'Sofia', apelido: 'Sentinela', cargo: 'Saúde do site', ala: 'site', numero: 1, cor: '#94A3B8', acessorio: 'apito',
     horario: 'O tempo todo, pelo navegador dos torcedores',
     funcao: 'Registra layout vazando no celular, erro de script, imagem que não carrega e página fora do ar. Tudo vira alerta da Duda, que fecha sozinho quando para.',
     limite: 'Só observa e avisa.',
@@ -92,10 +92,15 @@ export const AGENTES: AgenteEscritorio[] = [
     status: 'trabalhando', statusTexto: 'Lendo ao vivo…',
   },
   {
-    id: 'automacao', setor: 'operacoes', supervisor: true, nome: 'Caio', apelido: 'Motorzinho', cargo: 'Automação do Tigre FC', ala: 'site', numero: 7, cor: '#FACC15', acessorio: 'bone',
+    id: 'automacao', setor: 'operacoes', supervisor: true, nome: 'Caio', apelido: 'Motorzinho', cargo: 'Gerente do Tigre FC · promovido em 22/12', ala: 'site', numero: 7, cor: '#FACC15', acessorio: 'bone',
     horario: 'A cada 10 min',
     funcao: 'Busca horários, escalação oficial, scouts, pontos e boatos e processa a rodada do Tigre FC: pontos, avisos, duelos e notificações.',
     limite: 'Rota idempotente, com trava própria contra rodada dupla.',
+    responsabilidades: [
+      'Manter o jogo rodando a cada 10 min: horários, escalação oficial, scouts, pontos, duelos e avisos.',
+      'Fechar cada rodada sem erro e avisar quando algo travar.',
+      'Coordenar a equipe do Tigre FC e as vagas abertas que você aprovar.',
+    ],
     lembretes: ['08/01: checagem geral do site e do Tigre FC.', '10/01: estreia no Paulistão, Corinthians x FURIA Novorizontino, fora.'],
     status: 'trabalhando', statusTexto: 'Lendo ao vivo…',
   },
@@ -198,7 +203,7 @@ export const AGENTES: AgenteEscritorio[] = [
     status: 'aguardando', statusTexto: 'Próxima: quarta 23/12, 17h47',
   },
   {
-    id: 'elenco', setor: 'apuracao', nome: 'Cris', apelido: 'Conferente', cargo: 'Checagem do elenco (Claude)', ala: 'claude', numero: 14, cor: '#9CA3AF', acessorio: 'oculos',
+    id: 'elenco', setor: 'operacoes', nome: 'Cris', apelido: 'Conferente', cargo: 'Elenco do Tigre FC (Claude)', ala: 'claude', numero: 14, cor: '#9CA3AF', acessorio: 'oculos',
     horario: 'Era de hora em hora, das 8h19 às 22h19',
     funcao: 'Comparava o elenco do portal e do Tigre FC com o que o clube oficializou.',
     limite: 'Só conferia e avisava.',
@@ -211,10 +216,20 @@ export type Setor = { id: SetorId; nome: string; missao: string; cor: string };
 /** Organograma (22/12): Felipe no topo, o Diretor executivo abaixo dele e um supervisor por setor; a Duda supervisiona a Redação (só no escritório visual). */
 export const SETORES: Setor[] = [
   { id: 'diretoria', nome: 'Diretoria', missao: 'Prioridades, metas da estreia e o que precisa de você hoje', cor: '#111111' },
-  { id: 'redacao', nome: 'Redação', missao: 'Achar, medir, escrever e revisar as notícias do Tigre', cor: '#F5C400' },
-  { id: 'operacoes', nome: 'Operações e Tigre FC', missao: 'Jogo, site no ar e suporte à torcida', cor: '#22D3EE' },
+  { id: 'redacao', nome: 'Redação', missao: 'Achar, medir, escrever e revisar as notícias do Tigre, com o site no ar', cor: '#F5C400' },
+  { id: 'operacoes', nome: 'Tigre FC', missao: 'O jogo do portal: rodadas, pontos, duelos, ranking e torcida', cor: '#22D3EE' },
   { id: 'conteudo', nome: 'Conteúdo e Audiência', missao: 'Matérias sob pedido, e-mail, X e pauta do fim de semana', cor: '#C084FC' },
   { id: 'apuracao', nome: 'Apuração e Revisão', missao: 'Varreduras do dia, mercado e revisão do que foi publicado', cor: '#34D399' },
+];
+
+/** Vagas abertas no organograma (22/12): propostas para o Tigre FC funcionar muito bem. Ainda não existem;
+ *  aparecem como mesa vazia até o Felipe aprovar e a função ser criada de verdade. */
+export type Vaga = { setor: SetorId; titulo: string; funcao: string };
+export const VAGAS: Vaga[] = [
+  { setor: 'operacoes', titulo: 'Conferência da rodada', funcao: 'Depois de cada jogo, confere pontos e scouts do Tigre FC com a estatística oficial antes do ranking fechar e avisa se algo travou.' },
+  { setor: 'operacoes', titulo: 'Moderação', funcao: 'Lê as denúncias e o chat do Tigre FC e mostra o que precisa sair. Só esconde algo com o seu ok.' },
+  { setor: 'operacoes', titulo: 'Engajamento', funcao: 'Monta o ranking da rodada, os duelos e os convites em posts e avisos, só para quem aceitou receber, em prévia.' },
+  { setor: 'operacoes', titulo: 'Mercado do jogo', funcao: 'Leva ao Placar do Mercado e ao Vem ou Não Vem o que a apuração confirmou, em prévia.' },
 ];
 
 export const METAS = [
