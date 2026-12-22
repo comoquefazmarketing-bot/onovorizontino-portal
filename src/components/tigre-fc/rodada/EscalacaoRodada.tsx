@@ -11,6 +11,7 @@ import Escudo from '@/components/tigre-fc/Escudo';
 import { ELENCO_2027, FORMACOES, type Posicao } from '@/data/tigre-fc-2027';
 import { nomeCompeticao, ROTULO_EVENTO, MAX_RESERVAS } from '@/lib/tigre-fc/pontuacao';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
+import { vibrar } from '@/lib/tigre-fc/vibrar';
 import { capturarPng } from '@/lib/tigre-fc/captura';
 import ArteRodada, { type DadosArteRodada } from './ArteRodada';
 import ArteEscalacao, { type DadosArteEscalacao } from './ArteEscalacao';
@@ -192,6 +193,7 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.ok) {
         setAviso({ tipo: 'ok', texto: 'Escalação salva! Dá para mudar até o apito inicial.' });
+        vibrar([30, 50, 80]);
         if (d.xp) mostrarXp(d.xp);
         import('canvas-confetti').then((m) => m.default({ particleCount: 90, spread: 70, origin: { y: 0.8 }, colors: ['#F5C400', '#fff', '#000'] })).catch(() => {});
         carregar();
@@ -439,7 +441,7 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
               });
               setSlotAberto(null);
             }}
-            onCapitao={() => { setEst((e) => ({ ...e, capitao: s.id })); setSlotAberto(null); }}
+            onCapitao={() => { vibrar([25, 40, 25]); setEst((e) => ({ ...e, capitao: s.id })); setSlotAberto(null); }}
             onHeroi={() => { setEst((e) => ({ ...e, heroi: s.id })); setSlotAberto(null); }} />
         );
       })()}

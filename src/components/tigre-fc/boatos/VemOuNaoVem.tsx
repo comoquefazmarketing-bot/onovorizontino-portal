@@ -6,6 +6,7 @@ import Link from 'next/link';
 import Avatar from '@/components/tigre-fc/jogador/Avatar';
 import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
+import { vibrar } from '@/lib/tigre-fc/vibrar';
 import { capturarPng } from '@/lib/tigre-fc/captura';
 import ArteBoato from './ArteBoato';
 
@@ -31,8 +32,23 @@ export default function VemOuNaoVem() {
   }, []);
   useEffect(() => { carregar(); }, [carregar]);
 
+  // Comemora uma vez cada boato que o torcedor acertou (guardado no aparelho)
+  useEffect(() => {
+    const acertos = (d?.boatos ?? []).filter((b) => b.meu !== null && ((b.status === 'fechou' && b.meu) || (b.status === 'nao_fechou' && !b.meu))).map((b) => b.id);
+    if (!acertos.length) return;
+    let novos: string[] = [];
+    try {
+      const vistos: string[] = JSON.parse(localStorage.getItem('tfc27:boatos-comemorados') ?? '[]');
+      novos = acertos.filter((id) => !vistos.includes(id));
+      if (novos.length) localStorage.setItem('tfc27:boatos-comemorados', JSON.stringify([...vistos, ...novos].slice(-60)));
+    } catch { return; }
+    if (!novos.length) return;
+    vibrar([40, 30, 60]);
+    import('canvas-confetti').then((m) => m.default({ particleCount: 130, spread: 85, origin: { y: 0.5 }, colors: ['#F5C400', '#FFE27A', '#111111', '#ffffff'], disableForReducedMotion: true })).catch(() => {});
+  }, [d]);
+
   async function cravar(b: Boato, vem: boolean) {
-    setAviso(null);
+    setAviso(null); vibrar(35);
     // Mostra na hora (otimista) e confirma com o servidor
     setD((x) => x && { ...x, boatos: x.boatos.map((y) => (y.id === b.id ? { ...y, meu: vem, vem: y.vem + (vem ? 1 : 0), naoVem: y.naoVem + (vem ? 0 : 1) } : y)) });
     try {
@@ -137,9 +153,18 @@ function CardBoato({ b, logado, cravar, story }: { b: Boato; logado: boolean; cr
   return (
     <li className={`overflow-hidden rounded-3xl border ${resolvido ? (b.status === 'fechou' ? 'border-green-500/40' : 'border-red-500/30') : 'border-white/10'} bg-zinc-950`}>
       <div className="flex items-center gap-4 p-4">
-        <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900">
-          {b.foto ? <img src={b.foto} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
-            : <span className="flex h-full w-full items-center justify-center text-3xl font-black text-yellow-500">?</span>}
+        {/* A carta vira quando o torcedor crava: no verso fica o palpite dele */}
+        <span className="tfc-flip block h-20 w-20 shrink-0" data-virada={b.meu !== null ? 'true' : 'false'}>
+          <span className="tfc-flip-miolo block">
+            <span className="tfc-flip-face block !rounded-2xl border border-white/10 bg-zinc-900">
+              {b.foto ? <img src={b.foto} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
+                : <span className="flex h-full w-full items-center justify-center text-3xl font-black text-yellow-500">?</span>}
+            </span>
+            <span className="tfc-flip-face tfc-flip-verso block !rounded-2xl border-2 border-yellow-400 bg-zinc-900" aria-hidden={b.meu === null}>
+              {b.foto && <img src={b.foto} alt="" className="h-full w-full object-cover object-top" loading="lazy" />}
+              {b.meu !== null && <span className={`absolute inset-x-0 bottom-0 py-1 text-center text-[10px] font-black uppercase ${b.meu ? 'bg-yellow-400 text-black' : 'bg-black text-yellow-400'}`}>{b.meu ? 'Vem' : 'Não vem'}</span>}
+            </span>
+          </span>
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-xl font-black uppercase italic">{b.jogador}</span>

@@ -9,6 +9,8 @@ import { ELENCO_2027, FORMACOES, TECNICO_2027, type Posicao } from '@/data/tigre
 import { ganharXp } from '@/lib/tigre-fc/xp-cliente';
 import { capturarPng } from '@/lib/tigre-fc/captura';
 import SalvoNaConta from '../SalvoNaConta';
+import NumeroRolante from '../NumeroRolante';
+import { vibrar } from '@/lib/tigre-fc/vibrar';
 
 interface Estado {
   formacao: string;
@@ -238,7 +240,7 @@ export default function TimeDosSonhos() {
         <div className="rounded-2xl border border-white/10 bg-white/[.03] p-4 backdrop-blur">
           <div className="flex items-baseline justify-between">
             <span className="text-sm font-black uppercase text-white">Escalados</span>
-            <span className="text-2xl font-black italic text-yellow-500">{preenchidos}<span className="text-base text-zinc-500">/11</span></span>
+            <span className="text-2xl font-black italic text-yellow-500"><NumeroRolante valor={preenchidos} /><span className="text-base text-zinc-500">/11</span></span>
           </div>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
             <div className="h-full rounded-full bg-gradient-to-r from-yellow-600 via-yellow-400 to-yellow-200 shadow-[0_0_12px_rgba(245,196,0,.7)] transition-all duration-500" style={{ width: `${pct}%` }} />
@@ -261,7 +263,7 @@ export default function TimeDosSonhos() {
         </label>
 
         <button type="button" onClick={compartilhar} disabled={gerando || preenchidos === 0}
-          className="w-full rounded-xl bg-yellow-500 py-4 text-xs font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] transition-transform active:scale-[.98] disabled:opacity-40">
+          className="btn-arcade w-full rounded-xl py-4 text-xs font-black uppercase tracking-widest">
           {gerando ? 'Gerando imagem…' : '📲 Salvar e compartilhar'}
         </button>
 
@@ -293,7 +295,7 @@ export default function TimeDosSonhos() {
           idsUsados={idsUsados}
           onFechar={() => setSlotAberto(null)}
           onEscolher={(esc) => escolher(slotAtual.id, esc)}
-          onCapitao={() => { setEstado((e) => ({ ...e, capitao: slotAtual.id })); setSlotAberto(null); }}
+          onCapitao={() => { vibrar([25, 40, 25]); setEstado((e) => ({ ...e, capitao: slotAtual.id })); setSlotAberto(null); }}
         />
       )}
     </div>

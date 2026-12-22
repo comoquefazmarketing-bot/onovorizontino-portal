@@ -71,6 +71,7 @@ export default function TigreFC2027Page() {
           <div className="relative max-w-7xl mx-auto px-6 py-20">
             <div className="flex items-center gap-3 mb-6">
               <img src="/img/tigre-fc-logo-128.webp" alt="Tigre FC" className="w-12 h-12 object-contain" />
+              <span className="tfc-sinal" aria-hidden />
               <span className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em]">Tigre FC · Pré-temporada 2027</span>
             </div>
             <h1 className="font-black uppercase italic leading-[0.9] tracking-tighter" style={{ fontSize: 'clamp(2.8rem, 7vw, 6rem)' }}>
@@ -81,7 +82,7 @@ export default function TigreFC2027Page() {
               que vão compor o time: quem já está garantido para 2027 e os reforços que quer ver no Jorjão.
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
-              <a href="#time-dos-sonhos" className="bg-yellow-500 hover:bg-white text-black rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">⚡ Montar meu time</a>
+              <a href="#time-dos-sonhos" className="btn-arcade rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4">⚡ Montar meu time</a>
               <a href="#mercado" className="border border-yellow-500/50 text-yellow-500 hover:bg-yellow-500/10 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🗳️ Pedir reforço</a>
               <a href="/tigre-fc/escalar" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🎯 Escalar rodada</a>
               <a href="/tigre-fc/ligas" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">👥 Ligas</a>

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ELENCO_2027, POSICAO_LABEL, type Posicao } from '@/data/tigre-fc-2027';
 import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
+import { vibrar } from '@/lib/tigre-fc/vibrar';
 import ArteStory from './ArteStory';
 import { capturarPng } from '@/lib/tigre-fc/captura';
 import { compartilharArte, ehAndroid, prepararArte, type ArteCompartilhavel } from '@/lib/tigre-fc/compartilhar-arte';
@@ -114,7 +115,10 @@ export default function QuemEoTigre() {
       setJogo({ ...jogo, chutes, fim, revelado: d.revelado ?? null });
       if (fim) {
         fecharJogo(fim === 'ganhou', tentativa, jogo.numero);
-        if (fim === 'ganhou') import('canvas-confetti').then((m) => m.default({ particleCount: 160, spread: 80, origin: { y: 0.6 }, colors: ['#F5C400', '#fff', '#22c55e'] })).catch(() => {});
+        // A foto está no topo da página: sobe para o torcedor ver a carta virar; as partículas saem no meio do giro
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        vibrar(fim === 'ganhou' ? [40, 30, 60] : 40);
+        if (fim === 'ganhou') setTimeout(() => import('canvas-confetti').then((m) => m.default({ particleCount: 150, spread: 85, startVelocity: 42, origin: { y: 0.42 }, colors: ['#F5C400', '#FFE27A', '#111111', '#ffffff'], disableForReducedMotion: true })).catch(() => {}), 420);
       }
       if (d.xp) mostrarXp(d.xp);
     } catch { setAviso('Sem conexão. Tente de novo.'); }
@@ -179,7 +183,7 @@ export default function QuemEoTigre() {
   }
 
   const tentativas = jogo.chutes.length;
-  const blur = jogo.fim ? 0 : DESFOQUE[Math.min(tentativas, DESFOQUE.length - 1)];
+  const blur = DESFOQUE[Math.min(tentativas, DESFOQUE.length - 1)];
   const texto = textoCompartilhar(jogo.numero, jogo.chutes, jogo.fim === 'ganhou', stats.sequencia);
 
   return (
@@ -192,17 +196,28 @@ export default function QuemEoTigre() {
       </header>
 
       {/* Foto */}
-      <div className="relative mx-auto mt-6 aspect-square w-full max-w-[300px] overflow-hidden rounded-3xl border-2 border-yellow-500/60 bg-zinc-900 shadow-[0_0_60px_rgba(245,196,0,.25)]">
-        <img src={`/api/tigre-fc/quem-e/foto?d=${jogo.numero}`} alt={jogo.fim ? (jogo.revelado?.nome ?? '') : 'Jogador misterioso'}
-          className="h-full w-full object-cover object-top transition-[filter] duration-700"
-          style={{ filter: `blur(${blur}px) ${jogo.fim ? '' : 'grayscale(0.6) brightness(.85)'}`, transform: jogo.fim ? 'none' : 'scale(1.12)' }} />
-        {!jogo.fim && <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black to-transparent pb-3 pt-10 text-center text-5xl font-black text-yellow-500">?</span>}
-        {jogo.fim && jogo.revelado && (
-          <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent pb-3 pt-12 text-center">
-            <b className="block text-2xl font-black uppercase italic">{jogo.revelado.nome}</b>
-            <span className="text-[10px] font-black uppercase tracking-widest text-yellow-500">{jogo.revelado.detalhe ?? POSICAO_LABEL[jogo.revelado.posicao]}{jogo.revelado.numero ? ` · #${jogo.revelado.numero}` : ''}</span>
-          </span>
-        )}
+      <div className="tfc-flip mx-auto mt-6 aspect-square w-full max-w-[300px]" data-virada={jogo.fim ? 'true' : 'false'}>
+        <div className="tfc-flip-miolo">
+          {/* Frente: jogador misterioso */}
+          <div aria-hidden={Boolean(jogo.fim)} className="tfc-flip-face border-2 border-yellow-500/60 bg-zinc-900">
+            <img src={`/api/tigre-fc/quem-e/foto?d=${jogo.numero}`} alt="Jogador misterioso"
+              className="h-full w-full object-cover object-top transition-[filter] duration-700"
+              style={{ filter: `blur(${blur}px) grayscale(0.6) brightness(.85)`, transform: 'scale(1.12)' }} />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black to-transparent pb-3 pt-10 text-center text-5xl font-black text-yellow-500">?</span>
+          </div>
+          {/* Verso: revelado (só entra na página quando o jogo acaba) */}
+          <div className="tfc-flip-face tfc-flip-verso border-2 border-yellow-400 bg-zinc-900">
+            {jogo.fim && (
+              <>
+                <img src={`/api/tigre-fc/quem-e/foto?d=${jogo.numero}`} alt={jogo.revelado?.nome ?? 'Jogador do dia'} className="h-full w-full object-cover object-top" />
+                {jogo.revelado && <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent pb-3 pt-12 text-center">
+                  <b className="block text-2xl font-black uppercase italic">{jogo.revelado.nome}</b>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-yellow-500">{jogo.revelado.detalhe ?? POSICAO_LABEL[jogo.revelado.posicao]}{jogo.revelado.numero ? ` · #${jogo.revelado.numero}` : ''}</span>
+                </span>}
+              </>
+            )}
+          </div>
+        </div>
       </div>
 
       {/* Tentativas restantes */}
