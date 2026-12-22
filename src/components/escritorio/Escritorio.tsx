@@ -129,7 +129,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
         {AGENTES.map((a) => (
           <button key={a.id} ref={(e) => { etiquetas.current[a.id] = e; }} type="button" onClick={() => abrir(a.id)}
             style={{ opacity: 0 }}
-            className={`absolute left-0 top-0 flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-black uppercase tracking-wide shadow-lg backdrop-blur transition-opacity ${sel === a.id ? 'border-yellow-300 bg-yellow-400 text-black' : 'border-white/15 bg-black/70 text-white'}`}>
+            className={`absolute left-0 top-0 flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-black shadow-lg backdrop-blur transition-opacity ${sel === a.id ? 'border-yellow-300 bg-yellow-400 text-black' : 'border-white/15 bg-black/70 text-white'}`}>
             <span className={`h-2 w-2 rounded-full ${PONTO[status[a.id].status]}`} />{a.nome}
             {porAgente[a.id] ? <span className="rounded-full bg-yellow-300 px-1.5 text-[10px] text-black">{porAgente[a.id]}</span> : null}
           </button>

@@ -302,9 +302,9 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   const painelLed = new THREE.Mesh(new THREE.PlaneGeometry(LARG - 2, 0.9), new THREE.MeshBasicMaterial({ map: led })); painelLed.position.set(0, 1.35, -14.9); cena.add(painelLed);
   // letreiros das alas
   const alaSite = new THREE.Mesh(new THREE.PlaneGeometry(7, 0.9), new THREE.MeshBasicMaterial({ map: texturaLetreiro('ROBÔS DO SITE', '#f5c400', '#0b0b0c', 1024, 128) }));
-  alaSite.position.set(-10, 8.3, -14.85); cena.add(alaSite);
+  alaSite.position.set(-13.6, 7.4, -14.85); cena.add(alaSite);
   const alaClaude = new THREE.Mesh(new THREE.PlaneGeometry(7, 0.9), new THREE.MeshBasicMaterial({ map: texturaLetreiro('ALA DO CLAUDE', '#0b0b0c', '#f5c400', 1024, 128) }));
-  alaClaude.position.set(10, 8.3, -14.85); cena.add(alaClaude);
+  alaClaude.position.set(13.6, 7.4, -14.85); cena.add(alaClaude);
   if (logoTfc) {
     const t = new THREE.Mesh(new THREE.PlaneGeometry(4, 4 * 262 / 480), new THREE.MeshBasicMaterial({ map: logoTfc, transparent: true }));
     t.position.set(-LARG / 2 + 0.05, 3.6, -6); t.rotation.y = Math.PI / 2; cena.add(t);
@@ -316,8 +316,12 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   const anelHolo = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.04, 8, 64), mat(AMARELO, { em: 1.6 })); anelHolo.rotation.x = Math.PI / 2; anelHolo.position.y = 0.05; holo.add(anelHolo);
   const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 1.6, 3.2, 32, 1, true), new THREE.MeshBasicMaterial({ color: AMARELO, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false }));
   cone.position.y = 1.6; holo.add(cone);
-  let holoLogo: THREE.Mesh | null = null;
-  if (logo) { holoLogo = new THREE.Mesh(new THREE.PlaneGeometry(3, 3 * 427 / 900), new THREE.MeshBasicMaterial({ map: logo, transparent: true, side: THREE.DoubleSide, opacity: 0.9, depthWrite: false })); holoLogo.position.y = 2.6; holo.add(holoLogo); }
+  let holoLogo: THREE.Group | null = null;
+  if (logo) {
+    // duas faces de costas uma para a outra: a logo nunca aparece espelhada enquanto gira
+    holoLogo = new THREE.Group(); holoLogo.position.y = 2.6; holo.add(holoLogo);
+    for (const r of [0, Math.PI]) { const f = new THREE.Mesh(new THREE.PlaneGeometry(3, 3 * 427 / 900), new THREE.MeshBasicMaterial({ map: logo, transparent: true, opacity: 0.92, depthWrite: false })); f.rotation.y = r; holoLogo.add(f); }
+  }
   const bola = new THREE.Mesh(new THREE.IcosahedronGeometry(0.26, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, flatShading: true, roughness: 0.5 }));
   const bolaGomos = new THREE.LineSegments(new THREE.EdgesGeometry(bola.geometry), new THREE.LineBasicMaterial({ color: 0x111111 })); bola.add(bolaGomos); cena.add(bola);
 
@@ -335,13 +339,19 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   // ── Sala do chefe (frente, ao centro): vidro, tablado, mesa grande, telão e troféu ──
   const sala = new THREE.Group(); sala.position.set(0, 0, 8.2); cena.add(sala);
   const tablado = new THREE.Mesh(new THREE.BoxGeometry(9, 0.25, 5.2), mat(0x111114, { ri: 0.3, me: 0.3 })); tablado.position.y = 0.125; sala.add(tablado);
-  const bordaTab = new THREE.Mesh(new THREE.BoxGeometry(9.05, 0.05, 5.25), mat(AMARELO, { em: 1 })); bordaTab.position.y = 0.26; sala.add(bordaTab);
+  for (const [w, d, x, z] of [[9.05, 0.06, 0, -2.6], [9.05, 0.06, 0, 2.6], [0.06, 5.25, -4.5, 0], [0.06, 5.25, 4.5, 0]]) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, 0.05, d), mat(AMARELO, { em: 1.2 })); b.position.set(x, 0.27, z); sala.add(b);
+  }
+  // tapete com a garra do Tigre (círculo amarelo no tablado)
+  const tapete = new THREE.Mesh(new THREE.CircleGeometry(1.6, 40), mat(0x1a1608, { ri: 0.9 })); tapete.rotation.x = -Math.PI / 2; tapete.position.set(0, 0.26, 0.4); sala.add(tapete);
+  const anelTap = new THREE.Mesh(new THREE.RingGeometry(1.5, 1.6, 40), mat(AMARELO, { em: 0.8 })); anelTap.rotation.x = -Math.PI / 2; anelTap.position.set(0, 0.265, 0.4); sala.add(anelTap);
   const vidroMat = new THREE.MeshStandardMaterial({ color: 0x9fd8ff, transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0.2, depthWrite: false });
   const vidro = new THREE.Mesh(new THREE.PlaneGeometry(9, 2.8), vidroMat); vidro.position.set(0, 1.65, -2.6); sala.add(vidro);
   for (const x of [-4.5, 4.5]) { const v = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.8), vidroMat); v.position.set(x, 1.65, 0); v.rotation.y = Math.PI / 2; sala.add(v); }
   const caixilho = new THREE.Mesh(new THREE.BoxGeometry(9, 0.08, 0.08), mat(AMARELO, { em: 0.8 })); caixilho.position.set(0, 3.05, -2.6); sala.add(caixilho);
   const placaChefe = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.5), new THREE.MeshBasicMaterial({ map: texturaLetreiro('SALA DO CHEFE', '#f5c400', '#0b0b0c', 1024, 140), transparent: false }));
-  placaChefe.position.set(0, 2.75, -2.58); sala.add(placaChefe);
+  placaChefe.position.set(0, 2.75, 2.62); sala.add(placaChefe);
+  const vigaFundo = new THREE.Mesh(new THREE.BoxGeometry(9, 0.08, 0.08), mat(AMARELO, { em: 0.8 })); vigaFundo.position.set(0, 3.05, 2.6); sala.add(vigaFundo);
   const mesaChefe = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.12, 1.4), mat(0x0b0b0c, { ri: 0.2, me: 0.5 })); mesaChefe.position.set(0, 1.0, -0.6); sala.add(mesaChefe);
   const frenteMesa = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.75, 0.06), mat(AMARELO, { me: 0.6, ri: 0.3, em: 0.15 })); frenteMesa.position.set(0, 0.62, -1.28); sala.add(frenteMesa);
   const nomeChefe = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.42), new THREE.MeshBasicMaterial({ map: texturaLetreiro('FELIPE · CHEFE', '#0b0b0c', '#f5c400', 1024, 180) }));
@@ -364,10 +374,10 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   const bolaMesa = new THREE.Mesh(new THREE.IcosahedronGeometry(0.14, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, flatShading: true }));
   bolaMesa.position.set(-1.35, 1.2, -0.7); sala.add(bolaMesa);
   const placarTex = canvasTex(768, 300, () => null);
-  const placarMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.33), new THREE.MeshBasicMaterial({ map: placarTex.tex }));
-  placarMesh.position.set(0, 1.9, -0.85); placarMesh.rotation.y = Math.PI; sala.add(placarMesh);
-  const placarCostas = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.33), new THREE.MeshBasicMaterial({ map: placarTex.tex }));
-  placarCostas.position.set(0, 1.9, -0.87); sala.add(placarCostas);
+  const placarMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.66), new THREE.MeshBasicMaterial({ map: placarTex.tex }));
+  placarMesh.position.set(0, 1.45, -0.85); placarMesh.rotation.y = Math.PI; sala.add(placarMesh);
+  const placarCostas = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.66), new THREE.MeshBasicMaterial({ map: placarTex.tex }));
+  placarCostas.position.set(0, 1.45, -0.87); sala.add(placarCostas);
   const desenharPlacar = (trab: number, total: number, dir: number) => {
     const c = placarTex.c; c.fillStyle = '#050505'; c.fillRect(0, 0, 768, 300);
     c.strokeStyle = '#f5c400'; c.lineWidth = 8; c.strokeRect(6, 6, 756, 288);
@@ -394,10 +404,10 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
 
   // ── Câmera, vistas e foco ──
   const VISTAS: Record<Vista, { pos: THREE.Vector3; alvo: THREE.Vector3 }> = {
-    geral: { pos: new THREE.Vector3(0, celular ? 22 : 17, celular ? 30 : 24), alvo: new THREE.Vector3(0, 0.5, -3) },
-    chefe: { pos: new THREE.Vector3(0, 3.4, 10.4), alvo: new THREE.Vector3(0, 1.2, -6) },
-    site: { pos: new THREE.Vector3(-10, 9, 8), alvo: new THREE.Vector3(-10, 1, -7.5) },
-    claude: { pos: new THREE.Vector3(10, 9, 8), alvo: new THREE.Vector3(10, 1, -7.5) },
+    geral: { pos: new THREE.Vector3(0, celular ? 36 : 22, celular ? 22 : 17), alvo: new THREE.Vector3(0, 0, celular ? -2 : -4) },
+    chefe: { pos: new THREE.Vector3(0, celular ? 5.4 : 4.2, celular ? 12.4 : 11.4), alvo: new THREE.Vector3(0, celular ? -2.6 : -2, -4) },
+    site: { pos: new THREE.Vector3(-10, celular ? 16 : 9, celular ? 9 : 8), alvo: new THREE.Vector3(-10, 1, -7.5) },
+    claude: { pos: new THREE.Vector3(10, celular ? 16 : 9, celular ? 9 : 8), alvo: new THREE.Vector3(10, 1, -7.5) },
   };
   camera.position.copy(VISTAS.geral.pos).add(new THREE.Vector3(0, 10, 14)); // entra voando
   let voo: { de: THREE.Vector3; para: THREE.Vector3; alvoDe: THREE.Vector3; alvoPara: THREE.Vector3; t: number } | null = null;
@@ -473,7 +483,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       const r = renderer.domElement.getBoundingClientRect();
       const projetar = (id: string, o: THREE.Object3D) => {
         o.getWorldPosition(v3); const d = v3.distanceTo(camera.position); v3.project(camera);
-        const vis = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05 && d < 40;
+        const vis = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05 && (id === 'chefe' || d < (celular ? 24 : 44));
         op.posicao2d(id, (v3.x * 0.5 + 0.5) * r.width, (-v3.y * 0.5 + 0.5) * r.height, vis);
       };
       for (const p of postos) projetar(p.id, p.ancora);
@@ -503,7 +513,8 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       if (id === 'chefe') { voar(VISTAS.chefe.pos, VISTAS.chefe.alvo); return; }
       const p = postos.find((x) => x.id === id); if (!p) return;
       const base = p.grupo.position;
-      voar(new THREE.Vector3(base.x + (celular ? 0 : 1.2), 3.4, base.z + (celular ? 6.5 : 5)), new THREE.Vector3(base.x, 1.2, base.z - 1));
+      // no celular o painel cobre a metade de baixo: a câmera mira abaixo do agente para ele ficar no alto da tela
+      voar(new THREE.Vector3(base.x + (celular ? 0 : 1.2), celular ? 4.6 : 3.4, base.z + (celular ? 5.2 : 5)), new THREE.Vector3(base.x, celular ? -1.6 : 1.2, base.z - 1));
     },
     vista: (v) => { voar(VISTAS[v].pos, VISTAS[v].alvo); },
     placar: desenharPlacar,
