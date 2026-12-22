@@ -23,7 +23,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   const [texto, setTexto] = useState('');
   const [ocupado, setOcupado] = useState(false);
   const [cenaPronta, setCenaPronta] = useState(false);
-  const [semWebgl, setSemWebgl] = useState(false);
+  const [semWebgl, setSemWebgl] = useState<string | false>(false);
   const palco = useRef<HTMLDivElement>(null);
   const cena = useRef<Cena | null>(null);
   const etiquetas = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -67,7 +67,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     if (acesso !== 'ok' || !palco.current) return;
     let vivo = true;
     const teste = document.createElement('canvas');
-    if (!(teste.getContext('webgl2') || teste.getContext('webgl'))) { setSemWebgl(true); return; }
+    if (!(teste.getContext('webgl2') || teste.getContext('webgl'))) { setSemWebgl('sem WebGL'); return; }
     import('@/lib/escritorio3d').then(async ({ montarEscritorio }) => {
       if (!vivo || !palco.current) return;
       const c = await montarEscritorio(palco.current, AGENTES, {
@@ -79,7 +79,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
       });
       if (!vivo) { c.destruir(); return; }
       cena.current = c; setCenaPronta(true);
-    }).catch(() => setSemWebgl(true));
+    }).catch((e) => setSemWebgl(String((e as Error)?.message ?? e).slice(0, 120)));
     return () => { vivo = false; cena.current?.destruir(); cena.current = null; };
   }, [acesso]);
 
@@ -163,7 +163,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
 
       {semWebgl && (
         <div className="absolute inset-x-4 top-36 rounded-2xl border border-white/10 bg-zinc-950 p-4 text-sm text-zinc-300">
-          Este aparelho não abriu o 3D. A equipe está na lista: toque em um nome.
+          Este aparelho não abriu o 3D ({semWebgl}). A equipe está na lista: toque em um nome.
           <div className="mt-3 flex flex-wrap gap-2">{AGENTES.map((a) => <button key={a.id} type="button" onClick={() => abrir(a.id)} className="rounded-full border border-white/15 px-3 py-1 text-xs font-black">{a.nome}</button>)}</div>
         </div>
       )}
