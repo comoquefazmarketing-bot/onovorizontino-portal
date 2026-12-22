@@ -1,18 +1,28 @@
 'use client';
-// Escritório 3D dos agentes de IA (interno). Acesso pela sessão Google do Tigre FC com e-mail em TIGRE_FC_ADMINS.
-// O status dos robôs do site é lido uma vez ao abrir e quando o chefe toca em "Atualizar" (sem polling).
+// Escritório 3D dos agentes de IA (interno), no estilo Faria Lima: baias, salas de vidro, organograma e telão.
+// Acesso pela sessão Google do Tigre FC com e-mail em TIGRE_FC_ADMINS. O status e os números do telão são lidos
+// uma vez ao abrir e quando o chefe toca em "Atualizar" (sem polling). Os comandos de voz só movem a equipe na cena.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { AGENTES, CHEFE, RETRATO_CLAUDE, type AgenteEscritorio } from '@/data/escritorio';
-import type { Escritorio as Cena, StatusAgente, Vista } from '@/lib/escritorio3d';
+import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, type AgenteEscritorio } from '@/data/escritorio';
+import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d';
+import { interpretar } from './comandos';
 
 type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean };
 type StatusVivo = { status: StatusAgente; texto: string; numero?: string };
-type Leitura = { lidoEm: string; status: Record<string, StatusVivo>; direcoes: Direcao[]; redis: boolean };
+type Pauta = { titulo: string; fonte: string; categoria: string; furo: boolean; termometro: number | null };
+type Leitura = { lidoEm: string; status: Record<string, StatusVivo>; direcoes: Direcao[]; redis: boolean; telao: Omit<Telao, 'previa'> | null; pautas?: Pauta[] };
 
 const ROTULO: Record<StatusAgente, string> = { trabalhando: 'Trabalhando', aguardando: 'Aguardando', parado: 'Parado', erro: 'Com erro' };
-const PONTO: Record<StatusAgente, string> = { trabalhando: 'bg-green-500', aguardando: 'bg-amber-500', parado: 'bg-zinc-500', erro: 'bg-red-500 animate-pulse' };
+const PONTO: Record<StatusAgente, string> = { trabalhando: 'bg-green-500', aguardando: 'bg-amber-500', parado: 'bg-zinc-400', erro: 'bg-red-500 animate-pulse' };
 const fmt = (iso: string) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+const setorNome = (id: string) => SETORES.find((s) => s.id === id)?.nome ?? id;
+const supervisorDe = (setor: string) => AGENTES.find((a) => a.setor === setor && a.supervisor);
+const FOCO = 'Foco do escritório: bater a meta até a estreia do Paulistão (10/01): 750 visitantes e 4.000 páginas vistas na semana.';
+const diasEstreia = () => Math.max(0, Math.ceil((Date.parse('2027-01-10T00:00:00-03:00') - Date.now()) / 86_400_000));
+
+type Reconhecedor = { lang: string; interimResults: boolean; continuous: boolean; start: () => void; stop: () => void;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null; onend: (() => void) | null; onerror: (() => void) | null };
 
 export default function Escritorio({ previa = false }: { previa?: boolean }) {
   const [acesso, setAcesso] = useState<'carregando' | 'ok' | 'negado' | 'deslogado'>('carregando');
@@ -24,9 +34,16 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   const [ocupado, setOcupado] = useState(false);
   const [cenaPronta, setCenaPronta] = useState(false);
   const [semWebgl, setSemWebgl] = useState<string | false>(false);
+  const [ouvindo, setOuvindo] = useState(false);
+  const [falado, setFalado] = useState('');
+  const [entendi, setEntendi] = useState<{ ok: boolean; t: string } | null>(null);
+  const [pausados, setPausados] = useState<Set<string>>(new Set());
+  const [jogo, setJogo] = useState(false);
   const palco = useRef<HTMLDivElement>(null);
   const cena = useRef<Cena | null>(null);
   const etiquetas = useRef<Record<string, HTMLButtonElement | null>>({});
+  const reconhecedor = useRef<Reconhecedor | null>(null);
+  const ultimoPlacar = useRef<number | null>(null);
 
   const avisar = (ok: boolean, t: string) => { setMsg({ ok, t }); setTimeout(() => setMsg(null), 6000); };
 
@@ -49,7 +66,6 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   }, [ler, previa]);
   const demo = previa && !leitura;
 
-  // Status efetivo de cada agente: ao vivo (robôs do site) ou o retrato salvo (Claude)
   const status = useMemo(() => {
     const out: Record<string, StatusVivo> = {};
     for (const a of AGENTES) {
@@ -61,8 +77,22 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   const abertas = useMemo(() => (leitura?.direcoes ?? []).filter((d) => !d.feita), [leitura]);
   const porAgente = useMemo(() => { const c: Record<string, number> = {}; for (const d of abertas) c[d.agente] = (c[d.agente] ?? 0) + 1; return c; }, [abertas]);
   const trabalhando = AGENTES.filter((a) => status[a.id].status === 'trabalhando').length;
+  const tl = leitura?.telao;
 
-  // Monta a cena 3D depois do login
+  // Resumo do dia (montado na hora em que a página abre ou em Atualizar)
+  const resumo = useMemo(() => {
+    const travados = AGENTES.filter((a) => status[a.id].status === 'erro' || status[a.id].status === 'parado');
+    const fv = tl?.semanaVisitantes == null ? null : Math.max(0, 750 - tl.semanaVisitantes);
+    const fp = tl?.semanaPaginas == null ? null : Math.max(0, 4000 - tl.semanaPaginas);
+    return { saiu: tl?.materias.length ?? null, travados, fv, fp, dias: tl?.diasParaEstreia ?? diasEstreia() };
+  }, [status, tl]);
+  // Pautas abertas do Radar, divididas pela Duda entre a equipe da Redação (só na tela)
+  const divisao = useMemo(() => {
+    const time = AGENTES.filter((a) => a.setor === 'redacao' && !a.supervisor);
+    return (leitura?.pautas ?? []).map((p, i) => ({ ...p, quem: time[i % time.length] }));
+  }, [leitura]);
+
+  // Cena 3D
   useEffect(() => {
     if (acesso !== 'ok' || !palco.current) return;
     let vivo = true;
@@ -70,8 +100,8 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     if (!(teste.getContext('webgl2') || teste.getContext('webgl'))) { setSemWebgl('sem WebGL'); return; }
     import('@/lib/escritorio3d').then(async ({ montarEscritorio }) => {
       if (!vivo || !palco.current) return;
-      const c = await montarEscritorio(palco.current, AGENTES, {
-        aoTocar: (id) => { setSel(id); c.focar(id); },
+      const c = await montarEscritorio(palco.current, AGENTES, SETORES, {
+        aoTocar: (id) => { setSel(id); setTexto(''); c.focar(id); },
         posicao2d: (id, x, y, vis) => {
           const e = etiquetas.current[id]; if (!e) return;
           e.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`; e.style.opacity = vis ? '1' : '0'; e.style.pointerEvents = vis ? 'auto' : 'none';
@@ -83,15 +113,53 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     return () => { vivo = false; cena.current?.destruir(); cena.current = null; };
   }, [acesso]);
 
-  // Leva o status e as direções para dentro da cena
   useEffect(() => {
     const c = cena.current; if (!c || !cenaPronta) return;
     for (const a of AGENTES) c.definirStatus(a.id, status[a.id].status);
+    c.pausar([...pausados], true);
     c.definirDirecoes(porAgente); c.placar(trabalhando, AGENTES.length, abertas.length);
-  }, [status, porAgente, trabalhando, abertas.length, cenaPronta]);
+    c.telao(tl ? { ...tl } : { hojeVisitantes: null, hojePaginas: null, semanaVisitantes: null, semanaPaginas: null, metaVisitantes: 750, metaPaginas: 4000,
+      diasParaEstreia: diasEstreia(), materias: [], previa: demo });
+    // dia de jogo automático quando o portal registra uma partida em andamento; gol novo = comemoração
+    if (tl?.jogo) {
+      if (!jogo) setJogo(true);
+      c.diaDeJogo(true, tl.jogo);
+      if (ultimoPlacar.current !== null && tl.jogo.nov > ultimoPlacar.current) c.gol();
+      ultimoPlacar.current = tl.jogo.nov;
+    }
+  }, [status, porAgente, trabalhando, abertas.length, cenaPronta, tl, demo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const abrir = (id: string) => { setSel(id); setTexto(''); cena.current?.focar(id); };
-  const vista = (v: Vista) => { setSel(null); cena.current?.vista(v); };
+  const vista = (v: string) => { setSel(null); cena.current?.vista(v); };
+
+  // ── Comandos (voz ou texto) ──
+  function executar(frase: string) {
+    const c = interpretar(frase);
+    if (!c) { setEntendi({ ok: false, t: `Não entendi "${frase}". Diga quem (um nome ou uma equipe) e para onde.` }); return; }
+    const cn = cena.current;
+    const tirarPausa = () => setPausados((p) => { const n = new Set(p); c.ids.forEach((i) => n.delete(i)); return n; });
+    if (c.acao === 'pausa') { setPausados((p) => new Set([...p, ...c.ids])); cn?.pausar(c.ids, true); }
+    else if (c.acao === 'retomar') { tirarPausa(); cn?.pausar(c.ids, false); cn?.mover(c.ids, 'mesa'); }
+    else { if (c.acao === 'mesa') { tirarPausa(); cn?.pausar(c.ids, false); } cn?.mover(c.ids, c.acao); }
+    setEntendi({ ok: true, t: `${c.quem} → ${c.onde}` });
+  }
+  function falar() {
+    const W = window as unknown as { SpeechRecognition?: new () => Reconhecedor; webkitSpeechRecognition?: new () => Reconhecedor };
+    const R = W.SpeechRecognition ?? W.webkitSpeechRecognition;
+    if (!R) { setEntendi({ ok: false, t: 'Este navegador não ouve voz. Digite o comando.' }); return; }
+    if (ouvindo) { reconhecedor.current?.stop(); return; }
+    const r = new R(); r.lang = 'pt-BR'; r.interimResults = true; r.continuous = false;
+    let final = '';
+    r.onresult = (e) => { final = Array.from(e.results).map((x) => x[0].transcript).join(' '); setFalado(final); };
+    r.onend = () => { setOuvindo(false); if (final.trim()) executar(final); };
+    r.onerror = () => { setOuvindo(false); setEntendi({ ok: false, t: 'Não consegui ouvir. Confira a permissão do microfone.' }); };
+    reconhecedor.current = r; setFalado(''); setOuvindo(true); r.start();
+  }
+  function alternarJogo() {
+    const novo = !jogo; setJogo(novo);
+    cena.current?.diaDeJogo(novo, tl?.jogo ?? null);
+    setEntendi({ ok: true, t: novo ? 'Dia de jogo: todo mundo de camisa no telão.' : 'Fim de jogo: a equipe volta para as mesas.' });
+  }
 
   async function post(corpo: Record<string, unknown>) {
     if (demo) return { ok: false, motivo: 'Na prévia nada é salvo nem executado. Depois de publicado, funciona com o seu login.' };
@@ -113,149 +181,240 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     window.open('https://claude.ai/messages', '_blank', 'noopener');
   }
 
-  if (acesso === 'carregando') return <Tela><p className="text-zinc-400">Abrindo o escritório…</p></Tela>;
+  if (acesso === 'carregando') return <Tela><p className="text-zinc-500">Abrindo o escritório…</p></Tela>;
   if (acesso === 'deslogado') return <Tela><p>Entre com o Google primeiro.</p><a className="mt-4 inline-block rounded-xl bg-yellow-400 px-5 py-3 font-black text-black" href="/api/auth/google?volta=/admin/escritorio">Entrar</a></Tela>;
   if (acesso === 'negado') return <Tela><p>Acesso restrito ao chefe da redação.</p></Tela>;
 
   const agente = AGENTES.find((a) => a.id === sel) ?? null;
   const direcoesDele = (leitura?.direcoes ?? []).filter((d) => d.agente === sel);
+  const n = (x: number | null | undefined) => (x == null ? '—' : x.toLocaleString('pt-BR'));
+
+  const BlocoResumo = () => (
+    <Bloco t="Resumo do dia">
+      {demo ? 'Na prévia não há números. No site, com o seu login, o resumo aparece aqui assim que você abre o escritório.' : (
+        <ul className="space-y-1">
+          <li><b>Saiu hoje:</b> {resumo.saiu == null ? '—' : `${resumo.saiu} matéria(s)`}</li>
+          <li><b>Travado:</b> {resumo.travados.length ? resumo.travados.map((a) => `${a.nome} (${status[a.id].texto})`).join('; ') : 'nada travado'}{abertas.length ? ` · ${abertas.length} direção(ões) abertas` : ''}</li>
+          <li><b>Meta da estreia:</b> faltam {n(resumo.fv)} visitantes e {n(resumo.fp)} páginas no ritmo dos últimos 7 dias, a {resumo.dias} dias do jogo.</li>
+        </ul>
+      )}
+    </Bloco>
+  );
 
   return (
-    <main className="relative h-[100dvh] w-full overflow-hidden bg-[#07070a] text-white">
+    <main className="relative h-[100dvh] w-full overflow-hidden bg-[#f2f4f6] text-zinc-900">
       <div ref={palco} className="absolute inset-0" aria-label="Escritório 3D dos agentes de IA" />
 
-      {/* Etiquetas que seguem os agentes */}
+      {/* Crachás com o nome, sobre a cabeça de cada um */}
       <div className="pointer-events-none absolute inset-0">
         {AGENTES.map((a) => (
-          <button key={a.id} ref={(e) => { etiquetas.current[a.id] = e; }} type="button" onClick={() => abrir(a.id)}
-            style={{ opacity: 0 }}
-            className={`absolute left-0 top-0 flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-black shadow-lg backdrop-blur transition-opacity ${sel === a.id ? 'border-yellow-300 bg-yellow-400 text-black' : 'border-white/15 bg-black/70 text-white'}`}>
-            <span className={`h-2 w-2 rounded-full ${PONTO[status[a.id].status]}`} />{a.nome}
-            {porAgente[a.id] ? <span className="rounded-full bg-yellow-300 px-1.5 text-[10px] text-black">{porAgente[a.id]}</span> : null}
+          <button key={a.id} ref={(e) => { etiquetas.current[a.id] = e; }} type="button" onClick={() => abrir(a.id)} style={{ opacity: 0 }}
+            className={`absolute left-0 top-0 flex items-center gap-1.5 whitespace-nowrap rounded-lg border-2 px-1.5 py-0.5 text-[10px] sm:px-2 sm:text-[13px] font-black shadow-md transition-opacity ${sel === a.id ? 'border-black bg-yellow-400 text-black' : a.supervisor ? 'border-yellow-400 bg-black text-yellow-300' : 'border-black bg-white text-black'}`}>
+            <span className={`h-2.5 w-2.5 rounded-full ${pausados.has(a.id) ? 'bg-sky-400' : PONTO[status[a.id].status]}`} />
+            {a.supervisor && '★ '}{a.nome}
+            {porAgente[a.id] ? <span className="rounded bg-yellow-300 px-1 text-[10px] text-black">{porAgente[a.id]}</span> : null}
           </button>
         ))}
         <button ref={(e) => { etiquetas.current.chefe = e; }} type="button" onClick={() => abrir('chefe')} style={{ opacity: 0 }}
-          className="absolute left-0 top-0 rounded-full border border-yellow-300 bg-gradient-to-r from-yellow-300 to-amber-500 px-3 py-1 text-[11px] font-black uppercase text-black shadow-[0_0_24px_rgba(245,196,0,.6)]">
-          ♛ Sala do chefe
-        </button>
+          className="absolute left-0 top-0 rounded-lg border-2 border-black bg-yellow-400 px-3 py-1 text-[13px] font-black text-black shadow-lg">♛ Sala do Felipe</button>
       </div>
 
       {/* Topo */}
-      <header className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/90 via-black/60 to-transparent p-3 sm:p-4">
+      <header className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-white via-white/85 to-transparent p-3 sm:p-4">
         <div className="pointer-events-auto flex flex-wrap items-center gap-3">
-          <Link href="/" className="shrink-0"><img src="/img/logo-o-novorizontino-transparente.png" alt="O Novorizontino" className="h-9 w-auto sm:h-11" /></Link>
+          <Link href="/" className="shrink-0 rounded-lg bg-black px-2 py-1"><img src="/img/logo-o-novorizontino-transparente.png" alt="O Novorizontino" className="h-8 w-auto sm:h-10" /></Link>
           <div className="min-w-0">
-            <p className="text-[10px] font-black uppercase tracking-[.3em] text-yellow-400">Escritório · interno{demo ? ' · prévia' : ''}</p>
+            <p className="text-[10px] font-black uppercase tracking-[.3em] text-yellow-600">Escritório · interno{demo ? ' · prévia' : ''}</p>
             <h1 className="text-lg font-black uppercase italic leading-none sm:text-2xl">A equipe do Tigre</h1>
           </div>
           <div className="ml-auto flex items-center gap-2 text-[11px] font-black uppercase">
-            <span className="rounded-full bg-green-500/15 px-3 py-1 text-green-300">{trabalhando}/{AGENTES.length} em campo</span>
-            <button type="button" onClick={ler} disabled={lendo} className="rounded-full border border-white/20 px-3 py-1 disabled:opacity-50">{lendo ? 'Lendo…' : '↻ Atualizar'}</button>
+            <span className="hidden rounded-full bg-black px-3 py-1 text-yellow-300 md:inline">Meta da estreia · faltam {resumo.dias} dias</span>
+            <span className="rounded-full bg-green-100 px-3 py-1 text-green-800">{trabalhando}/{AGENTES.length} em campo</span>
+            <button type="button" onClick={ler} disabled={lendo || demo} className="rounded-full border-2 border-black bg-white px-3 py-1 disabled:opacity-40">{lendo ? 'Lendo…' : '↻ Atualizar'}</button>
           </div>
         </div>
         <nav className="pointer-events-auto mt-3 flex gap-2 overflow-x-auto pb-1 text-[11px] font-black uppercase">
-          {([['geral', 'Visão geral'], ['chefe', '♛ Sala do chefe'], ['site', '⚡ Robôs do site'], ['claude', '✦ Ala do Claude']] as [Vista, string][]).map(([v, r]) => (
-            <button key={v} type="button" onClick={() => (v === 'chefe' ? abrir('chefe') : vista(v))}
-              className={`shrink-0 rounded-full border px-3 py-1.5 ${v === 'chefe' ? 'border-yellow-300 bg-yellow-400 text-black' : 'border-white/15 bg-black/50'}`}>{r}</button>
-          ))}
+          <Chip onClick={() => vista('geral')}>Visão geral</Chip>
+          <Chip forte onClick={() => abrir('chefe')}>♛ Minha sala</Chip>
+          <Chip onClick={() => abrir('organograma')}>Organograma</Chip>
+          <Chip onClick={() => abrir('telao')}>Telão</Chip>
+          {SETORES.map((s) => <Chip key={s.id} onClick={() => vista(s.id)}><span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: s.cor }} />{s.nome}</Chip>)}
+          <Chip onClick={() => vista('lounge')}>🎮 Descompressão</Chip>
+          <Chip forte={jogo} onClick={alternarJogo}>⚽ {jogo ? 'Encerrar jogo' : 'Dia de jogo'}</Chip>
+          {jogo && <Chip onClick={() => cena.current?.gol()}>Gol!</Chip>}
         </nav>
       </header>
 
       {semWebgl && (
-        <div className="absolute inset-x-4 top-36 rounded-2xl border border-white/10 bg-zinc-950 p-4 text-sm text-zinc-300">
+        <div className="absolute inset-x-4 top-40 rounded-2xl border border-zinc-200 bg-white p-4 text-sm text-zinc-700 shadow">
           Este aparelho não abriu o 3D ({semWebgl}). A equipe está na lista: toque em um nome.
-          <div className="mt-3 flex flex-wrap gap-2">{AGENTES.map((a) => <button key={a.id} type="button" onClick={() => abrir(a.id)} className="rounded-full border border-white/15 px-3 py-1 text-xs font-black">{a.nome}</button>)}</div>
+          <div className="mt-3 flex flex-wrap gap-2">{AGENTES.map((a) => <button key={a.id} type="button" onClick={() => abrir(a.id)} className="rounded-full border-2 border-black px-3 py-1 text-xs font-black">{a.nome}</button>)}</div>
         </div>
       )}
 
-      {/* Legenda */}
+      {/* Comando de voz */}
       {!sel && (
-        <div className="pointer-events-none absolute bottom-3 left-3 rounded-2xl border border-white/10 bg-black/70 p-3 text-[10px] font-black uppercase tracking-wide backdrop-blur">
-          {(Object.keys(ROTULO) as StatusAgente[]).map((s) => <p key={s} className="flex items-center gap-2"><span className={`h-2 w-2 rounded-full ${PONTO[s]}`} />{ROTULO[s]}</p>)}
-          <p className="mt-1 flex items-center gap-2"><span className="h-2 w-2 bg-yellow-300" />Post-it = direção aberta</p>
-          <p className="mt-2 normal-case text-zinc-400">{leitura ? `Site lido às ${fmt(leitura.lidoEm)}` : demo ? 'Prévia: status de exemplo' : 'Lendo o site…'} · Claude: retrato de {RETRATO_CLAUDE}</p>
+        <div className="absolute inset-x-3 bottom-3 z-10 mx-auto max-w-xl rounded-2xl border-2 border-black bg-white p-3 shadow-xl">
+          <form className="flex items-center gap-2" onSubmit={(e) => { e.preventDefault(); const f = (e.currentTarget.elements.namedItem('cmd') as HTMLInputElement); if (f.value.trim()) { executar(f.value); f.value = ''; } }}>
+            <button type="button" onClick={falar} className={`grid h-11 w-11 shrink-0 place-items-center rounded-full text-lg font-black ${ouvindo ? 'animate-pulse bg-red-500 text-white' : 'bg-yellow-400 text-black'}`} aria-label="Falar um comando">🎤</button>
+            <input name="cmd" placeholder={ouvindo ? (falado || 'Ouvindo…') : 'Ex.: "Redação, vai pro telão" ou "Rita, vem aqui"'} className="min-w-0 flex-1 rounded-xl border border-zinc-300 px-3 py-2 text-sm outline-none focus:border-black" />
+            <button type="submit" className="rounded-xl bg-black px-3 py-2 text-xs font-black uppercase text-yellow-300">Ir</button>
+          </form>
+          <p className={`mt-2 text-xs ${entendi ? (entendi.ok ? 'text-green-700' : 'text-red-600') : 'text-zinc-500'}`}>
+            {entendi ? (entendi.ok ? `Entendi: ${entendi.t}` : entendi.t) : 'Chame pelo nome ou pela equipe e diga para onde: telão, sala de reunião, sua sala, café, descompressão, mesa ou pausa. Só move a equipe na tela.'}
+          </p>
         </div>
       )}
 
-      {msg && <p role="status" className={`absolute left-1/2 top-28 z-30 -translate-x-1/2 rounded-xl border px-4 py-2 text-sm ${msg.ok ? 'border-green-400/40 bg-green-950/90 text-green-200' : 'border-red-400/40 bg-red-950/90 text-red-200'}`}>{msg.t}</p>}
+      {msg && <p role="status" className={`absolute left-1/2 top-32 z-30 -translate-x-1/2 rounded-xl border px-4 py-2 text-sm shadow ${msg.ok ? 'border-green-300 bg-green-50 text-green-800' : 'border-red-300 bg-red-50 text-red-700'}`}>{msg.t}</p>}
 
       {/* Painel do agente */}
       {agente && (
-        <aside className="absolute inset-x-0 bottom-0 z-20 max-h-[62dvh] overflow-y-auto rounded-t-3xl border-t border-yellow-400/40 bg-zinc-950/95 p-5 backdrop-blur sm:inset-x-auto sm:right-4 sm:top-28 sm:bottom-4 sm:max-h-none sm:w-[400px] sm:rounded-3xl sm:border">
+        <Painel fechar={() => vista('geral')}>
           <div className="flex items-start gap-3">
-            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-2xl font-black text-black shadow-lg" style={{ background: agente.cor }}>{agente.numero}</span>
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border-2 border-black text-2xl font-black text-black" style={{ background: agente.cor }}>{agente.numero}</span>
             <div className="min-w-0">
-              <p className="text-[10px] font-black uppercase tracking-[.25em] text-zinc-400">{agente.ala === 'site' ? '⚡ Robô do site' : '✦ Ala do Claude'}</p>
-              <h2 className="text-2xl font-black uppercase italic leading-tight">{agente.nome}</h2>
-              <p className="text-sm text-yellow-300">{agente.cargo}</p>
+              <p className="text-[10px] font-black uppercase tracking-[.2em] text-zinc-500">{setorNome(agente.setor)} · {agente.ala === 'site' ? 'robô do site' : 'Claude'}</p>
+              <h2 className="text-3xl font-black uppercase italic leading-none">{agente.supervisor && <span className="text-yellow-500">★ </span>}{agente.nome}</h2>
+              <p className="mt-1 text-sm font-bold text-zinc-600">{agente.cargo}{agente.apelido !== agente.nome ? ` · antes "${agente.apelido}"` : ''}</p>
             </div>
-            <button type="button" onClick={() => vista('geral')} className="ml-auto rounded-full border border-white/15 px-3 py-1 text-xs font-black" aria-label="Fechar">✕</button>
           </div>
-          <p className="mt-4 flex items-start gap-2 rounded-2xl border border-white/10 bg-white/[.03] p-3 text-sm">
-            <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${PONTO[status[agente.id].status]}`} />
-            <span><b>{ROTULO[status[agente.id].status]}.</b> {status[agente.id].texto}{agente.ala === 'claude' ? <span className="text-zinc-500"> (retrato de {RETRATO_CLAUDE})</span> : null}</span>
+          <p className="mt-4 flex items-start gap-2 rounded-2xl border border-zinc-200 bg-zinc-50 p-3 text-sm">
+            <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${pausados.has(agente.id) ? 'bg-sky-400' : PONTO[status[agente.id].status]}`} />
+            <span><b>{pausados.has(agente.id) ? 'Em pausa na tela.' : `${ROTULO[status[agente.id].status]}.`}</b> {status[agente.id].texto}{agente.ala === 'claude' ? <span className="text-zinc-400"> (retrato de {RETRATO_CLAUDE})</span> : null}</span>
           </p>
+          <Bloco t="Equipe">{agente.supervisor ? `Supervisiona: ${AGENTES.filter((a) => a.setor === agente.setor && !a.supervisor).map((a) => a.nome).join(', ') || 'ninguém ainda'}` : `Supervisor: ${supervisorDe(agente.setor)?.nome ?? '—'}`}</Bloco>
+          {agente.id === 'duda' && (
+            <>
+              <p className="mt-4 rounded-xl bg-black p-3 text-xs font-bold text-yellow-300">{FOCO}</p>
+              <BlocoResumo />
+              <Bloco t="Pautas do dia, divididas pela Duda">
+                {demo ? 'Na prévia não há pautas. No site, ela divide as novidades abertas do Radar entre a equipe da Redação.' : divisao.length ? (
+                  <ul className="space-y-1.5">{divisao.map((p) => <li key={p.titulo}><button type="button" onClick={() => abrir(p.quem.id)} className="font-black text-yellow-700">{p.quem.nome}:</button> {p.titulo} <span className="text-zinc-400">({p.fonte}{p.furo ? ', possível furo' : ''})</span></li>)}</ul>
+                ) : 'O Radar não tem novidade aberta agora.'}
+                <p className="mt-1 text-xs text-zinc-500">A divisão aparece aqui na tela. Para a Duda distribuir as pautas e te mandar o resumo de manhã de verdade, é preciso mudar a rotina dela no site, e isso fica para quando você pedir.</p>
+              </Bloco>
+            </>
+          )}
+          {agente.responsabilidades && <Bloco t="Responsabilidades no cargo"><ul className="list-disc space-y-1 pl-4">{agente.responsabilidades.map((l) => <li key={l}>{l}</li>)}{agente.id === 'duda' && <><li>Dividir as pautas do dia entre a equipe da Redação.</li><li>Entregar a você, toda manhã, o resumo do que saiu, do que travou e de quanto falta para a meta.</li></>}</ul><p className="mt-1 text-xs text-zinc-500">Definidas no organograma do escritório; o robô continua rodando como antes.</p></Bloco>}
           <Bloco t="Horário">{agente.horario}</Bloco>
           <Bloco t="Função">{agente.funcao}</Bloco>
           <Bloco t="Limite">{agente.limite}</Bloco>
           {agente.lembretes.length > 0 && <Bloco t="Lembretes"><ul className="list-disc space-y-1 pl-4">{agente.lembretes.map((l) => <li key={l}>{l}</li>)}</ul></Bloco>}
+          <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-black uppercase">
+            <button type="button" onClick={() => executar(`${agente.nome} vem aqui`)} className="rounded-xl border-2 border-black px-3 py-2">Chamar na minha sala</button>
+            <button type="button" onClick={() => executar(`${agente.nome} volta pra mesa`)} className="rounded-xl border-2 border-black px-3 py-2">Mandar pra mesa</button>
+          </div>
           {agente.acao && (
-            <div className="mt-4 rounded-2xl border border-cyan-400/30 bg-cyan-400/[.05] p-3">
-              <button type="button" disabled={ocupado} onClick={() => acaoReal(agente.acao!.id)} className="w-full rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-black uppercase text-black disabled:opacity-50">{agente.acao.rotulo}</button>
-              <p className="mt-2 text-xs text-zinc-400">{agente.acao.explica}</p>
+            <div className="mt-4 rounded-2xl border border-cyan-300 bg-cyan-50 p-3">
+              <button type="button" disabled={ocupado} onClick={() => acaoReal(agente.acao!.id)} className="w-full rounded-xl bg-black px-4 py-2.5 text-sm font-black uppercase text-cyan-300 disabled:opacity-50">{agente.acao.rotulo}</button>
+              <p className="mt-2 text-xs text-zinc-600">{agente.acao.explica}</p>
             </div>
           )}
-          <Comando agente={agente} texto={texto} setTexto={setTexto} ocupado={ocupado} redis={leitura?.redis !== false}
+          <ComandoDirecao agente={agente} texto={texto} setTexto={setTexto} ocupado={ocupado} redis={leitura?.redis !== false}
             salvar={() => salvarDirecao(agente.id)} claude={() => levarProClaude(agente, texto)} />
           <ListaDirecoes lista={direcoesDele} marcar={marcar} ocupado={ocupado} />
-        </aside>
+        </Painel>
       )}
 
-      {/* Sala do chefe */}
+      {/* Sala do Felipe */}
       {sel === 'chefe' && (
-        <aside className="absolute inset-x-0 bottom-0 z-20 max-h-[62dvh] overflow-y-auto rounded-t-3xl border-t border-yellow-400 bg-gradient-to-b from-zinc-950/95 to-black/95 p-5 backdrop-blur sm:inset-x-auto sm:right-4 sm:top-28 sm:bottom-4 sm:max-h-none sm:w-[420px] sm:rounded-3xl sm:border">
+        <Painel fechar={() => vista('geral')}>
           <div className="flex items-start gap-3">
-            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-yellow-300 to-amber-600 text-3xl text-black">♛</span>
-            <div><p className="text-[10px] font-black uppercase tracking-[.25em] text-yellow-400">Sala do chefe</p><h2 className="text-2xl font-black uppercase italic leading-tight">{CHEFE.nome}</h2><p className="text-sm text-zinc-400">{CHEFE.cargo}</p></div>
-            <button type="button" onClick={() => vista('geral')} className="ml-auto rounded-full border border-white/15 px-3 py-1 text-xs font-black" aria-label="Fechar">✕</button>
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border-2 border-black bg-yellow-400 text-3xl text-black">♛</span>
+            <div><p className="text-[10px] font-black uppercase tracking-[.2em] text-yellow-600">Presidência</p><h2 className="text-2xl font-black uppercase italic leading-tight">{CHEFE.nome}</h2><p className="text-sm text-zinc-500">{CHEFE.cargo}</p></div>
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+          <p className="mt-4 rounded-xl bg-black p-3 text-xs font-bold text-yellow-300">{FOCO}</p>
+          <div className="mt-3 grid grid-cols-3 gap-2 text-center">
             <Num n={`${trabalhando}/${AGENTES.length}`} r="em campo" />
             <Num n={String(AGENTES.filter((a) => status[a.id].status === 'erro').length)} r="com erro" alerta />
             <Num n={String(abertas.length)} r="direções abertas" />
           </div>
-          <Bloco t="A equipe agora">
-            <ul className="space-y-1.5">
-              {AGENTES.filter((a) => status[a.id].status !== 'trabalhando').map((a) => (
-                <li key={a.id}><button type="button" onClick={() => abrir(a.id)} className="flex w-full items-start gap-2 text-left"><span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${PONTO[status[a.id].status]}`} /><span><b>{a.nome}:</b> {status[a.id].texto}</span></button></li>
-              ))}
-              {AGENTES.every((a) => status[a.id].status === 'trabalhando') && <li>Todo mundo trabalhando.</li>}
-            </ul>
-          </Bloco>
-          <Bloco t="Agenda"><ul className="space-y-1">{CHEFE.agenda.map((x) => <li key={x.data}><b className="text-yellow-300">{x.data}</b> · {x.texto}</li>)}</ul></Bloco>
-          <Bloco t="Pilares">{CHEFE.pilares.join(' · ')}</Bloco>
-          <Comando agente={null} texto={texto} setTexto={setTexto} ocupado={ocupado} redis={leitura?.redis !== false}
+          <BlocoResumo />
+          <Bloco t="Metas e prazos"><ul className="space-y-1">{METAS.map((m) => <li key={m.texto}><b className="text-yellow-600">{m.prazo}</b> · {m.texto}</li>)}</ul></Bloco>
+          <Bloco t="Agenda"><ul className="space-y-1">{CHEFE.agenda.map((x) => <li key={x.data + x.texto}><b>{x.data}</b> · {x.texto}</li>)}</ul></Bloco>
+          <ComandoDirecao agente={null} texto={texto} setTexto={setTexto} ocupado={ocupado} redis={leitura?.redis !== false}
             salvar={() => salvarDirecao('equipe')} claude={() => levarProClaude(null, texto)} />
-          <p className="mt-5 text-[10px] font-black uppercase tracking-widest text-zinc-400">Quadro de direções</p>
+          <p className="mt-5 text-[10px] font-black uppercase tracking-widest text-zinc-500">Quadro de direções</p>
           <ListaDirecoes lista={leitura?.direcoes ?? []} marcar={marcar} ocupado={ocupado} comNome />
-        </aside>
+        </Painel>
+      )}
+
+      {/* Organograma */}
+      {sel === 'organograma' && (
+        <Painel fechar={() => vista('geral')} largo>
+          <p className="text-[10px] font-black uppercase tracking-[.2em] text-yellow-600">Organograma</p>
+          <h2 className="text-2xl font-black uppercase italic">Quem responde a quem</h2>
+          <p className="mt-2 rounded-xl bg-black p-3 text-xs font-bold text-yellow-300">{FOCO}</p>
+          <div className="mt-4 rounded-2xl border-2 border-black bg-yellow-400 p-3 text-center font-black">♛ Felipe · Presidente</div>
+          <div className="mx-auto h-4 w-0.5 bg-black" />
+          {(() => { const d = supervisorDe('diretoria'); return d && (
+            <button type="button" onClick={() => abrir(d.id)} className="w-full rounded-2xl border-2 border-black bg-black p-3 text-center font-black text-yellow-300">★ {d.nome} · Diretor executivo
+              <span className="block text-xs font-bold text-zinc-300">Gabinete: {AGENTES.filter((a) => a.setor === 'diretoria' && !a.supervisor).map((a) => a.nome).join(', ')}</span></button>); })()}
+          <div className="mx-auto h-4 w-0.5 bg-black" />
+          <div className="grid grid-cols-2 gap-2">
+            {SETORES.filter((s) => s.id !== 'diretoria').map((s) => { const sup = supervisorDe(s.id); return (
+              <div key={s.id} className="rounded-2xl border-2 border-black bg-white p-3" style={{ borderTopColor: s.cor, borderTopWidth: 6 }}>
+                <p className="text-xs font-black uppercase">{s.nome}</p>
+                <p className="text-[11px] text-zinc-500">{s.missao}</p>
+                {sup && <button type="button" onClick={() => abrir(sup.id)} className="mt-2 block font-black">★ {sup.nome} <span className="text-xs font-bold text-zinc-500">{sup.id === 'duda' ? 'supervisora' : 'supervisor'}</span></button>}
+                <div className="mt-1 flex flex-wrap gap-1">{AGENTES.filter((a) => a.setor === s.id && !a.supervisor).map((a) => <button key={a.id} type="button" onClick={() => abrir(a.id)} className="rounded-full border border-zinc-300 px-2 py-0.5 text-xs font-bold">{a.nome}</button>)}</div>
+              </div>); })}
+          </div>
+          <Bloco t="Metas e prazos"><ul className="space-y-1">{METAS.map((m) => <li key={m.texto}><b className="text-yellow-600">{m.prazo}</b> · {m.texto}</li>)}</ul></Bloco>
+          <p className="mt-3 text-xs text-zinc-500">O organograma vale para o escritório: cada robô continua fazendo o que já fazia.</p>
+        </Painel>
+      )}
+
+      {/* Telão */}
+      {sel === 'telao' && (
+        <Painel fechar={() => vista('geral')}>
+          <p className="text-[10px] font-black uppercase tracking-[.2em] text-yellow-600">Telão da entrada</p>
+          <h2 className="text-2xl font-black uppercase italic">Redação ao vivo</h2>
+          <p className="mt-2 rounded-xl bg-black p-3 text-xs font-bold text-yellow-300">{FOCO}</p>
+          {demo ? <p className="mt-3 text-sm text-zinc-600">Na prévia os números ficam vazios. No site, com o seu login, aparecem as visitas e as matérias de hoje.</p> : (
+            <>
+              <div className="mt-4 grid grid-cols-2 gap-2 text-center">
+                <Num n={n(tl?.hojeVisitantes)} r="visitantes hoje" />
+                <Num n={n(tl?.hojePaginas)} r="páginas hoje" />
+                <Num n={n(tl?.semanaVisitantes)} r="visitantes em 7 dias" />
+                <Num n={n(tl?.semanaPaginas)} r="páginas em 7 dias" />
+              </div>
+              <Bloco t={`Meta da estreia (10 a 16/01) · faltam ${resumo.dias} dias`}>750 visitantes e 4.000 páginas vistas na semana. No ritmo dos últimos 7 dias, faltam {n(resumo.fv)} visitantes e {n(resumo.fp)} páginas. Os visitantes são a soma dos visitantes de cada dia, contados pelo próprio portal.</Bloco>
+              <Bloco t={`Matérias de hoje · ${tl?.materias.length ?? 0}`}>{tl?.materias.length ? <ul className="list-disc space-y-1 pl-4">{tl.materias.map((m) => <li key={m}>{m}</li>)}</ul> : 'Nenhuma publicada hoje até agora.'}</Bloco>
+            </>
+          )}
+        </Painel>
       )}
     </main>
   );
 }
 
-function Comando({ agente, texto, setTexto, ocupado, redis, salvar, claude }: { agente: AgenteEscritorio | null; texto: string; setTexto: (t: string) => void; ocupado: boolean; redis: boolean; salvar: () => void; claude: () => void }) {
+function Painel({ children, fechar, largo }: { children: React.ReactNode; fechar: () => void; largo?: boolean }) {
+  return (
+    <aside className={`absolute inset-x-0 bottom-0 z-20 max-h-[62dvh] overflow-y-auto rounded-t-3xl border-t-4 border-yellow-400 bg-white p-5 shadow-2xl sm:inset-x-auto sm:right-4 sm:top-32 sm:bottom-4 sm:max-h-none sm:rounded-3xl sm:border-2 sm:border-black ${largo ? 'sm:w-[520px]' : 'sm:w-[420px]'}`}>
+      <button type="button" onClick={fechar} className="float-right rounded-full border-2 border-black px-3 py-1 text-xs font-black" aria-label="Fechar">✕</button>
+      {children}
+    </aside>
+  );
+}
+
+function Chip({ children, onClick, forte }: { children: React.ReactNode; onClick: () => void; forte?: boolean }) {
+  return <button type="button" onClick={onClick} className={`shrink-0 rounded-full border-2 px-3 py-1.5 ${forte ? 'border-black bg-yellow-400 text-black' : 'border-black/80 bg-white'}`}>{children}</button>;
+}
+
+function ComandoDirecao({ agente, texto, setTexto, ocupado, redis, salvar, claude }: { agente: AgenteEscritorio | null; texto: string; setTexto: (t: string) => void; ocupado: boolean; redis: boolean; salvar: () => void; claude: () => void }) {
   const doClaude = !agente || agente.ala === 'claude';
   return (
-    <div className="mt-5 rounded-2xl border border-yellow-400/30 bg-yellow-400/[.04] p-3">
-      <p className="text-[10px] font-black uppercase tracking-widest text-yellow-300">{agente ? `Dar uma direção para ${agente.nome}` : 'Direção para a equipe toda'}</p>
+    <div className="mt-5 rounded-2xl border-2 border-yellow-400 bg-yellow-50 p-3">
+      <p className="text-[10px] font-black uppercase tracking-widest text-yellow-700">{agente ? `Dar uma direção para ${agente.nome}` : 'Direção para a equipe toda'}</p>
       <textarea value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={500} rows={3} placeholder="Ex.: prioridade total para notícias da estreia contra o Corinthians"
-        className="mt-2 w-full resize-none rounded-xl border border-white/15 bg-black/60 p-3 text-sm outline-none focus:border-yellow-400" />
+        className="mt-2 w-full resize-none rounded-xl border border-zinc-300 bg-white p-3 text-sm outline-none focus:border-black" />
       <div className="mt-2 flex flex-wrap gap-2">
-        <button type="button" disabled={ocupado || texto.trim().length < 3 || !redis} onClick={salvar} className="rounded-xl bg-yellow-400 px-4 py-2 text-xs font-black uppercase text-black disabled:opacity-40">Salvar no quadro</button>
-        {doClaude && <button type="button" disabled={texto.trim().length < 3} onClick={claude} className="rounded-xl border border-white/20 px-4 py-2 text-xs font-black uppercase disabled:opacity-40">Levar pro Claude</button>}
+        <button type="button" disabled={ocupado || texto.trim().length < 3 || !redis} onClick={salvar} className="rounded-xl bg-black px-4 py-2 text-xs font-black uppercase text-yellow-300 disabled:opacity-40">Salvar no quadro</button>
+        {doClaude && <button type="button" disabled={texto.trim().length < 3} onClick={claude} className="rounded-xl border-2 border-black px-4 py-2 text-xs font-black uppercase disabled:opacity-40">Levar pro Claude</button>}
       </div>
-      <p className="mt-2 text-[11px] leading-snug text-zinc-400">
+      <p className="mt-2 text-[11px] leading-snug text-zinc-600">
         {agente?.ala === 'site'
           ? 'A direção fica no quadro e no post-it da mesa. Os robôs do site seguem as regras do código: ela não muda sozinha o que eles fazem. Nada é publicado nem enviado.'
           : 'A direção fica no quadro. "Levar pro Claude" copia o texto e abre o Claude Duet para você colar. Nada é publicado nem enviado sozinho.'}
@@ -265,17 +424,17 @@ function Comando({ agente, texto, setTexto, ocupado, redis, salvar, claude }: { 
 }
 
 function ListaDirecoes({ lista, marcar, ocupado, comNome }: { lista: Direcao[]; marcar: (id: string, a: 'concluir' | 'apagar') => void; ocupado: boolean; comNome?: boolean }) {
-  if (!lista.length) return <p className="mt-3 text-xs text-zinc-500">Nenhuma direção ainda.</p>;
+  if (!lista.length) return <p className="mt-3 text-xs text-zinc-400">Nenhuma direção ainda.</p>;
   const nome = (id: string) => (id === 'equipe' ? 'Equipe toda' : AGENTES.find((a) => a.id === id)?.nome ?? id);
   return (
     <ul className="mt-3 space-y-2">
       {lista.map((d) => (
-        <li key={d.id} className={`rounded-xl border p-3 text-sm ${d.feita ? 'border-white/5 bg-white/[.02] text-zinc-500 line-through' : 'border-yellow-300/30 bg-yellow-300/[.06]'}`}>
-          {comNome && <b className="mr-1 text-yellow-300 no-underline">{nome(d.agente)}:</b>}{d.texto}
-          <div className="mt-2 flex items-center gap-3 text-[10px] font-black uppercase text-zinc-400 no-underline">
+        <li key={d.id} className={`rounded-xl border p-3 text-sm ${d.feita ? 'border-zinc-200 bg-zinc-50 text-zinc-400 line-through' : 'border-yellow-300 bg-yellow-50'}`}>
+          {comNome && <b className="mr-1">{nome(d.agente)}:</b>}{d.texto}
+          <div className="mt-2 flex items-center gap-3 text-[10px] font-black uppercase text-zinc-500">
             <span>{fmt(d.em)}</span>
-            <button type="button" disabled={ocupado} onClick={() => marcar(d.id, 'concluir')} className="text-green-300">{d.feita ? 'Reabrir' : 'Concluída'}</button>
-            <button type="button" disabled={ocupado} onClick={() => marcar(d.id, 'apagar')} className="text-red-300">Apagar</button>
+            <button type="button" disabled={ocupado} onClick={() => marcar(d.id, 'concluir')} className="text-green-700">{d.feita ? 'Reabrir' : 'Concluída'}</button>
+            <button type="button" disabled={ocupado} onClick={() => marcar(d.id, 'apagar')} className="text-red-600">Apagar</button>
           </div>
         </li>
       ))}
@@ -284,11 +443,11 @@ function ListaDirecoes({ lista, marcar, ocupado, comNome }: { lista: Direcao[]; 
 }
 
 const Bloco = ({ t, children }: { t: string; children: React.ReactNode }) => (
-  <div className="mt-4"><p className="text-[10px] font-black uppercase tracking-widest text-zinc-400">{t}</p><div className="mt-1 text-sm leading-relaxed text-zinc-200">{children}</div></div>
+  <div className="mt-4"><p className="text-[10px] font-black uppercase tracking-widest text-zinc-500">{t}</p><div className="mt-1 text-sm leading-relaxed text-zinc-800">{children}</div></div>
 );
 const Num = ({ n, r, alerta }: { n: string; r: string; alerta?: boolean }) => (
-  <div className={`rounded-2xl border p-2 ${alerta && n !== '0' ? 'border-red-400/40 bg-red-500/10' : 'border-white/10 bg-white/[.03]'}`}><p className="text-2xl font-black">{n}</p><p className="text-[10px] font-black uppercase text-zinc-400">{r}</p></div>
+  <div className={`rounded-2xl border-2 p-2 ${alerta && n !== '0' ? 'border-red-400 bg-red-50' : 'border-black bg-white'}`}><p className="text-2xl font-black">{n}</p><p className="text-[10px] font-black uppercase text-zinc-500">{r}</p></div>
 );
 function Tela({ children }: { children: React.ReactNode }) {
-  return <main className="grid min-h-[100dvh] place-items-center bg-[#07070a] p-6 text-center text-white"><div><img src="/img/logo-o-novorizontino-transparente.png" alt="" className="mx-auto mb-6 h-16 w-auto" />{children}</div></main>;
+  return <main className="grid min-h-[100dvh] place-items-center bg-[#f2f4f6] p-6 text-center text-zinc-900"><div><div className="mx-auto mb-6 inline-block rounded-xl bg-black p-3"><img src="/img/logo-o-novorizontino-transparente.png" alt="" className="h-14 w-auto" /></div>{children}</div></main>;
 }
