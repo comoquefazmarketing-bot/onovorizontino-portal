@@ -24,7 +24,9 @@ FATOS: use SOMENTE as informações dadas (manchete, fonte, descrição, resumo,
 Atribua a informação à fonte ("segundo o site oficial do clube", "de acordo com o Lance!"). Especulação sempre atribuída a quem publicou.
 Negociações, contratações não anunciadas e patrocínios em andamento são escritos no futuro, de forma projetada.
 Não cite atletas das categorias de base, nem idade, cidade, escola ou família de ninguém.
-Não copie frases da fonte: reescreva com suas palavras. O tamanho vem de explorar o tema, nunca de repetir frases.`;
+Não copie frases da fonte: reescreva com suas palavras. O tamanho vem de explorar o tema, nunca de repetir frases.
+A MANCHETE É O FATO MAIS NOVO E MANDA: as matérias antigas do portal são só histórico. Se o histórico disser algo diferente da manchete (por exemplo, "negociação em andamento" quando a manchete diz que foi anunciado), trate o histórico como etapa já superada e nunca escreva que o fato da manchete ainda não aconteceu.
+Use do histórico só o que ajuda a entender esta notícia; não traga números ou fatos de outros assuntos.`;
 
 const SECOES: { nome: string; foco: string; min: number; max: number; paragrafos: string; intertitulo?: string }[] = [
   { nome: 'Abertura', foco: 'o fato, quem informou (cite a fonte já no primeiro parágrafo) e por que importa para o torcedor.', min: 350, max: 420, paragrafos: '3 a 4' },
