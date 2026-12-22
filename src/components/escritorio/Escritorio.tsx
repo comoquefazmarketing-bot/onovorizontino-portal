@@ -25,7 +25,9 @@ type Reconhecedor = { lang: string; interimResults: boolean; continuous: boolean
   onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null; onend: (() => void) | null; onerror: (() => void) | null };
 
 export default function Escritorio({ previa = false }: { previa?: boolean }) {
-  const [acesso, setAcesso] = useState<'carregando' | 'ok' | 'negado' | 'deslogado'>('carregando');
+  const [acesso, setAcesso] = useState<'carregando' | 'ok' | 'negado' | 'deslogado' | 'erro'>('carregando');
+  const [quem, setQuem] = useState<string | null>(null);
+  const [tentativa, setTentativa] = useState(0);
   const [leitura, setLeitura] = useState<Leitura | null>(null);
   const [lendo, setLendo] = useState(false);
   const [sel, setSel] = useState<string | null>(null);
@@ -59,12 +61,16 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   }, []);
 
   useEffect(() => {
+    setAcesso('carregando');
     fetch('/api/tigre-fc/eu', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
       if (d.admin) { setAcesso('ok'); ler(); return; }
       if (previa) { setAcesso('ok'); return; }
+      setQuem(d.usuario?.nome ?? d.nome ?? null);
+      // Erro do servidor ao conferir a conta não é falta de permissão: mostra "tentar de novo"
+      if (d.erro) { setAcesso('erro'); return; }
       setAcesso(d.logado ? 'negado' : 'deslogado');
-    }).catch(() => setAcesso(previa ? 'ok' : 'negado'));
-  }, [ler, previa]);
+    }).catch(() => setAcesso(previa ? 'ok' : 'erro'));
+  }, [ler, previa, tentativa]);
   const demo = previa && !leitura;
 
   const status = useMemo(() => {
@@ -201,8 +207,15 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   }
 
   if (acesso === 'carregando') return <Tela><p className="text-zinc-500">Abrindo o escritório…</p></Tela>;
-  if (acesso === 'deslogado') return <Tela><p>Entre com o Google primeiro.</p><a className="mt-4 inline-block rounded-xl bg-yellow-400 px-5 py-3 font-black text-black" href="/api/auth/google?volta=/admin/escritorio">Entrar</a></Tela>;
-  if (acesso === 'negado') return <Tela><p>Acesso restrito ao chefe da redação.</p></Tela>;
+  const dicaSafari = <p className="mx-auto mt-4 max-w-xs text-xs text-zinc-500">No iPhone, abra este endereço no Safari. Dentro de outros apps o Google costuma bloquear o login.</p>;
+  if (acesso === 'deslogado') return <Tela><p>Entre com o Google do admin do Tigre FC.</p><a className="mt-4 inline-block rounded-xl bg-yellow-400 px-5 py-3 font-black text-black" href="/api/auth/google?volta=/admin/escritorio">Entrar com o Google</a>{dicaSafari}</Tela>;
+  if (acesso === 'erro') return <Tela><p>Não consegui confirmar o seu acesso agora.</p><button className="mt-4 inline-block rounded-xl bg-yellow-400 px-5 py-3 font-black text-black" onClick={() => setTentativa((t) => t + 1)}>Tentar de novo</button></Tela>;
+  if (acesso === 'negado') return <Tela>
+    <p>Acesso restrito ao chefe da redação.</p>
+    <p className="mt-2 text-sm text-zinc-500">{quem ? `Você entrou como ${quem}, que não está na lista do admin.` : 'Esta conta não está na lista do admin.'}</p>
+    <form method="post" action="/api/auth/sair"><button className="mt-4 rounded-xl bg-black px-5 py-3 font-black text-white">Sair e entrar com outra conta</button></form>
+    {dicaSafari}
+  </Tela>;
 
   const agente = AGENTES.find((a) => a.id === sel) ?? null;
   const direcoesDele = (leitura?.direcoes ?? []).filter((d) => d.agente === sel);
