@@ -73,7 +73,7 @@ function horaSP() {
   return Number(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false }));
 }
 
-export type ResultadoPublicacao = { publicado: false; motivo: string } | { publicado: true; slug: string; titulo: string; nota: number };
+export type ResultadoPublicacao = { publicado: false; motivo: string; item?: string } | { publicado: true; slug: string; titulo: string; nota: number };
 
 /** Tenta publicar o item VERDE de maior nota. Uma matéria por chamada. */
 export async function publicarVerdes(itens: NovoRadar[]): Promise<ResultadoPublicacao> {
@@ -95,7 +95,7 @@ export async function publicarVerdes(itens: NovoRadar[]): Promise<ResultadoPubli
     + (contexto ? `\n\nMatérias já publicadas pelo portal sobre o tema (fatos checados, use como contexto):\n${contexto}` : '');
   type Secao = { intertitulo?: string; paragrafos?: string[] };
   const r = await perguntarJson<{ titulo: string; resumo: string; secoes: Secao[]; palavras: string[] }>(SISTEMA, entrada, { maxTokens: 7000, timeoutMs: 40000 });
-  if (!r?.titulo || !Array.isArray(r.secoes) || !r.secoes.length) return { publicado: false, motivo: 'a IA não respondeu' };
+  if (!r?.titulo || !Array.isArray(r.secoes) || !r.secoes.length) return { publicado: false, motivo: 'a IA não respondeu', item: i.titulo };
 
   const titulo = String(r.titulo).replace(/\s+/g, ' ').trim().slice(0, 110);
   const secoes = r.secoes.map((x) => ({
@@ -105,19 +105,19 @@ export async function publicarVerdes(itens: NovoRadar[]): Promise<ResultadoPubli
   const paragrafos = secoes.flatMap((x) => x.paragrafos);
   const texto = paragrafos.join(' ');
   const total = contaPalavras(texto);
-  if (total < MIN_PALAVRAS) return { publicado: false, motivo: `texto curto demais (${total} palavras, mínimo ${MIN_PALAVRAS})` };
+  if (total < MIN_PALAVRAS) return { publicado: false, motivo: `texto curto demais (${total} palavras, mínimo ${MIN_PALAVRAS})`, item: i.titulo };
   // Trava de opinião: análise só entra marcada como opinião do portal
   if (!secoes.some((x) => /análise do portal/i.test(x.intertitulo)) || !/opinião do portal/i.test(texto)) {
-    return { publicado: false, motivo: 'análise sem a marca de opinião do portal' };
+    return { publicado: false, motivo: 'análise sem a marca de opinião do portal', item: i.titulo };
   }
   // Trava anti-invenção: todo número do texto precisa estar na manchete, descrição ou resumo
   const permitidos = new Set([...numeros(entrada), '2026', '2027']);
   const inventados = [...numeros(`${titulo} ${texto} ${secoes.map((x) => x.intertitulo).join(' ')}`)].filter((x) => !permitidos.has(x));
-  if (inventados.length) return { publicado: false, motivo: `números sem fonte: ${inventados.join(', ')}` };
+  if (inventados.length) return { publicado: false, motivo: `números sem fonte: ${inventados.join(', ')}`, item: i.titulo };
   // Trava de atribuição: a fonte precisa aparecer no texto
   const fonteCurta = i.fonte.replace(/^(o|a)\s+/i, '').split(/\s+/)[0].toLowerCase();
   if (!(texto.toLowerCase().includes(fonteCurta) || /site oficial|o clube (anunciou|informou|confirmou)/i.test(texto))) {
-    return { publicado: false, motivo: 'texto sem atribuição à fonte' };
+    return { publicado: false, motivo: 'texto sem atribuição à fonte', item: i.titulo };
   }
 
   const slug = `${slugify(titulo)}-${i.id.slice(0, 6)}`;
@@ -128,7 +128,7 @@ export async function publicarVerdes(itens: NovoRadar[]): Promise<ResultadoPubli
     imagem: `/capa/nota/${slug}`, palavras: (r.palavras ?? []).map(String).slice(0, 6),
     partidaId: `radar:${i.id}`, fonteNome: i.oficial ? 'Site oficial do clube' : i.fonte, fonteUrl: i.link,
   });
-  if (!novo) return { publicado: false, motivo: 'já publicada antes' };
+  if (!novo) return { publicado: false, motivo: 'já publicada antes', item: i.titulo };
   await sql(`UPDATE tfc_radar SET publicado_slug = $2, status = 'visto' WHERE id = $1`, [i.id, slug]);
   return { publicado: true, slug, titulo, nota: i.nota };
 }

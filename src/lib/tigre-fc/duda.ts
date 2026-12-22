@@ -331,6 +331,12 @@ export async function rodarDuda(o: { forcar?: boolean } = {}) {
       const r = await varrerRadar();
       // Termômetro: o VERDE de maior nota é publicado sozinho e o admin recebe o link para supervisionar
       const pub = await publicarVerdes(r.novos).catch((e) => ({ publicado: false as const, motivo: (e as Error).message }));
+      // Registra por que o VERDE não virou matéria (antes o motivo era descartado e a falha ficava invisível)
+      if (!pub.publicado && pub.motivo !== 'nenhum item verde') {
+        const qual = 'item' in pub && pub.item ? ` (${pub.item.slice(0, 80)})` : '';
+        console.info(`[publicacao-auto] não publicou: ${pub.motivo}${qual}`);
+        await registrar(`Publicação automática não saiu: ${pub.motivo}${qual}`);
+      }
       if (pub.publicado) {
         await avisarResponsavel(`auto:${pub.slug}`, `✅ Publicado sozinho (termômetro ${pub.nota}): ${pub.titulo}`,
           `✅ *Publicado sozinho · termômetro ${pub.nota}*\n${pub.titulo}\nhttps://www.onovorizontino.com.br/noticias/${pub.slug}`, '✅');
