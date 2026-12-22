@@ -59,6 +59,13 @@ export function proximaConversa(c: Ctx): Fala[] {
       const p = sorte(c.pautas); if (!p) return null;
       return [{ id: 'radar', texto: `Pauta aberta no Radar: “${curto(p.titulo, 90)}”` }, { id: 'termometro', texto: 'Ela passa pelo Termômetro antes de qualquer coisa sair.' }];
     },
+    // co-criação na mesa: alguém do time traz uma ideia ligada à meta, o supervisor responde com o número real
+    () => {
+      const a = sorte(AGENTES.filter((x) => !x.supervisor)); const sup = AGENTES.find((x) => x.setor === a.setor && x.supervisor); if (!sup) return null;
+      const t = c.telao;
+      return [{ id: a.id, texto: `${sup.nome}, ideia para o portal: ${sorte(IDEIAS)}` },
+        { id: sup.id, texto: t ? `Faz sentido: estamos em ${n(t.semanaVisitantes)} de ${n(t.metaVisitantes)} visitantes na semana.` : 'Faz sentido para a meta de 750 visitantes na semana da estreia.' }];
+    },
     // dois colegas do mesmo setor contando o que estão fazendo
     () => {
       const a = sorte(AGENTES); const b = sorte(AGENTES.filter((x) => x.setor === a.setor && x.id !== a.id)); if (!b) return null;

@@ -155,10 +155,16 @@ export function montarEscritorioFoto(el: HTMLDivElement, agentes: AgenteEscritor
     mundo.style.transform = `translate(${tx}px, ${ty}px) scale(${escala})`;
     // vida própria: pausa para café ou descompressão de vez em quando (os seus comandos mandam mais)
     if (!modoJogo && t > proxAuto) {
-      proxAuto = t + 9 + Math.random() * 9;
+      proxAuto = t + 35 + Math.random() * 25; // menos circulação à toa
       const fora = fichas.filter((f) => !f.manual && f.destino !== 'mesa').length;
       const livres = fichas.filter((f) => !f.manual && !f.pausado && f.destino === 'mesa' && !f.caminho.length && f.status !== 'parado' && f.status !== 'erro');
-      if (fora < 4 && livres.length) { const f = livres[Math.floor(Math.random() * livres.length)]; mover([f.id], Math.random() < 0.5 ? 'cafe' : 'lounge'); f.autoVolta = t + 16 + Math.random() * 18; }
+      if (fora < 3 && livres.length) {
+        const f = livres[Math.floor(Math.random() * livres.length)];
+        const setor = agentes.find((a) => a.id === f.id)?.setor;
+        const colega = livres.find((g) => g !== f && agentes.find((a) => a.id === g.id)?.setor === setor);
+        if (colega && Math.random() < 0.7) { mover([f.id, colega.id], 'reuniao'); const v = t + 40 + Math.random() * 20; f.autoVolta = v; colega.autoVolta = v; }
+        else { mover([f.id], 'cafe'); f.autoVolta = t + 14 + Math.random() * 10; }
+      }
     }
     for (const f of fichas) if (!f.manual && f.autoVolta && t > f.autoVolta && !f.caminho.length && f.destino !== 'mesa') { f.autoVolta = 0; mover([f.id], 'mesa'); }
     const r = vista.getBoundingClientRect();

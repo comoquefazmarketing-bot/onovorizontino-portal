@@ -42,6 +42,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   const [falado, setFalado] = useState('');
   const [entendi, setEntendi] = useState<{ ok: boolean; t: string } | null>(null);
   const [baloes, setBaloes] = useState<Record<string, string>>({});
+  const [paraClaude, setParaClaude] = useState<string | null>(null);
   const [conversas, setConversas] = useState(true);
   const naSala = useRef<Set<string>>(new Set());
   const [pausados, setPausados] = useState<Set<string>>(new Set());
@@ -210,6 +211,8 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
       partes.push(r.ok ? (r.texto ?? 'feito') : (r.motivo ?? 'a ação falhou'));
     }
     const robos = AGENTES.filter((a) => p.ids.includes(a.id) && a.ala === 'site').length;
+    const doClaude = AGENTES.filter((a) => p.ids.includes(a.id) && a.ala === 'claude');
+    setParaClaude(!p.acaoReal && doClaude.length ? `Direção do chefe para ${p.quem}: ${frase}` : null);
     setEntendi({ ok: true, t: `${p.quem}: ${partes.join('; ')}.${!p.acaoReal && robos ? ' A anotação não muda sozinha o que os robôs do site fazem.' : ''}` });
   }
   function falar() {
@@ -340,8 +343,12 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
             <button type="submit" className="rounded-xl bg-black px-3 py-2 text-xs font-black uppercase text-yellow-300">Ir</button>
           </form>
           <p className={`mt-2 text-xs ${entendi ? (entendi.ok ? 'text-green-700' : 'text-red-600') : 'text-zinc-500'}`}>
-            {entendi ? (entendi.ok ? `Entendi: ${entendi.t}` : entendi.t) : 'Chame pelo nome ou pela equipe e diga para onde: telão, sala de reunião, sua sala, café, descompressão, mesa ou pausa. Só move a equipe na tela.'}
+            {entendi ? (entendi.ok ? `Entendi: ${entendi.t}` : entendi.t) : 'Chame pelo nome ou pela equipe: para onde ir (telão, reunião, sua sala, café, mesa) ou o que fazer.'}
           </p>
+          {paraClaude && (
+            <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(paraClaude); } catch { /* segue */ } window.open('https://claude.ai/messages', '_blank', 'noopener'); setEntendi({ ok: true, t: 'Comando copiado. Cole no Claude Duet e envie: ele executa na hora.' }); setParaClaude(null); }}
+              className="mt-2 w-full rounded-xl bg-black px-3 py-2 text-xs font-black uppercase text-yellow-300">Mandar pro Claude agora (copia e abre o chat)</button>
+          )}
         </div>
       )}
 
@@ -494,12 +501,12 @@ function ComandoDirecao({ agente, texto, setTexto, ocupado, redis, salvar, claud
         className="mt-2 w-full resize-none rounded-xl border border-zinc-300 bg-white p-3 text-sm outline-none focus:border-black" />
       <div className="mt-2 flex flex-wrap gap-2">
         <button type="button" disabled={ocupado || texto.trim().length < 3 || !redis} onClick={salvar} className="rounded-xl bg-black px-4 py-2 text-xs font-black uppercase text-yellow-300 disabled:opacity-40">Salvar no quadro</button>
-        {doClaude && <button type="button" disabled={texto.trim().length < 3} onClick={claude} className="rounded-xl border-2 border-black px-4 py-2 text-xs font-black uppercase disabled:opacity-40">Abrir no Claude (opcional)</button>}
+        {doClaude && <button type="button" disabled={texto.trim().length < 3} onClick={claude} className="rounded-xl border-2 border-black px-4 py-2 text-xs font-black uppercase disabled:opacity-40">Mandar pro Claude agora</button>}
       </div>
       <p className="mt-2 text-[11px] leading-snug text-zinc-600">
         {agente?.ala === 'site'
           ? 'A direção fica no quadro e no post-it da mesa. Os robôs do site seguem as regras do código: ela não muda sozinha o que eles fazem. Nada é publicado nem enviado.'
-          : 'A direção fica salva no quadro, sem abrir o Claude. Quem roda no Claude ainda não lê o quadro sozinho; "Abrir no Claude" é só se você quiser falar com ele agora. Nada é publicado nem enviado sozinho.'}
+          : '"Mandar pro Claude agora" copia o comando e abre o Claude Duet: cole no chat e envie, que ele executa na hora. "Salvar no quadro" só anota. Publicar e enviar seguem as regras que você definiu.'}
       </p>
     </div>
   );

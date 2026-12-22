@@ -1095,12 +1095,17 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     if (quadroN % 4 === 0) desenharJogo(t);
     // vida própria: de vez em quando alguém levanta para um café ou uma pausa na descompressão (seus comandos mandam mais)
     if (!modoJogo && t > proxAuto) {
-      proxAuto = t + 9 + Math.random() * 9;
+      // menos circulação à toa: a cada ~40 s, de preferência uma reunião curta de trabalho do setor; café é raro
+      proxAuto = t + 35 + Math.random() * 25;
       const fora = postos.filter((p) => !p.manual && p.destino !== 'mesa').length;
       const livres = postos.filter((p) => !p.manual && !p.pausado && p.modo === 'mesa' && p.status !== 'parado' && p.status !== 'erro');
-      if (fora < (celular ? 2 : 4) && livres.length) {
+      if (fora < (celular ? 2 : 3) && livres.length) {
         const p = livres[Math.floor(Math.random() * livres.length)];
-        mover([p.id], Math.random() < 0.5 ? 'cafe' : 'lounge'); p.autoVolta = t + 16 + Math.random() * 18;
+        const ag = agentes.find((a) => a.id === p.id);
+        const colega = livres.find((q) => q !== p && agentes.find((a) => a.id === q.id)?.setor === ag?.setor);
+        if (colega && Math.random() < 0.7) {
+          mover([p.id, colega.id], 'reuniao'); const volta = t + 40 + Math.random() * 20; p.autoVolta = volta; colega.autoVolta = volta;
+        } else { mover([p.id], 'cafe'); p.autoVolta = t + 14 + Math.random() * 10; }
       }
     }
     for (const p of postos) if (!p.manual && p.autoVolta && t > p.autoVolta && p.modo === 'fora') { p.autoVolta = 0; mover([p.id], 'mesa'); }
