@@ -210,6 +210,23 @@ export const AGENTES: AgenteEscritorio[] = [
     lembretes: ['Desligada desde 20/12. O Vigia do site faz a comparação do elenco de hora em hora sem gastar o plano do Claude.'],
     status: 'parado', statusTexto: 'Desligada desde 20/12',
   },
+  // ── Contratados para o Tigre FC em 22/12 (o Felipe aprovou as duas vagas). Ainda não rodam: começam quando a função existir de verdade ──
+  {
+    id: 'conferencia', setor: 'operacoes', nome: 'Rafa', apelido: 'VAR', cargo: 'Conferência da rodada', ala: 'site', numero: 13, cor: '#E879F9', acessorio: 'apito',
+    horario: 'Depois de cada jogo, antes de o ranking fechar',
+    funcao: 'Confere os pontos e os scouts de cada jogador do Tigre FC com a estatística oficial antes de o ranking da rodada fechar, e avisa você se algo não bater ou travar.',
+    limite: 'Só confere e avisa. Não muda ponto nenhum sozinho.',
+    lembretes: ['Contratado em 22/12. Começa quando a conferência for criada no site, em prévia e com o seu ok.', '10/01: primeira rodada de verdade, na estreia do Paulistão.'],
+    status: 'aguardando', statusTexto: 'Contratado em 22/12 · ainda não começou',
+  },
+  {
+    id: 'engajamento', setor: 'operacoes', nome: 'Júlia', apelido: 'Engajamento', cargo: 'Engajamento do Tigre FC', ala: 'claude', numero: 20, cor: '#4ADE80', acessorio: 'microfone',
+    horario: 'No dia seguinte a cada rodada',
+    funcao: 'Monta o ranking da rodada, os duelos e os convites em posts e avisos, só para quem aceitou receber, e deixa tudo em prévia para você aprovar.',
+    limite: 'Só prepara. Nada é postado ou enviado sem o seu ok.',
+    lembretes: ['Contratada em 22/12. Começa quando a tarefa agendada dela for criada.'],
+    status: 'aguardando', statusTexto: 'Contratada em 22/12 · ainda não começou',
+  },
 ];
 
 export type Setor = { id: SetorId; nome: string; missao: string; cor: string };
@@ -222,15 +239,10 @@ export const SETORES: Setor[] = [
   { id: 'apuracao', nome: 'Apuração e Revisão', missao: 'Varreduras do dia, mercado e revisão do que foi publicado', cor: '#34D399' },
 ];
 
-/** Vagas abertas no organograma (22/12): propostas para o Tigre FC funcionar muito bem. Ainda não existem;
- *  aparecem como mesa vazia até o Felipe aprovar e a função ser criada de verdade. */
+/** Vagas abertas no organograma. Em 22/12 o Felipe aprovou Conferência da rodada (Rafa) e Engajamento (Júlia);
+ *  Moderação e Mercado do jogo não foram aprovadas e saíram. */
 export type Vaga = { setor: SetorId; titulo: string; funcao: string };
-export const VAGAS: Vaga[] = [
-  { setor: 'operacoes', titulo: 'Conferência da rodada', funcao: 'Depois de cada jogo, confere pontos e scouts do Tigre FC com a estatística oficial antes do ranking fechar e avisa se algo travou.' },
-  { setor: 'operacoes', titulo: 'Moderação', funcao: 'Lê as denúncias e o chat do Tigre FC e mostra o que precisa sair. Só esconde algo com o seu ok.' },
-  { setor: 'operacoes', titulo: 'Engajamento', funcao: 'Monta o ranking da rodada, os duelos e os convites em posts e avisos, só para quem aceitou receber, em prévia.' },
-  { setor: 'operacoes', titulo: 'Mercado do jogo', funcao: 'Leva ao Placar do Mercado e ao Vem ou Não Vem o que a apuração confirmou, em prévia.' },
-];
+export const VAGAS: Vaga[] = [];
 
 export const METAS = [
   { prazo: '28/12', texto: 'E-mails de janeiro programados' },

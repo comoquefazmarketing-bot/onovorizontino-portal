@@ -13,7 +13,7 @@ export const FUNDO = {
     duda: { x: 51, y: 39.4 }, radar: { x: 54.6, y: 42.9 }, termometro: { x: 44, y: 45.8 }, redator: { x: 48.4, y: 48.8 },
     vigia: { x: 52.4, y: 50.8 }, narrador: { x: 43.5, y: 52.9 }, sentinela: { x: 40.2, y: 50.6 },
     // Tigre FC e Conteúdo: o bloco de mesas da frente, perto da fachada
-    automacao: { x: 64.5, y: 53.3 }, elenco: { x: 68, y: 56.7 },
+    automacao: { x: 64.5, y: 53.3 }, elenco: { x: 68, y: 56.7 }, conferencia: { x: 71.5, y: 60.2 }, engajamento: { x: 57.5, y: 68.2 },
     canal: { x: 61, y: 55.9 }, bomdia: { x: 58, y: 60.2 }, x: { x: 61.5, y: 62.2 }, fimdesemana: { x: 54, y: 65.2 },
     // Apuração: a mesa comprida da sala de reunião
     noite: { x: 61, y: 35.4 }, manha: { x: 60.6, y: 40.6 }, tarde: { x: 62.6, y: 43.8 }, guinegao: { x: 64.6, y: 45.9 },
@@ -21,7 +21,7 @@ export const FUNDO = {
     assessor: { x: 79.5, y: 47.9 }, brief: { x: 76.5, y: 50.9 }, checkins: { x: 82.4, y: 50.9 },
   } as Record<string, Ponto>,
   /** Mesas vazias das vagas abertas do Tigre FC. */
-  vagas: [{ x: 71.5, y: 60.2 }, { x: 57.5, y: 68.2 }] as Ponto[],
+  vagas: [] as Ponto[],
   destinos: {
     telao: [
       [34.5, 41.5], [36.5, 40.3], [38.5, 39.1], [40.5, 37.9], [42.5, 36.7], [44.5, 35.5],
