@@ -7,6 +7,7 @@
 import { sql, garantirSchema } from '@/lib/db';
 import { perguntarJson, iaDisponivel } from '@/lib/tigre-fc/ia';
 import { salvarMateriaAuto, todasMaterias } from '@/lib/materias-auto';
+import { kv, kvPipeline, kvDisponivel } from '@/lib/kv';
 import type { NovoRadar } from '@/lib/tigre-fc/radar';
 
 export const autoPublicacaoLigada = () => (process.env.TERMOMETRO_AUTOPUBLICAR ?? 'on').trim().toLowerCase() !== 'off';
@@ -16,26 +17,23 @@ const CATEGORIA_PORTAL: Record<string, string> = { oficial: 'Clube', mercado: 'M
 
 const MIN_PALAVRAS = 1500;
 
-const SISTEMA = `Você escreve matérias para o Portal O Novorizontino, portal independente da torcida do FURIA Novorizontino (antigo Grêmio Novorizontino).
+
+const SISTEMA_SECAO = `Você escreve uma seção de uma matéria do Portal O Novorizontino, portal independente da torcida do FURIA Novorizontino (antigo Grêmio Novorizontino).
 Português do Brasil, tom jornalístico, claro e próximo da torcida, sem exagero e sem emoji.
-
-TAMANHO: a matéria precisa ter entre 1.700 e 2.000 palavras. O portal não publica nota curta. O tamanho vem de explorar o tema por todos os lados, nunca de repetir frases ou encher linguiça.
-
-FATOS: use SOMENTE as informações dadas (manchete, fonte, descrição, resumo, texto da fonte e matérias já publicadas pelo portal). Não invente números, datas, valores, nomes, falas, placares, estatísticas ou detalhes. Se um dado não está no material, não escreva o dado; trate o assunto de forma geral.
-Atribua a informação à fonte já no primeiro parágrafo ("segundo o site oficial do clube", "de acordo com o Lance!"). Especulação sempre atribuída a quem publicou.
+FATOS: use SOMENTE as informações dadas (manchete, fonte, descrição, resumo, texto da fonte e matérias já publicadas pelo portal). Não invente números, datas, valores, nomes, falas, placares, estatísticas ou detalhes. Se um dado não está no material, não escreva o dado; trate o assunto de forma geral. Evite algarismos que não estejam no material.
+Atribua a informação à fonte ("segundo o site oficial do clube", "de acordo com o Lance!"). Especulação sempre atribuída a quem publicou.
 Negociações, contratações não anunciadas e patrocínios em andamento são escritos no futuro, de forma projetada.
 Não cite atletas das categorias de base, nem idade, cidade, escola ou família de ninguém.
-Não copie frases da fonte: reescreva com suas palavras.
+Não copie frases da fonte: reescreva com suas palavras. O tamanho vem de explorar o tema, nunca de repetir frases.`;
 
-ESTRUTURA, em seções com intertítulo próprio (a primeira seção sem intertítulo):
-1. Abertura: o fato, quem informou e por que importa para o torcedor.
-2. Contexto: o que o portal já publicou sobre o tema e como o assunto chegou até aqui.
-3. O que muda para o FURIA Novorizontino: impacto no elenco, no clube, no calendário ou na torcida, sempre a partir do material dado.
-4. Pontos de vista: os argumentos a favor e as dúvidas ou riscos, apresentados com equilíbrio.
-5. Uma seção com o intertítulo exato "Análise do portal", que começa com "Na opinião do portal," e deixa claro que é opinião, não fato.
-6. O que vem agora: próximos passos possíveis, no futuro e sem datas que não estejam no material. Termine dizendo que o portal acompanha o assunto.
-
-Responda só JSON: {"titulo":"título próprio, até 95 caracteres","resumo":"uma frase de até 200 caracteres","secoes":[{"intertitulo":"","paragrafos":["parágrafo"]}],"palavras":["4 a 6 palavras-chave de busca"]}`;
+const SECOES: { nome: string; foco: string; min: number; max: number; paragrafos: string; intertitulo?: string }[] = [
+  { nome: 'Abertura', foco: 'o fato, quem informou (cite a fonte já no primeiro parágrafo) e por que importa para o torcedor.', min: 250, max: 320, paragrafos: '3 a 4' },
+  { nome: 'Contexto', foco: 'o que o portal já publicou sobre o tema e como o assunto chegou até aqui.', min: 280, max: 350, paragrafos: '3 a 4' },
+  { nome: 'O que muda para o FURIA Novorizontino', foco: 'impacto no elenco, no clube, no calendário ou na torcida, sempre a partir do material dado.', min: 300, max: 380, paragrafos: '3 a 5' },
+  { nome: 'Pontos de vista', foco: 'os argumentos a favor e as dúvidas ou riscos, com equilíbrio.', min: 300, max: 380, paragrafos: '3 a 5', intertitulo: 'Pontos de vista' },
+  { nome: 'Análise do portal', foco: 'opinião do portal, deixando claro que é opinião e não fato; o primeiro parágrafo começa com "Na opinião do portal,".', min: 230, max: 300, paragrafos: '3', intertitulo: 'Análise do portal' },
+  { nome: 'O que vem agora', foco: 'próximos passos possíveis, no futuro e sem datas que não estejam no material; termine dizendo que o portal acompanha o assunto.', min: 180, max: 250, paragrafos: '2 a 3', intertitulo: 'O que vem agora' },
+];
 
 const slugify = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
@@ -73,7 +71,7 @@ function horaSP() {
   return Number(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false }));
 }
 
-export type ResultadoPublicacao = { publicado: false; motivo: string } | { publicado: true; slug: string; titulo: string; nota: number };
+export type ResultadoPublicacao = { publicado: false; motivo: string; item?: string } | { publicado: true; slug: string; titulo: string; nota: number };
 
 export type Rascunho = { ok: false; motivo: string; palavras?: number } | {
   ok: true; slug: string; titulo: string; resumo: string; conteudo: string; palavras: string[]; total: number;
@@ -85,10 +83,20 @@ export async function escreverMateria(i: NovoRadar): Promise<Rascunho> {
   const entrada = `Manchete: ${i.titulo}\nFonte: ${i.fonte}${i.oficial ? ' (site oficial do clube)' : ''}\nCategoria: ${i.categoria}\nDescrição: ${i.descricao || '(sem descrição)'}\nResumo: ${i.resumo || '(sem resumo)'}`
     + (fonteTexto ? `\n\nTexto da fonte:\n${fonteTexto}` : '')
     + (contexto ? `\n\nMatérias já publicadas pelo portal sobre o tema (fatos checados, use como contexto):\n${contexto}` : '');
+  // Escrita por seções, em paralelo: o modelo rápido não chega a 1.500 palavras numa resposta só
+  // (no ensaio de 22/12 parou em 700 a 1.050), mas escreve bem 250 a 400 palavras por vez.
   type Secao = { intertitulo?: string; paragrafos?: string[] };
-  const r = await perguntarJson<{ titulo: string; resumo: string; secoes: Secao[]; palavras: string[] }>(SISTEMA, entrada, { maxTokens: 7000, timeoutMs: 40000 });
-  if (!r?.titulo || !Array.isArray(r.secoes) || !r.secoes.length) return { ok: false, motivo: 'a IA não respondeu' };
-
+  type Cabeca = { titulo?: string; resumo?: string; palavras?: string[] };
+  const partes = await Promise.all(SECOES.map((sec, n) => perguntarJson<Secao & Cabeca>(
+    `${SISTEMA_SECAO}\n\nA matéria completa tem estas seções, escritas separadamente:\n${SECOES.map((x, k) => `${k + 1}. ${x.nome}: ${x.foco}`).join('\n')}\n\n`
+    + `Escreva SÓ a seção ${n + 1} (${sec.nome}): ${sec.foco} Entre ${sec.min} e ${sec.max} palavras, em ${sec.paragrafos} parágrafos. Não repita o que é de outra seção.\n`
+    + (n === 0 ? `Responda só JSON: {"titulo":"título próprio, até 95 caracteres","resumo":"uma frase de até 200 caracteres","palavras":["4 a 6 palavras-chave de busca"],"intertitulo":"","paragrafos":["parágrafo"]}`
+      : `Responda só JSON: {"intertitulo":"${sec.intertitulo ?? 'intertítulo próprio, curto'}","paragrafos":["parágrafo"]}`),
+    entrada, { maxTokens: 2200, timeoutMs: 30000 })));
+  if (partes.some((x) => !x || !Array.isArray(x.paragrafos))) return { ok: false, motivo: `a IA não respondeu (${partes.filter((x) => !x).length} de ${SECOES.length} seções vazias)` };
+  const r = { titulo: partes[0]!.titulo ?? '', resumo: partes[0]!.resumo ?? '', palavras: partes[0]!.palavras ?? [],
+    secoes: partes.map((x, n) => ({ intertitulo: n === 0 ? '' : SECOES[n].intertitulo ?? x!.intertitulo ?? '', paragrafos: x!.paragrafos })) as Secao[] };
+  if (!r.titulo) return { ok: false, motivo: 'a IA não deu título' };
   const titulo = String(r.titulo).replace(/\s+/g, ' ').trim().slice(0, 110);
   const secoes = r.secoes.map((x) => ({
     intertitulo: String(x?.intertitulo ?? '').replace(/\s+/g, ' ').trim().slice(0, 120),
@@ -116,9 +124,28 @@ export async function escreverMateria(i: NovoRadar): Promise<Rascunho> {
   return { ok: true, slug, titulo, resumo: String(r.resumo ?? paragrafos[0]).slice(0, 220), conteudo, palavras: (r.palavras ?? []).map(String).slice(0, 6), total };
 }
 
+const MAX_TENTATIVAS = 3;
+/** VERDES das últimas 12 h sem matéria, que ainda não passaram de MAX_TENTATIVAS. */
+async function verdesPendentes(excluir: string[]): Promise<NovoRadar[]> {
+  await garantirSchema();
+  const l = await sql(`SELECT id, titulo, fonte, link, oficial, categoria, prioridade, furo, resumo, descricao, termometro FROM tfc_radar
+    WHERE faixa = 'verde' AND publicado_slug IS NULL AND relevante AND encontrado_em > now() - interval '12 hours' ORDER BY termometro DESC LIMIT 5`);
+  const cand = l.filter((x) => !excluir.includes(x.id!));
+  if (!cand.length) return [];
+  const tent = kvDisponivel ? ((await kvPipeline(cand.map((x) => ['GET', `tfc:pubauto:tent:${x.id}`]))) as (string | null)[]) : cand.map(() => null);
+  const sim = (v: unknown) => v === true || v === 't' || v === 'true';
+  return cand.filter((_, k) => Number(tent[k] ?? 0) < MAX_TENTATIVAS).map((x) => ({
+    id: x.id!, titulo: x.titulo!, fonte: x.fonte!, link: x.link!, categoria: x.categoria as NovoRadar['categoria'], prioridade: Number(x.prioridade ?? 3),
+    furo: sim(x.furo), resumo: x.resumo ?? '', oficial: sim(x.oficial), descricao: x.descricao ?? '', nota: Number(x.termometro ?? 0), faixa: 'verde' as const, travas: [],
+  }));
+}
+
 /** Tenta publicar o item VERDE de maior nota. Uma matéria por chamada. */
 export async function publicarVerdes(itens: NovoRadar[]): Promise<ResultadoPublicacao> {
-  const verdes = itens.filter((i) => i.faixa === 'verde').sort((a, b) => b.nota - a.nota);
+  // Além dos itens novos desta rodada, tenta de novo os VERDES das últimas 12 h que ainda não viraram matéria
+  // (até 3 tentativas por item, contadas no Redis). Antes, um item que falhava uma vez nunca mais era tentado.
+  const pendentes = await verdesPendentes(itens.map((x) => x.id)).catch(() => [] as NovoRadar[]);
+  const verdes = [...itens.filter((i) => i.faixa === 'verde'), ...pendentes].sort((a, b) => b.nota - a.nota);
   if (!verdes.length) return { publicado: false, motivo: 'nenhum item verde' };
   if (!autoPublicacaoLigada()) return { publicado: false, motivo: 'publicação automática desligada' };
   if (!iaDisponivel) return { publicado: false, motivo: 'sem IA para escrever' };
@@ -130,8 +157,9 @@ export async function publicarVerdes(itens: NovoRadar[]): Promise<ResultadoPubli
   if (Number(n) >= LIMITE_DIA) return { publicado: false, motivo: `limite de ${LIMITE_DIA} por dia atingido` };
 
   const i = verdes[0];
+  if (kvDisponivel) await kv(['INCR', `tfc:pubauto:tent:${i.id}`]).then(() => kv(['EXPIRE', `tfc:pubauto:tent:${i.id}`, 86400])).catch(() => null);
   const m = await escreverMateria(i);
-  if (!m.ok) return { publicado: false, motivo: m.motivo };
+  if (!m.ok) return { publicado: false, motivo: m.motivo, item: i.titulo };
   const novo = await salvarMateriaAuto({
     slug: m.slug, titulo: m.titulo, categoria: CATEGORIA_PORTAL[i.categoria] ?? 'Clube',
     resumo: m.resumo, conteudo: m.conteudo,
