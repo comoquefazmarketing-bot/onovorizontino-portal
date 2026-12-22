@@ -823,6 +823,55 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     const anel = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.012, 6, 20), mat(0xa1a1aa, { me: 0.85, ri: 0.22 })); anel.rotation.x = Math.PI / 2; anel.position.y = 0.3; b.add(anel);
   }
   const placaCopa = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.38), new THREE.MeshBasicMaterial({ map: texturaLetreiro('☕ COPA', '#0b0b0c', '#f5c400', 512, 136) })); placaCopa.position.set(3.9, 3.1, Z0 + 0.03); cena.add(placaCopa);
+  // ── Decoração de convivência (referências do Felipe, 22/12) ──
+  {
+    const branco = mat(BRANCO, { ri: 0.4 });
+    const corda = mat(0xf4f1ea, { ri: 0.9 });
+    // 1) gramado com balanços de madeira e pufes cinza, na frente da sala de reunião
+    const gram = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.06, 3.2), new THREE.MeshStandardMaterial({ map: texturaGrama(), roughness: 1 }));
+    gram.position.set(-5.9, 0.03, -6.6); cena.add(gram);
+    for (const [dx, dz] of [[-1.5, -0.5], [0.2, 0.6]]) {
+      const b = new THREE.Group(); b.position.set(-5.9 + dx, 0, -6.6 + dz); cena.add(b);
+      for (const sx of [-0.7, 0.7]) { const poste = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, ALT, 8), branco); poste.position.set(sx, ALT / 2, 0); b.add(poste); }
+      const trave = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.5, 8), branco); trave.rotation.z = Math.PI / 2; trave.position.y = ALT - 0.05; b.add(trave);
+      for (const sx of [-0.42, 0.42]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, ALT - 0.55, 5), corda); c.position.set(sx, (ALT + 0.5) / 2, 0); b.add(c); }
+      const assento = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.06, 0.38), madeira()); assento.position.y = 0.5; b.add(assento);
+    }
+    const pufeGeo = new THREE.SphereGeometry(0.4, 18, 12); pufeGeo.scale(1, 0.8, 1);
+    for (const [x, z] of [[-7.9, -7.6], [-7.6, -5.7], [-4.0, -7.4]]) { const pf = new THREE.Mesh(pufeGeo, mat(0x6b7280, { ri: 0.75 })); pf.position.set(x, 0.32, z); pf.rotation.y = x; cena.add(pf); }
+    // 2) arquibancada de madeira com almofadas, virada para o telão
+    for (let i = 0; i < 3; i++) {
+      const deg = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.42, 0.62), madeira()); deg.position.set(-11.3, 0.21 + i * 0.42, -7.2 + i * 0.62); deg.scale.y = 1 + i; deg.position.y = (0.42 * (i + 1)) / 2; cena.add(deg);
+      for (let k = 0; k < 4; k++) { const alm = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.08, 0.42), mat([AMARELO, 0xf97316, 0x9ca3af, PRETO][(k + i) % 4], { ri: 0.85 })); alm.position.set(-13.2 + k * 1.25, 0.42 * (i + 1) + 0.04, -7.2 + i * 0.62); cena.add(alm); }
+    }
+    // 3) cabine de madeira com banco amarelo (para conversar ou ligar)
+    { const cab = new THREE.Group(); cab.position.set(-16.6, 0, -6.4); cena.add(cab);
+      const mad = madeira();
+      for (const sx of [-0.85, 0.85]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.3, 1.3), mad); p.position.set(sx, 1.15, 0); cab.add(p); }
+      const fundo = new THREE.Mesh(new THREE.BoxGeometry(1.78, 2.3, 0.08), mad); fundo.position.set(0, 1.15, -0.62); cab.add(fundo);
+      const teto = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.08, 1.3), mad); teto.position.set(0, 2.3, 0); cab.add(teto);
+      const banco = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.12, 0.5), mat(AMARELO, { ri: 0.6 })); banco.position.set(0, 0.48, -0.32); cab.add(banco);
+      const enc = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.5, 0.1), mat(AMARELO, { ri: 0.6 })); enc.position.set(0, 0.8, -0.55); cab.add(enc);
+      const lum = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.12, 16), mat(0xfff3d6, { em: 1.4 })); lum.position.set(0, 2.2, 0); cab.add(lum); }
+    // 4) jardim vertical na parede do fundo, entre o telão e a sala de reunião
+    { const jv = new THREE.Group(); jv.position.set(-6.8, 0, Z0 + 0.06); cena.add(jv);
+      const base = new THREE.Mesh(new THREE.PlaneGeometry(2.4, ALT - 0.3), mat(0x1f3d1f, { ri: 1 })); base.position.y = (ALT - 0.3) / 2 + 0.15; jv.add(base);
+      const folhaGeo = new THREE.SphereGeometry(0.16, 8, 6); folhaGeo.scale(1, 0.8, 0.5);
+      const folhas = new THREE.InstancedMesh(folhaGeo, new THREE.MeshStandardMaterial({ roughness: 0.8 }), 130); const m4 = new THREE.Matrix4(); const cor = new THREE.Color();
+      for (let i = 0; i < 130; i++) { m4.makeTranslation(-1.1 + Math.random() * 2.2, 0.3 + Math.random() * (ALT - 0.6), 0.05 + Math.random() * 0.08); folhas.setMatrixAt(i, m4); folhas.setColorAt(i, cor.setHSL(0.25 + Math.random() * 0.1, 0.5, 0.22 + Math.random() * 0.15)); }
+      jv.add(folhas); }
+    // 5) plantas penduradas sobre a ilha da copa
+    for (const x of [3.2, 3.9, 4.6]) {
+      const fio = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 1.1, 4), aco()); fio.position.set(x, ALT - 0.55, -13.5); cena.add(fio);
+      const vaso = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.11, 0.2, 14), mat(x === 3.9 ? AMARELO : BRANCO, { ri: 0.5 })); vaso.position.set(x, ALT - 1.15, -13.5); cena.add(vaso);
+      for (let k = 0; k < 7; k++) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.5, 5), mat(0x3f7d3a, { ri: 0.8 })); f.position.set(x + Math.cos(k) * 0.12, ALT - 1.45, -13.5 + Math.sin(k) * 0.12); f.rotation.x = Math.PI; f.rotation.z = Math.cos(k) * 0.4; cena.add(f); }
+    }
+    // 6) sofás laranja e cinza com pufes coloridos, ao lado do gramado
+    { const sl = sofa(0xf97316); sl.position.set(0.9, 0, -7.6); sl.rotation.y = Math.PI; cena.add(sl);
+      const sc = sofa(0x9ca3af); sc.position.set(1.9, 0, -5.6); sc.rotation.y = -Math.PI / 2; cena.add(sc);
+      const ab = new THREE.SphereGeometry(0.26, 14, 10); ab.scale(1, 0.75, 1);
+      for (const [x, z, c] of [[0.4, -6.1, 0xf97316], [-0.4, -6.6, 0x84cc16], [0.2, -5.2, AMARELO]] as [number, number, number][]) { const pf = new THREE.Mesh(ab, mat(c, { ri: 0.85 })); pf.position.set(x, 0.2, z); cena.add(pf); } }
+  }
   if (logoTfc) { const t = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4 * 262 / 480), new THREE.MeshBasicMaterial({ map: logoTfc, transparent: true })); t.position.set(-LARG / 2 + 0.03, 2.45, -3); t.rotation.y = Math.PI / 2; cena.add(t); }
   [[-21.8, -14.8], [-8, -14.8], [1.2, -14.6]].forEach(([x, z]) => cena.add(planta(x, z, 1.2)));
   [[-21.9, 13.9], [21.9, 13.9], [-11, 13.9], [0, 13.9], [11, 13.9], [-5.5, 14], [5.5, 14]].forEach(([x, z], k) => cena.add(planta(x, z, k < 2 ? 1.3 : 1.15, k % 2 === 0)));
