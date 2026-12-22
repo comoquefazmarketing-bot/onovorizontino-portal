@@ -58,6 +58,13 @@ export function montarEscritorioFoto(el: HTMLDivElement, agentes: AgenteEscritor
   Object.assign(salaChefe.style, { position: 'absolute', left: `${(sc.x / 100) * W0}px`, top: `${(sc.y / 100) * H0}px`, width: `${(sc.w / 100) * W0}px`, height: `${(sc.h / 100) * H0}px`, cursor: 'pointer' });
   salaChefe.addEventListener('click', (e) => { e.stopPropagation(); op.aoTocar('chefe'); });
   mundo.appendChild(salaChefe);
+  // o Felipe na mesa dele, dentro da sala
+  const felipe = document.createElement('div');
+  const pf = px({ x: 48.5, y: 79 });
+  Object.assign(felipe.style, { position: 'absolute', left: `${pf.x - 13}px`, top: `${pf.y - 13}px`, width: '26px', height: '26px', borderRadius: '50%', background: '#f5c400',
+    border: '3px solid #0b0b0c', boxShadow: '0 3px 6px rgba(0,0,0,.45), 0 0 0 2px #fff', display: 'grid', placeItems: 'center', font: '900 12px Arial', color: '#0b0b0c', zIndex: '3', pointerEvents: 'none' });
+  felipe.textContent = '♛';
+  mundo.appendChild(felipe);
 
   // mesas das vagas abertas
   for (const v of FUNDO.vagas) {
@@ -156,6 +163,7 @@ export function montarEscritorioFoto(el: HTMLDivElement, agentes: AgenteEscritor
     for (const f of fichas) if (!f.manual && f.autoVolta && t > f.autoVolta && !f.caminho.length && f.destino !== 'mesa') { f.autoVolta = 0; mover([f.id], 'mesa'); }
     const r = vista.getBoundingClientRect();
     const k = 1.15 / escala; // as fichas ficam sempre do mesmo tamanho na tela, com qualquer zoom
+    felipe.style.transform = `scale(${k})`;
     for (const f of fichas) {
       let pulo = 0;
       const para = f.caminho[0];

@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, VAGAS, type AgenteEscritorio } from '@/data/escritorio';
 import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d';
 import { interpretar, interpretarPedido } from './comandos';
+import { proximaConversa } from './conversas';
 
 type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean };
 type StatusVivo = { status: StatusAgente; texto: string; numero?: string };
@@ -40,6 +41,9 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   const [ouvindo, setOuvindo] = useState(false);
   const [falado, setFalado] = useState('');
   const [entendi, setEntendi] = useState<{ ok: boolean; t: string } | null>(null);
+  const [baloes, setBaloes] = useState<Record<string, string>>({});
+  const [conversas, setConversas] = useState(true);
+  const naSala = useRef<Set<string>>(new Set());
   const [pausados, setPausados] = useState<Set<string>>(new Set());
   const [jogo, setJogo] = useState(false);
   const palco = useRef<HTMLDivElement>(null);
@@ -85,6 +89,25 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   const porAgente = useMemo(() => { const c: Record<string, number> = {}; for (const d of abertas) c[d.agente] = (c[d.agente] ?? 0) + 1; return c; }, [abertas]);
   const trabalhando = AGENTES.filter((a) => status[a.id].status === 'trabalhando').length;
   const tl = leitura?.telao;
+
+  // Conversas: uma troca de falas a cada ~9 s (sem chamar o servidor; usa o que a página já leu)
+  const ctxConversa = useRef({ status, leitura });
+  ctxConversa.current = { status, leitura };
+  useEffect(() => {
+    if (!conversas || acesso !== 'ok') { setBaloes({}); return; }
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const rodar = () => {
+      const { status: st, leitura: le } = ctxConversa.current;
+      const falas = proximaConversa({ status: st, direcoes: le?.direcoes ?? [], telao: le?.telao ?? null, pautas: le?.pautas ?? [], naSala: [...naSala.current] });
+      falas.forEach((f, i) => {
+        timers.push(setTimeout(() => setBaloes((b) => ({ ...b, [f.id]: f.texto })), i * 2600));
+        timers.push(setTimeout(() => setBaloes((b) => { const n = { ...b }; if (n[f.id] === f.texto) delete n[f.id]; return n; }), i * 2600 + 6500));
+      });
+    };
+    rodar();
+    const iv = setInterval(rodar, 9000);
+    return () => { clearInterval(iv); timers.forEach(clearTimeout); };
+  }, [conversas, acesso]);
 
   // Resumo do dia (montado na hora em que a página abre ou em Atualizar)
   const resumo = useMemo(() => {
@@ -163,6 +186,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     if (!c) { pedir(frase); return; }
     const cn = cena.current;
     const tirarPausa = () => setPausados((p) => { const n = new Set(p); c.ids.forEach((i) => n.delete(i)); return n; });
+    c.ids.forEach((i) => (c.acao === 'chefe' ? naSala.current.add(i) : c.acao !== 'pausa' && naSala.current.delete(i)));
     if (c.acao === 'pausa') { setPausados((p) => new Set([...p, ...c.ids])); cn?.pausar(c.ids, true); }
     else if (c.acao === 'retomar') { tirarPausa(); cn?.pausar(c.ids, false); cn?.mover(c.ids, 'mesa'); }
     else { if (c.acao === 'mesa') { tirarPausa(); cn?.pausar(c.ids, false); } cn?.mover(c.ids, c.acao); }
@@ -263,10 +287,11 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
             <span className={`h-2.5 w-2.5 rounded-full ${pausados.has(a.id) ? 'bg-sky-400' : PONTO[status[a.id].status]}`} />
             {a.supervisor && '★ '}{a.nome}
             {porAgente[a.id] ? <span className="rounded bg-yellow-300 px-1 text-[10px] text-black">{porAgente[a.id]}</span> : null}
+            {baloes[a.id] && <Balao texto={baloes[a.id]} />}
           </button>
         ))}
         <button ref={(e) => { etiquetas.current.chefe = e; }} type="button" onClick={() => abrir('chefe')} style={{ opacity: 0 }}
-          className="absolute left-0 top-0 rounded-lg border-2 border-black bg-yellow-400 px-3 py-1 text-[13px] font-black text-black shadow-lg">♛ Sala do Felipe</button>
+          className="absolute left-0 top-0 rounded-lg border-2 border-black bg-yellow-400 px-3 py-1 text-[13px] font-black text-black shadow-lg">♛ Sala do Felipe{baloes.chefe && <Balao texto={baloes.chefe} />}</button>
       </div>
 
       {/* Topo */}
@@ -291,6 +316,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           <Chip onClick={() => abrir('telao')}>Telão</Chip>
           {SETORES.map((s) => <Chip key={s.id} onClick={() => vista(s.id)}><span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: s.cor }} />{s.nome}</Chip>)}
           <Chip onClick={() => vista('lounge')}>🎮 Descompressão</Chip>
+          <Chip forte={conversas} onClick={() => setConversas((v) => !v)}>💬 {conversas ? 'Conversas ligadas' : 'Conversas'}</Chip>
           <Chip forte={jogo} onClick={alternarJogo}>⚽ {jogo ? 'Encerrar jogo' : 'Dia de jogo'}</Chip>
           {jogo && <Chip onClick={() => cena.current?.gol()}>Gol!</Chip>}
         </nav>
@@ -502,6 +528,16 @@ const Bloco = ({ t, children }: { t: string; children: React.ReactNode }) => (
 const Num = ({ n, r, alerta }: { n: string; r: string; alerta?: boolean }) => (
   <div className={`rounded-2xl border-2 p-2 ${alerta && n !== '0' ? 'border-red-400 bg-red-50' : 'border-black bg-white'}`}><p className="text-2xl font-black">{n}</p><p className="text-[10px] font-black uppercase text-zinc-500">{r}</p></div>
 );
+/** Balão de fala sobre a cabeça. Vem do status real, do quadro, da meta e do Radar; ideia é sempre dita como ideia. */
+function Balao({ texto }: { texto: string }) {
+  return (
+    <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 block w-52 -translate-x-1/2 whitespace-normal rounded-xl border-2 border-black bg-white px-2.5 py-1.5 text-left text-[11px] font-semibold leading-snug text-black shadow-lg sm:w-60 sm:text-[12px]">
+      {texto}
+      <span className="absolute left-1/2 top-full -mt-px block h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border-b-2 border-r-2 border-black bg-white" />
+    </span>
+  );
+}
+
 function Tela({ children }: { children: React.ReactNode }) {
   return <main className="grid min-h-[100dvh] place-items-center bg-[#f2f4f6] p-6 text-center text-zinc-900"><div><div className="mx-auto mb-6 inline-block rounded-xl bg-black p-3"><img src="/img/logo-o-novorizontino-transparente.png" alt="" className="h-14 w-auto" /></div>{children}</div></main>;
 }

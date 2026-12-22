@@ -900,6 +900,12 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   salaChefe.add(planta(3.8, -3, 1.1));
   // camisa emoldurada (número 1, preta e amarela)
   const quadro = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.4), new THREE.MeshBasicMaterial({ map: texturaCamisa('#0b0b0c', 1) })); quadro.position.set(4.46, 1.9, 0.5); quadro.rotation.y = -Math.PI / 2; salaChefe.add(quadro);
+  // Felipe sentado no trono, atrás da mesa (só a pessoa: a mesa dele já é a da presidência)
+  const felipe = montarPosto({ id: 'felipe', nome: 'Felipe', cargo: 'Chefe da redação', cor: '#0b0b0c', numero: 1, acessorio: 'coroa', status: 'trabalhando' } as AgenteEscritorio, 5);
+  felipe.grupo.children.forEach((c) => { if (c !== felipe.corpo) c.visible = false; });
+  felipe.halo.visible = false;
+  felipe.grupo.position.set(17.8, 0, -12.2 + 0.67); cena.add(felipe.grupo);
+  felipe.corpo.position.y = 1.0;
   const alvoChefe = new THREE.Mesh(new THREE.BoxGeometry(9, 3.2, 7.4), new THREE.MeshBasicMaterial({ visible: false })); alvoChefe.position.set(17.8, 1.6, -12.2); alvoChefe.userData.id = 'chefe'; cena.add(alvoChefe); salasAlvo.push(alvoChefe);
   const ancoraChefe = new THREE.Object3D(); ancoraChefe.position.set(17.8, 3.7, -8.6); cena.add(ancoraChefe);
 
@@ -927,7 +933,13 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   vagas.reuniao.push({ p: new THREE.Vector3(REU.x - 2.8, 0, REU.z), rot: Math.PI / 2 }, { p: new THREE.Vector3(REU.x + 2.8, 0, REU.z), rot: -Math.PI / 2 });
   for (const v of vagas.reuniao.slice(0, 10)) { const c = cadeira(); c.position.set(v.p.x, 0, v.p.z - Math.cos(v.rot) * 0.03); c.rotation.y = v.rot; cena.add(c); }
   for (let i = 0; i < 9; i++) vagas.reuniao.push({ p: new THREE.Vector3(REU.x - 3 + i * 0.75, 0, REU.z + 4.2), rot: Math.PI });
-  for (let i = 0; i < 21; i++) { const f = Math.floor(i / 7), c = i % 7; vagas.chefe.push({ p: new THREE.Vector3(14.4 + c * 1.1 + (f % 2) * 0.5, 0, -7 + f * 1.15), rot: Math.PI }); }
+  // Sala do Felipe: quem você chama entra pela porta e senta nas cadeiras de frente para a sua mesa
+  for (const x of [-1.35, -0.45, 0.45, 1.35]) vagas.chefe.push({ p: new THREE.Vector3(17.8 + x, 0, -12.2 + 2.05), rot: Math.PI, senta: true });
+  for (const v of vagas.chefe.slice(0, 4)) { const c = cadeira(); c.position.set(v.p.x, 0, v.p.z + 0.03); c.rotation.y = v.rot; cena.add(c); }
+  for (const [x, z] of [[-3.4, 1.4], [-3.4, 2.4], [3.4, 1.4], [3.4, 2.4], [-2.4, 3.0], [2.4, 3.0], [-3.6, -0.4], [3.6, -0.4]]) {
+    vagas.chefe.push({ p: new THREE.Vector3(17.8 + x, 0, -12.2 + z), rot: Math.atan2(-x, -(z - 0.4)) });
+  }
+  for (let i = 0; i < 12; i++) { const f = Math.floor(i / 6), c = i % 6; vagas.chefe.push({ p: new THREE.Vector3(14.8 + c * 1.1 + (f % 2) * 0.5, 0, -7 + f * 1.15), rot: Math.PI }); }
   for (const [x, z] of [[-20.8, -13.4], [-19.6, -13.1], [-18.4, -13.4], [-21.4, -12.2], [-17.8, -12.2]]) vagas.lounge.push({ p: new THREE.Vector3(x, 0, z), rot: Math.PI, senta: true });
   for (const x of [-16, -15.4, -14.8]) vagas.lounge.push({ p: new THREE.Vector3(x, 0, -12.2), rot: 0, senta: true });
   for (let i = 0; i < 13; i++) { const a = (i / 13) * Math.PI * 2; vagas.lounge.push({ p: new THREE.Vector3(-17.5 + Math.cos(a) * 2.3, 0, -9.2 + Math.sin(a) * 1.7), rot: Math.atan2(-Math.cos(a), -Math.sin(a)) }); }
@@ -971,6 +983,9 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   const ateCorredor = (de: THREE.Vector3) => (de.z > -2 ? [V(vao(de.x), de.z), V(vao(de.x), CORR)] : [V(de.x, CORR)]);
   const doCorredor = (para: THREE.Vector3) => (para.z > -2 ? [V(vao(para.x), CORR), V(vao(para.x), para.z)] : [V(para.x, CORR)]);
   const ondeEsta = (p: Posto) => V(p.grupo.position.x + p.corpo.position.x, p.grupo.position.z + p.corpo.position.z);
+  const dentroDaSala = (v: THREE.Vector3) => v.x > 13.3 && v.x < 22.3 && v.z > -15.9 && v.z < -8.5;
+  const PORTA_ENTRA = [V(17.8, CORR), V(17.8, -8.0), V(17.8, -9.2)];
+  const PORTA_SAI = [V(17.8, -9.2), V(17.8, -8.0), V(17.8, CORR)];
   const ocupadas = new Set<THREE.Vector3>();
   const sentaEm = new Map<string, boolean>();
   function mover(ids: string[], destino: Destino) {
@@ -980,6 +995,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       if (p.vaga) { ocupadas.delete(p.vaga); p.vaga = null; }
       const de = ondeEsta(p);
       const rota: THREE.Vector3[] = p.modo === 'mesa' ? saidaDe(p) : [];
+      if (p.modo !== 'mesa' && dentroDaSala(de)) rota.push(...PORTA_SAI);
       const inicio = rota.length ? rota[rota.length - 1] : de;
       if (destino === 'mesa') {
         if (p.modo === 'mesa') continue;
@@ -989,7 +1005,8 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       } else {
         const livre = vagas[destino].find((v) => !ocupadas.has(v.p)) ?? vagas[destino][0];
         ocupadas.add(livre.p); p.vaga = livre.p; sentaEm.set(p.id, !!livre.senta);
-        rota.push(...ateCorredor(inicio), ...doCorredor(livre.p), livre.p.clone());
+        if (dentroDaSala(livre.p)) rota.push(...ateCorredor(inicio), ...PORTA_ENTRA, livre.p.clone());
+        else rota.push(...ateCorredor(inicio), ...doCorredor(livre.p), livre.p.clone());
         p.rotAlvo = livre.rot;
       }
       p.caminho = rota; p.destino = destino; p.modo = 'andando';
@@ -1067,6 +1084,13 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       if (voo.t >= 1) voo = null;
     }
     controles.update();
+    {
+      const visitas = postos.filter((p) => p.destino === 'chefe' && p.modo === 'fora').length;
+      felipe.cabeca.rotation.y = visitas ? Math.sin(t * 0.9) * 0.45 : Math.sin(t * 0.4) * 0.15;
+      felipe.cabeca.rotation.x = visitas ? 0 : 0.12;
+      felipe.bracoE.rotation.x = visitas ? -0.9 + Math.sin(t * 2.2) * 0.35 : -1.2 + Math.sin(t * 13) * 0.1;
+      felipe.bracoD.rotation.x = visitas ? -1.0 + Math.cos(t * 1.7) * 0.3 : -1.2 + Math.cos(t * 12) * 0.1;
+    }
     if (quadroN % 6 === 0) desenharTelao(t);
     if (quadroN % 4 === 0) desenharJogo(t);
     // vida própria: de vez em quando alguém levanta para um café ou uma pausa na descompressão (seus comandos mandam mais)
