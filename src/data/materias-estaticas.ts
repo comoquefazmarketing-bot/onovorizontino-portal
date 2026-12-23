@@ -5062,7 +5062,257 @@ const NETO_MOURA_OFICIAL = `
 <p class="m-credito">Fontes: FURIA Novorizontino (Instagram oficial, card de anúncio e vídeo de boas-vindas, 21/12, e site oficial, 18/12), ge (18/12, Arcílio Neto e Gabriel Castro; 21/12, sobre Matheus Bianqui; setembro de 2026, sobre a suspensão contra o Flamengo), Lucas Rossafa (18/12), Transfermarkt (números da carreira, posições e altura) e tabela da CBF. Foto do jogador e card: FURIA Novorizontino/Divulgação. Artes: Portal O Novorizontino.</p>
 `;
 
+const PATRICK_NAO_TEM_MAIS_VOLTA = `
+<p class="m-credito">Mercado · informações da rádio Energia 97 FM (via Avante Meu Tricolor), Arquibancada Tricolor, TMC, ge, ESPN e Lance! · Foto do jogador: Divulgação/FURIA Novorizontino</p>
+
+<p>O presidente do FURIA Novorizontino, <strong>Genilson Rocha Santos</strong>, confirmou nesta terça-feira (22), em entrevista à rádio <strong>Energia 97 FM</strong>, que a venda do zagueiro <strong>Patrick</strong> ao São Paulo <strong>"não tem mais volta"</strong>. Segundo ele, o acerto com o clube da capital e com a Portuguesa, que tem parte dos direitos do jogador, está fechado, e falta só a troca de papéis. A fala foi reproduzida pelo site Avante Meu Tricolor, parceiro do OneFootball.</p>
+
+<p>É a primeira vez que um dirigente do Tigre confirma em público que o negócio está definido. Até agora, o caso vinha sendo contado só pela imprensa: proposta, negociação, reunião decisiva. <strong>Até o início da tarde desta quarta-feira (23), nem o FURIA Novorizontino nem o São Paulo tinham publicado o anúncio oficial</strong>, e o site do clube não trazia nenhuma nota sobre o zagueiro.</p>
+
+<div class="m-stats">
+  <div><b>27</b><span>anos</span></div>
+  <div><b>46</b><span>jogos em 2026</span></div>
+  <div><b>116</b><span>jogos pelo Tigre</span></div>
+  <div><b>3</b><span>temporadas de contrato no São Paulo</span></div>
+</div>
+<p class="m-credito">Jogos em 2026: Avante Meu Tricolor. Jogos pelo Tigre: Lance!. Contrato: Avante Meu Tricolor e ESPN.</p>
+
+<div class="m-painel">
+  <h3>Situação em 23/12</h3>
+  <p><b>Confirmado pela diretoria.</b> O presidente do FURIA Novorizontino diz que a venda está "acertada e definida" e que só falta trocar documentos. <b>Sem anúncio oficial</b> de nenhum dos dois clubes até a publicação desta matéria. Vira oficial quando o Tigre ou o São Paulo anunciar.</p>
+</div>
+
+<h2>O que disse o presidente</h2>
+<p>Genilson contou que o acordo com o São Paulo já estava bem encaminhado havia alguns dias. A pendência era a <strong>Portuguesa</strong>, clube que revelou Patrick e que tem participação econômica no atleta.</p>
+<p>Segundo o presidente, ele mesmo conversou com o presidente da Portuguesa no fim da tarde de segunda-feira (21). Ali ficou definido o formato do acordo e como ele seria feito. Na manhã de terça, quando deu a entrevista, os advogados dos clubes ajustavam as últimas minutas do contrato.</p>
+<blockquote class="m-citacao">"Ontem ao final da tarde, eu acabei conversando com o presidente da Portuguesa, onde ficou definido a forma que estava acordado e de que maneira ia ser feito. E nós acabamos, sim, fazendo esse fechamento. Acho que agora pela manhã, os advogados estavam ajustando ali as últimas minutas, questões contratuais. Mas é algo que, assim, já está encaminhado, vamos dizer, não tem mais volta, a situação está acertada e definida, apenas dependendo ali de trocar papéis." Genilson Rocha Santos, presidente do FURIA Novorizontino, à Energia 97 FM</blockquote>
+<p>O presidente não falou de valores nem da forma de pagamento. Esses números, até aqui, vêm só da imprensa.</p>
+
+<h2>Os números do negócio, segundo cada veículo</h2>
+<p>Os clubes não divulgaram valores. Os veículos publicaram números próximos, mas não iguais, e há uma divergência importante sobre a parte da Portuguesa. O portal mostra todas as versões:</p>
+<table class="m-tabela">
+  <thead><tr><th>Veículo</th><th>Valor</th><th>Pagamento</th><th>Portuguesa</th></tr></thead>
+  <tbody>
+    <tr><td>Avante Meu Tricolor (22/12)</td><td>Pouco mais de €1 milhão, cerca de R$ 6,6 milhões</td><td>Cronograma ainda em ajuste com a Portuguesa</td><td><b>15%</b> dos direitos</td></tr>
+    <tr><td>Gabriel Sá, Arquibancada Tricolor (22/12)</td><td>Pouco mais de €1 milhão</td><td>Parcelado em 2027</td><td>Não informou</td></tr>
+    <tr><td>TMC (22/12)</td><td>€1 milhão, cerca de R$ 6 milhões</td><td>Duas parcelas</td><td><b>15%</b>, segundo apuração da TMC</td></tr>
+    <tr><td>ge (21/12)</td><td>Não informou</td><td>Tigre queria à vista; São Paulo propunha março e junho</td><td><b>30%</b> dos direitos</td></tr>
+    <tr><td>ESPN (20/12)</td><td>Cerca de R$ 7,27 milhões</td><td>Duas parcelas</td><td>Não informou</td></tr>
+  </tbody>
+</table>
+<p>Na forma de pagamento, o ponto que travava a negociação, as versões mais recentes apontam para o mesmo lado. O ge informou na segunda-feira (21) que o Tigre preferia receber à vista e que o São Paulo propunha pagar em março e junho de 2027. Na terça (22), o jornalista Gabriel Sá, do Arquibancada Tricolor, publicou que o pagamento vai ser parcelado no próximo ano, e a TMC falou em duas parcelas. O presidente do Tigre não disse como ficou.</p>
+
+<h3>15% ou 30%: quanto fica com o Tigre</h3>
+<p>Aqui está a divergência que mexe no bolso do clube. O Avante Meu Tricolor e a TMC falam em <strong>15%</strong> dos direitos econômicos com a Portuguesa. O ge tinha publicado <strong>30%</strong>. Nenhum dos três clubes esclareceu o percentual, e o formato do acordo com a Portuguesa não foi divulgado.</p>
+<p>A tabela abaixo é uma <strong>simulação do portal</strong>, sobre o valor publicado pelo Avante (R$ 6,6 milhões), só para o torcedor entender o tamanho da diferença:</p>
+<table class="m-tabela">
+  <thead><tr><th>Se a Portuguesa tiver</th><th>Portuguesa recebe</th><th>Tigre fica com</th></tr></thead>
+  <tbody>
+    <tr><td>15% (Avante e TMC)</td><td>cerca de R$ 1 milhão</td><td><b>cerca de R$ 5,6 milhões</b></td></tr>
+    <tr><td>30% (ge)</td><td>cerca de R$ 2 milhões</td><td><b>cerca de R$ 4,6 milhões</b></td></tr>
+  </tbody>
+</table>
+<p>A diferença entre as duas versões passa de R$ 1 milhão. É quase o que o Tigre oferece ao Corinthians por um ano de empréstimo do atacante Gui Negão, segundo o ge.</p>
+
+<h2>Como a negociação chegou até aqui</h2>
+<ol class="m-linha">
+  <li><time>18.12</time><div><b>A proposta</b>O São Paulo faz proposta formal por Patrick, segundo o Lance!, que credita a primeira informação à ESPN.</div></li>
+  <li><time>20.12</time><div><b>Encaminhado</b>A ESPN informa que a venda está encaminhada, em duas parcelas, e que falta a assinatura.</div></li>
+  <li><time>21.12</time><div><b>A reunião</b>Estafe e diretoria se reúnem. Segundo o ge, o impasse é o pagamento: à vista ou em parcelas. No fim da tarde, Genilson conversa com o presidente da Portuguesa.</div></li>
+  <li><time>22.12</time><div><b>"Não tem mais volta"</b>De manhã, os advogados ajustam as minutas. Na Energia 97 FM, o presidente do Tigre confirma o negócio.</div></li>
+  <li><time>02.01</time><div><b>Reapresentação</b>Segundo Gabriel Sá, Patrick já vai estar na reapresentação do elenco do São Paulo.</div></li>
+</ol>
+<p>O portal acompanhou cada passo: <a href="/noticias/patrick-sao-paulo-proposta-zagueiro-furia-novorizontino">a proposta</a>, <a href="/noticias/patrick-sao-paulo-encaminhado-valores-furia-novorizontino">o negócio encaminhado</a> e <a href="/noticias/patrick-reuniao-decisiva-sao-paulo-a-vista-ou-parcelado-furia-novorizontino">a reunião decisiva</a>.</p>
+
+<h2>Quem é Patrick</h2>
+<p>Segundo o Avante Meu Tricolor, Patrick é natural de Ferraz de Vasconcelos, na Grande São Paulo. Começou na base do EC São Bernardo, em 2014, passou pelo Flamengo-SP e chegou à Portuguesa em 2018, onde subiu ao profissional. Em 2022 foi emprestado ao ABC, voltou ao Canindé em 2023 e, em 2024, chegou a Novo Horizonte, também por empréstimo.</p>
+<p>No Tigre, precisou de um período de adaptação. Virou titular em 2025, com 44 jogos em 55 partidas do time, e em 2026 foi peça fixa da campanha do título da Série B e do acesso à Série A. Canhoto, atuava pelo lado esquerdo da zaga.</p>
+<p>Os números de 2026, segundo o Avante Meu Tricolor, com dados do Sofascore:</p>
+<ul>
+  <li><strong>Jogos:</strong> 46 das 61 partidas do Tigre, 42 como titular.</li>
+  <li><strong>Minutos:</strong> 3.657, o quarto jogador de linha mais usado do elenco, atrás de Robson, Rômulo e Luís Oyama.</li>
+  <li><strong>Gols e assistências:</strong> um gol e duas assistências.</li>
+  <li><strong>Defesa:</strong> 211 duelos vencidos, 66% de acerto nos duelos aéreos e 339 ações defensivas.</li>
+  <li><strong>Segurança:</strong> só quatro dribles sofridos na temporada e nenhum erro que tenha virado gol do adversário.</li>
+  <li><strong>Saída de bola:</strong> 81% de acerto nos passes.</li>
+</ul>
+
+<h2>Por que o São Paulo quer o zagueiro</h2>
+<p>Segundo o Avante Meu Tricolor, Patrick vai ser o primeiro reforço da gestão do presidente eleito Marcelo Portugal Gouvêa, que assume em janeiro. A negociação foi conduzida pelo diretor de futebol Cícero Souza, com aval do técnico Rafael Guanaes.</p>
+<p>A zaga é o setor mais carente do Tricolor, segundo o site: Rafael Tolói não vai ter o contrato renovado, a saída de Arboleda está encaminhada, e Sabino e Domingos Duarte se recuperam de lesões no joelho, com volta prevista só depois do Paulistão. Ou seja, Patrick chega para jogar desde o começo da temporada.</p>
+
+<h2>Como fica a zaga do Tigre</h2>
+<p>Com a saída, o FURIA Novorizontino vai ter para 2027 estes zagueiros, pelos anúncios do clube:</p>
+<ul>
+  <li><strong>Eduardo Brock:</strong> remanescente do elenco do título.</li>
+  <li><strong>Jefferson Maciel:</strong> ex-Avaí, 23 anos, com contrato até 2028. Foi o primeiro reforço anunciado para 2027.</li>
+  <li><strong>Lucas Ribeiro:</strong> ex-Goiás, reforço anunciado para 2027.</li>
+  <li><strong>Kauan Alemão:</strong> de volta depois do empréstimo ao Athletico-PR.</li>
+</ul>
+<p>No site oficial do clube, em 18 de dezembro, o executivo Edgard Montemor projetou de 11 a 12 reforços para a temporada. A venda de Patrick abre mais uma vaga na zaga, que deve entrar nessa conta. Todas as chegadas e saídas estão no <a href="/mercado">Placar do Mercado</a>, e o grupo atualizado está em <a href="/elenco">Elenco 2027</a>.</p>
+
+<h2>Por que a venda faz sentido</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>Patrick tinha contrato até o fim de 2027. Vender agora, valorizado pelo título e com a Série A pela frente, rende mais do que daqui a um ano, a meses do fim do vínculo. E é dinheiro em caixa para um clube que sobe de patamar e precisa montar um elenco de primeira divisão.</p>
+<p>A diretoria já mostrou que sabe usar esse dinheiro. Para o meio-campo, buscou jogadores com rodagem de Série A, como Eduardo e Neto Moura, ambos anunciados nesta semana. A expectativa natural é que a reposição na zaga siga o mesmo caminho.</p>
+
+<h2>O que pesa contra</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>Perder o zagueiro titular do acesso a menos de três semanas da estreia no Paulistão pesa. Patrick conhecia o sistema do técnico Enderson Moreira e, canhoto, ocupava o lado esquerdo da zaga. Os reforços chegam com currículo, mas ainda vão precisar de entrosamento.</p>
+<p>O ponto de atenção é o tempo. A reposição precisa chegar antes de 10 de janeiro, contra o Corinthians, em Itaquera, para o time não estrear com uma dupla de zaga montada às pressas. E, se o pagamento for mesmo parcelado ao longo de 2027, o dinheiro da venda não entra todo de uma vez no caixa.</p>
+<blockquote class="m-citacao">Confirmado não é oficial. Até o anúncio, Patrick ainda é jogador do FURIA Novorizontino.</blockquote>
+
+<h2>O que vem agora</h2>
+<p>O próximo passo é a assinatura dos contratos e o anúncio oficial, que pode partir do Tigre, do São Paulo ou dos dois. Quando sair, o portal publica uma nova matéria. Enquanto isso, o FURIA Novorizontino segue a pré-temporada em Novo Horizonte. A estreia é em 10 de janeiro, contra o Corinthians, pela primeira rodada do Paulistão, e o primeiro jogo no Jorjão é no dia 13, contra o Capivariano.</p>
+
+<p class="m-credito">Fontes: rádio Energia 97 FM, entrevista de Genilson Rocha Santos reproduzida pelo Avante Meu Tricolor/OneFootball (22/12, Rafael Emiliano); Arquibancada Tricolor (22/12, Gabriel Sá); TMC (22/12); ge (21/12); ESPN (20/12); Lance! (18/12); site oficial do FURIA Novorizontino (elenco e entrevista de Edgard Montemor, 18/12). Foto do jogador e fundo da capa: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
+`;
+
+const GUI_NEGAO_ERZURUMSPOR = `
+<p class="m-credito">Mercado · informações do ge, da Identidade Corinthiana, da Placar, da Band, da ESPN, do UOL e da CNN Brasil · Arte: Portal O Novorizontino</p>
+
+<p>O <strong>Erzurumspor</strong>, da Turquia, vai apresentar ao Corinthians uma proposta pelo atacante <strong>Gui Negão</strong>, de 19 anos, segundo o <strong>ge</strong> nesta quarta-feira (23). A oferta já está com os empresários do jogador e deve chegar ao clube paulista nos próximos dias. O FURIA Novorizontino, que já tinha alinhado os termos de um empréstimo de um ano, ganha concorrência de última hora.</p>
+
+<p>A informação foi dada primeiro pelo perfil Identidade Corinthiana e confirmada pelo ge. <strong>Até a publicação desta matéria, nem o Corinthians nem o FURIA Novorizontino tinham anunciado acordo</strong>, e o Erzurumspor não tinha se manifestado.</p>
+
+<div class="m-stats">
+  <div><b>19</b><span>anos</span></div>
+  <div><b>R$ 1 mi</b><span>oferta do Tigre</span></div>
+  <div><b>€3,5 mi</b><span>opção de compra turca</span></div>
+  <div><b>6 meses</b><span>de empréstimo na Turquia</span></div>
+</div>
+<p class="m-credito">Valores publicados pelo ge (21/12 e 23/12). Nenhum dos clubes confirmou os números.</p>
+
+<div class="m-painel">
+  <h3>Situação em 23/12</h3>
+  <p><b>Em negociação.</b> Os termos com o FURIA Novorizontino estão alinhados, segundo o ge, mas não há assinatura. O estafe do jogador espera a proposta oficial do Erzurumspor para decidir com o Corinthians. <b>Sem anúncio oficial</b> de nenhum clube. Enquanto não houver assinatura, Gui Negão não é reforço do Tigre.</p>
+</div>
+
+<h2>O que o clube turco vai oferecer</h2>
+<p>Segundo o ge, a proposta do Erzurumspor vai ter estes termos:</p>
+<table class="m-tabela">
+  <thead><tr><th>Item</th><th>O que o ge publicou</th></tr></thead>
+  <tbody>
+    <tr><td>Formato</td><td>Empréstimo de seis meses</td></tr>
+    <tr><td>Pagamento ao Corinthians</td><td>Cerca de US$ 100 mil, perto de R$ 567 mil</td></tr>
+    <tr><td>Salário</td><td>Pago integralmente pelo clube turco</td></tr>
+    <tr class="m-destaque"><td>Opção de compra</td><td><b>3,5 milhões de euros</b>, pouco mais de R$ 21 milhões</td></tr>
+  </tbody>
+</table>
+<p>Há pequenas diferenças entre os relatos. A revista <strong>Placar</strong>, citando o ge, fala em cerca de 100 mil euros, e não dólares, e acrescenta bônus ligados a metas esportivas, que o texto do ge não menciona. Já a Identidade Corinthiana, segundo o site Brasileirão, diz que a proposta já foi apresentada e que as conversas estão em fase inicial, com a opção de compra e as metas ainda em discussão. O portal registra todas as versões e usa a do ge como referência.</p>
+
+<h2>O que o FURIA Novorizontino oferece</h2>
+<p>A proposta do Tigre segue na mesa. Segundo o ge, os termos com o Corinthians estão alinhados desde segunda-feira (21):</p>
+<ul>
+  <li><strong>Empréstimo:</strong> um ano.</li>
+  <li><strong>Pagamento ao Corinthians:</strong> R$ 1 milhão.</li>
+  <li><strong>Salário:</strong> pago integralmente pelo Tigre.</li>
+  <li><strong>Taxa de vitrine:</strong> 15% para o Tigre se o jogador for vendido durante o empréstimo.</li>
+  <li><strong>Opção de compra:</strong> não tem.</li>
+</ul>
+
+<h2>As duas propostas lado a lado</h2>
+<table class="m-tabela">
+  <thead><tr><th>Item</th><th>FURIA Novorizontino</th><th>Erzurumspor</th></tr></thead>
+  <tbody>
+    <tr><td>Duração</td><td>Um ano</td><td>Seis meses</td></tr>
+    <tr><td>Pagamento agora</td><td><b>R$ 1 milhão</b></td><td>Cerca de R$ 567 mil</td></tr>
+    <tr><td>Salário</td><td>100% com o Tigre</td><td>100% com o clube turco</td></tr>
+    <tr class="m-destaque"><td>Opção de compra</td><td>Não tem</td><td><b>€3,5 milhões</b></td></tr>
+    <tr><td>Taxa de vitrine</td><td>15%</td><td>Não informada</td></tr>
+  </tbody>
+</table>
+<p class="m-credito">Termos segundo o ge (21/12 e 23/12). Conversão para reais feita pelo ge, na cotação do dia.</p>
+<p>A comparação mostra uma coisa que muda a leitura do caso: <strong>o Tigre paga mais agora</strong>, quase o dobro, e por um prazo maior. O trunfo dos turcos não é o dinheiro imediato, e sim a opção de compra já fixada em 3,5 milhões de euros, que abre a porta para uma venda grande ao Corinthians.</p>
+
+<h2>A Turquia, de novo, com outro nome</h2>
+<p>Não é a primeira vez que um clube turco aparece no caso. Em uma semana, a imprensa citou três clubes diferentes:</p>
+<ol class="m-linha">
+  <li><time>19.12</time><div><b>Göztepe</b>A ESPN informa que o Göztepe estuda um pedido de empréstimo, ainda sem oferta oficial.</div></li>
+  <li><time>21.12</time><div><b>Konyaspor</b>Segundo o ge, o estafe espera uma oferta do Konyaspor, que acenava com compra de 4 milhões de euros.</div></li>
+  <li><time>21.12</time><div><b>O prazo</b>Na Band, Magrão diz que o empréstimo ao Tigre só sai se não chegar proposta do exterior até 4 de janeiro.</div></li>
+  <li><time>23.12</time><div><b>Erzurumspor</b>O ge confirma a proposta de seis meses com opção de compra de 3,5 milhões de euros.</div></li>
+</ol>
+<p>O ge não explica se o Erzurumspor substitui o Konyaspor na disputa ou se os dois seguem interessados. O que a sequência mostra é que o mercado turco está atento ao jogador e que o estafe tem motivo para esperar.</p>
+
+<h2>O que pode decidir</h2>
+<p>Segundo o ge, mesmo com os termos alinhados com o FURIA Novorizontino, o estafe de Gui Negão vai esperar a apresentação oficial da proposta turca antes de definir o futuro do jogador com o Corinthians. Diferentes cenários ainda são discutidos, e <strong>os representantes do atacante preferem uma transferência para o exterior</strong>.</p>
+<p>O Internacional, outro clube que entrou na disputa, saiu de cena. Segundo o ge, o Inter procurou o estafe na semana passada e ofereceu o meia Alan Patrick ou o atacante Vitinho em troca, num empréstimo até o fim de 2027. Depois, encaminhou o empréstimo de Pedro Raul.</p>
+<p>Há ainda o prazo citado na Band: segundo Magrão, no programa Os Donos da Bola, o Corinthians só vai emprestar o jogador ao Tigre se não chegar uma proposta do exterior até 4 de janeiro. Com a oferta do Erzurumspor a caminho, essa condição pode ser testada antes da data.</p>
+
+<h2>Quem é Gui Negão</h2>
+<p>Centroavante formado no Corinthians, Gui Negão tem 19 anos e, segundo a CNN Brasil, fez 48 jogos e 7 gols pelo time profissional. Participou da campanha do título da Copa do Brasil de 2025. Tem contrato com o clube paulista até agosto de 2030, segundo o Meu Timão.</p>
+
+<h2>Por que o Tigre quer Gui Negão</h2>
+<p>Em entrevista exclusiva ao portal, o executivo Edgard Montemor avisou: <strong>"A gente deve trazer dois centroavantes pra suprir a saída do Robson"</strong>. O primeiro já chegou: Pedro Perotti, ex-Sport, com pré-contrato para 2027 e 2028.</p>
+<p>Gui Negão seria a segunda peça, com um perfil diferente: jovem, de clube grande e com margem para crescer. A taxa de vitrine de 15% no acordo mostra que o Tigre também enxerga potencial de venda. Leia a <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">entrevista completa de Montemor</a>.</p>
+
+<h2>Quem leva vantagem</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>Para o Corinthians, a proposta turca tem um atrativo claro: deixa fixado um preço alto de venda. Em 19 de dezembro, a ESPN informou que o clube priorizava uma venda, e não um empréstimo. A do Tigre põe mais dinheiro na mesa agora e dá ao jogador um ano inteiro de Paulistão e Série A, com minutos e vitrine no Brasil.</p>
+<p>Para um atacante de 19 anos, jogar a elite brasileira como titular pode valer mais do que seis meses numa liga que ele não conhece. Mas, se o estafe prefere mesmo o exterior, como diz o ge, o FURIA Novorizontino corre risco real de perder o negócio.</p>
+
+<h2>O que pesa contra o Tigre</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>O tempo joga contra. A estreia no Paulistão é em 10 de janeiro, contra o Corinthians, e o estafe não tem pressa: segundo o UOL, em 20 de dezembro, trabalhava com a possibilidade de resolver o futuro do jogador na virada do ano. Uma decisão nessa data encurta a preparação de quem chegar. O recado para o torcedor é paciência: enquanto não houver assinatura, Gui Negão não é reforço. E o Tigre precisa ter um plano B para a segunda vaga de centroavante.</p>
+<blockquote class="m-citacao">Termos alinhados não são contrato assinado. A palavra final, por enquanto, está com o estafe e com o Corinthians.</blockquote>
+
+<h2>O que vem agora</h2>
+<p>A proposta do Erzurumspor deve chegar ao Corinthians nos próximos dias, segundo o ge. Quando houver decisão, o portal publica uma nova matéria. Acompanhe o caso no <a href="/mercado">Placar do Mercado</a> e relembre as etapas da disputa: <a href="/noticias/gui-negao-corinthians-furia-novorizontino-internacional-disputa-proposta">a queda de braço com o Inter</a>, <a href="/noticias/gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe">a prioridade do Tigre</a> e <a href="/noticias/gui-negao-corinthians-ok-emprestimo-furia-novorizontino-sem-opcao-compra">os termos alinhados</a>.</p>
+
+<p class="m-credito">Fontes: ge (23/12, Yago Rudá; e 21/12), Identidade Corinthiana (via ge e site Brasileirão), revista Placar (23/12), Band, programa Os Donos da Bola (21/12, Magrão), ESPN (19/12), UOL (20/12), CNN Brasil, Meu Timão e entrevista exclusiva de Edgard Montemor ao Portal O Novorizontino. Fundo da capa: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-gui-negao-erzurumspor',
+    titulo: 'Gui Negão: time turco entra na briga com o FURIA Novorizontino, diz o ge',
+    slug: 'gui-negao-erzurumspor-turquia-disputa-furia-novorizontino',
+    categoria: 'Mercado',
+    resumo_ia: 'Segundo o ge, o Erzurumspor, da Turquia, vai propor ao Corinthians empréstimo de seis meses e opção de compra de 3,5 milhões de euros pelo atacante de 19 anos. O Tigre oferece R$ 1 milhão por um ano, sem opção de compra. Compare as propostas, veja os cenários e a análise do portal.',
+    titulo_seo: 'Gui Negão: clube turco disputa com o Novorizontino',
+    descricao_seo: 'Segundo o ge, o Erzurumspor vai propor seis meses de empréstimo e compra de €3,5 mi por Gui Negão. O Tigre oferece R$ 1 mi por um ano. Compare.',
+    palavras_chave: ['Gui Negão', 'Gui Negão Novorizontino', 'Gui Negão Erzurumspor', 'Gui Negão Turquia', 'Gui Negão Corinthians', 'Gui Negão empréstimo', 'mercado Novorizontino', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Gui Negão vai jogar no Novorizontino?', resposta: 'Ainda não há acordo assinado. Segundo o ge, os termos com o FURIA Novorizontino estão alinhados, mas o estafe espera a proposta oficial do Erzurumspor, da Turquia, antes de decidir com o Corinthians.' },
+      { pergunta: 'O que o Erzurumspor oferece por Gui Negão?', resposta: 'Segundo o ge, empréstimo de seis meses, cerca de US$ 100 mil ao Corinthians, salário pago integralmente e opção de compra de 3,5 milhões de euros.' },
+      { pergunta: 'O que o Novorizontino oferece por Gui Negão?', resposta: 'Segundo o ge, R$ 1 milhão pelo empréstimo de um ano, salário pago integralmente pelo Tigre, taxa de vitrine de 15% e nenhuma opção de compra.' },
+    ],
+    enquete: { pergunta: 'Gui Negão: onde você acha que ele vai jogar em 2027?', opcoes: ['No Tigre, por empréstimo', 'Na Turquia', 'Fica no Corinthians', 'Em outro clube'] },
+    conteudo: GUI_NEGAO_ERZURUMSPOR.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/gui-negao-erzurumspor-turquia-disputa-furia-novorizontino.webp',
+    capa_mobile: '/img/materias/gui-negao-erzurumspor-turquia-disputa-furia-novorizontino-mobile.webp',
+    credito_capa: 'Fundo: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-23T12:45:00-03:00',
+    fonte_nome: 'ge; Identidade Corinthiana; Placar; Band; ESPN',
+    fonte_url: 'https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/23/time-da-turquia-entra-na-disputa-para-contratar-o-atacante-gui-negao-do-corinthians.ghtml',
+  },
+  {
+    id: 'estatica-patrick-nao-tem-mais-volta',
+    titulo: 'Patrick: presidente do FURIA Novorizontino diz que “não tem mais volta”',
+    slug: 'patrick-presidente-furia-novorizontino-nao-tem-mais-volta-sao-paulo',
+    categoria: 'Mercado',
+    resumo_ia: 'O presidente Genilson Rocha Santos confirmou na Energia 97 FM que a venda do zagueiro Patrick, de 27 anos, ao São Paulo está acertada, inclusive com a Portuguesa, e que falta só trocar papéis. Veja os valores de cada veículo, a dúvida dos 15% ou 30% da Portuguesa, como fica a zaga e a análise do portal.',
+    titulo_seo: 'Patrick no São Paulo: “não tem mais volta”, diz presidente',
+    descricao_seo: 'Presidente do FURIA Novorizontino confirma a venda do zagueiro Patrick ao São Paulo: “não tem mais volta”. Valores, a parte da Portuguesa e a zaga do Tigre.',
+    palavras_chave: ['Patrick São Paulo', 'Patrick Novorizontino', 'Patrick zagueiro', 'Genilson Rocha Santos', 'presidente Novorizontino Patrick', 'Patrick Portuguesa direitos', 'venda Patrick São Paulo valores', 'mercado Novorizontino', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Patrick foi vendido ao São Paulo?', resposta: 'O presidente do FURIA Novorizontino, Genilson Rocha Santos, disse à rádio Energia 97 FM em 22 de dezembro de 2026 que o negócio “não tem mais volta” e que falta só a troca de documentos. Até 23 de dezembro, nenhum dos clubes tinha feito o anúncio oficial.' },
+      { pergunta: 'Quanto o São Paulo vai pagar por Patrick?', resposta: 'Os clubes não divulgaram. O Avante Meu Tricolor fala em pouco mais de 1 milhão de euros, cerca de R$ 6,6 milhões; a TMC, em 1 milhão de euros em duas parcelas; a ESPN tinha falado em cerca de R$ 7,27 milhões.' },
+      { pergunta: 'Quanto a Portuguesa tem de Patrick?', resposta: 'Há divergência: o Avante Meu Tricolor e a TMC falam em 15% dos direitos econômicos; o ge tinha publicado 30%. Nenhum clube esclareceu.' },
+      { pergunta: 'Quais zagueiros o Novorizontino tem para 2027?', resposta: 'Pelos anúncios do clube, Eduardo Brock, Jefferson Maciel, Lucas Ribeiro e Kauan Alemão, que voltou do empréstimo ao Athletico-PR.' },
+    ],
+    enquete: { pergunta: 'Quem deve ser o parceiro de Brock na zaga do Tigre?', opcoes: ['Jefferson Maciel', 'Lucas Ribeiro', 'Kauan Alemão', 'Um reforço que ainda vai chegar'] },
+    conteudo: PATRICK_NAO_TEM_MAIS_VOLTA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/patrick-presidente-furia-novorizontino-nao-tem-mais-volta-sao-paulo.webp',
+    capa_mobile: '/img/materias/patrick-presidente-furia-novorizontino-nao-tem-mais-volta-sao-paulo-mobile.webp',
+    credito_capa: 'Foto do jogador e fundo: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-23T12:40:00-03:00',
+    fonte_nome: 'Rádio Energia 97 FM (via Avante Meu Tricolor); Arquibancada Tricolor; TMC; ge; ESPN',
+    fonte_url: 'https://avantemeutricolor.com.br/profissional/urgente-presidente-do-novorizontino-confirma-negociacao-de-zagueiro-patrick-com-o-sao-paulo/',
+  },
   {
     id: 'estatica-eduardo-oficial',
     titulo: 'Tem campeão no Tigre: FURIA Novorizontino anuncia Eduardo, meia campeão da Libertadores e artilheiro do Mirassol',
