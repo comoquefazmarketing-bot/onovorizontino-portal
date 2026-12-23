@@ -1,6 +1,6 @@
 'use client';
 // Radar da Redação: notícias e possíveis furos sobre o clube dos últimos 7 dias (apuração tem validade).
-// O Termômetro publica sozinho só o que é verde; o resto espera aqui: abrir a fonte, pedir rascunho ou descartar.
+// O verde do Termômetro vira pauta do Igor (/api/redacao/pautas); o resto espera aqui: abrir a fonte, pedir rascunho ou descartar.
 import { useCallback, useEffect, useState } from 'react';
 
 type Item = {
@@ -59,7 +59,7 @@ export default function AdminRadar({ avisar }: { avisar: (ok: boolean, t: string
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-sm font-black uppercase tracking-widest text-fuchsia-300">📡 Radar da Redação</h2>
-          <p className="text-[11px] text-zinc-500">Últimos 7 dias · o verde do Termômetro publica sozinho</p>
+          <p className="text-[11px] text-zinc-500">Últimos 7 dias · o verde do Termômetro vira pauta do Igor</p>
         </div>
         <div className="flex gap-2">
           {filtro === 'novos' && (resumo?.novos ?? 0) > 0 && (

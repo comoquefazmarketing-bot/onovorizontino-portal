@@ -11,7 +11,7 @@ import { proximaConversa } from './conversas';
 import { linkPermitido, type Relatorio } from '@/lib/escritorio-relatorios';
 
 type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string };
-type StatusVivo = { status: StatusAgente; texto: string; numero?: string };
+type StatusVivo = { status: StatusAgente; texto: string; numero?: string; link?: string; em?: string };
 type Pauta = { titulo: string; fonte: string; categoria: string; furo: boolean; termometro: number | null };
 type Leitura = { versao?: string; lidoEm: string; status: Record<string, StatusVivo>; direcoes: Direcao[]; redis: boolean; telao: Omit<Telao, 'previa'> | null; pautas?: Pauta[]; relatorios?: Relatorio[] };
 
@@ -388,7 +388,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           </div>
           <p className="mt-4 flex items-start gap-2 rounded-2xl border border-zinc-200 bg-zinc-50 p-3 text-sm">
             <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${pausados.has(agente.id) ? 'bg-sky-400' : PONTO[status[agente.id].status]}`} />
-            <span><b>{pausados.has(agente.id) ? 'Em pausa na tela.' : `${ROTULO[status[agente.id].status]}.`}</b> {status[agente.id].texto}{agente.ala === 'claude' ? <span className="text-zinc-400"> (retrato de {RETRATO_CLAUDE})</span> : null}</span>
+            <span><b>{pausados.has(agente.id) ? 'Em pausa na tela.' : `${ROTULO[status[agente.id].status]}.`}</b> {status[agente.id].texto}{status[agente.id].link ? <> · <a href={status[agente.id].link} target="_blank" rel="noopener noreferrer" className="font-bold text-yellow-700 underline">Ver a entrega</a></> : null}{agente.ala === 'claude' ? <span className="text-zinc-400"> (retrato de {RETRATO_CLAUDE})</span> : null}</span>
           </p>
           <Bloco t="Equipe">{agente.supervisor ? `Supervisiona: ${AGENTES.filter((a) => a.setor === agente.setor && !a.supervisor).map((a) => a.nome).join(', ') || 'ninguém ainda'}` : `Supervisor: ${supervisorDe(agente.setor)?.nome ?? '—'}`}</Bloco>
           {agente.supervisor && VAGAS.some((v) => v.setor === agente.setor) && (

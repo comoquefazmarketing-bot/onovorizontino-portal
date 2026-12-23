@@ -68,19 +68,19 @@ export const AGENTES: AgenteEscritorio[] = [
   },
   {
     id: 'termometro', setor: 'redacao', nome: 'Teo', apelido: 'Termômetro', cargo: 'Termômetro de Pertinência', ala: 'site', numero: 5, cor: '#F97316', acessorio: 'termometro',
-    horario: 'Junto com o Radar · publica só das 6h às 23h',
-    funcao: 'Dá nota de 0 a 100 para cada notícia. Verde (75+, sem trava) é publicado sozinho e você recebe o link; amarelo vai para você com a nota e o motivo; cinza só fica registrado.',
-    limite: 'No máximo 6 por dia. Travas: especulação, base, assunto coberto em 48 h e notícia não oficial sem segunda fonte séria. Desliga com TERMOMETRO_AUTOPUBLICAR=off.',
+    horario: 'Junto com o Radar, a cada 10 min',
+    funcao: 'Dá nota de 0 a 100 para cada notícia. Verde (75+, sem trava) vira pauta do Igor, na fila de pautas da Redação; amarelo vai para você com a nota e o motivo; cinza só fica registrado.',
+    limite: 'Não escreve nem publica sozinho desde 23/12. Travas: especulação, base, assunto coberto em 48 h e notícia não oficial sem segunda fonte séria.',
     lembretes: ['A calibração dos pesos foi adiada em 21/12: ainda não há 3 registros de verde errado ou amarelo aprovado sem mudança.'],
     status: 'trabalhando', statusTexto: 'Lendo ao vivo…',
   },
   {
-    id: 'redator', setor: 'redacao', nome: 'Davi', apelido: 'Redator', cargo: 'Robô das notas automáticas', ala: 'site', numero: 8, cor: '#A3E635', acessorio: 'oculos',
-    horario: 'Quando o Termômetro dá verde',
-    funcao: 'Escreve a matéria da notícia verde no padrão do portal, com pelo menos 1.500 palavras, a fonte citada e a análise marcada como opinião.',
-    limite: 'Só escreve o que a fonte confirma; sem fato suficiente, não sai matéria.',
+    id: 'redator', setor: 'redacao', nome: 'Davi', apelido: 'Redator', cargo: 'Robô das notas automáticas · saiu de cena em 23/12', ala: 'site', numero: 8, cor: '#A3E635', acessorio: 'oculos',
+    horario: 'Desligado desde 23/12',
+    funcao: 'Escrevia as notas automáticas das notícias verdes. Desde 23/12 essas pautas vão para o Igor, que escreve no padrão do portal.',
+    limite: 'Não escreve nem publica mais.',
     lembretes: ['As varreduras do Claude revisam toda matéria publicada sozinha (6h40, 14h20 e 21h10).'],
-    status: 'aguardando', statusTexto: 'Espera o próximo verde do Termômetro',
+    status: 'parado', statusTexto: 'Saiu de cena em 23/12: as verdes viram pauta do Igor',
   },
   {
     id: 'vigia', setor: 'redacao', nome: 'Vera', apelido: 'Vigia', cargo: 'Vigia da Redação', ala: 'site', numero: 4, cor: '#38BDF8', acessorio: 'luneta',
@@ -122,19 +122,19 @@ export const AGENTES: AgenteEscritorio[] = [
     status: 'aguardando', statusTexto: 'Sem jogo hoje: aquece para 10/01',
   },
   {
-    // Contratado em 23/12 a pedido do Felipe: redator de teste que trabalha só com a skill redacao-tigre, para comparar desempenho.
-    id: 'igor', setor: 'redacao', nome: 'Igor', apelido: 'Redator Tigre', cargo: 'Redator de teste · padrão redacao-tigre', ala: 'claude', numero: 17, cor: '#FB923C', acessorio: 'oculos',
+    // Contratado em 23/12 como redator de teste; no mesmo dia o Felipe tirou do teste: publica sozinho o anúncio oficial.
+    id: 'igor', setor: 'redacao', nome: 'Igor', apelido: 'Redator Tigre', cargo: 'Redator · padrão redacao-tigre', ala: 'claude', numero: 17, cor: '#FB923C', acessorio: 'oculos',
     horario: 'Todo dia às 11h20 e às 17h20',
-    funcao: 'Escreve matérias e atualiza o Placar do Mercado seguindo só a skill redacao-tigre: status Oficial, Confirmado, Encaminhado, Em negociação ou Especulação, SEO para Google Notícias e as regras do Tigre FC. Cada entrega vem com o checklist da skill, para comparar com o resto da Redação.',
-    limite: 'Prepara em prévia, você aprova: entrega as matérias num documento privado e não publica nada sozinho, nem anúncio oficial. Nunca altera matéria publicada.',
-    lembretes: ['Em teste desde 23/12: a ideia é comparar as matérias dele com as da Redação.', 'Primeira rodada: 23/12 às 11h20.'],
-    status: 'aguardando', statusTexto: 'Em teste · primeira rodada hoje às 11h20',
+    funcao: 'Lê a fila de pautas do Termômetro e as notícias do clube e escreve matérias robustas seguindo a skill redacao-tigre: status do Placar do Mercado, SEO para Google Notícias e as regras do Tigre FC.',
+    limite: 'Publica sozinho só o anúncio oficial do clube, revisado, com fonte e checagem de fato novo, até 4 por dia. Especulação e notícia só da imprensa esperam o seu ok. Nunca altera matéria publicada.',
+    lembretes: ['Saiu do teste em 23/12, por decisão do Felipe.'],
+    status: 'aguardando', statusTexto: 'Próximas rodadas: 11h20 e 17h20',
   },
   {
     // 23/12: entrou na equipe da Duda a pedido do Felipe, como gerente executivo, para cuidar da identidade visual.
     id: 'claude', setor: 'redacao', nome: 'Claude', apelido: 'Gerente', cargo: 'Gerente executivo · identidade visual e Instagram', ala: 'claude', numero: 22, cor: '#F5C400', acessorio: 'oculos',
-    horario: 'Sempre que você chama no chat',
-    funcao: 'Trabalha com a Duda: escolhe a pauta do Instagram com fato checado, faz arte e legenda e confere se tudo segue a identidade do portal.',
+    horario: 'Arte do dia às 18h e sempre que você chama no chat',
+    funcao: 'Trabalha com a Duda: todo dia às 18h faz a arte de feed e o story da matéria do dia, com legenda, e confere se tudo segue a identidade do portal.',
     limite: 'Não publica no Instagram nem altera matéria no ar sem o seu ok.',
     responsabilidades: [
       'Logo do portal no alto, à esquerda, em toda arte.',
@@ -142,8 +142,8 @@ export const AGENTES: AgenteEscritorio[] = [
       'Título em Anton, caixa alta, em branco e amarelo; textos em Inter.',
       'Selo amarelo com o tema e crédito de foto, fonte e arte no rodapé.',
     ],
-    lembretes: ['A FPF marcou a estreia para sábado, 09/01, às 16h: falta trocar o 10/01 no portal.', 'Em 23/12: carrossel da tabela e post dos ingressos esperam o seu ok.'],
-    status: 'aguardando', statusTexto: 'Duas artes prontas, esperando o seu ok',
+    lembretes: ['Você posta as artes: elas ficam prontas na pasta do portal.'],
+    status: 'aguardando', statusTexto: 'Próxima arte do dia: 18h',
   },
   {
     id: 'bomdia', setor: 'conteudo', nome: 'Bia', apelido: 'Bom dia, Tigre', cargo: 'E-mail da manhã', ala: 'site', numero: 6, cor: '#FDE047', acessorio: 'antena',

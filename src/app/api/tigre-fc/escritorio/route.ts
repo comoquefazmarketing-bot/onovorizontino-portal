@@ -8,7 +8,6 @@ import { painelDuda, montarResumo, avisarResponsavel } from '@/lib/tigre-fc/duda
 import { resumoRadar, varrerRadar, limparRadar, listarRadar } from '@/lib/tigre-fc/radar';
 import { statusAutomacao, rodarAutomacao } from '@/lib/tigre-fc/automacao';
 import { saudeDoSite, alertasDosRelatos } from '@/lib/tigre-fc/sentinela';
-import { autoPublicacaoLigada } from '@/lib/publicacao-auto';
 import { xConfigurado } from '@/lib/social/x';
 import { emailConfigurado } from '@/lib/email';
 import { diaSP } from '@/lib/tigre-fc/progresso';
@@ -54,7 +53,7 @@ const K_DIRECOES = 'escritorio:direcoes';
 const negado = () => NextResponse.json({ ok: false }, { status: 403 });
 const MIN = 60_000;
 
-type Status = { status: 'trabalhando' | 'parado' | 'erro' | 'aguardando'; texto: string; numero?: string };
+type Status = { status: 'trabalhando' | 'parado' | 'erro' | 'aguardando'; texto: string; numero?: string; link?: string; em?: string };
 type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string };
 
 const haQuanto = (iso?: string | null) => {
@@ -109,9 +108,11 @@ export async function GET(req: NextRequest) {
   if (radar.status === 'fulfilled') {
     const r = radar.value;
     st.radar = { status: 'trabalhando', texto: `${r.novos} novidade(s) para ver · ${r.furos} possível(is) furo(s) nos últimos 7 dias`, numero: String(r.novos) };
-    st.termometro = autoPublicacaoLigada()
-      ? { status: 'trabalhando', texto: `Publicação sozinha ligada · ${r.publicadas} verde(s) publicado(s) em 7 dias`, numero: String(r.publicadas) }
-      : { status: 'parado', texto: 'Publicação sozinha desligada (TERMOMETRO_AUTOPUBLICAR=off): só dá nota' };
+    // Termômetro (23/12): só dá nota; as verdes viram pauta do Igor (/api/redacao/pautas)
+    const fila = await sql(`SELECT count(*)::int AS n FROM tfc_radar WHERE relevante AND faixa = 'verde' AND publicado_slug IS NULL
+        AND status <> 'descartado' AND categoria <> 'base' AND COALESCE(publicado_em, encontrado_em) > now() - interval '48 hours'`).catch(() => []);
+    const nFila = Number(fila[0]?.n ?? 0);
+    st.termometro = { status: 'trabalhando', texto: nFila ? `${nFila} notícia(s) verde(s) na fila de pautas do Igor` : 'Dando nota às notícias · nenhuma verde nova na fila do Igor', numero: String(nFila) };
   }
 
   if (auto.status === 'fulfilled') {
@@ -129,6 +130,25 @@ export async function GET(req: NextRequest) {
   st.x = xConfigurado()
     ? { status: 'trabalhando', texto: `Ligado · ${xDia.status === 'fulfilled' && xDia.value ? Number(xDia.value) : 0} post(s) de matéria hoje` }
     : { status: 'parado', texto: 'Desligado: faltam as chaves do X na Vercel' };
+
+  // Davi (robô das notas automáticas) saiu de cena em 23/12: quem escreve as verdes é o Igor
+  st.redator = { status: 'parado', texto: 'Saiu de cena em 23/12: as notícias verdes agora viram pauta do Igor' };
+
+  // Entrega real de cada agente: o último relatório gravado na mesa (rotinas e tarefas do Claude), com hora e link.
+  // Sem relatório, o agente do Claude aparece esperando, sem atividade inventada.
+  const rels = relatorios.status === 'fulfilled' ? relatorios.value : [];
+  const ultimoDe = new Map<string, (typeof rels)[number]>();
+  for (const r of rels) if (!ultimoDe.has(r.agente)) ultimoDe.set(r.agente, r);
+  for (const a of AGENTES) {
+    const r = ultimoDe.get(a.id);
+    if (r && (a.ala === 'claude' || !st[a.id])) {
+      st[a.id] = { status: r.precisaVoce ? 'aguardando' : 'trabalhando', texto: `Entregou ${haQuanto(r.em) ?? ''}: ${r.titulo}${r.precisaVoce ? ' · espera o seu ok' : ''}`.slice(0, 200), link: r.link, em: r.em };
+    } else if (!r && a.ala === 'claude' && !st[a.id]) {
+      st[a.id] = a.id === 'assessor'
+        ? { status: 'trabalhando', texto: 'Coordena a equipe e leva cada entrega para a sua mesa' }
+        : { status: 'aguardando', texto: 'Ainda sem entrega registrada na mesa' };
+    }
+  }
 
   return NextResponse.json({
     ok: true, lidoEm: new Date().toISOString(), status: st, versao: (process.env.VERCEL_GIT_COMMIT_SHA ?? 'local').slice(0, 7),

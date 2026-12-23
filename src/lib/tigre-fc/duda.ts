@@ -20,7 +20,6 @@ import { responderPendentes, ROTULO_CATEGORIA, type Categoria } from './suporte'
 import { diaSP } from './progresso';
 import { alertasDosRelatos, saudeDoSite, limparRelatos } from './sentinela';
 import { varrerRadar, limparRadar } from './radar';
-import { publicarVerdes } from '@/lib/publicacao-auto';
 import { alertasDaRedacao } from './vigia-redacao';
 
 const MIN = 60_000, H = 3_600_000;
@@ -329,20 +328,11 @@ export async function rodarDuda(o: { forcar?: boolean } = {}) {
   if (await aCada('radar', 9 * 60)) {
     try {
       const r = await varrerRadar();
-      // Termômetro: o VERDE de maior nota é publicado sozinho e o admin recebe o link para supervisionar
-      const pub = await publicarVerdes(r.novos).catch((e) => ({ publicado: false as const, motivo: (e as Error).message }));
-      // Registra por que o VERDE não virou matéria (antes o motivo era descartado e a falha ficava invisível)
-      if (!pub.publicado && pub.motivo !== 'nenhum item verde') {
-        const qual = 'item' in pub && pub.item ? ` (${pub.item.slice(0, 80)})` : '';
-        console.info(`[publicacao-auto] não publicou: ${pub.motivo}${qual}`);
-        await registrar(`Publicação automática não saiu: ${pub.motivo}${qual}`);
-      }
-      if (pub.publicado) {
-        await avisarResponsavel(`auto:${pub.slug}`, `✅ Publicado sozinho (termômetro ${pub.nota}): ${pub.titulo}`,
-          `✅ *Publicado sozinho · termômetro ${pub.nota}*\n${pub.titulo}\nhttps://www.onovorizontino.com.br/noticias/${pub.slug}`, '✅');
-      }
-      const quentes = r.novos.filter((n) => !(pub.publicado && n.faixa === 'verde' && pub.slug.endsWith(n.id.slice(0, 6))))
-        .filter((n) => n.furo || n.prioridade >= 4 || n.faixa !== 'cinza')
+      // Termômetro (decisão do Felipe, 23/12): não escreve nem publica mais sozinho. As VERDES ficam no Radar como
+      // pauta do Igor, que lê a fila em /api/redacao/pautas e publica o anúncio oficial no padrão do portal.
+      const verdes = r.novos.filter((n) => n.faixa === 'verde' && n.categoria !== 'base');
+      if (verdes.length) console.info(`[termometro] ${verdes.length} verde(s) para a fila do Igor`);
+      const quentes = r.novos.filter((n) => n.furo || n.prioridade >= 4 || n.faixa !== 'cinza')
         .sort((a, b) => b.nota - a.nota).slice(0, 4);
       for (const n of quentes) {
         const rotulo = n.categoria === 'base' ? 'Base do Tigre' : n.furo ? 'Possível furo' : n.categoria === 'oficial' ? 'Oficial' : 'Notícia quente';
