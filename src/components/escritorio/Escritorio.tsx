@@ -544,7 +544,7 @@ function MesaRelatorios({ lista, exemplo, vistaEm }: { lista: Relatorio[]; exemp
     <div className="mt-4 rounded-2xl border-2 border-black bg-zinc-50 p-3">
       <p className="text-[10px] font-black uppercase tracking-widest text-zinc-600">📥 Na sua mesa{exemplo ? ' · exemplo da prévia' : ''}</p>
       {!lista.length ? (
-        <p className="mt-2 text-xs text-zinc-500">Ainda não chegou relatório. As tarefas agendadas deixam aqui o resultado de cada rodada, com o link do documento.</p>
+        <p className="mt-2 text-xs text-zinc-500">Ainda não chegou relatório. Quando a entrega estiver ligada, as tarefas agendadas deixam aqui o resultado de cada rodada, com o link do documento.</p>
       ) : (
         <ul className="mt-2 space-y-2">
           {mostrados.map((r) => {

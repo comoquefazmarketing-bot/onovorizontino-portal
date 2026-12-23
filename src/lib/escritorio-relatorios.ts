@@ -1,4 +1,4 @@
-// Relatórios que as tarefas agendadas deixam na mesa do Felipe no escritório.
+// Relatórios que as tarefas agendadas deixam na mesa do Felipe no escritório (a forma de chegar ainda vai ser ligada).
 export const K_RELATORIOS = 'escritorio:relatorios';
 export type Relatorio = { id: string; agente: string; titulo: string; resumo: string; em: string; link?: string; precisaVoce?: boolean };
 
