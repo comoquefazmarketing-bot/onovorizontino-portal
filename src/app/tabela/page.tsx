@@ -14,7 +14,7 @@ const SITE = 'https://www.onovorizontino.com.br';
 
 export const metadata: Metadata = {
   title: `Tabela do ${CLUBE} no Paulistão 2027: jogos, datas e horários | O Novorizontino`,
-  description: `Todos os jogos do ${CLUBE} na primeira fase do Paulistão 2027: datas, adversários, mando de campo, horários e os 16 participantes. Estreia contra o Corinthians em 10 de janeiro.`,
+  description: `Todos os jogos do ${CLUBE} na primeira fase do Paulistão 2027: datas, adversários, mando de campo, horários e os 16 participantes. Estreia contra o Corinthians em 9 de janeiro.`,
   alternates: { canonical: `${SITE}/tabela` },
   openGraph: { title: `Tabela do ${CLUBE} no Paulistão 2027`, url: `${SITE}/tabela`, type: 'website', locale: 'pt_BR', images: [OG_PADRAO] },
   twitter: { card: 'summary_large_image', images: [OG_PADRAO.url] },
@@ -53,7 +53,7 @@ export default async function TabelaPage() {
         <p className="text-[10px] font-black uppercase tracking-[0.35em] text-[#F5C400]">Campeonato Paulista 2027 · 1ª fase</p>
         <h1 className="mt-1 text-4xl font-black uppercase italic leading-none tracking-tighter md:text-6xl">Tabela do Tigre no Paulistão</h1>
         <p className="mt-3 max-w-2xl text-sm text-zinc-400">
-          O {CLUBE} estreia contra o Corinthians em 10 de janeiro. Datas e adversários seguem a tabela oficial da FPF; os horários aparecem aqui assim que a federação confirmar. Toque num jogo para abrir a Central do Jogo.
+          O {CLUBE} estreia contra o Corinthians no sábado, 9 de janeiro, às 16h. Datas e horários seguem a tabela detalhada da FPF, de 22 de dezembro, e podem mudar. Toque num jogo para abrir a Central do Jogo.
         </p>
 
         <ol className="mt-8 divide-y divide-white/5 overflow-hidden rounded-2xl border border-white/10">

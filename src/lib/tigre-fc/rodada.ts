@@ -40,22 +40,23 @@ const paraPartida = (l: Linha): Partida => {
   };
 };
 
-// ── Tabela oficial semeada automaticamente (não sobrescreve o que o admin editou) ──
+// ── Tabela oficial semeada automaticamente (não sobrescreve horário já confirmado pelo admin ou pela automação; só troca o provisório pelo oficial) ──
 let semeado: Promise<void> | null = null;
 function semearTabela() {
   if (!semeado) {
     const cidade = (nome: string) => PAULISTAO_2027.find((c) => c.nome === nome)?.cidade ?? null;
     const jogos = TABELA_PAULISTAO_2027.map((j) => ({
       id: `paulistao-2027-r${j.rodada}-${slug(j.adversario)}`, rodada: j.rodada, adversario: j.adversario, mando: j.mando,
-      inicio: `${j.data}T${HORA_TRAVA_PROVISORIA}:00-03:00`, local: j.mando === 'casa' ? 'Jorjão · Novo Horizonte' : cidade(j.adversario),
+      inicio: `${j.data}T${j.hora ?? HORA_TRAVA_PROVISORIA}:00-03:00`, confirmado: Boolean(j.hora), local: j.local ?? (j.mando === 'casa' ? 'Jorjão · Novo Horizonte' : cidade(j.adversario)),
     }));
     semeado = sql(
       `INSERT INTO tfc_partidas (id, competicao, rodada, adversario, mando, inicio, local, horario_confirmado)
-       SELECT id, 'paulistao-2027', rodada, adversario, mando, inicio, local, false
-       FROM unnest($1::text[], $2::int[], $3::text[], $4::text[], $5::timestamptz[], $6::text[]) AS x(id, rodada, adversario, mando, inicio, local)
-       ON CONFLICT (id) DO NOTHING`,
+       SELECT id, 'paulistao-2027', rodada, adversario, mando, inicio, local, confirmado
+       FROM unnest($1::text[], $2::int[], $3::text[], $4::text[], $5::timestamptz[], $6::text[], $7::boolean[]) AS x(id, rodada, adversario, mando, inicio, local, confirmado)
+       ON CONFLICT (id) DO UPDATE SET inicio = EXCLUDED.inicio, local = EXCLUDED.local, horario_confirmado = true
+         WHERE EXCLUDED.horario_confirmado AND NOT tfc_partidas.horario_confirmado AND tfc_partidas.status = 'agendada'`,
       [pgArr(jogos.map((j) => j.id)), pgArr(jogos.map((j) => j.rodada)), pgArr(jogos.map((j) => j.adversario)),
-        pgArr(jogos.map((j) => j.mando)), pgArr(jogos.map((j) => j.inicio)), pgArr(jogos.map((j) => j.local ?? ''))],
+        pgArr(jogos.map((j) => j.mando)), pgArr(jogos.map((j) => j.inicio)), pgArr(jogos.map((j) => j.local ?? '')), pgArr(jogos.map((j) => String(j.confirmado)))],
     ).then(() => undefined).catch((e) => { semeado = null; throw e; });
   }
   return semeado;

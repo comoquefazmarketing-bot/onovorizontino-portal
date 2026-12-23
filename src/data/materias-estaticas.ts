@@ -2624,10 +2624,10 @@ const BAHIA_X_NOVORIZONTINO_COPINHA = `
 const CORINTHIANS_X_FURIA_ESTREIA = `
 <p class="m-credito">Paulistão 2027 · 1ª rodada · a estreia oficial do FURIA Novorizontino</p>
 
-<p>É o jogo que abre a era FURIA Novorizontino. <strong>Corinthians x FURIA Novorizontino</strong> é no <strong>domingo, 10 de janeiro de 2027, na Neo Química Arena, em Itaquera</strong>, pela primeira rodada do Paulistão. Dez meses depois de o Tigre eliminar o Corinthians na semifinal do estadual, os dois voltam a se encontrar, agora com o Novorizontino de nome novo, camisa nova e vaga garantida na Série A. O portal reuniu o que já se sabe sobre horário, transmissão e ingressos, o retrospecto, o momento de cada time e como o Tigre pode entrar em campo.</p>
+<p>É o jogo que abre a era FURIA Novorizontino. <strong>Corinthians x FURIA Novorizontino</strong> é no <strong>sábado, 9 de janeiro de 2027, às 16h, na Neo Química Arena, em Itaquera</strong>, pela primeira rodada do Paulistão. Dez meses depois de o Tigre eliminar o Corinthians na semifinal do estadual, os dois voltam a se encontrar, agora com o Novorizontino de nome novo, camisa nova e vaga garantida na Série A. O portal reuniu o que já se sabe sobre transmissão e ingressos, o retrospecto, o momento de cada time e como o Tigre pode entrar em campo.</p>
 
 <div class="m-stats">
-  <div><b>10/01</b><span>domingo</span></div>
+  <div><b>09/01</b><span>sábado, 16h</span></div>
   <div><b>1ª</b><span>rodada do Paulistão</span></div>
   <div><b>Itaquera</b><span>Neo Química Arena</span></div>
 </div>
@@ -2637,24 +2637,20 @@ const CORINTHIANS_X_FURIA_ESTREIA = `
   <ul>
     <li><b>Jogo:</b> Corinthians x FURIA Novorizontino</li>
     <li><b>Competição:</b> Campeonato Paulista 2027, 1ª rodada</li>
-    <li><b>Data:</b> domingo, 10 de janeiro de 2027</li>
-    <li><b>Horário:</b> ainda não divulgado pela FPF</li>
+    <li><b>Data:</b> sábado, 9 de janeiro de 2027</li>
+    <li><b>Horário:</b> 16h (de Brasília)</li>
     <li><b>Local:</b> Neo Química Arena, Avenida Miguel Ignácio Curi, 111, Itaquera, São Paulo</li>
-    <li><b>Transmissão:</b> emissora do jogo ainda não definida; HBO Max tem todos os jogos</li>
+    <li><b>Transmissão:</b> TNT e HBO Max, segundo a tabela da FPF</li>
     <li><b>Ingressos:</b> venda ainda não aberta</li>
   </ul>
 </div>
 
 <h2>Qual o horário de Corinthians x FURIA Novorizontino?</h2>
-<p>A Federação Paulista de Futebol ainda não divulgou o horário. A tabela da primeira fase, publicada em novembro, trouxe só as datas, e a própria FPF informou que os horários seriam definidos depois, junto com as emissoras. Na consulta mais recente do portal, em 19 de dezembro, o site Itatiaia ainda registrava que "os horários ainda serão definidos pela FPF".</p>
-<p>Há um precedente que ajuda a planejar: em 2026, a federação divulgou a tabela detalhada, com dia e hora de cada jogo, em 20 de dezembro, segundo a Gazeta Esportiva. Por isso, a expectativa é que o horário da estreia saia nas próximas semanas. Assim que ele for anunciado, o portal publica uma nova matéria.</p>
+<p>O jogo é às <strong>16h (de Brasília) de sábado, 9 de janeiro</strong>. A definição está na tabela detalhada que a Federação Paulista de Futebol publicou em 22 de dezembro. A tabela básica, de novembro, previa a rodada para o domingo, dia 10, e o confronto foi antecipado em um dia. A FPF avisa que datas, horários e locais ainda podem mudar por contrato de televisão, determinação da Polícia Militar ou segurança.</p>
+<p>A estreia abre uma sequência pesada: são cinco jogos em 15 dias. Depois de Itaquera, o Tigre recebe o Capivariano na terça, dia 12, às 19h, e o Red Bull Bragantino no sábado, dia 16, às 17h, os dois no Jorjão.</p>
 
 <h2>Onde assistir ao vivo</h2>
-<p>Os direitos do Paulistão não mudaram para 2027. Segundo o Diário do Grande ABC, o campeonato vai passar na <strong>Record</strong>, na TV aberta, na <strong>TNT</strong>, na TV fechada, na <strong>CazéTV</strong>, no YouTube, e no <strong>HBO Max</strong>, que transmite todas as partidas. O site Meio &amp; Mensagem também cita Record, CazéTV e TNT Sports entre as transmissoras atuais do estadual.</p>
-<div class="m-painel">
-  <h3>O que dá para garantir hoje</h3>
-  <p>Pelo que o Diário do Grande ABC publicou, quem assina o <b>HBO Max</b> vai conseguir ver Corinthians x FURIA Novorizontino, porque o serviço tem todos os jogos. Se o jogo também vai estar na Record, na TNT ou na CazéTV, só a grade da FPF vai dizer. Na leitura do portal, jogos dos grandes da capital costumam ganhar espaço na grade, o que pesa a favor de uma transmissão em mais de uma tela.</p>
-</div>
+<p>Pela tabela da FPF, Corinthians x FURIA Novorizontino vai passar na <strong>TNT</strong>, na TV fechada, e no <strong>HBO Max</strong>, no streaming. Record e CazéTV também transmitem o Paulistão, mas não aparecem na grade deste jogo.</p>
 
 <h2>Ingressos e torcida visitante</h2>
 <p>O Corinthians ainda não abriu a venda de ingressos nem informou o setor, o portão e a carga destinados à torcida do FURIA Novorizontino. O que se sabe, pelo guia do Lance!, é que a Arena tem portões nos quatro lados: oeste (A, B e D), leste (H a N), norte (O, P e Q, das organizadas cadastradas na FPF) e sul (E e F). O setor visitante vai constar no anúncio oficial.</p>
@@ -2683,7 +2679,7 @@ const CORINTHIANS_X_FURIA_ESTREIA = `
 
 <h2>O momento do FURIA Novorizontino</h2>
 <p>O Tigre chega com a base do trabalho mantida. Enderson Moreira, técnico do título da Série B, renovou até o fim de 2027. O elenco se reapresentou em 16 de dezembro, com cinco reforços oficiais até aqui: Jefferson Maciel, Lucas Ribeiro, Marcelo Hermes, Carlos Eduardo e Perotti. Léo Naldi, Ronald Barcellos, Madson e Sander renovaram, e Kauan Alemão voltou de empréstimo.</p>
-<p>O mercado segue aberto. Segundo o ge e o jornalista Lucas Rossafa, o clube encaminhou o meia Eduardo e o volante Neto Moura, do Mirassol, que ainda não foram anunciados; o portal detalhou o caso na matéria sobre a <a href="/noticias/eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados">dupla do Mirassol</a>. E, em entrevista exclusiva ao portal, o executivo de futebol Edgard Montemor avisou que o clube deve trazer dois centroavantes. O que for anunciado até 10 de janeiro pode mudar o time da estreia.</p>
+<p>O mercado segue aberto. Segundo o ge e o jornalista Lucas Rossafa, o clube encaminhou o meia Eduardo e o volante Neto Moura, do Mirassol, que ainda não foram anunciados; o portal detalhou o caso na matéria sobre a <a href="/noticias/eduardo-neto-moura-mirassol-furia-novorizontino-encaminhados">dupla do Mirassol</a>. E, em entrevista exclusiva ao portal, o executivo de futebol Edgard Montemor avisou que o clube deve trazer dois centroavantes. O que for anunciado até 9 de janeiro pode mudar o time da estreia.</p>
 
 <h2>Prováveis escalações: o que dá para dizer hoje</h2>
 <p>A três semanas do jogo, nenhum veículo publicou provável escalação de nenhum dos dois times, e nem o Corinthians nem o Tigre fizeram jogo-treino aberto. Qualquer lista agora seria chute. O que o portal pode fazer é mostrar com que peças o Tigre conta hoje, pelo <a href="/elenco">elenco 2027</a>, e como elas se encaixam na ideia de jogo que levou o time ao título da Série B.</p>
@@ -2707,8 +2703,8 @@ const CORINTHIANS_X_FURIA_ESTREIA = `
   </div>
 </div>
 <p>Na leitura do portal, um empate fora de casa seria um bom começo para o Tigre, que recebe Capivariano e Red Bull Bragantino no Jorjão nas duas rodadas seguintes. Com 16 clubes numa tabela única e oito vagas nas quartas, os pontos em casa costumam decidir a classificação, e um tropeço em Itaquera não define nada. Mas, depois de eliminar o Corinthians em 2026, o torcedor tem direito de sonhar com mais.</p>
-<p>Há também quem veja a estreia de outro jeito: para parte da torcida, o jogo é menos sobre os três pontos e mais sobre mostrar, logo no primeiro domingo do ano, que o vice-campeão paulista não foi acaso. É essa a régua que o Tigre leva a São Paulo.</p>
-<p>No mesmo domingo, a base do Tigre fecha a fase de grupos da Copinha contra o Ji-Paraná, às 15h, em Jaú. Vai ser um dia cheio para quem é aurinegro.</p>
+<p>Há também quem veja a estreia de outro jeito: para parte da torcida, o jogo é menos sobre os três pontos e mais sobre mostrar, logo na primeira rodada do ano, que o vice-campeão paulista não foi acaso. É essa a régua que o Tigre leva a São Paulo.</p>
+<p>No dia seguinte, domingo, a base do Tigre fecha a fase de grupos da Copinha contra o Ji-Paraná, às 15h, em Jaú. Vai ser um dia cheio para quem é aurinegro.</p>
 
 <h2>Jogue com o portal</h2>
 <p>No <a href="/tigre-fc">Tigre FC</a>, o jogo do portal, você monta o seu time para a primeira rodada do Paulistão e crava o placar de Corinthians x FURIA Novorizontino antes do prazo. A <a href="/jogo/paulistao-2027-r1-corinthians">página do jogo</a> reúne a ficha e o acompanhamento, e os oito jogos da primeira fase estão na <a href="/tabela">Tabela</a>.</p>
@@ -2776,10 +2772,10 @@ const COPINHA_JAU = `
 const ESTREIA_ITAQUERA = `
 <p class="m-credito">Serviço · guia para a estreia do FURIA Novorizontino no Paulistão 2027</p>
 
-<p>O primeiro jogo oficial da era FURIA Novorizontino tem data e endereço: <strong>domingo, 10 de janeiro de 2027, contra o Corinthians, na Arena de Itaquera</strong>, em São Paulo. É a estreia do novo nome, da nova camisa e do elenco que vai disputar a primeira Série A da história do clube. Para quem pensa em sair de Novo Horizonte e estar lá, o portal reuniu o caminho, o transporte na capital e o que ainda falta ser divulgado.</p>
+<p>O primeiro jogo oficial da era FURIA Novorizontino tem data e endereço: <strong>sábado, 9 de janeiro de 2027, às 16h, contra o Corinthians, na Arena de Itaquera</strong>, em São Paulo. A data e o horário são da tabela detalhada que a Federação Paulista de Futebol divulgou em 22 de dezembro; a tabela anterior previa o domingo, dia 10. É a estreia do novo nome, da nova camisa e do elenco que vai disputar a primeira Série A da história do clube. Para quem pensa em sair de Novo Horizonte e estar lá, o portal reuniu o caminho, o transporte na capital e o que ainda falta ser divulgado.</p>
 
 <div class="m-stats">
-  <div><b>10/01</b><span>domingo</span></div>
+  <div><b>09/01</b><span>sábado, 16h</span></div>
   <div><b>~410 km</b><span>de Novo Horizonte</span></div>
   <div><b>Linha 3</b><span>Vermelha do metrô</span></div>
 </div>
@@ -2787,16 +2783,16 @@ const ESTREIA_ITAQUERA = `
 <h2>O que ainda não foi divulgado</h2>
 <div class="m-painel">
   <h3>Antes de planejar, saiba</h3>
-  <p>A Federação Paulista de Futebol ainda não divulgou o <b>horário</b> do jogo, que depende da grade de TV. O Corinthians também não abriu a <b>venda de ingressos</b> nem informou o setor e a carga para a torcida visitante. O portal publica uma nova matéria assim que essas informações saírem.</p>
+  <p>O Corinthians ainda não abriu a <b>venda de ingressos</b> nem informou o setor e a carga para a torcida visitante. O portal publica uma nova matéria assim que essas informações saírem.</p>
 </div>
 
 <h2>De carro</h2>
-<p>De Novo Horizonte à capital são <strong>cerca de 410 km</strong>, com <strong>sete praças de pedágio</strong>, segundo o guia de estradas EmSampa. Confira o caminho no aplicativo de mapas antes de sair. A Arena fica na zona leste, do outro lado da cidade para quem chega pela Bandeirantes, então conte com o trânsito da Marginal e da Radial Leste num domingo de jogo.</p>
+<p>De Novo Horizonte à capital são <strong>cerca de 410 km</strong>, com <strong>sete praças de pedágio</strong>, segundo o guia de estradas EmSampa. Confira o caminho no aplicativo de mapas antes de sair. A Arena fica na zona leste, do outro lado da cidade para quem chega pela Bandeirantes, então conte com o trânsito da Marginal e da Radial Leste num sábado de jogo.</p>
 <p>Segundo o Lance!, os estacionamentos da Arena ficam nos bolsões E2/E3, E4 e E5, com acesso pela Avenida Miguel Ignácio Curi. Em dia de jogo grande, a orientação é chegar cedo.</p>
 
 <h2>De ônibus e metrô</h2>
 <p>A Piracicabana liga a rodoviária de Novo Horizonte ao <strong>Terminal Tietê</strong>. Na consulta feita pelo portal em 14 de dezembro, eram três saídas diretas por dia, com a viagem mais rápida em cerca de 7h20. Do Tietê, o caminho é de metrô: Linha 1-Azul até a estação Sé e, de lá, Linha 3-Vermelha até a última parada, <strong>Corinthians-Itaquera</strong>. A estação também recebe a Linha 11-Coral da CPTM. Segundo o Lance!, a caminhada até o estádio leva de 10 a 15 minutos.</p>
-<p>Atenção à volta: um jogo à tarde, numa viagem de mais de sete horas, pode exigir pernoite na capital. Confira o horário do último ônibus antes de comprar a passagem.</p>
+<p>Atenção à volta: um jogo às 16h, numa viagem de mais de sete horas, pode exigir pernoite na capital. Confira o horário do último ônibus antes de comprar a passagem.</p>
 
 <h2>Onde fica a Arena</h2>
 <p>O endereço é <strong>Avenida Miguel Ignácio Curi, 111, Itaquera</strong>. Segundo o guia do Lance!, o estádio tem portões nos quatro lados: oeste (A, B e D), leste (H a N), norte (O, P e Q, das organizadas cadastradas na FPF) e sul (E e F). O setor e o portão da torcida visitante vão constar no anúncio de ingressos.</p>
@@ -2805,8 +2801,8 @@ const ESTREIA_ITAQUERA = `
 <p>Com mais de 400 km de estrada e a volta no mesmo dia, a forma mais prática de levar a torcida de Novo Horizonte a Itaquera costuma ser a caravana. Se você está organizando uma caravana, mande para o portal: a gente divulga.</p>
 
 <h2>Análise: o peso da estreia</h2>
-<p>Estrear contra o Corinthians, fora de casa, é ao mesmo tempo um teste duro e uma vitrine enorme. É o jogo de maior audiência que o Tigre pode ter na primeira rodada, com o novo nome e a nova camisa diante de um estádio cheio. Um bom resultado em Itaquera dá confiança para a sequência de dois jogos no Jorjão (Capivariano no dia 13 e Red Bull Bragantino no dia 17). Um tropeço, por outro lado, não define nada: o vice-campeão paulista de 2026 sabe que o Paulistão se decide nas oito rodadas, e não na primeira.</p>
-<p>No mesmo domingo, a base do Tigre fecha a fase de grupos da Copinha contra o Ji-Paraná, em Jaú. Vai ser um dia cheio para quem é aurinegro.</p>
+<p>Estrear contra o Corinthians, fora de casa, é ao mesmo tempo um teste duro e uma vitrine enorme. É o jogo de maior audiência que o Tigre pode ter na primeira rodada, com o novo nome e a nova camisa diante de um estádio cheio. Um bom resultado em Itaquera dá confiança para a sequência de dois jogos no Jorjão (Capivariano no dia 12, às 19h, e Red Bull Bragantino no dia 16, às 17h). Um tropeço, por outro lado, não define nada: o vice-campeão paulista de 2026 sabe que o Paulistão se decide nas oito rodadas, e não na primeira.</p>
+<p>No dia seguinte, domingo, 10 de janeiro, a base do Tigre fecha a fase de grupos da Copinha contra o Ji-Paraná, em Jaú. Vai ser um fim de semana cheio para quem é aurinegro.</p>
 `;
 
 const PAULISTAO_TABELA = `
@@ -6672,12 +6668,12 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     titulo: 'Estreia em Itaquera: como ir de Novo Horizonte à Arena para Corinthians x FURIA Novorizontino',
     slug: 'estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar',
     categoria: 'Serviço',
-    resumo_ia: 'Guia para a estreia do FURIA Novorizontino no Paulistão, em 10 de janeiro, na Arena de Itaquera: estrada, ônibus até o Tietê, metrô até Corinthians-Itaquera, estacionamento e o que ainda falta ser divulgado.',
+    resumo_ia: 'Guia para a estreia do FURIA Novorizontino no Paulistão, no sábado, 9 de janeiro, às 16h, na Arena de Itaquera: estrada, ônibus até o Tietê, metrô até Corinthians-Itaquera, estacionamento e o que ainda falta ser divulgado.',
     titulo_seo: 'Como ir de Novo Horizonte a Itaquera na estreia',
-    descricao_seo: 'Carro, ônibus e metrô: como ir de Novo Horizonte à Arena de Itaquera para Corinthians x FURIA Novorizontino, em 10/01. Horário e ingressos ainda a definir.',
+    descricao_seo: 'Carro, ônibus e metrô: como ir de Novo Horizonte à Arena de Itaquera para Corinthians x FURIA Novorizontino, no sábado, 09/01, às 16h. Ingressos ainda a definir.',
     palavras_chave: ['Corinthians x Novorizontino', 'como chegar Arena de Itaquera', 'Novo Horizonte São Paulo ônibus', 'estreia Novorizontino Paulistão', 'Neo Química Arena', 'caravana Novorizontino'],
     faq: [
-      { pergunta: 'Qual o horário de Corinthians x Novorizontino?', resposta: 'A Federação Paulista de Futebol ainda não divulgou o horário. O jogo é no domingo, 10 de janeiro, na Arena de Itaquera.' },
+      { pergunta: 'Qual o horário de Corinthians x Novorizontino?', resposta: 'Às 16h de sábado, 9 de janeiro, na Arena de Itaquera, segundo a tabela detalhada da Federação Paulista de Futebol.' },
       { pergunta: 'Como chegar de metrô à Arena de Itaquera?', resposta: 'Pela Linha 3-Vermelha até a estação Corinthians-Itaquera, que também recebe a Linha 11-Coral da CPTM. Segundo o Lance!, a caminhada até o estádio leva de 10 a 15 minutos.' },
     ],
     enquete: { pergunta: 'Você vai a Itaquera ver a estreia?', opcoes: ['Vou de carro', 'Vou de caravana ou ônibus', 'Vou ver pela TV'] },
@@ -6720,14 +6716,14 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     titulo: 'Corinthians x FURIA Novorizontino: onde assistir, horário, ingressos e prováveis escalações da estreia no Paulistão 2027',
     slug: 'corinthians-x-furia-novorizontino-onde-assistir-horario-ingressos-escalacoes-paulistao-2027',
     categoria: 'Paulistão',
-    resumo_ia: 'O FURIA Novorizontino estreia no Paulistão 2027 contra o Corinthians, domingo, 10/01, na Neo Química Arena. Veja onde assistir, o que falta sobre horário e ingressos, o retrospecto, o momento dos dois times e com que peças o Tigre conta.',
+    resumo_ia: 'O FURIA Novorizontino estreia no Paulistão 2027 contra o Corinthians, sábado, 09/01, às 16h, na Neo Química Arena. Veja onde assistir, o que falta sobre ingressos, o retrospecto, o momento dos dois times e com que peças o Tigre conta.',
     titulo_seo: 'Corinthians x Novorizontino: onde assistir e horário',
-    descricao_seo: 'Corinthians x FURIA Novorizontino, 10/01, na Neo Química Arena, pela 1ª rodada do Paulistão 2027: onde assistir, horário, ingressos e escalações.',
+    descricao_seo: 'Corinthians x FURIA Novorizontino, 09/01, às 16h, na Neo Química Arena, pela 1ª rodada do Paulistão 2027: onde assistir, horário, ingressos e escalações.',
     palavras_chave: ['Corinthians x Novorizontino', 'Corinthians x FURIA Novorizontino', 'onde assistir Corinthians x Novorizontino', 'horário Corinthians x Novorizontino', 'Paulistão 2027 1ª rodada', 'estreia Novorizontino Paulistão 2027', 'ingressos Corinthians x Novorizontino', 'escalação Novorizontino', 'Neo Química Arena'],
     faq: [
-      { pergunta: 'Quando é Corinthians x FURIA Novorizontino?', resposta: 'No domingo, 10 de janeiro de 2027, na Neo Química Arena, em Itaquera, pela primeira rodada do Paulistão 2027.' },
-      { pergunta: 'Qual o horário de Corinthians x Novorizontino?', resposta: 'A Federação Paulista de Futebol ainda não divulgou o horário do jogo.' },
-      { pergunta: 'Onde assistir Corinthians x Novorizontino?', resposta: 'Segundo o Diário do Grande ABC, o HBO Max transmite todos os jogos do Paulistão 2027. Record, TNT e CazéTV também têm direitos, mas a FPF ainda não definiu quem mostra este jogo.' },
+      { pergunta: 'Quando é Corinthians x FURIA Novorizontino?', resposta: 'No sábado, 9 de janeiro de 2027, às 16h, na Neo Química Arena, em Itaquera, pela primeira rodada do Paulistão 2027.' },
+      { pergunta: 'Qual o horário de Corinthians x Novorizontino?', resposta: '16h (de Brasília), segundo a tabela detalhada da Federação Paulista de Futebol.' },
+      { pergunta: 'Onde assistir Corinthians x Novorizontino?', resposta: 'Na TNT e no HBO Max, segundo a tabela detalhada da Federação Paulista de Futebol.' },
       { pergunta: 'Qual o retrospecto entre Corinthians e Novorizontino?', resposta: 'Segundo a Gazeta Esportiva, eram 30 jogos antes da semifinal de 2026, com 16 vitórias do Corinthians, 7 do Novorizontino e 7 empates. Na semifinal, o Tigre venceu por 1 a 0.' },
     ],
     enquete: { pergunta: 'Qual o seu palpite para a estreia em Itaquera?', opcoes: ['Vitória do Tigre', 'Empate', 'Vitória do Corinthians'] },
@@ -6737,7 +6733,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     capa_mobile: '/img/materias/corinthians-x-furia-novorizontino-onde-assistir-horario-ingressos-escalacoes-paulistao-2027-mobile.webp',
     credito_capa: 'Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2027-01-08T10:00:00-03:00',
-    fonte_nome: 'FPF (tabela via Itatiaia e Placar), Diário do Grande ABC, Meio & Mensagem, Gazeta Esportiva, Band, Lance!, Revista Oeste, O Liberal, O Povo, Bem Paraná, Placar, EmSampa',
+    fonte_nome: 'FPF (tabela detalhada de 22/12/2026), Diário do Grande ABC, Meio & Mensagem, Gazeta Esportiva, Band, Lance!, Revista Oeste, O Liberal, O Povo, Bem Paraná, Placar, EmSampa',
     fonte_url: 'https://www.onovorizontino.com.br/tabela',
   },
   {

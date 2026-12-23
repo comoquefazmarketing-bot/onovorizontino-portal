@@ -168,7 +168,7 @@ export type Painel = Awaited<ReturnType<typeof painel>>;
 
 // ─── Painel de SEO e audiência (admin) ──────────────────────────────────────────────────────────────────
 // Metas da semana da estreia (palavras do Felipe, 14/12): 750 visitantes e 4.000 páginas vistas entre 10 e 16/01/2027.
-export const META_ESTREIA = { inicio: '2027-01-10', fim: '2027-01-16', visitantes: 750, paginas: 4000, partida: { visitantes: 179, paginas: 1114, semana: '7 a 13/12' } };
+export const META_ESTREIA = { inicio: '2027-01-09', fim: '2027-01-15', visitantes: 750, paginas: 4000, partida: { visitantes: 179, paginas: 1114, semana: '7 a 13/12' } };
 
 /** Busca orgânica, páginas de entrada, desempenho das matérias e a meta da estreia. */
 export async function painelSeo() {

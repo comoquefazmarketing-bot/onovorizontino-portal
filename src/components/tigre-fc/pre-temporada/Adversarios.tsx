@@ -19,7 +19,7 @@ export default function Adversarios() {
       {aba === 'paulista' ? (
         <>
           <p className="mb-6 max-w-2xl text-zinc-400">
-            A primeira competição com o nome FURIA Novorizontino. Estreia no dia 10 de janeiro contra o Corinthians, fora de
+            A primeira competição com o nome FURIA Novorizontino. Estreia no dia 9 de janeiro contra o Corinthians, fora de
             casa, e o Jorjão recebe a torcida já no dia 13, contra o Capivariano.
           </p>
           <h3 className="mb-3 text-sm font-black uppercase tracking-widest text-yellow-500">Tabela do Tigre · 1ª fase</h3>

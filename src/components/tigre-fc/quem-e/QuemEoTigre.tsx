@@ -7,6 +7,7 @@ import { ELENCO_2027, POSICAO_LABEL, type Posicao } from '@/data/tigre-fc-2027';
 import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 import { vibrar } from '@/lib/tigre-fc/vibrar';
+import { som } from '@/lib/tigre-fc/som';
 import ArteStory from './ArteStory';
 import { capturarPng } from '@/lib/tigre-fc/captura';
 import { compartilharArte, ehAndroid, prepararArte, type ArteCompartilhavel } from '@/lib/tigre-fc/compartilhar-arte';
@@ -113,6 +114,7 @@ export default function QuemEoTigre() {
       const chutes = [...jogo.chutes, { id, nome: a.nome, c: d.comparacao, acertou: d.acertou }];
       const fim = d.acertou ? 'ganhou' : tentativa >= MAX ? 'perdeu' : null;
       setJogo({ ...jogo, chutes, fim, revelado: d.revelado ?? null });
+      if (d.acertou) som.festa(); else som.errado();
       if (fim) {
         fecharJogo(fim === 'ganhou', tentativa, jogo.numero);
         // A foto está no topo da página: sobe para o torcedor ver a carta virar; as partículas saem no meio do giro

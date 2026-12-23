@@ -110,7 +110,7 @@ export const AGENTES: AgenteEscritorio[] = [
       'Fechar cada rodada sem erro e avisar quando algo travar.',
       'Coordenar a equipe do Tigre FC e as vagas abertas que você aprovar.',
     ],
-    lembretes: ['08/01: checagem geral do site e do Tigre FC.', '10/01: estreia no Paulistão, Corinthians x FURIA Novorizontino, fora.'],
+    lembretes: ['08/01: checagem geral do site e do Tigre FC.', '09/01: estreia no Paulistão, Corinthians x FURIA Novorizontino, fora.'],
     status: 'trabalhando', statusTexto: 'Lendo ao vivo…',
   },
   {
@@ -118,8 +118,8 @@ export const AGENTES: AgenteEscritorio[] = [
     horario: 'Em todo jogo do FURIA Novorizontino',
     funcao: 'Narra os lances ao vivo no portal e, no apito final, monta a matéria de resultado.',
     limite: 'Só usa o que a fonte do jogo registrou.',
-    lembretes: ['Primeiro jogo: 10/01 contra o Corinthians. Em casa: 13/01 contra o Capivariano.'],
-    status: 'aguardando', statusTexto: 'Sem jogo hoje: aquece para 10/01',
+    lembretes: ['Primeiro jogo: 09/01 contra o Corinthians. Em casa: 12/01 contra o Capivariano.'],
+    status: 'aguardando', statusTexto: 'Sem jogo hoje: aquece para 09/01',
   },
   {
     // Contratado em 23/12 como redator de teste; no mesmo dia o Felipe tirou do teste: publica sozinho o anúncio oficial.
@@ -142,7 +142,7 @@ export const AGENTES: AgenteEscritorio[] = [
       'Título em Anton, caixa alta, em branco e amarelo; textos em Inter.',
       'Selo amarelo com o tema e crédito de foto, fonte e arte no rodapé.',
     ],
-    lembretes: ['Você posta as artes: elas ficam prontas na pasta do portal.'],
+    lembretes: ['O quadro de direções é lido de hora em hora, das 8h às 22h: o andamento volta escrito no próprio quadro.'],
     status: 'aguardando', statusTexto: 'Próxima arte do dia: 18h',
   },
   {
@@ -168,7 +168,7 @@ export const AGENTES: AgenteEscritorio[] = [
     horario: 'Sempre que você chama',
     funcao: 'Editor-supervisor do portal: separa o urgente do que espera, acompanha itens amarelos, pautas e patrocínio, calibra o Termômetro e cobra as metas da estreia.',
     limite: 'Publicar, enviar e postar sempre esperam o seu sim.',
-    lembretes: ['Meta da semana da estreia (10/01): 750 visitantes e 4.000 páginas vistas.', '10 primeiros apoiadores e 1 patrocinador local.'],
+    lembretes: ['Meta da semana da estreia (09/01): 750 visitantes e 4.000 páginas vistas.', '10 primeiros apoiadores e 1 patrocinador local.'],
     status: 'trabalhando', statusTexto: 'Montando este escritório',
   },
   {
@@ -250,8 +250,8 @@ export const AGENTES: AgenteEscritorio[] = [
     horario: 'Depois de cada jogo, antes de o ranking fechar',
     funcao: 'Confere os pontos e os scouts de cada jogador do Tigre FC com a estatística oficial antes de o ranking da rodada fechar, e avisa você se algo não bater ou travar.',
     limite: 'Só confere e avisa. Se algo grave não bater, segura o fechamento por até 3 h. Nunca muda ponto, placar ou scout.',
-    lembretes: ['No ar desde 22/12. Desliga com TIGRE_FC_CONFERENCIA=off na Vercel.', '10/01: primeira rodada de verdade, na estreia do Paulistão.'],
-    status: 'aguardando', statusTexto: 'No ar desde 22/12 · primeira rodada em 10/01',
+    lembretes: ['No ar desde 22/12. Desliga com TIGRE_FC_CONFERENCIA=off na Vercel.', '09/01: primeira rodada de verdade, na estreia do Paulistão.'],
+    status: 'aguardando', statusTexto: 'No ar desde 22/12 · primeira rodada em 09/01',
   },
   {
     id: 'engajamento', setor: 'operacoes', nome: 'Júlia', apelido: 'Engajamento', cargo: 'Engajamento do Tigre FC', ala: 'claude', numero: 20, cor: '#4ADE80', acessorio: 'microfone',
@@ -281,8 +281,8 @@ export const VAGAS: Vaga[] = [];
 export const METAS = [
   { prazo: '28/12', texto: 'E-mails de janeiro programados' },
   { prazo: '08/01', texto: 'Checagem geral do site e do Tigre FC' },
-  { prazo: '10/01', texto: 'Semana da estreia: 750 visitantes e 4.000 páginas vistas' },
-  { prazo: '10/01', texto: '10 primeiros apoiadores e 1 patrocinador local' },
+  { prazo: '09/01', texto: 'Semana da estreia: 750 visitantes e 4.000 páginas vistas' },
+  { prazo: '09/01', texto: '10 primeiros apoiadores e 1 patrocinador local' },
 ];
 
 export const CHEFE = {
@@ -293,7 +293,7 @@ export const CHEFE = {
     { data: '28/12', texto: 'Prazo para programar os e-mails de janeiro' },
     { data: '02/01', texto: 'Copinha em Jaú (grupo 11)' },
     { data: '08/01', texto: 'Checagem geral do site e do Tigre FC' },
-    { data: '10/01', texto: 'Estreia: Corinthians x FURIA Novorizontino (fora)' },
-    { data: '13/01', texto: 'FURIA Novorizontino x Capivariano (casa)' },
+    { data: '09/01', texto: 'Estreia: Corinthians x FURIA Novorizontino (fora, 16h)' },
+    { data: '12/01', texto: 'FURIA Novorizontino x Capivariano (casa, 19h)' },
   ],
 };

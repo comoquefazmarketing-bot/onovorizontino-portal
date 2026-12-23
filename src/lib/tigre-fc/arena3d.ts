@@ -100,6 +100,32 @@ function torcida(leve: boolean) {
   return new THREE.Points(g, m);
 }
 
+/** Poeira e torrões que sobem quando a carta bate no gramado. Um Points só, animado na placa de vídeo. */
+const POR_IMPACTO = 60, IMPACTOS = 12;
+function poeira() {
+  const n = POR_IMPACTO * IMPACTOS, g = new THREE.BufferGeometry();
+  const nova = (k: number) => new THREE.BufferAttribute(new Float32Array(n * k), k);
+  g.setAttribute('position', nova(3)); g.setAttribute('vel', nova(3)); g.setAttribute('dado', nova(4)); // dado: nascimento, vida, tamanho, tipo (0 poeira, 1 torrão)
+  const d = g.attributes.dado as THREE.BufferAttribute; for (let i = 0; i < n; i++) d.setXYZW(i, -99, 1, 0, 0);
+  const m = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, esc: { value: 600 }, luz: { value: 1 } },
+    vertexShader: `attribute vec3 vel; attribute vec4 dado; uniform float t, esc; varying float va; varying float tipo; varying float semente;
+      void main(){ float k = t - dado.x; float u = k / dado.y; tipo = dado.w; semente = fract(dado.z*7.13);
+        if (u < 0. || u > 1.) { gl_Position = vec4(2.,2.,2.,1.); gl_PointSize = 0.; va = 0.; return; }
+        float ar = tipo > .5 ? k : (1. - exp(-3.2*k))/3.2; vec3 p = position + vel*ar; p.y += tipo > .5 ? -13.*k*k : .9*k; p.y = max(p.y, .06);
+        va = tipo > .5 ? 1. - smoothstep(.7,1.,u) : smoothstep(0.,.06,u)*pow(1.-u,1.4)*.72;
+        vec4 mv = modelViewMatrix*vec4(p,1.); gl_Position = projectionMatrix*mv;
+        gl_PointSize = clamp((tipo > .5 ? dado.z : dado.z*(.55+2.1*sqrt(u)))*esc/-mv.z, 0., 420.); }`,
+    fragmentShader: `uniform float luz; varying float va; varying float tipo; varying float semente;
+      void main(){ vec2 q = gl_PointCoord - .5; float d = length(q);
+        if (tipo > .5) { if (max(abs(q.x),abs(q.y)) > .42) discard; gl_FragColor = vec4(mix(vec3(.16,.30,.08), vec3(.30,.20,.10), step(.5,semente))*(.3+.7*luz), va); }
+        else { float a = smoothstep(.5,.04,d)*va; if (a < .01) discard; gl_FragColor = vec4(mix(vec3(.66,.57,.40), vec3(.86,.80,.62), semente)*(.25+.75*luz), a); }
+        #include <colorspace_fragment>
+      }`,
+  });
+  const p = new THREE.Points(g, m); p.frustumCulled = false; p.renderOrder = 5; return p;
+}
+
 function brilho() {
   const [c, g] = tela(128, 128); const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
   r.addColorStop(0, 'rgba(255,252,235,1)'); r.addColorStop(.18, 'rgba(255,245,205,.75)'); r.addColorStop(.5, 'rgba(255,230,150,.16)'); r.addColorStop(1, 'rgba(255,230,150,0)');
@@ -135,7 +161,10 @@ export class Arena3D {
   cena = new THREE.Scene(); cam = new THREE.PerspectiveCamera(52, 1, .5, 420); render: THREE.WebGLRenderer;
   private pontos: THREE.Points; private campo: THREE.Mesh; private estrutura: THREE.Mesh[] = [];
   private torres: { luz: THREE.Sprite; feixe: THREE.Mesh; v: number }[] = []; private led: THREE.Texture; private telao: { c: HTMLCanvasElement; g: CanvasRenderingContext2D; t: THREE.Texture; chave: string };
-  private tigre: HTMLImageElement | null = null; private papel?: THREE.Points; private cartas: { m: THREE.Mesh; onda: THREE.Mesh; em: number; base: THREE.Vector3 }[] = [];
+  private tigre: HTMLImageElement | null = null; private papel?: THREE.Points; private cartas: { m: THREE.Mesh; onda: THREE.Mesh; em: number; base: THREE.Vector3; bateu: boolean }[] = [];
+  private po = poeira(); private vez = 0; private tremor = 0;
+  /** Chamado no quadro exato em que a carta toca o gramado. */
+  aoImpacto: (i: number) => void = () => {};
   private anterior = 0; private lentos = 0; private quadros = 0; private raf = 0; private vivo = true; private ativo = true; private tam = [0, 0]; private dpr: number;
   aoQuadro: (t: number, dt: number) => void = () => {};
   tempo = 0;
@@ -148,7 +177,7 @@ export class Arena3D {
     this.campo = gramado(); this.cena.add(this.campo);
     const chao = new THREE.Mesh(new THREE.PlaneGeometry(300, 340), new THREE.MeshBasicMaterial({ color: 0x0c0d0f })); chao.rotation.x = -Math.PI / 2; chao.position.y = -.08; this.cena.add(chao); this.estrutura.push(chao);
     for (const f of [faixa(1.4, 1.2, 22.5, 16, 0x17181c), faixa(1.4, 0, 1.4, 1.2, 0x222329), faixa(23, 16, 23, 25, 0x101115), faixa(23, 25, 11, 23.4, 0x1b1d22)]) { this.estrutura.push(f); this.cena.add(f); }
-    this.pontos = torcida(leve); this.cena.add(this.pontos);
+    this.pontos = torcida(leve); this.cena.add(this.pontos); this.cena.add(this.po);
     // Placas de LED em volta do campo
     const [lc, lg] = tela(2048, 64); lg.fillStyle = '#0a0a0a'; lg.fillRect(0, 0, 2048, 64); lg.font = 'italic 900 46px Inter, Arial'; lg.textBaseline = 'middle';
     ['TIGRE FC', 'NOVO HORIZONTE', 'SÉRIE A 2027', 'O NOVORIZONTINO'].forEach((x, i) => { if (i % 2) { lg.fillStyle = '#f5c400'; lg.fillRect(i * 512, 0, 512, 64); } lg.fillStyle = i % 2 ? '#0a0a0a' : '#ffd21f'; lg.textAlign = 'center'; lg.fillText(x, i * 512 + 256, 35); });
@@ -187,7 +216,7 @@ export class Arena3D {
     let soma = 0;
     this.torres.forEach((t, i) => { t.v = v[i] ?? 0; soma += t.v; t.luz.material.opacity = t.v; (t.feixe.material as THREE.MeshBasicMaterial).opacity = t.v * .8; t.feixe.visible = t.v > .01; });
     const l = soma / this.torres.length; (this.campo.material as THREE.MeshBasicMaterial).color.setScalar(.06 + l * .94);
-    (this.pontos.material as THREE.ShaderMaterial).uniforms.luz.value = l;
+    (this.pontos.material as THREE.ShaderMaterial).uniforms.luz.value = l; (this.po.material as THREE.ShaderMaterial).uniforms.luz.value = l;
   }
   festa(v: number) { (this.pontos.material as THREE.ShaderMaterial).uniforms.festa.value = v; }
 
@@ -208,10 +237,23 @@ export class Arena3D {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 10.55), new THREE.MeshBasicMaterial({ map: tx[i], transparent: true, alphaTest: .4, side: THREE.DoubleSide, fog: false })); m.geometry.translate(0, 5.3, 0);
       const base = noCampo(j.x, j.y); m.position.copy(base); m.visible = false; this.cena.add(m);
       const onda = new THREE.Mesh(new THREE.RingGeometry(.86, 1, 48), new THREE.MeshBasicMaterial({ color: 0xffd21f, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); onda.rotation.x = -Math.PI / 2; onda.position.set(base.x, .12, base.z); this.cena.add(onda);
-      this.cartas.push({ m, onda, em: Infinity, base });
+      this.cartas.push({ m, onda, em: Infinity, base, bateu: false });
     });
   }
   entrar(i: number, em = this.tempo) { if (this.cartas[i] && this.cartas[i].em === Infinity) this.cartas[i].em = em; }
+
+  /** Levanta a nuvem de poeira em volta da carta e treme a câmera. */
+  private bater(b: THREE.Vector3) {
+    const g = this.po.geometry, pos = g.attributes.position as THREE.BufferAttribute, vel = g.attributes.vel as THREE.BufferAttribute, d = g.attributes.dado as THREE.BufferAttribute;
+    const z = (this.vez++ % IMPACTOS) * POR_IMPACTO;
+    for (let i = 0; i < POR_IMPACTO; i++) {
+      const a = (i / POR_IMPACTO) * Math.PI * 2 * 3 + Math.random() * .5, torrao = i % 3 === 0, r = 2 + Math.random() * 1.6, f = torrao ? 3 + Math.random() * 7 : 9 + Math.random() * 12;
+      pos.setXYZ(z + i, b.x + Math.cos(a) * r, .2, b.z + Math.sin(a) * r * .7);
+      vel.setXYZ(z + i, Math.cos(a) * f, torrao ? 8 + Math.random() * 9 : 1.5 + Math.random() * 11, Math.sin(a) * f * .8);
+      d.setXYZW(z + i, this.tempo, torrao ? .8 + Math.random() * .4 : .9 + Math.random() * .8, torrao ? .22 + Math.random() * .28 : 1.7 + Math.random() * 2.1, torrao ? 1 : 0);
+    }
+    pos.needsUpdate = vel.needsUpdate = d.needsUpdate = true; this.tremor = Math.min(1.4, this.tremor + .9);
+  }
 
   chuva() {
     if (this.papel) return; const n = 700, p = new Float32Array(n * 3), c = new Float32Array(n * 3);
@@ -225,17 +267,23 @@ export class Arena3D {
   private medir() {
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h || (w === this.tam[0] && h === this.tam[1])) return;
     this.tam = [w, h]; this.render.setPixelRatio(this.dpr); this.render.setSize(w, h, false); this.cam.aspect = w / h; this.cam.fov = w < h ? 62 : 46; this.cam.updateProjectionMatrix();
-    (this.pontos.material as THREE.ShaderMaterial).uniforms.esc.value = (h * this.dpr) / (2 * Math.tan((this.cam.fov * Math.PI) / 360));
+    const esc = (h * this.dpr) / (2 * Math.tan((this.cam.fov * Math.PI) / 360));
+    (this.pontos.material as THREE.ShaderMaterial).uniforms.esc.value = esc; (this.po.material as THREE.ShaderMaterial).uniforms.esc.value = esc;
   }
 
   desenhar(dt: number) {
     this.tempo += dt; this.medir(); const t = this.tempo;
     (this.pontos.material as THREE.ShaderMaterial).uniforms.t.value = t; this.led.offset.x = t * .035;
+    (this.po.material as THREE.ShaderMaterial).uniforms.t.value = t;
     this.aoQuadro(t, dt);
+    if (this.tremor > .01) { const f = this.tremor * .42; this.cam.position.x += Math.sin(t * 71) * f; this.cam.position.y += Math.sin(t * 93 + 1) * f * .8; this.cam.rotation.z += Math.sin(t * 58) * f * .022; this.tremor *= Math.exp(-dt * 7.5); }
     this.torres.forEach((o, i) => o.feixe.lookAt(Math.sin(t * .42 + i * 1.7) * 20, 0, Math.cos(t * .34 + i * 2.1) * 30));
     for (const c of this.cartas) {
       const k = t - c.em; if (k < 0 || c.em === Infinity) continue;
+      if (k >= .42 && !c.bateu) { c.bateu = true; this.bater(c.base); this.aoImpacto(this.cartas.indexOf(c)); }
       c.m.visible = true; const q = Math.min(1, k / .42); const y = k < .42 ? 26 * (1 - q * q) : Math.abs(Math.sin((k - .42) * 9)) * 1.5 * Math.exp(-(k - .42) * 5.5);
+      // amassa ao bater e volta
+      const am = k > .42 ? Math.exp(-(k - .42) * 13) * .2 : 0; c.m.scale.set(1 + am, 1 - am * 1.25, 1);
       c.m.position.y = y; c.m.rotation.y = Math.atan2(this.cam.position.x - c.base.x, this.cam.position.z - c.base.z) + (1 - q) * Math.PI * 2;
       const o = k - .42; const mat = c.onda.material as THREE.MeshBasicMaterial; if (o > 0 && o < .9) { c.onda.scale.setScalar(2 + saida(o / .9) * 13); mat.opacity = 1 - o / .9; } else mat.opacity = 0;
     }

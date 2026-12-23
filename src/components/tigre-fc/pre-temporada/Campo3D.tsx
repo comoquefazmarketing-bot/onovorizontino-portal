@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import CardFifa from './CardFifa';
 import { SombrasHolofote, BrilhoHolofote, TorresHolofote } from './Holofotes';
+import { som } from '@/lib/tigre-fc/som';
 import { projetar, desprojetar } from '@/lib/tigre-fc/perspectiva';
 import { FORMACOES, type Atleta2027, type Posicao } from '@/data/tigre-fc-2027';
 
@@ -49,6 +50,20 @@ const limitarY = (y: number) => Math.min(97, Math.max(0, y));
 
 const LIMIAR_TOQUE = 6;     // px: abaixo disso é toque, não arraste
 const RAIO_TROCA = 9;       // unidades de campo para trocar de lugar com outro card
+
+/** Poeira ao redor do pé da carta: bolinhas de vida curta, criadas e removidas na hora (sem re-render). */
+function levantarPoeira(el: HTMLElement, delay: number) {
+  for (let i = 0; i < 9; i++) {
+    const p = document.createElement('i'); p.className = 'tfc-poeira'; p.setAttribute('aria-hidden', 'true'); el.appendChild(p);
+    const lado = i / 8 * 2 - 1, dx = lado * (34 + Math.random() * 22), dy = -(6 + Math.random() * 20) * (1.2 - Math.abs(lado) * .6);
+    const a = p.animate([
+      { transform: 'translate(-50%,-50%) scale(.25)', opacity: 0 },
+      { transform: `translate(calc(-50% + ${dx * .6}px), calc(-50% + ${dy * .5}px)) scale(1)`, opacity: .8, offset: .22 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.9)`, opacity: 0 },
+    ], { duration: 620 + Math.random() * 260, delay, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'both' });
+    a.onfinish = a.oncancel = () => p.remove();
+  }
+}
 
 /** Vida no estádio: flashes na arquibancada, telão piscando e dois feixes varrendo o gramado. */
 function EstadioVivo() {
@@ -100,10 +115,13 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
     const novos = slots.filter((s) => agora[s.id] && agora[s.id] !== antes[s.id]);
     if (!novos.length) return;
     try { navigator.vibrate?.(30); } catch { /* sem vibração (iPhone) */ }
+    novos.forEach((_, i) => setTimeout(() => som.impacto(novos.length > 1 ? .35 : .6), i * 70 + 225));
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // o campo inteiro sente a batida
+    ref.current?.querySelector('.tfc-cena > img')?.animate([{ transform: 'none' }, { transform: 'translateY(3px) scale(1.006)' }, { transform: 'translateY(-2px)' }, { transform: 'none' }], { duration: 240, delay: 215, iterations: Math.min(4, novos.length) });
     novos.forEach((s, i) => {
       const el = ref.current?.querySelector<HTMLElement>(`[data-slot="${s.id}"]`); if (!el) return;
-      const delay = i * 70;
+      const delay = i * 70; levantarPoeira(el, delay + 215);
       el.querySelector('.tfc-corpo')?.animate([
         { transform: 'translateY(-26px) scale(1.4)', opacity: 0 },
         { transform: 'translateY(2px) scale(.94)', opacity: 1, offset: .55 },
@@ -147,11 +165,12 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
   function up(e: React.PointerEvent) {
     const a = arraste.current; arraste.current = null;
     if (!a) return;
-    if (!a.moveu) { setVivo(null); onTocar(a.id); return; }
+    if (!a.moveu) { setVivo(null); som.toque(); onTocar(a.id); return; }
     const p = emCampo(e.clientX, e.clientY);
     const alvo = alvoDeTroca(a.id, p.x, p.y);
     // Guarda a posição "real" (sem o deslocamento do setor) para o arrastar seguir o dedo 1:1
     if (alvo) onTrocar(a.id, alvo); else onMover(a.id, { x: p.x, y: limitarY(p.y - (dy[a.id] ?? 0)) });
+    som.impacto(.2);
     if (typeof navigator !== 'undefined' && 'vibrate' in navigator) navigator.vibrate?.(12);
     setVivo(null);
   }

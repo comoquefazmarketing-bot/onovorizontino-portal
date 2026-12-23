@@ -21,8 +21,8 @@ const PONTO: Record<StatusAgente, string> = { trabalhando: 'bg-green-500', aguar
 const fmt = (iso: string) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
 const setorNome = (id: string) => SETORES.find((s) => s.id === id)?.nome ?? id;
 const supervisorDe = (setor: string) => AGENTES.find((a) => a.setor === setor && a.supervisor);
-const FOCO = 'Foco do escritório: bater a meta até a estreia do Paulistão (10/01): 750 visitantes e 4.000 páginas vistas na semana.';
-const diasEstreia = () => Math.max(0, Math.ceil((Date.parse('2027-01-10T00:00:00-03:00') - Date.now()) / 86_400_000));
+const FOCO = 'Foco do escritório: bater a meta até a estreia do Paulistão (09/01): 750 visitantes e 4.000 páginas vistas na semana.';
+const diasEstreia = () => Math.max(0, Math.ceil((Date.parse('2027-01-09T00:00:00-03:00') - Date.now()) / 86_400_000));
 
 type Reconhecedor = { lang: string; interimResults: boolean; continuous: boolean; start: () => void; stop: () => void;
   onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null; onend: (() => void) | null; onerror: (() => void) | null };

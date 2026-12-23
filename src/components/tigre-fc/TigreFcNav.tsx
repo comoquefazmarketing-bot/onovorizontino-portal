@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Avisos from './Avisos';
+import BotaoSom from './BotaoSom';
 
 const ABAS: { href: string; rotulo: string; ativo: (p: string) => boolean }[] = [
   { href: '/tigre-fc', rotulo: 'Início', ativo: (p) => p === '/tigre-fc' },
@@ -38,6 +39,7 @@ export default function TigreFcNav() {
             );
           })}
         </ul>
+        <BotaoSom className="!h-10 !w-10" />
         <Avisos />
       </div>
     </nav>

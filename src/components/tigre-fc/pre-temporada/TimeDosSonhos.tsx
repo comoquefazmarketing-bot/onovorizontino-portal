@@ -12,6 +12,7 @@ import SalvoNaConta from '../SalvoNaConta';
 import dynamic from 'next/dynamic';
 import NumeroRolante from '../NumeroRolante';
 import { vibrar } from '@/lib/tigre-fc/vibrar';
+import { som } from '@/lib/tigre-fc/som';
 
 interface Estado {
   formacao: string;
@@ -85,6 +86,7 @@ export default function TimeDosSonhos() {
     if (!pronto) return;
     const completo = preenchidos === 11;
     if (completo && !completoAntes.current) {
+      setTimeout(() => som.festa(), 900);
       import('canvas-confetti').then((m) => m.default({ particleCount: 140, spread: 75, origin: { y: 0.7 }, colors: ['#F5C400', '#ffffff', '#000000'] })).catch(() => {});
       setAviso('Time completo! Toque num jogador para escolher o capitão (ele ganha o card LENDA dourado) e compartilhe.');
     }
@@ -307,7 +309,7 @@ export default function TimeDosSonhos() {
           idsUsados={idsUsados}
           onFechar={() => setSlotAberto(null)}
           onEscolher={(esc) => escolher(slotAtual.id, esc)}
-          onCapitao={() => { vibrar([25, 40, 25]); setEstado((e) => ({ ...e, capitao: slotAtual.id })); setSlotAberto(null); }}
+          onCapitao={() => { vibrar([25, 40, 25]); som.capitao(); setEstado((e) => ({ ...e, capitao: slotAtual.id })); setSlotAberto(null); }}
         />
       )}
     </div>

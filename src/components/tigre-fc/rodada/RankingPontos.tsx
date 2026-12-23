@@ -32,7 +32,7 @@ export default function RankingPontos({ escopo }: { escopo: 'geral' | 'rodada' |
   }
   if (!d.ranking.length) {
     return (
-      <Vazio titulo="Bola ainda não rolou" texto="O ranking de pontos começa na primeira rodada do Paulistão, em 10 de janeiro. Até lá, vale o XP da pré-temporada.">
+      <Vazio titulo="Bola ainda não rolou" texto="O ranking de pontos começa na primeira rodada do Paulistão, em 9 de janeiro. Até lá, vale o XP da pré-temporada.">
         <Link href="/tigre-fc/escalar" className="mt-6 inline-block border border-yellow-500/50 px-6 py-4 text-[11px] font-black uppercase tracking-widest text-yellow-400" style={{ clipPath: corte(10) }}>Ver a rodada</Link>
       </Vazio>
     );

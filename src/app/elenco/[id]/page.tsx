@@ -84,7 +84,7 @@ export default async function Page({ params }: Props) {
         <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
           <Num v={n.jogos} r="Jogos" /><Num v={n.minutos} r="Minutos" /><Num v={n.gols} r="Gols" /><Num v={n.assist} r="Assist." /><Num v={n.amarelos} r="Amarelos" /><Num v={n.vermelhos} r="Vermelhos" />
         </div>
-        {n.jogos === 0 && <p className="mt-2 text-xs text-zinc-500">Os números começam a contar na estreia do Paulistão, em 10 de janeiro.</p>}
+        {n.jogos === 0 && <p className="mt-2 text-xs text-zinc-500">Os números começam a contar na estreia do Paulistão, em 9 de janeiro.</p>}
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl border border-[#F5C400]/40 bg-gradient-to-br from-[#F5C400]/10 to-transparent p-5">

@@ -15,6 +15,7 @@ export async function ganharXp(acao: 'time_sonhos' | 'leitura', ref?: string): P
 
 export function mostrarXp(xp: number, texto = 'XP') {
   if (typeof document === 'undefined' || !xp) return;
+  import('./som').then((m) => m.som.moeda()).catch(() => {});
   // Avisa quem estiver ouvindo (ex.: a tela de "subiu de nível") que o XP mudou
   window.dispatchEvent(new CustomEvent('tfc:xp', { detail: xp }));
   const el = document.createElement('div');

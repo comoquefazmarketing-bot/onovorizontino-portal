@@ -31,8 +31,8 @@ export async function GET(req: NextRequest) {
   if (!dbDisponivel) return NextResponse.json({ ok: false, motivo: 'sem-banco' });
   if (!(await dentroDoLimite(`auto:${idCliente(req)}`, 12, 600))) return NextResponse.json({ ok: false, motivo: 'limite' }, { status: 429 });
   try { const r = await rodarAutomacao('http'); console.info(`[auto] chamada · ${req.headers.get('user-agent')?.slice(0, 40) ?? '?'} · ${JSON.stringify((r as { feito?: string[] }).feito ?? [])}`);
-    // Quadro de direções do Felipe: só no agendador do GitHub, para não pesar na visita do torcedor
-    if (req.headers.get('user-agent')?.startsWith('tigre-fc-agendador')) await cicloDirecoes().catch((e) => console.warn('[direcoes]', String((e as Error).message).slice(0, 160)));
+    // Quadro de direções do Felipe: só nos agendadores (GitHub e Vercel), para não pesar na visita do torcedor
+    if (/^(tigre-fc-agendador|vercel-cron)/.test(req.headers.get('user-agent') ?? '')) await cicloDirecoes().catch((e) => console.warn('[direcoes]', String((e as Error).message).slice(0, 160)));
     return NextResponse.json(r); }
   catch (e) { return NextResponse.json({ ok: false, motivo: String((e as Error).message).slice(0, 120) }, { status: 500 }); }
 }

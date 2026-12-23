@@ -45,7 +45,7 @@ export function montarEscritorioFoto(el: HTMLDivElement, agentes: AgenteEscritor
   const fmt = (n: number | null) => (n === null ? '—' : n.toLocaleString('pt-BR'));
   const desenharTelao = () => {
     const d = dadosTelao;
-    const topo = placarJogo ? `AO VIVO · TIGRE ${placarJogo.nov} x ${placarJogo.adv} ${placarJogo.adversario.toUpperCase()}` : 'FOCO: META ATÉ A ESTREIA · 10/01';
+    const topo = placarJogo ? `AO VIVO · TIGRE ${placarJogo.nov} x ${placarJogo.adv} ${placarJogo.adversario.toUpperCase()}` : 'FOCO: META ATÉ A ESTREIA · 09/01';
     const v = d?.semanaVisitantes ?? null, p = d?.semanaPaginas ?? null;
     const barra = (atual: number | null, meta: number) => `<div style="height:4px;background:#1f2937;margin:1px 0 3px"><div style="height:4px;width:${atual === null ? 0 : Math.min(100, (atual / meta) * 100)}%;background:#f5c400"></div></div>`;
     telao.innerHTML = `<div style="background:#f5c400;color:#0b0b0c;font:900 6px Arial;padding:2px 3px;white-space:nowrap">${topo}</div>

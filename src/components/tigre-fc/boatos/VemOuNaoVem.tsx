@@ -7,6 +7,7 @@ import Avatar from '@/components/tigre-fc/jogador/Avatar';
 import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 import { vibrar } from '@/lib/tigre-fc/vibrar';
+import { som } from '@/lib/tigre-fc/som';
 import { capturarPng } from '@/lib/tigre-fc/captura';
 import ArteBoato from './ArteBoato';
 
@@ -43,12 +44,12 @@ export default function VemOuNaoVem() {
       if (novos.length) localStorage.setItem('tfc27:boatos-comemorados', JSON.stringify([...vistos, ...novos].slice(-60)));
     } catch { return; }
     if (!novos.length) return;
-    vibrar([40, 30, 60]);
+    vibrar([40, 30, 60]); som.festa();
     import('canvas-confetti').then((m) => m.default({ particleCount: 130, spread: 85, origin: { y: 0.5 }, colors: ['#F5C400', '#FFE27A', '#111111', '#ffffff'], disableForReducedMotion: true })).catch(() => {});
   }, [d]);
 
   async function cravar(b: Boato, vem: boolean) {
-    setAviso(null); vibrar(35);
+    setAviso(null); vibrar(35); som.confirmar();
     // Mostra na hora (otimista) e confirma com o servidor
     setD((x) => x && { ...x, boatos: x.boatos.map((y) => (y.id === b.id ? { ...y, meu: vem, vem: y.vem + (vem ? 1 : 0), naoVem: y.naoVem + (vem ? 0 : 1) } : y)) });
     try {

@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { vibrar } from '@/lib/tigre-fc/vibrar';
+import { arquibancada, som } from '@/lib/tigre-fc/som';
+import BotaoSom from '../BotaoSom';
 import type { SlotCampo } from '../pre-temporada/Campo3D';
 import type { Arena3D as Arena, JogadorArena, Quadro } from '@/lib/tigre-fc/arena3d';
 
@@ -11,7 +13,7 @@ const ORDEM: Record<string, number> = { GOL: 0, LAT: 1, ZAG: 1, VOL: 2, MEI: 3, 
 const NOME: Record<string, string> = { GOL: 'Goleiro', LAT: 'Lateral', ZAG: 'Zagueiro', VOL: 'Volante', MEI: 'Meia', ATA: 'Atacante' };
 const INICIO = 2.1, PASSO = 0.92;
 
-export default function EntradaEmCampo({ slots, capitao, nomeTime, onFechar, onCompartilhar }: { slots: SlotCampo[]; capitao: string | null; nomeTime: string; onFechar: () => void; onCompartilhar: () => void }) {
+export default function EntradaEmCampo({ slots, capitao, nomeTime, onFechar, onCompartilhar, rotuloAcao = 'Salvar e compartilhar' }: { rotuloAcao?: string; slots: SlotCampo[]; capitao: string | null; nomeTime: string; onFechar: () => void; onCompartilhar: () => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const arena = useRef<Arena | null>(null);
   const [atual, setAtual] = useState(-1);
@@ -33,20 +35,24 @@ export default function EntradaEmCampo({ slots, capitao, nomeTime, onFechar, onC
         if (!vivo || !ref.current) return;
         const a = new Arena3D(ref.current); arena.current = a;
         await a.porJogadores(time); if (!vivo) return;
-        const final = INICIO + time.length * PASSO; let ultimo = -1, acabou = false;
-        const plano = (i: number, k: number): Quadro => { const p = noCampo(time[i].x, time[i].y), l = i % 2 ? 1 : -1; return { pos: [p.x + l * (7 - k * 3), 3.4 + k * 1.4, p.z + 17 - k * 2.5], olha: [p.x + l * .6, 6.4, p.z] }; };
+        const final = INICIO + time.length * PASSO; let ultimo = -1, acabou = false, luz = 0;
+        // Som, vibração e poeira saem juntos, no quadro em que a carta toca o gramado
+        a.aoImpacto = (i) => { som.impacto(time[i]?.capitao ? 1 : .8); vibrar(time[i]?.capitao ? [35, 30, 60] : 30); if (time[i]?.capitao && !acabou) som.capitao(); };
+        arquibancada(.15);
+        const plano = (i: number, k: number): Quadro => { const p = noCampo(time[i].x, time[i].y), l = i % 2 ? 1 : -1; return { pos: [p.x + l * (7 - k * 3), 3.4 + k * 1.4, p.z + 17 - k * 2.5], olha: [p.x + l * .6, window.innerHeight > window.innerWidth ? 2.6 : 5.4, p.z] }; }; // no celular a carta sobe na tela: a tarja não cobre a batida
         a.aoQuadro = (t) => {
           const acende = (s: number) => { const k = t - s; return k < 0 ? 0 : k < .2 ? (Math.sin(k * 100) > 0 ? .8 : .1) : 1; };
           a.luzes([acende(.45), acende(.8), acende(1.15), acende(1.5)]);
+          [.45, .8, 1.15, 1.5].forEach((s, n) => { if (t >= s && luz === n) { luz = n + 1; if (t < s + .5) som.refletor(); arquibancada(.2 + n * .12); } });
           a.festa(t > final ? 1 : t > 1.5 ? .5 : .05);
           const abre: Quadro = { pos: [0, 3 + t * 2.2, 57 - t * 3], olha: [0, 14 + t * 3, -70] };
           if (t < INICIO) { a.camera(abre); return; }
           const i = Math.min(time.length - 1, Math.floor((t - INICIO) / PASSO)); const k = (t - INICIO - i * PASSO) / PASSO;
           if (t < final) {
-            if (i !== ultimo) { ultimo = i; a.entrar(i); setAtual(i); a.mostrarTelao(time[i].nome.toUpperCase(), NOME[time[i].posicao] ?? time[i].posicao); setTimeout(() => vibrar(25), 420); }
+            if (i !== ultimo) { ultimo = i; a.entrar(i); som.queda(); som.tambor(.5 + i * .05); arquibancada(.45 + i * .04); setAtual(i); a.mostrarTelao(time[i].nome.toUpperCase(), NOME[time[i].posicao] ?? time[i].posicao); }
             const antes = i ? plano(i - 1, 1) : abre; a.camera(misturar(antes, plano(i, k), saida(k / .42)));
           } else {
-            if (!acabou) { acabou = true; time.forEach((_, n) => a.entrar(n)); a.chuva(); a.mostrarTelao(nomeTime.toUpperCase() || 'MEU TIME DOS SONHOS', 'Tigre FC 2027'); setFim(true); vibrar([40, 60, 120]); }
+            if (!acabou) { acabou = true; time.forEach((_, n) => a.entrar(n)); a.chuva(); a.mostrarTelao(nomeTime.toUpperCase() || 'MEU TIME DOS SONHOS', 'Tigre FC 2027'); setFim(true); vibrar([40, 60, 120]); som.festa(); som.apito(1); arquibancada(1); setTimeout(() => arquibancada(.35), 3200); }
             const s = t - final, alto = window.innerHeight > window.innerWidth, ang = Math.PI / 2 + Math.sin(s * .2) * (alto ? .26 : .55);
             a.camera(misturar(plano(time.length - 1, 1), alto
               ? { pos: [Math.cos(ang) * 96, 80 + Math.sin(s * .3) * 3, Math.sin(ang) * 96], olha: [0, 0, 15] }
@@ -56,7 +62,7 @@ export default function EntradaEmCampo({ slots, capitao, nomeTime, onFechar, onC
         a.iniciar(); setCarregando(false);
       } catch { if (vivo) { setCarregando(false); setFim(true); } }
     })();
-    return () => { vivo = false; window.removeEventListener('keydown', esc); document.documentElement.style.overflow = ''; arena.current?.destruir(); arena.current = null; };
+    return () => { vivo = false; arquibancada(null); window.removeEventListener('keydown', esc); document.documentElement.style.overflow = ''; arena.current?.destruir(); arena.current = null; };
   }, [time, nomeTime]);
 
   // Pular: adianta o relógio da arena até o plano final, com todo mundo em campo
@@ -70,7 +76,8 @@ export default function EntradaEmCampo({ slots, capitao, nomeTime, onFechar, onC
       {carregando && <p className="absolute inset-0 flex items-center justify-center text-lg font-black uppercase italic text-yellow-400">Abrindo os portões…</p>}
       <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4" style={{ paddingTop: 'calc(16px + env(safe-area-inset-top))' }}>
         <img src="/img/tigre-fc-logo-128.webp" alt="Tigre FC" className="h-10 w-10 object-contain" />
-        <button type="button" onClick={fim ? onFechar : pular} className="min-h-11 rounded-full border border-white/30 bg-black/50 px-5 text-sm font-black text-white">{fim ? 'Fechar' : 'Pular'}</button>
+        <div className="flex items-center gap-2"><BotaoSom className="!rounded-full !border-white/30 !bg-black/50" />
+        <button type="button" onClick={fim ? onFechar : pular} className="min-h-11 rounded-full border border-white/30 bg-black/50 px-5 text-sm font-black text-white">{fim ? 'Fechar' : 'Pular'}</button></div>
       </div>
       {!fim && j && (
         <div key={atual} className="tfc-tarja absolute left-0" style={{ bottom: 'calc(72px + env(safe-area-inset-bottom))' }}>
@@ -81,7 +88,7 @@ export default function EntradaEmCampo({ slots, capitao, nomeTime, onFechar, onC
       {fim && (
         <div className="tfc-gaveta absolute inset-x-0 bottom-0 mx-auto max-w-md px-5 text-center" style={{ paddingBottom: 'calc(28px + env(safe-area-inset-bottom))' }}>
           <p className="text-4xl font-black uppercase italic leading-none [text-shadow:0_4px_24px_#000]">{nomeTime || 'Meu Time dos Sonhos'}</p>
-          <button type="button" onClick={() => { onFechar(); onCompartilhar(); }} className="btn-arcade mt-4 w-full rounded-xl py-4 text-sm font-black uppercase tracking-widest">Salvar e compartilhar</button>
+          <button type="button" onClick={() => { onFechar(); onCompartilhar(); }} className="btn-arcade mt-4 w-full rounded-xl py-4 text-sm font-black uppercase tracking-widest">{rotuloAcao}</button>
         </div>
       )}
     </div>, document.body);

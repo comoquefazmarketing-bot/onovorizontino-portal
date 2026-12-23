@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import EmblemaPatente from '../jogador/EmblemaPatente';
 import ArtePatente from './ArtePatente';
 import { PATENTES, patenteDe, divisaoDe, rotuloPatente } from '@/lib/tigre-fc/progresso';
+import { som } from '@/lib/tigre-fc/som';
 import { capturarPng } from '@/lib/tigre-fc/captura';
 
 type Subida = { de: number; para: number; patenteAntes: string; patente: string; cor: string; nome: string; mudouPatente: boolean; mudouDivisao?: boolean };
@@ -59,6 +60,7 @@ function Tela({ s, onFechar }: { s: Subida; onFechar: () => void }) {
   useEffect(() => {
     const t = setTimeout(() => {
       navigator.vibrate?.(s.mudouPatente ? [40, 60, 120] : 40);
+      som.impacto(s.mudouPatente ? 1 : .6); if (s.mudouPatente) som.festa(); else som.capitao();
       import('canvas-confetti').then(({ default: confete }) => {
         const cores = ['#F5C400', '#fff1a8', '#ffffff', corDe(s.patente)];
         confete({ particleCount: s.mudouPatente ? 160 : 70, spread: 100, startVelocity: 55, origin: { y: 0.45 }, colors: cores, zIndex: 3600 });

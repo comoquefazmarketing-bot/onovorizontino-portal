@@ -766,7 +766,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     c.fillStyle = '#050506'; c.fillRect(0, 0, 1280, 640);
     c.fillStyle = '#f5c400'; c.fillRect(0, 0, 1280, 64);
     c.fillStyle = '#0b0b0c'; c.font = '900 38px Arial Black, Arial';
-    c.fillText(placarJogo ? `AO VIVO · FURIA NOVORIZONTINO ${placarJogo.nov} x ${placarJogo.adv} ${placarJogo.adversario.toUpperCase()}`.slice(0, 52) : 'FOCO: BATER A META ATÉ A ESTREIA · 10/01', 28, 46);
+    c.fillText(placarJogo ? `AO VIVO · FURIA NOVORIZONTINO ${placarJogo.nov} x ${placarJogo.adv} ${placarJogo.adversario.toUpperCase()}`.slice(0, 52) : 'FOCO: BATER A META ATÉ A ESTREIA · 09/01', 28, 46);
     c.fillStyle = Math.sin(t * 4) > 0 ? '#ef4444' : '#7f1d1d'; c.beginPath(); c.arc(1236, 32, 13, 0, Math.PI * 2); c.fill();
     const bloco = (x: number, titulo: string, n1: string, r1: string, n2: string, r2: string) => {
       c.fillStyle = '#9ca3af'; c.font = '700 26px Arial'; c.fillText(titulo, x, 118);

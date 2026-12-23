@@ -237,18 +237,19 @@ export const PAULISTAO_2027: ClubePaulista[] = [
   { nome: 'Ferroviária',         cidade: 'Araraquara',            tag: 'subiu' },
 ];
 
-/** Jogos do Tigre na 1ª fase do Paulistão 2027 (tabela da FPF de 25/11/2026). Horários e estádios: a FPF ainda vai divulgar. */
+/** Jogos do Tigre na 1ª fase do Paulistão 2027: tabela detalhada da FPF de 22/12/2026 (datas, horários e transmissão).
+ *  A FPF avisa que datas, horários e locais podem mudar. A partir daqui, a automação corrige sozinha pela fonte do jogo. */
 /** transmissao: só quando anunciada oficialmente (FPF, clube ou emissora). Nunca preencher por palpite. */
-export interface JogoTabela { rodada: number; data: string; diaSemana: string; adversario: string; mando: 'casa' | 'fora'; transmissao?: string }
+export interface JogoTabela { rodada: number; data: string; hora?: string; diaSemana: string; adversario: string; mando: 'casa' | 'fora'; local?: string; transmissao?: string }
 export const TABELA_PAULISTAO_2027: JogoTabela[] = [
-  { rodada: 1, data: '2027-01-10', diaSemana: 'dom', adversario: 'Corinthians',         mando: 'fora' },
-  { rodada: 2, data: '2027-01-13', diaSemana: 'qua', adversario: 'Capivariano',         mando: 'casa' },
-  { rodada: 3, data: '2027-01-17', diaSemana: 'dom', adversario: 'Red Bull Bragantino', mando: 'casa' },
-  { rodada: 4, data: '2027-01-20', diaSemana: 'qua', adversario: 'São Bernardo',        mando: 'fora' },
-  { rodada: 5, data: '2027-01-24', diaSemana: 'dom', adversario: 'Botafogo-SP',         mando: 'fora' },
-  { rodada: 6, data: '2027-01-31', diaSemana: 'dom', adversario: 'Portuguesa',          mando: 'casa' },
-  { rodada: 7, data: '2027-02-06', diaSemana: 'sáb', adversario: 'Juventus',            mando: 'fora' },
-  { rodada: 8, data: '2027-02-14', diaSemana: 'dom', adversario: 'São Paulo',           mando: 'casa' },
+  { rodada: 1, data: '2027-01-09', hora: '16:00', diaSemana: 'sáb', adversario: 'Corinthians',         mando: 'fora', local: 'Neo Química Arena · São Paulo', transmissao: 'TNT e HBO Max' },
+  { rodada: 2, data: '2027-01-12', hora: '19:00', diaSemana: 'ter', adversario: 'Capivariano',         mando: 'casa', transmissao: 'HBO Max' },
+  { rodada: 3, data: '2027-01-16', hora: '17:00', diaSemana: 'sáb', adversario: 'Red Bull Bragantino', mando: 'casa', transmissao: 'HBO Max' },
+  { rodada: 4, data: '2027-01-20', hora: '19:00', diaSemana: 'qua', adversario: 'São Bernardo',        mando: 'fora', transmissao: 'HBO Max' },
+  { rodada: 5, data: '2027-01-23', hora: '18:30', diaSemana: 'sáb', adversario: 'Botafogo-SP',         mando: 'fora', transmissao: 'HBO Max' },
+  { rodada: 6, data: '2027-01-30', hora: '16:00', diaSemana: 'sáb', adversario: 'Portuguesa',          mando: 'casa', transmissao: 'TNT e HBO Max' },
+  { rodada: 7, data: '2027-02-07', hora: '15:00', diaSemana: 'dom', adversario: 'Juventus',            mando: 'fora', transmissao: 'HBO Max' },
+  { rodada: 8, data: '2027-02-14', hora: '20:30', diaSemana: 'dom', adversario: 'São Paulo',           mando: 'casa', transmissao: 'TNT e HBO Max' },
 ];
 /** Enquanto a FPF não divulga o horário, a escalação trava neste horário do dia do jogo (antes de qualquer partida). */
 export const HORA_TRAVA_PROVISORIA = '11:00';
