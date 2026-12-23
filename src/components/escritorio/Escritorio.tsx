@@ -12,7 +12,7 @@ import { proximaConversa } from './conversas';
 type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string };
 type StatusVivo = { status: StatusAgente; texto: string; numero?: string };
 type Pauta = { titulo: string; fonte: string; categoria: string; furo: boolean; termometro: number | null };
-type Leitura = { lidoEm: string; status: Record<string, StatusVivo>; direcoes: Direcao[]; redis: boolean; telao: Omit<Telao, 'previa'> | null; pautas?: Pauta[] };
+type Leitura = { versao?: string; lidoEm: string; status: Record<string, StatusVivo>; direcoes: Direcao[]; redis: boolean; telao: Omit<Telao, 'previa'> | null; pautas?: Pauta[] };
 
 const ROTULO: Record<StatusAgente, string> = { trabalhando: 'Trabalhando', aguardando: 'Aguardando', parado: 'Parado', erro: 'Com erro' };
 const PONTO: Record<StatusAgente, string> = { trabalhando: 'bg-green-500', aguardando: 'bg-amber-500', parado: 'bg-zinc-400', erro: 'bg-red-500 animate-pulse' };
@@ -299,6 +299,11 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           className="absolute left-0 top-0 rounded-lg border-2 border-black bg-yellow-400 px-3 py-1 text-[13px] font-black text-black shadow-lg">♛ Sala do Felipe{baloes.chefe && <Balao texto={baloes.chefe} />}</button>
       </div>
 
+      {leitura?.versao && process.env.NEXT_PUBLIC_VERSAO && leitura.versao !== process.env.NEXT_PUBLIC_VERSAO && (
+        <button type="button" onClick={() => window.location.reload()} className="absolute left-1/2 top-24 z-30 -translate-x-1/2 rounded-xl border-2 border-black bg-yellow-400 px-4 py-2 text-xs font-black uppercase text-black shadow-xl">
+          Tem versão nova do escritório · toque para recarregar
+        </button>
+      )}
       {/* Topo */}
       <header className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-white via-white/85 to-transparent p-3 sm:p-4">
         <div className="pointer-events-auto flex flex-wrap items-center gap-3">

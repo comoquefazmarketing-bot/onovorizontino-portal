@@ -128,7 +128,7 @@ export async function GET(req: NextRequest) {
     : { status: 'parado', texto: 'Desligado: faltam as chaves do X na Vercel' };
 
   return NextResponse.json({
-    ok: true, lidoEm: new Date().toISOString(), status: st,
+    ok: true, lidoEm: new Date().toISOString(), status: st, versao: (process.env.VERCEL_GIT_COMMIT_SHA ?? 'local').slice(0, 7),
     direcoes: direcoes.status === 'fulfilled' ? direcoes.value : [],
     redis: kvDisponivel,
     telao: telao.status === 'fulfilled' ? telao.value : null,
