@@ -131,6 +131,21 @@ export const AGENTES: AgenteEscritorio[] = [
     status: 'aguardando', statusTexto: 'Em teste · primeira rodada hoje às 11h20',
   },
   {
+    // 23/12: entrou na equipe da Duda a pedido do Felipe, como gerente executivo, para cuidar da identidade visual.
+    id: 'claude', setor: 'redacao', nome: 'Claude', apelido: 'Gerente', cargo: 'Gerente executivo · identidade visual e Instagram', ala: 'claude', numero: 22, cor: '#F5C400', acessorio: 'oculos',
+    horario: 'Sempre que você chama no chat',
+    funcao: 'Trabalha com a Duda: escolhe a pauta do Instagram com fato checado, faz arte e legenda e confere se tudo segue a identidade do portal.',
+    limite: 'Não publica no Instagram nem altera matéria no ar sem o seu ok.',
+    responsabilidades: [
+      'Logo do portal no alto, à esquerda, em toda arte.',
+      'Preto #070707 e amarelo #F5C400, com listras diagonais.',
+      'Título em Anton, caixa alta, em branco e amarelo; textos em Inter.',
+      'Selo amarelo com o tema e crédito de foto, fonte e arte no rodapé.',
+    ],
+    lembretes: ['A FPF marcou a estreia para sábado, 09/01, às 16h: falta trocar o 10/01 no portal.', 'Em 23/12: carrossel da tabela e post dos ingressos esperam o seu ok.'],
+    status: 'aguardando', statusTexto: 'Duas artes prontas, esperando o seu ok',
+  },
+  {
     id: 'bomdia', setor: 'conteudo', nome: 'Bia', apelido: 'Bom dia, Tigre', cargo: 'E-mail da manhã', ala: 'site', numero: 6, cor: '#FDE047', acessorio: 'antena',
     horario: 'Das 7h às 22h, programa automático até 31/12',
     funcao: 'Manda o Bom dia, Tigre com notícias, mercado e desafio do dia para quem pediu para receber.',

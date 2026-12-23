@@ -1046,7 +1046,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
 
   // ── Postos ──
   const postos: Posto[] = [];
-  const colocar = (a: AgenteEscritorio, x: number, z: number) => { const p = montarPosto(a, postos.length); p.grupo.position.set(x, 0, z); postos.push(p); cena.add(p.grupo); return p; };
+  const colocar = (a: AgenteEscritorio, x: number, z: number) => { const p = montarPosto(a, a.id === 'claude' ? 8 : postos.filter((x) => x.id !== 'claude').length); p.grupo.position.set(x, 0, z); postos.push(p); cena.add(p.grupo); return p; };
   const salasAlvo: THREE.Mesh[] = [];
   const centrosSetor: Record<string, THREE.Vector3> = {};
 
@@ -1469,7 +1469,7 @@ export async function renderizarRetratos(agentes: AgenteEscritorio[], setores: {
   const camera = new THREE.PerspectiveCamera(24, 1, 0.05, 20);
   const saida: Record<string, string> = {};
   for (const a of agentes) {
-    const i = Math.max(0, ordem.findIndex((x) => x.id === a.id));
+    const i = a.id === 'claude' ? 8 : Math.max(0, ordem.filter((x) => x.id !== 'claude').findIndex((x) => x.id === a.id)); // o Claude não muda a aparência dos outros
     const p = montarPosto(a, i);
     p.grupo.children.forEach((c) => { if (c !== p.corpo) c.visible = false; });
     p.halo.visible = false; p.pernas.forEach((l) => (l.visible = false));
