@@ -5675,7 +5675,115 @@ const REENCONTRO_CORINTHIANS_SEMIFINAL = `
 
 `;
 
+const ESTREIA_PAULISTAO_SABADO_9_JANEIRO = `
+<p class="m-credito">Paulistão 2027 · datas e horários confirmados pela assessoria de imprensa do FURIA Novorizontino e pelo site oficial do Corinthians; transmissões pela tabela da FPF publicada pelo ge · Arte: Portal O Novorizontino</p>
+
+<p>Agora é oficial: o <strong>FURIA Novorizontino</strong> estreia no Paulistão de 2027 no <strong>sábado, 9 de janeiro, às 16h</strong>, contra o Corinthians, na Neo Química Arena, em São Paulo. A data foi publicada pelo clube na terça-feira (22), depois que a Federação Paulista de Futebol (FPF) detalhou a tabela da primeira fase. O jogo abre o campeonato.</p>
+
+<p>A mudança mexe com o planejamento de quem acompanha o Tigre. Até aqui, a referência era a tabela básica divulgada em novembro, que colocava a estreia no domingo, 10 de janeiro. Com o detalhamento, <strong>os três primeiros jogos foram antecipados em um dia</strong>, e a primeira semana do ano ficou ainda mais curta.</p>
+
+<div class="m-stats">
+  <div><b>09/01</b><span>a estreia, às 16h</span></div>
+  <div><b>3</b><span>jogos em 8 dias</span></div>
+  <div><b>12/01</b><span>primeiro jogo no Jorjão</span></div>
+  <div><b>11</b><span>jogos em 37 dias</span></div>
+</div>
+
+<h2>A primeira semana, jogo a jogo</h2>
+<p>Segundo a nota oficial do clube, a estreia em casa vai ser já na terça-feira seguinte, contra o Capivariano, e o fim de semana fecha com o Red Bull Bragantino, também no Estádio Jorge Ismael de Biasi, o Jorjão. O site oficial do Corinthians também já mostra a partida de abertura marcada para 9 de janeiro, às 16h.</p>
+
+<table class="m-tabela">
+  <thead><tr><th>Data</th><th>Jogo</th><th>Local e TV</th></tr></thead>
+  <tbody>
+    <tr><td>Sáb, 09/01, 16h</td><td>Corinthians x FURIA Novorizontino</td><td>Neo Química Arena · TNT e HBO Max</td></tr>
+    <tr><td>Ter, 12/01, 19h</td><td>FURIA Novorizontino x Capivariano</td><td>Jorjão · HBO Max</td></tr>
+    <tr><td>Sáb, 16/01, 17h</td><td>FURIA Novorizontino x Red Bull Bragantino</td><td>Jorjão · HBO Max</td></tr>
+  </tbody>
+</table>
+<p>As transmissões estão na tabela da FPF publicada pelo ge. A nota do clube confirma a HBO Max no jogo contra o Bragantino.</p>
+
+<h2>O que mudou em relação à tabela básica</h2>
+<p>Em novembro, quando a FPF sorteou os confrontos, só a ordem dos jogos e as datas de referência eram conhecidas. Foi com elas que o portal publicou a <a href="/noticias/paulistao-2027-tabela-novorizontino-oito-jogos-analise">análise dos oito jogos do Tigre</a> e o <a href="/noticias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar">guia de como chegar a Itaquera</a>. Agora a tabela detalhada traz dia, horário e transmissão de cada partida, e quase todas as datas andaram um dia.</p>
+<table class="m-tabela">
+  <thead><tr><th>Rodada</th><th>Jogo</th><th>Tabela básica</th><th>Tabela detalhada</th></tr></thead>
+  <tbody>
+    <tr><td>1ª</td><td>Corinthians x FURIA</td><td>Dom, 10/01</td><td><b>Sáb, 09/01, 16h</b></td></tr>
+    <tr><td>2ª</td><td>FURIA x Capivariano</td><td>Qua, 13/01</td><td><b>Ter, 12/01, 19h</b></td></tr>
+    <tr><td>3ª</td><td>FURIA x Red Bull Bragantino</td><td>Dom, 17/01</td><td><b>Sáb, 16/01, 17h</b></td></tr>
+    <tr><td>4ª</td><td>São Bernardo x FURIA</td><td>Qua, 20/01</td><td>Qua, 20/01, 19h</td></tr>
+    <tr><td>5ª</td><td>Botafogo-SP x FURIA</td><td>Dom, 24/01</td><td><b>Sáb, 23/01, 18h30</b></td></tr>
+    <tr><td>6ª</td><td>FURIA x Portuguesa</td><td>Dom, 31/01</td><td><b>Sáb, 30/01, 16h</b></td></tr>
+    <tr><td>7ª</td><td>Juventus x FURIA</td><td>Sáb, 06/02</td><td><b>Dom, 07/02, 15h</b></td></tr>
+    <tr><td>8ª</td><td>FURIA x São Paulo</td><td>Dom, 14/02</td><td>Dom, 14/02, 20h30</td></tr>
+  </tbody>
+</table>
+<p>As datas da 4ª à 8ª rodada estão na tabela da FPF publicada pelo ge em 22 de dezembro. Segundo a mesma tabela, a HBO Max transmite todos os jogos do Tigre, e a TNT também exibe a estreia em Itaquera, o jogo com a Portuguesa e o encontro com o São Paulo.</p>
+
+<h2>Quem vai a Itaquera: o que muda na viagem</h2>
+<p>Para o torcedor de Novo Horizonte, a troca do domingo pelo sábado tem um efeito prático. A volta para casa deixa de ser na noite de domingo, véspera de segunda-feira de trabalho, e passa a ser no sábado à noite, com o domingo livre para descansar. Por outro lado, quem trabalha aos sábados vai precisar se programar com mais antecedência.</p>
+<p>O horário das 16h também ajuda. Com cerca de 410 km entre Novo Horizonte e a capital, quem sair de manhã chega com folga a Itaquera. O passo a passo da viagem, de carro, de ônibus ou em caravana, está no <a href="/noticias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar">guia do portal</a>. Os detalhes de venda de ingressos para a torcida visitante ainda não foram divulgados, e o portal publica uma nova matéria quando saírem.</p>
+
+<h2>Três jogos em oito dias depois de 24 dias de preparação</h2>
+<p>O elenco do FURIA Novorizontino se reapresentou em 16 de dezembro, no Centro de Treinamentos Gino de Biasi, sob o comando de Enderson Moreira. Até a estreia vão ser 24 dias de pré-temporada. Depois disso, o calendário não dá respiro: o Tigre joga no sábado, na terça e no sábado seguinte, com a viagem de volta de São Paulo no meio.</p>
+<p>Do outro lado, o Corinthians vai ter bem menos tempo de trabalho. Segundo o ge e o Canal GOAT, o clube adiou a reapresentação de todo o elenco para 2 de janeiro, alegando desgaste físico e emocional depois de lutar contra o rebaixamento no Brasileirão de 2026. Isso dá ao time de Clarence Seedorf cerca de uma semana de treinos antes de receber o Tigre.</p>
+
+<div class="m-painel">
+  <h3>Análise do portal: a vantagem da preparação</h3>
+  <p>Na leitura do portal, a diferença de pré-temporada é o principal trunfo do Tigre em Itaquera. Enquanto o FURIA Novorizontino chega com mais de três semanas de treino físico e tático, o Corinthians vai entrar em campo com poucos dias de grupo completo. Jogos de abertura costumam premiar o time mais bem preparado fisicamente, e o segundo tempo pode ser o momento de explorar isso.</p>
+  <p>O contraponto é o entrosamento. Com oito reforços oficiais até 23 de dezembro, segundo o <a href="/mercado">Placar do Mercado</a>, boa parte do time do Tigre vai jogar junto pela primeira vez numa partida oficial. E o Corinthians, mesmo em início de trabalho, tem elenco mais caro e joga em casa.</p>
+</div>
+
+<h2>Paulistão e Série A ao mesmo tempo</h2>
+<p>A semana de abertura é só o começo de uma sequência longa. Pela tabela básica da CBF, divulgada pelo clube na mesma nota, a estreia na Série A vai ser no Jorjão, contra o Coritiba, na rodada prevista para 27 ou 28 de janeiro. Ou seja, o Brasileirão começa antes de terminar a primeira fase do Paulistão.</p>
+<ol class="m-linha">
+  <li><time>09.01</time><div><b>Corinthians x FURIA Novorizontino</b>Estreia no Paulistão, às 16h, em Itaquera.</div></li>
+  <li><time>12.01</time><div><b>FURIA Novorizontino x Capivariano</b>Primeiro jogo no Jorjão, às 19h.</div></li>
+  <li><time>16.01</time><div><b>FURIA Novorizontino x Red Bull Bragantino</b>No Jorjão, às 17h.</div></li>
+  <li><time>27/28.01</time><div><b>FURIA Novorizontino x Coritiba</b>Estreia na Série A, no Jorjão, em data ainda a confirmar.</div></li>
+  <li><time>03/04.02</time><div><b>Bahia x FURIA Novorizontino</b>Primeiro jogo fora de casa na Série A.</div></li>
+  <li><time>10/11.02</time><div><b>FURIA Novorizontino x Santos</b>Clássico paulista no Jorjão, pela 3ª rodada.</div></li>
+  <li><time>14.02</time><div><b>FURIA Novorizontino x São Paulo</b>Último jogo da primeira fase do Paulistão.</div></li>
+</ol>
+<p>Pela conta do portal, somando os oito jogos do Paulistão e as três primeiras rodadas da Série A, o Tigre vai fazer <strong>11 jogos em 37 dias</strong>, entre 9 de janeiro e 14 de fevereiro. Entre 20 de janeiro e 14 de fevereiro, são oito partidas em menos de quatro semanas. A CBF avisa que dias e horários do Brasileirão ainda podem mudar.</p>
+
+<h2>Por que a estreia pesa</h2>
+<p>O Paulistão de 2027 tem o mesmo formato de 2026: 16 clubes numa tabela única, oito jogos na primeira fase, os oito primeiros nas quartas de final e os dois últimos rebaixados. Num campeonato tão curto, a largada conta muito. Sair de Itaquera com pontos tira peso dos dois jogos seguintes em casa. Sair sem pontos obriga o time a vencer Capivariano e Bragantino logo na sequência.</p>
+<p>Há ainda o simbolismo. A partida em Itaquera vai ser o primeiro jogo oficial do clube com o nome FURIA Novorizontino, contra o mesmo adversário que o Tigre eliminou na semifinal de 2026, no Jorjão. E vai acontecer diante do país inteiro, já que é o jogo que abre o estadual.</p>
+<p>Na visão do portal, a meta realista para a primeira semana é somar pelo menos quatro pontos: buscar um resultado em Itaquera e ganhar em casa. Com o calendário que vem depois, cada ponto conquistado em janeiro vai valer muito quando o elenco começar a dividir forças com a Série A.</p>
+
+<h2>Perguntas rápidas</h2>
+<ul>
+  <li><b>Quando é a estreia do FURIA Novorizontino no Paulistão 2027?</b> No sábado, 9 de janeiro de 2027, às 16h, contra o Corinthians, na Neo Química Arena.</li>
+  <li><b>Onde assistir?</b> Pela tabela da FPF publicada pelo ge, na TNT e na HBO Max.</li>
+  <li><b>Quando é o primeiro jogo no Jorjão?</b> Na terça-feira, 12 de janeiro, às 19h, contra o Capivariano.</li>
+  <li><b>A data mudou?</b> Sim. A tabela básica de novembro indicava domingo, 10 de janeiro. A tabela detalhada, divulgada em 22 de dezembro, antecipou o jogo para o sábado.</li>
+</ul>
+
+<p class="m-credito">Fontes: assessoria de imprensa do FURIA Novorizontino, nota "FURIA Novorizontino abre o Paulistão contra o Corinthians e o Brasileirão diante do Coritiba" (22/12/2026); site oficial do Corinthians, página da partida (consultada em 23/12); ge, tabela detalhada da FPF com datas, horários e transmissões (22/12); ge e Canal GOAT sobre a reapresentação do Corinthians (22 e 23/12); Placar do Mercado do Portal O Novorizontino. Cálculos de datas e jogos: Portal O Novorizontino. Foto de capa: Juan Rodrigues e Rainier Moura/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
+
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-estreia-paulistao-2027-sabado-9-janeiro",
+    titulo: "FURIA Novorizontino estreia no Paulistão no sábado, 9 de janeiro, às 16h",
+    slug: "estreia-furia-novorizontino-paulistao-2027-sabado-9-janeiro-16h-datas-novas",
+    categoria: "Paulistão",
+    resumo_ia: "A tabela detalhada da FPF antecipou a estreia do Tigre para o sábado, 9 de janeiro, às 16h, contra o Corinthians, em Itaquera, com TNT e HBO Max. O primeiro jogo no Jorjão é terça, 12/01, contra o Capivariano. Veja as datas novas dos oito jogos, o que muda para quem vai a Itaquera e a maratona com a Série A.",
+    titulo_seo: "Novorizontino estreia no Paulistão sábado, 9/1, às 16h",
+    descricao_seo: "Oficial: FURIA Novorizontino abre o Paulistão 2027 contra o Corinthians no sábado, 9/1, às 16h, com TNT e HBO Max. Veja as datas novas dos oito jogos.",
+    palavras_chave: ["estreia Novorizontino Paulistão 2027", "Corinthians x Novorizontino", "Corinthians x FURIA Novorizontino", "tabela Paulistão 2027 Novorizontino", "Novorizontino x Capivariano", "jogos do Novorizontino", "FURIA Novorizontino"],
+    faq: [{"pergunta": "Quando é a estreia do FURIA Novorizontino no Paulistão 2027?", "resposta": "No sábado, 9 de janeiro de 2027, às 16h, contra o Corinthians, na Neo Química Arena, segundo o clube e o site oficial do Corinthians."}, {"pergunta": "Onde assistir a Corinthians x FURIA Novorizontino?", "resposta": "Pela tabela da FPF publicada pelo ge, na TNT e na HBO Max."}, {"pergunta": "Quando é o primeiro jogo do Tigre no Jorjão?", "resposta": "Na terça-feira, 12 de janeiro, às 19h, contra o Capivariano."}, {"pergunta": "A data da estreia mudou?", "resposta": "Sim. A tabela básica de novembro indicava domingo, 10 de janeiro. A tabela detalhada de 22 de dezembro antecipou o jogo para sábado, 9."}],
+    enquete: {"pergunta": "Quantos pontos o Tigre faz na primeira semana?", "opcoes": ["0 a 3 pontos", "4 pontos", "6 pontos", "9 pontos"]},
+    conteudo: ESTREIA_PAULISTAO_SABADO_9_JANEIRO.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/estreia-furia-novorizontino-paulistao-2027-sabado-9-janeiro-16h-datas-novas.webp",
+    capa_mobile: "/img/materias/estreia-furia-novorizontino-paulistao-2027-sabado-9-janeiro-16h-datas-novas-mobile.webp",
+    credito_capa: "Foto: Juan Rodrigues e Rainier Moura/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-23T19:35:00-03:00",
+    fonte_nome: "Assessoria de imprensa do FURIA Novorizontino; site oficial do Corinthians; FPF via ge",
+    fonte_url: "https://www.gremionovorizontino.com.br/2026/12/22/duas-estreias-em-janeiro-furia-novorizontino-abre-o-paulistao-contra-o-corinthians-e-o-brasileirao-diante-do-coritiba/",
+  },
   {
     id: "estatica-mercado-virada-do-ano-2026",
     titulo: "Mercado do FURIA Novorizontino na virada do ano: 8 chegaram, falta o ataque",
