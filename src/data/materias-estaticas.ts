@@ -5274,7 +5274,126 @@ const RETRO_2026_PARTE1_PAULISTAO = `
 <p class="m-credito">Fontes: tabela e premiação oficial da FPF (via Wikipedia); site da FPF, matéria de Guilherme Campos (03/03/2026); Agência Brasil (01/03/2026); Orb Sports (20/01/2026); ge; Edgard Montemor no site oficial do FURIA Novorizontino (18/12/2026); Placar; base de elenco do Portal O Novorizontino. Arte: Portal O Novorizontino.</p>
 `;
 
+const GUI_NEGAO_ERZURUMSPOR = `
+<p class="m-credito">Mercado · informações do ge, da Identidade Corinthiana, da Placar, da Band, da ESPN, do UOL e da CNN Brasil · Arte: Portal O Novorizontino</p>
+
+<p>O <strong>Erzurumspor</strong>, da Turquia, vai apresentar ao Corinthians uma proposta pelo atacante <strong>Gui Negão</strong>, de 19 anos, segundo o <strong>ge</strong> nesta quarta-feira (23). A oferta já está com os empresários do jogador e deve chegar ao clube paulista nos próximos dias. O FURIA Novorizontino, que já tinha alinhado os termos de um empréstimo de um ano, ganha concorrência de última hora.</p>
+
+<p>A informação foi dada primeiro pelo perfil Identidade Corinthiana e confirmada pelo ge. <strong>Até a publicação desta matéria, nem o Corinthians nem o FURIA Novorizontino tinham anunciado acordo</strong>, e o Erzurumspor não tinha se manifestado.</p>
+
+<div class="m-stats">
+  <div><b>19</b><span>anos</span></div>
+  <div><b>R$ 1 mi</b><span>oferta do Tigre</span></div>
+  <div><b>€3,5 mi</b><span>opção de compra turca</span></div>
+  <div><b>6 meses</b><span>de empréstimo na Turquia</span></div>
+</div>
+<p class="m-credito">Valores publicados pelo ge (21/12 e 23/12). Nenhum dos clubes confirmou os números.</p>
+
+<div class="m-painel">
+  <h3>Situação em 23/12</h3>
+  <p><b>Em negociação.</b> Os termos com o FURIA Novorizontino estão alinhados, segundo o ge, mas não há assinatura. O estafe do jogador espera a proposta oficial do Erzurumspor para decidir com o Corinthians. <b>Sem anúncio oficial</b> de nenhum clube. Enquanto não houver assinatura, Gui Negão não é reforço do Tigre.</p>
+</div>
+
+<h2>O que o clube turco vai oferecer</h2>
+<p>Segundo o ge, a proposta do Erzurumspor vai ter estes termos:</p>
+<table class="m-tabela">
+  <thead><tr><th>Item</th><th>O que o ge publicou</th></tr></thead>
+  <tbody>
+    <tr><td>Formato</td><td>Empréstimo de seis meses</td></tr>
+    <tr><td>Pagamento ao Corinthians</td><td>Cerca de US$ 100 mil, perto de R$ 567 mil</td></tr>
+    <tr><td>Salário</td><td>Pago integralmente pelo clube turco</td></tr>
+    <tr class="m-destaque"><td>Opção de compra</td><td><b>3,5 milhões de euros</b>, pouco mais de R$ 21 milhões</td></tr>
+  </tbody>
+</table>
+<p>Há pequenas diferenças entre os relatos. A revista <strong>Placar</strong>, citando o ge, fala em cerca de 100 mil euros, e não dólares, e acrescenta bônus ligados a metas esportivas, que o texto do ge não menciona. Já a Identidade Corinthiana, segundo o site Brasileirão, diz que a proposta já foi apresentada e que as conversas estão em fase inicial, com a opção de compra e as metas ainda em discussão. O portal registra todas as versões e usa a do ge como referência.</p>
+
+<h2>O que o FURIA Novorizontino oferece</h2>
+<p>A proposta do Tigre segue na mesa. Segundo o ge, os termos com o Corinthians estão alinhados desde segunda-feira (21):</p>
+<ul>
+  <li><strong>Empréstimo:</strong> um ano.</li>
+  <li><strong>Pagamento ao Corinthians:</strong> R$ 1 milhão.</li>
+  <li><strong>Salário:</strong> pago integralmente pelo Tigre.</li>
+  <li><strong>Taxa de vitrine:</strong> 15% para o Tigre se o jogador for vendido durante o empréstimo.</li>
+  <li><strong>Opção de compra:</strong> não tem.</li>
+</ul>
+
+<h2>As duas propostas lado a lado</h2>
+<table class="m-tabela">
+  <thead><tr><th>Item</th><th>FURIA Novorizontino</th><th>Erzurumspor</th></tr></thead>
+  <tbody>
+    <tr><td>Duração</td><td>Um ano</td><td>Seis meses</td></tr>
+    <tr><td>Pagamento agora</td><td><b>R$ 1 milhão</b></td><td>Cerca de R$ 567 mil</td></tr>
+    <tr><td>Salário</td><td>100% com o Tigre</td><td>100% com o clube turco</td></tr>
+    <tr class="m-destaque"><td>Opção de compra</td><td>Não tem</td><td><b>€3,5 milhões</b></td></tr>
+    <tr><td>Taxa de vitrine</td><td>15%</td><td>Não informada</td></tr>
+  </tbody>
+</table>
+<p class="m-credito">Termos segundo o ge (21/12 e 23/12). Conversão para reais feita pelo ge, na cotação do dia.</p>
+<p>A comparação mostra uma coisa que muda a leitura do caso: <strong>o Tigre paga mais agora</strong>, quase o dobro, e por um prazo maior. O trunfo dos turcos não é o dinheiro imediato, e sim a opção de compra já fixada em 3,5 milhões de euros, que abre a porta para uma venda grande ao Corinthians.</p>
+
+<h2>A Turquia, de novo, com outro nome</h2>
+<p>Não é a primeira vez que um clube turco aparece no caso. Em uma semana, a imprensa citou três clubes diferentes:</p>
+<ol class="m-linha">
+  <li><time>19.12</time><div><b>Göztepe</b>A ESPN informa que o Göztepe estuda um pedido de empréstimo, ainda sem oferta oficial.</div></li>
+  <li><time>21.12</time><div><b>Konyaspor</b>Segundo o ge, o estafe espera uma oferta do Konyaspor, que acenava com compra de 4 milhões de euros.</div></li>
+  <li><time>21.12</time><div><b>O prazo</b>Na Band, Magrão diz que o empréstimo ao Tigre só sai se não chegar proposta do exterior até 4 de janeiro.</div></li>
+  <li><time>23.12</time><div><b>Erzurumspor</b>O ge confirma a proposta de seis meses com opção de compra de 3,5 milhões de euros.</div></li>
+</ol>
+<p>O ge não explica se o Erzurumspor substitui o Konyaspor na disputa ou se os dois seguem interessados. O que a sequência mostra é que o mercado turco está atento ao jogador e que o estafe tem motivo para esperar.</p>
+
+<h2>O que pode decidir</h2>
+<p>Segundo o ge, mesmo com os termos alinhados com o FURIA Novorizontino, o estafe de Gui Negão vai esperar a apresentação oficial da proposta turca antes de definir o futuro do jogador com o Corinthians. Diferentes cenários ainda são discutidos, e <strong>os representantes do atacante preferem uma transferência para o exterior</strong>.</p>
+<p>O Internacional, outro clube que entrou na disputa, saiu de cena. Segundo o ge, o Inter procurou o estafe na semana passada e ofereceu o meia Alan Patrick ou o atacante Vitinho em troca, num empréstimo até o fim de 2027. Depois, encaminhou o empréstimo de Pedro Raul.</p>
+<p>Há ainda o prazo citado na Band: segundo Magrão, no programa Os Donos da Bola, o Corinthians só vai emprestar o jogador ao Tigre se não chegar uma proposta do exterior até 4 de janeiro. Com a oferta do Erzurumspor a caminho, essa condição pode ser testada antes da data.</p>
+
+<h2>Quem é Gui Negão</h2>
+<p>Centroavante formado no Corinthians, Gui Negão tem 19 anos e, segundo a CNN Brasil, fez 48 jogos e 7 gols pelo time profissional. Participou da campanha do título da Copa do Brasil de 2025. Tem contrato com o clube paulista até agosto de 2030, segundo o Meu Timão.</p>
+
+<h2>Por que o Tigre quer Gui Negão</h2>
+<p>Em entrevista exclusiva ao portal, o executivo Edgard Montemor avisou: <strong>"A gente deve trazer dois centroavantes pra suprir a saída do Robson"</strong>. O primeiro já chegou: Pedro Perotti, ex-Sport, com pré-contrato para 2027 e 2028.</p>
+<p>Gui Negão seria a segunda peça, com um perfil diferente: jovem, de clube grande e com margem para crescer. A taxa de vitrine de 15% no acordo mostra que o Tigre também enxerga potencial de venda. Leia a <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">entrevista completa de Montemor</a>.</p>
+
+<h2>Quem leva vantagem</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>Para o Corinthians, a proposta turca tem um atrativo claro: deixa fixado um preço alto de venda. Em 19 de dezembro, a ESPN informou que o clube priorizava uma venda, e não um empréstimo. A do Tigre põe mais dinheiro na mesa agora e dá ao jogador um ano inteiro de Paulistão e Série A, com minutos e vitrine no Brasil.</p>
+<p>Para um atacante de 19 anos, jogar a elite brasileira como titular pode valer mais do que seis meses numa liga que ele não conhece. Mas, se o estafe prefere mesmo o exterior, como diz o ge, o FURIA Novorizontino corre risco real de perder o negócio.</p>
+
+<h2>O que pesa contra o Tigre</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>O tempo joga contra. A estreia no Paulistão é em 10 de janeiro, contra o Corinthians, e o estafe não tem pressa: segundo o UOL, em 20 de dezembro, trabalhava com a possibilidade de resolver o futuro do jogador na virada do ano. Uma decisão nessa data encurta a preparação de quem chegar. O recado para o torcedor é paciência: enquanto não houver assinatura, Gui Negão não é reforço. E o Tigre precisa ter um plano B para a segunda vaga de centroavante.</p>
+<blockquote class="m-citacao">Termos alinhados não são contrato assinado. A palavra final, por enquanto, está com o estafe e com o Corinthians.</blockquote>
+
+<h2>O que vem agora</h2>
+<p>A proposta do Erzurumspor deve chegar ao Corinthians nos próximos dias, segundo o ge. Quando houver decisão, o portal publica uma nova matéria. Acompanhe o caso no <a href="/mercado">Placar do Mercado</a> e relembre as etapas da disputa: <a href="/noticias/gui-negao-corinthians-furia-novorizontino-internacional-disputa-proposta">a queda de braço com o Inter</a>, <a href="/noticias/gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe">a prioridade do Tigre</a> e <a href="/noticias/gui-negao-corinthians-ok-emprestimo-furia-novorizontino-sem-opcao-compra">os termos alinhados</a>.</p>
+
+<p class="m-credito">Fontes: ge (23/12, Yago Rudá; e 21/12), Identidade Corinthiana (via ge e site Brasileirão), revista Placar (23/12), Band, programa Os Donos da Bola (21/12, Magrão), ESPN (19/12), UOL (20/12), CNN Brasil, Meu Timão e entrevista exclusiva de Edgard Montemor ao Portal O Novorizontino. Fundo da capa: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-gui-negao-erzurumspor',
+    titulo: 'Gui Negão: time turco entra na briga com o FURIA Novorizontino, diz o ge',
+    slug: 'gui-negao-erzurumspor-turquia-disputa-furia-novorizontino',
+    categoria: 'Mercado',
+    resumo_ia: 'Segundo o ge, o Erzurumspor, da Turquia, vai propor ao Corinthians empréstimo de seis meses e opção de compra de 3,5 milhões de euros pelo atacante de 19 anos. O Tigre oferece R$ 1 milhão por um ano, sem opção de compra. Compare as propostas, veja os cenários e a análise do portal.',
+    titulo_seo: 'Gui Negão: clube turco disputa com o Novorizontino',
+    descricao_seo: 'Segundo o ge, o Erzurumspor vai propor seis meses de empréstimo e compra de €3,5 mi por Gui Negão. O Tigre oferece R$ 1 mi por um ano. Compare.',
+    palavras_chave: ['Gui Negão', 'Gui Negão Novorizontino', 'Gui Negão Erzurumspor', 'Gui Negão Turquia', 'Gui Negão Corinthians', 'Gui Negão empréstimo', 'mercado Novorizontino', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Gui Negão vai jogar no Novorizontino?', resposta: 'Ainda não há acordo assinado. Segundo o ge, os termos com o FURIA Novorizontino estão alinhados, mas o estafe espera a proposta oficial do Erzurumspor, da Turquia, antes de decidir com o Corinthians.' },
+      { pergunta: 'O que o Erzurumspor oferece por Gui Negão?', resposta: 'Segundo o ge, empréstimo de seis meses, cerca de US$ 100 mil ao Corinthians, salário pago integralmente e opção de compra de 3,5 milhões de euros.' },
+      { pergunta: 'O que o Novorizontino oferece por Gui Negão?', resposta: 'Segundo o ge, R$ 1 milhão pelo empréstimo de um ano, salário pago integralmente pelo Tigre, taxa de vitrine de 15% e nenhuma opção de compra.' },
+    ],
+    enquete: { pergunta: 'Gui Negão: onde você acha que ele vai jogar em 2027?', opcoes: ['No Tigre, por empréstimo', 'Na Turquia', 'Fica no Corinthians', 'Em outro clube'] },
+    conteudo: GUI_NEGAO_ERZURUMSPOR.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/gui-negao-erzurumspor-turquia-disputa-furia-novorizontino.webp',
+    capa_mobile: '/img/materias/gui-negao-erzurumspor-turquia-disputa-furia-novorizontino-mobile.webp',
+    credito_capa: 'Fundo: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-23T12:14:00-03:00',
+    fonte_nome: 'ge; Identidade Corinthiana; Placar; Band; ESPN',
+    fonte_url: 'https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/23/time-da-turquia-entra-na-disputa-para-contratar-o-atacante-gui-negao-do-corinthians.ghtml',
+  },
   {
     id: 'estatica-patrick-presidente-confirma-acerto',
     titulo: 'Patrick no São Paulo: presidente do FURIA Novorizontino confirma acerto',
