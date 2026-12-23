@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, VAGAS, type AgenteEscritorio } from '@/data/escritorio';
+import { HABILIDADES, MEMORIA } from '@/data/escritorio-memoria';
 import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d';
 import { interpretar, interpretarPedido } from './comandos';
 import { proximaConversa } from './conversas';
@@ -215,16 +216,15 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     if (p.foco) partes.push('foram para o telão, onde está a meta');
     if (!p.acaoReal) {
       const nota = await post({ acao: 'direcao', agente: p.agente, texto: p.texto });
-      if (nota.ok) { partes.push('anotei no quadro de direções'); ler(); }
+      if (nota.ok) { partes.push(nota.texto ?? 'anotei no quadro; o Claude pega na próxima rodada'); ler(); }
       else partes.push(demo ? 'na prévia a anotação não é salva' : (nota.motivo ?? 'não consegui anotar'));
     } else {
       const r = await post({ acao: p.acaoReal });
       partes.push(r.ok ? (r.texto ?? 'feito') : (r.motivo ?? 'a ação falhou'));
     }
-    const robos = AGENTES.filter((a) => p.ids.includes(a.id) && a.ala === 'site').length;
     const doClaude = AGENTES.filter((a) => p.ids.includes(a.id) && a.ala === 'claude');
     setParaClaude(!p.acaoReal && doClaude.length ? `Direção do chefe para ${p.quem}: ${frase}` : null);
-    setEntendi({ ok: true, t: `${p.quem}: ${partes.join('; ')}.${!p.acaoReal && robos ? ' A anotação não muda sozinha o que os robôs do site fazem.' : ''}` });
+    setEntendi({ ok: true, t: `${p.quem}: ${partes.join('; ')}.` });
   }
   function falar() {
     const W = window as unknown as { SpeechRecognition?: new () => Reconhecedor; webkitSpeechRecognition?: new () => Reconhecedor };
@@ -254,7 +254,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   }
   async function salvarDirecao(agente: string) {
     const r = await post({ acao: 'direcao', agente, texto });
-    if (r.ok) { setTexto(''); avisar(true, 'Direção salva no quadro.'); ler(); } else avisar(false, r.motivo ?? 'Falhou.');
+    if (r.ok) { setTexto(''); avisar(true, r.texto ?? 'Direção no quadro: o Claude pega na próxima rodada.'); ler(); } else avisar(false, r.motivo ?? 'Falhou.');
   }
   async function marcar(id: string, acao: 'concluir' | 'apagar') { const r = await post({ acao, id }); if (r.ok) ler(); else avisar(false, r.motivo ?? 'Falhou.'); }
   async function acaoReal(id: string) { const r = await post({ acao: id }); avisar(r.ok, r.ok ? r.texto ?? 'Feito.' : r.motivo ?? 'Falhou.'); if (r.ok) ler(); }
@@ -410,6 +410,11 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           <Bloco t="Horário">{agente.horario}</Bloco>
           <Bloco t="Função">{agente.funcao}</Bloco>
           <Bloco t="Limite">{agente.limite}</Bloco>
+          {HABILIDADES[agente.id] && <Bloco t="Habilidades"><ul className="list-disc space-y-1 pl-4">{HABILIDADES[agente.id].map((h) => <li key={h}>{h}</li>)}</ul></Bloco>}
+          <details className="mt-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-3 text-sm">
+            <summary className="cursor-pointer text-[10px] font-black uppercase tracking-widest text-zinc-600">Memória da equipe · {MEMORIA.length} registros</summary>
+            <ul className="mt-2 space-y-2">{MEMORIA.map((m) => <li key={m.texto}><b className="text-yellow-700">{m.em}</b> · {m.texto}</li>)}</ul>
+          </details>
           {agente.lembretes.length > 0 && <Bloco t="Lembretes"><ul className="list-disc space-y-1 pl-4">{agente.lembretes.map((l) => <li key={l}>{l}</li>)}</ul></Bloco>}
           <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-black uppercase">
             <button type="button" onClick={() => executar(`${agente.nome} vem aqui`)} className="rounded-xl border-2 border-black px-3 py-2">Chamar na minha sala</button>
@@ -528,7 +533,7 @@ function ComandoDirecao({ agente, texto, setTexto, ocupado, redis, salvar, claud
       <p className="mt-2 text-[11px] leading-snug text-zinc-600">
         {agente?.ala === 'site'
           ? 'A direção fica no quadro e no post-it da mesa. Os robôs do site seguem as regras do código: ela não muda sozinha o que eles fazem. Nada é publicado nem enviado.'
-          : '"Mandar pro Claude agora" copia o comando e abre o Claude Duet: cole no chat e envie, que ele executa na hora. "Salvar no quadro" só anota. Publicar e enviar seguem as regras que você definiu.'}
+          : '"Mandar pro Claude agora" copia o comando e abre o Claude Duet: cole no chat e envie, que ele executa na hora. "Salvar no quadro" responde na hora o que a equipe já sabe; o que for tarefa entra na fila e o Claude executa na próxima rodada. Publicar e enviar seguem as regras que você definiu.'}
       </p>
     </div>
   );
@@ -586,11 +591,11 @@ function ListaDirecoes({ lista, marcar, ocupado, comNome }: { lista: Direcao[]; 
   return (
     <ul className="mt-3 space-y-2">
       {lista.map((d) => (
-        <li key={d.id} className={`rounded-xl border p-3 text-sm ${d.feita ? 'border-zinc-200 bg-zinc-50 text-zinc-400 line-through' : 'border-yellow-300 bg-yellow-50'}`}>
+        <li key={d.id} className={`rounded-xl border p-3 text-sm ${d.feita ? 'border-zinc-200 bg-zinc-50' : 'border-yellow-300 bg-yellow-50'}`}>
           {(() => { const e = d.feita ? 'feita' : d.estado ?? 'recebida'; const E = ESTADO_DIRECAO[e];
             return <span className={`mb-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-black uppercase no-underline ${E.cor}`} style={{ textDecoration: 'none' }}>{E.t}</span>; })()}
-          <div>{comNome && <b className="mr-1">{nome(d.agente)}:</b>}{d.texto}</div>
-          {d.resposta && <p className="mt-2 rounded-lg bg-white p-2 text-xs text-zinc-700 no-underline" style={{ textDecoration: 'none' }}><b>{d.por ?? 'Equipe'}:</b> {d.resposta}</p>}
+          <div className={`[overflow-wrap:anywhere] ${d.feita ? 'text-zinc-400' : ''}`}>{comNome && <b className="mr-1">{nome(d.agente)}:</b>}{d.texto}</div>
+          {d.resposta && <p className="mt-2 rounded-lg bg-white p-2 text-xs text-zinc-700 [overflow-wrap:anywhere]" style={{ textDecoration: 'none' }}><b>{d.por ?? 'Equipe'}:</b> {d.resposta}</p>}
           <div className="mt-2 flex items-center gap-3 text-[10px] font-black uppercase text-zinc-500">
             <span>{fmt(d.em)}</span>
             <button type="button" disabled={ocupado} onClick={() => marcar(d.id, 'concluir')} className="text-green-700">{d.feita ? 'Reabrir' : 'Concluída'}</button>

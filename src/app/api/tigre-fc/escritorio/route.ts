@@ -18,6 +18,7 @@ import { sql } from '@/lib/db';
 import { garantirMetricas, META_ESTREIA } from '@/lib/metricas';
 import { todasMaterias } from '@/lib/materias-auto';
 import { lerRelatoriosMesa } from '@/lib/escritorio-relatorios';
+import { K_DIRECOES, lerDirecoes, aplicarRetornos, triar, anunciar, type Direcao } from '@/lib/escritorio-fila';
 
 // Telão da entrada: visitas de hoje e dos últimos 7 dias (métricas próprias do portal) e as matérias de hoje.
 async function lerTelao() {
@@ -49,12 +50,10 @@ async function lerTelao() {
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
-const K_DIRECOES = 'escritorio:direcoes';
 const negado = () => NextResponse.json({ ok: false }, { status: 403 });
 const MIN = 60_000;
 
 type Status = { status: 'trabalhando' | 'parado' | 'erro' | 'aguardando'; texto: string; numero?: string; link?: string; em?: string };
-type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string };
 
 const haQuanto = (iso?: string | null) => {
   if (!iso) return null;
@@ -64,13 +63,6 @@ const haQuanto = (iso?: string | null) => {
 };
 const idadeMin = (iso?: string | null) => (iso ? (Date.now() - Date.parse(iso)) / MIN : Infinity);
 
-async function lerDirecoes(): Promise<Direcao[]> {
-  if (!kvDisponivel) return [];
-  const bruto = (await kv(['HVALS', K_DIRECOES]).catch(() => [])) as string[];
-  return (bruto ?? []).map((x) => { try { return JSON.parse(x) as Direcao; } catch { return null; } })
-    .filter((d): d is Direcao => !!d).sort((a, b) => b.em.localeCompare(a.em)).slice(0, 120);
-}
-
 export async function GET(req: NextRequest) {
   const s = lerSessao(req);
   if (!s || !ehAdmin(s.email)) return negado();
@@ -78,12 +70,12 @@ export async function GET(req: NextRequest) {
   const [duda, radar, auto, xDia, direcoes, telao, pautas, relatorios] = await Promise.allSettled([
     painelDuda(), resumoRadar(), statusAutomacao(),
     kvDisponivel ? kv(['GET', `x:dia:${diaSP()}`]) : Promise.resolve(null),
-    lerDirecoes(), lerTelao(),
+    lerDirecoes().then(aplicarRetornos), lerTelao(),
     // pautas abertas do Radar (base fica de fora: nunca expor atleta menor de idade)
     listarRadar('novos').then((l) => l.filter((x) => x.categoria !== 'base').slice(0, 8)
       .map((x) => ({ titulo: x.titulo, fonte: x.fonte, categoria: x.categoria, furo: x.furo, termometro: x.termometro }))),
     // relatórios na mesa do Felipe (Edge Config gravado pelo canal principal; só leitura aqui)
-    lerRelatoriosMesa(AGENTES.map((a) => a.id)),
+    lerRelatoriosMesa(AGENTES),
   ]);
 
   if (duda.status === 'fulfilled') {
@@ -175,7 +167,10 @@ export async function POST(req: NextRequest) {
       if (total >= 300) return NextResponse.json({ ok: false, motivo: 'Quadro cheio: conclua ou apague direções antigas.' }, { status: 400 });
       const d: Direcao = { id: randomBytes(6).toString('hex'), agente: c.agente!, texto, em: new Date().toISOString(), feita: false, estado: 'recebida' };
       await kv(['HSET', K_DIRECOES, d.id, JSON.stringify(d)]);
-      return NextResponse.json({ ok: true, direcao: d });
+      // Triagem na hora: pergunta sai respondida; tarefa ganha o plano e segue para o Claude.
+      const triada = await triar(d);
+      anunciar([triada]);
+      return NextResponse.json({ ok: true, direcao: triada, texto: triada.resposta ? `${triada.por}: ${triada.resposta}` : undefined });
     }
     if (c.acao === 'concluir' || c.acao === 'apagar') {
       if (!/^[0-9a-f]{12}$/.test(String(c.id ?? ''))) return NextResponse.json({ ok: false }, { status: 400 });

@@ -8,6 +8,7 @@ import { testarEspn } from '@/lib/tigre-fc/fontes';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import { dbDisponivel } from '@/lib/db';
 import { dentroDoLimite, idCliente } from '@/lib/seguranca';
+import { cicloDirecoes } from '@/lib/escritorio-fila';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -29,7 +30,10 @@ export async function GET(req: NextRequest) {
   }
   if (!dbDisponivel) return NextResponse.json({ ok: false, motivo: 'sem-banco' });
   if (!(await dentroDoLimite(`auto:${idCliente(req)}`, 12, 600))) return NextResponse.json({ ok: false, motivo: 'limite' }, { status: 429 });
-  try { const r = await rodarAutomacao('http'); console.info(`[auto] chamada · ${req.headers.get('user-agent')?.slice(0, 40) ?? '?'} · ${JSON.stringify((r as { feito?: string[] }).feito ?? [])}`); return NextResponse.json(r); }
+  try { const r = await rodarAutomacao('http'); console.info(`[auto] chamada · ${req.headers.get('user-agent')?.slice(0, 40) ?? '?'} · ${JSON.stringify((r as { feito?: string[] }).feito ?? [])}`);
+    // Quadro de direções do Felipe: só no agendador do GitHub, para não pesar na visita do torcedor
+    if (req.headers.get('user-agent')?.startsWith('tigre-fc-agendador')) await cicloDirecoes().catch((e) => console.warn('[direcoes]', String((e as Error).message).slice(0, 160)));
+    return NextResponse.json(r); }
   catch (e) { return NextResponse.json({ ok: false, motivo: String((e as Error).message).slice(0, 120) }, { status: 500 }); }
 }
 

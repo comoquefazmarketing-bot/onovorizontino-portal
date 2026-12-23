@@ -16,25 +16,33 @@ export function linkPermitido(u: string) {
 
 const limpo = (t: unknown, max: number) => String(t ?? '').replace(/[\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
-/** Lê os relatórios do Edge Config. Sem a variável, ou com erro, devolve lista vazia. */
-export async function lerRelatoriosMesa(agentesValidos: string[]): Promise<Relatorio[]> {
+/** Itens crus do Edge Config "escritorio-mesa". Sem a variável, ou com erro, devolve vazio. */
+export async function lerItensMesa(): Promise<Record<string, unknown>> {
   const cfg = process.env.ESCRITORIO_MESA_CONFIG;
-  if (!cfg) return [];
+  if (!cfg) return {};
   let url: URL;
-  try { url = new URL(cfg); } catch { return []; }
+  try { url = new URL(cfg); } catch { return {}; }
   const token = url.searchParams.get('token'); const id = url.pathname.replace(/^\//, '');
-  if (!token || !/^ecfg_[a-z0-9]+$/.test(id)) return [];
-  const r = await fetch(`https://edge-config.vercel.com/${id}/items?version=1`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store', signal: AbortSignal.timeout(4000) });
-  if (!r.ok) { console.warn('[mesa] leitura do Edge Config falhou', r.status); return []; }
-  const itens = (await r.json()) as Record<string, unknown>;
+  if (!token || !/^ecfg_[a-z0-9]+$/.test(id)) return {};
+  try {
+    const r = await fetch(`https://edge-config.vercel.com/${id}/items?version=1`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store', signal: AbortSignal.timeout(4000) });
+    if (!r.ok) { console.warn('[mesa] leitura do Edge Config falhou', r.status); return {}; }
+    return ((await r.json()) as Record<string, unknown>) ?? {};
+  } catch { return {}; }
+}
+
+/** Lê os relatórios da mesa. Aceita o agente pelo código ("elenco"), pelo nome ("Cris") ou pela chave (rel_elenco). */
+export async function lerRelatoriosMesa(agentes: { id: string; nome: string }[]): Promise<Relatorio[]> {
+  const itens = await lerItensMesa();
+  const achar = (t: string) => agentes.find((a) => a.id === t || a.nome.toLowerCase() === t.toLowerCase())?.id;
   const lista: Relatorio[] = [];
-  for (const [k, v] of Object.entries(itens ?? {})) {
+  for (const [k, v] of Object.entries(itens)) {
     if (!k.startsWith('rel_') || !v || typeof v !== 'object') continue;
     const o = v as Record<string, unknown>;
-    const agente = limpo(o.agente ?? k.slice(4), 40);
+    const agente = achar(limpo(o.agente, 40)) ?? achar(k.slice(4));
     const titulo = limpo(o.titulo, 120); const resumo = limpo(o.resumo, 800);
     const em = limpo(o.em, 40);
-    if (!agentesValidos.includes(agente) || titulo.length < 3 || !Number.isFinite(Date.parse(em))) continue;
+    if (!agente || titulo.length < 3 || !Number.isFinite(Date.parse(em))) continue;
     const link = limpo(o.link, 400);
     lista.push({ id: k, agente, titulo, resumo, em: new Date(em).toISOString(), link: link && linkPermitido(link) ? link : undefined, precisaVoce: o.precisaVoce === true || o.precisa_voce === true });
   }
