@@ -5763,7 +5763,179 @@ const ESTREIA_PAULISTAO_SABADO_9_JANEIRO = `
 
 `;
 
+const RAIO_X_TRES_PRIMEIROS_ADVERSARIOS = `
+<p class="m-credito">Paulistão 2027 · análise do portal com informações dos sites oficiais dos clubes, da tabela da FPF publicada pelo ge e do retrospecto do Transfermarkt e do ogol · Arte: Portal O Novorizontino</p>
+
+<p>O <strong>FURIA Novorizontino</strong> abre o Paulistão de 2027 com três jogos em oito dias: <strong>Corinthians</strong> fora, no sábado, 9 de janeiro, e <strong>Capivariano</strong> e <strong>Red Bull Bragantino</strong> no Jorjão, nos dias 12 e 16. São três adversários em momentos muito diferentes. Um grande da capital em crise e com pouco tempo de treino, um time do interior que aposta em jogadores de confiança do técnico e um clube da Série A organizado, que já começou a pré-temporada. O portal fez o raio-x de cada um.</p>
+
+<div class="m-stats">
+  <div><b>3</b><span>jogos em 8 dias</span></div>
+  <div><b>1</b><span>fora, 2 no Jorjão</span></div>
+  <div><b>4</b><span>vitórias em 19 jogos contra Corinthians e Bragantino</span></div>
+  <div><b>09/01</b><span>a largada, às 16h</span></div>
+</div>
+
+<h2>1. Corinthians: o gigante que chega com uma semana de treino</h2>
+<p><b>Sábado, 9 de janeiro, às 16h, na Neo Química Arena · TNT e HBO Max</b></p>
+<p>O primeiro adversário é o mais pesado no papel e, ao mesmo tempo, o que chega em pior momento. Segundo o ge e o Canal GOAT, o Corinthians adiou a reapresentação de todo o elenco para <strong>2 de janeiro</strong>. O clube alegou desgaste físico e emocional depois de lutar contra o rebaixamento no Brasileirão de 2026 até a penúltima rodada.</p>
+<p>O técnico é o holandês <strong>Clarence Seedorf</strong>, contratado em outubro, segundo a Agência Brasil e o ge. Ele vai ter cerca de uma semana com o grupo completo antes de receber o Tigre. E o calendário corintiano também aperta: depois da estreia, o time visita o Noroeste na quarta, 14, e faz o clássico com o São Paulo no domingo, 17, pela tabela da FPF publicada pelo ge.</p>
+<ul>
+  <li><b>Retrospecto:</b> 12 jogos, 3 vitórias do Tigre, 1 empate e 8 derrotas, segundo o Transfermarkt e o ogol, como o portal mostrou no <a href="/noticias/retrospecto-furia-novorizontino-19-adversarios-serie-a-2027-confrontos">raio-x dos 19 adversários da Série A</a>.</li>
+  <li><b>Vitórias que marcaram:</b> os 3 a 1 em Itaquera, no Paulistão de 2024, e o 1 a 0 na semifinal de 2026, no Jorjão.</li>
+  <li><b>Ponto de atenção:</b> elenco caro e mando de campo, com a Arena cheia na abertura do campeonato.</li>
+</ul>
+<div class="m-painel">
+  <h3>Leitura do portal</h3>
+  <p>É o jogo em que a preparação mais pode pesar a favor do Tigre. O FURIA Novorizontino vai chegar com 24 dias de pré-temporada, desde a reapresentação de 16 de dezembro, contra cerca de sete do Corinthians. A tendência é um adversário mais forte no começo e mais cansado no segundo tempo. Segurar o jogo nos primeiros 45 minutos e crescer depois é o caminho mais provável para pontuar.</p>
+</div>
+
+<h2>2. Capivariano: o time de confiança de Élio Sizenando</h2>
+<p><b>Terça, 12 de janeiro, às 19h, no Jorjão · HBO Max</b></p>
+<p>O Capivariano volta para a segunda temporada seguida na elite paulista. Em 2026, depois de dez anos longe da Série A1, segundo o ge, o Leão da Sorocabana terminou em 7º lugar e caiu nas quartas de final para o Palmeiras, por 4 a 0, segundo a ESPN. Os dois clubes não se enfrentaram no Paulistão de 2026.</p>
+<p>Para 2027, o comando segue com o técnico <strong>Élio Sizenando</strong>, segundo o site oficial do clube, e o elenco foi montado em cima de jogadores que já conhecem o método dele. Em entrevista ao Tudo Sobre Paulista, o treinador explicou que a preparação curta favorece quem já trabalhou com ele: "Como o clube tem isso, ajuda bastante, facilita já bastante o processo a nível de treino".</p>
+<ul>
+  <li><b>Chegadas, segundo o site oficial do clube:</b> o lateral-esquerdo Guilherme Dal Pian, ex-Ituano, e o zagueiro Edson Miranda, que subiu para a Série B com o Santa Cruz.</li>
+  <li><b>Retornos:</b> o zagueiro Octavio e o goleiro Matheus Teixeira, segundo o site oficial, e Ravanelli e Matheus Guilherme, segundo a Agência Futebol Interior. Élio também citou a volta do atacante Rodolfo.</li>
+  <li><b>Calendário:</b> além do Paulistão, o Capivariano vai disputar a Copa do Brasil e a Série D em 2027, segundo o site oficial.</li>
+</ul>
+<div class="m-painel">
+  <h3>Leitura do portal</h3>
+  <p>O detalhe do calendário pode ajudar o Tigre. O Capivariano estreia no sábado, 9, às 20h30, contra o Palmeiras, em casa, e viaja para Novo Horizonte para jogar na terça, às 19h. O Tigre joga no mesmo sábado, mas quatro horas e meia antes. É o jogo em que o torcedor vai cobrar vitória: em casa, contra um adversário com menos investimento, os três pontos são obrigação para quem quer brigar pelas primeiras posições. O risco é a ansiedade da estreia no Jorjão diante de um time compacto, que conhece bem a própria forma de jogar.</p>
+</div>
+
+<h2>3. Red Bull Bragantino: o adversário mais estruturado</h2>
+<p><b>Sábado, 16 de janeiro, às 17h, no Jorjão · HBO Max</b></p>
+<p>O Bragantino chega como o adversário mais organizado da primeira semana. Segundo o próprio clube, terminou o Brasileirão de 2026 em 8º lugar, com 53 pontos, e garantiu vaga na Copa Sul-Americana de 2027. No Paulistão passado, teve a melhor defesa da primeira fase, com dois gols sofridos em oito jogos, antes de cair nas quartas para o São Paulo.</p>
+<p>O técnico <strong>Vagner Mancini</strong> teve o contrato renovado, segundo o ge. O elenco se reapresentou em 18 de dezembro, em Atibaia, com treinos em dois períodos até o dia 22, segundo o site oficial. Na semana do Natal e do Ano-Novo, os jogadores fazem atividades à distância, e a volta ao centro de treinamento está prevista para janeiro, segundo o ge.</p>
+<ul>
+  <li><b>Retrospecto:</b> 7 jogos, 1 vitória do Tigre, 2 empates e 4 derrotas, segundo o Transfermarkt e o ogol. A única vitória foi por 2 a 1, em Bragança Paulista, em 2025.</li>
+  <li><b>Último encontro:</b> 3 a 0 para o Bragantino, na 8ª rodada do Paulistão de 2026, com gols de Pitta, Gustavo Marques e Cleiton, segundo o site do clube.</li>
+  <li><b>Mercado:</b> segundo o ge, o meia-atacante Lucas Barbosa negocia com o Palmeiras, e o volante Gabriel saiu ao fim do contrato.</li>
+  <li><b>Calendário:</b> o Bragantino estreia no sábado, 9, contra o Noroeste, e visita o Guarani na quarta, 13, antes de vir ao Jorjão.</li>
+</ul>
+<div class="m-painel">
+  <h3>Leitura do portal</h3>
+  <p>É o teste mais parecido com a Série A que o Tigre vai ter em janeiro, e também a chance de responder ao 3 a 0 de fevereiro. Agora o jogo é no Jorjão, e o Bragantino vai chegar com um dia a menos de descanso, já que joga na quarta e o Tigre, na terça. Ainda assim, é o adversário que menos sofre gols entre os três, e um empate não seria mau resultado.</p>
+</div>
+
+<h2>Os três lado a lado</h2>
+<table class="m-tabela">
+  <thead><tr><th>Adversário</th><th>Como chega</th><th>Contra o Tigre</th></tr></thead>
+  <tbody>
+    <tr><td>Corinthians (fora)</td><td>Reapresentação em 2/1, Seedorf no comando</td><td>3 vitórias, 1 empate, 8 derrotas</td></tr>
+    <tr><td>Capivariano (casa)</td><td>7º no Paulistão 2026, base mantida</td><td>Não se enfrentaram em 2026</td></tr>
+    <tr><td>Red Bull Bragantino (casa)</td><td>8º na Série A 2026, Mancini renovado</td><td>1 vitória, 2 empates, 4 derrotas</td></tr>
+  </tbody>
+</table>
+<p>Somando Corinthians e Bragantino, o Tigre tem 4 vitórias em 19 jogos. O número mostra por que a largada é tratada como pesada, mas não conta tudo: duas dessas vitórias são das últimas três temporadas, contra o Corinthians, e a de 2025 contra o Bragantino foi fora de casa.</p>
+
+<h2>Análise: quantos pontos o Tigre precisa tirar dessa semana?</h2>
+<p>O Paulistão tem só oito jogos na primeira fase, e os oito primeiros vão às quartas de final. Na conta do portal, a meta realista para a primeira semana é <strong>somar ao menos quatro pontos</strong>: um bom resultado em Itaquera e vitória sobre o Capivariano no Jorjão. Seis pontos ou mais deixariam o Tigre na parte de cima da tabela antes da sequência fora de casa, com São Bernardo, em 20 de janeiro, e Botafogo-SP, em 23.</p>
+<p>Há também uma questão de elenco. Com oito reforços anunciados até 23 de dezembro, segundo o <a href="/mercado">Placar do Mercado</a>, Enderson Moreira vai usar essa primeira semana para encontrar o time-base. Três jogos em oito dias obrigam a rodar o grupo, e é provável que pelo menos parte da equipe mude de um jogo para o outro, principalmente na terça contra o Capivariano.</p>
+<p>O contraponto: a vantagem física em janeiro é real, mas passageira. Em fevereiro, quando o Paulistão e a Série A estiverem acontecendo ao mesmo tempo, quem tiver elenco mais longo vai sofrer menos. Por isso cada ponto da primeira semana vale mais do que parece.</p>
+
+<p>As datas novas de toda a primeira fase estão na <a href="/noticias/estreia-furia-novorizontino-paulistao-2027-sabado-9-janeiro-16h-datas-novas">matéria sobre a estreia em 9 de janeiro</a>. Quem vai a Itaquera encontra o passo a passo no <a href="/noticias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar">guia de como chegar</a>.</p>
+
+<p class="m-credito">Fontes: assessoria de imprensa do FURIA Novorizontino (22/12/2026); tabela da FPF publicada pelo ge (22/12); ge e Canal GOAT sobre a reapresentação do Corinthians (22 e 23/12); Agência Brasil e ge sobre Seedorf; site oficial do Capivariano (04/12); Tudo Sobre Paulista, entrevista com Élio Sizenando (20/12); Agência Futebol Interior; ESPN (Paulistão 2026 do Capivariano); ge sobre a volta do Capivariano à elite; site oficial do Red Bull Bragantino, balanço de 2026 (17/12) e reapresentação (18/12); ge sobre o Bragantino (18/12); retrospecto do Transfermarkt e do ogol, reunido na matéria do portal sobre os 19 adversários da Série A. Análises: Portal O Novorizontino. Fotos dos jogadores: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
+
+`;
+
+const TIGRES_EM_ACAO_PDE_2026 = `
+<p class="m-credito">Clube · informações da assessoria de imprensa do FURIA Novorizontino e da Lei 14.193/2021, a Lei da SAF · Arte: Portal O Novorizontino</p>
+
+<p>Longe do Jorjão e dos holofotes da Série A, o <strong>FURIA Novorizontino</strong> fechou em dezembro o primeiro ano do seu principal projeto social. O <strong>Tigres em Ação</strong>, Programa de Desenvolvimento Educacional e Social do clube, levou a iniciação ao futsal a <strong>40 crianças de 6 a 10 anos</strong> da rede municipal de Novo Horizonte, entre julho e dezembro de 2026. O encerramento foi na quarta-feira, 16 de dezembro, na Escola Municipal Maria José de Oliveira.</p>
+
+<div class="m-stats">
+  <div><b>40</b><span>crianças atendidas</span></div>
+  <div><b>5</b><span>meses de atividades</span></div>
+  <div><b>75%</b><span>de frequência mínima</span></div>
+  <div><b>50%</b><span>das vagas para meninas</span></div>
+</div>
+
+<h2>Como funciona o Tigres em Ação</h2>
+<p>Segundo o clube, o programa é feito em parceria com a <strong>Secretaria de Educação de Novo Horizonte</strong> e a <strong>Escola Municipal Maria José de Oliveira</strong>. Podem participar alunos regularmente matriculados no Ensino Fundamental I da rede pública municipal. A proposta, nas palavras da nota oficial, é "trabalhar a educação por meio do futebol e o futebol por meio da educação".</p>
+<p>Na quadra, as crianças trabalharam fundamentos do futsal:</p>
+<ul>
+  <li>domínio e controle de bola;</li>
+  <li>passe, condução e finalização;</li>
+  <li>sistemas táticos;</li>
+  <li>princípios ofensivos e defensivos.</li>
+</ul>
+<p>Fora dela, o projeto acompanha a vida escolar. Para continuar no programa, cada participante precisa ter <strong>frequência mínima de 75%</strong> nas aulas e nas atividades esportivas. A ideia é usar o esporte como estímulo para a criança não faltar à escola e manter o bom desempenho.</p>
+
+<h2>Vagas divididas entre meninas e meninos</h2>
+<p>Um detalhe chama a atenção no regulamento: as vagas foram distribuídas <strong>meio a meio entre meninas e meninos</strong>, segundo o clube. Quando sobram vagas de um lado, elas podem ser preenchidas pelo outro, pela ordem de inscrição. O acesso é universal, sem distinção de cor, raça, etnia, religião ou condição social.</p>
+<p>Num esporte em que as meninas ainda têm menos espaço desde cedo, a escolha tem peso. E não é só uma decisão do clube: a própria Lei da SAF determina que o programa ofereça oportunidade às alunas de escolas públicas, "a fim de realizar o direito de meninas terem acesso ao esporte".</p>
+
+<h2>O que dizem o presidente e o professor</h2>
+<div class="m-citacao">
+  <p>"Foram meses de trabalho em que 40 crianças aprenderam futsal, mas acima de tudo aprenderam disciplina, respeito e convivência. O esporte foi a porta de entrada e a educação foi o caminho."</p>
+  <span>Genilson da Rocha Santos, diretor-presidente do clube, à assessoria de imprensa</span>
+</div>
+<p>O dirigente agradeceu à Secretaria de Educação e à escola parceira e disse que o clube "segue firme no compromisso de formar cidadãos". Sobre o futuro, deu a principal notícia do encerramento: a expectativa, segundo ele, é <strong>levar o programa a mais escolas de Novo Horizonte em 2027</strong>. O clube ainda não informou quantas escolas nem quantas vagas.</p>
+<p>As aulas foram conduzidas pelo educador físico <strong>Leonardo Rodrigues</strong>, da comissão técnica da base do clube, que acompanhou o grupo desde a primeira atividade. "Ver a evolução de cada criança, dentro e fora da quadra, mostra que o projeto alcançou o que buscava. O esporte ensina disciplina, respeito e trabalho em equipe", afirmou, segundo a nota oficial.</p>
+
+<h2>Por que todo clube-empresa precisa ter um projeto assim</h2>
+<p>O Tigres em Ação não é só uma iniciativa de boa vontade. Desde 2021, a Lei 14.193, que criou a Sociedade Anônima do Futebol (SAF), obriga todo clube-empresa a instituir um <strong>Programa de Desenvolvimento Educacional e Social (PDE)</strong>, em convênio com uma instituição pública de ensino. O Grêmio Novorizontino é uma SAF, e o programa é a resposta do clube a essa exigência. Segundo a nota oficial, o Tigres em Ação vai "além das disposições previstas" na lei.</p>
+<p>Em 2026, a regra ficou mais rígida. A Lei 15.427 passou a dar prazo de 12 meses, a partir da criação da SAF, para o programa começar. Quem não cumprir, ou deixar o programa acabar sem criar outro em seis meses, perde o direito ao regime de tributação específico do futebol, o chamado TEF, a partir do ano seguinte, de acordo com o texto da lei.</p>
+<div class="m-painel">
+  <h3>O que a lei permite investir no PDE</h3>
+  <p>Pelo artigo 28 da Lei da SAF, o clube pode, entre outras coisas, reformar ou construir escolas públicas, manter quadras e campos, pagar transporte e alimentação dos alunos, capacitar ex-jogadores para dar aulas, contratar preparadores físicos, nutricionistas e psicólogos e comprar equipamentos esportivos. Só participam alunos matriculados na escola conveniada que mantenham a frequência e o aproveitamento definidos no convênio.</p>
+</div>
+
+<h2>Análise: o tamanho certo para começar, e o desafio de crescer</h2>
+<p>Na leitura do portal, o primeiro ano do Tigres em Ação acertou ao começar pequeno. Quarenta crianças numa única escola permitem acompanhar cada uma de perto, que é o que torna a cobrança de frequência escolar algo real, e não só uma regra no papel. A divisão igual entre meninas e meninos e a ligação direta com a Secretaria de Educação também dão ao projeto uma base sólida.</p>
+<p>O desafio agora é a escala. Com a chegada à Série A, a FURIA no nome e o aumento da exposição nacional, a expectativa sobre o que o clube faz pela cidade também cresce. Ampliar para mais escolas, como prometeu o presidente, vai exigir mais professores, mais horários de quadra e, de preferência, transparência: número de vagas, critérios de inscrição e resultados escolares dos participantes, sempre preservando a identidade das crianças.</p>
+<p>Há também uma oportunidade. O futsal é porta de entrada natural para a base, mas o próprio clube trata o programa como formação de cidadãos, e não como peneira. Manter essa separação clara é o que garante que o Tigres em Ação continue sendo um projeto educacional.</p>
+
+<h2>O clube e a cidade</h2>
+<p>O encerramento do programa veio duas semanas depois de outro evento que mostrou a ligação do clube com Novo Horizonte. No dia 3 de dezembro, a quinta edição do <a href="/noticias/natal-iluminado-jorjao-2026-vilarejo-de-noel">Natal Iluminado</a> transformou o Jorjão num "Vilarejo de Noel" e reuniu mais de 6 mil pessoas da cidade e da região, segundo o clube. Em ano de acesso, título e mudança de nome, são as ações fora de campo que ajudam a manter o Tigre perto de quem mora ao lado do estádio.</p>
+<p>O portal vai acompanhar a segunda edição do Tigres em Ação e as escolas que entrarem no programa em 2027. Para proteger as crianças, o portal não publica nomes nem imagens dos participantes.</p>
+
+<p class="m-credito">Fontes: assessoria de imprensa do FURIA Novorizontino, "PDE ‘Tigres em Ação’ encerra primeira temporada com 40 crianças atendidas em Novo Horizonte" (21/12/2026); Lei 14.193/2021, artigos 28 a 30, com a redação dada pela Lei 15.427/2026 (Planalto); matéria do portal sobre o Natal Iluminado de 2026. Análise: Portal O Novorizontino. Arte: Portal O Novorizontino, sem imagens de crianças.</p>
+
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-tigres-em-acao-pde-2026",
+    titulo: "Tigres em Ação: projeto social do FURIA Novorizontino atende 40 crianças",
+    slug: "tigres-em-acao-projeto-social-furia-novorizontino-40-criancas-futsal-novo-horizonte",
+    categoria: "Clube",
+    resumo_ia: "O PDE Tigres em Ação, do FURIA Novorizontino com a Secretaria de Educação de Novo Horizonte, levou o futsal a 40 crianças de 6 a 10 anos entre julho e dezembro, com frequência escolar mínima de 75% e metade das vagas para meninas. O clube quer levar o projeto a mais escolas em 2027. Veja como funciona, o que diz a Lei da SAF e a análise do portal.",
+    titulo_seo: "Tigres em Ação: o projeto social do Novorizontino",
+    descricao_seo: "O PDE Tigres em Ação, do FURIA Novorizontino, levou o futsal a 40 crianças de Novo Horizonte em 2026 e quer chegar a mais escolas em 2027.",
+    palavras_chave: ["Tigres em Ação", "projeto social Novorizontino", "PDE Novorizontino", "FURIA Novorizontino Novo Horizonte", "Lei da SAF PDE", "futsal Novo Horizonte"],
+    faq: [{"pergunta": "O que é o Tigres em Ação?", "resposta": "É o Programa de Desenvolvimento Educacional e Social (PDE) do FURIA Novorizontino, que leva iniciação ao futsal a crianças da rede municipal de Novo Horizonte em parceria com a Secretaria de Educação."}, {"pergunta": "Quantas crianças participaram em 2026?", "resposta": "40 crianças de 6 a 10 anos, entre julho e dezembro, segundo o clube."}, {"pergunta": "O projeto vai continuar em 2027?", "resposta": "Segundo o diretor-presidente Genilson da Rocha Santos, a expectativa é levar o programa a mais escolas de Novo Horizonte em 2027."}],
+    conteudo: TIGRES_EM_ACAO_PDE_2026.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/tigres-em-acao-projeto-social-furia-novorizontino-40-criancas-futsal-novo-horizonte.webp",
+    capa_mobile: "/img/materias/tigres-em-acao-projeto-social-furia-novorizontino-40-criancas-futsal-novo-horizonte-mobile.webp",
+    credito_capa: "Ilustração e arte: Portal O Novorizontino",
+    criado_em: "2026-12-27T14:00:00-03:00",
+    fonte_nome: "Assessoria de imprensa do FURIA Novorizontino; Lei 14.193/2021",
+    fonte_url: "https://www.gremionovorizontino.com.br/2026/12/21/pde-tigres-em-acao-encerra-primeira-temporada-com-40-criancas-atendidas-em-novo-horizonte/",
+  },
+  {
+    id: "estatica-raio-x-tres-primeiros-adversarios-paulistao-2027",
+    titulo: "Raio-x da largada: Corinthians, Capivariano e Bragantino contra o Tigre",
+    slug: "raio-x-corinthians-capivariano-bragantino-primeiros-adversarios-furia-novorizontino-paulistao-2027",
+    categoria: "Paulistão",
+    resumo_ia: "O FURIA Novorizontino abre o Paulistão 2027 com três jogos em oito dias. O Corinthians volta aos treinos só em 2 de janeiro, o Capivariano aposta em jogadores de confiança de Élio Sizenando e o Bragantino, 8º na Série A, já começou a pré-temporada. Veja como chega cada um, o retrospecto e a análise do portal.",
+    titulo_seo: "Raio-x: os 3 primeiros adversários do Novorizontino",
+    descricao_seo: "Corinthians, Capivariano e Bragantino: como chegam os três primeiros adversários do FURIA Novorizontino no Paulistão 2027, retrospecto e análise.",
+    palavras_chave: ["adversários Novorizontino Paulistão 2027", "Corinthians x Novorizontino", "Novorizontino x Capivariano", "Novorizontino x Bragantino", "retrospecto Novorizontino", "FURIA Novorizontino Paulistão"],
+    faq: [{"pergunta": "Quais são os três primeiros adversários do FURIA Novorizontino no Paulistão 2027?", "resposta": "Corinthians, fora, em 9/1; Capivariano, no Jorjão, em 12/1; e Red Bull Bragantino, no Jorjão, em 16/1."}, {"pergunta": "Qual é o retrospecto do Novorizontino contra o Corinthians?", "resposta": "12 jogos, com 3 vitórias do Tigre, 1 empate e 8 derrotas, segundo o Transfermarkt e o ogol."}, {"pergunta": "Qual foi o último jogo contra o Bragantino?", "resposta": "Bragantino 3 x 0 Novorizontino, pela 8ª rodada do Paulistão de 2026."}],
+    enquete: {"pergunta": "Qual dos três jogos é o mais difícil?", "opcoes": ["Corinthians, em Itaquera", "Capivariano, no Jorjão", "Bragantino, no Jorjão"]},
+    conteudo: RAIO_X_TRES_PRIMEIROS_ADVERSARIOS.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/raio-x-corinthians-capivariano-bragantino-primeiros-adversarios-furia-novorizontino-paulistao-2027.webp",
+    capa_mobile: "/img/materias/raio-x-corinthians-capivariano-bragantino-primeiros-adversarios-furia-novorizontino-paulistao-2027-mobile.webp",
+    credito_capa: "Fotos dos jogadores: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-26T16:00:00-03:00",
+    fonte_nome: "FURIA Novorizontino; Red Bull Bragantino; Capivariano; FPF via ge; ge; Canal GOAT",
+    fonte_url: "https://www.redbullbragantino.com/br-pt/noticias/red-bull-bragantino-encerra-2026-com-59-jogos-disputados-e-vaga-na-conmebol-sudamericana",
+  },
   {
     id: "estatica-estreia-paulistao-2027-sabado-9-janeiro",
     titulo: "FURIA Novorizontino estreia no Paulistão no sábado, 9 de janeiro, às 16h",
