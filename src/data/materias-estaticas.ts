@@ -5062,7 +5062,139 @@ const NETO_MOURA_OFICIAL = `
 <p class="m-credito">Fontes: FURIA Novorizontino (Instagram oficial, card de anúncio e vídeo de boas-vindas, 21/12, e site oficial, 18/12), ge (18/12, Arcílio Neto e Gabriel Castro; 21/12, sobre Matheus Bianqui; setembro de 2026, sobre a suspensão contra o Flamengo), Lucas Rossafa (18/12), Transfermarkt (números da carreira, posições e altura) e tabela da CBF. Foto do jogador e card: FURIA Novorizontino/Divulgação. Artes: Portal O Novorizontino.</p>
 `;
 
+const GENILSON_VOX_SPORTS = `
+<p class="m-credito">Entrevista do presidente Genilson Rocha Santos ao programa Vox Sports, da Vox FM, de Novo Horizonte, ao vivo na terça-feira (22) · Falas transcritas da gravação no YouTube, com ajustes mínimos de oralidade · Foto de capa: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino</p>
+
+<p>O presidente do FURIA Novorizontino, <strong>Genilson Rocha Santos</strong>, disse na terça-feira (22) que o atacante <strong>Gui Negão</strong>, do Corinthians, é, de todos os nomes ligados ao clube, "o que tá mais próximo de ser o verdadeiro". Ao programa <strong>Vox Sports</strong>, da Vox FM, de Novo Horizonte, ele também contou que a venda do zagueiro Patrick ao São Paulo só depende de assinatura e prometeu pelo menos mais três reforços.</p>
+
+<p>Foram quase 55 minutos de conversa no último programa do ano. Além do mercado, Genilson falou do futuro de Rômulo, do dinheiro que o clube cobra do Santos, dos dois jogadores da Kings League, da iluminação do Jorjão para a estreia na Série A e do preço dos ingressos. Abaixo, o que ele disse, tema por tema.</p>
+
+<div class="m-stats">
+  <div><b>+3</b><span>reforços, no mínimo, segundo o presidente</span></div>
+  <div><b>30%</b><span>de Rômulo ainda são do Tigre, segundo ele</span></div>
+  <div><b>R$ 60</b><span>ingresso mínimo no Paulistão, regra da FPF</span></div>
+</div>
+
+<h2>Gui Negão: "Quem sabe é o presente de Natal"</h2>
+<p>Perguntado sobre os centroavantes ligados ao clube, Genilson disse que vários nomes foram analisados, mas destacou um.</p>
+<blockquote class="m-citacao">"Esse nome, por último aí, o Gui Negão, é um nome que, de todos eles, eu diria que é o que tá mais próximo de ser o verdadeiro. As coisas estão caminhando bem." Genilson Rocha Santos, ao Vox Sports</blockquote>
+<p>Segundo o presidente, o jogador "sinalizou que gostaria, sim, de vir para uma equipe como o FURIA Novorizontino". Ele contou que o empresário do atacante disse, na segunda-feira (21), que esperava resolver a situação "até amanhã". "Vamos aguardar, mas está caminhando, sim", afirmou. E brincou: "Quem sabe é o presente de Natal".</p>
+<p>O negócio ainda depende do Corinthians. Nesta quarta-feira (23), o Terra publicou, com base no jornalista Luis Fabiani, que o clube paulista analisa uma proposta de empréstimo do Erzurumspor, da Turquia. Até a publicação desta matéria, não havia anúncio oficial de nenhum dos clubes. Os detalhes do empréstimo ao Tigre noticiados pela imprensa estão <a href="/noticias/gui-negao-corinthians-ok-emprestimo-furia-novorizontino-sem-opcao-compra">nesta matéria</a>.</p>
+<p><strong>Status no Placar do Mercado:</strong> em negociação.</p>
+
+<h2>Patrick: "Só não tá assinado"</h2>
+<p>Sobre o zagueiro Patrick, o presidente confirmou que a venda ao São Paulo está acertada. Segundo ele, o último obstáculo era a parte da Portuguesa, que tem um percentual do jogador.</p>
+<blockquote class="m-citacao">"Teve um senão com a Portuguesa, porque tinha um percentual, mas ontem no final da tarde eu resolvi direto com o presidente da Lusa e foi tudo acordado. Hoje foram ajustados os termos." Genilson Rocha Santos</blockquote>
+<p>Genilson contou que Patrick já treina separado do grupo desde o início da semana. "Tá tudo concretizado, só não tá assinado, mas já está tudo elaborado, já está tudo pronto. É algo que dificilmente vai mudar", disse. Ele não falou de valores.</p>
+<p>O presidente elogiou o zagueiro, "um atleta aguerrido, viril, que se entrega até o último momento", e disse que o departamento de mercado já busca um substituto. A ideia é trazer "um outro zagueiro" para disputar posição com Eduardo Brock, Jefferson Maciel e Lucas Ribeiro, reforços que ele disse ter gostado muito.</p>
+<p><strong>Status no Placar do Mercado:</strong> saída confirmada pelo presidente, sem assinatura.</p>
+
+<h2>Mais três reforços, no mínimo</h2>
+<p>Na última pergunta, o apresentador listou nove nomes que considera contratados e quis saber quantos ainda vêm. Genilson respondeu: "Pelo menos mais três contratações nesse início". Ele não deu nomes. "Dentro do planejado, mais em encontrar e fechar com a pessoa certa", explicou.</p>
+<p>O presidente também comentou outros nomes ligados ao clube:</p>
+<ul>
+  <li><strong>Nicão:</strong> "teve contato, de ser procurado", mas a negociação "não andou".</li>
+  <li><strong>Vinícius, atacante do Náutico:</strong> "ainda tem coisas em aberto, não tá totalmente fechado".</li>
+  <li><strong>Moisés e nomes do Santos, como Diego Pituca e Thaciano:</strong> segundo ele, houve mais especulação do que negociação.</li>
+  <li><strong>Camisa 10:</strong> o técnico Enderson Moreira, segundo Genilson, disse que não há pressa depois da chegada de Eduardo. O clube chegou a trabalhar um nome que "não andou", e só traz alguém que "verdadeiramente se encaixe".</li>
+  <li><strong>Jogador "midiático" com a FURIA:</strong> "Tem a possibilidade", disse, mas o atleta "precisa ter a sua utilidade" e se encaixar no grupo. "É algo que tá sendo trabalhado."</li>
+</ul>
+<p>Sobre as apresentações, ele disse que Neto Moura chega no dia 26 de dezembro, e Eduardo e Carlos Eduardo, "no início, ali dia 2", por causa do calendário estendido da Série A.</p>
+
+<h2>Rômulo: Palmeiras tenta vender até 6 de janeiro</h2>
+<p>Genilson contou que conversou na segunda-feira (21) com o executivo do Palmeiras sobre Rômulo, que estava emprestado ao Tigre e voltou ao clube paulista com o fim do contrato. Segundo ele, houve conversas com o Botafogo e propostas dos Estados Unidos, que não avançaram.</p>
+<blockquote class="m-citacao">"Se até o dia 6, que é o dia da apresentação do Palmeiras, não tiver nenhuma negociação, ele se apresenta e a partir daí vão procurar no mercado interno." Genilson Rocha Santos</blockquote>
+<p>O presidente disse que o empresário do meia apontou o Novorizontino como preferência e que o Palmeiras prometeu avisá-lo se algo for fechado antes. Ele lembrou que o Tigre tem uma parte do jogador: "Tem 30% do Rômulo. Então, se sair, vai ser por um bom motivo". O otimismo dele, disse, "não mudou". O caso completo está <a href="/noticias/romulo-futuro-novorizontino-palmeiras-fluminense">nesta matéria</a>.</p>
+<p>Sobre <strong>Robson</strong>, artilheiro de 2026, o presidente explicou que o clube ofereceu um contrato mais longo, mas que "os valores requisitados fugiam daquilo que era o limite do clube". "Ele é um atleta que nós gostaríamos que tivesse ficado", disse, mas sem abrir mão do que chamou de "preponderante": a sustentabilidade financeira do clube.</p>
+
+<h2>O dinheiro que o Santos deve, segundo o presidente</h2>
+<p>Genilson também falou do atacante Lucas Barbosa, revelado no Novorizontino. Segundo ele, o clube ficou com 20% do jogador quando ele foi para o Santos. Na venda ao Red Bull Bragantino, "se eu não me engano, por 2,5 milhões de euros", o Tigre teria cerca de 500 mil euros a receber.</p>
+<p>"O Bragantino pagou o Santos na sua totalidade. Ele ficou com o bolo todo, não repassou a nossa parte", afirmou. Segundo o presidente, é uma disputa "já ganha" na Justiça Desportiva, com bloqueios em andamento. Ele citou ainda o caso de Luizão, pelo qual, segundo ele, "não foi pago nada". "A conta chega e vai chegar corrigida", disse. O portal não ouviu o Santos sobre as declarações.</p>
+
+<h2>Lelete e Mateus Dedo: "Tem condição, sim"</h2>
+<p>Sobre os dois jogadores que vieram da Kings League e treinam com o elenco, Genilson não descartou vê-los em campo. "Se eu falasse que não tem condição, eu estaria mentindo. Tem condição, sim. Agora vamos ver como vai ser a adaptação", disse.</p>
+<p>Segundo ele, Lelete é um extremo canhoto que joga dos dois lados, e Mateus Dedo, um volante "com chegada boa e bom passe". O maior desafio, avaliou, será o tamanho do campo. "A relação atleta e bola é muito boa", afirmou. "Vamos ver se você descobre quem é da Kings League, quem não é. Não tem como." O presidente contou que disse aos dois que o clube espera "o esforço, a dedicação, o empenho".</p>
+
+<h2>Jorjão: a iluminação é a única preocupação para a Série A</h2>
+<p>Perguntado se a estreia na Série A, contra o Coritiba, será mesmo em Novo Horizonte, Genilson disse que o clube faz "de tudo" para isso, mas admitiu um problema.</p>
+<blockquote class="m-citacao">"O ponto mais específico que pode nos preocupar é a iluminação, porque apesar de termos melhorado, ela ainda não atinge a luminosidade exigida pela CBF." Genilson Rocha Santos</blockquote>
+<p>Segundo ele, a troca dos refletores é rápida, porque os cabos já estão instalados. O problema é que o equipamento não é fabricado no Brasil. "Já pagamos frete de avião, tudo o que for possível", contou. O clube conversa com a CBF sobre um plano B. "O único senão hoje é realmente essa iluminação", disse.</p>
+<p>O presidente também detalhou as obras previstas no estádio:</p>
+<ul>
+  <li>Cobertura e cadeiras em todo o setor de baixo, onde hoje ficam as cativas, que só têm a parte central coberta.</li>
+  <li>A faixa do meio desse setor vira área de imprensa.</li>
+  <li>Camarotes das diretorias local e visitante nas laterais, com uma nova entrada para o ônibus do adversário, pelo lado da represa.</li>
+  <li>Camarotes de patrocinadores em cima da geral, dos dois lados.</li>
+  <li>O setor visitante fica no mesmo lugar, com tamanho flexível conforme o adversário.</li>
+</ul>
+<p>As projeções do portal sobre o estádio estão em <a href="/noticias/como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi">como o Jorjão pode ficar na Série A</a>.</p>
+
+<h2>Ingressos: R$ 60 no Paulistão e pacote anual no Brasileirão</h2>
+<p>No Paulistão, segundo o presidente, a Federação Paulista exigiu preço mínimo de <strong>R$ 60 a inteira</strong> (R$ 30 a meia). O clube cobrava R$ 40.</p>
+<p>Para o Brasileirão, a ideia é vender <strong>pacotes anuais</strong> para as cadeiras do setor de baixo, além de pacotes e ingressos avulsos para a geral. A venda está a cargo da FURIA, pelo acordo de parceria. Preços e regras ainda não foram definidos. "Acredito que já no início do ano, nos primeiros dias, já vai soltar", disse Genilson.</p>
+<p>Ele também achou "assertivo" cobrar mais caro do torcedor visitante, como fez o Mirassol. "Nós temos que fazer valer o nosso mando com todas as nossas forças, e o torcedor é uma delas."</p>
+
+<h2>Paulistão, Copa do Brasil e a base</h2>
+<p>Sobre as metas, Genilson disse que o objetivo no Paulistão é a fase final, mas que primeiro vem a permanência, que costuma exigir oito ou nove pontos. "Todo jogo você tem que jogar como se fosse uma final", afirmou. Na Copa do Brasil, em que o Tigre entra na quinta fase pelo título da Série B, a meta é "chegar o mais longe possível".</p>
+<p>Com quatro jogos do Paulistão em 11 dias e a Série A logo em seguida, o presidente disse que jogadores da base serão usados. "Sem dúvida, vai ser preciso", afirmou. Ele citou o exemplo de Diego Galo, que deixou de jogar a Copinha para ficar no profissional em 2026, e disse que alguns garotos já treinam com o elenco.</p>
+<p>Por fim, sobre a camisa nova, com a Trident como patrocinadora máster: "O nosso torcedor, para ser sincero, acolheu muito bem. Ele entendeu que o Novorizontino precisava desse apoio".</p>
+
+<h2>O que a entrevista muda</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que o presidente confirmou</h3>
+    <ul>
+      <li>Patrick está vendido ao São Paulo; só falta assinar.</li>
+      <li>Pelo menos mais três reforços.</li>
+      <li>Um zagueiro para repor Patrick.</li>
+      <li>A FPF fixou o ingresso mínimo de R$ 60 no Paulistão.</li>
+      <li>A iluminação ainda não atende à CBF.</li>
+    </ul>
+  </div>
+  <div class="m-painel">
+    <h3>O que ainda está em aberto</h3>
+    <ul>
+      <li>Gui Negão: depende do Corinthians e da proposta turca.</li>
+      <li>Rômulo: o Palmeiras tenta vendê-lo até 6 de janeiro.</li>
+      <li>A estreia na Série A no Jorjão depende dos refletores.</li>
+      <li>Preços e pacotes do Brasileirão.</li>
+      <li>Um camisa 10 e um jogador "midiático".</li>
+    </ul>
+  </div>
+</div>
+
+<p><em>Análise do Portal O Novorizontino:</em> a fala sobre Gui Negão é a mais forte, mas pede cautela. Genilson é conhecido pelo otimismo, e o negócio depende de uma terceira parte, o Corinthians, que tem proposta do exterior na mesa. Já a frase sobre a iluminação é a que mais deveria preocupar o torcedor: com a estreia na Série A marcada para o fim de janeiro, o tempo para os refletores chegarem do exterior é curto.</p>
+
+<p class="m-credito">Fontes: entrevista de Genilson Rocha Santos ao programa Vox Sports (Vox FM/YouTube, 22/12); Terra (23/12, proposta do Erzurumspor, com informação de Luis Fabiani). A entrevista completa está no vídeo acima, do canal Vox Sports NH.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-genilson-vox-sports',
+    titulo: 'FURIA Novorizontino: presidente diz que Gui Negão é o mais perto de chegar',
+    slug: 'genilson-presidente-furia-novorizontino-gui-negao-patrick-romulo-jorjao-vox-sports',
+    categoria: 'Mercado',
+    resumo_ia: 'Ao Vox Sports, o presidente Genilson Rocha Santos disse que Gui Negão é "o que tá mais próximo de ser o verdadeiro", que Patrick está vendido ao São Paulo e só falta assinar, e que vêm pelo menos mais três reforços. Ele também falou de Rômulo, do Santos, da Kings League, da iluminação do Jorjão e dos ingressos.',
+    titulo_seo: 'Presidente do Novorizontino: Gui Negão perto e Patrick vendido',
+    descricao_seo: 'Genilson Rocha Santos, presidente do FURIA Novorizontino, fala de Gui Negão, Patrick, Rômulo, mais três reforços, a iluminação do Jorjão e os ingressos.',
+    palavras_chave: ['Genilson Rocha Santos', 'presidente Novorizontino', 'Gui Negão Novorizontino', 'Patrick São Paulo', 'Rômulo Novorizontino', 'Jorjão iluminação', 'ingressos Novorizontino', 'reforços Novorizontino 2027', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Gui Negão vai jogar no Novorizontino?', resposta: 'Ainda não há anúncio. Ao Vox Sports, em 22/12, o presidente Genilson Rocha Santos disse que Gui Negão é "o que tá mais próximo de ser o verdadeiro" entre os nomes ligados ao clube. O Corinthians analisa também uma proposta da Turquia.' },
+      { pergunta: 'Patrick foi vendido ao São Paulo?', resposta: 'Segundo o presidente Genilson Rocha Santos, todos os termos foram definidos, inclusive com a Portuguesa, e só falta a assinatura. Patrick já treina separado do grupo.' },
+      { pergunta: 'Quantos reforços o Novorizontino ainda vai contratar?', resposta: 'O presidente disse que serão "pelo menos mais três contratações nesse início", sem citar nomes.' },
+      { pergunta: 'A estreia na Série A vai ser no Jorjão?', resposta: 'O clube quer jogar em Novo Horizonte, mas, segundo o presidente, a iluminação ainda não atinge o padrão da CBF. Os novos refletores vêm do exterior, e o clube discute um plano B com a CBF.' },
+    ],
+    enquete: { pergunta: 'Qual fala do presidente mais te animou?', opcoes: ['Gui Negão perto', 'Mais três reforços', 'Chance para Lelete e Dedo', 'Rômulo pode voltar'] },
+    conteudo: GENILSON_VOX_SPORTS.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/jorjao-drone-foto.webp',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    video_youtube: '9mFuZ-jB75E',
+    video_ao_vivo: false,
+    criado_em: '2026-12-23T20:30:00-03:00',
+    fonte_nome: 'Vox Sports (Vox FM, Novo Horizonte); Terra',
+    fonte_url: 'https://www.youtube.com/watch?v=9mFuZ-jB75E',
+  },
   {
     id: 'estatica-eduardo-oficial',
     titulo: 'Tem campeão no Tigre: FURIA Novorizontino anuncia Eduardo, meia campeão da Libertadores e artilheiro do Mirassol',
