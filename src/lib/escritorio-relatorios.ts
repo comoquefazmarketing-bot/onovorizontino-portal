@@ -1,4 +1,6 @@
-// Relatórios que as tarefas agendadas deixam na mesa do Felipe no escritório (a forma de chegar ainda vai ser ligada).
+// Relatórios na mesa do Felipe no escritório. O canal principal do Claude grava cada um, pelo conector da Vercel,
+// no Edge Config "escritorio-mesa" (chave rel_<agente>, um relatório atual por agente). O site só lê, no servidor,
+// com ESCRITORIO_MESA_CONFIG (link de leitura), e mostra só para quem está logado como admin.
 export const K_RELATORIOS = 'escritorio:relatorios';
 export type Relatorio = { id: string; agente: string; titulo: string; resumo: string; em: string; link?: string; precisaVoce?: boolean };
 
@@ -10,4 +12,31 @@ export function linkPermitido(u: string) {
     const h = x.hostname.toLowerCase();
     return h === 'claude.ai' || h === 'docs.google.com' || h === 'www.onovorizontino.com.br' || h === 'onovorizontino.com.br';
   } catch { return false; }
+}
+
+const limpo = (t: unknown, max: number) => String(t ?? '').replace(/[\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+
+/** Lê os relatórios do Edge Config. Sem a variável, ou com erro, devolve lista vazia. */
+export async function lerRelatoriosMesa(agentesValidos: string[]): Promise<Relatorio[]> {
+  const cfg = process.env.ESCRITORIO_MESA_CONFIG;
+  if (!cfg) return [];
+  let url: URL;
+  try { url = new URL(cfg); } catch { return []; }
+  const token = url.searchParams.get('token'); const id = url.pathname.replace(/^\//, '');
+  if (!token || !/^ecfg_[a-z0-9]+$/.test(id)) return [];
+  const r = await fetch(`https://edge-config.vercel.com/${id}/items?version=1`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store', signal: AbortSignal.timeout(4000) });
+  if (!r.ok) { console.warn('[mesa] leitura do Edge Config falhou', r.status); return []; }
+  const itens = (await r.json()) as Record<string, unknown>;
+  const lista: Relatorio[] = [];
+  for (const [k, v] of Object.entries(itens ?? {})) {
+    if (!k.startsWith('rel_') || !v || typeof v !== 'object') continue;
+    const o = v as Record<string, unknown>;
+    const agente = limpo(o.agente ?? k.slice(4), 40);
+    const titulo = limpo(o.titulo, 120); const resumo = limpo(o.resumo, 800);
+    const em = limpo(o.em, 40);
+    if (!agentesValidos.includes(agente) || titulo.length < 3 || !Number.isFinite(Date.parse(em))) continue;
+    const link = limpo(o.link, 400);
+    lista.push({ id: k, agente, titulo, resumo, em: new Date(em).toISOString(), link: link && linkPermitido(link) ? link : undefined, precisaVoce: o.precisaVoce === true || o.precisa_voce === true });
+  }
+  return lista.sort((a, b) => b.em.localeCompare(a.em)).slice(0, 30);
 }

@@ -18,7 +18,7 @@ import { AGENTES } from '@/data/escritorio';
 import { sql } from '@/lib/db';
 import { garantirMetricas, META_ESTREIA } from '@/lib/metricas';
 import { todasMaterias } from '@/lib/materias-auto';
-import { K_RELATORIOS, type Relatorio } from '@/lib/escritorio-relatorios';
+import { lerRelatoriosMesa } from '@/lib/escritorio-relatorios';
 
 // Telão da entrada: visitas de hoje e dos últimos 7 dias (métricas próprias do portal) e as matérias de hoje.
 async function lerTelao() {
@@ -83,9 +83,8 @@ export async function GET(req: NextRequest) {
     // pautas abertas do Radar (base fica de fora: nunca expor atleta menor de idade)
     listarRadar('novos').then((l) => l.filter((x) => x.categoria !== 'base').slice(0, 8)
       .map((x) => ({ titulo: x.titulo, fonte: x.fonte, categoria: x.categoria, furo: x.furo, termometro: x.termometro }))),
-    // relatórios das tarefas agendadas na mesa do Felipe (os 30 mais novos)
-    kvDisponivel ? (kv(['LRANGE', K_RELATORIOS, '0', '29']) as Promise<string[] | null>).then((l) => (l ?? [])
-      .map((x) => { try { return JSON.parse(x) as Relatorio; } catch { return null; } }).filter((x): x is Relatorio => !!x)) : Promise.resolve([] as Relatorio[]),
+    // relatórios na mesa do Felipe (Edge Config gravado pelo canal principal; só leitura aqui)
+    lerRelatoriosMesa(AGENTES.map((a) => a.id)),
   ]);
 
   if (duda.status === 'fulfilled') {
