@@ -5062,7 +5062,265 @@ const NETO_MOURA_OFICIAL = `
 <p class="m-credito">Fontes: FURIA Novorizontino (Instagram oficial, card de anúncio e vídeo de boas-vindas, 21/12, e site oficial, 18/12), ge (18/12, Arcílio Neto e Gabriel Castro; 21/12, sobre Matheus Bianqui; setembro de 2026, sobre a suspensão contra o Flamengo), Lucas Rossafa (18/12), Transfermarkt (números da carreira, posições e altura) e tabela da CBF. Foto do jogador e card: FURIA Novorizontino/Divulgação. Artes: Portal O Novorizontino.</p>
 `;
 
+const PATRICK_ACERTO_PRESIDENTE = `
+<p class="m-credito">Mercado · informações da entrevista do presidente Genilson Rocha Santos à rádio Energia 97, reproduzida pelo Blog do São Paulo, e do ge · Foto do jogador: Divulgação/FURIA Novorizontino</p>
+
+<p>O zagueiro <strong>Patrick</strong> vai deixar o <strong>FURIA Novorizontino</strong> para jogar no <strong>São Paulo</strong>. Quem disse foi o próprio presidente do Tigre, <strong>Genilson Rocha Santos</strong>, em entrevista à rádio Energia 97 na segunda-feira (22). Segundo ele, o acordo com o São Paulo e com a Portuguesa, que tem parte dos direitos do jogador, já está fechado, e só falta trocar a documentação: <em>"A situação está acertada e definida, apenas dependendo ali de trocar papéis"</em>. E completou que o negócio <em>"não tem mais volta"</em>.</p>
+
+<div class="m-stats">
+  <div><b>27</b><span>anos</span></div>
+  <div><b>116</b><span>jogos pelo Tigre</span></div>
+  <div><b>€1 mi</b><span>valor, segundo o ge</span></div>
+  <div><b>30%</b><span>dos direitos com a Portuguesa</span></div>
+</div>
+
+<div class="m-painel">
+  <h3>Situação em 23/12</h3>
+  <p><b>Confirmado pela diretoria.</b> O presidente do FURIA Novorizontino confirmou o acerto em entrevista de rádio. Ainda não há anúncio oficial no site ou nas redes do Tigre nem do São Paulo, e o contrato ainda não foi assinado. Até lá, Patrick segue jogador do FURIA Novorizontino.</p>
+</div>
+
+<h2>O que o presidente disse</h2>
+<p>A fala de Genilson Rocha Santos foi a primeira manifestação pública da diretoria do Tigre sobre a venda. Segundo o relato do Blog do São Paulo, que reproduziu a entrevista à Energia 97, o presidente contou que a negociação com o São Paulo já estava bem encaminhada, mas ainda faltava resolver a parte da Portuguesa. Esse ponto, de acordo com ele, foi acertado numa conversa direta com o presidente do clube do Canindé, no fim da tarde de domingo (21).</p>
+<p>Na manhã seguinte, ainda segundo o relato, os departamentos jurídicos dos clubes já trabalhavam nas últimas minutas do contrato. Nas palavras do presidente, a situação está <em>"acertada e definida"</em> e depende apenas de <em>"trocar papéis"</em>. Ao classificar o desfecho, ele foi direto: <em>"não tem mais volta"</em>.</p>
+<p>Na prática, a negociação saiu da fase de conversa e entrou na fase burocrática. Faltam a assinatura dos contratos entre os clubes, o contrato de trabalho de Patrick com o São Paulo, os exames médicos e o anúncio oficial.</p>
+
+<h2>Como a negociação chegou até aqui</h2>
+<ol class="m-linha">
+  <li><time>18.12</time><div><b>A proposta</b>O São Paulo entra na disputa pelo zagueiro, aprovado pelo novo técnico, Rafael Guanaes. O portal noticiou a proposta no mesmo dia.</div></li>
+  <li><time>20.12</time><div><b>Os valores</b>A ESPN fala em cerca de 1,2 milhão de euros, pagos em duas parcelas, e em contrato de três anos com o São Paulo.</div></li>
+  <li><time>21.12</time><div><b>A reunião</b>Pela manhã, o Tigre ainda resiste ao parcelamento. À tarde, segundo o ge, os clubes chegam a um acordo em reunião, e o pagamento fica dividido em março e junho de 2027.</div></li>
+  <li><time>21.12</time><div><b>A Portuguesa</b>No fim da tarde, segundo o presidente do Tigre, ele acerta com o presidente da Portuguesa como a Lusa vai receber a sua parte.</div></li>
+  <li><time>22.12</time><div><b>"Não tem mais volta"</b>Genilson Rocha Santos confirma o acerto na rádio Energia 97. Os advogados fecham as minutas.</div></li>
+  <li><time>23.12</time><div><b>Primeiro reforço</b>O ge trata Patrick como o primeiro acerto do São Paulo para 2027, dentro de uma estratégia de buscar destaques da Série B.</div></li>
+</ol>
+<p>Os textos anteriores do portal sobre o caso continuam no ar como registro de cada etapa: <a href="/noticias/patrick-sao-paulo-encaminhado-valores-furia-novorizontino">os valores divulgados pela ESPN</a> e <a href="/noticias/patrick-reuniao-decisiva-sao-paulo-a-vista-ou-parcelado-furia-novorizontino">a reunião decisiva sobre o pagamento</a>.</p>
+
+<h2>O formato do pagamento</h2>
+<p>O ponto que travava o negócio era a forma de pagamento. O Tigre queria receber à vista, e o São Paulo propunha parcelar. Segundo o ge, o FURIA Novorizontino acabou aceitando o parcelamento em <strong>duas vezes, em março e em junho de 2027</strong>, por um valor de <strong>cerca de 1 milhão de euros, perto de R$ 6 milhões</strong>.</p>
+<p>A Portuguesa, que revelou Patrick e tem <strong>30% dos direitos econômicos</strong>, precisava aceitar receber a sua parte só na segunda parcela, em junho. O ge informava, na tarde de segunda, que esse era o último detalhe. Pela fala do presidente do Tigre, esse ponto está resolvido. Os clubes não divulgaram os termos exatos do acordo com a Lusa.</p>
+<table class="m-tabela">
+  <thead><tr><th>Ponto</th><th>Como fica</th><th>Fonte</th></tr></thead>
+  <tbody>
+    <tr><td>Valor</td><td>Cerca de €1 milhão (R$ 6 milhões)</td><td>ge (21/12)</td></tr>
+    <tr><td>Parcelas</td><td>Duas: março e junho de 2027</td><td>ge (21/12)</td></tr>
+    <tr><td>Parte da Portuguesa</td><td>30%, a ser paga na parcela de junho</td><td>ge (21/12)</td></tr>
+    <tr class="m-destaque"><td>Acordo com a Lusa</td><td>Definido entre os presidentes, termos não divulgados</td><td>Presidente do Tigre à Energia 97 (22/12)</td></tr>
+    <tr><td>Contrato com o Tigre</td><td>Até 2029</td><td>ge</td></tr>
+  </tbody>
+</table>
+
+<h2>Quanto fica com o Tigre</h2>
+<p>Os clubes não detalharam a divisão do dinheiro, então a conta abaixo é uma <strong>simulação do portal</strong>. Ela parte do valor de R$ 6 milhões informado pelo ge, considera duas parcelas iguais e coloca a parte da Portuguesa na parcela de junho, como o ge descreveu:</p>
+<div class="m-hud">
+  <div class="m-hud-top"><span>Março de 2027 · Tigre</span><span><b>R$ 3,0 mi</b></span></div>
+  <div class="m-barra"><i style="width: 71%"></i></div>
+  <div class="m-hud-top"><span>Junho de 2027 · Tigre</span><span><b>R$ 1,2 mi</b></span></div>
+  <div class="m-barra"><i style="width: 29%"></i></div>
+  <div class="m-hud-top"><span>Junho de 2027 · Portuguesa</span><span><b>R$ 1,8 mi</b></span></div>
+  <div class="m-barra"><i style="width: 43%"></i></div>
+  <div class="m-hud-leg"><span>Simulação do portal: duas parcelas iguais de R$ 3 mi</span><span>Barra cheia = R$ 4,2 mi, total do Tigre</span></div>
+</div>
+<p>Se a simulação estiver perto do real, o FURIA Novorizontino fica com <strong>cerca de R$ 4,2 milhões</strong>, e a maior parte chega já em março, no meio do Paulistão e antes da estreia na Série A. Há uma informação que pode mexer nessa conta: segundo o jornalista Jorge Nicola, do R7, em relato reproduzido pelo Blog do São Paulo em 21/12, o empresário do jogador cogitava oferecer ao Tigre <strong>10% de uma venda futura</strong>. Nenhum dos clubes confirmou se essa cláusula entrou no acordo final.</p>
+
+<h2>Por que o Tigre aceitou parcelar</h2>
+<p>A resistência inicial tinha motivo. Segundo o ge, o São Paulo atrasou o pagamento pela compra do volante Djhordney neste ano, e o caso chegou à Agência Nacional de Regulação e Sustentabilidade do Futebol, a Anresf. A última parcela daquele negócio só foi paga em 14 de dezembro.</p>
+<p>O presidente não explicou na entrevista o que fez o clube mudar de posição. Na análise do portal, três fatores ajudam a entender. Primeiro, a dívida antiga foi quitada uma semana antes da reunião, o que tira o principal argumento contra o parcelamento. Segundo, Patrick já tinha aceitado a proposta salarial do São Paulo, segundo Nicola. Segurar um atleta insatisfeito na primeira Série A da história costuma custar caro dentro do vestiário. Terceiro, receber em março e junho, e não ao longo de todo o ano, mantém o dinheiro dentro da primeira metade da temporada.</p>
+
+<h2>O que o Tigre perde em campo</h2>
+<p>Patrick chegou ao Novorizontino em 2024, revelado pela Portuguesa, e virou titular absoluto. Pelo levantamento do Lance!, são <strong>116 jogos pelo clube</strong>, com dois gols e três assistências. Em 2026, foram <strong>46 partidas</strong>, com um gol e duas assistências, na campanha do vice-campeonato paulista e do título da Série B.</p>
+<ul>
+  <li><strong>Canhoto:</strong> é o perfil que o São Paulo buscava, segundo o Blog do São Paulo, e um tipo de zagueiro raro no mercado.</li>
+  <li><strong>Saída de bola:</strong> acertou 81% dos passes em 2026, pelos dados do Sofascore citados pelo Avante Meu Tricolor.</li>
+  <li><strong>Defesa:</strong> venceu 211 duelos e 66% das disputas pelo alto na temporada, foi driblado apenas quatro vezes e não cometeu erro que terminasse em gol, pela mesma fonte.</li>
+  <li><strong>Vitrine:</strong> recebeu propostas de Atlético-MG, Santos, Orlando City e FC Dallas na temporada, segundo o ge, e ficou para ser campeão da Série B.</li>
+</ul>
+
+<h2>Como fica a zaga do FURIA Novorizontino</h2>
+<p>Sem Patrick, o elenco para 2027 conta hoje com estes zagueiros, pela lista do portal conferida em 22/12:</p>
+<table class="m-tabela">
+  <thead><tr><th>Zagueiro</th><th>Situação</th></tr></thead>
+  <tbody>
+    <tr><td><b>Eduardo Brock</b></td><td>Titular do time campeão, contrato até o fim de 2027</td></tr>
+    <tr><td><b>Jefferson Maciel</b></td><td>Reforço oficial, 23 anos, ex-Avaí, contrato até 2028</td></tr>
+    <tr><td><b>Lucas Ribeiro</b></td><td>Reforço oficial, 27 anos, ex-Goiás</td></tr>
+    <tr><td><b>Kauan Alemão</b></td><td>19 anos, voltou do Athletico-PR campeão da Copa Paraná</td></tr>
+    <tr><td><b>Gabriel Bahia</b></td><td>Contrato até o fim de 2026, situação a definir</td></tr>
+  </tbody>
+</table>
+<p>O clube não informou se algum deles joga pela esquerda, como Patrick. Na leitura do portal, a reposição ideal seria um zagueiro canhoto, mas a diretoria não falou publicamente em nenhum nome para a vaga. O executivo Edgard Montemor disse ao clube, em 18/12, que o Tigre trabalha com 11 a 12 contratações para 2027. O andamento das chegadas fica no <a href="/mercado">Placar do Mercado</a>.</p>
+
+<h2>Quem ganha com o negócio</h2>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O Tigre</h3>
+    <p>Recebe perto de R$ 4 milhões, pela simulação do portal, por um jogador que chegou da Portuguesa, valorizou e saiu como titular de um título nacional. O dinheiro pode ajudar a pagar os reforços da Série A.</p>
+  </div>
+  <div class="m-painel">
+    <h3>O São Paulo</h3>
+    <p>Ganha um zagueiro canhoto, titular e acostumado a decisões, sem pagar à vista. Segundo o ge, a nova gestão quer contratações pontuais e foca em destaques da Série B.</p>
+  </div>
+</div>
+<div class="m-painel">
+  <h3>A Portuguesa e o jogador</h3>
+  <p>A Lusa recebe a sua parte de um atleta que formou. Patrick, que já tinha recusado sair durante a Série B, vai ter a chance de jogar num clube grande e reencontrar o Tigre em campo já em 2027.</p>
+</div>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Na opinião do portal, o Tigre fez um negócio razoável num cenário difícil. O clube queria à vista, não conseguiu, mas fechou com prazo curto, numa conta em que boa parte do dinheiro chega em março. Com a dívida do caso Djhordney quitada, o risco de calote ficou menor do que parecia na semana passada.</p>
+<p>O ponto fraco é o valor. Perto de R$ 4 milhões líquidos, pela simulação, é pouco para o zagueiro titular de um time que acabou de subir, num mercado em que zagueiros canhotos costumam valer mais. Se a cláusula de 10% de venda futura tiver entrado, a conta melhora. Se não entrou, o clube abriu mão de ganhar de novo com um jogador de 27 anos que pode ser revendido.</p>
+<p>No campo, a saída obriga a diretoria a acertar a reposição antes de 10 de janeiro. Defesa depende de entrosamento, e a dupla da estreia contra o Corinthians, em Itaquera, pode ser toda nova. Esse é o recado que a venda deixa: o projeto da Série A vai depender de acertar as contratações que ainda faltam.</p>
+
+<h2>O reencontro já tem data</h2>
+<p>O torcedor vai rever Patrick logo. O FURIA Novorizontino recebe o São Paulo no Jorjão em <strong>14 de fevereiro</strong>, na última rodada da primeira fase do <a href="/tabela">Paulistão</a>. Na Série A, os times se enfrentam na 10ª rodada, na capital, e na 29ª, em Novo Horizonte. No retrospecto, são 8 jogos, com 1 vitória do Tigre, 4 empates e 3 derrotas, pelos números do Transfermarkt e do ogol.</p>
+
+<h2>O que vem agora</h2>
+<p>Os próximos passos vão ser a assinatura dos documentos entre os três clubes, os exames médicos, o contrato de Patrick com o São Paulo e o anúncio oficial. O São Paulo se reapresenta em 2 de janeiro, segundo o ge, e, na leitura do portal, a ideia do clube da capital vai ser ter o zagueiro já no começo da pré-temporada. Quando o FURIA Novorizontino ou o São Paulo oficializar a transferência, o portal publica uma nova matéria.</p>
+
+<p class="m-credito">Fontes: entrevista do presidente Genilson Rocha Santos à rádio Energia 97, reproduzida pelo Blog do São Paulo (22/12); ge (21/12 e 23/12); ESPN (20/12); Jorge Nicola (R7), via Blog do São Paulo (21/12); Lance!; Avante Meu Tricolor, com dados do Sofascore; site oficial do FURIA Novorizontino (18/12); Transfermarkt; ogol e tabela da CBF. Foto do jogador: Divulgação/FURIA Novorizontino. Fundo da capa: Juan Rodrigues/FURIA Novorizontino. Artes: Portal O Novorizontino.</p>
+`;
+
+const RETRO_2026_PARTE1_PAULISTAO = `
+<p class="m-credito">Retrospectiva 2026 · Parte 1 de uma série · Dados da FPF, da Agência Brasil, da Orb Sports e do ge · Arte: Portal O Novorizontino</p>
+
+<p>Antes do título da Série B e do acesso, houve um campeonato que mostrou ao Brasil o que o Tigre podia fazer. Entre janeiro e março de 2026, o <strong>Novorizontino</strong> terminou a primeira fase do <strong>Paulistão</strong> em primeiro lugar, goleou o Palmeiras por 4 a 0, eliminou Santos e Corinthians e chegou à primeira final estadual da sua história. Nesta primeira parte da retrospectiva, o portal volta àquela campanha jogo a jogo e mostra um dado que pesa para 2027: <strong>os quatro jogadores do Tigre escolhidos para a seleção do campeonato já não estão no clube</strong>.</p>
+
+<div class="m-stats">
+  <div><b>1º</b><span>na primeira fase</span></div>
+  <div><b>16</b><span>gols em 8 jogos</span></div>
+  <div><b>100%</b><span>em casa na 1ª fase</span></div>
+  <div><b>4</b><span>na seleção do Paulistão</span></div>
+</div>
+
+<div class="m-painel">
+  <h3>Como ler esta série</h3>
+  <p>A <a href="/noticias/retrospectiva-2026-novorizontino-ano-do-acesso-mes-a-mes">retrospectiva mês a mês</a> conta o ano inteiro em poucos parágrafos. Esta série vai por partes, com mais detalhe: a parte 1 é o Paulistão. A campanha da Série B tem os seus números em <a href="/noticias/os-numeros-do-titulo-novorizontino-serie-b-2026">outra matéria do portal</a>.</p>
+</div>
+
+<h2>Um campeonato com fórmula nova</h2>
+<p>O Paulistão de 2026 estreou um formato inédito. Os 16 clubes foram divididos em quatro potes, e cada um jogou oito partidas contra uma tabela própria de adversários, numa classificação geral. Os oito primeiros iam às quartas de final, e os dois últimos caíam para a A2. O Novorizontino estava no pote B, ao lado de Bragantino, Mirassol e São Bernardo, segundo a FPF.</p>
+<p>O presidente Genilson Rocha Santos elogiou a fórmula em entrevista ao site da FPF, antes da final: <em>"Tivemos mais equilíbrio nos jogos, e a cada rodada havia surpresas"</em>. O equilíbrio aparece na tabela: o Tigre, o Palmeiras e o Bragantino terminaram empatados com 16 pontos, e o Novorizontino ficou em primeiro pelos critérios de desempate.</p>
+
+<h2>A primeira fase, jogo a jogo</h2>
+<table class="m-tabela">
+  <thead><tr><th>Jogo</th><th>Placar</th><th>Onde</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td>Novorizontino x Palmeiras</td><td><b>4 x 0</b></td><td>Jorjão</td></tr>
+    <tr><td>Novorizontino x Botafogo-SP</td><td><b>2 x 0</b></td><td>Jorjão</td></tr>
+    <tr><td>Novorizontino x Guarani</td><td><b>2 x 0</b></td><td>Jorjão</td></tr>
+    <tr><td>Novorizontino x São Bernardo</td><td><b>2 x 1</b></td><td>Jorjão</td></tr>
+    <tr><td>Primavera x Novorizontino</td><td><b>3 x 4</b></td><td>fora</td></tr>
+    <tr><td>Mirassol x Novorizontino</td><td>1 x 1</td><td>fora</td></tr>
+    <tr><td>Santos x Novorizontino</td><td>2 x 1</td><td>fora</td></tr>
+    <tr><td>Bragantino x Novorizontino</td><td>3 x 0</td><td>fora</td></tr>
+  </tbody>
+</table>
+<p>A campanha teve <strong>cinco vitórias, um empate e duas derrotas</strong>, com <strong>16 gols marcados</strong>, o melhor ataque da fase, e 10 sofridos, segundo a tabela da FPF. Em casa, o aproveitamento foi de 100%: quatro jogos, quatro vitórias, oito gols marcados e só um sofrido. Fora, o time oscilou, com a vitória maluca por 4 a 3 sobre o Primavera e as derrotas para Santos e Bragantino.</p>
+<div class="m-hud">
+  <div class="m-hud-top"><span>Pontos em casa</span><span><b>12 de 12</b></span></div>
+  <div class="m-barra"><i style="width: 100%"></i></div>
+  <div class="m-hud-top"><span>Pontos fora</span><span><b>4 de 12</b></span></div>
+  <div class="m-barra"><i style="width: 33%"></i></div>
+  <div class="m-hud-leg"><span>Gráfico: aproveitamento na primeira fase</span><span>Fonte: tabela da FPF</span></div>
+</div>
+<p>Na leitura do portal, a diferença entre casa e fora é a primeira lição daquele Paulistão para 2027. O Jorjão foi uma fortaleza, e é isso que o time vai precisar de novo na Série A, onde os pontos em Novo Horizonte vão valer a permanência.</p>
+
+<h2>A noite do 4 a 0</h2>
+<p>O jogo que colocou o Tigre no mapa foi numa terça-feira, 20 de janeiro, pela quarta rodada. O Palmeiras chegou a Novo Horizonte com 100% de aproveitamento e saiu goleado. Segundo a Orb Sports, <strong>Robson</strong> abriu o placar de cabeça aos 19 minutos, depois de um escanteio, ampliou aos 41 e completou o hat-trick aos 16 do segundo tempo. Aos 26, <strong>Hélio Borges</strong> aproveitou cruzamento de <strong>Léo Naldi</strong> e fechou o 4 a 0. Entre um gol e outro, o goleiro <strong>Jordi</strong> fez defesas importantes quando o Palmeiras pressionou.</p>
+<p>Segundo o ge, foi a maior derrota do Palmeiras sob o comando de Abel Ferreira até ali. Para Robson, o adversário era um velho conhecido: segundo a FPF, foi o time contra o qual ele mais marcou na carreira, oito gols ao todo.</p>
+
+<h2>O mata-mata: Santos, Corinthians e a final</h2>
+<ol class="m-linha">
+  <li><time>22.02</time><div><b>Quartas: 2 x 1 no Santos</b>No Jorjão, Rômulo abriu o placar, Gabriel Bontempo empatou e, no último lance, Léo Naldi cabeceou o cruzamento de Vinícius Paiva para a vaga na semifinal.</div></li>
+  <li><time>28.02</time><div><b>Semifinal: 1 x 0 no Corinthians</b>Em jogo único em Novo Horizonte, Rômulo achou Robson pela direita, e Robson cruzou para Mayk marcar aos 28 minutos do segundo tempo, segundo a Agência Brasil.</div></li>
+  <li><time>04.03</time><div><b>Final, ida: Palmeiras 1 x 0</b>Na Arena Barueri, Flaco López fez o gol aos 35 minutos do primeiro tempo, diante de 26.802 torcedores, segundo a FPF.</div></li>
+  <li><time>08.03</time><div><b>Final, volta: 1 x 2 no Jorjão</b>Murilo abriu o placar para o Palmeiras aos 6 minutos, Matheus Bianqui empatou aos 25, e Vitor Roque fez o gol do título palmeirense aos 16 do segundo tempo.</div></li>
+</ol>
+<p>A classificação contra o Corinthians tem um peso extra. Foi a primeira final do clube fundado em 2010 e a volta de Novo Horizonte a uma decisão de Paulistão 36 anos depois do antigo Grêmio Esportivo Novorizontino, vice em 1990, como lembrou a Agência Brasil. A trajetória também impressiona pelo tempo: segundo a FPF, foram só 16 anos da última divisão do futebol paulista até a final da elite.</p>
+
+<h2>Os prêmios do Tigre</h2>
+<p>O vice veio com reconhecimento. Na premiação oficial da FPF, o Novorizontino teve <strong>quatro nomes na seleção do campeonato</strong>, mais do que qualquer clube além do campeão Palmeiras, e ainda levou o troféu de fair play:</p>
+<ul>
+  <li><strong>Robson:</strong> artilheiro do Paulistão e Craque do Interior. Segundo a FPF, tinha sete gols antes da final.</li>
+  <li><strong>Rômulo:</strong> meia da seleção. Até a final, eram cinco gols e três assistências, pela FPF.</li>
+  <li><strong>Dantas:</strong> zagueiro da seleção, ao lado de Gustavo Gómez, do Palmeiras.</li>
+  <li><strong>Mayk:</strong> lateral-esquerdo da seleção e autor do gol que eliminou o Corinthians.</li>
+  <li><strong>Fair play:</strong> o clube ganhou o Troféu Djalma Santos, dado ao time mais disciplinado do campeonato.</li>
+</ul>
+
+<h2>O dado que pesa para 2027: o time do Paulistão foi desmontado</h2>
+<p>Aqui está o ponto que a torcida precisa ter em mente antes de 10 de janeiro. Dos quatro jogadores do Tigre na seleção do Paulistão de 2026, <strong>nenhum vai estar no elenco de 2027</strong>. E outros nomes importantes daquela campanha também saíram, pela lista do portal conferida com o clube e a imprensa:</p>
+<table class="m-tabela">
+  <thead><tr><th>Jogador</th><th>No Paulistão 2026</th><th>Situação</th></tr></thead>
+  <tbody>
+    <tr><td><b>Mayk</b></td><td>Seleção, gol da semifinal</td><td>Saiu para o Remo em março de 2026</td></tr>
+    <tr><td><b>Dantas</b></td><td>Seleção</td><td>Vendido ao Athletico-PR em julho de 2026</td></tr>
+    <tr><td><b>Robson</b></td><td>Artilheiro, hat-trick no Palmeiras</td><td>Saiu sem acordo para renovar, segundo Edgard Montemor (18/12)</td></tr>
+    <tr><td><b>Rômulo</b></td><td>Seleção, gol nas quartas</td><td>Volta ao Palmeiras, dono do contrato, segundo Montemor (18/12)</td></tr>
+    <tr><td><b>Hélio Borges</b></td><td>Gol no 4 a 0</td><td>Saída confirmada pela diretoria; destino Santa Cruz</td></tr>
+    <tr><td><b>Vinícius Paiva</b></td><td>Assistência nas quartas</td><td>Saída confirmada pela diretoria em 05/12</td></tr>
+    <tr><td><b>Patrick</b></td><td>Zagueiro titular</td><td>Acertado com o São Paulo, segundo o presidente (22/12); falta assinar</td></tr>
+  </tbody>
+</table>
+<p>Quem fica é a espinha dorsal. <strong>Jordi</strong> segue no gol, com contrato até o fim de 2027. <strong>Léo Naldi</strong>, autor do gol da classificação contra o Santos, foi comprado do Vitória e renovou até 2029. Também seguem <strong>Eduardo Brock</strong>, <strong>Luís Oyama</strong>, <strong>Juninho</strong>, <strong>Sander</strong> e <strong>Madson</strong>. <strong>Matheus Bianqui</strong>, que marcou na final, aparece na lista do portal com contrato até o fim de 2026 e situação ainda a definir.</p>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Na opinião do portal, aquele Paulistão provou duas coisas. A primeira é que o modelo de jogo de Enderson Moreira funciona contra qualquer um quando o time joga em casa: 100% de aproveitamento, goleada no Palmeiras e vitória sobre o Corinthians, tudo no Jorjão. A segunda é que o elenco tinha peças fora da curva para o tamanho do clube, e por isso mesmo o mercado foi buscá-las.</p>
+<p>O desafio de 2027 é refazer o ataque. Robson e Rômulo somaram, só até a semifinal, 12 gols no Paulistão, pelos números da FPF. A diretoria trouxe nomes como Eduardo, artilheiro do Mirassol, e o centroavante Perotti, mas nenhum deles jogou ainda com esse grupo. A boa notícia é que a base defensiva e o técnico continuam, e foi assim que o Tigre construiu as duas campanhas de 2026.</p>
+<p>Há ainda um detalhe que dá o tom do recomeço: a estreia do Paulistão de 2027, em 10 de janeiro, vai ser justamente contra o Corinthians, o time eliminado naquela semifinal, agora em Itaquera.</p>
+
+<h2>O que vem na série</h2>
+<p>A parte 2 da retrospectiva vai contar a Série B pelos jogos que viraram a campanha, da derrota para o Londrina na estreia até o gol de Juninho em Criciúma. Enquanto isso, o portal acompanha a montagem do elenco no <a href="/mercado">Placar do Mercado</a>, e a tabela completa do estadual está <a href="/noticias/paulistao-2027-tabela-novorizontino-oito-jogos-analise">nesta matéria</a>.</p>
+
+<p class="m-credito">Fontes: tabela e premiação oficial da FPF (via Wikipedia); site da FPF, matéria de Guilherme Campos (03/03/2026); Agência Brasil (01/03/2026); Orb Sports (20/01/2026); ge; Edgard Montemor no site oficial do FURIA Novorizontino (18/12/2026); Placar; base de elenco do Portal O Novorizontino. Arte: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-patrick-presidente-confirma-acerto',
+    titulo: 'Patrick no São Paulo: presidente do FURIA Novorizontino confirma acerto',
+    slug: 'patrick-sao-paulo-presidente-confirma-acerto-nao-tem-mais-volta-furia-novorizontino',
+    categoria: 'Mercado',
+    resumo_ia: 'Genilson Rocha Santos disse à rádio Energia 97 que a venda do zagueiro Patrick ao São Paulo "não tem mais volta" e que só falta trocar os papéis. Segundo o ge, o negócio é de cerca de 1 milhão de euros, pago em março e junho, e a Portuguesa tem 30%. Veja quanto fica com o Tigre, como fica a zaga e a análise do portal.',
+    titulo_seo: 'Patrick no São Paulo: presidente do Tigre confirma acerto',
+    descricao_seo: 'Presidente do FURIA Novorizontino diz que a venda de Patrick ao São Paulo "não tem mais volta". Valores, parcelas, a parte da Portuguesa e a zaga sem ele.',
+    palavras_chave: ['Patrick São Paulo', 'Patrick Novorizontino', 'Patrick zagueiro', 'presidente Novorizontino Patrick', 'Genilson Rocha Santos', 'mercado Novorizontino', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'O Patrick vai para o São Paulo?', resposta: 'Segundo o presidente do FURIA Novorizontino, Genilson Rocha Santos, sim: o acordo com o São Paulo e com a Portuguesa está fechado e só falta trocar a documentação. Até 23 de dezembro, nenhum dos clubes tinha feito anúncio oficial.' },
+      { pergunta: 'Quanto o Novorizontino vai receber por Patrick?', resposta: 'Segundo o ge, o negócio é de cerca de 1 milhão de euros, perto de R$ 6 milhões, pago em março e junho de 2027. A Portuguesa tem 30% dos direitos econômicos. Pela simulação do portal, o Tigre fica com cerca de R$ 4,2 milhões.' },
+    ],
+    enquete: { pergunta: 'A venda de Patrick foi um bom negócio para o Tigre?', opcoes: ['Sim, bom negócio', 'Não, valia mais', 'Só se a reposição vier logo'] },
+    conteudo: PATRICK_ACERTO_PRESIDENTE.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/patrick-sao-paulo-presidente-confirma-acerto-nao-tem-mais-volta-furia-novorizontino.webp',
+    capa_mobile: '/img/materias/patrick-sao-paulo-presidente-confirma-acerto-nao-tem-mais-volta-furia-novorizontino-mobile.webp',
+    credito_capa: 'Foto do jogador: Divulgação/FURIA Novorizontino · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-23T12:07:00-03:00',
+    fonte_nome: 'Presidente Genilson Rocha Santos à rádio Energia 97, via Blog do São Paulo; ge',
+    fonte_url: 'https://saopaulo.blog/2026/12/22/presidente-novorizontino-confirma-acordo-patrick-sao-paulo-portuguesa/',
+  },
+  {
+    id: 'estatica-retrospectiva-2026-parte-1-paulistao',
+    titulo: 'Retrospectiva 2026, parte 1: o Paulistão que apresentou o Tigre ao Brasil',
+    slug: 'retrospectiva-2026-parte-1-paulistao-novorizontino-final-selecao-desmontada',
+    categoria: 'Paulistão',
+    resumo_ia: 'Líder da primeira fase, 4 a 0 no Palmeiras, Santos e Corinthians eliminados e a primeira final da história. A primeira parte da retrospectiva de 2026 conta o Paulistão jogo a jogo e mostra que os quatro do Tigre na seleção do campeonato já não estão no clube.',
+    titulo_seo: 'Retrospectiva 2026: o Paulistão do Novorizontino jogo a jogo',
+    descricao_seo: 'Líder da 1ª fase, 4 a 0 no Palmeiras e a primeira final. Relembre o Paulistão 2026 do Novorizontino e veja quem daquele time saiu para 2027.',
+    palavras_chave: ['retrospectiva Novorizontino 2026', 'Novorizontino Paulistão 2026', 'Novorizontino 4 x 0 Palmeiras', 'Robson artilheiro Paulistão', 'seleção do Paulistão 2026', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Como foi o Novorizontino no Paulistão 2026?', resposta: 'Terminou a primeira fase em primeiro lugar, com 16 pontos, eliminou o Santos (2 a 1) e o Corinthians (1 a 0) e perdeu a final para o Palmeiras, por 1 a 0 em Barueri e 2 a 1 no Jorjão.' },
+      { pergunta: 'Quem do Novorizontino entrou na seleção do Paulistão 2026?', resposta: 'Dantas, Mayk, Rômulo e Robson, que também foi o artilheiro do campeonato. Nenhum dos quatro está no elenco de 2027.' },
+    ],
+    enquete: { pergunta: 'Qual foi o maior jogo do Tigre no Paulistão 2026?', opcoes: ['4 a 0 no Palmeiras', '2 a 1 no Santos', '1 a 0 no Corinthians'] },
+    conteudo: RETRO_2026_PARTE1_PAULISTAO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/retrospectiva-2026-parte-1-paulistao-novorizontino-final-selecao-desmontada.webp',
+    capa_mobile: '/img/materias/retrospectiva-2026-parte-1-paulistao-novorizontino-final-selecao-desmontada-mobile.webp',
+    credito_capa: 'Fotos dos jogadores: Divulgação/Novorizontino · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-26T10:00:00-03:00',
+    fonte_nome: 'FPF; Agência Brasil; Orb Sports; ge',
+    fonte_url: 'https://futebolpaulista.com.br/Noticias/Detalhe.aspx?Noticia=32070',
+  },
   {
     id: 'estatica-eduardo-oficial',
     titulo: 'Tem campeão no Tigre: FURIA Novorizontino anuncia Eduardo, meia campeão da Libertadores e artilheiro do Mirassol',
