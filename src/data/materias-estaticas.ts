@@ -5063,7 +5063,7 @@ const NETO_MOURA_OFICIAL = `
 `;
 
 const GENILSON_VOX_SPORTS = `
-<p class="m-credito">Entrevista do presidente Genilson Rocha Santos ao programa Vox Sports, da Vox FM, de Novo Horizonte, ao vivo na terça-feira (22) · Falas transcritas da gravação no YouTube, com ajustes mínimos de oralidade · Foto de capa: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino</p>
+<p class="m-credito">Entrevista do presidente Genilson Rocha Santos ao programa Vox Sports, da Vox FM, de Novo Horizonte, ao vivo na terça-feira (22) · Falas transcritas da gravação no YouTube, com ajustes mínimos de oralidade · Foto de capa: Reprodução/YouTube Vox Sports NH · Arte: Portal O Novorizontino</p>
 
 <p>O presidente do FURIA Novorizontino, <strong>Genilson Rocha Santos</strong>, disse na terça-feira (22) que o atacante <strong>Gui Negão</strong>, do Corinthians, é, de todos os nomes ligados ao clube, "o que tá mais próximo de ser o verdadeiro". Ao programa <strong>Vox Sports</strong>, da Vox FM, de Novo Horizonte, ele também contou que a venda do zagueiro Patrick ao São Paulo só depende de assinatura e prometeu pelo menos mais três reforços.</p>
 
@@ -5187,11 +5187,12 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     enquete: { pergunta: 'Qual fala do presidente mais te animou?', opcoes: ['Gui Negão perto', 'Mais três reforços', 'Chance para Lelete e Dedo', 'Rômulo pode voltar'] },
     conteudo: GENILSON_VOX_SPORTS.trim(),
     autor_ia: 'Redação O Novorizontino',
-    imagem_capa: '/img/materias/jorjao-drone-foto.webp',
-    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    imagem_capa: '/img/materias/genilson-presidente-furia-novorizontino-gui-negao-patrick-romulo-jorjao-vox-sports.webp',
+    capa_mobile: '/img/materias/genilson-presidente-furia-novorizontino-gui-negao-patrick-romulo-jorjao-vox-sports-mobile.webp',
+    credito_capa: 'Foto: Reprodução/YouTube Vox Sports NH · Arte: Portal O Novorizontino',
     video_youtube: '9mFuZ-jB75E',
     video_ao_vivo: false,
-    criado_em: '2026-12-23T20:30:00-03:00',
+    criado_em: '2026-12-23T20:40:00-03:00',
     fonte_nome: 'Vox Sports (Vox FM, Novo Horizonte); Terra',
     fonte_url: 'https://www.youtube.com/watch?v=9mFuZ-jB75E',
   },
