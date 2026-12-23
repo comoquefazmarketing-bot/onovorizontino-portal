@@ -2,6 +2,10 @@
 // que andam pela foto. Mesma interface do 3D (montarEscritorio), então os crachás, os comandos de voz,
 // o dia de jogo e os painéis funcionam igual. Nada aqui lê dados do servidor.
 import type { AgenteEscritorio } from '@/data/escritorio';
+import { uniformeDe } from '@/data/escritorio';
+
+// camisa do clube na ficha: listrada preta e amarela ou branca com friso
+const CAMISA = { listrado: 'repeating-linear-gradient(90deg,#F5C400 0 3px,#111 3px 5px)', branco: 'linear-gradient(#111 0 3px,#F5C400 3px 5px,#F4F4F5 5px)' } as const;
 import { FUNDO, type Ponto } from '@/data/escritorio-fundo';
 import type { Destino, Escritorio, StatusAgente, Telao } from './escritorio3d';
 
@@ -81,7 +85,8 @@ export function montarEscritorioFoto(el: HTMLDivElement, agentes: AgenteEscritor
     const f = document.createElement('div');
     Object.assign(f.style, { position: 'absolute', left: '0', top: '0', width: '0', height: '0', cursor: 'pointer', zIndex: '2' });
     const corpo = document.createElement('div');
-    Object.assign(corpo.style, { position: 'absolute', left: '-11px', top: '-11px', width: '22px', height: '22px', borderRadius: '50%', background: a.cor,
+    const camisa = CAMISA[uniformeDe(a.id)];
+    Object.assign(corpo.style, { position: 'absolute', left: '-11px', top: '-11px', width: '22px', height: '22px', borderRadius: '50%', background: camisa, textShadow: '0 0 2px #fff, 0 0 2px #fff',
       border: '2.5px solid #0b0b0c', boxShadow: '0 3px 6px rgba(0,0,0,.45), 0 0 0 2px #fff', display: 'grid', placeItems: 'center',
       font: '900 10px Arial', color: '#0b0b0c', transition: 'border-color .3s, background .3s' });
     corpo.textContent = a.nome.slice(0, 1);
@@ -94,7 +99,7 @@ export function montarEscritorioFoto(el: HTMLDivElement, agentes: AgenteEscritor
     f.appendChild(corpo); mundo.appendChild(f);
     f.addEventListener('click', (e) => { e.stopPropagation(); op.aoTocar(a.id); });
     fichas.push({ id: a.id, el: f, corpo, ponto, nota, casa, pos: { ...casa }, caminho: [], destino: 'mesa', vaga: null, manual: false, autoVolta: 0,
-      status: a.status, pausado: false, fase: i * 0.77, cor: a.cor });
+      status: a.status, pausado: false, fase: i * 0.77, cor: camisa });
   });
 
   const celular = () => vista.clientWidth < 700;

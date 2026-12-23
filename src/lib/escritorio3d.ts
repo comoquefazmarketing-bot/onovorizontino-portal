@@ -4,7 +4,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import type { AgenteEscritorio, Acessorio, SetorId } from '@/data/escritorio';
+import type { AgenteEscritorio, Acessorio, SetorId, Uniforme } from '@/data/escritorio';
+import { uniformeDe } from '@/data/escritorio';
 
 export type StatusAgente = 'trabalhando' | 'parado' | 'erro' | 'aguardando';
 export type Vista = string;
@@ -186,7 +187,35 @@ function texturaQuadro(semente: number) {
   }).tex;
 }
 
-function texturaCamisa(cor: string, numero: number) {
+function texturaCamisa(cor: string, numero: number, uniforme?: Uniforme) {
+  if (uniforme === 'listrado') {
+    // titular: amarela com listras pretas verticais, ombros pretos
+    return canvasTex(256, 256, (c) => {
+      c.fillStyle = '#F5C400'; c.fillRect(0, 0, 256, 256);
+      c.fillStyle = '#111111';
+      for (const [x, w] of [[14, 14], [52, 6], [76, 14], [112, 6], [138, 6], [166, 14], [198, 6], [228, 14]]) c.fillRect(x, 0, w, 256);
+      c.fillRect(0, 0, 256, 22);
+      ruido(c, 256, 256, 2200, 0.06);
+      c.fillStyle = 'rgba(0,0,0,.14)'; c.fillRect(0, 236, 256, 20);
+      c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+      c.font = '900 88px Arial Black, Arial'; c.lineWidth = 10; c.strokeStyle = '#F5C400'; c.strokeText(String(numero), 128, 120);
+      c.fillStyle = '#111111'; c.fillText(String(numero), 128, 120);
+    }).tex;
+  }
+  if (uniforme === 'branco') {
+    // reserva: branca com gola e friso preto e amarelo
+    return canvasTex(256, 256, (c) => {
+      c.fillStyle = '#F4F4F5'; c.fillRect(0, 0, 256, 256);
+      ruido(c, 256, 256, 2200, 0.05);
+      c.fillStyle = '#111111'; c.fillRect(0, 0, 256, 16);
+      c.fillStyle = '#F5C400'; c.fillRect(0, 16, 256, 7);
+      c.fillStyle = '#111111'; c.fillRect(0, 238, 256, 6);
+      c.fillStyle = '#F5C400'; c.fillRect(0, 244, 256, 6);
+      c.fillStyle = '#111111'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '900 88px Arial Black, Arial'; c.fillText(String(numero), 128, 120);
+      c.font = '900 28px Arial Black, Arial'; c.fillStyle = '#C9A100'; c.fillText(String(numero), 226, 74);
+    }).tex;
+  }
   const n = parseInt(cor.replace('#', ''), 16);
   const claro = Number.isFinite(n) && ((n >> 16) & 255) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11 > 150;
   return canvasTex(256, 256, (c) => {
@@ -406,7 +435,9 @@ function montarPosto(a: AgenteEscritorio, i: number): Posto {
   const pele = mat(PELE[i % PELE.length], { ri: 0.62 });
   const corCabelo = mat(CABELO[(i * 3) % CABELO.length], { ri: 0.75 });
   const corpo = new THREE.Group(); corpo.position.copy(BASE_CORPO);
-  const tronco = new THREE.Mesh(G.corpo, new THREE.MeshStandardMaterial({ map: texturaCamisa(a.cor, a.numero), roughness: 0.88 })); corpo.add(tronco);
+  // uniforme do clube para a equipe; o Felipe segue de preto com a coroa
+  const uni: Uniforme | undefined = a.id === 'felipe' ? undefined : uniformeDe(a.id);
+  const tronco = new THREE.Mesh(G.corpo, new THREE.MeshStandardMaterial({ map: texturaCamisa(a.cor, a.numero, uni), roughness: 0.88 })); corpo.add(tronco);
   const pescoco = new THREE.Mesh(G.pescoco, pele); pescoco.position.y = 0.48; corpo.add(pescoco);
   const cabeca = new THREE.Group(); cabeca.position.y = 0.66; corpo.add(cabeca);
   const rosto = new THREE.Mesh(G.cabeca, pele); rosto.scale.set(0.94, 1.07, 1); cabeca.add(rosto);
@@ -423,7 +454,7 @@ function montarPosto(a: AgenteEscritorio, i: number): Posto {
   const nariz = new THREE.Mesh(G.nariz, pele); nariz.position.set(0, -0.015, 0.185); cabeca.add(nariz);
   const boca = new THREE.Mesh(G.boca, mat(0x8a4a42, { ri: 0.6 })); boca.position.set(0, -0.075, 0.172); cabeca.add(boca);
   const acc = acessorio(a.acessorio, a.cor); acc.scale.setScalar(0.78); cabeca.add(acc);
-  const manga = mat(a.cor, { ri: 0.88 });
+  const manga = mat(uni === 'listrado' ? '#F5C400' : uni === 'branco' ? '#F4F4F5' : a.cor, { ri: 0.88 });
   const bracoE = new THREE.Mesh(G.braco, manga); bracoE.position.set(-0.31, 0.12, 0.2); bracoE.rotation.x = -1.2; corpo.add(bracoE);
   const bracoD = new THREE.Mesh(G.braco, manga); bracoD.position.set(0.31, 0.12, 0.2); bracoD.rotation.x = -1.2; corpo.add(bracoD);
   for (const b of [bracoE, bracoD]) { const m = new THREE.Mesh(G.mao, pele); m.position.y = -0.25; b.add(m); }

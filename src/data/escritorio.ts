@@ -37,6 +37,12 @@ export type AgenteEscritorio = {
   acao?: { id: AcaoRealId; rotulo: string; explica: string };
 };
 
+/** Uniforme do FURIA Novorizontino (ideia do Felipe, 23/12): camisa listrada preta e amarela para os homens
+ *  e branca para as mulheres. Lista proposta, para o Felipe conferir. */
+export const UNIFORME_BRANCO = new Set(['duda', 'radar', 'vigia', 'sentinela', 'bomdia', 'canal', 'manha', 'brief', 'elenco', 'engajamento']);
+export type Uniforme = 'listrado' | 'branco';
+export const uniformeDe = (id: string): Uniforme => (UNIFORME_BRANCO.has(id) ? 'branco' : 'listrado');
+
 export const RETRATO_CLAUDE = '22/12/2026, 13h';
 
 export const AGENTES: AgenteEscritorio[] = [
