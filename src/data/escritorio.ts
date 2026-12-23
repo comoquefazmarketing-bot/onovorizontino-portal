@@ -221,12 +221,13 @@ export const AGENTES: AgenteEscritorio[] = [
     status: 'aguardando', statusTexto: 'Próxima: quarta 23/12, 17h47',
   },
   {
-    id: 'elenco', setor: 'operacoes', nome: 'Cris', apelido: 'Conferente', cargo: 'Elenco do Tigre FC (Claude)', ala: 'claude', numero: 14, cor: '#9CA3AF', acessorio: 'oculos',
-    horario: 'Era de hora em hora, das 8h19 às 22h19',
-    funcao: 'Comparava o elenco do portal e do Tigre FC com o que o clube oficializou.',
-    limite: 'Só conferia e avisava.',
-    lembretes: ['Desligada desde 20/12. O Vigia do site faz a comparação do elenco de hora em hora sem gastar o plano do Claude.'],
-    status: 'parado', statusTexto: 'Desligada desde 20/12',
+    // 23/12: realocada pelo Felipe para a Audiência da meta (escolha dele no canal principal).
+    id: 'elenco', setor: 'conteudo', nome: 'Cris', apelido: 'Audiência', cargo: 'Audiência da meta · realocada em 23/12', ala: 'claude', numero: 14, cor: '#9CA3AF', acessorio: 'oculos',
+    horario: 'Todo dia às 10h07, até 18/01',
+    funcao: 'Lê a audiência do portal na Vercel e diz quanto falta para a meta da semana da estreia (750 visitantes e 4.000 páginas vistas), com uma sugestão de pauta, no canal principal.',
+    limite: 'Só lê os números e sugere. Não publica, não posta e não muda nada no site.',
+    lembretes: ['Antes conferia o elenco do Tigre FC; desligada em 20/12 porque o Vigia do site passou a fazer isso.', 'Realocada em 23/12; primeira leitura hoje às 10h07.'],
+    status: 'aguardando', statusTexto: 'Ligada · primeira leitura hoje às 10h07'
   },
   // ── Contratados para o Tigre FC em 22/12 (o Felipe aprovou as duas vagas). Ainda não rodam: começam quando a função existir de verdade ──
   {

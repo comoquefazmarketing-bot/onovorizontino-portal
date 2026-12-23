@@ -13,8 +13,8 @@ export const FUNDO = {
     duda: { x: 51, y: 39.4 }, radar: { x: 54.6, y: 42.9 }, termometro: { x: 44, y: 45.8 }, redator: { x: 48.4, y: 48.8 },
     vigia: { x: 52.4, y: 50.8 }, narrador: { x: 43.5, y: 52.9 }, sentinela: { x: 40.2, y: 50.6 }, igor: { x: 47.2, y: 55.4 },
     // Tigre FC e Conteúdo: o bloco de mesas da frente, perto da fachada
-    automacao: { x: 64.5, y: 53.3 }, elenco: { x: 68, y: 56.7 }, conferencia: { x: 71.5, y: 60.2 }, engajamento: { x: 57.5, y: 68.2 },
-    canal: { x: 61, y: 55.9 }, bomdia: { x: 58, y: 60.2 }, x: { x: 61.5, y: 62.2 }, fimdesemana: { x: 54, y: 65.2 },
+    automacao: { x: 64.5, y: 53.3 }, conferencia: { x: 71.5, y: 60.2 }, engajamento: { x: 57.5, y: 68.2 },
+    canal: { x: 61, y: 55.9 }, bomdia: { x: 58, y: 60.2 }, x: { x: 61.5, y: 62.2 }, fimdesemana: { x: 54, y: 65.2 }, elenco: { x: 57.8, y: 64 },
     // Apuração: a mesa comprida da sala de reunião
     noite: { x: 61, y: 35.4 }, manha: { x: 60.6, y: 40.6 }, tarde: { x: 62.6, y: 43.8 }, guinegao: { x: 64.6, y: 45.9 },
     // Diretoria: a sala redonda do canto
