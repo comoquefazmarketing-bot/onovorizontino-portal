@@ -303,7 +303,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
             <span className={`h-2.5 w-2.5 rounded-full ${pausados.has(a.id) ? 'bg-sky-400' : PONTO[status[a.id].status]}`} />
             {a.supervisor && '★ '}{a.nome}
             {porAgente[a.id] ? <span className="rounded bg-yellow-300 px-1 text-[10px] text-black">{porAgente[a.id]}</span> : null}
-            {baloes[a.id] && <Balao texto={baloes[a.id]} />}
+            {baloes[a.id] && <Balao texto={baloes[a.id]} id={a.id} />}
           </button>
         ))}
         <button ref={(e) => { etiquetas.current.chefe = e; }} type="button" onClick={() => abrir('chefe')} style={{ opacity: 0 }}
@@ -375,7 +375,11 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
       {agente && (
         <Painel fechar={() => vista('geral')}>
           <div className="flex items-start gap-3">
-            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border-2 border-black text-2xl font-black text-black" style={{ background: agente.cor }}>{agente.numero}</span>
+            <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 border-black bg-zinc-200">
+              {/* retrato de crachá feito a partir do boneco 3D (23/12) */}
+              <img src={`/img/escritorio/retratos/${agente.id}.webp`} alt={`Retrato de ${agente.nome}`} width={64} height={64} className="h-full w-full object-cover" />
+              <span className="absolute bottom-0 right-0 rounded-tl-md bg-black px-1 text-[10px] font-black text-yellow-300">{agente.numero}</span>
+            </span>
             <div className="min-w-0">
               <p className="text-[10px] font-black uppercase tracking-[.2em] text-zinc-500">{setorNome(agente.setor)} · {agente.ala === 'site' ? 'robô do site' : 'Claude'}</p>
               <h2 className="text-3xl font-black uppercase italic leading-none">{agente.supervisor && <span className="text-yellow-500">★ </span>}{agente.nome}</h2>
@@ -605,9 +609,10 @@ const Num = ({ n, r, alerta }: { n: string; r: string; alerta?: boolean }) => (
   <div className={`rounded-2xl border-2 p-2 ${alerta && n !== '0' ? 'border-red-400 bg-red-50' : 'border-black bg-white'}`}><p className="text-2xl font-black">{n}</p><p className="text-[10px] font-black uppercase text-zinc-500">{r}</p></div>
 );
 /** Balão de fala sobre a cabeça. Vem do status real, do quadro, da meta e do Radar; ideia é sempre dita como ideia. */
-function Balao({ texto }: { texto: string }) {
+function Balao({ texto, id }: { texto: string; id?: string }) {
   return (
     <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 block w-52 -translate-x-1/2 whitespace-normal rounded-xl border-2 border-black bg-white px-2.5 py-1.5 text-left text-[11px] font-semibold leading-snug text-black shadow-lg sm:w-60 sm:text-[12px]">
+      {id && <img src={`/img/escritorio/retratos/${id}.webp`} alt="" width={22} height={22} className="float-left mr-1.5 mt-0.5 h-[22px] w-[22px] rounded-full border border-black object-cover" />}
       {texto}
       <span className="absolute left-1/2 top-full -mt-px block h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border-b-2 border-r-2 border-black bg-white" />
     </span>

@@ -1444,3 +1444,44 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     },
   };
 }
+
+/** Retratos de crachá a partir do boneco 3D (23/12): mesma pele, cabelo e uniforme do escritório, fundo de estúdio.
+ *  Usado só para gerar as imagens estáticas de /img/escritorio/retratos; não roda na página. */
+export async function renderizarRetratos(agentes: AgenteEscritorio[], setores: { id: SetorId }[], tamanho = 320): Promise<Record<string, string>> {
+  // a mesma ordem em que o escritório monta os postos (é ela que escolhe a pele e o cabelo de cada um)
+  const ordem: AgenteEscritorio[] = [];
+  const dirSup = agentes.find((a) => a.setor === 'diretoria' && a.supervisor); if (dirSup) ordem.push(dirSup);
+  ordem.push(...agentes.filter((a) => a.setor === 'diretoria' && !a.supervisor));
+  for (const s of setores.filter((x) => x.id !== 'diretoria')) {
+    const sup = agentes.find((a) => a.setor === s.id && a.supervisor); if (sup) ordem.push(sup);
+    ordem.push(...agentes.filter((a) => a.setor === s.id && !a.supervisor));
+  }
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(tamanho, tamanho); renderer.setPixelRatio(1);
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  const cena = new THREE.Scene();
+  const fundo = canvasTex(4, 256, (c) => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#d9dde2'); g.addColorStop(1, '#aeb4bb'); c.fillStyle = g; c.fillRect(0, 0, 4, 256); });
+  cena.background = fundo.tex;
+  const pmrem = new THREE.PMREMGenerator(renderer); cena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; cena.environmentIntensity = 0.5; pmrem.dispose();
+  const chave = new THREE.DirectionalLight(0xfff2e2, 2.6); chave.position.set(1.2, 1.6, 2.4); cena.add(chave);
+  const recorte = new THREE.DirectionalLight(0xdbe8ff, 1.2); recorte.position.set(-1.6, 1.2, -1.4); cena.add(recorte);
+  cena.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 0.6));
+  const camera = new THREE.PerspectiveCamera(24, 1, 0.05, 20);
+  const saida: Record<string, string> = {};
+  for (const a of agentes) {
+    const i = Math.max(0, ordem.findIndex((x) => x.id === a.id));
+    const p = montarPosto(a, i);
+    p.grupo.children.forEach((c) => { if (c !== p.corpo) c.visible = false; });
+    p.halo.visible = false; p.pernas.forEach((l) => (l.visible = false));
+    p.corpo.position.set(0, 1.3, 0); p.corpo.rotation.set(0, 0, 0);
+    p.bracoE.rotation.x = 0.12; p.bracoD.rotation.x = 0.12; p.bracoE.rotation.z = -0.08; p.bracoD.rotation.z = 0.08;
+    cena.add(p.grupo);
+    const cabecaY = 1.3 + 0.33;
+    camera.position.set(0.24, cabecaY + 0.03, 1.3); camera.lookAt(0, cabecaY - 0.1, 0);
+    renderer.render(cena, camera);
+    saida[a.id] = renderer.domElement.toDataURL('image/png');
+    cena.remove(p.grupo);
+  }
+  renderer.dispose();
+  return saida;
+}
