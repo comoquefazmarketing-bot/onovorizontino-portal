@@ -5369,7 +5369,385 @@ const GUI_NEGAO_ERZURUMSPOR = `
 <p class="m-credito">Fontes: ge (23/12, Yago Rudá; e 21/12), Identidade Corinthiana (via ge e site Brasileirão), revista Placar (23/12), Band, programa Os Donos da Bola (21/12, Magrão), ESPN (19/12), UOL (20/12), CNN Brasil, Meu Timão e entrevista exclusiva de Edgard Montemor ao Portal O Novorizontino. Fundo da capa: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
 `;
 
+const MERCADO_VIRADA_ANO_2026 = `
+<p class="m-credito">Mercado · balanço com base nos anúncios oficiais do FURIA Novorizontino, nas falas da diretoria e nas apurações de ge, Itatiaia, Band, Esporte News Mundo (Terra), Placar, ogol, O Liberal e Lance! · Artes: Portal O Novorizontino</p>
+
+<p>O <strong>FURIA Novorizontino</strong> chega à virada do ano com <strong>oito reforços oficiais</strong>, quatro renovações e quinze saídas no <a href="/mercado">Placar do Mercado</a> do portal. O balanço vai até 23 de dezembro e mostra um time que se reforçou bem na defesa e no meio, mas que ainda vai precisar de atacantes antes da estreia no Paulistão, no sábado, 9 de janeiro, contra o Corinthians, em Itaquera.</p>
+
+<div class="m-stats">
+  <div><b>8</b><span>reforços oficiais</span></div>
+  <div><b>4</b><span>renovações</span></div>
+  <div><b>15</b><span>saídas</span></div>
+  <div><b>5</b><span>negociações em aberto</span></div>
+</div>
+
+<div class="m-painel">
+  <h3>Como ler este balanço</h3>
+  <p>Só entra na conta de chegadas e saídas o que foi anunciado pelo clube ou confirmado publicamente pela diretoria. O que a imprensa apura, mas o Tigre ainda não anunciou, aparece como <b>negociação</b>, sempre com o nome de quem deu a informação. Boatos sem confirmação ficam na aba de especulações do <a href="/mercado">Placar do Mercado</a> e não contam aqui.</p>
+</div>
+
+<h2>A meta da diretoria e o que já foi feito</h2>
+<p>A diretoria nunca escondeu o tamanho da reformulação. O assessor executivo <strong>Marcio Flores</strong> disse ao portal, em entrevista exclusiva, que o clube programava <a href="/noticias/exclusivo-marcio-flores-novorizontino-dez-reforcos-2027">pelo menos dez reforços</a> para 2027. Em 18 de dezembro, no site oficial do clube, o executivo de futebol <strong>Edgard Montemor</strong> falou em algo entre 11 e 12 contratações.</p>
+<p>Com oito nomes anunciados, o Tigre já cumpriu dois terços dessa projeção. Pelos números do próprio Montemor, ainda vão faltar de três a quatro contratações. E as cinco negociações em aberto, quase todas no ataque, mostram onde essas vagas devem ser preenchidas.</p>
+
+<h2>Quem chegou: os oito reforços oficiais</h2>
+<table class="m-tabela">
+  <thead><tr><th>Jogador</th><th>Posição</th><th>Último clube</th><th>Anúncio</th></tr></thead>
+  <tbody>
+    <tr><td>Jefferson Maciel</td><td>Zagueiro</td><td>Avaí</td><td>14/12</td></tr>
+    <tr><td>Carlos Eduardo</td><td>Atacante</td><td>Mirassol</td><td>14/12</td></tr>
+    <tr><td>Lucas Ribeiro</td><td>Zagueiro</td><td>Goiás</td><td>15/12</td></tr>
+    <tr><td>Marcelo Hermes</td><td>Lateral-esquerdo</td><td>Criciúma</td><td>15/12</td></tr>
+    <tr><td>Kauan Alemão</td><td>Zagueiro</td><td>Athletico-PR (volta de empréstimo)</td><td>16/12</td></tr>
+    <tr><td>Perotti</td><td>Centroavante</td><td>Sport</td><td>16/12</td></tr>
+    <tr><td>Neto Moura</td><td>Volante</td><td>Mirassol</td><td>21/12</td></tr>
+    <tr><td>Eduardo</td><td>Meia</td><td>Mirassol</td><td>22/12</td></tr>
+  </tbody>
+</table>
+<p>Os oito reforços têm perfis bem diferentes. Na zaga, <a href="/noticias/jefferson-maciel-oficial-furia-novorizontino-zagueiro">Jefferson Maciel</a> é a aposta jovem: tem 23 anos, 1,92 m e contrato até 2028. <strong>Lucas Ribeiro</strong>, de 27 anos, vem do Goiás com experiência de Série B. <strong>Kauan Alemão</strong> volta depois do empréstimo ao Athletico-PR e completa um setor que perdeu peças importantes.</p>
+<p>Na lateral esquerda, <a href="/noticias/marcelo-hermes-furia-novorizontino-2027">Marcelo Hermes</a>, de 31 anos, chega do Criciúma para disputar posição com Sander, que renovou até o fim de 2027. No ataque, <a href="/noticias/carlos-eduardo-oficial-furia-novorizontino-atacante">Carlos Eduardo</a>, de 30 anos, e o centroavante <a href="/noticias/perotti-acerta-furia-novorizontino-atacante-sport">Perotti</a>, de 29, que assinou pré-contrato para 2027 e 2028, são até aqui os únicos nomes novos da frente.</p>
+<p>No meio-campo, os dois últimos anúncios trouxeram rodagem. <a href="/noticias/neto-moura-oficial-furia-novorizontino-volante-recordista-mirassol">Neto Moura</a>, de 30 anos, é o jogador com mais partidas na história do Mirassol. <a href="/noticias/eduardo-oficial-furia-novorizontino-meia-campeao-libertadores-artilheiro-mirassol">Eduardo</a>, de 37, foi o artilheiro do Mirassol em 2026 e tem no currículo a Libertadores de 2024 pelo Botafogo.</p>
+
+<h2>A rota Mirassol–Novo Horizonte</h2>
+<p>Três dos oito reforços vieram do mesmo lugar: Carlos Eduardo, Neto Moura e Eduardo jogaram o Brasileirão de 2026 pelo Mirassol. Não é coincidência. São jogadores que conhecem o futebol do interior paulista, que já disputaram a Série A e que chegam sem custo de adaptação ao calor e às viagens do estado.</p>
+<p>Na leitura do portal, a escolha também diz muito sobre a estratégia do clube para o primeiro ano na elite. Em vez de apostar em nomes caros de fora, o Tigre foi buscar atletas testados num clube de estrutura parecida, que fez campanha forte na Série A. O lado de cá da conta é a idade: Eduardo tem 37 anos, e a comissão técnica vai precisar dosar a minutagem dele ao longo de uma temporada com Paulistão e 38 rodadas de Brasileirão.</p>
+
+<h2>Quem ficou: as quatro renovações</h2>
+<ul>
+  <li><b>Léo Naldi:</b> o volante foi comprado do Vitória e renovou até 2029, o contrato mais longo do elenco anunciado nesta janela.</li>
+  <li><b>Sander:</b> o lateral-esquerdo renovou até o fim de 2027.</li>
+  <li><b>Madson:</b> o lateral-direito também renovou para 2027.</li>
+  <li><b>Ronald Barcellos:</b> o atacante renovou, sem duração divulgada.</li>
+</ul>
+<p>As renovações mantêm parte da espinha dorsal do título da Série B. A <a href="/noticias/leo-naldi-compra-definitiva-renova-ate-2029-novorizontino">compra de Léo Naldi</a> foi o movimento mais forte: o Tigre deixou de ter um jogador emprestado para ter um ativo próprio, com contrato longo, no setor que mais sofreu com saídas no meio do ano.</p>
+
+<h2>Quem saiu: quinze nomes, sete deles atacantes</h2>
+<p>A lista de saídas é longa e tem um recorte claro. Dos quinze jogadores que deixaram o clube, <strong>sete são atacantes</strong>: Robson, Nicolas Careca, Hélio Borges, Carlão, Diego Mathias, Vinícius Paiva e Titi Ortiz. Somando o meia-atacante Rômulo, que voltou ao Palmeiras, são oito jogadores de frente a menos.</p>
+<div class="m-duo">
+  <div>
+    <h3>Ataque</h3>
+    <p><b>Saíram 8</b> (Robson, Rômulo, Nicolas Careca, Hélio Borges, Carlão, Diego Mathias, Vinícius Paiva e Titi Ortiz).</p>
+    <p><b>Chegaram 2</b> (Carlos Eduardo e Perotti).</p>
+  </div>
+  <div>
+    <h3>Defesa</h3>
+    <p><b>Saíram 6</b> (Patrick, Carlinhos, Renato Palm, Alvariño, Maykon Jesus e Jhilmar Lora).</p>
+    <p><b>Chegaram 4</b> (Jefferson Maciel, Lucas Ribeiro, Kauan Alemão e Marcelo Hermes).</p>
+  </div>
+</div>
+<p>As duas perdas mais pesadas foram anunciadas pela própria diretoria. Segundo Montemor, não houve acordo financeiro para renovar com <strong>Robson</strong>, artilheiro e craque do interior no Paulistão de 2026. E <strong>Rômulo</strong>, que estava emprestado, voltou ao Palmeiras, dono do contrato. Os dois estavam na seleção do Paulistão. A história de como aquele time da final foi desmontado está na <a href="/noticias/retrospectiva-2026-parte-1-paulistao-novorizontino-final-selecao-desmontada">primeira parte da retrospectiva de 2026</a>.</p>
+<p>A terceira saída de peso é a do zagueiro <strong>Patrick</strong>. O presidente Genilson Rocha Santos confirmou à rádio Energia 97, em 22 de dezembro, que a venda ao São Paulo <a href="/noticias/patrick-sao-paulo-presidente-confirma-acerto-nao-tem-mais-volta-furia-novorizontino">"não tem mais volta"</a>. Pelo ge, o negócio vale cerca de €1 milhão, pago em março e junho, e a Portuguesa tem 30% dos direitos. Até o fechamento deste balanço, os clubes ainda não tinham anunciado a transferência oficialmente.</p>
+<p>O restante da lista mistura fins de empréstimo (Carlinhos e Diego Mathias, que foram para o Noroeste, e Maykon Jesus, que voltou ao Atlético-MG), contratos que não foram renovados e a aposentadoria do zagueiro Renato Palm. Nicolas Careca foi anunciado pelo Ceará, Hélio Borges pelo Santa Cruz e Alvariño pelo Botafogo-SP. Marlon se despediu depois de quatro temporadas.</p>
+
+<h2>O que ainda está em aberto</h2>
+<p>Cinco negociações seguem vivas no Placar do Mercado. Nenhuma foi anunciada pelo clube, e por isso nenhuma entra na conta de chegadas.</p>
+
+<h3>Gui Negão, atacante, Corinthians</h3>
+<p>É a negociação mais adiantada, e também a mais disputada. Segundo a rádio Itatiaia e o ge, Corinthians e FURIA Novorizontino <a href="/noticias/gui-negao-corinthians-ok-emprestimo-furia-novorizontino-sem-opcao-compra">alinharam os termos</a> do empréstimo do atacante de 19 anos por uma temporada. Pelo que foi publicado, o Corinthians vai receber R$ 1 milhão, o Tigre vai pagar o salário integral e vai ter direito a 15% de uma eventual venda feita durante o empréstimo, como taxa de vitrine. Não há opção de compra.</p>
+<p>O problema é a concorrência de fora. Segundo o ge, o <a href="/noticias/gui-negao-erzurumspor-turquia-disputa-furia-novorizontino">Erzurumspor, da Turquia, vai apresentar uma proposta</a>: empréstimo de seis meses, cerca de US$ 100 mil ao Corinthians e opção de compra de 3,5 milhões de euros. E o comentarista Magrão, no programa Os Donos da Bola, da Band, falou num prazo: o empréstimo ao Tigre só vai sair se nenhuma proposta do exterior chegar até 4 de janeiro. Antes disso, o portal já tinha mostrado que o FURIA Novorizontino <a href="/noticias/gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe">era prioridade</a> na disputa com o Internacional e o Göztepe, segundo o Bolavip.</p>
+<p>Na leitura do portal, a oferta turca muda o cenário. Para o Corinthians, uma opção de compra milionária pesa mais que um empréstimo sem compra. Para o Tigre, a vantagem é oferecer um ano inteiro de vitrine na Série A, e não seis meses.</p>
+
+<h3>Hereda, lateral-direito, ex-CRB</h3>
+<p>A contratação foi dada como encaminhada pelo ge, pela Placar e pelo jornalista Lucas Rossafa ainda em meados de dezembro. Até 23/12, o clube não tinha feito anúncio. Com a saída de Jhilmar Lora, Hereda vai disputar a lateral direita com Madson.</p>
+
+<h3>Yago Felipe, meio-campista, ex-Chapecoense</h3>
+<p>Segundo o ogol, o meio-campista, que está livre no mercado, tem acerto encaminhado com o Tigre. Também não houve anúncio do clube.</p>
+
+<h3>David Braga, atacante, Remo</h3>
+<p>Segundo o jornal O Liberal, de Belém, há conversas entre os clubes. O jogador tem contrato com o Remo até 2027, o que exige negociação com o clube paraense.</p>
+
+<h3>Vinícius, atacante, Náutico</h3>
+<p>O presidente do Náutico confirmou ao Lance! o interesse do Tigre, mas falou em primeiro contato e em nada fechado.</p>
+
+<div class="m-painel">
+  <h3>Situação em 23/12</h3>
+  <p>Das cinco negociações, <b>três são de atacantes</b> (Gui Negão, David Braga e Vinícius). Se todas avançarem, o Tigre chega a 13 reforços, um a mais que o teto falado por Montemor. Na prática, a tendência é que nem todas se confirmem.</p>
+</div>
+
+<h2>Análise: o elenco por setor na virada do ano</h2>
+<ul>
+  <li><b>Goleiros:</b> não houve movimento de mercado na posição nesta janela, segundo o Placar do portal.</li>
+  <li><b>Zaga:</b> o setor mais mexido. Saíram Patrick, Carlinhos, Renato Palm e Alvariño, e chegaram três zagueiros. A defesa vai ter caras novas, mas o número de opções foi mantido.</li>
+  <li><b>Laterais:</b> Sander e Madson renovaram, Marcelo Hermes chegou e Hereda está encaminhado. Se Hereda for anunciado, o setor fica completo.</li>
+  <li><b>Meio-campo:</b> com Léo Naldi comprado, Neto Moura e Eduardo, o setor ganhou experiência. Yago Felipe seria mais uma peça.</li>
+  <li><b>Ataque:</b> é a maior lacuna. Saíram oito jogadores de frente e chegaram dois. Ronald Barcellos renovou, mas o Tigre ainda vai precisar de pelo menos mais um ou dois atacantes para encarar o Paulistão e a Série A.</li>
+</ul>
+<p>A crítica mais forte que se pode fazer ao mercado até aqui é que o clube trouxe bons nomes, mas ainda não substituiu Robson e Rômulo, os dois que mais decidiram jogos no Paulistão de 2026. Na leitura do portal, é uma crítica justa. Carlos Eduardo e Perotti têm perfis diferentes dos dois: Perotti é centroavante de área, e Carlos Eduardo joga pelos lados. Falta, por enquanto, o jogador de criação e de último passe que Rômulo era.</p>
+<p>Há também uma leitura mais paciente. A reapresentação foi em 16 de dezembro, e a estreia é só em 9 de janeiro. O clube tem pouco mais de duas semanas para fechar o elenco, e mercados de começo de ano costumam esquentar justamente depois do Natal, quando os clubes da Série A definem quem vão emprestar. É o caso de Gui Negão.</p>
+
+<h2>O calendário que pressiona o mercado</h2>
+<ol class="m-linha">
+  <li><time>02.01</time><div><b>Copinha</b>Os garotos do Tigre estreiam na Copa São Paulo de Futebol Júnior.</div></li>
+  <li><time>09.01</time><div><b>Estreia no Paulistão</b>Corinthians x FURIA Novorizontino, às 16h, em Itaquera, segundo a tabela detalhada da FPF. O reencontro com o adversário da semifinal de 2026.</div></li>
+  <li><time>12.01</time><div><b>Primeiro jogo em casa</b>FURIA Novorizontino x Capivariano, às 19h, no Jorjão.</div></li>
+</ol>
+<p>Até a estreia, o elenco precisa estar fechado e com tempo de treino junto. Cada semana sem os atacantes que faltam é uma semana a menos de entrosamento para quem chegar.</p>
+
+<h2>O que esperar da primeira semana de janeiro</h2>
+<p>Pelo que foi publicado até aqui, o caso de Gui Negão deve se resolver até 4 de janeiro, o prazo citado na Band, e vai depender da resposta do Corinthians à proposta turca. Hereda e Yago Felipe, dados como encaminhados há mais tempo, podem ser oficializados a qualquer momento. O caso de Patrick vai se resolver com a assinatura dos documentos entre os três clubes.</p>
+<p>Cada anúncio oficial vira uma matéria nova no portal e entra na conta do <a href="/mercado">Placar do Mercado</a>, que é atualizado sempre que o clube confirma uma chegada, uma saída ou uma renovação.</p>
+
+<p class="m-credito">Fontes: anúncios oficiais do FURIA Novorizontino no site e nas redes (14/12 a 22/12); Marcio Flores, em entrevista exclusiva ao portal; Edgard Montemor, no site oficial do clube (18/12); presidente Genilson Rocha Santos à rádio Energia 97, via Blog do São Paulo (22/12); ge (21/12 e 23/12); rádio Itatiaia e CNN Brasil (21/12); Os Donos da Bola, da Band (21/12); Esporte News Mundo, no Terra (22/12); Bolavip; Placar; Lucas Rossafa; ogol; O Liberal; Lance!; Diário do Nordeste; Esperança FM; tabela detalhada do Paulistão 2027 divulgada pela FPF, via Band e Estadão Conteúdo (22/12). Artes: Portal O Novorizontino, com foto de Juan Rodrigues/FURIA Novorizontino.</p>
+
+`;
+
+const RETRO_2026_PARTE2_SERIE_B = `
+<p class="m-credito">Retrospectiva 2026 · resultados da ESPN; relatos da Agência Futebol Interior, GZH e Correio; gols do perfil oficial do clube · Artes: Portal O Novorizontino</p>
+
+<p>O título da Série B de 2026 começou com uma derrota em casa e terminou com um gol saído do banco, em Santa Catarina. Entre um e outro, o <strong>FURIA Novorizontino</strong>, então Grêmio Novorizontino, caiu para sexto, ficou nove pontos atrás do líder e fez o melhor returno do campeonato. Na segunda parte da retrospectiva de 2026, o portal conta a campanha pelos jogos que mudaram o rumo do ano.</p>
+
+<div class="m-stats">
+  <div><b>30</b><span>pontos no 1º turno</span></div>
+  <div><b>43</b><span>pontos no 2º turno</span></div>
+  <div><b>13</b><span>vitórias nos últimos 19 jogos</span></div>
+  <div><b>9</b><span>jogos sem perder no fim</span></div>
+</div>
+
+<div class="m-painel">
+  <h3>Como esta série funciona</h3>
+  <p>A <a href="/noticias/retrospectiva-2026-novorizontino-ano-do-acesso-mes-a-mes">retrospectiva mês a mês</a> conta o ano inteiro em poucos parágrafos. A <a href="/noticias/retrospectiva-2026-parte-1-paulistao-novorizontino-final-selecao-desmontada">parte 1</a> foi o Paulistão. Esta parte 2 é a Série B, jogo a jogo. Os números gerais do título estão em <a href="/noticias/os-numeros-do-titulo-novorizontino-serie-b-2026">outra matéria do portal</a>.</p>
+</div>
+
+<h2>1. O susto da estreia: Novorizontino 1 x 3 Londrina</h2>
+<p><strong>22 de março, Jorjão, 1ª rodada.</strong> Duas semanas depois de perder a final do Paulistão para o Palmeiras, o Tigre abriu a Série B em casa e levou três gols no primeiro tempo. Segundo o relato da GZH, Bruno Santos marcou aos 3 minutos, Lucas Marques ampliou aos 12, e Bruno Santos fez o terceiro aos 43. O Tigre ainda diminuiu, mas o 3 a 1 ficou.</p>
+<p>O resultado acendeu um alerta conhecido. O torcedor vinha de três Séries B batendo na trave, com dois quintos lugares e um sétimo. Perder a estreia em casa para um time que acabaria rebaixado parecia o começo do mesmo roteiro.</p>
+
+<h2>2. A primeira arrancada: dez jogos sem perder</h2>
+<p><strong>De 3 de maio a 4 de julho, da 7ª à 16ª rodada.</strong> Depois de um começo irregular, com duas vitórias, dois empates e duas derrotas nas seis primeiras rodadas, o time de Enderson Moreira engatou a primeira grande sequência do ano. Foram dez jogos sem derrota, com seis vitórias e quatro empates, pelos resultados da ESPN.</p>
+<ul>
+  <li><b>12 de abril:</b> antes da sequência, o 3 a 0 no América-MG, em Belo Horizonte, foi a primeira vitória da campanha.</li>
+  <li><b>10 de junho:</b> o 4 a 0 no Goiás, em Goiânia, foi a maior goleada do Tigre fora de casa no campeonato.</li>
+  <li><b>4 de julho:</b> o 3 a 0 no Atlético-GO, no Jorjão, fechou o primeiro turno em alta, com 30 pontos.</li>
+</ul>
+
+<h2>3. O fundo do poço: Novorizontino 0 x 1 Criciúma</h2>
+<p><strong>21 de julho, Jorjão, 19ª rodada.</strong> Depois de perder para o Operário-PR e para o Fortaleza, fora de casa, o Tigre recebeu o líder Criciúma precisando reagir. Segundo a Agência Futebol Interior, o time de Novo Horizonte foi melhor e criou as chances, mas desperdiçou todas. Diego Gonçalves fez o gol da vitória catarinense.</p>
+<p>Foi a terceira derrota seguida. Com o resultado, o Criciúma chegou à sexta vitória consecutiva e a 39 pontos, na liderança. O Tigre ficou em sexto, com 30. <strong>Nove pontos atrás do líder</strong>, na metade do campeonato.</p>
+<div class="m-painel">
+  <h3>O retrato da 19ª rodada</h3>
+  <p>Criciúma 39 pontos, em 1º. Novorizontino 30 pontos, em 6º. Três derrotas seguidas. Na leitura de quem acompanhava, o Tigre estava mais perto de repetir o quinto lugar dos anos anteriores do que de brigar pelo título.</p>
+</div>
+
+<h2>4. A reação: Londrina 1 x 4 Novorizontino</h2>
+<p><strong>26 de julho, Londrina, 20ª rodada.</strong> O primeiro jogo do segundo turno foi contra o mesmo adversário da estreia, e a resposta veio no placar. Segundo o perfil oficial do clube, Rômulo, Robson, Reidiney e Carlão marcaram na vitória por 4 a 1 fora de casa.</p>
+<p>O resultado encerrou a sequência de derrotas e virou a chave do campeonato. A partir dali, foram 19 jogos com 13 vitórias, quatro empates e só duas derrotas.</p>
+
+<h2>5. A entrada no G-6: Novorizontino 3 x 0 América-MG</h2>
+<p><strong>20 de agosto, Jorjão, 23ª rodada.</strong> A Série B de 2026 tinha uma zona de play-offs, o G-6, além das vagas de acesso direto. Segundo a Agência Futebol Interior, a vitória sobre o América-MG, com gols de Patrick, Robson e Carlão, colocou o Tigre de volta nessa zona, de onde não sairia mais.</p>
+<p>Na sequência, vieram quatro vitórias seguidas: 4 a 1 no Athletic, fora de casa, 2 a 1 no Sport, 3 a 1 no Avaí e 3 a 1 no Botafogo-SP, em Ribeirão Preto. Foram cinco vitórias em cinco jogos entre agosto e setembro.</p>
+
+<h2>6. A goleada da vice-liderança: Novorizontino 5 x 1 Ponte Preta</h2>
+<p><strong>12 de outubro, Jorjão, 33ª rodada.</strong> No jogo mais movimentado da campanha, o Tigre goleou a Ponte Preta mesmo com Patrick expulso. Segundo a Agência Futebol Interior, Ronald Barcellos, Juninho, Rômulo, Carlão e Eduardo Brock marcaram, e Danilo Peu descontou. Foram três expulsões no jogo, segundo o vídeo de melhores momentos publicado pela agência.</p>
+<p>Com a vitória, o Tigre chegou a 60 pontos e assumiu a vice-liderança. O acesso direto passou a depender só do próprio time.</p>
+
+<h2>7. A volta à liderança: Novorizontino 2 x 1 Operário-PR</h2>
+<p><strong>1º de novembro, Jorjão, 36ª rodada.</strong> Segundo a Agência Futebol Interior, Nicolas Careca, aos 33, e Matheus Bianqui, aos 38 minutos do primeiro tempo, fizeram os gols. Joseph descontou no começo do segundo tempo. O Tigre chegou a 67 pontos, assumiu a liderança isolada e emendou o sétimo jogo seguido sem perder.</p>
+<p>A conta ficou simples: uma vitória sobre o Fortaleza, na rodada seguinte, garantiria pelo menos o segundo lugar e o acesso direto.</p>
+
+<h2>8. O acesso: Novorizontino 2 x 1 Fortaleza</h2>
+<p><strong>7 de novembro, Jorjão, 37ª rodada.</strong> O confronto direto foi o jogo mais tenso do ano. O Fortaleza saiu na frente em Novo Horizonte, e o Tigre virou para 2 a 1, com gols de Matheus Bianqui e Luís Oyama. Estava garantida a primeira Série A da história do clube.</p>
+
+<h2>9. O título: Criciúma 0 x 1 Novorizontino</h2>
+<p><strong>14 de novembro, Heriberto Hülse, 38ª rodada.</strong> O campeonato terminou contra o time que tinha imposto ao Tigre a derrota mais dura do ano, quatro meses antes, no Jorjão. Desta vez, Juninho saiu do banco e marcou aos 23 minutos do segundo tempo. O 1 a 0 confirmou o título com 73 pontos, dois a mais que o Juventude.</p>
+<p>A escalação da taça foi Jordi; Madson (Iván Alvariño), Carlinhos, Eduardo Brock e Sander; Luís Oyama, Matheus Bianqui e Rômulo (Juninho); Reidiney (Ronald Barcellos), Robson (Carlão) e Diego Galo (Maykon Jesus). Técnico: Enderson Moreira.</p>
+
+<h2>A campanha em nove datas</h2>
+<ol class="m-linha">
+  <li><time>22.03</time><div><b>1 x 3 Londrina</b>Derrota na estreia, em casa, com três gols sofridos no primeiro tempo.</div></li>
+  <li><time>12.04</time><div><b>3 x 0 América-MG</b>Primeira vitória, em Belo Horizonte.</div></li>
+  <li><time>04.07</time><div><b>3 x 0 Atlético-GO</b>Fim de uma série de dez jogos sem perder.</div></li>
+  <li><time>21.07</time><div><b>0 x 1 Criciúma</b>Terceira derrota seguida. Sexto lugar, nove pontos atrás do líder.</div></li>
+  <li><time>26.07</time><div><b>4 x 1 Londrina</b>A reação começa onde o campeonato tinha começado mal.</div></li>
+  <li><time>20.08</time><div><b>3 x 0 América-MG</b>Entrada no G-6, para não sair mais.</div></li>
+  <li><time>12.10</time><div><b>5 x 1 Ponte Preta</b>Goleada com um a menos e a vice-liderança.</div></li>
+  <li><time>07.11</time><div><b>2 x 1 Fortaleza</b>Virada no confronto direto e o acesso inédito.</div></li>
+  <li><time>14.11</time><div><b>1 x 0 Criciúma</b>O gol de Juninho e o título, contra o algoz de julho.</div></li>
+</ol>
+
+<h2>Os dois turnos lado a lado</h2>
+<table class="m-tabela">
+  <thead><tr><th></th><th>1º turno</th><th>2º turno</th></tr></thead>
+  <tbody>
+    <tr><td>Pontos</td><td>30</td><td>43</td></tr>
+    <tr><td>Vitórias</td><td>8</td><td>13</td></tr>
+    <tr><td>Empates</td><td>6</td><td>4</td></tr>
+    <tr><td>Derrotas</td><td>5</td><td>2</td></tr>
+    <tr><td>Gols marcados</td><td>28</td><td>39</td></tr>
+    <tr><td>Gols sofridos</td><td>18</td><td>14</td></tr>
+  </tbody>
+</table>
+<p class="m-credito">Cálculo do portal a partir dos 38 resultados publicados pela ESPN. A soma bate com a campanha oficial: 21 vitórias, 10 empates, 7 derrotas, 67 gols marcados e 32 sofridos.</p>
+
+<h2>Análise: o que explica a virada de chave</h2>
+<p>A diferença entre os dois turnos é o retrato do título. No primeiro, o Tigre fez 30 pontos, uma média de time que briga por play-off. No segundo, fez 43, ritmo de campeão. O time marcou mais e sofreu menos ao mesmo tempo.</p>
+<p>Na leitura do portal, três fatores pesaram. O primeiro foi o ataque espalhado: só nos jogos contados aqui, mais de dez jogadores diferentes marcaram, de Robson e Rômulo a Juninho, Reidiney e Eduardo Brock. O segundo foi a força no Jorjão na reta final: o Tigre venceu os quatro últimos jogos em casa, contra Goiás, Ponte Preta, Operário-PR e Fortaleza. O terceiro foi o banco: o gol do título saiu de um jogador que entrou no segundo tempo.</p>
+<p>Um contraponto justo é lembrar que o time também oscilou no segundo turno. Perdeu em casa para o Juventude, o vice, e fora para o Ceará, e empatou com CRB, Cuiabá, São Bernardo e Vila Nova. A diferença é que as derrotas deixaram de vir em sequência: depois de julho, o Tigre nunca mais perdeu dois jogos seguidos.</p>
+<p>Há também o ponto de vista de quem lembra os anos anteriores. Em 2023 e 2024, o Tigre ficou a um ponto do G4. Em 2026, com um formato diferente e um elenco mais regular, o time não dependeu de ninguém nas últimas rodadas. Ganhou os dois confrontos diretos que decidiam o acesso e o título.</p>
+
+<h2>O que ficou para 2027</h2>
+<p>Muitos dos nomes desta história não vão estar no elenco da Série A. Robson e Rômulo, autores de gols decisivos ao longo do campeonato, já saíram. Patrick, Nicolas Careca, Carlão, Carlinhos, Iván Alvariño e Maykon Jesus também deixaram o clube. O balanço completo do mercado está na <a href="/noticias/mercado-furia-novorizontino-virada-do-ano-oito-reforcos-quinze-saidas-falta-ataque">matéria sobre o mercado na virada do ano</a>.</p>
+<p>Ficam Enderson Moreira, renovado até o fim de 2027, e jogadores como Jordi, Madson, Sander, Eduardo Brock, Léo Naldi, Luís Oyama, Juninho e Ronald Barcellos. A base que fez o segundo turno de campeão segue em Novo Horizonte. A estreia em 2027 é no sábado, 9 de janeiro, às 16h, contra o Corinthians, em Itaquera, pelo Paulistão.</p>
+
+<p class="m-credito">Fontes: resultados da ESPN (Série B 2026); Agência Futebol Interior (21/07, 20/08, 12/10 e 01/11); GZH (22/03); perfil oficial do clube no Facebook (26/07); Correio e Sofascore, citados na matéria "Os números do título" do portal. Cálculos de turno e sequências: Portal O Novorizontino. Artes: Portal O Novorizontino.</p>
+
+`;
+
+const REENCONTRO_CORINTHIANS_SEMIFINAL = `
+<p class="m-credito">Paulistão 2027 · ficha e relato da semifinal pela Agência Futebol Interior; situação do elenco pelo Placar do Mercado do portal; técnico do Corinthians pela Agência Brasil e pelo ge · Artes: Portal O Novorizontino</p>
+
+<p>Dez meses e meio depois da noite em que eliminou o Corinthians no Jorjão, o <strong>FURIA Novorizontino</strong> reencontra o mesmo adversário na estreia do Paulistão de 2027, no <strong>sábado, 9 de janeiro, às 16h, em Itaquera</strong>. Só que quase nada é igual. O Tigre mudou de nome, subiu para a Série A e trocou boa parte do time. O Corinthians trocou de técnico duas vezes. E um jogador que entrou em campo pelo Corinthians naquela semifinal pode estar do lado aurinegro no reencontro.</p>
+
+<div class="m-stats">
+  <div><b>1 x 0</b><span>semifinal de 2026</span></div>
+  <div><b>10.899</b><span>torcedores no Jorjão</span></div>
+  <div><b>7</b><span>titulares de saída</span></div>
+  <div><b>09/01</b><span>o reencontro, às 16h</span></div>
+</div>
+
+<h2>A noite de 28 de fevereiro</h2>
+<p>A semifinal do Paulistão de 2026 foi em jogo único, no Jorjão, num sábado à noite. Segundo o relato da Agência Futebol Interior, o Corinthians, então campeão paulista e em busca do bicampeonato, teve mais a bola durante quase todo o jogo, mas não conseguiu transformar o domínio em chances claras. O Tigre de Enderson Moreira jogou organizado atrás e apostou nos contra-ataques.</p>
+<p>O primeiro tempo terminou sem gols. No segundo, a história se repetiu até que a defesa corintiana falhou na marcação e <strong>Mayk</strong> apareceu livre na área para completar o cruzamento. A Agência Futebol Interior registra o gol aos 29 minutos do segundo tempo. Depois disso, o Corinthians colocou mais atacantes, mas não chegou ao empate. O Novorizontino estava na sua primeira final de Paulistão, 36 anos depois do antigo Grêmio Esportivo Novorizontino.</p>
+
+<div class="m-painel">
+  <h3>Ficha da semifinal</h3>
+  <p><b>Novorizontino 1 x 0 Corinthians</b>, 28/02/2026, estádio Jorge Ismael de Biasi. Gol: Mayk, aos 29 do 2º tempo. Público: 10.899. Renda: R$ 1.179.530. Árbitro: João Vitor Gobi. Técnicos: Enderson Moreira e Dorival Júnior.</p>
+</div>
+
+<h2>O time do Tigre naquela noite, e onde cada um está</h2>
+<p>Pela ficha da Agência Futebol Interior, o Novorizontino começou com Jordi; Iván Alvariño, Dantas, Patrick e Mayk; Léo Naldi, Luís Oyama e Matheus Bianqui; Rômulo e Vinícius Paiva; Robson. Entraram Juninho, Castrillon, Eduardo Brock e Tavinho.</p>
+<table class="m-tabela">
+  <thead><tr><th>Jogador</th><th>Na semifinal</th><th>Situação em dezembro de 2026</th></tr></thead>
+  <tbody>
+    <tr><td>Jordi</td><td>Titular</td><td>Sem saída anunciada</td></tr>
+    <tr><td>Iván Alvariño</td><td>Titular</td><td>Saiu, foi para o Botafogo-SP</td></tr>
+    <tr><td>Dantas</td><td>Titular</td><td>Saiu, foi para o Athletico-PR</td></tr>
+    <tr><td>Patrick</td><td>Titular</td><td>Venda ao São Paulo confirmada pelo presidente</td></tr>
+    <tr><td>Mayk</td><td>Titular, autor do gol</td><td>Saiu, foi para o Remo</td></tr>
+    <tr><td>Léo Naldi</td><td>Titular</td><td>Comprado do Vitória, renovou até 2029</td></tr>
+    <tr><td>Luís Oyama</td><td>Titular</td><td>Sem saída anunciada</td></tr>
+    <tr><td>Matheus Bianqui</td><td>Titular</td><td>Sem saída anunciada</td></tr>
+    <tr><td>Rômulo</td><td>Titular</td><td>Voltou ao Palmeiras</td></tr>
+    <tr><td>Vinícius Paiva</td><td>Titular</td><td>Saída confirmada</td></tr>
+    <tr><td>Robson</td><td>Titular</td><td>Saiu, sem acordo para renovar</td></tr>
+  </tbody>
+</table>
+<p>Dos onze titulares, <strong>sete já não estão no clube ou estão de saída</strong>: Alvariño, Dantas, Patrick, Mayk, Rômulo, Vinícius Paiva e Robson. Dos que entraram no segundo tempo, Juninho, que depois faria o gol do título da Série B, e Eduardo Brock seguem sem saída anunciada. O portal não encontrou informação pública recente sobre Castrillon e Tavinho.</p>
+<p>A espinha dorsal que sobra é o goleiro Jordi e o meio-campo formado por Léo Naldi, Luís Oyama e Matheus Bianqui. Não é pouco. Foi esse trio que sustentou a marcação do Tigre naquela semifinal, com o Corinthians tendo mais a bola.</p>
+
+<h2>O detalhe Gui Negão</h2>
+<p>Na ficha do Corinthians, um nome chama a atenção. Aos 18 anos, <strong>Gui Negão</strong> entrou no lugar de Allan no segundo tempo e ainda levou cartão amarelo. Dez meses depois, ele é o principal alvo do FURIA Novorizontino no mercado.</p>
+<p>Segundo a Itatiaia e o ge, os clubes <a href="/noticias/gui-negao-corinthians-ok-emprestimo-furia-novorizontino-sem-opcao-compra">alinharam os termos de um empréstimo</a> de uma temporada. Mas o ge também informou que o <a href="/noticias/gui-negao-erzurumspor-turquia-disputa-furia-novorizontino">Erzurumspor, da Turquia, vai fazer uma proposta</a>, e o comentarista Magrão, da Band, falou num prazo até 4 de janeiro para o Corinthians decidir. Até 23 de dezembro, nada estava assinado.</p>
+<p>Se o empréstimo sair, o reencontro vai ter um personagem do outro lado. Se ele vai poder jogar contra o clube dono do seu contrato já na estreia, vai depender dos termos do acordo e do prazo de inscrição, que ainda não foram divulgados.</p>
+
+<h2>O Corinthians também mudou</h2>
+<p>Do outro lado, o técnico daquela noite era <strong>Dorival Júnior</strong>. Em outubro de 2026, o Corinthians anunciou o holandês <strong>Clarence Seedorf</strong>, com contrato até o fim de 2027, no lugar de Fernando Diniz, segundo a Agência Brasil e o ge. Ou seja, o Tigre vai encarar em Itaquera o terceiro técnico corintiano desde a semifinal.</p>
+<p>Na semifinal, o Corinthians começou com Hugo Souza; Matheuzinho, Gabriel Paulista, Gustavo Henrique e Matheus Bidu; Breno Bidon, Raniele, Allan, Rodrigo Garro e André; Memphis Depay. A composição do elenco corintiano para 2027 ainda depende do mercado do clube da capital, e o portal vai acompanhar a lista de relacionados quando ela for divulgada.</p>
+
+<h2>O que mudou no Tigre em dez meses</h2>
+<ul>
+  <li><b>O nome:</b> desde a parceria anunciada em 26 de novembro, o clube passa a se chamar FURIA Novorizontino a partir do Paulistão de 2027. A estreia em Itaquera vai ser o primeiro jogo oficial com o nome novo.</li>
+  <li><b>A divisão:</b> o Tigre foi campeão da Série B e vai disputar a Série A pela primeira vez. A história da campanha está na <a href="/noticias/retrospectiva-2026-parte-2-serie-b-novorizontino-jogos-que-decidiram-titulo">segunda parte da retrospectiva de 2026</a>.</li>
+  <li><b>O elenco:</b> oito reforços oficiais e quinze saídas até 23 de dezembro, segundo o <a href="/mercado">Placar do Mercado</a> do portal. O balanço completo está na <a href="/noticias/mercado-furia-novorizontino-virada-do-ano-oito-reforcos-quinze-saidas-falta-ataque">matéria do mercado na virada do ano</a>.</li>
+  <li><b>O técnico:</b> Enderson Moreira continua. Ele renovou até o fim de 2027 e é o único dos dois treinadores da semifinal que vai estar em campo no reencontro.</li>
+</ul>
+
+<h2>Análise: dá para repetir a receita fora de casa?</h2>
+<p>A vitória de fevereiro teve uma receita clara: deixar o Corinthians com a bola, marcar bem no meio e decidir numa jogada. Na leitura do portal, essa receita continua possível em Itaquera, mas com dois obstáculos. O primeiro é o estádio. Em Novo Horizonte, o Tigre tinha 10.899 torcedores a favor. Em Itaquera, a pressão vai estar do lado de lá. O segundo é o entrosamento: com tantos jogadores novos, a estreia vai ser também o primeiro jogo oficial de boa parte do time junto.</p>
+<p>Há um lado favorável. Enderson Moreira conhece o adversário daquela noite e manteve o meio-campo que neutralizou o Corinthians. E reforços como Neto Moura, recordista de jogos do Mirassol, e Eduardo, artilheiro do Mirassol em 2026, chegam com experiência de jogar contra os grandes da capital. Um ponto em Itaquera já seria um bom começo de campanha. Uma vitória seria o melhor cartão de visitas possível para a era FURIA Novorizontino.</p>
+<p>O contraponto também precisa ser dito. A semifinal foi um jogo só, em casa, e o retrospecto geral entre os clubes é amplamente favorável ao Corinthians, segundo números publicados pela Gazeta Esportiva antes daquele jogo. O Tigre chega com o moral do acesso, mas o favorito em Itaquera continua sendo o dono da casa.</p>
+
+<h2>Por que a estreia pesa mais do que três pontos</h2>
+<p>O Paulistão de 2027 mantém o formato de 2026, segundo a Gazeta Esportiva, como o portal mostrou na <a href="/noticias/paulistao-2027-tabela-novorizontino-oito-jogos-analise">análise da tabela</a>. São 16 clubes numa classificação única, cada um com oito jogos na primeira fase. Os oito primeiros vão às quartas de final, e os dois últimos caem.</p>
+<p>Num campeonato tão curto, cada rodada vale muito. E a largada do Tigre é pesada: Corinthians fora, Capivariano e Red Bull Bragantino em casa, três jogos em oito dias logo depois da pré-temporada. Sair de Itaquera com pontos tira pressão dos dois jogos seguintes no Jorjão. Sair sem pontos não elimina ninguém, mas obriga o time a ganhar em casa logo em seguida.</p>
+<p>Há ainda o peso simbólico. Na última rodada da primeira fase, o adversário no Jorjão vai ser o São Paulo, para onde foi vendido o zagueiro Patrick, titular daquela semifinal. A primeira fase do Paulistão de 2027 começa e termina com reencontros.</p>
+
+<h2>A semana do reencontro</h2>
+<ol class="m-linha">
+  <li><time>02.01</time><div><b>Copinha</b>A base do Tigre estreia na Copa São Paulo de Futebol Júnior.</div></li>
+  <li><time>04.01</time><div><b>Prazo de Gui Negão</b>Data citada na Band para o Corinthians decidir entre o empréstimo ao Tigre e uma proposta do exterior.</div></li>
+  <li><time>09.01</time><div><b>Corinthians x FURIA Novorizontino</b>Estreia no Paulistão, às 16h, na Neo Química Arena, em Itaquera.</div></li>
+  <li><time>12.01</time><div><b>Primeiro jogo em casa</b>FURIA Novorizontino x Capivariano, às 19h, no Jorjão.</div></li>
+  <li><time>16.01</time><div><b>Segundo jogo em casa</b>FURIA Novorizontino x Red Bull Bragantino, às 17h, no Jorjão.</div></li>
+</ol>
+<p>Quem pensa em ir a Itaquera encontra o passo a passo no <a href="/noticias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar">guia de como chegar de Novo Horizonte à Arena</a>. O horário foi definido pela FPF na tabela detalhada divulgada em 22 de dezembro: sábado, às 16h. A transmissão e a venda de ingressos ainda vão ser confirmadas. Quando saírem, o portal publica uma nova matéria.</p>
+
+<p class="m-credito">Fontes: Agência Futebol Interior, ficha e relato de Novorizontino 1 x 0 Corinthians (28/02/2026); Agência Brasil e ge (11/10/2026); Itatiaia, ge e Band sobre Gui Negão (21/12 e 23/12); Gazeta Esportiva (retrospecto e formato do Paulistão 2027); tabela detalhada da FPF, via Band e Estadão Conteúdo (22/12); Placar do Mercado do Portal O Novorizontino (situação dos jogadores até 23/12). Artes: Portal O Novorizontino.</p>
+
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-mercado-virada-do-ano-2026",
+    titulo: "Mercado do FURIA Novorizontino na virada do ano: 8 chegaram, falta o ataque",
+    slug: "mercado-furia-novorizontino-virada-do-ano-oito-reforcos-quinze-saidas-falta-ataque",
+    categoria: "Mercado",
+    resumo_ia: "O Tigre fecha 2026 com oito reforços oficiais, quatro renovações e quinze saídas. Sete dos que saíram são atacantes, e três das cinco negociações em aberto também. Veja quem chegou, quem ficou, quem saiu, o caso Gui Negão e a análise setor por setor.",
+    titulo_seo: "Mercado do Novorizontino: 8 reforços, 15 saídas e o que falta",
+    descricao_seo: "Balanço do mercado do FURIA Novorizontino na virada do ano: quem chegou, quem renovou, quem saiu e as negociações de Gui Negão, Hereda, Yago Felipe, David Braga e Vinícius.",
+    palavras_chave: ["mercado Novorizontino", "reforços Novorizontino 2027", "FURIA Novorizontino contratações", "Gui Negão Novorizontino", "Novorizontino Série A 2027", "FURIA Novorizontino"],
+    faq: [
+      { pergunta: "Quantos reforços o FURIA Novorizontino já anunciou para 2027?", resposta: "Oito, até 23 de dezembro: Jefferson Maciel, Carlos Eduardo, Lucas Ribeiro, Marcelo Hermes, Kauan Alemão, Perotti, Neto Moura e Eduardo." },
+      { pergunta: "O Gui Negão vai jogar no Novorizontino?", resposta: "Segundo a Itatiaia e o ge, os termos do empréstimo estão alinhados, mas o Erzurumspor, da Turquia, vai fazer uma proposta, segundo o ge. Até 23/12 não havia anúncio oficial." },
+      { pergunta: "Quantos reforços ainda faltam?", resposta: "O executivo Edgard Montemor falou em 11 a 12 contratações. Com oito anunciadas, faltam de três a quatro." },
+    ],
+    enquete: { pergunta: "Qual posição o Tigre mais precisa reforçar até a estreia?", opcoes: ["Ataque", "Meio-campo", "Lateral direita", "Zaga"] },
+    conteudo: MERCADO_VIRADA_ANO_2026.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/mercado-furia-novorizontino-virada-do-ano-oito-reforcos-quinze-saidas-falta-ataque.webp',
+    capa_mobile: '/img/materias/mercado-furia-novorizontino-virada-do-ano-oito-reforcos-quinze-saidas-falta-ataque-mobile.webp',
+    credito_capa: "Fotos dos jogadores: Divulgação/FURIA Novorizontino · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-26T18:00:00-03:00",
+    fonte_nome: "Anúncios do FURIA Novorizontino; Itatiaia e CNN Brasil; ge; Band",
+    fonte_url: "https://www.cnnbrasil.com.br/esportes/futebol/corinthians/corinthians-aprova-emprestimo-de-gui-negao-ao-novorizontino/",
+  },
+  {
+    id: "estatica-retrospectiva-2026-parte-2-serie-b",
+    titulo: "Retrospectiva 2026: do sexto lugar à taça, os jogos que deram a Série B ao Tigre",
+    slug: "retrospectiva-2026-parte-2-serie-b-novorizontino-jogos-que-decidiram-titulo",
+    categoria: "Brasileirão",
+    resumo_ia: "O FURIA Novorizontino perdeu a estreia em casa, ficou nove pontos atrás do líder na metade da Série B e fez 43 pontos no segundo turno. A segunda parte da retrospectiva de 2026 conta o título em nove jogos, com os dois turnos comparados.",
+    titulo_seo: "Retrospectiva 2026: os jogos do título da Série B do Tigre",
+    descricao_seo: "Do 1 a 3 para o Londrina na estreia ao gol de Juninho em Criciúma: a campanha do título da Série B do FURIA Novorizontino em 2026, jogo a jogo.",
+    palavras_chave: ["Novorizontino Série B 2026", "título Série B Novorizontino", "retrospectiva Novorizontino 2026", "FURIA Novorizontino campeão", "Juninho Criciúma Novorizontino"],
+    faq: [
+      { pergunta: "Em que posição o Novorizontino estava na metade da Série B 2026?", resposta: "Em sexto, com 30 pontos, nove atrás do líder Criciúma, depois da derrota por 1 a 0 no Jorjão em 21 de julho, segundo a Agência Futebol Interior." },
+      { pergunta: "Quantos pontos o Tigre fez no segundo turno?", resposta: "43, com 13 vitórias, 4 empates e 2 derrotas, pelo cálculo do portal com os resultados da ESPN." },
+      { pergunta: "Quem fez o gol do título?", resposta: "Juninho, que saiu do banco e marcou aos 23 minutos do segundo tempo no 1 a 0 sobre o Criciúma, em 14 de novembro." },
+    ],
+    enquete: { pergunta: "Qual foi o jogo mais importante da Série B de 2026?", opcoes: ["4 x 1 Londrina, a reação", "5 x 1 Ponte Preta", "2 x 1 Fortaleza, o acesso", "1 x 0 Criciúma, o título"] },
+    conteudo: RETRO_2026_PARTE2_SERIE_B.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/retrospectiva-2026-parte-2-serie-b-novorizontino-jogos-que-decidiram-titulo.webp',
+    capa_mobile: '/img/materias/retrospectiva-2026-parte-2-serie-b-novorizontino-jogos-que-decidiram-titulo-mobile.webp',
+    credito_capa: "Fotos dos jogadores: Divulgação/Novorizontino · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-27T10:00:00-03:00",
+    fonte_nome: "ESPN; Agência Futebol Interior; GZH",
+    fonte_url: "https://www.espn.com.br/futebol/time/resultados/_/id/18127/liga/BRA.2/temporada/2026",
+  },
+  {
+    id: "estatica-corinthians-x-furia-reencontro-semifinal",
+    titulo: "Corinthians x FURIA Novorizontino: o reencontro da semifinal e o que mudou",
+    slug: "corinthians-x-furia-novorizontino-reencontro-semifinal-o-que-mudou",
+    categoria: "Paulistão",
+    resumo_ia: "Dez meses depois do 1 a 0 no Jorjão, o Tigre reencontra o Corinthians na estreia do Paulistão 2027, no sábado, 9 de janeiro, às 16h, em Itaquera. Sete dos onze titulares daquela semifinal não seguem no clube, o Corinthians está no terceiro técnico e Gui Negão, que entrou pelo rival, pode mudar de lado.",
+    titulo_seo: "Corinthians x Novorizontino: o reencontro da semifinal",
+    descricao_seo: "A estreia do Paulistão 2027 em Itaquera, sábado (9) às 16h, repete a semifinal de 2026. Veja quem ficou do time do 1 a 0, o que mudou no Corinthians e o caso Gui Negão.",
+    palavras_chave: ["Corinthians x Novorizontino", "Corinthians x FURIA Novorizontino", "estreia Paulistão 2027 Novorizontino", "semifinal Paulistão 2026 Novorizontino Corinthians", "Novorizontino Itaquera"],
+    faq: [
+      { pergunta: "Quando é Corinthians x FURIA Novorizontino?", resposta: "No sábado, 9 de janeiro de 2027, às 16h, na Neo Química Arena, pela 1ª rodada do Paulistão, segundo a tabela detalhada da FPF divulgada em 22 de dezembro." },
+      { pergunta: "Quem fez o gol na semifinal de 2026?", resposta: "Mayk, no 1 a 0 de 28 de fevereiro de 2026, no Jorjão." },
+      { pergunta: "Quantos titulares daquela semifinal seguem no Tigre?", resposta: "Quatro, sem saída anunciada até 23 de dezembro: Jordi, Léo Naldi, Luís Oyama e Matheus Bianqui." },
+    ],
+    enquete: { pergunta: "Qual resultado você espera em Itaquera?", opcoes: ["Vitória do Tigre", "Empate", "Derrota"] },
+    conteudo: REENCONTRO_CORINTHIANS_SEMIFINAL.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/corinthians-x-furia-novorizontino-reencontro-semifinal-o-que-mudou.webp',
+    capa_mobile: '/img/materias/corinthians-x-furia-novorizontino-reencontro-semifinal-o-que-mudou-mobile.webp',
+    credito_capa: "Fotos dos jogadores: Divulgação/Novorizontino · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-27T18:00:00-03:00",
+    fonte_nome: "Agência Futebol Interior; FPF via Band e Estadão Conteúdo; Agência Brasil; ge",
+    fonte_url: "https://www.futebolinterior.com.br/novorizontino-vence-corinthians-paulist/",
+  },
   {
     id: 'estatica-gui-negao-erzurumspor',
     titulo: 'Gui Negão: time turco entra na briga com o FURIA Novorizontino, diz o ge',
