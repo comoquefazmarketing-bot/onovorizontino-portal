@@ -142,7 +142,7 @@ export const AGENTES: AgenteEscritorio[] = [
       'Título em Anton, caixa alta, em branco e amarelo; textos em Inter.',
       'Selo amarelo com o tema e crédito de foto, fonte e arte no rodapé.',
     ],
-    lembretes: ['O quadro de direções é lido de hora em hora, das 8h às 22h: o andamento volta escrito no próprio quadro.'],
+    lembretes: ['Direção que vira tarefa vai para o supervisor da área; o andamento volta escrito no próprio quadro.'],
     status: 'aguardando', statusTexto: 'Próxima arte do dia: 18h',
   },
   {

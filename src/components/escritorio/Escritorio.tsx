@@ -11,7 +11,7 @@ import { interpretar, interpretarPedido } from './comandos';
 import { proximaConversa } from './conversas';
 import { linkPermitido, type Relatorio } from '@/lib/escritorio-relatorios';
 
-type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string };
+type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string; setor?: string; acionadaEm?: string; execucao?: string };
 type StatusVivo = { status: StatusAgente; texto: string; numero?: string; link?: string; em?: string };
 type Pauta = { titulo: string; fonte: string; categoria: string; furo: boolean; termometro: number | null };
 type Leitura = { versao?: string; lidoEm: string; status: Record<string, StatusVivo>; direcoes: Direcao[]; redis: boolean; telao: Omit<Telao, 'previa'> | null; pautas?: Pauta[]; relatorios?: Relatorio[] };
@@ -216,7 +216,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     if (p.foco) partes.push('foram para o telão, onde está a meta');
     if (!p.acaoReal) {
       const nota = await post({ acao: 'direcao', agente: p.agente, texto: p.texto });
-      if (nota.ok) { partes.push(nota.texto ?? 'anotei no quadro; o Claude pega na próxima rodada'); ler(); }
+      if (nota.ok) { partes.push(nota.texto ?? 'anotei no quadro'); ler(); }
       else partes.push(demo ? 'na prévia a anotação não é salva' : (nota.motivo ?? 'não consegui anotar'));
     } else {
       const r = await post({ acao: p.acaoReal });
@@ -254,7 +254,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   }
   async function salvarDirecao(agente: string) {
     const r = await post({ acao: 'direcao', agente, texto });
-    if (r.ok) { setTexto(''); avisar(true, r.texto ?? 'Direção no quadro: o Claude pega na próxima rodada.'); ler(); } else avisar(false, r.motivo ?? 'Falhou.');
+    if (r.ok) { setTexto(''); avisar(true, r.texto ?? 'Direção no quadro.'); ler(); } else avisar(false, r.motivo ?? 'Falhou.');
   }
   async function marcar(id: string, acao: 'concluir' | 'apagar') { const r = await post({ acao, id }); if (r.ok) ler(); else avisar(false, r.motivo ?? 'Falhou.'); }
   async function acaoReal(id: string) { const r = await post({ acao: id }); avisar(r.ok, r.ok ? r.texto ?? 'Feito.' : r.motivo ?? 'Falhou.'); if (r.ok) ler(); }
@@ -533,7 +533,7 @@ function ComandoDirecao({ agente, texto, setTexto, ocupado, redis, salvar, claud
       <p className="mt-2 text-[11px] leading-snug text-zinc-600">
         {agente?.ala === 'site'
           ? 'A direção fica no quadro e no post-it da mesa. Os robôs do site seguem as regras do código: ela não muda sozinha o que eles fazem. Nada é publicado nem enviado.'
-          : '"Mandar pro Claude agora" copia o comando e abre o Claude Duet: cole no chat e envie, que ele executa na hora. "Salvar no quadro" responde na hora o que a equipe já sabe; o que for tarefa entra na fila e o Claude executa na próxima rodada. Publicar e enviar seguem as regras que você definiu.'}
+          : '"Mandar pro Claude agora" copia o comando e abre o Claude Duet: cole no chat e envie, que ele executa na hora. "Salvar no quadro" responde na hora o que a equipe já sabe; o que for tarefa vai para o supervisor da área e o Claude é chamado para executar. Publicar e enviar seguem as regras que você definiu.'}
       </p>
     </div>
   );
@@ -598,6 +598,8 @@ function ListaDirecoes({ lista, marcar, ocupado, comNome }: { lista: Direcao[]; 
           {d.resposta && <p className="mt-2 rounded-lg bg-white p-2 text-xs text-zinc-700 [overflow-wrap:anywhere]" style={{ textDecoration: 'none' }}><b>{d.por ?? 'Equipe'}:</b> {d.resposta}</p>}
           <div className="mt-2 flex items-center gap-3 text-[10px] font-black uppercase text-zinc-500">
             <span>{fmt(d.em)}</span>
+            {(() => { const sup = supervisorDe(d.setor ?? AGENTES.find((x) => x.id === d.agente)?.setor ?? 'redacao'); return sup && !d.feita ? <span className="rounded-full bg-black px-2 py-0.5 text-yellow-300">★ Com {sup.nome}</span> : null; })()}
+            {d.acionadaEm && !d.feita && (d.execucao ? <a href={d.execucao} target="_blank" rel="noreferrer" className="underline">Acompanhar execução</a> : <span>Acionada {fmt(d.acionadaEm)}</span>)}
             <button type="button" disabled={ocupado} onClick={() => marcar(d.id, 'concluir')} className="text-green-700">{d.feita ? 'Reabrir' : 'Concluída'}</button>
             <button type="button" disabled={ocupado} onClick={() => marcar(d.id, 'apagar')} className="text-red-600">Apagar</button>
           </div>

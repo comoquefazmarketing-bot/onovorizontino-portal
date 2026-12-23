@@ -18,7 +18,7 @@ import { sql } from '@/lib/db';
 import { garantirMetricas, META_ESTREIA } from '@/lib/metricas';
 import { todasMaterias } from '@/lib/materias-auto';
 import { lerRelatoriosMesa } from '@/lib/escritorio-relatorios';
-import { K_DIRECOES, lerDirecoes, aplicarRetornos, triar, anunciar, type Direcao } from '@/lib/escritorio-fila';
+import { K_DIRECOES, lerDirecoes, aplicarRetornos, triar, acionar, anunciar, type Direcao } from '@/lib/escritorio-fila';
 
 // Telão da entrada: visitas de hoje e dos últimos 7 dias (métricas próprias do portal) e as matérias de hoje.
 async function lerTelao() {
@@ -168,7 +168,7 @@ export async function POST(req: NextRequest) {
       const d: Direcao = { id: randomBytes(6).toString('hex'), agente: c.agente!, texto, em: new Date().toISOString(), feita: false, estado: 'recebida' };
       await kv(['HSET', K_DIRECOES, d.id, JSON.stringify(d)]);
       // Triagem na hora: pergunta sai respondida; tarefa ganha o plano e segue para o Claude.
-      const triada = await triar(d);
+      const triada = await acionar(await triar(d));
       anunciar([triada]);
       return NextResponse.json({ ok: true, direcao: triada, texto: triada.resposta ? `${triada.por}: ${triada.resposta}` : undefined });
     }

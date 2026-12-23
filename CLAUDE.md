@@ -143,6 +143,7 @@ TIGRE_FC_ADMINS        # e-mails de admin do Tigre FC (recebem os alertas da Dud
 GEMINI_API_KEY         # Opcional: respostas da Duda escritas pela IA (Google AI Studio, faixa grátis; GEMINI_MODEL, IA_LIMITE_DIA=400)
 ANTHROPIC_API_KEY      # Opcional, pago: alternativa ao Gemini (usada só sem GEMINI_API_KEY)
 EVOLUTION_API_URL / EVOLUTION_API_KEY / EVOLUTION_INSTANCE / DUDA_WHATSAPP  # Opcional: alertas no WhatsApp
+CLAUDE_DIRECOES_URL / CLAUDE_DIRECOES_TOKEN  # Opcional: executa na hora as direções do escritório (tarefa sob demanda do Claude), src/lib/escritorio-fila.ts
 X_CLIENT_ID / X_CLIENT_SECRET / X_REFRESH_TOKEN  # Opcional: post automático das matérias no X (@ONovorizontino, OAuth 2.0), src/lib/social/x.ts; X_AUTOPOST=off pausa, X_LIMITE_DIA=10 (matérias); a IA escreve a chamada; rotina: bom dia 8h–10h com contagem regressiva, escalação e lances do jogo (X_LIMITE_ROTINA=30)
 NEXT_PUBLIC_ADSENSE    # Opcional: 'on' liga o Google AdSense (padrão desligado; exige novo deploy). Ver src/lib/adsense.ts
 NEXT_PUBLIC_ADSENSE_SLOT_MATERIA / _SLOT_MATERIA_FIM / _SLOT_LISTA  # IDs dos blocos criados no painel do AdSense
