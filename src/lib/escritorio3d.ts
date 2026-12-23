@@ -1006,13 +1006,15 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     const sala = salaDeVidro(5.2, 4, `SUPERVISÃO · ${s.nome.toUpperCase()}`.slice(0, 30), s.cor, 2.7); sala.position.set(cx, 0, 0.6); cena.add(sala);
     if (sup) colocar(sup, cx, 1.7);
     const time = agentes.filter((a) => a.setor === s.id && !a.supervisor);
-    time.forEach((a, j) => colocar(a, cx + ((j % 3) - 1) * 3.4, 6.6 + Math.floor(j / 3) * 4.4));
+    // com 7 ou mais na equipe, as fileiras ficam mais juntas para caber a terceira antes da fachada
+    const passoFila = time.length + (op.vagas ?? []).filter((v) => v.setor === s.id).length > 6 ? 3.6 : 4.4;
+    time.forEach((a, j) => colocar(a, cx + ((j % 3) - 1) * 3.4, 6.6 + Math.floor(j / 3) * passoFila));
     const vagasSetor = (op.vagas ?? []).filter((v) => v.setor === s.id).slice(0, Math.max(0, 6 - time.length));
-    vagasSetor.forEach((v, k) => { const j = time.length + k; const m = montarVaga(v.titulo); m.position.set(cx + ((j % 3) - 1) * 3.4, 0, 6.6 + Math.floor(j / 3) * 4.4); cena.add(m); });
+    vagasSetor.forEach((v, k) => { const j = time.length + k; const m = montarVaga(v.titulo); m.position.set(cx + ((j % 3) - 1) * 3.4, 0, 6.6 + Math.floor(j / 3) * passoFila); cena.add(m); });
     // divisórias baixas: entre as colunas e nas costas de cada fileira
     const filas = Math.max(1, Math.ceil((time.length + vagasSetor.length) / 3));
     for (let f = 0; f < filas; f++) {
-      const zf = 6.6 + f * 4.4;
+      const zf = 6.6 + f * passoFila;
       jardineira(cena, cx, zf - 2.35, 10.2);
       for (const dx of [-1.7, 1.7]) { const d = divisoria(2.4, Math.PI / 2); d.position.set(cx + dx, 0, zf - 0.95); cena.add(d); }
     }

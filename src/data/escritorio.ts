@@ -116,6 +116,15 @@ export const AGENTES: AgenteEscritorio[] = [
     status: 'aguardando', statusTexto: 'Sem jogo hoje: aquece para 10/01',
   },
   {
+    // Contratado em 23/12 a pedido do Felipe: redator de teste que trabalha só com a skill redacao-tigre, para comparar desempenho.
+    id: 'igor', setor: 'redacao', nome: 'Igor', apelido: 'Redator Tigre', cargo: 'Redator de teste · padrão redacao-tigre', ala: 'claude', numero: 17, cor: '#FB923C', acessorio: 'oculos',
+    horario: 'Todo dia às 11h20 e às 17h20 (quando a tarefa agendada for criada)',
+    funcao: 'Escreve matérias e atualiza o Placar do Mercado seguindo só a skill redacao-tigre: status Oficial, Confirmado, Encaminhado, Em negociação ou Especulação, SEO para Google Notícias e as regras do Tigre FC. Cada entrega vem com o checklist da skill, para comparar com o resto da Redação.',
+    limite: 'Anúncio oficial do clube, revisado e com fonte, pode sair sozinho (regra de 22/12). O resto fica em prévia para você aprovar. Nunca altera matéria publicada.',
+    lembretes: ['Em teste desde 23/12: a ideia é comparar as matérias dele com as da Redação.', 'Começa quando a tarefa agendada dele for criada no canal principal.'],
+    status: 'aguardando', statusTexto: 'Contratado em 23/12 · em teste, ainda não começou',
+  },
+  {
     id: 'bomdia', setor: 'conteudo', nome: 'Bia', apelido: 'Bom dia, Tigre', cargo: 'E-mail da manhã', ala: 'site', numero: 6, cor: '#FDE047', acessorio: 'antena',
     horario: 'Das 7h às 22h, programa automático até 31/12',
     funcao: 'Manda o Bom dia, Tigre com notícias, mercado e desafio do dia para quem pediu para receber.',
