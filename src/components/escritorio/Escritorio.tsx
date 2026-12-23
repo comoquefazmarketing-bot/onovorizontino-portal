@@ -8,11 +8,12 @@ import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, VAGAS, type AgenteEscri
 import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d';
 import { interpretar, interpretarPedido } from './comandos';
 import { proximaConversa } from './conversas';
+import { linkPermitido, type Relatorio } from '@/lib/escritorio-relatorios';
 
 type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string };
 type StatusVivo = { status: StatusAgente; texto: string; numero?: string };
 type Pauta = { titulo: string; fonte: string; categoria: string; furo: boolean; termometro: number | null };
-type Leitura = { versao?: string; lidoEm: string; status: Record<string, StatusVivo>; direcoes: Direcao[]; redis: boolean; telao: Omit<Telao, 'previa'> | null; pautas?: Pauta[] };
+type Leitura = { versao?: string; lidoEm: string; status: Record<string, StatusVivo>; direcoes: Direcao[]; redis: boolean; telao: Omit<Telao, 'previa'> | null; pautas?: Pauta[]; relatorios?: Relatorio[] };
 
 const ROTULO: Record<StatusAgente, string> = { trabalhando: 'Trabalhando', aguardando: 'Aguardando', parado: 'Parado', erro: 'Com erro' };
 const PONTO: Record<StatusAgente, string> = { trabalhando: 'bg-green-500', aguardando: 'bg-amber-500', parado: 'bg-zinc-400', erro: 'bg-red-500 animate-pulse' };
@@ -44,6 +45,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   const [baloes, setBaloes] = useState<Record<string, string>>({});
   const [paraClaude, setParaClaude] = useState<string | null>(null);
   const [conversas, setConversas] = useState(true);
+  const [mesaVista, setMesaVista] = useState<string>('');
   const naSala = useRef<Set<string>>(new Set());
   const [pausados, setPausados] = useState<Set<string>>(new Set());
   const [jogo, setJogo] = useState(false);
@@ -77,6 +79,15 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     }).catch(() => setAcesso(previa ? 'ok' : 'erro'));
   }, [ler, previa, tentativa]);
   const demo = previa && !leitura;
+  // mesa do Felipe: relatórios das tarefas agendadas; "novo" é o que chegou depois da última vez que ele abriu a sala
+  const relatoriosMesa: Relatorio[] = demo ? EXEMPLOS_MESA : leitura?.relatorios ?? [];
+  const novosNaMesa = relatoriosMesa.filter((r) => !mesaVista || r.em > mesaVista).length;
+  useEffect(() => { try { setMesaVista(localStorage.getItem('escritorio:mesaVista') ?? ''); } catch { /* sem armazenamento */ } }, []);
+  useEffect(() => {
+    if (sel !== 'chefe') return;
+    const agora = new Date().toISOString();
+    return () => { try { localStorage.setItem('escritorio:mesaVista', agora); } catch { /* sem armazenamento */ } setMesaVista(agora); };
+  }, [sel]);
 
   const status = useMemo(() => {
     const out: Record<string, StatusVivo> = {};
@@ -322,6 +333,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           <Chip onClick={() => vista('geral')}>Visão geral</Chip>
           <Chip onClick={() => { setSel(null); setJogo(false); setModo(modo === 'foto' ? '3d' : 'foto'); }}>{modo === 'foto' ? '🧊 Ver em 3D' : '📷 Ver foto realista'}</Chip>
           <Chip forte onClick={() => abrir('chefe')}>♛ Minha sala</Chip>
+          <Chip forte={novosNaMesa > 0} onClick={() => abrir('chefe')}>📥 Minha mesa{novosNaMesa ? ` · ${novosNaMesa} novo${novosNaMesa > 1 ? 's' : ''}` : ''}</Chip>
           <Chip onClick={() => abrir('organograma')}>Organograma</Chip>
           <Chip onClick={() => abrir('telao')}>Telão</Chip>
           {SETORES.map((s) => <Chip key={s.id} onClick={() => vista(s.id)}><span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: s.cor }} />{s.nome}</Chip>)}
@@ -418,6 +430,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border-2 border-black bg-yellow-400 text-3xl text-black">♛</span>
             <div><p className="text-[10px] font-black uppercase tracking-[.2em] text-yellow-600">Presidência</p><h2 className="text-2xl font-black uppercase italic leading-tight">{CHEFE.nome}</h2><p className="text-sm text-zinc-500">{CHEFE.cargo}</p></div>
           </div>
+          <MesaRelatorios lista={relatoriosMesa} exemplo={demo} vistaEm={mesaVista} />
           <p className="mt-4 rounded-xl bg-black p-3 text-xs font-bold text-yellow-300">{FOCO}</p>
           <div className="mt-3 grid grid-cols-3 gap-2 text-center">
             <Num n={`${trabalhando}/${AGENTES.length}`} r="em campo" />
@@ -513,6 +526,45 @@ function ComandoDirecao({ agente, texto, setTexto, ocupado, redis, salvar, claud
           ? 'A direção fica no quadro e no post-it da mesa. Os robôs do site seguem as regras do código: ela não muda sozinha o que eles fazem. Nada é publicado nem enviado.'
           : '"Mandar pro Claude agora" copia o comando e abre o Claude Duet: cole no chat e envie, que ele executa na hora. "Salvar no quadro" só anota. Publicar e enviar seguem as regras que você definiu.'}
       </p>
+    </div>
+  );
+}
+
+// Na prévia, só para mostrar como fica: nada disso é real.
+const EXEMPLOS_MESA: Relatorio[] = [
+  { id: 'ex1', agente: 'elenco', titulo: 'Exemplo · Audiência da meta', resumo: 'Exemplo de como chega: ontem foram X visitantes e Y páginas; faltam tantos para a meta da semana da estreia. Pauta sugerida: …', em: new Date(Date.now() - 50 * 60_000).toISOString() },
+  { id: 'ex2', agente: 'igor', titulo: 'Exemplo · 2 matérias prontas para comparar', resumo: 'Exemplo de como chega: duas matérias no padrão da redacao-tigre, com status do Placar do Mercado e fonte, num documento privado.', em: new Date(Date.now() - 5 * 3600_000).toISOString(), precisaVoce: true },
+];
+
+function MesaRelatorios({ lista, exemplo, vistaEm }: { lista: Relatorio[]; exemplo: boolean; vistaEm: string }) {
+  const [todos, setTodos] = useState(false);
+  const mostrados = todos ? lista : lista.slice(0, 6);
+  const nome = (id: string) => { const a = AGENTES.find((x) => x.id === id); return a ? `${a.nome} · ${a.cargo}` : id; };
+  return (
+    <div className="mt-4 rounded-2xl border-2 border-black bg-zinc-50 p-3">
+      <p className="text-[10px] font-black uppercase tracking-widest text-zinc-600">📥 Na sua mesa{exemplo ? ' · exemplo da prévia' : ''}</p>
+      {!lista.length ? (
+        <p className="mt-2 text-xs text-zinc-500">Ainda não chegou relatório. As tarefas agendadas deixam aqui o resultado de cada rodada, com o link do documento.</p>
+      ) : (
+        <ul className="mt-2 space-y-2">
+          {mostrados.map((r) => {
+            const novo = !vistaEm || r.em > vistaEm;
+            return (
+              <li key={r.id} className={`rounded-xl border bg-white p-3 text-sm ${novo ? 'border-yellow-400' : 'border-zinc-200'}`}>
+                <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-black uppercase">
+                  {novo && <span className="rounded-full bg-yellow-400 px-2 py-0.5 text-black">Novo</span>}
+                  {r.precisaVoce && <span className="rounded-full bg-red-100 px-2 py-0.5 text-red-700">Precisa de você</span>}
+                  <span className="text-zinc-500">{nome(r.agente)} · {fmt(r.em)}</span>
+                </div>
+                <p className="mt-1 font-black leading-snug">{r.titulo}</p>
+                <p className="mt-1 text-xs leading-relaxed text-zinc-700">{r.resumo}</p>
+                {r.link && linkPermitido(r.link) && <a href={r.link} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block rounded-lg bg-black px-3 py-1 text-[11px] font-black uppercase text-yellow-300">Abrir o relatório</a>}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {lista.length > 6 && <button type="button" onClick={() => setTodos((v) => !v)} className="mt-2 text-[11px] font-black uppercase text-zinc-600">{todos ? 'Ver menos' : `Ver todos (${lista.length})`}</button>}
     </div>
   );
 }

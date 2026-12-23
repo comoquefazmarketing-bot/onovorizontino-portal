@@ -18,6 +18,7 @@ import { AGENTES } from '@/data/escritorio';
 import { sql } from '@/lib/db';
 import { garantirMetricas, META_ESTREIA } from '@/lib/metricas';
 import { todasMaterias } from '@/lib/materias-auto';
+import { K_RELATORIOS, type Relatorio } from '@/lib/escritorio-relatorios';
 
 // Telão da entrada: visitas de hoje e dos últimos 7 dias (métricas próprias do portal) e as matérias de hoje.
 async function lerTelao() {
@@ -75,13 +76,16 @@ export async function GET(req: NextRequest) {
   const s = lerSessao(req);
   if (!s || !ehAdmin(s.email)) return negado();
   const st: Record<string, Status> = {};
-  const [duda, radar, auto, xDia, direcoes, telao, pautas] = await Promise.allSettled([
+  const [duda, radar, auto, xDia, direcoes, telao, pautas, relatorios] = await Promise.allSettled([
     painelDuda(), resumoRadar(), statusAutomacao(),
     kvDisponivel ? kv(['GET', `x:dia:${diaSP()}`]) : Promise.resolve(null),
     lerDirecoes(), lerTelao(),
     // pautas abertas do Radar (base fica de fora: nunca expor atleta menor de idade)
     listarRadar('novos').then((l) => l.filter((x) => x.categoria !== 'base').slice(0, 8)
       .map((x) => ({ titulo: x.titulo, fonte: x.fonte, categoria: x.categoria, furo: x.furo, termometro: x.termometro }))),
+    // relatórios das tarefas agendadas na mesa do Felipe (os 30 mais novos)
+    kvDisponivel ? (kv(['LRANGE', K_RELATORIOS, '0', '29']) as Promise<string[] | null>).then((l) => (l ?? [])
+      .map((x) => { try { return JSON.parse(x) as Relatorio; } catch { return null; } }).filter((x): x is Relatorio => !!x)) : Promise.resolve([] as Relatorio[]),
   ]);
 
   if (duda.status === 'fulfilled') {
@@ -133,6 +137,7 @@ export async function GET(req: NextRequest) {
     redis: kvDisponivel,
     telao: telao.status === 'fulfilled' ? telao.value : null,
     pautas: pautas.status === 'fulfilled' ? pautas.value : [],
+    relatorios: relatorios.status === 'fulfilled' ? relatorios.value : [],
   }, { headers: { 'Cache-Control': 'private, no-store' } });
 }
 
