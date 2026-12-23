@@ -306,7 +306,12 @@ const G = {
   apoio: new THREE.BoxGeometry(0.06, 0.05, 0.36),
   pe: new THREE.CylinderGeometry(0.035, 0.035, 0.42, 10),
   raioBase: new THREE.BoxGeometry(0.05, 0.04, 0.32),
-  corpo: new THREE.CapsuleGeometry(0.24, 0.38, 8, 20),
+  corpo: (() => { const g = new THREE.CapsuleGeometry(0.17, 0.3, 10, 24); g.scale(1.28, 1, 0.74); return g; })(),
+  quadril: (() => { const g = new THREE.CapsuleGeometry(0.15, 0.06, 8, 18); g.rotateZ(Math.PI / 2); g.scale(1, 1, 0.72); return g; })(),
+  coxa: (() => { const g = new THREE.CapsuleGeometry(0.068, 0.34, 6, 12); g.translate(0, -0.23, 0); return g; })(),
+  canela: (() => { const g = new THREE.CapsuleGeometry(0.052, 0.34, 6, 12); g.translate(0, -0.22, 0); return g; })(),
+  bracoSup: (() => { const g = new THREE.CapsuleGeometry(0.05, 0.2, 6, 12); g.translate(0, -0.14, 0); return g; })(),
+  antebraco: (() => { const g = new THREE.CapsuleGeometry(0.04, 0.22, 6, 12); g.translate(0, -0.14, 0); return g; })(),
   cabeca: new THREE.SphereGeometry(0.19, 28, 20),
   cabelo: new THREE.SphereGeometry(0.205, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.55),
   cabeloLongo: (() => { const g = new THREE.CapsuleGeometry(0.15, 0.16, 4, 12); g.scale(1.15, 1, 0.55); return g; })(),
@@ -320,7 +325,7 @@ const G = {
   braco: new THREE.CapsuleGeometry(0.065, 0.32, 4, 10),
   mao: new THREE.SphereGeometry(0.058, 12, 10),
   perna: new THREE.CapsuleGeometry(0.085, 0.4, 4, 10),
-  sapato: new THREE.BoxGeometry(0.13, 0.08, 0.26),
+  sapato: (() => { const g = new THREE.CapsuleGeometry(0.05, 0.16, 4, 10); g.rotateX(Math.PI / 2); g.scale(1.1, 0.8, 1); return g; })(),
   halo: new THREE.TorusGeometry(0.17, 0.02, 8, 36),
   placa: new THREE.PlaneGeometry(1.4, 0.35),
   nota: new THREE.PlaneGeometry(0.16, 0.16),
@@ -463,12 +468,16 @@ function montarPosto(a: AgenteEscritorio, i: number): Posto {
   const corpo = new THREE.Group(); corpo.position.copy(BASE_CORPO);
   // uniforme do clube para a equipe; o Felipe segue de preto com a coroa
   const uni: Uniforme | undefined = a.id === 'felipe' ? undefined : uniformeDe(a.id);
-  const tronco = new THREE.Mesh(G.corpo, new THREE.MeshStandardMaterial({ map: texturaCamisa(a.cor, a.numero, uni), roughness: 0.88 })); corpo.add(tronco);
-  const pescoco = new THREE.Mesh(G.pescoco, pele); pescoco.position.y = 0.48; corpo.add(pescoco);
-  const cabeca = new THREE.Group(); cabeca.position.y = 0.66; corpo.add(cabeca);
-  const rosto = new THREE.Mesh(G.cabeca, pele); rosto.scale.set(0.94, 1.07, 1); cabeca.add(rosto);
+  // proporção de gente (23/12): tronco, quadril, pescoço e cabeça em tamanho real; a origem fica uns 42 cm acima do quadril
+  const tronco = new THREE.Mesh(G.corpo, new THREE.MeshStandardMaterial({ map: texturaCamisa(a.cor, a.numero, uni), roughness: 0.88 })); tronco.position.y = -0.1; corpo.add(tronco);
+  const calca = mat(CALCA[i % CALCA.length], { ri: 0.85 });
+  const quadril = new THREE.Mesh(G.quadril, calca); quadril.position.y = -0.4; corpo.add(quadril);
+  const pescoco = new THREE.Mesh(G.pescoco, pele); pescoco.scale.set(0.62, 0.7, 0.62); pescoco.position.y = 0.19; corpo.add(pescoco);
+  const cabeca = new THREE.Group(); cabeca.position.y = 0.33; cabeca.scale.setScalar(0.6); corpo.add(cabeca);
+  const rosto = new THREE.Mesh(G.cabeca, pele); rosto.scale.set(0.9, 1.12, 0.98); cabeca.add(rosto);
+  const queixo = new THREE.Mesh(G.cabeca, pele); queixo.scale.set(0.62, 0.5, 0.7); queixo.position.set(0, -0.1, 0.03); cabeca.add(queixo);
   const cab = new THREE.Mesh(G.cabelo, corCabelo); cab.position.set(0, 0.03, -0.012); cab.rotation.x = -0.28; cabeca.add(cab);
-  const estilo = i % 4;
+  const estilo = uni === 'branco' ? (i % 3 === 0 ? 2 : 1) : i % 3 === 0 ? 3 : 0;
   if (estilo === 1) { const tras = new THREE.Mesh(G.cabeloLongo, corCabelo); tras.position.set(0, -0.1, -0.11); cabeca.add(tras); }
   if (estilo === 2) { const coque = new THREE.Mesh(G.coque, corCabelo); coque.position.set(0, 0.12, -0.16); cabeca.add(coque); }
   const olhos: THREE.Mesh[] = [];
@@ -481,20 +490,24 @@ function montarPosto(a: AgenteEscritorio, i: number): Posto {
   const boca = new THREE.Mesh(G.boca, mat(0x8a4a42, { ri: 0.6 })); boca.position.set(0, -0.075, 0.172); cabeca.add(boca);
   const acc = acessorio(a.acessorio, a.cor); acc.scale.setScalar(0.78); cabeca.add(acc);
   const manga = mat(uni === 'listrado' ? '#F5C400' : uni === 'branco' ? '#F4F4F5' : a.cor, { ri: 0.88 });
-  const bracoE = new THREE.Mesh(G.braco, manga); bracoE.position.set(-0.31, 0.12, 0.2); bracoE.rotation.x = -1.2; corpo.add(bracoE);
-  const bracoD = new THREE.Mesh(G.braco, manga); bracoD.position.set(0.31, 0.12, 0.2); bracoD.rotation.x = -1.2; corpo.add(bracoD);
-  for (const b of [bracoE, bracoD]) { const m = new THREE.Mesh(G.mao, pele); m.position.y = -0.25; b.add(m); }
+  const bracoE = new THREE.Mesh(G.bracoSup, manga); bracoE.position.set(-0.235, 0.1, 0); bracoE.rotation.x = -1.2; corpo.add(bracoE);
+  const bracoD = new THREE.Mesh(G.bracoSup, manga); bracoD.position.set(0.235, 0.1, 0); bracoD.rotation.x = -1.2; corpo.add(bracoD);
+  for (const b of [bracoE, bracoD]) {
+    const ante = new THREE.Mesh(G.antebraco, pele); ante.position.y = -0.27; ante.rotation.x = -0.35; b.add(ante);
+    const m = new THREE.Mesh(G.mao, pele); m.scale.set(0.7, 0.85, 0.55); m.position.y = -0.3; ante.add(m);
+  }
   const haloMat = new THREE.MeshStandardMaterial({ color: COR_STATUS[a.status], emissive: new THREE.Color(COR_STATUS[a.status]), emissiveIntensity: 1 });
-  const halo = new THREE.Mesh(G.halo, haloMat); halo.position.y = 1.0; halo.rotation.x = Math.PI / 2; halo.visible = a.status !== 'trabalhando'; corpo.add(halo);
+  const halo = new THREE.Mesh(G.halo, haloMat); halo.position.y = 0.58; halo.scale.setScalar(0.6); halo.rotation.x = Math.PI / 2; halo.visible = a.status !== 'trabalhando'; corpo.add(halo);
   const pernas: THREE.Mesh[] = [];
-  const calca = mat(CALCA[i % CALCA.length], { ri: 0.85 });
-  for (const x of [-0.11, 0.11]) {
-    const l = new THREE.Mesh(G.perna, calca); l.position.set(x, -0.66, 0); l.visible = false;
-    const s = new THREE.Mesh(G.sapato, mat(0x161616, { ri: 0.45 })); s.position.set(0, -0.3, 0.05); l.add(s);
+  const sapatoM = mat(0x161616, { ri: 0.45 });
+  for (const x of [-0.095, 0.095]) {
+    const l = new THREE.Mesh(G.coxa, calca); l.position.set(x, -0.42, 0); l.rotation.x = -1.5;
+    const canela = new THREE.Mesh(G.canela, calca); canela.position.y = -0.46; canela.rotation.x = 1.5; l.add(canela); l.userData.canela = canela;
+    const s = new THREE.Mesh(G.sapato, sapatoM); s.position.set(0, -0.45, 0.06); canela.add(s);
     corpo.add(l); pernas.push(l);
   }
   grupo.add(corpo);
-  const ancora = new THREE.Object3D(); ancora.position.set(0, 1.4, 0); corpo.add(ancora);
+  const ancora = new THREE.Object3D(); ancora.position.set(0, 0.85, 0); corpo.add(ancora);
   const alvoClique = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.4, 2.4), new THREE.MeshBasicMaterial({ visible: false }));
   alvoClique.position.set(0, 1.1, -0.7); alvoClique.userData.id = a.id; grupo.add(alvoClique);
   return { id: a.id, grupo, corpo, cabeca, bracoE, bracoD, olhos, halo, haloMat, tela, nota, status: a.status, fase: i * 0.77, alvoClique, acc, ancora,
@@ -946,7 +959,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     for (const [x, y, r] of [[10.5, 2.2, 0.5], [13.4, 1.6, -0.5], [-3.4, 2.4, 0.42]]) barra(2.6, x, y, Z0 + 0.04, 0, r, ledAm);
     for (const [z, y, r] of [[9.5, 2.3, 0.45], [12.2, 1.5, -0.45]]) { const b = barra(2.4, -LARG / 2 + 0.04, y, z, Math.PI / 2); b.rotation.x = r; }
     // trilhos de luz suspensos sobre o corredor (de cima parecem as linhas de LED do teto)
-    for (const z of [-4.6, -2.4]) barra(LARG - 6, 0, ALT - 0.3, z);
+    for (const z of [-4.6, -2.4]) { const b = barra(LARG - 6, 0, ALT - 0.1, z); b.scale.set(1, 0.5, 0.6); }
     // parede de telas azuis (sala de controle) na lateral esquerda, perto da fachada
     const telas = new THREE.Group(); telas.position.set(-LARG / 2 + 0.06, 0, 11.0); telas.rotation.y = Math.PI / 2; cena.add(telas);
     const moldura = new THREE.Mesh(new THREE.BoxGeometry(5.4, 2.1, 0.06), mat(0x0a0a0c, { ri: 0.4 })); moldura.position.y = 1.85; telas.add(moldura);
@@ -1152,7 +1165,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     for (let f = 0; f < filas; f++) {
       const zf = 6.6 + f * passoFila;
       jardineira(cena, cx, zf - 2.35, 10.2);
-      { const l = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.04, 0.05), mat(0xfff7e6, { em: 2.2, ri: 0.4 })); l.position.set(cx, ALT - 0.35, zf - 0.2); l.userData.semSombra = true; cena.add(l); }
+      { const l = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.022, 0.03), mat(0xfff7e6, { em: 1.4, ri: 0.4 })); l.position.set(cx, ALT - 0.35, zf - 0.2); l.userData.semSombra = true; cena.add(l); }
       for (const dx of [-1.7, 1.7]) { const d = divisoria(2.4, Math.PI / 2); d.position.set(cx + dx, 0, zf - 0.95); cena.add(d); }
     }
     const nomeChao = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.7), new THREE.MeshStandardMaterial({ map: texturaChao(s.nome.toUpperCase()), transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2 }));
@@ -1164,6 +1177,8 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
 
   // ── Movimento: rotas pelo corredor central (z = -3,5) e pelos vãos entre os setores ──
   const CORR = -3.5;
+  const EM_PE = 1.36; // quadril a ~94 cm do chão com a perna esticada
+  const dobra = (l: THREE.Mesh, coxa: number, joelho: number) => { l.visible = true; l.rotation.x = coxa; (l.userData.canela as THREE.Mesh).rotation.x = joelho; };
   const vao = (x: number) => Math.max(-22, Math.min(22, Math.round(x / 11) * 11));
   const V = (x: number, z: number) => new THREE.Vector3(x, 0, z);
   const casa = (p: Posto) => V(p.grupo.position.x, p.grupo.position.z - 1.42);
@@ -1314,28 +1329,28 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
           p.corpo.position.x += (dx / dist) * passo; p.corpo.position.z += (dz / dist) * passo;
           const ang = Math.atan2(dx, dz); let d = ang - p.corpo.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); p.corpo.rotation.y += d * Math.min(1, dt * 10);
         }
-        p.corpo.position.y = 1.02 + Math.abs(Math.sin(t * 10 + p.fase)) * 0.06;
-        p.pernas.forEach((l, k) => { l.visible = true; l.rotation.x = Math.sin(t * 10 + p.fase + k * Math.PI) * 0.6; });
+        p.corpo.position.y = EM_PE + Math.abs(Math.sin(t * 10 + p.fase)) * 0.03;
+        p.pernas.forEach((l, k) => { const sw = Math.sin(t * 10 + p.fase + k * Math.PI); dobra(l, sw * 0.5, Math.max(0, -sw) * 0.6); });
         p.bracoE.rotation.x = Math.sin(t * 10 + p.fase) * 0.7; p.bracoD.rotation.x = -Math.sin(t * 10 + p.fase) * 0.7;
         p.cabeca.rotation.set(0, 0, 0);
         continue;
       }
       if (p.modo === 'fora' && t < festaAte && p.destino === 'telao') {
-        p.pernas.forEach((l) => { l.visible = true; l.rotation.x = 0; });
-        p.corpo.position.y = 1.02 + Math.abs(Math.sin(t * 9 + p.fase)) * 0.55;
+        p.pernas.forEach((l) => dobra(l, 0, 0));
+        p.corpo.position.y = EM_PE + Math.abs(Math.sin(t * 9 + p.fase)) * 0.4;
         p.bracoE.rotation.x = -2.9 + Math.sin(t * 14 + p.fase) * 0.25; p.bracoD.rotation.x = -2.9 + Math.cos(t * 14 + p.fase) * 0.25;
         p.cabeca.rotation.x = -0.3; continue;
       }
       if (p.modo === 'fora') {
         const senta = sentaEm.get(p.id);
-        p.pernas.forEach((l) => { l.visible = true; l.rotation.x = senta ? -1.3 : 0; });
-        p.corpo.position.y = senta ? (p.destino === 'lounge' ? 0.82 : 0.95) : 1.02 + Math.sin(f * 2) * 0.01;
+        p.pernas.forEach((l) => (senta ? dobra(l, -1.45, 1.45) : dobra(l, 0, 0)));
+        p.corpo.position.y = senta ? (p.destino === 'lounge' ? 0.84 : 0.93) : EM_PE + Math.sin(f * 2) * 0.008;
         if (p.pausado) { p.bracoE.rotation.x = 0.05; p.bracoD.rotation.x = 0.05; p.cabeca.rotation.x = 0.5; }
         else { p.bracoE.rotation.x = p.destino === 'lounge' && senta ? -1.1 + Math.sin(f * 12) * 0.08 : 0.1 + Math.sin(f * 1.3) * 0.15;
           p.bracoD.rotation.x = p.destino === 'reuniao' ? -1.4 + Math.sin(f * 3) * 0.5 : p.destino === 'cafe' ? -1.6 + Math.sin(f * 0.9) * 0.4 : p.destino === 'lounge' && senta ? -1.1 + Math.cos(f * 12) * 0.08 : 0.1; p.cabeca.rotation.x = 0; p.cabeca.rotation.y = Math.sin(f * 0.8) * 0.4; }
         continue;
       }
-      p.pernas.forEach((l) => (l.visible = false));
+      p.pernas.forEach((l) => dobra(l, -1.5, 1.5));
       if (p.pausado) {
         p.bracoE.rotation.x = 0.1; p.bracoD.rotation.x = 0.1; p.cabeca.rotation.x = 0.55; p.cabeca.rotation.y = 0; p.corpo.position.y = 0.92;
         continue;
