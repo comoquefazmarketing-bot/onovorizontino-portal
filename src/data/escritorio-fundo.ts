@@ -14,6 +14,7 @@ export const FUNDO = {
     vigia: { x: 52.4, y: 50.8 }, narrador: { x: 43.5, y: 52.9 }, sentinela: { x: 40.2, y: 50.6 }, igor: { x: 47.2, y: 55.4 }, claude: { x: 47.4, y: 43.2 },
     // Tigre FC e Conteúdo: o bloco de mesas da frente, perto da fachada
     automacao: { x: 64.5, y: 53.3 }, conferencia: { x: 71.5, y: 60.2 }, engajamento: { x: 57.5, y: 68.2 },
+    beto: { x: 68.4, y: 56.4 }, tati: { x: 64.4, y: 63 }, dani: { x: 65.3, y: 67.8 },
     canal: { x: 61, y: 55.9 }, bomdia: { x: 58, y: 60.2 }, x: { x: 61.5, y: 62.2 }, fimdesemana: { x: 54, y: 65.2 }, elenco: { x: 57.8, y: 64 },
     // Apuração: a mesa comprida da sala de reunião
     noite: { x: 61, y: 35.4 }, manha: { x: 60.6, y: 40.6 }, tarde: { x: 62.6, y: 43.8 }, guinegao: { x: 64.6, y: 45.9 },

@@ -23,6 +23,8 @@ export type AgenteEscritorio = {
   numero: number;              // número da camisa do avatar
   cor: string;                 // cor da camisa
   acessorio: Acessorio;
+  /** Aparência fixa (pele e cabelo) para quem entrou depois: não muda o visual dos outros nem os retratos já feitos. */
+  aparencia?: number;
   horario: string;
   funcao: string;
   /** O que ele nunca faz sozinho (vai no painel para não restar dúvida). */
@@ -39,7 +41,7 @@ export type AgenteEscritorio = {
 
 /** Uniforme do FURIA Novorizontino (ideia do Felipe, 23/12): camisa listrada preta e amarela para os homens
  *  e branca para as mulheres. Lista proposta, para o Felipe conferir. */
-export const UNIFORME_BRANCO = new Set(['duda', 'radar', 'vigia', 'sentinela', 'bomdia', 'canal', 'manha', 'brief', 'elenco', 'engajamento']);
+export const UNIFORME_BRANCO = new Set(['duda', 'radar', 'vigia', 'sentinela', 'bomdia', 'canal', 'manha', 'brief', 'elenco', 'engajamento', 'tati']);
 export type Uniforme = 'listrado' | 'branco';
 export const uniformeDe = (id: string): Uniforme => (UNIFORME_BRANCO.has(id) ? 'branco' : 'listrado');
 
@@ -260,6 +262,31 @@ export const AGENTES: AgenteEscritorio[] = [
     limite: 'Só prepara. Nada é postado ou enviado sem o seu ok.',
     lembretes: ['Contratada em 22/12. Começa quando a tarefa agendada dela for criada.'],
     status: 'aguardando', statusTexto: 'Contratada em 22/12 · ainda não começou',
+  },
+  {
+    // 24/12: reforços do Tigre FC escolhidos pelo Felipe (quase 70 técnicos no jogo). Retrato e visual repetem o de outro agente.
+    id: 'beto', setor: 'operacoes', nome: 'Beto', apelido: 'Ligas por cidade', cargo: 'Ligas por cidade · contratado em 24/12', ala: 'claude', numero: 3, cor: '#34D399', acessorio: 'luneta', aparencia: 21,
+    horario: 'Toda segunda às 9h30',
+    funcao: 'Monta a disputa entre as cidades do Tigre FC: quantos técnicos cada cidade tem, a média e a melhor pontuação, com post de feed e story para cada uma.',
+    limite: 'Prepara num documento para você aprovar. Não usa nome de técnico, só números por cidade, e nunca inventa número.',
+    lembretes: ['Antes da 1ª rodada (09/01) ainda não há pontos: a primeira entrega é o convite para pôr a cidade no perfil.'],
+    status: 'aguardando', statusTexto: 'Primeira entrega: segunda, 28/12, às 9h30',
+  },
+  {
+    id: 'tati', setor: 'operacoes', nome: 'Tati', apelido: 'Convocação', cargo: 'Convocação da rodada · contratada em 24/12', ala: 'claude', numero: 8, cor: '#FB923C', acessorio: 'antena', aparencia: 1,
+    horario: '48 h antes de cada jogo do FURIA Novorizontino',
+    funcao: 'Lembra a torcida de escalar o time antes de a rodada travar: post de feed, story e o texto do aviso, com adversário, horário e quantos já escalaram.',
+    limite: 'Prepara num documento para você aprovar. Não manda aviso nem posta sozinha.',
+    lembretes: ['Primeira convocação: quinta, 07/01, para Corinthians x FURIA Novorizontino (sábado, 09/01, 16h).'],
+    status: 'aguardando', statusTexto: 'Primeira entrega: quinta, 07/01',
+  },
+  {
+    id: 'dani', setor: 'operacoes', nome: 'Dani', apelido: 'Dicas da rodada', cargo: 'Dicas da rodada · contratado em 24/12', ala: 'claude', numero: 12, cor: '#818CF8', acessorio: 'oculos', aparencia: 19,
+    horario: 'Véspera de cada rodada',
+    funcao: 'Escreve a matéria "Quem escalar no Tigre FC" com elenco, chegadas, desfalques e pontos da rodada anterior, mais um post para o Instagram.',
+    limite: 'Só dados oficiais e com fonte. A matéria espera o seu ok antes de sair.',
+    lembretes: ['Primeira matéria: sexta, 08/01, véspera da estreia.'],
+    status: 'aguardando', statusTexto: 'Primeira entrega: sexta, 08/01',
   },
 ];
 
