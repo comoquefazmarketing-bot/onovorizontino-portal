@@ -5997,7 +5997,100 @@ const GENILSON_VOX_SPORTS = `
 <p class="m-credito">Fontes: entrevista de Genilson Rocha Santos ao programa Vox Sports (Vox FM/YouTube, 22/12); ge (23/12, proposta do Erzurumspor). A entrevista completa está no vídeo acima, do canal Vox Sports NH.</p>
 `;
 
+const ZENATTI_LONDRINA = `
+<p>O atacante <strong>Pedro Zenatti</strong>, de 20 anos, vai jogar a temporada de 2027 pelo <strong>Londrina</strong>. O clube paranaense anunciou na terça-feira (22) a chegada do jogador por empréstimo do <strong>FURIA Novorizontino</strong>, com vínculo até o fim do ano, segundo o ge Paraná.</p>
+
+<p>No Tubarão, Zenatti vai disputar três competições: o Campeonato Paranaense, a Copa do Brasil e a Série C do Brasileiro. É uma temporada inteira, do começo de janeiro ao fim do ano, num clube que joga com estádio cheio e cobrança de time grande do interior.</p>
+
+<div class="m-stats">
+  <div><b>20</b><span>anos</span></div>
+  <div><b>5</b><span>jogos no profissional do Tigre</span></div>
+  <div><b>3</b><span>competições em 2027</span></div>
+  <div><b>12/2027</b><span>fim do empréstimo</span></div>
+</div>
+
+<h2>Quem é Pedro Zenatti</h2>
+<p>Pedro Henrique Samanes Zenatti nasceu em 18 de julho de 2006. É um atacante de lado de campo, que também atua como meia-atacante. Começou a formação na Ferroviária, de Araraquara, e completou a base no Tigre, onde chegou ao time sub-20.</p>
+
+<ol class="m-linha">
+  <li><time>Base</time><div><b>Ferroviária e Novorizontino</b>Formação iniciada na Ferroviária e concluída nas categorias de base do Tigre, segundo o ge.</div></li>
+  <li><time>2026</time><div><b>Estreia no profissional</b>Cinco jogos pelo time principal do Novorizontino na Copa Sul-Sudeste, segundo o ge.</div></li>
+  <li><time>2026</time><div><b>Santo André</b>No segundo semestre, foi emprestado ao Ramalhão para a Copa Paulista, aos 19 anos.</div></li>
+  <li><time>2027</time><div><b>Londrina</b>Empréstimo até o fim da temporada, com Paranaense, Copa do Brasil e Série C pela frente.</div></li>
+</ol>
+
+<p>A Copa Sul-Sudeste foi a porta de entrada de vários jovens do clube em 2026. Com o time principal focado na Série B, a competição serviu para dar minutos a quem vinha do sub-20, e foi ali que Zenatti fez os primeiros jogos como profissional.</p>
+
+<h2>O que ele vai encontrar no Londrina</h2>
+<p>Zenatti é o sétimo reforço anunciado pelo Londrina para 2027, segundo o ge. Antes dele, chegaram o lateral-direito Jeferson (ex-Brusque), o meia Romarinho (ex-Ferroviária), os volantes Breno Santos (ex-Caxias) e Alison Silva (ex-Hercílio Luz) e os atacantes Lucas Cardoso e Willian Bigode.</p>
+
+<p>A estreia do Tubarão vai ser no Paranaense, contra o Foz do Iguaçu, em 6 de janeiro, às 19h, no Estádio do ABC. Ou seja: três dias antes de o Tigre estrear no Paulistão contra o Corinthians, Zenatti já pode estar em campo pelo novo clube.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>No Londrina</h3>
+    <p>Paranaense, Copa do Brasil e Série C. Elenco em montagem, com sete reforços anunciados e espaço para quem chega.</p>
+  </div>
+  <div class="m-painel">
+    <h3>No Tigre</h3>
+    <p>Paulistão, Copa do Brasil e a primeira Série A da história. Ataque com reforços oficiais e mais nomes prometidos.</p>
+  </div>
+</div>
+
+<h2>Por que o empréstimo faz sentido para o Tigre</h2>
+<p>Com a chegada à Série A, a briga por vaga no ataque do FURIA Novorizontino ficou muito mais dura. O clube já anunciou o atacante <a href="/noticias/carlos-eduardo-oficial-furia-novorizontino-atacante">Carlos Eduardo</a>, ex-Mirassol, e o centroavante Pedro Perotti, ex-Sport. E, em <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">entrevista exclusiva ao portal</a>, o executivo de futebol Edgard Montemor avisou: "A gente deve trazer dois centroavantes pra suprir a saída do Robson".</p>
+
+<p>Além dos reforços, o setor ainda conta com Ronald Barcellos, renovado, e com a negociação por Gui Negão em andamento. Nesse cenário, um atacante de 20 anos teria pouquíssimos minutos em Novo Horizonte, num ano com Paulistão, Copa do Brasil e 38 rodadas de Brasileirão.</p>
+
+<p>No Londrina, a tendência é o contrário: mais jogos, mais pressão e um calendário cheio. Para um jogador em formação, isso vale mais do que uma temporada inteira de treinos sem entrar em campo.</p>
+
+<h2>O que ainda não se sabe</h2>
+<ul>
+  <li><strong>Contrato com o Tigre:</strong> o clube não divulgou até quando vai o vínculo de Zenatti com o FURIA Novorizontino.</li>
+  <li><strong>Opção de compra:</strong> não foi informado se o Londrina tem direito de comprar o atleta ao fim do empréstimo.</li>
+  <li><strong>Nota do clube:</strong> até a publicação desta matéria, o anúncio era do Londrina, sem nota própria do FURIA Novorizontino sobre a saída.</li>
+</ul>
+
+<h2>Como fica no Placar do Mercado</h2>
+<p>Pela regra do portal, a saída entra como <strong>oficial</strong>, porque foi anunciada por um dos clubes envolvidos. Zenatti vai para a conta de saídas, marcado como empréstimo: ele continua sendo atleta do Tigre e pode voltar em 2028.</p>
+
+<p>O movimento segue uma lógica que o Tigre já vinha usando com os jovens: emprestar para dar rodagem. Foi assim com o próprio Zenatti no Santo André, na Copa Paulista. Agora o passo é maior, numa temporada completa e com uma Série C nacional no caminho.</p>
+
+<h2>Análise do portal (opinião)</h2>
+<p>O empréstimo é um movimento de formação, não de descarte. Zenatti teve só cinco jogos como profissional pelo Tigre, todos na Copa Sul-Sudeste. Uma temporada inteira, com estadual, Copa do Brasil e Série C, vale mais para o desenvolvimento dele do que treinar sem jogar atrás de reforços com rodagem de Série A.</p>
+
+<p>Para o FURIA Novorizontino, é também uma forma de valorizar um ativo. Se ele se destacar no Paraná, volta mais pronto para disputar vaga ou com mercado para uma negociação. O ponto a acompanhar é a duração do contrato com o Tigre e se há opção de compra para o Londrina. Sem esses detalhes, não dá para dizer se é um "até logo" ou um primeiro passo de saída definitiva.</p>
+
+<p>E fica o recado para a base: com o clube na elite, o caminho de um garoto do sub-20 até o time principal passa, cada vez mais, por empréstimos bem escolhidos. A torcida vai poder acompanhar Zenatti de perto: a estreia do Londrina é em 6 de janeiro.</p>
+
+<p class="m-credito">Fontes: anúncio do Londrina Esporte Clube, publicado pelo ge Paraná (22/12/2026), com idade, trajetória, jogos de 2026, reforços e calendário do Londrina; data de nascimento segundo Transfermarkt; entrevista exclusiva de Edgard Montemor ao Portal O Novorizontino; anúncios oficiais do FURIA Novorizontino (Carlos Eduardo e Pedro Perotti). Análise: Portal O Novorizontino. Arte de capa: Portal O Novorizontino, com foto de fundo Divulgação/FURIA Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-pedro-zenatti-londrina-2027',
+    titulo: 'Pedro Zenatti deixa o FURIA Novorizontino e vai jogar 2027 no Londrina',
+    slug: 'pedro-zenatti-emprestado-londrina-2027-furia-novorizontino',
+    categoria: 'Elenco',
+    resumo_ia: 'O atacante de 20 anos, cria da base do Tigre, foi emprestado ao Londrina até o fim de 2027 para disputar Paranaense, Copa do Brasil e Série C. Ele estreou no profissional em 2026, com cinco jogos na Copa Sul-Sudeste. Veja a trajetória, o que ele vai encontrar no Paraná e a análise do portal.',
+    titulo_seo: 'Pedro Zenatti é emprestado pelo Novorizontino ao Londrina',
+    descricao_seo: 'O atacante Pedro Zenatti, de 20 anos, deixa o FURIA Novorizontino e vai jogar 2027 no Londrina, por empréstimo, no Paranaense, na Copa do Brasil e na Série C.',
+    palavras_chave: ['Pedro Zenatti', 'Zenatti Londrina', 'Londrina reforço 2027', 'Novorizontino empréstimo', 'base Novorizontino', 'FURIA Novorizontino'],
+    faq: [
+      { pergunta: 'Pedro Zenatti saiu do Novorizontino?', resposta: 'Sim, por empréstimo. O Londrina anunciou em 22/12 a chegada do atacante, emprestado pelo FURIA Novorizontino até o fim de 2027, segundo o ge Paraná.' },
+      { pergunta: 'Quais campeonatos Zenatti vai jogar pelo Londrina?', resposta: 'O Campeonato Paranaense, a Copa do Brasil e a Série C do Brasileiro. A estreia do Londrina é em 6 de janeiro, contra o Foz do Iguaçu, no Estádio do ABC.' },
+      { pergunta: 'Quantos jogos Zenatti fez pelo profissional do Tigre?', resposta: 'Cinco, todos pela Copa Sul-Sudeste de 2026, segundo o ge. No mesmo ano, ele foi emprestado ao Santo André para a Copa Paulista.' },
+    ],
+    enquete: { pergunta: 'O empréstimo de Zenatti foi uma boa decisão?', opcoes: ['Sim, ele precisa jogar', 'Não, devia ficar no elenco', 'Depende de ter opção de volta'] },
+    conteudo: ZENATTI_LONDRINA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/pedro-zenatti-emprestado-londrina-2027-furia-novorizontino.webp',
+    capa_mobile: '/img/materias/pedro-zenatti-emprestado-londrina-2027-furia-novorizontino-mobile.webp',
+    credito_capa: 'Fundo: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-23T22:30:00-03:00',
+    fonte_nome: 'Londrina Esporte Clube, via ge Paraná',
+    fonte_url: 'https://ge.globo.com/pr/futebol/times/londrina/noticia/2026/12/22/londrina-acerta-com-atacante-do-novorizontino-para-2027.ghtml',
+  },
   {
     id: 'estatica-genilson-vox-sports',
     titulo: 'FURIA Novorizontino: presidente diz que Gui Negão é o mais perto de chegar',
