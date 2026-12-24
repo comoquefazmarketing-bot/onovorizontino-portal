@@ -7,6 +7,8 @@ export const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 export const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** Teto diário de envios (Resend grátis: 100/dia). Pode subir com EMAIL_LIMITE_DIA se o plano mudar. */
 export const LIMITE_DIA = Number(process.env.EMAIL_LIMITE_DIA ?? 95);
+/** Para onde vão as respostas dos e-mails (a caixa redacao@ do domínio não recebe). NEWSLETTER_RESPOSTA troca o endereço sem mexer no código. */
+export const RESPONDER_PARA = process.env.NEWSLETTER_RESPOSTA || 'comoquefazmarketing@gmail.com';
 
 export function emailConfigurado() {
   return Boolean(process.env.RESEND_API_KEY && process.env.NEWSLETTER_REMETENTE);
@@ -24,7 +26,7 @@ export async function enviarEmail(para: string, assunto: string, html: string): 
   if (!chave || !de) return false;
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST', headers: { Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(8000),
-    body: JSON.stringify({ from: de, to: para, subject: assunto, html }),
+    body: JSON.stringify({ from: de, to: para, reply_to: RESPONDER_PARA, subject: assunto, html }),
   }).catch(() => null);
   if (res?.ok && kvDisponivel) {
     const k = `email:cota:${diaSP()}`;

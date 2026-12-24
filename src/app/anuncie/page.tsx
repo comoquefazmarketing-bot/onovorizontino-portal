@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.onovorizontino.com.br/anuncie' },
 };
 
-const EMAIL = 'redacao@onovorizontino.com.br';
+const EMAIL = 'comoquefazmarketing@gmail.com';
 const mailto = (assunto: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(assunto)}`;
 
 const MOTIVOS: [string, string][] = [
