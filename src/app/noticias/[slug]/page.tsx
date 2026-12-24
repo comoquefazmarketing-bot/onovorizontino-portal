@@ -22,6 +22,7 @@ import GoogleRrm from '@/components/portal/GoogleRrm';
 import ApoieChamada from '@/components/portal/ApoieChamada';
 import AnuncioAdSense from '@/components/ads/AnuncioAdSense';
 import CardQuemE from '@/components/tigre-fc/quem-e/CardQuemE';
+import ChamadaDesafio from '@/components/portal/ChamadaDesafio';
 import PartidaEncontrada from '@/components/home/PartidaEncontrada';
 import { timeLd } from '@/lib/seo/organizacao';
 
@@ -439,6 +440,9 @@ export default async function NoticiaSlugPage({ params }: Props) {
         </div>
 
         <ApoieChamada />
+
+        {/* Desafio das 7 pistas: leva o leitor para mais matérias */}
+        <ChamadaDesafio slug={post.slug} className="mt-8" />
 
         {/* Da matéria para o jogo: o desafio diário do Tigre FC */}
         <CardQuemE variante="materia" origem={post.slug} />

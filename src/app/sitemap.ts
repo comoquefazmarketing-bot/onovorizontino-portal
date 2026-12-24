@@ -62,6 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/politica-editorial`,           changeFrequency: 'monthly', priority: 0.4 },
     { url: `${BASE}/correcoes`,                    changeFrequency: 'weekly',  priority: 0.3 },
     { url: `${BASE}/bom-dia`,                      changeFrequency: 'daily',   priority: 0.7 },
+    { url: `${BASE}/desafio`,                      changeFrequency: 'weekly',  priority: 0.6 },
     { url: `${BASE}/apoie`,                        changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/anuncie`,                      changeFrequency: 'monthly', priority: 0.4 },
     { url: `${BASE}/tigre-fc/quem-e`,              changeFrequency: 'daily',   priority: 0.5 },
