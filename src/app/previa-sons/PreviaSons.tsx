@@ -10,8 +10,8 @@ const ANTIGO: Motor = { som: antigo.som, ambiente: antigo.ambiente, acordar: () 
 
 type Item = { nome: string; onde: string; tocar: (m: Motor) => void };
 const ITENS: Item[] = [
-  { nome: 'Um card caindo', onde: 'Escolher um jogador numa posição', tocar: (m) => setTimeout(() => m.som.impacto?.(.6), 225) },
-  { nome: 'Time inteiro caindo', onde: 'Auto-escalar: os 11 cards em sequência', tocar: (m) => { for (let i = 0; i < 11; i++) setTimeout(() => m.som.impacto?.(.35), i * 70 + 225); } },
+  { nome: 'Um card caindo', onde: 'Escolher um jogador numa posição: o meteoro despenca e explode no gramado', tocar: (m) => { if (m === NOVO) m.som.queda?.(); setTimeout(() => m.som.impacto?.(m === NOVO ? 1 : .6), 225); } },
+  { nome: 'Time inteiro caindo', onde: 'Auto-escalar: os 11 cards em sequência', tocar: (m) => { if (m === NOVO) m.som.queda?.(); for (let i = 0; i < 11; i++) setTimeout(() => m.som.impacto?.(m === NOVO ? .8 : .35), i * 70 + 225); } },
   { nome: 'Card do capitão', onde: 'Entrada em campo, o capitão batendo no gramado', tocar: (m) => { m.som.impacto?.(1); m.som.capitao?.(); } },
   { nome: 'Arrastar e soltar', onde: 'Trocar o jogador de lugar no campo', tocar: (m) => m.som.impacto?.(.2) },
 ];
@@ -38,7 +38,7 @@ export default function PreviaSons() {
     <main className="mx-auto max-w-2xl px-5 py-10 text-zinc-100">
       <SomGlobal />
       <p className="text-xs font-bold uppercase tracking-widest text-yellow-400">Tigre FC · prévia interna</p>
-      <h1 className="mt-2 text-3xl font-black">Card no campo: terra tremendo</h1>
+      <h1 className="mt-2 text-3xl font-black">Card no campo: BOOM de meteoro</h1>
       <p className="mt-3 text-sm text-zinc-400">
         Ouça no celular, com o volume alto. Primeiro ligue a <b className="text-zinc-200">arquibancada</b> e depois toque nos cards, em <b className="text-zinc-200">No ar</b> (o jogo hoje) e em <b className="text-yellow-400">Novo</b>.
         Tudo é criado no próprio código, sem arquivo para baixar.

@@ -115,7 +115,8 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
     const novos = slots.filter((s) => agora[s.id] && agora[s.id] !== antes[s.id]);
     if (!novos.length) return;
     try { navigator.vibrate?.(30); } catch { /* sem vibração (iPhone) */ }
-    novos.forEach((_, i) => setTimeout(() => som.impacto(novos.length > 1 ? .35 : .6), i * 70 + 225));
+    som.queda(); // o "fiuuu" do meteoro enquanto o card despenca
+    novos.forEach((_, i) => setTimeout(() => som.impacto(novos.length > 1 ? .8 : 1), i * 70 + 225));
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // o campo inteiro sente a batida
     ref.current?.querySelector('.tfc-cena > img')?.animate([{ transform: 'none' }, { transform: 'translateY(3px) scale(1.006)' }, { transform: 'translateY(-2px)' }, { transform: 'none' }], { duration: 240, delay: 215, iterations: Math.min(4, novos.length) });

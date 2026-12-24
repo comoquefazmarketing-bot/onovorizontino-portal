@@ -191,6 +191,39 @@ function tremor(em = 0, vol = .8, dur = .8) {
   const e = ctx.createGain(); e.gain.value = .4; g.connect(e); e.connect(sala);
   s.start(t, Math.random()); s.stop(t + dur + .05); lfo.start(t); lfo.stop(t + dur + .05);
 }
+let ultimoBoom = -1e9, saturadorForte: WaveShaperNode | null = null;
+/** BOOM de impacto de meteoro. Feito para soar grande até na caixinha do celular: o grave passa por uma saturação
+ * pesada (o ouvido "completa" o grave com os harmônicos) e a explosão tem cauda longa com eco de estádio. */
+function boom(em = 0, f = 1, completo = true) {
+  if (!ctx || !mestre || !sala || !chiado) return;
+  if (!saturadorForte) {
+    saturadorForte = ctx.createWaveShaper(); const n = 4096, c = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = (i / (n - 1)) * 2 - 1; c[i] = Math.tanh(x * 6) / Math.tanh(6); }
+    saturadorForte.curve = c; saturadorForte.oversample = '4x';
+    const corte = ctx.createBiquadFilter(); corte.type = 'lowpass'; corte.frequency.value = 1400;
+    const peso = ctx.createBiquadFilter(); peso.type = 'peaking'; peso.frequency.value = 160; peso.gain.value = 6; peso.Q.value = .8;
+    saturadorForte.connect(corte); corte.connect(peso); peso.connect(mestre); const e = ctx.createGain(); e.gain.value = .5; peso.connect(e); e.connect(sala);
+  }
+  const t = ctx.currentTime + em, dur = completo ? 1.6 : .9;
+  // 1) estalo da batida (o "K" do KABOOM)
+  sopro({ tipo: 'highpass', f: 900, dur: .05, vol: .9 * f, em, ataque: .0008 });
+  sopro({ tipo: 'bandpass', f: 1800, q: .7, dur: .09, vol: .6 * f, em, ataque: .001 });
+  // 2) corpo do BOOM: dois graves despencando, saturados
+  ([[120, 38, 1], [68, 30, .8]] as const).forEach(([de, ate, v]) => {
+    const o = ctx!.createOscillator(), g = ctx!.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(de, t); o.frequency.exponentialRampToValueAtTime(ate, t + dur * .8);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v * f, t + .006); g.gain.setTargetAtTime(.0001, t + .12, dur * .28);
+    o.connect(g); g.connect(saturadorForte!); o.start(t); o.stop(t + dur + .3);
+  });
+  // 3) explosão: ruído que começa aberto e vai fechando (KABOOOOMmm), com eco grande
+  sopro({ tipo: 'lowpass', f: 5000, ate: 110, q: .5, dur: completo ? 2.4 : 1.1, vol: .95 * f, em, ataque: .004, eco: .8 });
+  sopro({ tipo: 'bandpass', f: 380, ate: 120, q: .7, dur: completo ? 1.8 : .9, vol: .6 * f, em: em + .02, ataque: .02, eco: .6 });
+  // 4) chão tremendo e terra caindo
+  tremor(em + .03, .95 * f, completo ? 1.7 : .9);
+  torroes(em + .08, f, completo ? 18 : 8);
+  if (completo) torroes(em + .5, f * .6, 10);
+}
+
 /** Torrões de terra e grama caindo depois da batida. */
 function torroes(em = 0, vol = .8, n = 8) {
   if (!ctx) return;
@@ -230,19 +263,23 @@ export const som = {
     tom({ f: varia(260), ate: 170, dur: .06, vol: .2, ataque: .002 });
   }),
   /** Carta cortando o ar antes de cair. */
-  queda: efeito('queda', 60, () => { sopro({ tipo: 'bandpass', f: 1900, ate: 300, q: .7, dur: .42, vol: .34, ataque: .2 }); }),
-  /** Carta batendo no gramado. força 0–1: grave que treme, estalo macio e terra caindo depois. */
+  /** Meteoro chegando: o "fiuuu" que despenca do céu antes do card bater no campo (~0,22 s). */
+  queda: efeito('queda', 90, () => {
+    sopro({ tipo: 'bandpass', f: 4200, ate: 380, q: 1.1, dur: .26, vol: .3, ataque: .12 });
+    tom({ f: 2200, ate: 260, dur: .24, vol: .05, ataque: .08 });
+  }),
+  /** Card batendo no gramado. forca 0–1. Abaixo de .3 (arrastar e soltar) é só um baque; acima é BOOM de meteoro:
+   * estalo, explosão grave com corpo, cauda de explosão, chão tremendo, terra caindo e a arquibancada gritando.
+   * Vários cards seguidos (auto-escalar): o primeiro é o BOOM completo e os outros, booms menores por cima. */
   impacto: efeito('impacto', 45, (forca = 1, em = 0) => {
-    // Card batendo no gramado: estalo seco + "tum" com corpo (audível até na caixinha do celular) + a terra tremendo
-    // por quase um segundo + torrões e grama espirrando. E a arquibancada reage.
-    const v = .4 + forca * .6;
-    sopro({ tipo: 'bandpass', f: 2600, q: .9, dur: .03, vol: .55 * v, em, ataque: .001 });                 // estalo
-    tom({ f: 420, ate: 160, dur: .07, vol: .35 * v, em, ataque: .001 });                                    // batida
-    baque(em, v, .5 + forca * .4);                                                                          // corpo grave
-    sopro({ tipo: 'lowpass', f: 1600, ate: 160, dur: .22, vol: .7 * v, em, eco: .3 * forca });              // ar deslocado
-    tremor(em + .02, v, .55 + forca * .45);                                                                 // terra tremendo
-    torroes(em + .04, v, Math.round(4 + forca * 8));                                                        // terra caindo
-    if (forca >= .3) grito(em + .06, .35 + forca * .5);
+    if (forca < .3) { // arrastar e soltar: baque curto e seco
+      sopro({ tipo: 'bandpass', f: 2200, q: .9, dur: .025, vol: .3, em, ataque: .001 });
+      baque(em, .55, .35); tremor(em, .35, .3); return;
+    }
+    const agora = performance.now(), emSerie = agora - ultimoBoom < 1200; if (!emSerie) ultimoBoom = agora;
+    const f = emSerie ? Math.max(.35, forca * .6) : Math.max(.7, forca);
+    boom(em, f, !emSerie);
+    if (!emSerie) grito(em + .1, .55 + forca * .45);
   }),
   /** Refletor ligando: o "tum" do disjuntor e um ar subindo. */
   refletor: efeito('refletor', 90, () => {
