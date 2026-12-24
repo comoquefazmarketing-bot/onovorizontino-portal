@@ -270,13 +270,13 @@ export const som = {
   }),
   /** Card batendo no gramado. forca 0–1. Abaixo de .3 (arrastar e soltar) é só um baque; acima é BOOM de meteoro:
    * estalo, explosão grave com corpo, cauda de explosão, chão tremendo, terra caindo e a arquibancada gritando.
-   * Vários cards seguidos (auto-escalar): o primeiro é o BOOM completo e os outros, booms menores por cima. */
+   * Vários cards em menos de 0,8 s (auto-escalar): o primeiro é o BOOM completo e os outros, booms menores por cima. */
   impacto: efeito('impacto', 45, (forca = 1, em = 0) => {
     if (forca < .3) { // arrastar e soltar: baque curto e seco
       sopro({ tipo: 'bandpass', f: 2200, q: .9, dur: .025, vol: .3, em, ataque: .001 });
       baque(em, .55, .35); tremor(em, .35, .3); return;
     }
-    const agora = performance.now(), emSerie = agora - ultimoBoom < 1200; if (!emSerie) ultimoBoom = agora;
+    const agora = performance.now(), emSerie = agora - ultimoBoom < 800; if (!emSerie) ultimoBoom = agora;
     const f = emSerie ? Math.max(.35, forca * .6) : Math.max(.7, forca);
     boom(em, f, !emSerie);
     if (!emSerie) grito(em + .1, .55 + forca * .45);
