@@ -15,42 +15,43 @@ type Item = { nome: string; onde: string; tocar: (m: Motor) => void; soNovo?: bo
 type Grupo = { titulo: string; itens: Item[] };
 const GRUPOS: Grupo[] = [
   {
-    titulo: 'No campo',
+    titulo: '1 · Menus e prancheta (UI tátil)',
     itens: [
-      { nome: 'Um card caindo', onde: 'Escolher um jogador: o meteoro despenca e explode do lado do campo onde cai', tocar: (m) => { const p = lado(); m.som.queda?.(p); depois(225, () => m.som.impacto?.(1, 0, p)); } },
-      { nome: 'Time inteiro caindo', onde: 'Auto-escalar: os 11 cards em sequência', tocar: (m) => { m.som.queda?.(0); for (let i = 0; i < 11; i++) depois(i * 70 + 225, () => m.som.impacto?.(.8, 0, (i % 5) / 2 - 1)); } },
-      { nome: 'Arrastar e soltar', onde: 'Trocar o jogador de lugar no campo', tocar: (m) => m.som.impacto?.(.2) },
-      { nome: 'Capitão', onde: 'Escolher o capitão (a torcida canta "olé")', tocar: (m) => m.som.capitao?.() },
-      { nome: 'Herói da rodada', onde: 'Escolher o herói', tocar: (m) => m.som.heroi?.() },
-    ],
-  },
-  {
-    titulo: 'Arquibancada',
-    itens: [
-      { nome: 'GOL', onde: 'Revelação de pontos: gol do seu jogador', tocar: (m) => m.som.gol?.() },
-      { nome: 'Vitória', onde: 'Acertou o Quem é o Tigre, completou o time, subiu de patente', tocar: (m) => m.som.festa?.() },
-      { nome: 'Canto "TI-GRE!"', onde: 'Fim da entrada em campo', tocar: (m) => m.som.canto?.(), soNovo: true },
-      { nome: 'Aplausos', onde: 'Palmas da torcida', tocar: (m) => m.som.palmas?.() },
-      { nome: 'Corneta', onde: 'Buzina de arquibancada', tocar: (m) => m.som.corneta?.() },
-      { nome: 'Errou', onde: 'Quiz errado ou pontos negativos (a torcida faz "uuuh")', tocar: (m) => m.som.errado?.() },
-    ],
-  },
-  {
-    titulo: 'Entrada em campo',
-    itens: [
-      { nome: 'Refletores acendendo', onde: 'As quatro torres de luz do estádio', tocar: (m) => [0, 350, 700, 1050].forEach((ms) => depois(ms, () => m.som.refletor?.())) },
-      { nome: 'Tambor', onde: 'A cada jogador que entra', tocar: (m) => [0, 900, 1800].forEach((ms, i) => depois(ms, () => m.som.tambor?.(.5 + i * .1))) },
-      { nome: 'Apito', onde: 'Apito final do árbitro', tocar: (m) => m.som.apito?.(1) },
-    ],
-  },
-  {
-    titulo: 'Menus',
-    itens: [
+      { nome: 'Passar o mouse', onde: 'Só no computador: micro-clique abafado ao passar por um botão', tocar: (m) => [0, 120, 240].forEach((ms) => depois(ms, () => (m.som.hover ?? m.som.toque)?.())) },
       { nome: 'Clique de botão', onde: 'Qualquer botão do jogo', tocar: (m) => [0, 140, 280].forEach((ms) => depois(ms, () => m.som.toque?.())) },
-      { nome: 'Troca de tela', onde: 'Ir de uma tela para outra', tocar: (m) => { m.som.transicao?.(); depois(420, () => m.som.chegada?.()); } },
-      { nome: 'Contagem de pontos', onde: 'Os pontos subindo na rodada', tocar: (m) => [0, 1, 2, 3, 4, 5, 6].forEach((n) => depois(n * 110, () => m.som.conta?.(n))) },
-      { nome: 'Confirmar escalação', onde: 'Salvar o time', tocar: (m) => m.som.confirmar?.() },
-      { nome: 'Moeda de XP', onde: 'Ganhar pontos de experiência', tocar: (m) => m.som.moeda?.() },
+      { nome: 'Trocar de aba', onde: 'Deslize curto de card', tocar: (m) => (m.som.aba ?? m.som.toque)?.(), soNovo: true },
+      { nome: 'Trocar de tela', onde: 'Whoosh de card deslizando', tocar: (m) => m.som.transicao?.() },
+      { nome: 'Escalar um jogador', onde: 'Encaixe do card no campo: batida grave e seca (no ar hoje é o BOOM de meteoro)', tocar: (m) => { const p = lado(); if (m === NOVO) { m.som.deslize?.(p); depois(225, () => m.som.encaixe?.(1, p)); } else { m.som.queda?.(); depois(225, () => m.som.impacto?.(1)); } } },
+      { nome: 'Time inteiro', onde: 'Auto-escalar: os 11 cards encaixando', tocar: (m) => { if (m === NOVO) { m.som.deslize?.(0); for (let i = 0; i < 11; i++) depois(i * 70 + 225, () => m.som.encaixe?.(.8, (i % 5) / 2 - 1)); } else { m.som.queda?.(); for (let i = 0; i < 11; i++) depois(i * 70 + 225, () => m.som.impacto?.(.8)); } } },
+      { nome: 'Capitão', onde: 'Encaixe mais pesado e a braçadeira brilhando', tocar: (m) => m.som.capitao?.() },
+      { nome: 'Herói', onde: 'Encaixe e dois sinos', tocar: (m) => m.som.heroi?.() },
+      { nome: 'Arrastar e soltar', onde: 'Trocar o jogador de lugar', tocar: (m) => (m === NOVO ? m.som.encaixe?.(.45) : m.som.impacto?.(.2)) },
+    ],
+  },
+  {
+    titulo: '2 · Recompensas (stingers)',
+    itens: [
+      { nome: 'Ganhar XP', onde: 'Stinger curto de metais', tocar: (m) => m.som.moeda?.() },
+      { nome: 'Subir de patente', onde: 'Fanfarra épica: tímpano, metais, cordas e prato', tocar: (m) => { if (m === NOVO) { m.som.encaixe?.(1.3); m.som.patente?.(); } else { m.som.impacto?.(1); m.som.festa?.(); } } },
+      { nome: 'Confirmar escalação', onde: 'Acorde enérgico de time pronto', tocar: (m) => m.som.confirmar?.() },
+      { nome: 'Time dos Sonhos completo', onde: 'Fanfarra e arquibancada explodindo', tocar: (m) => m.som.festa?.() },
+    ],
+  },
+  {
+    titulo: '3 · Jogo e quiz (matchday)',
+    itens: [
+      { nome: 'Acerto no quiz', onde: 'Bola na rede e a torcida explode', tocar: (m) => (m === NOVO ? m.som.acerto?.() : m.som.festa?.()) },
+      { nome: 'GOL', onde: 'Rede, "GOOOL" do estádio, rugido e corneta', tocar: (m) => m.som.gol?.() },
+      { nome: 'Erro / alerta', onde: 'Apito curto do árbitro', tocar: (m) => m.som.errado?.() },
+      { nome: 'Apito final', onde: 'Fim da entrada em campo', tocar: (m) => m.som.apito?.(1) },
+    ],
+  },
+  {
+    titulo: 'Entrada em campo (continua igual, com os sons novos)',
+    itens: [
+      { nome: 'BOOM de meteoro', onde: 'Cada jogador entrando no estádio', tocar: (m) => { const p = lado(); m.som.queda?.(p); depois(225, () => m.som.impacto?.(1, 0, p)); } },
+      { nome: 'Refletores acendendo', onde: 'As quatro torres de luz', tocar: (m) => [0, 350, 700, 1050].forEach((ms) => depois(ms, () => m.som.refletor?.())) },
+      { nome: 'Canto "TI-GRE!"', onde: 'Fim da entrada em campo', tocar: (m) => m.som.canto?.(), soNovo: true },
     ],
   },
 ];
@@ -68,8 +69,9 @@ function Botao({ rotulo, destaque, ativo, desligado, onClick }: { rotulo: string
 export default function PreviaSons() {
   const [fundo, setFundo] = useState<string | null>(null);
   const [pronto, setPronto] = useState(0);
+  const [arquivos, setArquivos] = useState<string[]>([]);
   useEffect(() => {
-    const iv = setInterval(() => setPronto(novo.bancoPronto()), 400);
+    const iv = setInterval(() => { setPronto(novo.bancoPronto()); setArquivos(novo.arquivosEncontrados()); }, 400);
     return () => { clearInterval(iv); novo.arquibancada(null); antigo.arquibancada(null); };
   }, []);
   const trocarFundo = (qual: 'antigo' | 'novo', n: number) => {
@@ -84,14 +86,15 @@ export default function PreviaSons() {
     <main className="mx-auto max-w-2xl px-5 py-10 text-zinc-100">
       <SomGlobal />
       <p className="text-xs font-bold uppercase tracking-widest text-yellow-400">Tigre FC · prévia interna</p>
-      <h1 className="mt-2 text-3xl font-black">Sons do jogo: versão nova</h1>
+      <h1 className="mt-2 text-3xl font-black">Sons do jogo em 3 camadas</h1>
       <p className="mt-3 text-sm text-zinc-400">
         Ouça no celular com o volume alto (funciona até no silencioso). Em cada som, compare <b className="text-zinc-200">No ar</b> (o jogo hoje) com <b className="text-yellow-400">Novo</b>.
-        Tudo é criado no próprio código: vozes da torcida, explosões, charanga e fanfarra, sem arquivo para baixar.
+        Hoje tudo é criado no próprio código. Quando você colocar as gravações em /public/sounds, elas tocam no lugar da torcida, da rede e do apito.
       </p>
       <p className="mt-2 text-xs text-zinc-500" aria-live="polite">
         {pct === 0 ? 'Toque em qualquer botão para ligar o som.' : pct < 100 ? `Preparando as vozes da torcida… ${pct}%` : 'Todos os sons novos prontos.'}
       </p>
+      {pct > 0 && <p className="mt-1 text-xs text-zinc-500">Gravações em /public/sounds: {arquivos.length ? arquivos.join(', ') : 'nenhuma ainda (tocando o som do código)'}</p>}
       <div className="mt-6 rounded-2xl border border-yellow-500/40 bg-yellow-500/[.06] p-4">
         <p className="text-xs font-black uppercase tracking-widest text-yellow-400">Arquibancada ao fundo</p>
         <p className="mt-1 text-xs text-zinc-400">Deixe uma ligada e toque nos sons de baixo por cima dela.</p>

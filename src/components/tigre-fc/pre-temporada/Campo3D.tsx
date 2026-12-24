@@ -117,8 +117,8 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
     try { navigator.vibrate?.(30); } catch { /* sem vibração (iPhone) */ }
     // o som sai do lado do campo onde o card cai (esquerda/direita no estéreo)
     const lado = (s: SlotCampo) => Math.max(-1, Math.min(1, (s.x - 50) / 40));
-    som.queda(lado(novos[0])); // o "fiuuu" do meteoro enquanto o card despenca
-    novos.forEach((s, i) => setTimeout(() => som.impacto(novos.length > 1 ? .8 : 1, 0, lado(s)), i * 70 + 225));
+    som.deslize(lado(novos[0])); // o card deslizando até a posição
+    novos.forEach((s, i) => setTimeout(() => som.encaixe(novos.length > 1 ? .8 : 1, lado(s)), i * 70 + 225)); // lock-in: batida grave e seca
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // o campo inteiro sente a batida
     ref.current?.querySelector('.tfc-cena > img')?.animate([{ transform: 'none' }, { transform: 'translateY(3px) scale(1.006)' }, { transform: 'translateY(-2px)' }, { transform: 'none' }], { duration: 240, delay: 215, iterations: Math.min(4, novos.length) });
@@ -173,7 +173,7 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
     const alvo = alvoDeTroca(a.id, p.x, p.y);
     // Guarda a posição "real" (sem o deslocamento do setor) para o arrastar seguir o dedo 1:1
     if (alvo) onTrocar(a.id, alvo); else onMover(a.id, { x: p.x, y: limitarY(p.y - (dy[a.id] ?? 0)) });
-    som.impacto(.2);
+    som.encaixe(.45);
     if (typeof navigator !== 'undefined' && 'vibrate' in navigator) navigator.vibrate?.(12);
     setVivo(null);
   }

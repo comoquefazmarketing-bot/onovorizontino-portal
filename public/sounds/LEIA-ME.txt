@@ -1,0 +1,11 @@
+Gravações opcionais dos sons do Tigre FC. Se um arquivo existir aqui, o jogo toca a gravação; se não existir,
+toca o som criado no código (nada quebra). Use só gravações de licença livre (CC0) ou próprias, nunca sons de
+jogos (EA, Konami) ou de transmissões de TV.
+
+torcida-rugido.mp3    explosão curta da arquibancada (gol, acerto no quiz)   3 a 4 s, estéreo, 128 kbps
+torcida-ambiente.mp3  murmúrio de estádio em loop (escalação)               20 a 30 s, estéreo, 128 kbps, emenda sem pulo
+rede.mp3              bola estufando a rede                                  0,5 a 1 s, mono, 128 kbps
+apito-curto.mp3       um apito curto de árbitro (erro, alerta)               0,3 a 0,6 s, mono, 128 kbps
+apito-final.mp3       apito final, longo ou triplo                           1 a 2 s, mono, 128 kbps
+
+Volume: normalize cada arquivo com pico perto de -1 dB. Corte o silêncio do começo (o som tem que sair na hora).

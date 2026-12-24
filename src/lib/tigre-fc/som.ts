@@ -126,13 +126,13 @@ function saturador(c: Ctx, k: number) {
   return w;
 }
 /** Grave saturado que despenca de altura (corpo de explosão, surdo, tímpano). */
-function graveSat(c: Ctx, d: AudioNode, o: { de: number; ate: number; t: number; dur: number; vol: number; k?: number; corte?: number }) {
-  const osc = c.createOscillator(), g = c.createGain(), w = c.createWaveShaper(), lp = c.createBiquadFilter();
+function graveSat(c: Ctx, d: AudioNode, o: { de: number; ate: number; t: number; dur: number; vol: number; k?: number; corte?: number; saida?: number }) {
+  const osc = c.createOscillator(), g = c.createGain(), w = c.createWaveShaper(), lp = c.createBiquadFilter(), og = c.createGain(); og.gain.value = o.saida ?? 1;
   const k = o.k ?? 4, n = 1024, curva = new Float32Array(n); for (let i = 0; i < n; i++) { const x = (i / (n - 1)) * 2 - 1; curva[i] = Math.tanh(x * k) / Math.tanh(k); }
   w.curve = curva; w.oversample = '2x'; lp.type = 'lowpass'; lp.frequency.value = o.corte ?? 1200;
   osc.frequency.setValueAtTime(o.de, o.t); osc.frequency.exponentialRampToValueAtTime(o.ate, o.t + o.dur * .8);
   g.gain.setValueAtTime(.0001, o.t); g.gain.exponentialRampToValueAtTime(o.vol, o.t + .005); g.gain.setTargetAtTime(.0001, o.t + .08, o.dur * .3);
-  osc.connect(g); g.connect(w); w.connect(lp); lp.connect(d); osc.start(o.t); osc.stop(o.t + .1 + o.dur * 2.4);
+  osc.connect(g); g.connect(w); w.connect(lp); lp.connect(og); og.connect(d); osc.start(o.t); osc.stop(o.t + .1 + o.dur * 2.4);
 }
 /** Palma de uma pessoa: estalo de ruído curtinho com o "corpo" da mão. */
 function palma(c: Ctx, d: AudioNode, t: number, vol: number, pan = 0) {
@@ -229,6 +229,28 @@ function assobio(c: Ctx, d: AudioNode, t: number, vol: number, pan: number) {
   const f = sorte(2100, 3000), duplo = Math.random() < .5;
   tom(c, d, { f: f * .85, ate: f * 1.12, t, dur: .16, vol, ataque: .02, curva: .1, pan });
   if (duplo) tom(c, d, { f: f * 1.1, ate: f * .8, t: t + .2, dur: .3, vol: vol * .9, ataque: .02, curva: .25, pan });
+}
+
+/** Naipe de metais sintetizado (três serrilhadas desafinadas com o "blat" do filtro abrindo). */
+function metal(c: Ctx, d: AudioNode, f: number, t: number, dur: number, vol: number, pan = 0, brilho = 3800) {
+  const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 1.2;
+  lp.frequency.setValueAtTime(500, t); lp.frequency.exponentialRampToValueAtTime(brilho, t + .05); lp.frequency.exponentialRampToValueAtTime(brilho * .4, t + Math.min(.5, dur));
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .03); g.gain.setValueAtTime(vol * .8, t + Math.max(.04, dur - .12)); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  [-9, 0, 8].forEach((dt) => { const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = dt + sorte(-3, 3); o.connect(lp); o.start(t); o.stop(t + dur + .05); });
+  lp.connect(g); pos(c, g, d, pan);
+}
+/** Cordas: serrilhadas desafinadas, ataque lento, filtro escuro (o "tapete" por baixo da fanfarra). */
+function cordas(c: Ctx, d: AudioNode, f: number, t: number, dur: number, vol: number, pan = 0) {
+  const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200; lp.Q.value = .5;
+  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .25); g.gain.setValueAtTime(vol, t + dur - .4); g.gain.linearRampToValueAtTime(.0001, t + dur);
+  const vib = c.createOscillator(), vg = c.createGain(); vib.frequency.value = 5.2; vg.gain.value = 7; vib.connect(vg);
+  [-12, -4, 5, 11].forEach((dt) => { const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = dt; vg.connect(o.detune); o.connect(lp); o.start(t); o.stop(t + dur + .05); });
+  vib.start(t); vib.stop(t + dur + .05); lp.connect(g); pos(c, g, d, pan);
+}
+/** Prato de ataque (crash). */
+function prato(c: Ctx, d: AudioNode, t: number, vol: number, dur = 1.8) {
+  sopro(c, d, { tipo: 'highpass', f: 6000, ate: 3800, t, dur, vol, ataque: .002, pan: -.3 });
+  sopro(c, d, { tipo: 'bandpass', f: 4200, q: .6, t, dur: dur * .7, vol: vol * .7, ataque: .002, pan: .3 });
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -372,19 +394,82 @@ export const _receitas: Record<string, Receita> = {
   /** Fanfarra de metais "ta-ta-TAAA" com tímpano e prato (vitória, subida de nível). */
   fanfarra: {
     dur: 2.6, variantes: 1, taxa: 32000, pico: 0.8, montar: (c, d) => {
-      const metal = (f: number, t: number, dur: number, vol: number, pan: number) => {
-        const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 1.2;
-        lp.frequency.setValueAtTime(500, t); lp.frequency.exponentialRampToValueAtTime(3800, t + .05); lp.frequency.exponentialRampToValueAtTime(1500, t + Math.min(.5, dur));
-        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .03); g.gain.setValueAtTime(vol * .8, t + dur - .12); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-        [-9, 0, 8].forEach((dt) => { const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = dt + sorte(-3, 3); o.connect(lp); o.start(t); o.stop(t + dur + .05); });
-        lp.connect(g); pos(c, g, d, pan);
-      };
-      [392, 523.3].forEach((f, i) => metal(f, 0, .12, .06, i ? .3 : -.3));
-      [392, 523.3].forEach((f, i) => metal(f, .15, .12, .06, i ? .3 : -.3));
-      [261.6, 329.6, 392, 523.3, 659.3].forEach((f, i) => metal(f, .3, 1.7, .055, (i - 2) * .25));
+      [392, 523.3].forEach((f, i) => metal(c, d, f, 0, .12, .06, i ? .3 : -.3));
+      [392, 523.3].forEach((f, i) => metal(c, d, f, .15, .12, .06, i ? .3 : -.3));
+      [261.6, 329.6, 392, 523.3, 659.3].forEach((f, i) => metal(c, d, f, .3, 1.7, .055, (i - 2) * .25));
       graveSat(c, d, { de: 100, ate: 70, t: .3, dur: .9, vol: .6, k: 2.5, corte: 900 });
       sopro(c, d, { tipo: 'highpass', f: 5000, ate: 3500, t: .3, dur: 1.8, vol: .12, ataque: .002 });
       sopro(c, d, { tipo: 'bandpass', f: 300, q: .7, t: .3, dur: .25, vol: .3 });
+    },
+  },
+  /** Fanfarra épica de patente: rufar de tímpano, "ta-ta-TAAA" de metais, cordas, prato e grave. */
+  patente: {
+    dur: 3.4, variantes: 1, taxa: 32000, pico: 0.85, montar: (c, d) => {
+      for (let i = 0; i < 10; i++) { const t = .5 * (1 - Math.pow(1 - i / 10, 1.6)); graveSat(c, d, { de: 105, ate: 82, t, dur: .25, vol: .18 + i * .05, k: 2, corte: 800 }); }
+      const T = .25;
+      [[392, 523.3], [392, 523.3]].forEach((par, k) => par.forEach((f, i) => metal(c, d, f, T + k * .15, .12, .06, i ? .35 : -.35, 4200)));
+      [261.6, 329.6, 392, 523.3, 659.3, 784].forEach((f, i) => metal(c, d, f, T + .3, 2.2, .05, (i - 2.5) * .22, 4200));
+      [130.8, 196, 261.6, 329.6].forEach((f, i) => cordas(c, d, f, T + .3, 2.4, .035, (i - 1.5) * .4));
+      graveSat(c, d, { de: 90, ate: 45, t: T + .3, dur: 1.4, vol: .8, k: 3, corte: 900 });
+      prato(c, d, T + .3, .16, 2.2);
+      for (let i = 0; i < 6; i++) sino(c, d, { f: [1568, 2093, 2349, 2637, 3136, 2093][i], t: T + .45 + i * .06, dur: .6, vol: .04, razao: 2.01, brilho: .6, pan: sorte(-.7, .7) });
+    },
+  },
+  /** Stinger curto de XP: arpejo de metais subindo até um acorde brilhante, com purpurina. */
+  xp: {
+    dur: 1.3, variantes: 2, taxa: 32000, pico: 0.75, montar: (c, d, v) => {
+      const raiz = v ? 293.7 : 261.6, notas = [1, 1.26, 1.5, 2].map((k) => raiz * k);
+      notas.forEach((f, i) => metal(c, d, f, i * .055, .09, .05, (i - 1.5) * .3, 4500));
+      [1, 1.26, 1.5, 2, 2.52].forEach((k, i) => metal(c, d, raiz * k, .24, .75, .04, (i - 2) * .3, 4500));
+      graveSat(c, d, { de: 110, ate: 60, t: .24, dur: .5, vol: .4, k: 2.5, corte: 800 });
+      for (let i = 0; i < 5; i++) sino(c, d, { f: [1568, 2093, 2637, 3136, 2349][i] * (v ? 1.12 : 1), t: .28 + i * .05, dur: .45, vol: .045, razao: 2.01, brilho: .6, pan: sorte(-.7, .7) });
+    },
+  },
+  /** "Match ready": subida de ar, batida forte, acorde enérgico com duas pulsadas. */
+  pronto: {
+    dur: 1.9, variantes: 1, taxa: 32000, pico: 0.8, montar: (c, d) => {
+      sopro(c, d, { tipo: 'bandpass', f: 400, ate: 5000, q: 1.1, t: 0, dur: .42, vol: .18, ataque: .38, pan: -.5, panAte: .5 });
+      const T = .42;
+      graveSat(c, d, { de: 160, ate: 48, t: T, dur: .35, vol: .9, k: 4, corte: 1200 });
+      sopro(c, d, { tipo: 'bandpass', f: 1800, q: .9, t: T, dur: .09, vol: .4, ataque: .001 });
+      [261.6, 392, 523.3, 587.3, 659.3, 784].forEach((f, i) => metal(c, d, f, T, .2, .045, (i - 2.5) * .25, 5000));
+      [261.6, 392, 523.3, 587.3, 659.3, 784].forEach((f, i) => metal(c, d, f, T + .3, 1, .045, (i - 2.5) * .25, 5000));
+      graveSat(c, d, { de: 140, ate: 50, t: T + .3, dur: .3, vol: .6, k: 3, corte: 1000 });
+      prato(c, d, T + .3, .08, 1.2);
+    },
+  },
+  /** Bola na rede: a batida da bola, a rede balançando (centenas de fios) e o "swish". */
+  rede: {
+    dur: 1.1, variantes: 2, taxa: 32000, pico: 0.8, montar: (c, d, v) => {
+      graveSat(c, d, { de: 150 + v * 15, ate: 70, t: 0, dur: .15, vol: .45, k: 2.5, corte: 900 }); // bola batendo
+      sopro(c, d, { tipo: 'highpass', f: 5500, ate: 2200, q: .6, t: .01, dur: .45, vol: .22, ataque: .02 });  // swish
+      const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), am = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+      s.buffer = ruido(c); f.type = 'bandpass'; f.frequency.value = 3200 + v * 400; f.Q.value = .9;
+      g.gain.setValueAtTime(.0001, .02); g.gain.exponentialRampToValueAtTime(.35, .05); g.gain.exponentialRampToValueAtTime(.0001, .95);
+      l.type = 'square'; l.frequency.setValueAtTime(48, .02); l.frequency.linearRampToValueAtTime(22, .9); am.gain.value = .5; lg.gain.value = .5; l.connect(lg); lg.connect(am.gain);
+      s.connect(f); f.connect(am); am.connect(g); g.connect(d); s.start(.02, Math.random()); s.stop(1); l.start(.02); l.stop(1);
+      for (let i = 0; i < 40; i++) { const t = .03 + Math.pow(Math.random(), 1.4) * .6; sopro(c, d, { tipo: 'bandpass', f: sorte(2500, 6000), q: 3, t, dur: .006, vol: sorte(.03, .08) * (1 - t), ataque: .0005, pan: sorte(-.5, .5) }); }
+    },
+  },
+  /** Rugido curto da arquibancada (acerto): massa explodindo, com assobios e palmas. */
+  rugido: {
+    dur: 3, variantes: 2, taxa: 24000, pico: 0.8, montar: (c, d, v) => {
+      coro(c, d, { sil: [{ t: 0, d: 1.9, v: v ? 'é' : 'a', p: 1.15, pFim: 1.35 }], f0: 165, secoes: 18, vozes: 2, espalha: .1, grito: 1, vol: .2, agudas: .3 });
+      ronco(c, d, 0, 2.6, .3, 1);
+      for (let i = 0; i < 4; i++) assobio(c, d, sorte(.3, 2), sorte(.02, .045), sorte(-.9, .9));
+      for (let i = 0; i < 70; i++) palma(c, d, sorte(.4, 2.6), sorte(.02, .06), sorte(-.9, .9));
+    },
+  },
+  /** Apito curto de árbitro: a bolinha faz a nota tremer. */
+  apito: {
+    dur: .45, variantes: 2, taxa: 32000, pico: 0.6, montar: (c, d, v) => {
+      const o = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), am = c.createGain(), ag = c.createGain(), g = c.createGain(), dur = .3;
+      o.frequency.value = 2700 + v * 120; lfo.frequency.value = 29 + v * 4; lg.gain.value = 150; ag.gain.value = .35; am.gain.value = .65;
+      lfo.connect(lg); lg.connect(o.frequency); lfo.connect(ag); ag.connect(am.gain);
+      g.gain.setValueAtTime(.0001, 0); g.gain.exponentialRampToValueAtTime(.5, .015); g.gain.setValueAtTime(.5, dur - .04); g.gain.exponentialRampToValueAtTime(.0001, dur);
+      o.connect(am); am.connect(g); g.connect(d); o.start(0); lfo.start(0); o.stop(dur + .05); lfo.stop(dur + .05);
+      sopro(c, d, { tipo: 'bandpass', f: 2900, q: 2, t: 0, dur, vol: .2, ataque: .015 });
+      tom(c, d, { f: 5400, t: 0, dur, vol: .04, ataque: .015 });
     },
   },
 };
@@ -394,7 +479,7 @@ export const _receitas: Record<string, Receita> = {
 const banco: Record<string, AudioBuffer[]> = {};
 const fila: string[] = [], prontos = new Set<string>(), avisos: Record<string, (() => void)[]> = {};
 let gravando = false;
-const PRIORIDADE = ['boom', 'baque', 'grito', 'murmurio', 'empolgada', 'aplausos', 'charanga', 'gol', 'ole', 'uuuh', 'fanfarra', 'tigre'];
+const PRIORIDADE = ['xp', 'pronto', 'apito', 'rede', 'rugido', 'boom', 'grito', 'murmurio', 'patente', 'gol', 'empolgada', 'aplausos', 'charanga', 'baque', 'fanfarra', 'ole', 'uuuh', 'tigre'];
 
 /** Grava uma receita fora do tempo real e devolve as variações. Funciona também no Node (testes). */
 export async function _gravar(nome: string, OAC: typeof OfflineAudioContext): Promise<AudioBuffer[]> {
@@ -443,20 +528,56 @@ function quandoPronto(nome: string, f: () => void) { if (prontos.has(nome)) f();
 
 const ultimaVar: Record<string, number> = {};
 type Toque = { canal?: Canal; vol?: number; pan?: number; taxa?: number; em?: number; sala?: number; estadio?: number; loop?: boolean };
+/** Toca um buffer num canal, com variação leve de altura e volume, posição e eco. */
+function tocarBuffer(b: AudioBuffer, o: Toque = {}) {
+  if (!ctx || !mix) return null;
+  const t = ctx.currentTime + (o.em ?? 0), s = ctx.createBufferSource(), g = ctx.createGain();
+  s.buffer = b; s.playbackRate.value = (o.taxa ?? 1) * (o.loop ? 1 : varia(1, .025)); s.loop = !!o.loop;
+  g.gain.value = (o.vol ?? 1) * (o.loop ? 1 : sorte(.9, 1.05));
+  s.connect(g); pos(ctx, g, mix.canais[o.canal ?? 'sfx'], o.pan);
+  if (o.sala) { const e = ctx.createGain(); e.gain.value = o.sala; g.connect(e); e.connect(mix.sala); }
+  if (o.estadio) { const e = ctx.createGain(); e.gain.value = o.estadio; g.connect(e); e.connect(mix.estadio); }
+  s.start(t, o.loop ? Math.random() * b.duration : 0);
+  return { s, g };
+}
 /** Toca uma amostra do banco sorteando uma variação diferente da última. */
 function amostra(nome: string, o: Toque = {}) {
   if (!ctx || !mix) return null;
   const vs = banco[nome]; if (!vs?.length) { preparar([nome]); return null; }
   let i = Math.floor(Math.random() * vs.length); if (vs.length > 1 && i === ultimaVar[nome]) i = (i + 1) % vs.length; ultimaVar[nome] = i;
-  const t = ctx.currentTime + (o.em ?? 0), s = ctx.createBufferSource(), g = ctx.createGain();
-  s.buffer = vs[i]; s.playbackRate.value = (o.taxa ?? 1) * (o.loop ? 1 : varia(1, .025)); s.loop = !!o.loop;
-  g.gain.value = (o.vol ?? 1) * (o.loop ? 1 : sorte(.9, 1.05));
-  s.connect(g); pos(ctx, g, mix.canais[o.canal ?? 'sfx'], o.pan);
-  if (o.sala) { const e = ctx.createGain(); e.gain.value = o.sala; g.connect(e); e.connect(mix.sala); }
-  if (o.estadio) { const e = ctx.createGain(); e.gain.value = o.estadio; g.connect(e); e.connect(mix.estadio); }
-  s.start(t, o.loop ? Math.random() * vs[i].duration : 0);
-  return { s, g };
+  return tocarBuffer(vs[i], o);
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// ARQUIVOS OPCIONAIS: gravações reais em /public/sounds. Se o arquivo existir, ele toca no lugar do som criado no
+// código; se não existir (ou não carregar), o jogo usa o som sintetizado. Nada quebra se a pasta estiver vazia.
+export const ARQUIVOS = {
+  rugido: '/sounds/torcida-rugido.mp3',      // explosão curta da arquibancada (gol, acerto)
+  ambiente: '/sounds/torcida-ambiente.mp3',  // murmúrio de estádio em loop (escalação, Time dos Sonhos)
+  rede: '/sounds/rede.mp3',                  // bola estufando a rede
+  apito: '/sounds/apito-curto.mp3',          // apito curto do árbitro (erro, alerta)
+  apitoFinal: '/sounds/apito-final.mp3',     // apito final, longo ou triplo (fim da entrada em campo)
+} as const;
+type Arquivo = keyof typeof ARQUIVOS;
+const arquivos: Partial<Record<Arquivo, AudioBuffer>> = {};
+let arquivosBuscados = false;
+function decodificar(c: AudioContext, ab: ArrayBuffer) {
+  return new Promise<AudioBuffer>((ok, erro) => { const p = c.decodeAudioData(ab, ok, erro); if (p && typeof p.then === 'function') p.then(ok, erro); });
+}
+function buscarArquivos() {
+  if (arquivosBuscados || !ctx) return; arquivosBuscados = true; const c = ctx;
+  (Object.keys(ARQUIVOS) as Arquivo[]).forEach((nome) => {
+    fetch(ARQUIVOS[nome], { cache: 'force-cache' })
+      .then((r) => (r.ok && (r.headers.get('content-type') ?? '').startsWith('audio') ? r.arrayBuffer() : null))
+      .then((ab) => (ab ? decodificar(c, ab) : null))
+      .then((b) => { if (b) arquivos[nome] = b; })
+      .catch(() => { /* sem o arquivo: fica o som do código */ });
+  });
+}
+/** Toca o arquivo real se existir; devolve false para o chamador usar o som sintetizado. */
+function arquivo(nome: Arquivo, o: Toque = {}) { const b = arquivos[nome]; return b ? !!tocarBuffer(b, o) : false; }
+/** Quais arquivos de /public/sounds foram encontrados (para a página de prévia). */
+export function arquivosEncontrados() { return (Object.keys(ARQUIVOS) as Arquivo[]).filter((n) => arquivos[n]); }
 
 // ---------------------------------------------------------------------------------------------------------------
 // MIXAGEM E ESPAÇO
@@ -503,7 +624,7 @@ export function acordar() {
       const estadio = canal(1, estHp); estHp.connect(estC); estC.connect(canal(.55));
       mix = { canais, abaixo, sala, estadio, saida };
       // começa a gravar o banco em segundo plano
-      setTimeout(() => preparar(PRIORIDADE), 60);
+      setTimeout(() => { buscarArquivos(); preparar(PRIORIDADE); }, 60);
     }
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
     return ctx;
@@ -542,36 +663,137 @@ function gritoTorcida(em: number, forca: number, pan = 0) {
 }
 
 export const som = {
-  /** Toque de interface: clique curto com estalo, brilho e corpo grave (varia um tiquinho a cada toque). */
-  toque: efeito('toque', 30, (c, t) => {
-    const d = via('ui', .08);
-    sopro(c, d, { tipo: 'bandpass', f: varia(4200, .06), q: 1.5, t, dur: .008, vol: .24, ataque: .0005 });
-    tom(c, d, { f: varia(1900, .03), ate: 1250, t, dur: .025, vol: .12, ataque: .001 });
-    tom(c, d, { f: varia(240, .04), ate: 160, t, dur: .055, vol: .4, ataque: .002 });
+  // ===== CAMADA 1: UI táteis (menus e prancheta) =====
+  /** Passar o mouse num botão (só em computador): micro-clique abafado, quase só sentido. */
+  hover: efeito('hover', 70, (c, t) => {
+    const d = via('ui');
+    sopro(c, d, { tipo: 'lowpass', f: varia(1500, .08), q: .7, t, dur: .012, vol: .12, ataque: .0008 });
+    tom(c, d, { f: varia(190, .05), ate: 140, t, dur: .03, vol: .12, ataque: .001 });
   }),
-  /** Meteoro chegando: o "fiuuu" que despenca do céu, cruzando o estéreo, antes do card bater no campo (~0,22 s). */
+  /** Toque de interface: clique tátil macio e abafado (varia um tiquinho a cada toque). */
+  toque: efeito('toque', 30, (c, t) => {
+    const d = via('ui', .06);
+    sopro(c, d, { tipo: 'lowpass', f: varia(2300, .06), q: .9, t, dur: .014, vol: .3, ataque: .0006 });
+    tom(c, d, { f: varia(1150, .03), ate: 880, t, dur: .016, vol: .07, ataque: .001 });
+    tom(c, d, { f: varia(210, .04), ate: 150, t, dur: .045, vol: .42, ataque: .0015 });
+  }),
+  /** Trocar de aba: deslize curto de card. */
+  aba: efeito('aba', 120, (c, t) => {
+    const d = via('ui', .1);
+    sopro(c, d, { tipo: 'bandpass', f: 900, ate: 3800, q: 1, t, dur: .14, vol: .45, ataque: .09, pan: -.4, panAte: .4 });
+    sopro(c, d, { tipo: 'highpass', f: 3600, t: t + .12, dur: .025, vol: .2, ataque: .001, pan: .4 });
+  }),
+  /** Troca de tela: whoosh moderno de card deslizando, da esquerda para a direita, com o "tac" no fim. */
+  transicao: efeito('transicao', 250, (c, t) => {
+    const d = via('ui', .15);
+    sopro(c, d, { tipo: 'bandpass', f: 350, ate: 3600, q: .9, t, dur: .26, vol: .13, ataque: .17, pan: -.7, panAte: .7 });
+    sopro(c, d, { tipo: 'highpass', f: 4200, ate: 2000, t: t + .14, dur: .14, vol: .03, pan: .5 });
+    sopro(c, d, { tipo: 'bandpass', f: 1600, q: 1, t: t + .25, dur: .02, vol: .07, ataque: .0008, pan: .6 });
+    graveSat(c, d, { de: 95, ate: 55, t: t + .25, dur: .2, vol: .06, k: 2 });
+  }),
+  /** Card deslizando até a posição (antes do encaixe). pan = lado do campo. */
+  deslize: efeito('deslize', 90, (c, t, pan = 0) => {
+    sopro(c, via('ui', .08), { tipo: 'bandpass', f: 700, ate: 3200, q: 1.1, t, dur: .2, vol: .5, ataque: .15, pan: -pan * .4, panAte: pan * .7 });
+  }),
+  /** Encaixar jogador no campo (lock-in): batida grave, seca e satisfatória do card na prancheta. forca 0–1,5. */
+  encaixe: efeito('encaixe', 40, (c, t, forca = 1, pan = 0) => {
+    const d = via('sfx', .1), f = Math.min(1.5, Math.max(.3, forca));
+    abaixar(.6, .15);
+    sopro(c, d, { tipo: 'bandpass', f: varia(1350, .06), q: .8, t, dur: .022, vol: .3 * f, ataque: .0006, pan: pan * .5 }); // tapa do card
+    sopro(c, d, { tipo: 'highpass', f: 3200, t, dur: .012, vol: .18 * f, ataque: .0005, pan: pan * .5 });                // estalo
+    graveSat(c, d, { de: varia(108, .04), ate: 42, t, dur: .3, vol: .8, k: 4, corte: 1000, saida: .32 * f });          // peso
+    tom(c, d, { f: varia(230, .04), ate: 160, t, dur: .07, vol: .22 * f, ataque: .001, pan: pan * .5 });               // madeira
+  }),
+  /** Escolher o capitão: o encaixe mais pesado e a braçadeira brilhando. */
+  capitao: efeito('capitao', 120, (c, t) => {
+    som.encaixe(1.3);
+    const d = via('musica', .3, .15);
+    [659.3, 830.6, 987.8, 1318.5].forEach((f, i) => sino(c, d, { f, t: t + .06 + i * .06, dur: .6, vol: .11, razao: 3.5, brilho: 1, pan: (i - 1.5) * .3 }));
+    for (let i = 0; i < 4; i++) sino(c, d, { f: varia([1568, 2093, 2349, 2637][i], .01), t: t + .28 + i * .045, dur: .35, vol: .035, razao: 2.01, brilho: .6, pan: sorte(-.7, .7) });
+  }),
+  /** Escolher o herói: encaixe e dois sinos subindo. */
+  heroi: efeito('heroi', 120, (c, t) => {
+    som.encaixe(1.1);
+    const d = via('musica', .3);
+    [784, 1174.7].forEach((f, i) => sino(c, d, { f, t: t + .08 + i * .08, dur: .55, vol: .13, razao: 3.5, brilho: 1 }));
+  }),
+  /** Contagem de pontos: cada passo sobe uma nota da pentatônica. */
+  conta: efeito('conta', 45, (c, t, passo = 0) => { marimba(c, via('ui', .15), PENTA[Math.min(PENTA.length - 1, Math.max(0, Math.round(passo)))], t, .26, .32); }),
+  /** Pop de bolha: escolhas rápidas. */
+  pop: efeito('pop', 40, (c, t) => { const f = varia(880, .05); tom(c, via('ui', .1), { f: f * .55, ate: f * 1.35, t, dur: .1, curva: .045, vol: .22, ataque: .004 }); }),
+
+  // ===== CAMADA 2: stingers e gamificação =====
+  /** Ganhar XP: stinger curto de metais com brilho. */
+  moeda: efeito('moeda', 400, (c, t) => {
+    if (!amostra('xp', { canal: 'musica', vol: .45, sala: .2, estadio: .1 })) { const d = via('ui', .2); marimba(c, d, 1318.5, t, .22, .3); marimba(c, d, 1760, t + .075, .2, .45); }
+  }),
+  /** Subir de patente: fanfarra épica com rufar de tímpano, cordas e prato, e a arquibancada vibrando. */
+  patente: efeito('patente', 1500, () => {
+    abaixar(.6, .4);
+    amostra('patente', { canal: 'musica', vol: .85, sala: .15, estadio: .25 });
+    if (!arquivo('rugido', { canal: 'torcida', vol: .5, em: .9, estadio: .3 })) amostra('rugido', { canal: 'torcida', vol: .55, em: .9, estadio: .35 });
+  }),
+  /** Confirmar escalação / salvar time: acorde enérgico de "time pronto". */
+  confirmar: efeito('confirmar', 300, (c, t) => {
+    if (!amostra('pronto', { canal: 'musica', vol: .55, sala: .15, estadio: .15 })) { const d = via('ui', .3); [523.3, 659.3, 784].forEach((f, i) => marimba(c, d, f, t + i * .06, .2, .5, (i - 1) * .35)); }
+  }),
+  /** Vitória (completou o time, conquista): fanfarra épica e a arquibancada explodindo. */
+  festa: efeito('festa', 600, () => {
+    garantirTorcida(); subir(.85, .2); setTimeout(() => voltarTorcida(1.2), 3000);
+    amostra('patente', { canal: 'musica', vol: .8, sala: .15, estadio: .25 });
+    if (!arquivo('rugido', { canal: 'torcida', vol: .7, em: .85, estadio: .3 })) amostra('rugido', { canal: 'torcida', vol: .8, em: .85, estadio: .35 });
+  }),
+
+  // ===== CAMADA 3: matchday e foley =====
+  /** Bola na rede. */
+  rede: efeito('rede', 300, () => { if (!arquivo('rede', { vol: .9, sala: .1, estadio: .2 })) amostra('rede', { vol: .9, estadio: .25 }); }),
+  /** Acerto no quiz: bola na rede e a arquibancada explode por um instante. */
+  acerto: efeito('acerto', 800, () => {
+    if (!arquivo('rede', { vol: .9, sala: .1, estadio: .2 })) amostra('rede', { vol: .9, estadio: .25 });
+    if (!arquivo('rugido', { canal: 'torcida', vol: .8, em: .2, estadio: .3 })) amostra('rugido', { canal: 'torcida', vol: .85, em: .2, estadio: .35 });
+  }),
+  /** GOL: bola na rede, "GOOOOL!" do estádio, rugido e corneta. */
+  gol: efeito('gol', 1500, (c) => {
+    garantirTorcida(); subir(1, .12); setTimeout(() => voltarTorcida(1.4), 4200);
+    abaixar(.6, .3);
+    if (!arquivo('rede', { vol: 1, sala: .1, estadio: .25 })) amostra('rede', { vol: 1, estadio: .3 });
+    if (!arquivo('rugido', { canal: 'torcida', vol: 1, em: .18, estadio: .35 })) { amostra('gol', { canal: 'torcida', vol: 1, em: .18, estadio: .45 }); amostra('rugido', { canal: 'torcida', vol: .6, em: .3, estadio: .35 }); }
+    corneta(c, .7); corneta(c, 1.5, 1.06);
+  }),
+  /** Erro / alerta: apito curto do árbitro. */
+  errado: efeito('errado', 250, (c, t) => {
+    if (arquivo('apito', { vol: .45, sala: .1, estadio: .3 }) || amostra('apito', { vol: .45, estadio: .35 })) return;
+    tom(c, via('ui', .15), { f: 2700, t, dur: .25, vol: .08, ataque: .01 });
+  }),
+  /** Apito do árbitro. longo = apito final. */
+  apito: efeito('apito', 400, (c, t, longo = 0) => {
+    if (!longo) { if (arquivo('apito', { vol: .8, sala: .1, estadio: .3 }) || amostra('apito', { vol: .8, estadio: .35 })) return; }
+    else if (arquivo('apitoFinal', { vol: .8, sala: .1, estadio: .3 })) return;
+    const d = via('sfx', .1, .4), dur = longo ? .65 : .22, o = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), am = c.createGain(), ag = c.createGain(), g = c.createGain();
+    o.frequency.value = varia(2700, .02); lfo.frequency.value = sorte(26, 34); lg.gain.value = 140; ag.gain.value = .35; am.gain.value = .65;
+    lfo.connect(lg); lg.connect(o.frequency); lfo.connect(ag); ag.connect(am.gain);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.1, t + .02); g.gain.setValueAtTime(.1, t + dur - .05); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(am); am.connect(g); g.connect(d); o.start(t); lfo.start(t); o.stop(t + dur + .05); lfo.stop(t + dur + .05);
+    sopro(c, d, { tipo: 'bandpass', f: 2900, q: 2, t, dur, vol: .05, ataque: .02 });
+  }),
+  /** Meteoro chegando (entrada em campo): o "fiuuu" que despenca antes do card bater. */
   queda: efeito('queda', 90, (c, t, pan = 0) => {
     const d = via('sfx', 0, .15);
     sopro(c, d, { tipo: 'bandpass', f: 5200, ate: 400, q: 1.2, t, dur: .26, vol: .32, ataque: .13, pan: -pan * .3, panAte: pan * .8 });
     tom(c, d, { f: 2400, ate: 240, t, dur: .24, vol: .045, ataque: .08, pan });
-    sopro(c, d, { tipo: 'lowpass', f: 300, ate: 900, t: t + .05, dur: .2, vol: .25, ataque: .15 }); // ronco do ar se aproximando
+    sopro(c, d, { tipo: 'lowpass', f: 300, ate: 900, t: t + .05, dur: .2, vol: .25, ataque: .15 });
   }),
-  /** Card batendo no gramado. forca 0–1, pan = lado do campo (−1 esquerda, 1 direita).
-   * Abaixo de .3 (arrastar e soltar) é um baque; acima é o BOOM de meteoro com a arquibancada reagindo.
-   * Vários cards em menos de 0,8 s: o primeiro é o BOOM completo, os outros, booms menores por cima. */
+  /** BOOM de meteoro (entrada em campo e subida de nível). forca 0–1, pan = lado. Abaixo de .3 vira um baque. */
   impacto: efeito('impacto', 45, (c, t, forca = 1, em = 0, pan = 0) => {
     if (forca < .3) { if (!amostra('baque', { vol: .45, pan, sala: .2, em })) tom(c, sfx(), { f: 120, ate: 50, t: t + em, dur: .3, vol: .5 }); return; }
     const agora = performance.now(), emSerie = agora - ultimoBoom < 800; if (!emSerie) ultimoBoom = agora;
     const f = emSerie ? Math.max(.4, forca * .6) : Math.max(.75, forca);
     abaixar(emSerie ? .7 : .35, emSerie ? .2 : .45);
     const tocou = amostra('boom', { vol: f, pan: pan * .6, em, estadio: emSerie ? .25 : .5, taxa: emSerie ? sorte(1.05, 1.18) : 1 });
-    if (!tocou) { // banco ainda gravando: versão ao vivo, mais simples
-      const d = via('sfx', 0, .4); graveSat(c, d, { de: 120, ate: 38, t: t + em, dur: 1.2, vol: f, k: 6 });
-      sopro(c, d, { tipo: 'lowpass', f: 5000, ate: 110, t: t + em, dur: 1.6, vol: .8 * f, pan: pan * .5 });
-    }
+    if (!tocou) { const d = via('sfx', 0, .4); graveSat(c, d, { de: 120, ate: 38, t: t + em, dur: 1.2, vol: f, k: 6 }); sopro(c, d, { tipo: 'lowpass', f: 5000, ate: 110, t: t + em, dur: 1.6, vol: .8 * f, pan: pan * .5 }); }
     if (!emSerie) gritoTorcida(em + .12, .55 + forca * .45, pan);
   }),
-  /** Refletor do estádio ligando: o "KA-CHUNK" do disjuntor, o zumbido elétrico subindo e o ar quente. */
+  /** Refletor do estádio ligando: "KA-CHUNK" do disjuntor e o zumbido elétrico. */
   refletor: efeito('refletor', 90, (c, t) => {
     const d = via('sfx', 0, .5);
     sopro(c, d, { tipo: 'bandpass', f: 1500, q: 1, t, dur: .03, vol: .3, ataque: .0008 });
@@ -581,93 +803,24 @@ export const som = {
     z.connect(zf); zf.connect(zg); zg.connect(d); z.start(t); z.stop(t + 1);
     sopro(c, d, { tipo: 'highpass', f: 1200, ate: 5200, q: .5, t, dur: .6, vol: .06, ataque: .4 });
   }),
-  /** Destaque (capitão, subida de nível): grave, arpejo de sino com brilho e a torcida cantando "OLÉ". */
-  capitao: efeito('capitao', 120, (c, t) => {
-    const d = via('musica', .3, .25);
-    graveSat(c, d, { de: 92, ate: 46, t, dur: .8, vol: .28, k: 2 });
-    [659.3, 830.6, 987.8, 1318.5].forEach((f, i) => sino(c, d, { f, t: t + .02 + i * .075, dur: .7, vol: .15, razao: 3.5, brilho: 1, pan: (i - 1.5) * .3 }));
-    for (let i = 0; i < 5; i++) sino(c, d, { f: varia([1568, 1760, 2093, 2349, 2637][i], .01), t: t + .3 + i * .045, dur: .35, vol: .04, razao: 2.01, brilho: .6, pan: sorte(-.7, .7) });
-    amostra('ole', { canal: 'torcida', vol: .6, em: .15, estadio: .4 });
-  }),
-  /** Herói da rodada: ar subindo, dois sinos e um "UÔÔ" da torcida. */
-  heroi: efeito('heroi', 120, (c, t) => {
-    const d = via('musica', .3);
-    sopro(c, d, { tipo: 'bandpass', f: 500, ate: 2600, q: .6, t, dur: .25, vol: .1, ataque: .18, pan: -.6, panAte: .6 });
-    [784, 1174.7].forEach((f, i) => sino(c, d, { f, t: t + .16 + i * .09, dur: .6, vol: .16, razao: 3.5, brilho: 1 }));
-    amostra('grito', { canal: 'torcida', vol: .6, em: .2, estadio: .35 });
-  }),
-  /** Moeda / ligar o som: "plim-plim" de marimba. */
-  moeda: efeito('moeda', 90, (c, t) => { const d = via('ui', .2); marimba(c, d, varia(1318.5, .01), t, .22, .3); marimba(c, d, 1760, t + .075, .2, .45); }),
-  /** Contagem de pontos: cada passo sobe uma nota da pentatônica. */
-  conta: efeito('conta', 45, (c, t, passo = 0) => { marimba(c, via('ui', .15), PENTA[Math.min(PENTA.length - 1, Math.max(0, Math.round(passo)))], t, .26, .32); }),
-  /** Acertou: marimba e sino subindo. */
-  certo: efeito('certo', 120, (c, t) => { const d = via('ui', .3); marimba(c, d, 784, t, .2, .3); sino(c, d, { f: 1174.7, t: t + .085, dur: .55, vol: .17, razao: 3.5, brilho: .9 }); }),
-  /** Errou: "tum-tum" abafado e o "UUUH" da torcida, baixinho. */
-  errado: efeito('errado', 120, (c, t) => {
-    const d = via('ui', .15);
-    tom(c, d, { f: 330, ate: 300, t, dur: .16, vol: .2, ataque: .004 });
-    tom(c, d, { f: 247, ate: 196, t: t + .12, dur: .28, vol: .2, ataque: .004 });
-    amostra('uuuh', { canal: 'torcida', vol: .55, estadio: .35 });
-  }),
-  /** Confirmar escalação: ar subindo, acorde de marimba com grave, brilho e aplausos curtos. */
-  confirmar: efeito('confirmar', 200, (c, t) => {
-    const d = via('ui', .3);
-    sopro(c, d, { tipo: 'bandpass', f: 600, ate: 2400, q: .7, t, dur: .16, vol: .12, ataque: .1, pan: -.5, panAte: .5 });
-    graveSat(c, d, { de: 150, ate: 90, t: t + .05, dur: .3, vol: .2, k: 2 });
-    [523.3, 659.3, 784].forEach((f, i) => marimba(c, d, f, t + .05 + i * .06, .2, .5, (i - 1) * .35));
-    sino(c, d, { f: 1568, t: t + .24, dur: .7, vol: .1, razao: 3.5, brilho: .8 });
-    amostra('aplausos', { canal: 'torcida', vol: .3, em: .2, estadio: .3 });
-  }),
-  /** Apito do árbitro: a bolinha do apito faz a nota tremer (altura e volume) e o sopro vem junto. */
-  apito: efeito('apito', 400, (c, t, longo = 0) => {
-    const d = via('sfx', .1, .4), dur = longo ? .65 : .22, o = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), am = c.createGain(), ag = c.createGain(), g = c.createGain();
-    o.frequency.value = varia(2700, .02); lfo.frequency.value = sorte(26, 34); lg.gain.value = 140; ag.gain.value = .35; am.gain.value = .65;
-    lfo.connect(lg); lg.connect(o.frequency); lfo.connect(ag); ag.connect(am.gain);
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.1, t + .02); g.gain.setValueAtTime(.1, t + dur - .05); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(am); am.connect(g); g.connect(d); o.start(t); lfo.start(t); o.stop(t + dur + .05); lfo.stop(t + dur + .05);
-    sopro(c, d, { tipo: 'bandpass', f: 2900, q: 2, t, dur, vol: .05, ataque: .02 });
-  }),
-  /** Vitória (acertou o quiz, completou o time, subiu de patente): fanfarra, arquibancada explodindo e aplausos. */
-  festa: efeito('festa', 600, () => {
-    garantirTorcida(); subir(.85, .2); setTimeout(() => voltarTorcida(1.2), 2800);
-    amostra('fanfarra', { canal: 'musica', vol: .8, sala: .2, estadio: .25 });
-    amostra('grito', { canal: 'torcida', vol: 1, em: .1, estadio: .4 });
-    amostra('aplausos', { canal: 'torcida', vol: .8, em: .35, estadio: .35 });
-  }),
   /** Tambor da torcida: surdo com pele e eco de estádio. */
   tambor: efeito('tambor', 60, (c, t, forca = .6) => {
     const d = via('sfx', 0, .35);
     graveSat(c, d, { de: 110, ate: 58, t, dur: .3, vol: .8 * forca, k: 3, corte: 900 });
     sopro(c, d, { tipo: 'bandpass', f: 600, q: .8, t, dur: .05, vol: .35 * forca });
   }),
-  /** Troca de tela: "vush" de ar que cruza da esquerda para a direita, com um grave no fim. */
-  transicao: efeito('transicao', 250, (c, t) => {
-    const d = via('ui', .2);
-    sopro(c, d, { tipo: 'bandpass', f: 380, ate: 3400, q: .9, t, dur: .32, vol: .13, ataque: .2, pan: -.7, panAte: .7 });
-    sopro(c, d, { tipo: 'highpass', f: 4000, ate: 1800, t: t + .18, dur: .2, vol: .025, pan: .5 });
-    graveSat(c, d, { de: 90, ate: 50, t: t + .26, dur: .25, vol: .07, k: 2 });
-  }),
   /** Tela nova chegou: grave curto e um brilho. */
   chegada: efeito('chegada', 250, (c, t) => {
     const d = via('ui', .25, .1);
-    graveSat(c, d, { de: 150, ate: 60, t, dur: .3, vol: .45, k: 2.5 });
-    sopro(c, d, { tipo: 'lowpass', f: 1400, ate: 200, t, dur: .14, vol: .3 });
-    sino(c, d, { f: 1568, t: t + .03, dur: .45, vol: .06, razao: 3.5, brilho: .7 });
+    graveSat(c, d, { de: 150, ate: 60, t, dur: .3, vol: .3, k: 2.5 });
+    sino(c, d, { f: 1568, t: t + .03, dur: .45, vol: .05, razao: 3.5, brilho: .7 });
   }),
-  /** GOL: "GOOOOOL!" do estádio inteiro, fanfarra, corneta e charanga. */
-  gol: efeito('gol', 1500, (c) => {
-    garantirTorcida(); subir(1, .12); setTimeout(() => voltarTorcida(1.4), 4200);
-    abaixar(.6, .3);
-    amostra('gol', { canal: 'torcida', vol: 1.1, estadio: .45 });
-    amostra('fanfarra', { canal: 'musica', vol: .7, em: .15, estadio: .25 });
-    corneta(c, .5); corneta(c, 1.3, 1.06);
-  }),
-  /** Corneta de torcida (a buzina de gás das arquibancadas). */
+  /** Acertou (genérico): marimba e sino. */
+  certo: efeito('certo', 120, (c, t) => { const d = via('ui', .3); marimba(c, d, 784, t, .2, .3); sino(c, d, { f: 1174.7, t: t + .085, dur: .55, vol: .17, razao: 3.5, brilho: .9 }); }),
+  /** Corneta de torcida. */
   corneta: efeito('corneta', 400, (c) => { corneta(c, 0); }),
   /** Aplausos da torcida. */
   palmas: efeito('palmas', 300, () => { amostra('aplausos', { canal: 'torcida', vol: .8, estadio: .35 }); }),
-  /** Pop de bolha: escolhas rápidas (tocar numa opção, abrir um card). */
-  pop: efeito('pop', 40, (c, t) => { const f = varia(880, .05); tom(c, via('ui', .1), { f: f * .55, ate: f * 1.35, t, dur: .1, curva: .045, vol: .22, ataque: .004 }); }),
   /** Canto "TI-GRE! TI-GRE!" da arquibancada. */
   canto: efeito('canto', 2500, () => { amostra('tigre', { canal: 'torcida', vol: .9, estadio: .4 }); }),
 };
@@ -697,7 +850,7 @@ function garantirTorcida() {
   torcida = t;
   (['murmurio', 'empolgada', 'charanga'] as const).forEach((nome) => quandoPronto(nome, () => {
     if (torcida !== t || !ctx) return;
-    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = banco[nome][0]; s.loop = true; g.gain.value = 0;
+    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = (nome === 'murmurio' && arquivos.ambiente) || banco[nome][0]; s.loop = true; g.gain.value = 0;
     s.connect(g); g.connect(filtro); s.start(ctx.currentTime, Math.random() * s.buffer.duration);
     t.camadas[nome] = { s, g }; aplicar(t, .8);
   }));

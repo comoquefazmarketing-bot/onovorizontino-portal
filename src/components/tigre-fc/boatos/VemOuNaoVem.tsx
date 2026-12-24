@@ -44,12 +44,12 @@ export default function VemOuNaoVem() {
       if (novos.length) localStorage.setItem('tfc27:boatos-comemorados', JSON.stringify([...vistos, ...novos].slice(-60)));
     } catch { return; }
     if (!novos.length) return;
-    vibrar([40, 30, 60]); som.festa();
+    vibrar([40, 30, 60]); som.acerto();
     import('canvas-confetti').then((m) => m.default({ particleCount: 130, spread: 85, origin: { y: 0.5 }, colors: ['#F5C400', '#FFE27A', '#111111', '#ffffff'], disableForReducedMotion: true })).catch(() => {});
   }, [d]);
 
   async function cravar(b: Boato, vem: boolean) {
-    setAviso(null); vibrar(35); som.confirmar();
+    setAviso(null); vibrar(35); som.encaixe(.8);
     // Mostra na hora (otimista) e confirma com o servidor
     setD((x) => x && { ...x, boatos: x.boatos.map((y) => (y.id === b.id ? { ...y, meu: vem, vem: y.vem + (vem ? 1 : 0), naoVem: y.naoVem + (vem ? 0 : 1) } : y)) });
     try {

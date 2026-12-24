@@ -1,18 +1,12 @@
 'use client';
-// Liga e desliga o som do Tigre FC. Liberar o áudio no toque e pausar com a aba no fundo fica no SomGlobal.
-import { useEffect, useState } from 'react';
-import { ligarSom, somLigado } from '@/lib/tigre-fc/som';
+// Botão global de som/mudo do Tigre FC (fica no topo, na barra do jogo). Liberar o áudio no toque e pausar com a aba
+// no fundo fica no SomGlobal.
+import { useGameAudio } from '@/lib/tigre-fc/useGameAudio';
 
 export default function BotaoSom({ className = '' }: { className?: string }) {
-  const [on, setOn] = useState(true);
-  useEffect(() => {
-    setOn(somLigado());
-    const mudou = (e: Event) => setOn((e as CustomEvent<boolean>).detail);
-    window.addEventListener('tfc:som', mudou);
-    return () => window.removeEventListener('tfc:som', mudou);
-  }, []);
+  const { ligado: on, alternar } = useGameAudio();
   return (
-    <button type="button" data-sem-som onClick={() => ligarSom(!on)} aria-pressed={on} aria-label={on ? 'Desligar o som do jogo' : 'Ligar o som do jogo'}
+    <button type="button" data-sem-som onClick={alternar} aria-pressed={on} aria-label={on ? 'Desligar o som do jogo' : 'Ligar o som do jogo'}
       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[.04] transition-colors hover:border-yellow-500/60 ${on ? 'text-yellow-400' : 'text-zinc-500'} ${className}`}>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" />
