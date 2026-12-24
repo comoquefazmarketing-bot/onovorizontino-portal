@@ -47,6 +47,14 @@ const GRUPOS: Grupo[] = [
     ],
   },
   {
+    titulo: 'Novos pontos de som',
+    itens: [
+      { nome: 'Revelação do olheiro', onde: 'Rufar a cada pista (bandeira, posição, clube) e o card aparecendo', tocar: (m) => { [0, 750, 1500].forEach((ms, i) => depois(ms, () => m.som.tambor?.(.45 + i * .15))); depois(2250, () => m.som.capitao?.()); }, soNovo: true },
+      { nome: 'Carrossel de cards', onde: 'Trazer um card do elenco para a frente', tocar: (m) => m.som.deslize?.(.5), soNovo: true },
+      { nome: 'Aceitar duelo', onde: 'Encaixe pesado ao aceitar o desafio', tocar: (m) => m.som.encaixe?.(1.2), soNovo: true },
+    ],
+  },
+  {
     titulo: 'Entrada em campo (continua igual, com os sons novos)',
     itens: [
       { nome: 'BOOM de meteoro', onde: 'Cada jogador entrando no estádio', tocar: (m) => { const p = lado(); m.som.queda?.(p); depois(225, () => m.som.impacto?.(1, 0, p)); } },

@@ -9,6 +9,7 @@ import EmblemaPatente from '@/components/tigre-fc/jogador/EmblemaPatente';
 import BotaoGoogle from '@/components/tigre-fc/jogador/BotaoGoogle';
 import Escudo from '@/components/tigre-fc/Escudo';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
+import { som } from '@/lib/tigre-fc/som';
 import type { Duelo, Lado } from '@/lib/tigre-fc/duelos';
 import { CLUBE } from '@/data/clube';
 
@@ -140,7 +141,7 @@ export default function TelaDuelo({ codigo }: { codigo: string }) {
       <div className="mt-3 grid gap-2">
         {duelo.status === 'aberto' && !souA && !duelo.partida.travada && (
           d.logado ? (
-            <button type="button" disabled={ocupado} onClick={async () => { const r = await acao({ acao: 'aceitar', codigo }); if (r?.ok) { if (r.xp) mostrarXp(r.xp); carregar(); } }}
+            <button type="button" disabled={ocupado} onClick={async () => { const r = await acao({ acao: 'aceitar', codigo }); if (r?.ok) { som.encaixe(1.2); if (r.xp) mostrarXp(r.xp); carregar(); } }}
               className="w-full bg-yellow-500 py-4 text-sm font-black uppercase italic tracking-widest text-black shadow-[0_0_30px_rgba(245,196,0,.35)] disabled:opacity-60" style={{ clipPath: corte(12) }}>
               {ocupado ? 'Aceitando…' : '⚔️ Aceitar o duelo'}
             </button>

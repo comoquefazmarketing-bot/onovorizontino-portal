@@ -557,6 +557,9 @@ export const ARQUIVOS = {
   rede: '/sounds/rede.mp3',                  // bola estufando a rede
   apito: '/sounds/apito-curto.mp3',          // apito curto do árbitro (erro, alerta)
   apitoFinal: '/sounds/apito-final.mp3',     // apito final, longo ou triplo (fim da entrada em campo)
+  impacto: '/sounds/impacto-curto.mp3',      // batida curta e seca (encaixe do jogador, capitão, herói)
+  transicao: '/sounds/transicao.mp3',        // whoosh de troca de tela
+  aba: '/sounds/aba.mp3',                    // swoosh curtinho de troca de aba
 } as const;
 type Arquivo = keyof typeof ARQUIVOS;
 const arquivos: Partial<Record<Arquivo, AudioBuffer>> = {};
@@ -679,12 +682,14 @@ export const som = {
   }),
   /** Trocar de aba: deslize curto de card. */
   aba: efeito('aba', 120, (c, t) => {
+    if (arquivo('aba', { canal: 'ui', vol: .35, sala: .08 })) return;
     const d = via('ui', .1);
     sopro(c, d, { tipo: 'bandpass', f: 900, ate: 3800, q: 1, t, dur: .14, vol: .45, ataque: .09, pan: -.4, panAte: .4 });
     sopro(c, d, { tipo: 'highpass', f: 3600, t: t + .12, dur: .025, vol: .2, ataque: .001, pan: .4 });
   }),
   /** Troca de tela: whoosh moderno de card deslizando, da esquerda para a direita, com o "tac" no fim. */
   transicao: efeito('transicao', 250, (c, t) => {
+    if (arquivo('transicao', { canal: 'ui', vol: .4, sala: .1 })) return;
     const d = via('ui', .15);
     sopro(c, d, { tipo: 'bandpass', f: 350, ate: 3600, q: .9, t, dur: .26, vol: .13, ataque: .17, pan: -.7, panAte: .7 });
     sopro(c, d, { tipo: 'highpass', f: 4200, ate: 2000, t: t + .14, dur: .14, vol: .03, pan: .5 });
@@ -699,8 +704,11 @@ export const som = {
   encaixe: efeito('encaixe', 40, (c, t, forca = 1, pan = 0) => {
     const d = via('sfx', .1), f = Math.min(1.5, Math.max(.3, forca));
     abaixar(.6, .15);
-    sopro(c, d, { tipo: 'bandpass', f: varia(1350, .06), q: .8, t, dur: .022, vol: .3 * f, ataque: .0006, pan: pan * .5 }); // tapa do card
-    sopro(c, d, { tipo: 'highpass', f: 3200, t, dur: .012, vol: .18 * f, ataque: .0005, pan: pan * .5 });                // estalo
+    // gravação de impacto, se existir, no lugar do tapa e do estalo; o grave do código fica por baixo dando peso
+    if (!arquivo('impacto', { vol: .6 * f, pan: pan * .5, sala: .1 })) {
+      sopro(c, d, { tipo: 'bandpass', f: varia(1350, .06), q: .8, t, dur: .022, vol: .3 * f, ataque: .0006, pan: pan * .5 }); // tapa do card
+      sopro(c, d, { tipo: 'highpass', f: 3200, t, dur: .012, vol: .18 * f, ataque: .0005, pan: pan * .5 });                // estalo
+    }
     graveSat(c, d, { de: varia(108, .04), ate: 42, t, dur: .3, vol: .8, k: 4, corte: 1000, saida: .32 * f });          // peso
     tom(c, d, { f: varia(230, .04), ate: 160, t, dur: .07, vol: .22 * f, ataque: .001, pan: pan * .5 });               // madeira
   }),

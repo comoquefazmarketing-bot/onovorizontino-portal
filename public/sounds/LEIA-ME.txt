@@ -7,5 +7,8 @@ torcida-ambiente.mp3  murmúrio de estádio em loop (escalação)               
 rede.mp3              bola estufando a rede                                  0,5 a 1 s, mono, 128 kbps
 apito-curto.mp3       um apito curto de árbitro (erro, alerta)               0,3 a 0,6 s, mono, 128 kbps
 apito-final.mp3       apito final, longo ou triplo                           1 a 2 s, mono, 128 kbps
+impacto-curto.mp3     batida curta e seca (encaixe do jogador, capitão)      0,3 a 1 s, mono, 128 kbps
+transicao.mp3         whoosh de troca de tela                                0,3 a 0,6 s, estéreo, 128 kbps
+aba.mp3               swoosh curtinho de troca de aba                        0,1 a 0,3 s, mono, 128 kbps
 
 Volume: normalize cada arquivo com pico perto de -1 dB. Corte o silêncio do começo (o som tem que sair na hora).
