@@ -8,6 +8,7 @@ import Manifesto        from '@/components/sections/Manifesto';
 import CTSection        from '@/components/sections/CTSection';
 import TigreFCShowcase  from '@/components/sections/TigreFCShowcase';
 import NovaEraFuria     from '@/components/sections/NovaEraFuria';
+import ChamadaDesafio from '@/components/portal/ChamadaDesafio';
 import PartidaEncontrada from '@/components/home/PartidaEncontrada';
 import ContagemJogo from '@/components/tigre-fc/ContagemJogo';
 import PlacarTorcida from '@/components/tigre-fc/jogador/PlacarTorcida';
@@ -69,6 +70,7 @@ export default function Home() {
         <ContagemJogo explicar />
         <HomeHero />
         <UltimasMaterias />
+        <div className="mx-auto max-w-7xl px-4 pb-10"><ChamadaDesafio /></div>
         <PlacarMercado />
         {/* Primeiro explica o Tigre FC, depois mostra o ranking */}
         <TigreFCShowcase />
