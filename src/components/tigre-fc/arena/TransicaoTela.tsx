@@ -3,6 +3,7 @@
 // Não atrasa nada: a navegação começa no mesmo toque; a vinheta só cobre a espera.
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { som } from '@/lib/tigre-fc/som';
 
 export default function TransicaoTela() {
   const pathname = usePathname();
@@ -27,7 +28,7 @@ export default function TransicaoTela() {
   // A página trocou: abre a cortina (com um mínimo para a varrida se completar)
   useEffect(() => {
     if (faseRef.current !== 'cobre') return;
-    const t = setTimeout(() => setFase('abre'), Math.max(0, 430 - (performance.now() - inicio.current)));
+    const t = setTimeout(() => { setFase('abre'); som.chegada(); }, Math.max(0, 430 - (performance.now() - inicio.current)));
     return () => clearTimeout(t);
   }, [pathname]);
   useEffect(() => {
