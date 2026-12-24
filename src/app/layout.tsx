@@ -7,6 +7,7 @@ import ContadorVisitas from '@/components/shell/ContadorVisitas';
 import AdSenseScript from '@/components/ads/AdSenseScript';
 import { ADSENSE_CLIENT } from '@/lib/adsense';
 import Script from 'next/script';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { grafoSiteLd } from '@/lib/seo/organizacao';
 import { OG_PADRAO } from '@/lib/seo/og';
 import { jsonLdSeguro } from '@/lib/html-seguro';
@@ -76,6 +77,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Vercel Web Analytics: conta visitas sem cookies (ativado no painel da Vercel). Script oficial, sem pacote npm. */}
         <Script id="vercel-va" strategy="afterInteractive">{`window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };`}</Script>
         <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
+        {/* Vercel Speed Insights: mede a velocidade real (LCP, INP, CLS) nos celulares da torcida.
+            Plano grátis = 10 mil medições/mês no time todo. Cada visita manda até ~6 medições, então só
+            10% das visitas são medidas (cabe até ~4 mil páginas vistas por semana). */}
+        <SpeedInsights sampleRate={0.1} />
         <script dangerouslySetInnerHTML={{ __html: `
           if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
