@@ -13,7 +13,7 @@ import { ELENCO_2027, FORMACOES, type Posicao } from '@/data/tigre-fc-2027';
 import { nomeCompeticao, ROTULO_EVENTO, MAX_RESERVAS } from '@/lib/tigre-fc/pontuacao';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 import { vibrar } from '@/lib/tigre-fc/vibrar';
-import { som } from '@/lib/tigre-fc/som';
+import { ambiente, som } from '@/lib/tigre-fc/som';
 import NumeroRolante from '../NumeroRolante';
 import { capturarPng } from '@/lib/tigre-fc/captura';
 import ArteRodada, { type DadosArteRodada } from './ArteRodada';
@@ -66,6 +66,8 @@ const fmtData = (iso: string) => new Date(iso).toLocaleString('pt-BR', {
 function Contagem({ ate }: { ate: string }) {
   const [agora, setAgora] = useState(() => Date.now());
   useEffect(() => { const t = setInterval(() => setAgora(Date.now()), 1000); return () => clearInterval(t); }, []);
+  // Murmúrio de estádio bem baixinho enquanto o torcedor escala (sobe na hora do gol e da festa)
+  useEffect(() => { ambiente(.12); return () => ambiente(null); }, []);
   const falta = Math.max(0, new Date(ate).getTime() - agora);
   const d = Math.floor(falta / 86400000), h = Math.floor(falta / 3600000) % 24, m = Math.floor(falta / 60000) % 60, s = Math.floor(falta / 1000) % 60;
   const cel = (v: number, r: string) => (
@@ -554,7 +556,7 @@ function PainelResultado({ r, partida }: { r: Resultado; partida: Partida }) {
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return; io.disconnect();
       let n = 0;
-      iv = setInterval(() => { n++; setReveladas(n); if (linhas[n - 1]?.[1] < 0) som.errado(); else som.conta(n); if (n >= total) { clearInterval(iv); setTimeout(() => som.capitao(), 350); } }, 420);
+      iv = setInterval(() => { n++; setReveladas(n); const tipo = linhas[n - 1]?.[0]; if (linhas[n - 1]?.[1] < 0) som.errado(); else if (tipo === 'GOL') som.gol(); else if (tipo === 'PLACAR_EXATO') som.festa(); else som.conta(n); if (n >= total) { clearInterval(iv); setTimeout(() => som.capitao(), 350); } }, 420);
     }, { threshold: .15 });
     io.observe(painel.current);
     return () => { io.disconnect(); clearInterval(iv); };
