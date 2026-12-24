@@ -160,6 +160,57 @@ function corneta(em = 0, alt = 1) {
   saidaC.connect(g); g.connect(mestre); const e = ctx.createGain(); e.gain.value = .7; g.connect(e); e.connect(sala);
 }
 
+/** Grave com "corpo": o seno passa por uma saturação macia que cria harmônicos; o ouvido completa o grave que a
+ * caixinha do celular não consegue tocar (o mesmo truque dos jogos no celular). */
+let saturador: WaveShaperNode | null = null;
+function baque(em = 0, vol = .8, dur = .7) {
+  if (!ctx || !mestre || !sala) return;
+  if (!saturador) {
+    saturador = ctx.createWaveShaper(); const n = 2048, curva = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = (i / (n - 1)) * 2 - 1; curva[i] = Math.tanh(x * 3.2) / Math.tanh(3.2); }
+    saturador.curve = curva; saturador.oversample = '2x';
+    const corte = ctx.createBiquadFilter(); corte.type = 'lowpass'; corte.frequency.value = 900;
+    saturador.connect(corte); corte.connect(mestre); const e = ctx.createGain(); e.gain.value = .35; corte.connect(e); e.connect(sala);
+  }
+  const t = ctx.currentTime + em, o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(42, t + dur * .7);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol * .9, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(saturador); o.start(t); o.stop(t + dur + .05);
+}
+/** Terra tremendo: ronco grave de ruído que "chacoalha" (tremolo rápido), sumindo devagar. */
+function tremor(em = 0, vol = .8, dur = .8) {
+  if (!ctx || !chiado || !mestre || !sala) return;
+  const t = ctx.currentTime + em, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), f2 = ctx.createBiquadFilter(), g = ctx.createGain(), am = ctx.createGain();
+  s.buffer = chiado; f.type = 'lowpass'; f.frequency.setValueAtTime(700, t); f.frequency.exponentialRampToValueAtTime(180, t + dur);
+  f2.type = 'peaking'; f2.frequency.value = 240; f2.gain.value = 9; f2.Q.value = 1;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol * .75, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  // chacoalhar: o volume treme ~22 vezes por segundo, como chão vibrando
+  const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.type = 'triangle'; lfo.frequency.setValueAtTime(26, t); lfo.frequency.linearRampToValueAtTime(14, t + dur);
+  am.gain.value = .55; lg.gain.value = .45; lfo.connect(lg); lg.connect(am.gain);
+  s.connect(f); f.connect(f2); f2.connect(am); am.connect(g); g.connect(mestre);
+  const e = ctx.createGain(); e.gain.value = .4; g.connect(e); e.connect(sala);
+  s.start(t, Math.random()); s.stop(t + dur + .05); lfo.start(t); lfo.stop(t + dur + .05);
+}
+/** Torrões de terra e grama caindo depois da batida. */
+function torroes(em = 0, vol = .8, n = 8) {
+  if (!ctx) return;
+  for (let i = 0; i < n; i++) {
+    const quando = em + .05 + Math.pow(Math.random(), 1.6) * .55;
+    sopro({ tipo: 'bandpass', f: 1200 + Math.random() * 2600, q: 2.5, dur: .02 + Math.random() * .03, vol: (.05 + Math.random() * .08) * vol, em: quando, ataque: .001 });
+  }
+}
+/** Arquibancada gritando: um "UÔÔ!" curto da massa, por cima da torcida que estiver tocando. */
+let ultimoGrito = -1e9;
+function grito(em = 0, forca = .6) {
+  if (!ctx) return;
+  const agora = performance.now(); if (agora - ultimoGrito < 700) return; ultimoGrito = agora;
+  const dur = .9 + forca * .9;
+  sopro({ tipo: 'bandpass', f: 520, ate: 820, q: 1.3, dur, vol: .3 * forca, em, ataque: .12, eco: .6 });          // "UÔÔ"
+  sopro({ tipo: 'bandpass', f: 1100, ate: 1500, q: 1.6, dur: dur * .85, vol: .16 * forca, em: em + .03, ataque: .1, eco: .6 });
+  sopro({ tipo: 'bandpass', f: 2500, ate: 2900, q: 2, dur: dur * .7, vol: .06 * forca, em: em + .05, ataque: .1, eco: .5 });
+  if (torcida) { const n = torcida.nivel; nivelTorcida(Math.min(1, n + .25 * forca), .08); setTimeout(() => voltarTorcida(.9), (em + dur * .6) * 1000); }
+}
+
 // Escala pentatônica maior em Dó: qualquer sequência soa bem, por isso a contagem fica "viciante".
 const PENTA = [523.3, 587.3, 659.3, 784, 880, 1046.5, 1174.7, 1318.5, 1568, 1760, 2093, 2349.3, 2637];
 
@@ -182,11 +233,16 @@ export const som = {
   queda: efeito('queda', 60, () => { sopro({ tipo: 'bandpass', f: 1900, ate: 300, q: .7, dur: .42, vol: .34, ataque: .2 }); }),
   /** Carta batendo no gramado. força 0–1: grave que treme, estalo macio e terra caindo depois. */
   impacto: efeito('impacto', 45, (forca = 1, em = 0) => {
-    const v = .35 + forca * .65;
-    tom({ f: 140, ate: 38, dur: .32 + forca * .22, vol: .9 * v, em, eco: .3 * forca, ataque: .003 });
-    tom({ f: 220, ate: 110, dur: .09, vol: .3 * v, em, ataque: .002 });
-    sopro({ tipo: 'lowpass', f: 1200, ate: 140, dur: .18, vol: .6 * v, em, eco: .25 * forca });
-    sopro({ tipo: 'bandpass', f: 800, ate: 380, q: .6, dur: .45, vol: .07 * v, em: em + .05, ataque: .06 });
+    // Card batendo no gramado: estalo seco + "tum" com corpo (audível até na caixinha do celular) + a terra tremendo
+    // por quase um segundo + torrões e grama espirrando. E a arquibancada reage.
+    const v = .4 + forca * .6;
+    sopro({ tipo: 'bandpass', f: 2600, q: .9, dur: .03, vol: .55 * v, em, ataque: .001 });                 // estalo
+    tom({ f: 420, ate: 160, dur: .07, vol: .35 * v, em, ataque: .001 });                                    // batida
+    baque(em, v, .5 + forca * .4);                                                                          // corpo grave
+    sopro({ tipo: 'lowpass', f: 1600, ate: 160, dur: .22, vol: .7 * v, em, eco: .3 * forca });              // ar deslocado
+    tremor(em + .02, v, .55 + forca * .45);                                                                 // terra tremendo
+    torroes(em + .04, v, Math.round(4 + forca * 8));                                                        // terra caindo
+    if (forca >= .3) grito(em + .06, .35 + forca * .5);
   }),
   /** Refletor ligando: o "tum" do disjuntor e um ar subindo. */
   refletor: efeito('refletor', 90, () => {
@@ -326,6 +382,20 @@ function criarTorcida() {
   return t;
 }
 
+/** Onda da torcida: a massa sobe por 1–2 s num coro de vogais e volta. */
+function onda(em: number, forca: number) {
+  if (!ctx || !chiado || !mestre || !sala) return;
+  const dur = 1.2 + Math.random() * 1.2, base = 380 + Math.random() * 260;
+  [[base, 1.4, .16], [base * 2.1, 1.8, .08], [base * 4.2, 2.4, .03]].forEach(([fq, q, v], k) => {
+    const s = ctx!.createBufferSource(), f = ctx!.createBiquadFilter(), g = ctx!.createGain(), p = ctx!.createStereoPanner();
+    s.buffer = chiado; f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(fq, em); f.frequency.linearRampToValueAtTime(fq * 1.25, em + dur * .5); f.frequency.linearRampToValueAtTime(fq * 1.1, em + dur);
+    p.pan.value = Math.random() * 1.2 - .6;
+    g.gain.setValueAtTime(.0001, em); g.gain.exponentialRampToValueAtTime(v * forca, em + dur * .35); g.gain.exponentialRampToValueAtTime(.0001, em + dur);
+    s.connect(f); f.connect(g); g.connect(p); p.connect(mestre!); const e = ctx!.createGain(); e.gain.value = .5; g.connect(e); e.connect(sala!);
+    s.start(em, Math.random() * 1.5); s.stop(em + dur + .05); void k;
+  });
+}
+
 function palma(em: number, vol: number, pan = 0) {
   if (!ctx || !chiado || !mestre) return;
   const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), p = ctx.createStereoPanner();
@@ -354,6 +424,8 @@ function caixa(em: number, vol: number) {
 /** A cada colcheia (~100 bpm): palmas soltas pela arquibancada e, com a festa alta, a charanga. */
 function agendar(t: NonNullable<typeof torcida>, em: number) {
   const n = t.nivel, b = t.batida++ % 16;
+  // de tempos em tempos a arquibancada se levanta sozinha ("uôôô", "vai Tigre"): o fundo nunca fica parado
+  if (n > .08 && Math.random() < .028) onda(em, .35 + n * .9);
   // palmas soltas: mais gente batendo palma quanto mais quente
   const soltas = Math.floor(n * 6 * Math.random());
   for (let i = 0; i < soltas; i++) palma(em + Math.random() * .15, .02 + n * .05, Math.random() * 1.6 - .8);

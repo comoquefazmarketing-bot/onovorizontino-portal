@@ -12,7 +12,7 @@ import SalvoNaConta from '../SalvoNaConta';
 import dynamic from 'next/dynamic';
 import NumeroRolante from '../NumeroRolante';
 import { vibrar } from '@/lib/tigre-fc/vibrar';
-import { som } from '@/lib/tigre-fc/som';
+import { ambiente, som } from '@/lib/tigre-fc/som';
 
 interface Estado {
   formacao: string;
@@ -51,6 +51,8 @@ export default function TimeDosSonhos() {
   const completoAntes = useRef(false);
 
   useEffect(() => { setEstado(carregar()); setPronto(true); }, []);
+  // Arquibancada viva ao fundo enquanto o torcedor monta o time (grita quando o card cai no campo)
+  useEffect(() => { ambiente(.22); return () => ambiente(null); }, []);
   // Save na nuvem trouxe o time salvo na conta (outro aparelho)
   useEffect(() => {
     const h = (e: Event) => { if ((e as CustomEvent<string[]>).detail?.includes(STORAGE)) setEstado(carregar()); };

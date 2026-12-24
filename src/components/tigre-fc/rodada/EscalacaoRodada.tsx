@@ -66,8 +66,8 @@ const fmtData = (iso: string) => new Date(iso).toLocaleString('pt-BR', {
 function Contagem({ ate }: { ate: string }) {
   const [agora, setAgora] = useState(() => Date.now());
   useEffect(() => { const t = setInterval(() => setAgora(Date.now()), 1000); return () => clearInterval(t); }, []);
-  // Murmúrio de estádio bem baixinho enquanto o torcedor escala (sobe na hora do gol e da festa)
-  useEffect(() => { ambiente(.12); return () => ambiente(null); }, []);
+  // Clima de estádio enquanto o torcedor escala: arquibancada viva ao fundo, que grita quando o card cai no campo
+  useEffect(() => { ambiente(.22); return () => ambiente(null); }, []);
   const falta = Math.max(0, new Date(ate).getTime() - agora);
   const d = Math.floor(falta / 86400000), h = Math.floor(falta / 3600000) % 24, m = Math.floor(falta / 60000) % 60, s = Math.floor(falta / 1000) % 60;
   const cel = (v: number, r: string) => (
