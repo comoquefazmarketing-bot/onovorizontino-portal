@@ -61,6 +61,7 @@ function Tela({ s, onFechar }: { s: Subida; onFechar: () => void }) {
     const t = setTimeout(() => {
       navigator.vibrate?.(s.mudouPatente ? [40, 60, 120] : 40);
       som.encaixe(1.3); if (s.mudouPatente) som.patente(); else som.moeda();
+      if (s.mudouPatente && s.patente.startsWith('Imortal')) setTimeout(() => som.tigre(), 1200); // topo: o rugido do Tigre
       import('canvas-confetti').then(({ default: confete }) => {
         const cores = ['#F5C400', '#fff1a8', '#ffffff', corDe(s.patente)];
         confete({ particleCount: s.mudouPatente ? 160 : 70, spread: 100, startVelocity: 55, origin: { y: 0.45 }, colors: cores, zIndex: 3600 });

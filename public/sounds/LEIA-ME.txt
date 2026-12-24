@@ -1,14 +1,17 @@
-Gravações opcionais dos sons do Tigre FC. Se um arquivo existir aqui, o jogo toca a gravação; se não existir,
-toca o som criado no código (nada quebra). Use só gravações de licença livre (CC0) ou próprias, nunca sons de
-jogos (EA, Konami) ou de transmissões de TV.
+Sons do Tigre FC (gravações reais). Todos do Pixabay, sob a Licença de Conteúdo do Pixabay
+(uso comercial liberado, sem atribuição obrigatória): https://pixabay.com/service/license-summary/
+Cortados, nivelados e convertidos para mp3. Se um arquivo faltar, o jogo usa o som feito no código.
 
-torcida-rugido.mp3    explosão curta da arquibancada (gol, acerto no quiz)   3 a 4 s, estéreo, 128 kbps
-torcida-ambiente.mp3  murmúrio de estádio em loop (escalação)               20 a 30 s, estéreo, 128 kbps, emenda sem pulo
-rede.mp3              bola estufando a rede                                  0,5 a 1 s, mono, 128 kbps
-apito-curto.mp3       um apito curto de árbitro (erro, alerta)               0,3 a 0,6 s, mono, 128 kbps
-apito-final.mp3       apito final, longo ou triplo                           1 a 2 s, mono, 128 kbps
-impacto-curto.mp3     batida curta e seca (encaixe do jogador, capitão)      0,3 a 1 s, mono, 128 kbps
-transicao.mp3         whoosh de troca de tela                                0,3 a 0,6 s, estéreo, 128 kbps
-aba.mp3               swoosh curtinho de troca de aba                        0,1 a 0,3 s, mono, 128 kbps
-
-Volume: normalize cada arquivo com pico perto de -1 dB. Corte o silêncio do começo (o som tem que sair na hora).
+arquivo                origem no Pixabay (título, autor, id)
+torcida-rugido.mp3     Crazy Soccer Crowd Cheering, freesound_community, 72194
+torcida-ambiente.mp3   Soccer Stadium 10, freesound_community, 6709 (loop de 20 s)
+rede.mp3               A football hits the net, goal, forza1903, 313216
+apito-curto.mp3        Referee whistle blow, gymnasium, freesound_community, 6320
+apito-final.mp3        Referee Whistle, charlesheffley009, 568615
+impacto-curto.mp3      Low Thumpy Kick Reverb Hit, black_kumizhi, 494833
+especial.mp3           Sci-fi cinematic impact heavy sub bass, chrysalyn, 577598
+boom.mp3               Big Impact, soundreality, 656083
+rugido-tigre.mp3       Deep Aggressive Tiger Growl and Rumble, jerryblessed, 540365
+cravar.mp3             Hard Heavy Impact, dragon-studio, 515256
+transicao.mp3          Short whoosh swipe sound effect, biww, 561941
+aba.mp3                Short whoosh swipe sound effect, biww, 561941 (trecho curto)

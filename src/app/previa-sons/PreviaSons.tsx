@@ -52,6 +52,8 @@ const GRUPOS: Grupo[] = [
       { nome: 'Revelação do olheiro', onde: 'Rufar a cada pista (bandeira, posição, clube) e o card aparecendo', tocar: (m) => { [0, 750, 1500].forEach((ms, i) => depois(ms, () => m.som.tambor?.(.45 + i * .15))); depois(2250, () => m.som.capitao?.()); }, soNovo: true },
       { nome: 'Carrossel de cards', onde: 'Trazer um card do elenco para a frente', tocar: (m) => m.som.deslize?.(.5), soNovo: true },
       { nome: 'Aceitar duelo', onde: 'Encaixe pesado ao aceitar o desafio', tocar: (m) => m.som.encaixe?.(1.2), soNovo: true },
+      { nome: 'Rugido do Tigre', onde: 'Time dos Sonhos completo, patente Imortal e fim da entrada em campo', tocar: (m) => m.som.tigre?.(), soNovo: true },
+      { nome: 'Cravar boato', onde: 'Batida seca ao cravar um palpite de contratação', tocar: (m) => m.som.cravar?.(), soNovo: true },
     ],
   },
   {

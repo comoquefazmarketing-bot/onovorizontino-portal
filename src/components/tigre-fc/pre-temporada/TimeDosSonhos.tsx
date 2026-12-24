@@ -89,6 +89,7 @@ export default function TimeDosSonhos() {
     const completo = preenchidos === 11;
     if (completo && !completoAntes.current) {
       setTimeout(() => som.festa(), 900);
+      setTimeout(() => som.tigre(), 2200); // time completo: o rugido do Tigre
       import('canvas-confetti').then((m) => m.default({ particleCount: 140, spread: 75, origin: { y: 0.7 }, colors: ['#F5C400', '#ffffff', '#000000'] })).catch(() => {});
       setAviso('Time completo! Toque num jogador para escolher o capitão (ele ganha o card LENDA dourado) e compartilhe.');
     }

@@ -560,6 +560,10 @@ export const ARQUIVOS = {
   impacto: '/sounds/impacto-curto.mp3',      // batida curta e seca (encaixe do jogador, capitão, herói)
   transicao: '/sounds/transicao.mp3',        // whoosh de troca de tela
   aba: '/sounds/aba.mp3',                    // swoosh curtinho de troca de aba
+  especial: '/sounds/especial.mp3',          // impacto sci-fi grave (carta especial: capitão e herói)
+  boom: '/sounds/boom.mp3',                  // impacto de meteoro (entrada em campo)
+  rugidoTigre: '/sounds/rugido-tigre.mp3',   // rugido curto de tigre (Time dos Sonhos completo, patente Imortal, fim da entrada)
+  cravar: '/sounds/cravar.mp3',              // batida seca de cravar palpite de boato
 } as const;
 type Arquivo = keyof typeof ARQUIVOS;
 const arquivos: Partial<Record<Arquivo, AudioBuffer>> = {};
@@ -579,6 +583,8 @@ function buscarArquivos() {
 }
 /** Toca o arquivo real se existir; devolve false para o chamador usar o som sintetizado. */
 function arquivo(nome: Arquivo, o: Toque = {}) { const b = arquivos[nome]; return b ? !!tocarBuffer(b, o) : false; }
+/** Só para testes: injeta uma gravação já decodificada. */
+export function _arquivo(nome: Arquivo, b: AudioBuffer) { arquivos[nome] = b; }
 /** Quais arquivos de /public/sounds foram encontrados (para a página de prévia). */
 export function arquivosEncontrados() { return (Object.keys(ARQUIVOS) as Arquivo[]).filter((n) => arquivos[n]); }
 
@@ -682,14 +688,14 @@ export const som = {
   }),
   /** Trocar de aba: deslize curto de card. */
   aba: efeito('aba', 120, (c, t) => {
-    if (arquivo('aba', { canal: 'ui', vol: .35, sala: .08 })) return;
+    if (arquivo('aba', { canal: 'ui', vol: .06, sala: .08 })) return;
     const d = via('ui', .1);
     sopro(c, d, { tipo: 'bandpass', f: 900, ate: 3800, q: 1, t, dur: .14, vol: .45, ataque: .09, pan: -.4, panAte: .4 });
     sopro(c, d, { tipo: 'highpass', f: 3600, t: t + .12, dur: .025, vol: .2, ataque: .001, pan: .4 });
   }),
   /** Troca de tela: whoosh moderno de card deslizando, da esquerda para a direita, com o "tac" no fim. */
   transicao: efeito('transicao', 250, (c, t) => {
-    if (arquivo('transicao', { canal: 'ui', vol: .4, sala: .1 })) return;
+    if (arquivo('transicao', { canal: 'ui', vol: .3, sala: .1 })) return;
     const d = via('ui', .15);
     sopro(c, d, { tipo: 'bandpass', f: 350, ate: 3600, q: .9, t, dur: .26, vol: .13, ataque: .17, pan: -.7, panAte: .7 });
     sopro(c, d, { tipo: 'highpass', f: 4200, ate: 2000, t: t + .14, dur: .14, vol: .03, pan: .5 });
@@ -705,7 +711,7 @@ export const som = {
     const d = via('sfx', .1), f = Math.min(1.5, Math.max(.3, forca));
     abaixar(.6, .15);
     // gravação de impacto, se existir, no lugar do tapa e do estalo; o grave do código fica por baixo dando peso
-    if (!arquivo('impacto', { vol: .6 * f, pan: pan * .5, sala: .1 })) {
+    if (!arquivo('impacto', { vol: .5 * f, pan: pan * .5, sala: .1 })) {
       sopro(c, d, { tipo: 'bandpass', f: varia(1350, .06), q: .8, t, dur: .022, vol: .3 * f, ataque: .0006, pan: pan * .5 }); // tapa do card
       sopro(c, d, { tipo: 'highpass', f: 3200, t, dur: .012, vol: .18 * f, ataque: .0005, pan: pan * .5 });                // estalo
     }
@@ -715,6 +721,7 @@ export const som = {
   /** Escolher o capitão: o encaixe mais pesado e a braçadeira brilhando. */
   capitao: efeito('capitao', 120, (c, t) => {
     som.encaixe(1.3);
+    arquivo('especial', { vol: .35, sala: .1, estadio: .15 }); // carta especial ativada
     const d = via('musica', .3, .15);
     [659.3, 830.6, 987.8, 1318.5].forEach((f, i) => sino(c, d, { f, t: t + .06 + i * .06, dur: .6, vol: .11, razao: 3.5, brilho: 1, pan: (i - 1.5) * .3 }));
     for (let i = 0; i < 4; i++) sino(c, d, { f: varia([1568, 2093, 2349, 2637][i], .01), t: t + .28 + i * .045, dur: .35, vol: .035, razao: 2.01, brilho: .6, pan: sorte(-.7, .7) });
@@ -722,6 +729,7 @@ export const som = {
   /** Escolher o herói: encaixe e dois sinos subindo. */
   heroi: efeito('heroi', 120, (c, t) => {
     som.encaixe(1.1);
+    arquivo('especial', { vol: .22, taxa: 1.08, sala: .1, estadio: .15 });
     const d = via('musica', .3);
     [784, 1174.7].forEach((f, i) => sino(c, d, { f, t: t + .08 + i * .08, dur: .55, vol: .13, razao: 3.5, brilho: 1 }));
   }),
@@ -770,13 +778,13 @@ export const som = {
   }),
   /** Erro / alerta: apito curto do árbitro. */
   errado: efeito('errado', 250, (c, t) => {
-    if (arquivo('apito', { vol: .45, sala: .1, estadio: .3 }) || amostra('apito', { vol: .45, estadio: .35 })) return;
+    if (arquivo('apito', { vol: .2, sala: .1, estadio: .3 }) || amostra('apito', { vol: .45, estadio: .35 })) return;
     tom(c, via('ui', .15), { f: 2700, t, dur: .25, vol: .08, ataque: .01 });
   }),
   /** Apito do árbitro. longo = apito final. */
   apito: efeito('apito', 400, (c, t, longo = 0) => {
-    if (!longo) { if (arquivo('apito', { vol: .8, sala: .1, estadio: .3 }) || amostra('apito', { vol: .8, estadio: .35 })) return; }
-    else if (arquivo('apitoFinal', { vol: .8, sala: .1, estadio: .3 })) return;
+    if (!longo) { if (arquivo('apito', { vol: .35, sala: .1, estadio: .3 }) || amostra('apito', { vol: .8, estadio: .35 })) return; }
+    else if (arquivo('apitoFinal', { vol: .35, sala: .1, estadio: .3 })) return;
     const d = via('sfx', .1, .4), dur = longo ? .65 : .22, o = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), am = c.createGain(), ag = c.createGain(), g = c.createGain();
     o.frequency.value = varia(2700, .02); lfo.frequency.value = sorte(26, 34); lg.gain.value = 140; ag.gain.value = .35; am.gain.value = .65;
     lfo.connect(lg); lg.connect(o.frequency); lfo.connect(ag); ag.connect(am.gain);
@@ -797,7 +805,8 @@ export const som = {
     const agora = performance.now(), emSerie = agora - ultimoBoom < 800; if (!emSerie) ultimoBoom = agora;
     const f = emSerie ? Math.max(.4, forca * .6) : Math.max(.75, forca);
     abaixar(emSerie ? .7 : .35, emSerie ? .2 : .45);
-    const tocou = amostra('boom', { vol: f, pan: pan * .6, em, estadio: emSerie ? .25 : .5, taxa: emSerie ? sorte(1.05, 1.18) : 1 });
+    const boomOpc = { vol: f * .75, pan: pan * .6, em, estadio: emSerie ? .25 : .5, taxa: emSerie ? sorte(1.05, 1.18) : 1 };
+    const tocou = arquivo('boom', boomOpc) || !!amostra('boom', { ...boomOpc, vol: f });
     if (!tocou) { const d = via('sfx', 0, .4); graveSat(c, d, { de: 120, ate: 38, t: t + em, dur: 1.2, vol: f, k: 6 }); sopro(c, d, { tipo: 'lowpass', f: 5000, ate: 110, t: t + em, dur: 1.6, vol: .8 * f, pan: pan * .5 }); }
     if (!emSerie) gritoTorcida(em + .12, .55 + forca * .45, pan);
   }),
@@ -829,6 +838,14 @@ export const som = {
   corneta: efeito('corneta', 400, (c) => { corneta(c, 0); }),
   /** Aplausos da torcida. */
   palmas: efeito('palmas', 300, () => { amostra('aplausos', { canal: 'torcida', vol: .8, estadio: .35 }); }),
+  /** Rugido de tigre: assinatura do jogo (Time dos Sonhos completo, patente Imortal, fim da entrada em campo). */
+  tigre: efeito('tigre', 2000, (c, t) => {
+    abaixar(.55, .5);
+    if (arquivo('rugidoTigre', { vol: .9, sala: .15, estadio: .35 })) return;
+    graveSat(c, via('sfx', 0, .4), { de: 95, ate: 55, t, dur: 1.1, vol: .5, k: 5, corte: 700, saida: .22 }); // sem a gravação, um rosnado grave
+  }),
+  /** Cravar palpite de boato: batida seca de carimbo. */
+  cravar: efeito('cravar', 150, () => { if (!arquivo('cravar', { vol: .5, sala: .1 })) som.encaixe(.8); }),
   /** Canto "TI-GRE! TI-GRE!" da arquibancada. */
   canto: efeito('canto', 2500, () => { amostra('tigre', { canal: 'torcida', vol: .9, estadio: .4 }); }),
 };

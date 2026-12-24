@@ -49,7 +49,7 @@ export default function VemOuNaoVem() {
   }, [d]);
 
   async function cravar(b: Boato, vem: boolean) {
-    setAviso(null); vibrar(35); som.encaixe(.8);
+    setAviso(null); vibrar(35); som.cravar();
     // Mostra na hora (otimista) e confirma com o servidor
     setD((x) => x && { ...x, boatos: x.boatos.map((y) => (y.id === b.id ? { ...y, meu: vem, vem: y.vem + (vem ? 1 : 0), naoVem: y.naoVem + (vem ? 0 : 1) } : y)) });
     try {
