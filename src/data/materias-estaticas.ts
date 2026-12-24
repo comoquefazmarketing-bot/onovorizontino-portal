@@ -6052,7 +6052,7 @@ const ZENATTI_LONDRINA = `
 </ul>
 
 <h2>Como fica no Placar do Mercado</h2>
-<p>Pela regra do portal, a saída entra como <strong>oficial</strong>, porque foi anunciada por um dos clubes envolvidos. Zenatti vai para a conta de saídas, marcado como empréstimo: ele continua sendo atleta do Tigre e pode voltar em 2028.</p>
+<p>Pela regra do portal, a saída entra como <strong>oficial</strong>, porque foi anunciada por um dos clubes envolvidos. Como é empréstimo, ele continua sendo atleta do Tigre e pode voltar em 2028.</p>
 
 <p>O movimento segue uma lógica que o Tigre já vinha usando com os jovens: emprestar para dar rodagem. Foi assim com o próprio Zenatti no Santo André, na Copa Paulista. Agora o passo é maior, numa temporada completa e com uma Série C nacional no caminho.</p>
 
@@ -6066,7 +6066,114 @@ const ZENATTI_LONDRINA = `
 <p class="m-credito">Fontes: anúncio do Londrina Esporte Clube, publicado pelo ge Paraná (22/12/2026), com idade, trajetória, jogos de 2026, reforços e calendário do Londrina; data de nascimento segundo Transfermarkt; entrevista exclusiva de Edgard Montemor ao Portal O Novorizontino; anúncios oficiais do FURIA Novorizontino (Carlos Eduardo e Pedro Perotti). Análise: Portal O Novorizontino. Arte de capa: Portal O Novorizontino, com foto de fundo Divulgação/FURIA Novorizontino.</p>
 `;
 
+const MIRASSOL_2_0_TRIO = `
+<p>O <strong>FURIA Novorizontino</strong> já tem três jogadores que defenderam o <strong>Mirassol</strong> em 2026 entre os reforços para a primeira Série A da sua história. O volante <strong>Neto Moura</strong>, o meia <strong>Eduardo</strong> e o atacante <strong>Carlos Eduardo</strong> deixaram o maior rival regional e chegaram a Novo Horizonte sem custo de transferência, como destacou o ge nesta quarta-feira (23).</p>
+
+<p>Os três anúncios saíram em oito dias: Carlos Eduardo em 14 de dezembro, Neto Moura na noite de 21 e Eduardo em 22. Com eles, o Tigre leva para a elite um pedaço do elenco que fez a melhor campanha da história do Leão no Brasileirão, o 4º lugar de 2025, e que disputou a primeira Libertadores do clube em 2026.</p>
+
+<div class="m-stats">
+  <div><b>3</b><span>reforços ex-Mirassol</span></div>
+  <div><b>8</b><span>chegadas oficiais no Placar do Mercado</span></div>
+  <div><b>R$ 0</b><span>em transferência, segundo o ge</span></div>
+  <div><b>~100 km</b><span>entre Novo Horizonte e Mirassol</span></div>
+</div>
+
+<h2>Quem são os três</h2>
+
+<div class="m-painel">
+  <h3>Neto Moura · volante · 30 anos</h3>
+  <p>O jogador que mais vezes vestiu a camisa do Mirassol: <b>200 partidas</b>, segundo o ge. Alagoano de Atalaia, revelado pelo Sport, esteve no título da Série D de 2020, no acesso à elite, no 4º lugar de 2025 e na estreia na Libertadores. Na temporada de 2026, fez 42 jogos, 34 como titular. Anunciado pelo Tigre em 21/12. <a href="/noticias/neto-moura-oficial-furia-novorizontino-volante-recordista-mirassol">Leia a matéria completa</a>.</p>
+</div>
+
+<div class="m-painel">
+  <h3>Eduardo · meia · 37 anos</h3>
+  <p>Artilheiro do Mirassol em 2026, com <b>11 gols em 44 jogos</b>, segundo o próprio Novorizontino. Campeão da Libertadores e do Brasileirão pelo Botafogo em 2024, passou pelo Cruzeiro em 2025 e é conhecido no mundo árabe como "Sheik Cadu". Nasceu em 17 de outubro de 1989 e faz 38 anos durante a temporada. Anunciado em 22/12. <a href="/noticias/eduardo-oficial-furia-novorizontino-meia-campeao-libertadores-artilheiro-mirassol">Leia a matéria completa</a>.</p>
+</div>
+
+<div class="m-painel">
+  <h3>Carlos Eduardo · atacante · 30 anos</h3>
+  <p>Revelado pelo Goiás, campeão da Sul-Americana de 2021 pelo Athletico-PR, passou por Palmeiras, Red Bull Bragantino e futebol de Portugal e da Turquia. No Mirassol desde junho de 2025, fez 62 jogos, com 4 gols e 7 assistências, segundo a Gazeta Esportiva e o ogol. Foi o primeiro dos três anunciado, em 14/12. <a href="/noticias/carlos-eduardo-oficial-furia-novorizontino-atacante">Leia a matéria completa</a>.</p>
+</div>
+
+<p>Um alerta para não confundir: o meia Eduardo também se chama Carlos Eduardo no registro (Carlos Eduardo de Oliveira Alves). No elenco, os dois vão ser tratados como <strong>Eduardo</strong>, o meia, e <strong>Carlos Eduardo</strong>, o atacante.</p>
+
+<h2>Sem custo de transferência</h2>
+<p>O ponto que o ge destacou é financeiro. Os três tinham contratos que terminavam com o fim da temporada no Mirassol, e por isso o Tigre não precisou pagar nada ao rival para tirá-los de lá. Salários e duração dos contratos não foram divulgados pelo clube.</p>
+
+<p>Para um estreante na elite, com orçamento bem menor que o da maioria da Série A, contratar atletas com rodagem de primeira divisão sem gastar com transferência é um atalho importante. O próprio executivo Edgard Montemor, em <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">entrevista exclusiva ao portal</a>, falou do orçamento muito inferior ao dos rivais da elite e da busca por reforços em todas as posições.</p>
+
+<h2>Rival em campo, modelo fora dele</h2>
+<p>A relação entre os dois clubes é de rivalidade em campo e de admiração fora dele. Segundo o ge, o investidor Roberto de Biasi citou o Mirassol como exemplo na apresentação da parceria com a FURIA, reconhecendo que o vizinho está à frente e dizendo que o Tigre precisa copiar o que o rival faz de bom.</p>
+
+<p>Não é difícil entender por quê. O Mirassol saiu da Série D, em 2020, para o 4º lugar da Série A em cinco anos, com uma estrutura enxuta e um elenco de jogadores experientes. É exatamente o caminho que o FURIA Novorizontino tenta repetir a partir de 2027.</p>
+
+<ol class="m-linha">
+  <li><time>14.12</time><div><b>Carlos Eduardo</b>Primeiro ex-Mirassol anunciado, no mesmo dia do zagueiro Jefferson Maciel.</div></li>
+  <li><time>19.12</time><div><b>Dupla encaminhada</b>O portal contou que Neto Moura e Eduardo estavam perto do Tigre, segundo o ge e o jornalista Lucas Rossafa.</div></li>
+  <li><time>21.12</time><div><b>Neto Moura</b>Anúncio oficial às 21h, no Instagram do clube.</div></li>
+  <li><time>22.12</time><div><b>Eduardo</b>"Tem reforço campeão no Tigre!", escreveu o clube no anúncio.</div></li>
+</ol>
+
+<h2>Rivais na elite pela primeira vez</h2>
+<ul>
+  <li><strong>Distância:</strong> Mirassol e Novo Horizonte ficam a cerca de 100 km uma da outra, na região de São José do Rio Preto.</li>
+  <li><strong>Série A 2027:</strong> pela primeira vez, os dois vão disputar juntos a elite do Brasileirão, e o clássico regional vai valer pontos na primeira divisão.</li>
+  <li><strong>Calendário:</strong> o Tigre já está em pré-temporada para a estreia no Paulistão, no sábado, 9 de janeiro, às 16h, contra o Corinthians, em Itaquera.</li>
+</ul>
+
+<h2>Como o trio pode entrar no time</h2>
+<p>No meio-campo do técnico Enderson Moreira, Neto Moura é candidato natural a uma vaga de volante, ao lado de nomes como Léo Naldi, que renovou até 2029. Eduardo tende a disputar a função de meia central, atrás do centroavante, onde chega com o peso de artilheiro do Mirassol no ano.</p>
+
+<p>Carlos Eduardo é o mais versátil: pode jogar aberto pelos lados ou como referência. Com a saída de Robson, que não renovou, segundo a Placar, e a promessa de Montemor de trazer dois centroavantes, ele chega para disputar posição num ataque que ainda deve ganhar reforços. O centroavante Pedro Perotti, ex-Sport, já foi anunciado.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que o trio resolve</h3>
+    <p>Experiência de Série A, liderança no vestiário e conhecimento da realidade de um clube de cidade pequena no topo do futebol.</p>
+  </div>
+  <div class="m-painel">
+    <h3>O que ainda falta</h3>
+    <p>Zagueiro para o lugar de Patrick, que o presidente diz estar vendido ao São Paulo, e o segundo centroavante. Gui Negão segue em negociação.</p>
+  </div>
+</div>
+
+<h2>Análise do portal (opinião)</h2>
+<p>O apelido "Mirassol 2.0" é provocação, mas tem fundamento. O Mirassol provou que um clube do interior, bem organizado, pode chegar à Série A e ficar entre os quatro primeiros. O Tigre está comprando parte desse conhecimento: jogadores que sabem como é a elite e que conhecem de perto a rotina de um clube de cidade pequena.</p>
+
+<p>O risco é a idade. Eduardo faz 38 anos durante a temporada e vai precisar ser bem administrado num calendário com Paulistão, Copa do Brasil e 38 rodadas de Brasileirão. Neto Moura e Carlos Eduardo, com 30, estão no auge físico de quem já tem muita quilometragem.</p>
+
+<p>Mesmo assim, o saldo é positivo: três atletas com experiência de Série A, sem custo de transferência, em setores que precisavam de liderança. E há um efeito simbólico que a torcida vai sentir no primeiro clássico: ver no meio-campo do Tigre o recordista de jogos do rival e o artilheiro dele em 2026.</p>
+
+<p>Todas as chegadas, saídas e negociações estão no <a href="/mercado">Placar do Mercado 2027</a>.</p>
+
+<p class="m-credito">Fontes: ge (23/12/2026), recorte do trio sem custo de transferência e fala de Roberto de Biasi; anúncios oficiais do FURIA Novorizontino (Carlos Eduardo em 14/12, Neto Moura em 21/12 e Eduardo em 22/12); números de Neto Moura e Eduardo segundo o ge e o FURIA Novorizontino; números de Carlos Eduardo segundo a Gazeta Esportiva e o ogol; entrevista exclusiva de Edgard Montemor ao Portal O Novorizontino. Análise: Portal O Novorizontino. Fotos dos jogadores: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-mirassol-2-0-trio',
+    titulo: 'Mirassol 2.0? FURIA Novorizontino já tem trio do rival para a Série A',
+    slug: 'mirassol-2-0-furia-novorizontino-trio-neto-moura-eduardo-carlos-eduardo',
+    categoria: 'Mercado',
+    resumo_ia: 'Neto Moura, Eduardo e Carlos Eduardo deixaram o Mirassol e chegaram ao FURIA Novorizontino sem custo de transferência, segundo o ge. São três das oito chegadas oficiais do Tigre para a primeira Série A. Veja quem são, como podem entrar no time, a admiração pelo rival e a análise do portal.',
+    titulo_seo: 'Mirassol 2.0? Novorizontino tem trio do rival para 2027',
+    descricao_seo: 'Neto Moura, Eduardo e Carlos Eduardo trocaram o Mirassol pelo FURIA Novorizontino sem custo de transferência. Veja quem são e como entram no time da Série A.',
+    palavras_chave: ['Mirassol Novorizontino', 'Neto Moura Novorizontino', 'Eduardo Novorizontino', 'Carlos Eduardo Novorizontino', 'reforços Novorizontino 2027', 'FURIA Novorizontino Série A'],
+    faq: [
+      { pergunta: 'Quais jogadores do Mirassol foram para o Novorizontino?', resposta: 'O volante Neto Moura, o meia Eduardo e o atacante Carlos Eduardo, todos anunciados oficialmente pelo FURIA Novorizontino em dezembro de 2026.' },
+      { pergunta: 'O Novorizontino pagou ao Mirassol pelos três?', resposta: 'Não. Segundo o ge, os três chegaram sem custo de transferência, porque os contratos com o Mirassol terminavam com o fim da temporada. Salários e duração dos contratos não foram divulgados.' },
+      { pergunta: 'Quando o Novorizontino estreia em 2027?', resposta: 'No Paulistão, no sábado, 9 de janeiro, às 16h, contra o Corinthians, em Itaquera.' },
+    ],
+    enquete: { pergunta: 'Qual ex-Mirassol vai fazer mais falta ao rival?', opcoes: ['Neto Moura', 'Eduardo', 'Carlos Eduardo'] },
+    conteudo: MIRASSOL_2_0_TRIO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/mirassol-2-0-furia-novorizontino-trio-neto-moura-eduardo-carlos-eduardo.webp',
+    capa_mobile: '/img/materias/mirassol-2-0-furia-novorizontino-trio-neto-moura-eduardo-carlos-eduardo-mobile.webp',
+    credito_capa: 'Fotos dos jogadores: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-24T09:00:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (anúncios oficiais); ge',
+    fonte_url: 'https://www.gremionovorizontino.com.br/',
+  },
   {
     id: 'estatica-pedro-zenatti-londrina-2027',
     titulo: 'Pedro Zenatti deixa o FURIA Novorizontino e vai jogar 2027 no Londrina',
