@@ -6218,7 +6218,199 @@ const COPA_DO_BRASIL_2027 = `
 <p class="m-credito">Fontes: Regulamento Específico da Copa do Brasil 2027, calendário de 2027 (09/10/2026) e tabela da primeira fase (16/12/2026), da CBF; ge (cotas de 2026 e formato de 2027); Lance! (21/09/2026, premiação); Gazeta Esportiva (19/03/2026); Diário do Rodrigo Lima (28/02/2025); entrevista de Genilson Rocha Santos ao Vox Sports (22/12/2026). Análise: Portal O Novorizontino. Foto da capa: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
 `;
 
+const RAIO_X_ELENCO_ESQUADRAO = `
+<p class="m-credito">Análise · elenco do FURIA Novorizontino conferido no Placar do Mercado do portal (23/12) · números de ge, Transfermarkt, Sofascore, Agência Futebol Interior, FPF e Tudo Sobre Paulista · Arte de capa: Portal O Novorizontino, com fotos de divulgação do FURIA Novorizontino</p>
+
+<p>Faltam 16 dias para a estreia do <strong>FURIA Novorizontino</strong> no Paulistão, e o elenco que o técnico <strong>Enderson Moreira</strong> vai levar a Itaquera já tem forma. São 31 nomes no elenco que o portal acompanha, contando os que ainda têm contrato a definir e os dois campeões da Kings League integrados à pré-temporada, oito reforços oficiais e a mesma ideia de jogo que deu ao Tigre o título da Série B. O portal fez o raio-x do esquadrão no padrão de um relatório de scout: o modelo do técnico, cada setor, as três formações possíveis e o que esse grupo leva de vantagem para o Paulistão e para a primeira Série A da história.</p>
+
+<div class="m-stats">
+  <div><b>31</b><span>nomes no elenco</span></div>
+  <div><b>8</b><span>reforços oficiais</span></div>
+  <div><b>4-3-3</b><span>o desenho do título</span></div>
+  <div><b>67</b><span>gols na Série B 2026</span></div>
+</div>
+
+<div class="m-painel">
+  <h3>Como ler este raio-x</h3>
+  <p>Os fatos (contratos, números, saídas e chegadas) vêm de anúncios do clube e da imprensa, sempre com a fonte. As escalações e as notas de cada setor são <strong>análise do portal</strong>: não são escalação divulgada pelo clube nem informação da comissão técnica. Negociações sem anúncio aparecem como negociação, com o nome de quem informou.</p>
+</div>
+
+<h2>O modelo de Enderson: o 4-3-3 que virou o campeonato</h2>
+
+<p>Enderson Moreira não chega a 2027 como aposta. Pelo título de 2026, virou o primeiro técnico tetracampeão da Série B, segundo o Correio, e levou um clube à elite pela quarta vez, depois de Goiás, América-MG e Botafogo. O contrato foi renovado até o fim de 2027.</p>
+
+<p>O desenho mais usado na reta final do título foi o <strong>4-3-3</strong>. É o esquema registrado pelo site Tudo Sobre Paulista na vitória por 1 a 0 sobre o Criciúma, que deu a taça, e foi o mesmo apontado pelo Livescore na metade da competição, com Robson de referência e Rômulo e Vinícius Paiva ajudando na criação. A escalação da taça mostra a lógica: Jordi; Madson, Carlinhos, Eduardo Brock e Sander; Luís Oyama, Matheus Bianqui e Rômulo; Reidiney, Robson e Diego Galo.</p>
+
+<p>O técnico já mostrou que muda quando precisa. No fim de 2025, a jornalista Carolina Bertazzi descreveu o time de Enderson num 4-4-2, com dois volantes e dois meias para povoar o meio. E na semifinal do Paulistão de 2026, contra o Corinthians, o Tigre jogou com três no meio (Léo Naldi, Oyama e Bianqui), deixou o adversário com a bola e decidiu num contra-ataque, segundo o relato da Agência Futebol Interior.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que o time fez bem em 2026</h3>
+    <ul>
+      <li>Melhor ataque da Série B, com 67 gols.</li>
+      <li>Maior saldo, de 35 gols, e 14 jogos sem sofrer gol, segundo o Sofascore.</li>
+      <li>Gols espalhados: mais de dez jogadores diferentes marcaram nos jogos decisivos.</li>
+      <li>Segundo turno de campeão: 43 pontos, 39 gols marcados e 14 sofridos.</li>
+    </ul>
+  </div>
+  <div class="m-painel">
+    <h3>O que saiu daquele time</h3>
+    <ul>
+      <li>O trio de frente da maior parte do ano: Robson, Rômulo e Vinícius Paiva.</li>
+      <li>Rômulo, destaque da Série B com 12 gols e 10 assistências.</li>
+      <li>O zagueiro Patrick, vendido ao São Paulo, segundo o presidente.</li>
+      <li>Carlinhos, titular da zaga na final, de volta ao Noroeste.</li>
+    </ul>
+  </div>
+</div>
+
+<p>O retrato é claro: o Tigre manteve o técnico, o goleiro e o meio-campo, e perdeu quase tudo o que fazia gols. O executivo Edgard Montemor resumiu ao portal o perfil que o clube buscou para repor: <strong>"atletas com um perfil competitivo, agressivo, da mesma forma que foi esse ano"</strong>.</p>
+
+<h2>Raio-x setor por setor</h2>
+
+<h3>Goleiros: o setor que não precisou de mercado</h3>
+<p><strong>Jordi</strong> foi o goleiro da campanha do título e da semifinal contra o Corinthians, e tem contrato até o fim de 2027. <strong>César</strong> também tem vínculo para 2027. João Scapin, Lucas Ribeiro e Paulo Henrique tinham contrato até dezembro de 2026, e a situação deles ainda não foi anunciada pelo clube.</p>
+<p>Montemor disse ao portal que o clube buscava reforços em todas as posições, "menos goleiro, num primeiro momento". Na leitura do portal, é a posição mais estável do elenco: Jordi chega à Série A como dono da posição num time que passou 14 jogos sem sofrer gol na campanha.</p>
+
+<h3>Laterais: experiência dos dois lados, pouca reposição na direita</h3>
+<p>Pela direita, <strong>Madson</strong> renovou para 2027 e foi titular na conquista da Série B. Arthur Barbosa tem situação a definir. A contratação de <strong>Hereda</strong>, ex-CRB, foi dada como encaminhada pelo ge, pela Placar e pelo jornalista Lucas Rossafa, mas o clube ainda não anunciou.</p>
+<p>Pela esquerda está a disputa mais interessante do elenco. <strong>Sander</strong>, de 36 anos, renovou até o fim de 2027 e foi titular na reta final. <strong>Marcelo Hermes</strong>, de 31, chegou do Criciúma depois de 51 jogos em 2026, 49 como titular. Canhoto, tem experiência de Série A (Cruzeiro e Juventude) e de Europa (Benfica), e soma 26 assistências pelo Criciúma.</p>
+<ul>
+  <li><strong>Ponto forte:</strong> rodagem. Marcelo Hermes traz a experiência de Série A e de Europa, e Sander, a do time campeão.</li>
+  <li><strong>Atenção:</strong> sem Hereda, a lateral direita depende de Madson, que vai jogar Paulistão, Copa do Brasil e Série A.</li>
+</ul>
+
+<h3>Zagueiros: o setor mais mexido, e o mais alto</h3>
+<p>Da dupla do título, ficou <strong>Eduardo Brock</strong>, que tem contrato até o fim de 2027 e marcou na goleada de 5 a 1 sobre a Ponte Preta. Saíram Carlinhos e Patrick. Para repor, o clube trouxe três nomes de perfis diferentes:</p>
+<ul>
+  <li><strong>Jefferson Maciel</strong> (23 anos, ex-Avaí): 1,92 m, contrato até 2028. Formado no Ceará, passou pelo Botafogo e jogou na Europa, com 14 jogos pelo Portimonense e 16 pelo FK Kapaz.</li>
+  <li><strong>Lucas Ribeiro</strong> (27 anos, ex-Goiás): 43 jogos em 2026, campeão goiano. Revelado pelo Vitória, passou por Hoffenheim, Internacional e Ceará, segundo a Itatiaia.</li>
+  <li><strong>Kauan Alemão</strong> (19 anos): revelado no Tigre, volta do empréstimo ao Athletico-PR com o título da Copa Paraná e a estreia na Série A. Tem 1,86 m, segundo o Transfermarkt.</li>
+</ul>
+<p>Gabriel Bahia, que aparecia na provável escalação do Livescore na metade da Série B, tem contrato a definir. <strong>Dedo</strong>, defensor da FURIA na Kings League, treina com o grupo desde 17 de dezembro, mas o clube não falou em contrato nem em inscrição.</p>
+<p>Na leitura do portal, a zaga nova ganha em altura e em bola aérea, mas perde entrosamento. Brock deve ser a referência, e a segunda vaga fica entre Jefferson Maciel e Lucas Ribeiro, com Kauan como a aposta de futuro.</p>
+
+<h3>Meio-campo: a espinha dorsal que sobreviveu</h3>
+<p>É o setor que explica a confiança no projeto. O trio da semifinal contra o Corinthians continua junto:</p>
+<ul>
+  <li><strong>Léo Naldi</strong>: comprado do Vitória, renovou até 2029. Fez 42 jogos na Série B, com 2 gols e 2 assistências, segundo o Boa Informação.</li>
+  <li><strong>Luís Oyama</strong>: renovou para 2027 e marcou o gol da virada sobre o Fortaleza que garantiu o acesso.</li>
+  <li><strong>Matheus Bianqui</strong>: 43 jogos e 9 gols em 2026, a temporada mais artilheira da carreira, segundo o ge. A permanência em definitivo, até 2029, está encaminhada, segundo o ge, mas ainda não foi anunciada pelo clube.</li>
+</ul>
+<p>Atrás deles, o banco é forte. <strong>Juninho</strong>, autor do gol do título, tem contrato até 2028. E chegou <strong>Neto Moura</strong>, de 30 anos, o jogador com mais partidas na história do Mirassol, com 200 jogos, segundo o ge. Pelo Transfermarkt, ele soma 126 jogos de Série A e jogou 143 vezes como volante e 110 como meia central: serve ao primeiro e ao segundo homem do meio. Miguel Contiero, de 21 anos, completa o setor.</p>
+<p>Mais à frente estão <strong>Diego Galo</strong> e <strong>Tavinho</strong>, ambos com contrato até 2028, e Hector, de 21 anos. E chegou o nome mais experiente do elenco: <strong>Eduardo</strong>, de 37 anos, artilheiro do Mirassol em 2026, com 11 gols em 44 jogos, campeão da Libertadores e do Brasileirão pelo Botafogo em 2024. Pelos números do Transfermarkt, são 621 jogos e 162 gols na carreira, um gol a cada 256 minutos, marca rara para um meia.</p>
+<ul>
+  <li><strong>Ponto forte:</strong> o meio campeão foi mantido e ganhou rodagem de Série A.</li>
+  <li><strong>Atenção:</strong> falta o meia de último passe que Rômulo era. Eduardo é finalizador mais que armador, e vai fazer 38 anos durante a temporada.</li>
+</ul>
+
+<h3>Ataque: onde a reformulação mais pesou</h3>
+<p>Dos 15 jogadores que deixaram o clube, sete são atacantes, segundo o Placar do Mercado do portal. Para a frente, chegaram dois:</p>
+<ul>
+  <li><strong>Perotti</strong> (29 anos, ex-Sport): centroavante de área, fez 15 gols na Série B de 2026 e 18 na temporada pelo Sport, segundo o MeuSport. Um deles foi contra o próprio Tigre, na Ilha do Retiro. Assinou pré-contrato para 2027 e 2028.</li>
+  <li><strong>Carlos Eduardo</strong> (30 anos, ex-Mirassol): joga pelos lados ou de referência. No Mirassol, fez 62 jogos, com 4 gols e 7 assistências, segundo a Gazeta Esportiva e o ogol. Foi campeão da Sul-Americana de 2021 pelo Athletico-PR.</li>
+</ul>
+<p>Do grupo campeão ficaram <strong>Ronald Barcellos</strong>, que renovou, <strong>Reidiney</strong>, titular na final da Série B, e Jardiel, de 21 anos. <strong>Leleti</strong>, atacante da FURIA na Kings League, treina com o elenco, também sem contrato ou inscrição divulgados.</p>
+<p>O mercado ainda vai mexer no setor. O alvo principal é <strong>Gui Negão</strong>, de 19 anos, do Corinthians. Segundo a Itatiaia e o ge, os clubes alinharam um empréstimo de uma temporada. Mas o ge informou que o Erzurumspor, da Turquia, vai propor um empréstimo de seis meses com opção de compra, e o ogol cita também o interesse do Konyaspor. O comentarista Magrão, da Band, falou num prazo até 4 de janeiro para o Corinthians decidir. Montemor já tinha avisado ao portal: "A gente deve trazer dois centroavantes".</p>
+
+<h2>As três formações possíveis para 2027</h2>
+
+<p>Com o elenco de hoje, o portal desenhou três caminhos para Enderson. São exercícios a partir do que o técnico já usou, e não escalações divulgadas pelo clube.</p>
+
+<div class="m-painel">
+  <h3>1. O 4-3-3 do título, com caras novas</h3>
+  <p class="m-ficha">Jordi; Madson, Eduardo Brock, Jefferson Maciel e Marcelo Hermes; Léo Naldi, Luís Oyama e Matheus Bianqui; Carlos Eduardo, Perotti e Diego Galo.</p>
+  <p class="m-ficha-tec">Exercício do portal. Bianqui depende da permanência, encaminhada segundo o ge.</p>
+  <p>É o caminho da continuidade. O meio campeão fica intacto, e as mudanças estão onde o elenco perdeu: Perotti no lugar de Robson e Carlos Eduardo aberto, como Vinícius Paiva fazia. Diego Galo repete a função da final da Série B, partindo do lado para dentro.</p>
+</div>
+
+<div class="m-painel">
+  <h3>2. O 4-2-3-1 com Eduardo de camisa 10</h3>
+  <p class="m-ficha">Jordi; Madson, Lucas Ribeiro, Eduardo Brock e Sander; Neto Moura e Léo Naldi; Carlos Eduardo, Eduardo e Matheus Bianqui; Perotti.</p>
+  <p class="m-ficha-tec">Exercício do portal com os jogadores do elenco atual.</p>
+  <p>É o desenho que mais aproveita os reforços do Mirassol. Neto Moura e Naldi protegem a defesa, e Eduardo joga atrás do centroavante, perto da área, onde fez a temporada de artilheiro. Bianqui, que chega bem na área, vira meia pela esquerda. O custo é físico: o time perde um homem de marcação no meio.</p>
+</div>
+
+<div class="m-painel">
+  <h3>3. O 4-4-2 compacto, para jogar fora contra os grandes</h3>
+  <p class="m-ficha">Jordi; Madson, Jefferson Maciel, Lucas Ribeiro e Marcelo Hermes; Luís Oyama e Neto Moura; Eduardo e Tavinho; Carlos Eduardo e Perotti.</p>
+  <p class="m-ficha-tec">Exercício do portal, a partir do 4-4-2 que Enderson usou em 2025.</p>
+  <p>É a versão mais defensiva, com duas linhas de quatro, e a receita da semifinal de 2026: deixar o adversário com a bola e sair rápido. A dupla de frente combina o centroavante de área com um atacante que sabe abrir espaço pelos lados.</p>
+</div>
+
+<h2>As vantagens no Paulistão</h2>
+
+<p>O Paulistão de 2027 mantém o formato de 2026, segundo a Gazeta Esportiva: 16 clubes, oito jogos na primeira fase, os oito primeiros vão às quartas de final e os dois últimos caem. Num campeonato tão curto, a largada pesa, e o Tigre tem três trunfos.</p>
+<ul>
+  <li><strong>Um time que se conhece.</strong> Técnico, goleiro e meio-campo são os mesmos do vice-campeonato paulista de 2026. Num torneio de oito rodadas, entrosamento vale ponto.</li>
+  <li><strong>O Jorjão.</strong> Na primeira fase de 2026, o Tigre venceu os quatro jogos em casa, com oito gols marcados e um sofrido, segundo a tabela da FPF. Em 2027, Capivariano e Red Bull Bragantino vêm a Novo Horizonte logo depois da estreia.</li>
+  <li><strong>Gente que conhece o interior.</strong> Neto Moura, Eduardo e Carlos Eduardo defenderam o Mirassol e conhecem o calor, os gramados e as viagens do futebol do interior. Só Neto Moura soma 52 jogos de Paulistão, segundo o Transfermarkt.</li>
+</ul>
+<p>O lado de lá da conta é o calendário: três jogos em oito dias logo depois da pré-temporada, a começar pelo Corinthians, no sábado, 9 de janeiro, às 16h, em Itaquera. E boa parte do time vai fazer o primeiro jogo oficial junto justamente fora de casa.</p>
+
+<h2>As vantagens na Série A</h2>
+
+<p>Na elite, a régua sobe, e o elenco foi montado pensando nisso. A estreia é em casa, contra o Coritiba, em 27 ou 28 de janeiro, pela tabela básica da CBF. O primeiro clássico com o Mirassol está previsto para a 9ª rodada, no Jorjão.</p>
+<ul>
+  <li><strong>Rodagem de primeira divisão.</strong> Neto Moura tem 126 jogos de Série A. Eduardo foi campeão brasileiro e da Libertadores. Marcelo Hermes e Lucas Ribeiro também já jogaram a elite. Num elenco estreante, é o tipo de experiência que pesa nos jogos grandes.</li>
+  <li><strong>Altura na defesa.</strong> Com Jefferson Maciel (1,92 m) e Kauan Alemão (1,86 m) no grupo, a zaga ganha força nas bolas aéreas, que, na leitura do portal, costumam castigar os estreantes na elite.</li>
+  <li><strong>Um modelo testado contra os grandes.</strong> O Tigre de Enderson goleou o Palmeiras por 4 a 0 e eliminou Santos e Corinthians no Paulistão de 2026. O time sabe jogar sem a bola.</li>
+  <li><strong>Custo baixo.</strong> Os três ex-Mirassol chegaram sem custo de transferência, segundo o ge. Para um clube que, nas palavras de Montemor, tem orçamento muito inferior ao da maioria da Série A, isso deixa margem para fechar o elenco.</li>
+</ul>
+
+<h2>Os pontos fracos que o scout não esconde</h2>
+<ul>
+  <li><strong>Idade em setores-chave:</strong> Eduardo tem 37 anos e Sander, 36. Os dois vão precisar de minutagem controlada num ano com Paulistão, Copa do Brasil e 38 rodadas.</li>
+  <li><strong>Criação:</strong> nenhum reforço repete o perfil de Rômulo, de drible e último passe.</li>
+  <li><strong>Ataque curto:</strong> saíram oito jogadores de frente, contando Rômulo, e chegaram dois.</li>
+  <li><strong>Cartões:</strong> pelo Transfermarkt, Neto Moura tem 95 amarelos na carreira. Num campeonato de pontos corridos, suspensões no meio-campo custam caro.</li>
+  <li><strong>Lateral direita:</strong> sem Hereda anunciado, só Madson tem rodagem na posição.</li>
+</ul>
+
+<h2>Análise do portal (opinião)</h2>
+<p>O elenco do FURIA Novorizontino para 2027 tem uma qualidade rara para um estreante: uma identidade. O Tigre não precisou reinventar o time para subir de divisão. Manteve o técnico, o goleiro e o meio que ganharam a Série B, e foi ao mercado atrás de jogadores para o que saiu, quase sempre com experiência de elite e sem gastar com transferência. É a cartilha que o Mirassol usou para chegar ao 4º lugar da Série A.</p>
+<p>Na nossa leitura, o 4-3-3 continua sendo o ponto de partida mais lógico, porque preserva o trio Naldi, Oyama e Bianqui, que é o coração do time. O 4-2-3-1 com Eduardo é a cartada para os jogos em casa, quando o Tigre precisar propor o jogo. E o 4-4-2 compacto é o seguro para Itaquera e para as visitas aos grandes da Série A.</p>
+<p>O contraponto precisa ser dito com a mesma franqueza. Um time é tão bom quanto o seu ataque permite, e hoje o Tigre tem um centroavante de área, um atacante de lado e uma lista de nomes em negociação. Sem o segundo centroavante prometido por Montemor e sem um armador, o modelo que fez 67 gols na Série B corre o risco de virar um time sólido que marca pouco. A boa notícia é que ainda há tempo: o mercado de começo de ano costuma esquentar depois do Natal, e o caso Gui Negão deve se resolver até 4 de janeiro.</p>
+
+<h2>O que falta até a estreia</h2>
+<ol class="m-linha">
+  <li><time>02.01</time><div><b>Copinha</b>A base do Tigre estreia na Copa São Paulo de Futebol Júnior.</div></li>
+  <li><time>04.01</time><div><b>Prazo de Gui Negão</b>Data citada na Band para o Corinthians decidir entre o empréstimo ao Tigre e as propostas da Turquia.</div></li>
+  <li><time>09.01</time><div><b>Corinthians x FURIA Novorizontino</b>Estreia no Paulistão, às 16h, em Itaquera, segundo a tabela detalhada da FPF.</div></li>
+  <li><time>12.01</time><div><b>Primeiro jogo em casa</b>FURIA Novorizontino x Capivariano, às 19h, no Jorjão.</div></li>
+  <li><time>27/28.01</time><div><b>A primeira Série A</b>FURIA Novorizontino x Coritiba, no Jorjão, pela tabela básica da CBF.</div></li>
+</ol>
+
+<p>Quem chegou, quem saiu e quem está em negociação aparece no <a href="/mercado">Placar do Mercado</a>. O balanço do mercado está na matéria sobre a <a href="/noticias/mercado-furia-novorizontino-virada-do-ano-oito-reforcos-quinze-saidas-falta-ataque">virada do ano</a>, e o elenco por contrato, no <a href="/noticias/elenco-furia-novorizontino-2027-setor-por-setor">raio-x setor por setor de 20 de dezembro</a>. Para montar o seu time com este elenco, entre no <a href="/tigre-fc">Tigre FC</a>.</p>
+
+<p class="m-credito">Fontes: anúncios oficiais do FURIA Novorizontino (14/12 a 22/12); Placar do Mercado do Portal O Novorizontino (23/12); Edgard Montemor, em entrevista exclusiva ao portal; Tudo Sobre Paulista (escalação e esquema de Criciúma 0 x 1 Novorizontino, 14/11/2026); Livescore (16/07/2026); Carolina Bertazzi, no X (08/11/2025); Agência Futebol Interior (semifinal do Paulistão, 28/02/2026); Correio (recorde de Enderson Moreira); Sofascore (números da Série B 2026); ge (Bianqui, 21/12; Kauan Alemão, 21/12; trio do Mirassol, 23/12; Gui Negão, 23/12); ogol (Gui Negão, 23/12); Itatiaia (Lucas Ribeiro e Gui Negão); Band, Os Donos da Bola (21/12); Boa Informação (Léo Naldi); MeuSport (Perotti); Gazeta Esportiva e ogol (Carlos Eduardo; formato do Paulistão 2027); Transfermarkt (Neto Moura, Eduardo, Kauan Alemão); FPF (Paulistão 2026 e tabela de 2027); CBF (tabela básica da Série A 2027, 19/12). Escalações e notas por setor: análise do Portal O Novorizontino. Arte de capa: Portal O Novorizontino, com fotos de divulgação do FURIA Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-raio-x-elenco-esquadrao-enderson-2027',
+    titulo: 'Raio-x do elenco do FURIA Novorizontino: o esquadrão de Enderson para 2027',
+    slug: 'raio-x-elenco-furia-novorizontino-2027-esquadrao-enderson-moreira',
+    categoria: 'Análise',
+    resumo_ia: 'Oito reforços, o meio-campo campeão mantido e um ataque ainda em obras: o portal analisa o elenco do FURIA Novorizontino setor por setor, mostra três formações possíveis para Enderson Moreira e o que o Tigre leva de vantagem para o Paulistão e a Série A.',
+    titulo_seo: 'Elenco do Novorizontino 2027: raio-x e formações de Enderson',
+    descricao_seo: 'Raio-x do elenco do FURIA Novorizontino: o 4-3-3 do título, setor por setor, três formações possíveis e as vantagens no Paulistão e na Série A 2027.',
+    palavras_chave: ['elenco Novorizontino 2027', 'FURIA Novorizontino escalação', 'Enderson Moreira esquema tático', 'Novorizontino 4-3-3', 'Novorizontino Série A 2027', 'Novorizontino Paulistão 2027', 'reforços Novorizontino'],
+    faq: [
+      { pergunta: 'Qual esquema o Novorizontino de Enderson Moreira usa?', resposta: 'O 4-3-3 foi o desenho mais usado na reta final do título da Série B 2026, segundo o Tudo Sobre Paulista e o Livescore. Em 2025, Enderson também usou um 4-4-2 com dois volantes e dois meias.' },
+      { pergunta: 'Quantos reforços o FURIA Novorizontino anunciou para 2027?', resposta: 'Oito até 23 de dezembro: Jefferson Maciel, Carlos Eduardo, Lucas Ribeiro, Marcelo Hermes, Kauan Alemão (volta de empréstimo), Perotti, Neto Moura e Eduardo.' },
+      { pergunta: 'Quando o FURIA Novorizontino estreia em 2027?', resposta: 'No Paulistão, contra o Corinthians, no sábado, 9 de janeiro, às 16h, em Itaquera. Na Série A, a estreia é em casa contra o Coritiba, em 27 ou 28 de janeiro.' },
+    ],
+    enquete: { pergunta: 'Qual formação você quer ver na estreia contra o Corinthians?', opcoes: ['4-3-3 do título', '4-2-3-1 com Eduardo de 10', '4-4-2 com Perotti e Carlos Eduardo'] },
+    conteudo: RAIO_X_ELENCO_ESQUADRAO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/raio-x-elenco-furia-novorizontino-2027-esquadrao-enderson-moreira.webp',
+    capa_mobile: '/img/materias/raio-x-elenco-furia-novorizontino-2027-esquadrao-enderson-moreira-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino, com fotos de divulgação do FURIA Novorizontino',
+    criado_em: '2026-12-24T11:40:00-03:00',
+    fonte_nome: 'FURIA Novorizontino; ge; Transfermarkt; Agência Futebol Interior; FPF; CBF',
+    fonte_url: 'https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/',
+  },
   {
     id: 'estatica-copa-do-brasil-2027',
     titulo: 'Copa do Brasil 2027: quando o FURIA Novorizontino estreia e como funciona',
