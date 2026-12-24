@@ -2,6 +2,12 @@
 export type Correcao = { data: string; slug: string; titulo: string; oQue: string };
 export const CORRECOES: Correcao[] = [
   {
+    data: '2026-12-24',
+    slug: 'retrospectiva-2026-novorizontino-ano-do-acesso-mes-a-mes',
+    titulo: 'Retrospectiva 2026: do vice paulista ao título da Série B, o ano em que o Tigre chegou à elite',
+    oQue: 'A matéria dizia que a estreia no Paulistão seria em 10 de janeiro, data da tabela básica. A tabela detalhada da FPF, divulgada em 22 de dezembro, marcou o jogo para 9 de janeiro. O texto foi corrigido.',
+  },
+  {
     data: '2026-12-21',
     slug: 'kauan-alemao-volta-furia-novorizontino-titulo-copa-parana-athletico',
     titulo: 'Kauan Alemão volta ao FURIA Novorizontino campeão da Copa Paraná: "Pronto para novas oportunidades"',

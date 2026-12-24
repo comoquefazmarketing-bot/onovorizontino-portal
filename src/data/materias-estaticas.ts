@@ -1933,7 +1933,7 @@ const RETRO_2026_MES_A_MES = `<p>Final de Paulistão depois de 36 anos, título 
 
 <p>O mês foi de reformulação. Enderson Moreira e o executivo Edgard Montemor renovaram, assim como os laterais Madson e Sander, enquanto dez jogadores tiveram a saída confirmada. A diretoria projeta pelo menos dez reforços para a Série A. A reapresentação do elenco, que abre a pré-temporada, foi marcada para 16 de dezembro.</p>
 
-<p>2026 foi o ano em que o Tigre deixou de ser promessa. Em 2027, a missão é outra: ficar na elite. O Portal acompanha cada passo, e a primeira parada é a estreia no Paulistão, em 10 de janeiro, contra o Corinthians. Veja a <a href="/tabela">tabela da primeira fase</a>.</p>`;
+<p>2026 foi o ano em que o Tigre deixou de ser promessa. Em 2027, a missão é outra: ficar na elite. O Portal acompanha cada passo, e a primeira parada é a estreia no Paulistão, em 9 de janeiro, contra o Corinthians. Veja a <a href="/tabela">tabela da primeira fase</a>.</p>`;
 
 const NUMEROS_TITULO_2026 = `<p>Setenta e três pontos, o melhor ataque da competição e um técnico que entrou para a história da Série B. O título do Novorizontino em 2026 também se explica pelos números. O Portal O Novorizontino reuniu os principais.</p>
 
