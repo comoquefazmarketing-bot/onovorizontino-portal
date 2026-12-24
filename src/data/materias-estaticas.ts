@@ -1971,7 +1971,7 @@ const NUMEROS_TITULO_2026 = `<p>Setenta e três pontos, o melhor ataque da compe
 
 <p><strong>Criciúma 0 x 1 Novorizontino</strong>, em 14 de novembro, no Heriberto Hülse. Jordi; Madson (Iván Alvariño), Carlinhos, Eduardo Brock e Sander; Luís Oyama, Matheus Bianqui e Rômulo (Juninho); Reidiney (Ronald Barcellos), Robson (Carlão) e Diego Galo (Maykon Jesus). Técnico: Enderson Moreira. Gol: Juninho, aos 23 minutos do segundo tempo.</p>
 
-<p>Agora, os números que importam são outros: os pontos para ficar na Série A. A caminhada começa em 10 de janeiro, no Paulistão. Para relembrar o ano completo, leia <a href="/noticias/retrospectiva-2026-novorizontino-ano-do-acesso-mes-a-mes">a retrospectiva de 2026 mês a mês</a>.</p>`;
+<p>Agora, os números que importam são outros: os pontos para ficar na Série A. A caminhada começa no sábado, 9 de janeiro, no Paulistão. Para relembrar o ano completo, leia <a href="/noticias/retrospectiva-2026-novorizontino-ano-do-acesso-mes-a-mes">a retrospectiva de 2026 mês a mês</a>.</p>`;
 
 const JEFFERSON_MACIEL_ACORDO = `<p>O FURIA Novorizontino está perto de fechar com o zagueiro Jefferson Maciel, de 23 anos, que está de saída do Avaí. Segundo a Agência Futebol Interior, que publicou a informação na noite deste domingo (13), o Tigre já tem um acordo verbal com o jogador para a temporada de 2027. O clube ainda não oficializou a negociação.</p>
 <p>De acordo com a mesma reportagem, o vínculo previsto vai até o fim de 2028. Se o acerto se confirmar, Jefferson Maciel vai ser mais uma peça na montagem da defesa para a estreia do clube na Série A, que também passa pelo Paulistão e pela Copa do Brasil.</p>
@@ -5244,7 +5244,7 @@ const RETRO_2026_PARTE1_PAULISTAO = `
 </ul>
 
 <h2>O dado que pesa para 2027: o time do Paulistão foi desmontado</h2>
-<p>Aqui está o ponto que a torcida precisa ter em mente antes de 10 de janeiro. Dos quatro jogadores do Tigre na seleção do Paulistão de 2026, <strong>nenhum vai estar no elenco de 2027</strong>. E outros nomes importantes daquela campanha também saíram, pela lista do portal conferida com o clube e a imprensa:</p>
+<p>Aqui está o ponto que a torcida precisa ter em mente antes de 9 de janeiro. Dos quatro jogadores do Tigre na seleção do Paulistão de 2026, <strong>nenhum vai estar no elenco de 2027</strong>. E outros nomes importantes daquela campanha também saíram, pela lista do portal conferida com o clube e a imprensa:</p>
 <table class="m-tabela">
   <thead><tr><th>Jogador</th><th>No Paulistão 2026</th><th>Situação</th></tr></thead>
   <tbody>
@@ -5262,7 +5262,7 @@ const RETRO_2026_PARTE1_PAULISTAO = `
 <h2>Análise do portal (opinião)</h2>
 <p>Na opinião do portal, aquele Paulistão provou duas coisas. A primeira é que o modelo de jogo de Enderson Moreira funciona contra qualquer um quando o time joga em casa: 100% de aproveitamento, goleada no Palmeiras e vitória sobre o Corinthians, tudo no Jorjão. A segunda é que o elenco tinha peças fora da curva para o tamanho do clube, e por isso mesmo o mercado foi buscá-las.</p>
 <p>O desafio de 2027 é refazer o ataque. Robson e Rômulo somaram, só até a semifinal, 12 gols no Paulistão, pelos números da FPF. A diretoria trouxe nomes como Eduardo, artilheiro do Mirassol, e o centroavante Perotti, mas nenhum deles jogou ainda com esse grupo. A boa notícia é que a base defensiva e o técnico continuam, e foi assim que o Tigre construiu as duas campanhas de 2026.</p>
-<p>Há ainda um detalhe que dá o tom do recomeço: a estreia do Paulistão de 2027, em 10 de janeiro, vai ser justamente contra o Corinthians, o time eliminado naquela semifinal, agora em Itaquera.</p>
+<p>Há ainda um detalhe que dá o tom do recomeço: a estreia do Paulistão de 2027, no sábado, 9 de janeiro, às 16h, vai ser justamente contra o Corinthians, o time eliminado naquela semifinal, agora em Itaquera.</p>
 
 <h2>O que vem na série</h2>
 <p>A parte 2 da retrospectiva vai contar a Série B pelos jogos que viraram a campanha, da derrota para o Londrina na estreia até o gol de Juninho em Criciúma. Enquanto isso, o portal acompanha a montagem do elenco no <a href="/mercado">Placar do Mercado</a>, e a tabela completa do estadual está <a href="/noticias/paulistao-2027-tabela-novorizontino-oito-jogos-analise">nesta matéria</a>.</p>
