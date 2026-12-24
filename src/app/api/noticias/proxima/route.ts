@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { materiasPublicadas } from '@/data/materias-estaticas';
 import { htmlSeguro } from '@/lib/html-seguro';
+import { desligarLinksAgendados } from '@/lib/links-agendados';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,7 +13,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     materia: {
       slug: m.slug, titulo: m.titulo, categoria: m.categoria, resumo: m.resumo_ia ?? '', capa: m.imagem_capa ?? null,
-      credito: m.credito_capa ?? null, criado_em: m.criado_em, conteudo: htmlSeguro(m.conteudo),
+      credito: m.credito_capa ?? null, criado_em: m.criado_em, conteudo: desligarLinksAgendados(htmlSeguro(m.conteudo)),
       fonte_nome: m.fonte_nome ?? null, fonte_url: m.fonte_url ?? null,
     },
   }, { headers: { 'Cache-Control': 'public, s-maxage=60' } });

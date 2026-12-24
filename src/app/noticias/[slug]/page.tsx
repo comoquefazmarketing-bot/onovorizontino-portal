@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { desligarLinksAgendados } from '@/lib/links-agendados';
 import { getMateriaEstatica, materiasRelacionadas, type MateriaEstatica } from '@/data/materias-estaticas';
 import type { Metadata } from 'next';
 
@@ -421,7 +422,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
             prose-a:text-[#F5C400] prose-a:no-underline hover:prose-a:underline
             prose-blockquote:border-[#F5C400] prose-blockquote:text-zinc-300
             prose-img:rounded-xl"
-          dangerouslySetInnerHTML={{ __html: linkarElenco(htmlSeguro(post.conteudo)) }}
+          dangerouslySetInnerHTML={{ __html: linkarElenco(desligarLinksAgendados(htmlSeguro(post.conteudo))) }}
         />
         <AnuncioAdSense espaco="materia" />
         {seo.enquete && <EnqueteMateria slug={post.slug} pergunta={seo.enquete.pergunta} opcoes={seo.enquete.opcoes} />}

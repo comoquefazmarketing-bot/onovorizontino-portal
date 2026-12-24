@@ -59,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-br" className={`scroll-smooth ${barlow.variable} ${inter.variable}`}>
       <head>
-        <link rel="apple-touch-icon" href="/assets/icon-192.png" />
+        <link rel="apple-touch-icon" href="/img/icone-192.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
         {/* Feed RSS (no head de todas as páginas; pelo metadata sumiria nas páginas que definem o canonical):
