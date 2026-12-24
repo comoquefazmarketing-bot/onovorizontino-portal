@@ -6069,7 +6069,7 @@ const ZENATTI_LONDRINA = `
 const MIRASSOL_2_0_TRIO = `
 <p>O <strong>FURIA Novorizontino</strong> já tem três jogadores que defenderam o <strong>Mirassol</strong> em 2026 entre os reforços para a primeira Série A da sua história. O volante <strong>Neto Moura</strong>, o meia <strong>Eduardo</strong> e o atacante <strong>Carlos Eduardo</strong> deixaram o maior rival regional e chegaram a Novo Horizonte sem custo de transferência, como destacou o ge nesta quarta-feira (23).</p>
 
-<p>Os três anúncios saíram em oito dias: Carlos Eduardo em 14 de dezembro, Neto Moura na noite de 21 e Eduardo em 22. Com eles, o Tigre leva para a elite um pedaço do elenco que fez a melhor campanha da história do Leão no Brasileirão, o 4º lugar de 2025, e que disputou a primeira Libertadores do clube em 2026.</p>
+<p>Os três anúncios saíram em oito dias: Carlos Eduardo em 14 de dezembro, Neto Moura na noite de 21 e Eduardo em 22. Neto Moura e Carlos Eduardo participaram do 4º lugar do Leão no Brasileirão de 2025, a melhor campanha da história do clube. Eduardo chegou ao Mirassol em 2026, ano da primeira Libertadores do vizinho.</p>
 
 <div class="m-stats">
   <div><b>3</b><span>reforços ex-Mirassol</span></div>
@@ -6118,6 +6118,8 @@ const MIRASSOL_2_0_TRIO = `
 <ul>
   <li><strong>Distância:</strong> Mirassol e Novo Horizonte ficam a cerca de 100 km uma da outra, na região de São José do Rio Preto.</li>
   <li><strong>Série A 2027:</strong> pela primeira vez, os dois vão disputar juntos a elite do Brasileirão, e o clássico regional vai valer pontos na primeira divisão.</li>
+  <li><strong>Primeiro reencontro:</strong> FURIA Novorizontino x Mirassol, no Jorjão, pela 9ª rodada, previsto para 3, 4 ou 5 de abril.</li>
+  <li><strong>Volta:</strong> Mirassol x FURIA Novorizontino, pela 28ª rodada, previsto para 11, 12 ou 13 de setembro. As datas são da tabela básica da CBF e ainda podem mudar.</li>
   <li><strong>Calendário:</strong> o Tigre já está em pré-temporada para a estreia no Paulistão, no sábado, 9 de janeiro, às 16h, contra o Corinthians, em Itaquera.</li>
 </ul>
 
@@ -6149,7 +6151,99 @@ const MIRASSOL_2_0_TRIO = `
 <p class="m-credito">Fontes: ge (23/12/2026), recorte do trio sem custo de transferência e fala de Roberto de Biasi; anúncios oficiais do FURIA Novorizontino (Carlos Eduardo em 14/12, Neto Moura em 21/12 e Eduardo em 22/12); números de Neto Moura e Eduardo segundo o ge e o FURIA Novorizontino; números de Carlos Eduardo segundo a Gazeta Esportiva e o ogol; entrevista exclusiva de Edgard Montemor ao Portal O Novorizontino. Análise: Portal O Novorizontino. Fotos dos jogadores: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
 `;
 
+const COPA_DO_BRASIL_2027 = `
+<p>O <strong>FURIA Novorizontino</strong> vai estrear na <strong>Copa do Brasil de 2027</strong> direto na quinta fase, em confronto de ida e volta. A CBF reservou quatro datas para essa etapa: <strong>24 de fevereiro, 3 de março, 17 de março e 21 de abril</strong>. O adversário e a ordem dos mandos vão sair em sorteio, ainda sem data divulgada.</p>
+
+<p>A vaga direta é um prêmio do acesso. O regulamento coloca os 20 clubes da Série A na quinta fase, a última antes das oitavas de final. O Tigre escapa das quatro primeiras, todas em jogo único.</p>
+
+<div class="m-stats">
+  <div><b>5ª</b><span>fase de entrada</span></div>
+  <div><b>2</b><span>jogos, ida e volta</span></div>
+  <div><b>4</b><span>datas reservadas pela CBF</span></div>
+  <div><b>128</b><span>clubes na competição</span></div>
+</div>
+
+<h2>As quatro datas e o que há em volta delas</h2>
+<p>A CBF ainda não disse em quais datas o Tigre joga, mas deu uma pista. Os dias 24 de fevereiro e 3 de março coincidem com a Pré-Libertadores, e os clubes envolvidos nela vão usar as outras duas datas. O FURIA Novorizontino não disputa a Libertadores. Por isso, na leitura do portal, a tendência é jogar nas duas primeiras, a menos que o sorteio traga um adversário da Pré-Libertadores.</p>
+
+<table class="m-tabela">
+    <thead><tr><th>Data</th><th>O que o Tigre tem por perto</th></tr></thead>
+    <tbody>
+    <tr><td><b>24 de fevereiro</b></td><td>Reta final do Paulistão, se o time passar da primeira fase</td></tr>
+    <tr><td><b>3 de março</b></td><td>Semana da decisão do Paulistão, que termina em 7 de março</td></tr>
+    <tr><td><b>17 de março</b></td><td>Entre Corinthians, fora (13 a 15/3), e Vitória, em casa (20 ou 21/3), pela Série A</td></tr>
+    <tr><td><b>21 de abril</b></td><td>Entre Palmeiras, em casa (17 a 19/4), e Fortaleza, fora (24 a 26/4), pela Série A</td></tr>
+    </tbody>
+  </table>
+
+<p>As datas da Série A são da tabela básica da CBF e ainda podem mudar. A sequência completa está na <a href="/noticias/tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos">matéria com os 38 jogos</a>.</p>
+
+<h2>Quem pode ser o adversário</h2>
+<p>A quinta fase vai ter 32 clubes: os 20 da Série A e 12 sobreviventes das etapas anteriores. O sorteio separa os times em dois blocos pelo Ranking Nacional de Clubes da CBF: do 1º ao 16º entre os participantes no Bloco I, do 17º ao 32º no Bloco II. Quem está em um bloco enfrenta alguém do outro.</p>
+
+<p>Há um detalhe que interessa à torcida. Nas duas primeiras fases, o regulamento proíbe jogo entre clubes do mesmo estado. Na quinta, essa trava não aparece no texto. Um duelo paulista é possível, desde que os dois times estejam em blocos diferentes.</p>
+
+<h2>Regras que o torcedor precisa saber</h2>
+<ul>
+  <li><strong>Gol fora de casa não desempata.</strong> Empate em pontos é decidido no saldo de gols. Se persistir, a vaga sai nos pênaltis.</li>
+  <li><strong>A renda é do mandante.</strong> Da quinta fase até a semifinal, a renda líquida fica com o dono da casa.</li>
+  <li><strong>Ingresso mínimo de R$ 30</strong>, com meia a R$ 15. É metade do piso de R$ 60 que o presidente Genilson Rocha Santos citou para o Paulistão.</li>
+  <li><strong>Reforço pode chegar no meio da disputa.</strong> Cada clube pode inscrever até cinco atletas que já tenham jogado esta Copa do Brasil por outro time, desde que tenham atuado antes das quartas de final.</li>
+  <li><strong>Inscrição só antes da ida.</strong> Quem for inscrito entre um jogo e outro só pode atuar na fase seguinte.</li>
+</ul>
+
+<h2>O Jorjão e os refletores</h2>
+<p>O regulamento pede estádio para pelo menos 10 mil pessoas sentadas da quinta fase às quartas e recomenda iluminação média de 1.300 lux, o dobro do que sugere para as quatro primeiras fases. Se o estádio não atender às exigências, o clube precisa indicar outro.</p>
+
+<p>A luz é o ponto sensível. Ao programa Vox Sports, no dia 22, <a href="/noticias/genilson-presidente-furia-novorizontino-gui-negao-patrick-romulo-jorjao-vox-sports">o presidente disse</a> que a iluminação do Jorjão "ainda não atinge a luminosidade exigida pela CBF". Ele falava da estreia na Série A, no fim de janeiro. Se a troca dos refletores sair até lá, o Tigre chega à Copa do Brasil com esse problema resolvido.</p>
+
+<h2>Quanto vale</h2>
+<p>A CBF ainda não divulgou as cotas de 2027. Como referência, em 2026 a quinta fase rendeu <strong>R$ 2 milhões</strong> a cada participante, e chegar às oitavas valeu mais <strong>R$ 3 milhões</strong>, segundo o ge.</p>
+
+<p>Em setembro, o Lance! informou que o modelo de cota por fase vai ser mantido e que os clubes das Séries A e B vão ganhar também uma cota fixa, de valor ainda não definido. Esse dinheiro extra vai ter destino obrigatório: pagar dívidas em atraso ou, para quem não as tem, melhorar a infraestrutura.</p>
+
+<h2>Em 2026, o caminho era bem mais longo</h2>
+<p>Na última edição, o clube, ainda como Grêmio Novorizontino, entrou na segunda fase e caiu na quarta. Em 18 de março, empatou por 0 a 0 com o Jacuipense, fora de casa, e perdeu por 5 a 4 nos pênaltis, segundo a Gazeta Esportiva.</p>
+
+<p>O histórico na competição é curto. Só em fevereiro de 2025 o clube passou da primeira fase pela primeira vez, ao vencer o Rio Branco-ES por 3 a 1, de virada, em Cariacica, como registrou o Diário do Rodrigo Lima. Dois anos depois, vai começar a cinco confrontos do título, contando a final.</p>
+
+<h2>O prêmio maior</h2>
+<p>O campeão vai à fase de grupos da Libertadores de 2028, e o vice, à fase preliminar. Há uma condição: o clube precisa estar na Série A de 2028. Para o Tigre, ficar na elite continua sendo a base de qualquer sonho.</p>
+
+<h2>Análise do portal (opinião)</h2>
+<p>A Copa do Brasil pode ser a competição mais generosa do ano para o FURIA Novorizontino. São dois jogos para mudar de patamar, com um dinheiro que faz diferença para quem vai encarar rivais de orçamento muito maior na Série A.</p>
+
+<p>O risco é o calendário. Se o time estiver vivo no Paulistão, a estreia vai cair na semana mais pesada do primeiro trimestre, e Enderson Moreira vai precisar de elenco, não só de titulares. É mais um motivo para o clube fechar os reforços que faltam antes de março. As chegadas e negociações estão no <a href="/mercado">Placar do Mercado</a>.</p>
+
+<p class="m-credito">Fontes: Regulamento Específico da Copa do Brasil 2027, calendário de 2027 (09/10/2026) e tabela da primeira fase (16/12/2026), da CBF; ge (cotas de 2026 e formato de 2027); Lance! (21/09/2026, premiação); Gazeta Esportiva (19/03/2026); Diário do Rodrigo Lima (28/02/2025); entrevista de Genilson Rocha Santos ao Vox Sports (22/12/2026). Análise: Portal O Novorizontino. Foto da capa: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-copa-do-brasil-2027',
+    titulo: 'Copa do Brasil 2027: quando o FURIA Novorizontino estreia e como funciona',
+    slug: 'copa-do-brasil-2027-furia-novorizontino-quando-estreia-quinta-fase-regras',
+    categoria: 'Copa do Brasil',
+    resumo_ia: 'O Tigre entra direto na quinta fase, com jogos de ida e volta e quatro datas possíveis entre fevereiro e abril. Veja quem pode ser o adversário, as regras, o dinheiro em jogo e o que o Jorjão precisa ter.',
+    titulo_seo: 'Copa do Brasil 2027: quando o Novorizontino estreia',
+    descricao_seo: 'FURIA Novorizontino entra na quinta fase da Copa do Brasil 2027, em ida e volta. Veja as quatro datas, os possíveis adversários, as regras e a premiação.',
+    palavras_chave: ['Copa do Brasil 2027', 'Novorizontino Copa do Brasil', 'FURIA Novorizontino', 'quinta fase Copa do Brasil 2027', 'datas Copa do Brasil 2027', 'premiação Copa do Brasil'],
+    faq: [
+      { pergunta: 'Em que fase o FURIA Novorizontino entra na Copa do Brasil 2027?', resposta: 'Na quinta fase, junto com os demais clubes da Série A, em confronto de ida e volta.' },
+      { pergunta: 'Quando o Novorizontino estreia na Copa do Brasil 2027?', resposta: 'Em uma das quatro datas reservadas pela CBF para a quinta fase: 24 de fevereiro, 3 de março, 17 de março e 21 de abril. A data exata ainda vai ser definida.' },
+      { pergunta: 'Quem é o adversário do Novorizontino?', resposta: 'Ainda não há adversário. O confronto e os mandos de campo vão sair em sorteio da CBF.' },
+      { pergunta: 'Quem transmite a Copa do Brasil 2027?', resposta: 'Grupo Globo, Disney e Amazon têm os direitos. O Prime Video exibe jogos a partir da quinta fase, e as partidas não escolhidas pelas emissoras ficam na CBF TV, segundo a CBF.' },
+    ],
+    enquete: { pergunta: 'Até onde o Tigre vai na Copa do Brasil?', opcoes: ['Cai na estreia', 'Oitavas', 'Quartas ou mais'] },
+    conteudo: COPA_DO_BRASIL_2027.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/copa-do-brasil-2027-furia-novorizontino-quando-estreia-quinta-fase-regras.webp',
+    capa_mobile: '/img/materias/copa-do-brasil-2027-furia-novorizontino-quando-estreia-quinta-fase-regras-mobile.webp',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-24T12:00:00-03:00',
+    fonte_nome: 'CBF (regulamento e calendário de 2027)',
+    fonte_url: 'https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027',
+  },
   {
     id: 'estatica-mirassol-2-0-trio',
     titulo: 'Mirassol 2.0? FURIA Novorizontino já tem trio do rival para a Série A',
