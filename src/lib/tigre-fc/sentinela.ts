@@ -6,6 +6,7 @@ import { sql, garantirSchema } from '@/lib/db';
 import { kv, kvDisponivel } from '@/lib/kv';
 import { authConfigurado } from './sessao';
 import type { Alerta } from './duda';
+import { erroDoPortal } from './sentinela-ruido';
 
 export const TIPOS_SENTINELA = ['layout', 'erro', 'imagem'] as const;
 export type TipoSentinela = typeof TIPOS_SENTINELA[number];
@@ -17,6 +18,7 @@ export async function registrarRelato(tipo: TipoSentinela, paginaBruta: string, 
   if (!pagina.startsWith('/')) return;
   const detalhe = limpar(detalheBruto, 220);
   if (!detalhe) return;
+  if (tipo === 'erro' && !erroDoPortal(detalhe)) return; // erro de script que não é do portal (app, extensão, navegador)
   const chave = createHash('sha1').update(`${tipo}|${tipo === 'imagem' ? '' : pagina}|${detalhe}`).digest('hex').slice(0, 20);
   await garantirSchema();
   await sql(
@@ -39,7 +41,7 @@ export async function alertasDosRelatos(): Promise<Alerta[]> {
       out.push({ chave: `layout:${r.chave}`, nivel: 'atencao',
         texto: `Layout vazando da tela no celular em ${r.pagina}${r.largura ? ` (tela de ${r.largura}px)` : ''}: ${r.detalhe}. Visto ${n}× nas últimas 24h.`,
         acao: 'Peça para corrigir citando esta página. O alerta fecha sozinho 24h depois da correção.' });
-    } else if (r.tipo === 'erro' && n >= 2) {
+    } else if (r.tipo === 'erro' && n >= 2 && erroDoPortal(String(r.detalhe ?? ''))) {
       out.push({ chave: `erro-js:${r.chave}`, nivel: n >= 10 ? 'critico' : 'atencao',
         texto: `Erro de script em ${r.pagina}: ${r.detalhe}. Aconteceu ${n}× nas últimas 24h.`,
         acao: 'Pode estar quebrando um botão ou uma tela. Peça para investigar citando a página.' });

@@ -5,6 +5,7 @@
 // Cada problema é relatado no máximo uma vez por dia por aparelho.
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { arquivoDoPortal, erroDeFora } from '@/lib/tigre-fc/sentinela-ruido';
 
 const DIA = () => new Date().toISOString().slice(0, 10);
 const jaRelatado = (k: string) => {
@@ -72,12 +73,16 @@ export default function Sentinela() {
   useEffect(() => {
     const erro = (e: ErrorEvent) => {
       const f = e.filename ?? '';
-      if (!e.message || /extension:|^chrome|ResizeObserver loop|Script error\.?$/i.test(f + ' ' + e.message)) return;
-      relatar('erro', `${e.message}${f ? ` (${f.split('/').pop()?.split('?')[0]}:${e.lineno})` : ''}`);
+      // Só conta erro de script do próprio site: arquivo com endereço do nosso domínio. Scripts que o navegador do
+      // Instagram/Facebook, extensões ou o próprio navegador injetam chegam sem arquivo, com nome solto ou de outra origem.
+      if (!e.message || !arquivoDoPortal(f, window.location.origin) || erroDeFora(`${e.message} ${f}`)) return;
+      const arquivo = `${f.split('/').pop()?.split('?')[0] || 'página'}:${e.lineno}`;
+      relatar('erro', `${e.message.slice(0, 200 - arquivo.length)} (${arquivo})`);
     };
     const promessa = (e: PromiseRejectionEvent) => {
       const m = e.reason instanceof Error ? e.reason.message : String(e.reason ?? '');
       if (!m || /abort|Load failed|Failed to fetch|NetworkError/i.test(m)) return; // queda de rede do visitante
+      if (erroDeFora(m)) return; // script injetado pelo navegador de um app ou por extensão
       relatar('erro', `Promessa rejeitada: ${m}`);
     };
     const imagem = (e: Event) => {
