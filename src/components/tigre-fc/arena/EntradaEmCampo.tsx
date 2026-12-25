@@ -52,7 +52,7 @@ export default function EntradaEmCampo({ slots, capitao, nomeTime, onFechar, onC
             if (i !== ultimo) { ultimo = i; a.entrar(i); som.queda(); som.tambor(.5 + i * .05); arquibancada(.45 + i * .04); setAtual(i); a.mostrarTelao(time[i].nome.toUpperCase(), NOME[time[i].posicao] ?? time[i].posicao); }
             const antes = i ? plano(i - 1, 1) : abre; a.camera(misturar(antes, plano(i, k), saida(k / .42)));
           } else {
-            if (!acabou) { acabou = true; time.forEach((_, n) => a.entrar(n)); a.chuva(); a.mostrarTelao(nomeTime.toUpperCase() || 'MEU TIME DOS SONHOS', 'Tigre FC 2027'); setFim(true); vibrar([40, 60, 120]); som.festa(); som.apito(1); arquibancada(1); setTimeout(() => arquibancada(.35), 3200); }
+            if (!acabou) { acabou = true; time.forEach((_, n) => a.entrar(n)); a.chuva(); a.mostrarTelao(nomeTime.toUpperCase() || 'MEU TIME DOS SONHOS', 'Tigre FC 2027'); setFim(true); vibrar([40, 60, 120]); som.festa(); som.apito(1); arquibancada(1); setTimeout(() => som.tigre(), 1500); setTimeout(() => som.canto(), 2700); setTimeout(() => arquibancada(.35), 3200); }
             const s = t - final, alto = window.innerHeight > window.innerWidth, ang = Math.PI / 2 + Math.sin(s * .2) * (alto ? .26 : .55);
             a.camera(misturar(plano(time.length - 1, 1), alto
               ? { pos: [Math.cos(ang) * 96, 80 + Math.sin(s * .3) * 3, Math.sin(ang) * 96], olha: [0, 0, 15] }

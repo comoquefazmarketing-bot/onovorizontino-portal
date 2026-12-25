@@ -114,7 +114,7 @@ export default function QuemEoTigre() {
       const chutes = [...jogo.chutes, { id, nome: a.nome, c: d.comparacao, acertou: d.acertou }];
       const fim = d.acertou ? 'ganhou' : tentativa >= MAX ? 'perdeu' : null;
       setJogo({ ...jogo, chutes, fim, revelado: d.revelado ?? null });
-      if (d.acertou) som.festa(); else som.errado();
+      if (d.acertou) som.acerto(); else som.errado();
       if (fim) {
         fecharJogo(fim === 'ganhou', tentativa, jogo.numero);
         // A foto está no topo da página: sobe para o torcedor ver a carta virar; as partículas saem no meio do giro

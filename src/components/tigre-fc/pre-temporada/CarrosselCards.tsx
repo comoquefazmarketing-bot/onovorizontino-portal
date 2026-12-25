@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ELENCO_2027, POSICAO_LABEL, type Atleta2027 } from '@/data/tigre-fc-2027';
 import CardFifa from './CardFifa';
+import { som } from '@/lib/tigre-fc/som';
 
 const DESTAQUES = ['jordi', 'sander', 'madson', 'eduardo-brock', 'luis-oyama', 'juninho', 'leo-naldi', 'neto-moura', 'diego-galo', 'tavinho', 'carlos-eduardo'];
 
@@ -95,6 +96,7 @@ export default function CarrosselCards({ ids = DESTAQUES }: { ids?: string[] }) 
   }, [n]);
 
   const trazer = (i: number) => {
+    som.deslize((i - frente) > 0 ? .5 : -.5); // card deslizando para a frente
     let d = ((i - posicao.current) % n + n) % n;
     if (d > n / 2) d -= n;
     alvo.current = posicao.current + d;

@@ -4,6 +4,7 @@
 // 3) "Levar para o campo" coloca o card direto na posição tocada.
 import { useEffect, useRef, useState } from 'react';
 import CardFifa from './CardFifa';
+import { som } from '@/lib/tigre-fc/som';
 import { CLUBES_ORIGEM, POSICAO_LABEL, type Posicao } from '@/data/tigre-fc-2027';
 
 export interface Contratado { nome: string; clube: string; posicao: Posicao; foto?: string; nacionalidade?: string }
@@ -125,10 +126,12 @@ function Revelacao({ contratado, textoConfirmar, onLevar, onVoltar }: { contrata
 
   useEffect(() => {
     if (etapa >= 3) {
+      som.capitao(); // card revelado: encaixe pesado e brilho
       import('canvas-confetti').then((m) => m.default({ particleCount: 90, spread: 70, origin: { y: 0.55 }, colors: ['#a5b4fc', '#F5C400', '#ffffff'] })).catch(() => {});
       if ('vibrate' in navigator) navigator.vibrate?.([20, 40, 20]);
       return;
     }
+    som.tambor(.45 + etapa * .15); // rufar a cada pista (bandeira, posição, clube)
     const t = setTimeout(() => setEtapa((e) => e + 1), 750);
     return () => clearTimeout(t);
   }, [etapa]);
