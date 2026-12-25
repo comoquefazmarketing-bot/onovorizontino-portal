@@ -1,0 +1,100 @@
+# Rede de agentes do Portal O Novorizontino
+
+O n8n, no PC da redação, é o sistema nervoso: recebe eventos, avisa e pede aprovação. Quem produz continua onde está:
+Duda, Radar, Sentinela e automação na Vercel; rotinas do Claude na nuvem. **Com o PC desligado, o site e o Tigre FC seguem normais.**
+
+Estado: **fase 1 (fundação)**. WhatsApp, aprovação por código e agentes novos entram nas próximas fases.
+
+## Como funciona
+
+```text
+Duda · Radar · automação · suporte ──(tabelas tfc_*)──► rede_eventos (Neon)
+                                                             │ GET /api/rede/eventos, a cada 2 min
+                                                             ▼
+                                              n8n: fila local (Postgres do PC)
+                                                             │ POST /api/rede/acoes
+                                                             ▼
+                                Guardião: permitida · adiada · aguarda_aprovacao · vetada ──► rede_acoes (auditoria)
+```
+
+| Peça | Onde | O que faz |
+|---|---|---|
+| Barramento | `src/lib/rede/barramento.ts` | Transforma o que já existe em eventos. Texto e identidade de torcedor e categorias de base nunca entram |
+| Guardião | `src/lib/rede/guardiao.ts` | Define o nível pelo **tipo** da ação, nunca pelo que o agente declara. Ação desconhecida é N4 |
+| Interruptor | `src/lib/rede/pausa.ts` | Para X, e-mail, push, matéria de resultado e atendimento automático |
+| Rede 01 · Barramento | `n8n/workflows/01-barramento.json` | Busca eventos e guarda na fila, sem repetir |
+| Rede 02 · Guardião | `n8n/workflows/02-guardiao.json` | Sub-workflow que todo agente chama para agir |
+| Rede 03 · Saúde da Rede | `n8n/workflows/03-saude.json` | De hora em hora: ritmo, falhas, backup e custo. Só fala quando há problema |
+| Rede 04 · Falhas | `n8n/workflows/04-falhas.json` | Anota o erro de qualquer workflow |
+
+## Níveis de autonomia
+
+| Nível | Exemplo | O que acontece |
+|---|---|---|
+| N0, N1 | Ler, salvar rascunho | Livre |
+| N2 | Avisar o Felipe | Livre das 7h às 23h, até 12 por hora e 60 por dia. P0 passa a qualquer hora |
+| N3 | Publicar, postar, falar com terceiros, merge | Fica em `aguarda_aprovacao` |
+| N4 | Apagar, gastar, mudar configuração ou dados de usuário | Idem, com confirmação dupla |
+
+Na fase 1 não existe código que execute N3 ou N4 pela rede.
+
+**Exceções já autorizadas pelo Felipe** (rodam fora da rede, com as regras próprias; não ampliar sem ordem dele):
+matéria de anúncio oficial pelo Igor, matéria de resultado no apito final, newsletter, push e resposta automática do suporte.
+O Termômetro não publica sozinho desde 23/12/2026.
+
+## Pausar
+
+- **Painel:** `/admin/tigre-fc`, bloco da Duda, botão **Pausar tudo**. Vale em até 10 segundos.
+- **n8n:** `POST /api/rede/pausa` com `{"alvo":"tudo"}` ou um setor (`social`, `email`, `push`, `redacao`, `atendimento`).
+- **Religar:** só pelo painel.
+
+Pausado, a pontuação do jogo, o Radar e os alertas ao admin continuam. E-mail interrompido no meio continua de onde parou. Mensagem de
+torcedor fica pendente. Push perdido não é reenviado. Se o Redis não responder, tudo conta como pausado.
+
+**Fora do alcance do interruptor:** as rotinas do Claude (Igor e as demais), que se pausam em claude.ai, e os posts agendados no Metricool.
+
+## Instalar ou reinstalar no PC
+
+1. Instale o Docker Desktop e deixe marcado "Start Docker Desktop when you sign in". Não precisa de conta.
+2. `powershell -ExecutionPolicy Bypass -File n8n\preparar.ps1`
+3. Abra http://localhost:5678 e crie o usuário dono.
+4. Na Vercel, crie `REDE_SECRET` com o valor que está em `n8n/.env`, como *Sensitive*, e faça o deploy.
+5. Só então ligue (Publish) os quatro workflows, nesta ordem: 04, 02, 01, 03. Sem o 04 ligado, nenhuma falha é anotada; sem o 02, nenhum agente consegue pedir ação.
+
+Rodar `preparar.ps1` de novo reimporta os workflows e os deixa **desligados**: ligue outra vez.
+
+`n8n/.env` nunca vai para o Git. Guarde o `N8N_ENCRYPTION_KEY` num gerenciador de senhas: sem ele, as credenciais do backup não abrem.
+
+## Antivírus (Avast)
+
+O Avast inspeciona o HTTPS e reassina os certificados dos sites. O Windows confia nele; os containers, não. `preparar.ps1` copia o certificado
+público do Avast para `n8n/certificados` (fora do Git), sem desligar verificação nenhuma. Se o Avast for reinstalado e aparecer
+"unable to verify the first certificate", rode `preparar.ps1` de novo. Para `npm run build` neste PC, use `NEXT_TURBOPACK_EXPERIMENTAL_USE_SYSTEM_TLS_CERTS=1`.
+
+## Recuperar
+
+- **PC desligou:** nada a fazer. O barramento continua do último evento; o que chegou com mais de 6 h entra como `vencido` e não gera ação.
+- **Backup:** um por dia em `n8n/backups`, 14 dias, dos bancos `n8n` e `rede`. Para restaurar, na pasta `n8n`:
+  ```
+  docker compose stop n8n
+  docker compose cp backups/n8n-AAAA-MM-DD.dump postgres:/tmp/b.dump
+  docker compose exec postgres pg_restore -U n8n -d n8n --clean --if-exists /tmp/b.dump
+  docker compose start n8n
+  ```
+  Os backups ficam no mesmo disco: copie a pasta para outro lugar de vez em quando.
+- **Portal fora do ar:** a Saúde da Rede avisa por meio do portal, então nesta fase ela anota a falha no PC mas não consegue avisar. O WhatsApp da fase 2 resolve.
+- **Workflow alterado na tela:** exporte de volta para `n8n/workflows`, porque `preparar.ps1` reimporta esses arquivos.
+
+## Custo
+
+Fase 1: zero de IA. `rede_acoes.custo_usd` guarda o custo por agente quando os agentes com IA entrarem.
+Guarda dos dados: eventos por 60 dias, auditoria por 12 meses.
+
+## Migrar para um servidor
+
+Copie `n8n/` com o `.env`, suba o compose no servidor e restaure os dois backups. Coloque HTTPS na frente e desligue o n8n do PC antes,
+para não haver dois rodando. `N8N_ENCRYPTION_KEY` tem de ser a mesma.
+
+## Workflows antigos
+
+`n8n/legado` guarda os da temporada 2026, que chamavam rotas hoje desligadas. Não importar.

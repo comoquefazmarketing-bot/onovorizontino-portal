@@ -28,7 +28,7 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "Bearer WkltA2CFxI6d3RDqEzHva4y1Xs8Y0TmcjOfZurSG" }
+            { "name": "Authorization", "value": "Bearer REMOVIDO_USE_CREDENCIAL" }
           ]
         },
         "options": {}
@@ -64,7 +64,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.telegram.org/bot8564078131:AAFXL10HzW-9trv4SpAoZF-C37GJ_0guXeY/sendMessage",
+        "url": "https://api.telegram.org/botREMOVIDO_USE_CREDENCIAL/sendMessage",
         "sendBody": true,
         "contentType": "json",
         "jsonBody": "={{ JSON.stringify({ chat_id: '8597307408', text: '🔴 <b>Carlos — Erros detectados</b>\\n\\n' + $('Carlos — Auditoria Completa').item.json.escalacoes.filter(l => l.tipo === 'erro').map(e => '• ' + e.mensagem).join('\\n'), parse_mode: 'HTML' }) }}",
@@ -79,7 +79,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.telegram.org/bot8564078131:AAFXL10HzW-9trv4SpAoZF-C37GJ_0guXeY/sendMessage",
+        "url": "https://api.telegram.org/botREMOVIDO_USE_CREDENCIAL/sendMessage",
         "sendBody": true,
         "contentType": "json",
         "jsonBody": "={{ JSON.stringify({ chat_id: '8597307408', text: '✅ <b>Carlos — Auditoria OK</b>\\nNenhum erro encontrado. Nível Makarios confirmado. 🐯', parse_mode: 'HTML' }) }}",

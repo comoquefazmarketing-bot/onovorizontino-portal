@@ -2,6 +2,7 @@
 //  · avisa no sino e no celular: início, gols, expulsões, intervalo e fim (cada lance uma vez só)
 //  · no apito final, publica a matéria do resultado com gols, cartões, substituições, números e o lance a lance
 import { kv, kvDisponivel } from '@/lib/kv';
+import { pausado } from '@/lib/rede/pausa';
 import { sql } from '@/lib/db';
 import { CLUBE } from '@/data/clube';
 import { nomeCompeticao } from '@/lib/tigre-fc/pontuacao';
@@ -79,6 +80,7 @@ ${subs.length ? `<h2>As mudanças do Tigre</h2><ul>${subs.map((l) => `<li>${esc(
 
 async function publicarResultado(p: Partida, v: AoVivo) {
   if (v.placarNov === null || v.placarAdv === null) return;
+  if (await pausado('redacao')) return; // antes da trava: ao religar, a matéria ainda pode sair
   if (kvDisponivel && (await kv(['SET', `tfc:materia-jogo:${p.id}`, '1', 'NX', 'EX', 30 * 86400]).catch(() => null)) !== 'OK') return;
   const m = montarMateria(p, v);
   const nova = await salvarMateriaAuto({ ...m, categoria: 'Jogo', imagem: `/capa/jogo/${p.id}`, partidaId: p.id });

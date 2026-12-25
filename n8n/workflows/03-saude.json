@@ -1,0 +1,172 @@
+{
+  "id": "redeSaude0000001",
+  "name": "Rede 03 · Saúde da Rede",
+  "active": false,
+  "nodes": [
+    {
+      "id": "no-8",
+      "name": "De hora em hora",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1,
+              "triggerAtMinute": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "no-9",
+      "name": "Sinais locais",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO batimentos (agente) VALUES ('saude') ON CONFLICT (agente) DO UPDATE SET em = now()\nRETURNING (SELECT valor FROM config WHERE chave = 'portal_url') AS portal,\n  (SELECT round(extract(epoch FROM now() - max(em)) / 60)::int FROM batimentos WHERE agente = 'barramento') AS barramento_min,\n  (SELECT round(extract(epoch FROM now() - max(em)) / 3600)::int FROM batimentos WHERE agente = 'backup') AS backup_h,\n  (SELECT count(*)::int FROM falhas WHERE em > now() - interval '1 hour') AS falhas",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "redeBancoLocal01",
+          "name": "Banco da rede"
+        }
+      }
+    },
+    {
+      "id": "no-10",
+      "name": "Estado do portal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.portal }}/api/rede/estado",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "redePortalSegr01",
+          "name": "Portal (REDE_SECRET)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "no-11",
+      "name": "Achar problemas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const l = $('Sinais locais').first().json, p = $input.first().json, problemas = [];\nif (l.barramento_min === null || l.barramento_min > 15) problemas.push('barramento parado' + (l.barramento_min === null ? '' : ' há ' + l.barramento_min + ' min'));\nif (l.backup_h === null || l.backup_h > 30) problemas.push('backup atrasado');\nif (l.falhas > 0) problemas.push(l.falhas + ' falha(s) de workflow na última hora');\nif (p.dudaAtrasoMin === null || p.dudaAtrasoMin > 45) problemas.push('Duda sem rodar' + (p.dudaAtrasoMin === null ? '' : ' há ' + p.dudaAtrasoMin + ' min'));\nif (!p.redis) problemas.push('Redis desligado');\nconst custo = p.acoes24h.reduce((s, a) => s + a.custoUsd, 0);\nif (!problemas.length) return []; // tudo certo: silêncio\n// No máximo um aviso a cada 6 h para o mesmo conjunto de problemas\nconst tipos = problemas.map((x) => x.replace(/\\d+/g, '#')).join('|'), janela = Math.floor(Date.now() / 21600000);\nreturn [{ json: { chave_idempotencia: ('saude:' + janela + ':' + tipos).slice(0, 180), tipo: 'avisar.felipe', prioridade: 'P2', agente: 'saude',\n  resumo: 'Saúde da Rede: ' + problemas.join('; ') + '. Custo de IA da rede em 24 h: US$ ' + custo.toFixed(2) + '.' } }];"
+      }
+    },
+    {
+      "id": "no-12",
+      "name": "Avisar o Felipe",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Sinais locais').first().json.portal }}/api/rede/acoes",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "redePortalSegr01",
+          "name": "Portal (REDE_SECRET)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    }
+  ],
+  "connections": {
+    "De hora em hora": {
+      "main": [
+        [
+          {
+            "node": "Sinais locais",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sinais locais": {
+      "main": [
+        [
+          {
+            "node": "Estado do portal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Estado do portal": {
+      "main": [
+        [
+          {
+            "node": "Achar problemas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Achar problemas": {
+      "main": [
+        [
+          {
+            "node": "Avisar o Felipe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "errorWorkflow": "redeFalhas000001"
+  }
+}

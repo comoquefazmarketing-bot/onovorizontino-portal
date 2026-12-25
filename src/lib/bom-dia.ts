@@ -5,6 +5,7 @@ import { sql, sqlTransacao, garantirSchema } from '@/lib/db';
 import { materiasPublicadas } from '@/data/materias-estaticas';
 import { MERCADO_2027, MERCADO_ATUALIZADO_EM } from '@/data/mercado-2027';
 import { diaSP } from './tigre-fc/progresso';
+import { pausado } from '@/lib/rede/pausa';
 import { SITE, esc, pausa, enviarEmail, cotaRestante, moldura, botao, utm } from './email';
 import { eventoDo } from '@/data/agenda-newsletter';
 
@@ -133,7 +134,7 @@ export async function enviarNewsletter(teste?: string): Promise<number> {
   let enviados = 0;
   const inicio = Date.now();
   for (const l of lista) {
-    if (!teste && ((await cotaRestante()) <= 0 || Date.now() - inicio > 45_000)) break; // continua na próxima rodada
+    if (!teste && ((await pausado('email')) || (await cotaRestante()) <= 0 || Date.now() - inicio > 45_000)) break; // continua na próxima rodada
     const email = l.email!;
     const conteudo = `<h1 style="color:#fff;margin:0 0 14px">☀️ Bom dia, Tigre!</h1>
       ${evento ? `<div style="border:1px solid #F5C400;padding:16px;margin:0 0 18px"><p style="color:#F5C400;font-weight:bold;margin:0 0 8px">${esc(evento.titulo)}</p><p style="margin:0">${esc(evento.texto)}</p>${botao(evento.cta.texto, utm(evento.cta.link, campanha))}</div>` : ''}
@@ -169,7 +170,7 @@ export async function avisoBomDia() {
  * Cada e-mail recebe o convite uma vez só (tfc_newsletter_convites); sem clicar em "Quero receber", não entra na lista.
  */
 export async function enviarConvites(): Promise<{ enviados: number; falhas: number }> {
-  if (!process.env.RESEND_API_KEY || !process.env.NEWSLETTER_REMETENTE) return { enviados: 0, falhas: 0 };
+  if (!process.env.RESEND_API_KEY || !process.env.NEWSLETTER_REMETENTE || (await pausado('email'))) return { enviados: 0, falhas: 0 };
   await garantirBomDia();
   const r = await resumoDoDia();
   const lista = await sql(`SELECT DISTINCT ON (lower(u.email)) lower(u.email) AS email, u.nome, u.apelido FROM tfc_usuarios u

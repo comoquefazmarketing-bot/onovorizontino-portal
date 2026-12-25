@@ -1,0 +1,58 @@
+{
+  "id": "redeFalhas000001",
+  "name": "Rede 04 · Registrar falhas",
+  "active": false,
+  "nodes": [
+    {
+      "id": "no-13",
+      "name": "Quando algo falhar",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "no-14",
+      "name": "Anotar a falha",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO falhas (workflow, no, erro) VALUES ($1, $2, left($3, 500))",
+        "options": {
+          "queryReplacement": "={{ [$json.workflow.name, $json.execution?.lastNodeExecuted ?? '', $json.execution?.error?.message ?? $json.trigger?.error?.message ?? 'sem detalhe'] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "redeBancoLocal01",
+          "name": "Banco da rede"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Quando algo falhar": {
+      "main": [
+        [
+          {
+            "node": "Anotar a falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo"
+  }
+}

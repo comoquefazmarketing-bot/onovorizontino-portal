@@ -5,6 +5,8 @@ import { painelDuda, rodarDuda, montarResumo, avisarResponsavel, reabrirPendenci
 import { caixaDoAdmin, responderComoAdmin, marcarResolvido, validarTexto } from '@/lib/tigre-fc/suporte';
 import { salvarAlias, registrar, rodarAutomacao } from '@/lib/tigre-fc/automacao';
 import { ELENCO_2027 } from '@/data/tigre-fc-2027';
+import { alvoValido, pausar, retomar, pausasAtivas } from '@/lib/rede/pausa';
+import { auditar } from '@/lib/rede/barramento';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -15,17 +17,24 @@ export async function GET(req: NextRequest) {
   const s = lerSessao(req);
   if (!s || !ehAdmin(s.email)) return negado();
   try {
-    const [painel, caixa] = await Promise.all([painelDuda(), caixaDoAdmin()]);
-    return NextResponse.json({ ok: true, ...painel, caixa }, { headers: { 'Cache-Control': 'private, no-store' } });
+    const [painel, caixa, pausas] = await Promise.all([painelDuda(), caixaDoAdmin(), pausasAtivas().catch(() => [])]);
+    return NextResponse.json({ ok: true, ...painel, caixa, pausas }, { headers: { 'Cache-Control': 'private, no-store' } });
   } catch (e) { return NextResponse.json({ ok: false, motivo: String((e as Error).message).slice(0, 160) }, { status: 500 }); }
 }
 
 export async function POST(req: NextRequest) {
   const s = lerSessao(req);
   if (!s || !ehAdmin(s.email)) return negado();
-  const c = (await req.json().catch(() => ({}))) as { acao?: string; id?: number; texto?: string; nome?: string; atletaId?: string };
+  const c = (await req.json().catch(() => ({}))) as { acao?: string; id?: number; texto?: string; nome?: string; atletaId?: string; alvo?: string };
   try {
     switch (c.acao) {
+      case 'pausar':
+      case 'retomar': {
+        if (!alvoValido(c.alvo)) return NextResponse.json({ ok: false, motivo: 'Setor inválido.' }, { status: 400 });
+        if (c.acao === 'pausar') await pausar(c.alvo, 'painel'); else await retomar(c.alvo);
+        await auditar(`rede.${c.acao}`, 'admin', `${c.acao === 'pausar' ? 'Pausou' : 'Religou'}: ${c.alvo}`).catch(() => null);
+        return NextResponse.json({ ok: true });
+      }
       case 'rodar': return NextResponse.json({ ok: true, resultado: await rodarDuda({ forcar: true }) });
       case 'resumo': {
         const r = await montarResumo();

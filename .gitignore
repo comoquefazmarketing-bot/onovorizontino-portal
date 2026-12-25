@@ -42,3 +42,8 @@ next-env.d.ts
 
 .vercel
 .env*.local
+
+# rede de agentes (n8n no PC)
+!/n8n/.env.example
+/n8n/backups/
+/n8n/certificados/

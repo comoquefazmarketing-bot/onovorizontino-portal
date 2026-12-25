@@ -10,6 +10,7 @@ import { PONTOS, ROTULO_EVENTO, CONQUISTAS, nomeCompeticao } from './pontuacao';
 import { ACOES, PATENTES, nivelDe, rotuloPatente, NIVEL_CRIAR_LIGA } from './progresso';
 import { perguntarJson } from './ia';
 import { salvarAvisos } from './social';
+import { pausado } from '@/lib/rede/pausa';
 
 export const CATEGORIAS = ['duvida', 'pontos', 'bug', 'sugestao', 'conta', 'elogio', 'reclamacao', 'parceria', 'ofensa', 'outro'] as const;
 export type Categoria = (typeof CATEGORIAS)[number];
@@ -209,6 +210,7 @@ export async function enviarMensagem(usuarioId: string, texto: string) {
 }
 
 export async function responderMensagem(id: number, o: { avisar?: boolean } = {}) {
+  if (await pausado('atendimento')) return false; // fica pendente, sem gastar tentativa
   const [m] = await sql(
     `UPDATE tfc_suporte SET tentativas = tentativas + 1 WHERE id = $1 AND status = 'pendente' AND tentativas < 4 RETURNING usuario_id, texto`, [id]);
   if (!m) return false;

@@ -10,6 +10,7 @@ import type { MateriaEstatica } from '@/data/materias-estaticas';
 import { todasMaterias } from '@/lib/materias-auto';
 import { eventoDo } from '@/data/agenda-newsletter';
 import { diaSP } from '@/lib/tigre-fc/progresso';
+import { pausado } from '@/lib/rede/pausa';
 import { garantirBomDia, enviarNewsletter, resumoDoDia, tokenSaida } from '@/lib/bom-dia';
 import { SITE, esc, pausa, enviarEmail, cotaRestante, moldura, botao, utm, emailConfigurado } from '@/lib/email';
 
@@ -71,7 +72,8 @@ async function enviarCampanha(id: string, inicio: number): Promise<number> {
      AND NOT EXISTS (SELECT 1 FROM tfc_news_envios e WHERE e.campanha = $1 AND e.email = n.email) LIMIT 300`, [id]);
   let n = 0;
   for (const l of faltam) {
-    if (Date.now() - inicio > TEMPO_RODADA || (await cotaRestante()) <= 0) return n; // continua na próxima rodada
+    // Pausada no meio do envio: sai sem marcar a campanha como concluída, para quem falta receber depois
+    if (Date.now() - inicio > TEMPO_RODADA || (await pausado('email')) || (await cotaRestante()) <= 0) return n; // continua na próxima rodada
     const email = l.email!;
     if (await enviarEmail(email, assunto, moldura(corpo, `${SITE}/api/newsletter/sair?e=${encodeURIComponent(email)}&t=${tokenSaida(email)}`))) {
       n++;
@@ -90,7 +92,7 @@ async function criarCampanha(id: string, tipo: string, dia: string, slugs: strin
 
 /** Uma rodada da programação. Devolve uma linha para o log da automação (ou null se não fez nada). */
 export async function rodarProgramaEmails(): Promise<string | null> {
-  if (!emailConfigurado()) return null;
+  if (!emailConfigurado() || (await pausado('email'))) return null;
   const hora = horaSP();
   if (hora < 7 || hora >= 22) return null;
   // Trava para duas rodadas não enviarem ao mesmo tempo

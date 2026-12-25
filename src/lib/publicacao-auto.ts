@@ -7,6 +7,7 @@
 import { sql, garantirSchema } from '@/lib/db';
 import { perguntarJson, iaDisponivel } from '@/lib/tigre-fc/ia';
 import { salvarMateriaAuto, todasMaterias } from '@/lib/materias-auto';
+import { pausado } from '@/lib/rede/pausa';
 import type { NovoRadar } from '@/lib/tigre-fc/radar';
 
 export const autoPublicacaoLigada = () => (process.env.TERMOMETRO_AUTOPUBLICAR ?? 'on').trim().toLowerCase() !== 'off';
@@ -79,6 +80,7 @@ export type ResultadoPublicacao = { publicado: false; motivo: string; item?: str
 export async function publicarVerdes(itens: NovoRadar[]): Promise<ResultadoPublicacao> {
   const verdes = itens.filter((i) => i.faixa === 'verde').sort((a, b) => b.nota - a.nota);
   if (!verdes.length) return { publicado: false, motivo: 'nenhum item verde' };
+  if (await pausado('redacao')) return { publicado: false, motivo: 'rede pausada' };
   if (!autoPublicacaoLigada()) return { publicado: false, motivo: 'publicação automática desligada' };
   if (!iaDisponivel) return { publicado: false, motivo: 'sem IA para escrever' };
   const h = horaSP();

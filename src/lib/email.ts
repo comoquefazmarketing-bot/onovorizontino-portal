@@ -1,6 +1,7 @@
 // Envio de e-mails do portal pelo Resend, com o limite diário do plano grátis (100/dia) controlado no Redis.
 import { kv, kvDisponivel } from '@/lib/kv';
 import { diaSP } from '@/lib/tigre-fc/progresso';
+import { pausado } from '@/lib/rede/pausa';
 
 export const SITE = 'https://www.onovorizontino.com.br';
 export const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -23,7 +24,7 @@ export async function cotaRestante(): Promise<number> {
 /** Manda um e-mail e conta na cota do dia. Devolve true se o Resend aceitou. */
 export async function enviarEmail(para: string, assunto: string, html: string): Promise<boolean> {
   const chave = process.env.RESEND_API_KEY, de = process.env.NEWSLETTER_REMETENTE;
-  if (!chave || !de) return false;
+  if (!chave || !de || (await pausado('email'))) return false;
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST', headers: { Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(8000),
     body: JSON.stringify({ from: de, to: para, reply_to: RESPONDER_PARA, subject: assunto, html }),

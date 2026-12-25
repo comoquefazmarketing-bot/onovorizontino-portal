@@ -1,0 +1,139 @@
+{
+  "id": "redeBarramento01",
+  "name": "Rede 01 · Barramento",
+  "active": false,
+  "nodes": [
+    {
+      "id": "no-1",
+      "name": "A cada 2 minutos",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "no-2",
+      "name": "Onde parei",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT (SELECT valor FROM config WHERE chave = 'portal_url') AS portal, (SELECT valor FROM config WHERE chave = 'cursor') AS cursor",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "redeBancoLocal01",
+          "name": "Banco da rede"
+        }
+      }
+    },
+    {
+      "id": "no-3",
+      "name": "Eventos do portal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.portal }}/api/rede/eventos?desde={{ $json.cursor }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "redePortalSegr01",
+          "name": "Portal (REDE_SECRET)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "no-4",
+      "name": "Guardar na fila",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH lote AS (SELECT $1::jsonb AS j), novos AS (\n  INSERT INTO fila (seq, id, tipo, origem, prioridade, dados, criado_em, situacao)\n  SELECT (e->>'seq')::bigint, (e->>'id')::uuid, e->>'tipo', e->>'origem', e->>'prioridade', e->'dados', (e->>'criado_em')::timestamptz,\n    CASE WHEN (e->>'criado_em')::timestamptz < now() - interval '6 hours' THEN 'vencido' ELSE 'novo' END\n  FROM lote, jsonb_array_elements(j->'eventos') e ON CONFLICT (seq) DO NOTHING RETURNING 1),\ncur AS (UPDATE config SET valor = GREATEST(valor::bigint, (SELECT (j->>'cursor')::bigint FROM lote))::text WHERE chave = 'cursor' RETURNING valor),\nbat AS (INSERT INTO batimentos (agente) VALUES ('barramento') ON CONFLICT (agente) DO UPDATE SET em = now())\nSELECT (SELECT count(*) FROM novos) AS novos, (SELECT valor FROM cur) AS cursor",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "redeBancoLocal01",
+          "name": "Banco da rede"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "A cada 2 minutos": {
+      "main": [
+        [
+          {
+            "node": "Onde parei",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Onde parei": {
+      "main": [
+        [
+          {
+            "node": "Eventos do portal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eventos do portal": {
+      "main": [
+        [
+          {
+            "node": "Guardar na fila",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "errorWorkflow": "redeFalhas000001"
+  }
+}

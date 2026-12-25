@@ -12,6 +12,7 @@ type Painel = {
   resumo: { t: string; texto: string } | null;
   boletim?: { t: string; titulo: string; texto: string } | null;
   pendentesElenco: { partida: string; nome: string; numero: number | null }[];
+  pausas?: { alvo: string; por: string; em: string }[];
   caixa: { contagem: Record<string, number>; mensagens: Msg[] };
 };
 
@@ -44,6 +45,7 @@ export default function AdminDuda({ avisar }: { avisar: (ok: boolean, t: string)
 
   const msgs = (p?.caixa.mensagens ?? []).filter((m) => filtro === 'todas' || ['escalado', 'pendente', 'moderacao'].includes(m.status));
   const c = p?.caixa.contagem ?? {};
+  const pausa = p?.pausas?.[0];
 
   return (
     <section className="mt-6 rounded-2xl border border-cyan-400/30 bg-cyan-400/[.04] p-4">
@@ -62,6 +64,18 @@ export default function AdminDuda({ avisar }: { avisar: (ok: boolean, t: string)
             <span key={k} className={`rounded-md border px-2 py-1 ${p.config[k] ? 'border-green-500/40 text-green-300' : 'border-white/15 text-zinc-500'}`}>{p.config[k] ? '●' : '○'} {r}{k === 'ia' && p.config.provedor ? ` (${p.config.provedor})` : ''}</span>
           ))}
           {p.ultimo && <span className="rounded-md border border-white/10 px-2 py-1 text-zinc-400">Última ronda {fmt(p.ultimo.t)}</span>}
+        </div>
+      )}
+
+      {/* Interruptor geral da rede de agentes */}
+      {p && (
+        <div className={`mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3 text-sm ${pausa ? 'border-red-500/50 bg-red-500/10 text-red-200' : 'border-white/10 text-zinc-300'}`}>
+          <span>{pausa ? <><b>⏸️ Rede pausada</b> ({p.pausas!.map((x) => x.alvo).join(', ')}) desde {fmt(pausa.em)}. Nada sai para a torcida; os alertas para você continuam.</>
+            : 'Envios ligados: X, e-mail, notificações, matéria de resultado e atendimento.'}</span>
+          <button type="button" disabled={ocupado} onClick={() => {
+            if (pausa && !window.confirm('Religar todos os envios da rede?')) return;
+            acao({ acao: pausa ? 'retomar' : 'pausar', alvo: 'tudo' }, pausa ? 'Rede religada.' : 'Tudo pausado.');
+          }} className={`rounded-xl px-4 py-2 text-[11px] font-black uppercase disabled:opacity-50 ${pausa ? 'border border-white/30' : 'bg-red-600 text-white'}`}>{pausa ? 'Religar' : 'Pausar tudo'}</button>
         </div>
       )}
 

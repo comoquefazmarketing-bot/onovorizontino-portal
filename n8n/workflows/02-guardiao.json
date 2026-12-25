@@ -1,0 +1,101 @@
+{
+  "id": "redeGuardiao0001",
+  "name": "Rede 02 · Guardião (pedir ação)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "no-5",
+      "name": "Pedido de um agente",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "no-6",
+      "name": "Endereço do portal",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT valor AS portal FROM config WHERE chave = 'portal_url'",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "redeBancoLocal01",
+          "name": "Banco da rede"
+        }
+      }
+    },
+    {
+      "id": "no-7",
+      "name": "Guardião decide",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.portal }}/api/rede/acoes",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Pedido de um agente').item.json) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "redePortalSegr01",
+          "name": "Portal (REDE_SECRET)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    }
+  ],
+  "connections": {
+    "Pedido de um agente": {
+      "main": [
+        [
+          {
+            "node": "Endereço do portal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Endereço do portal": {
+      "main": [
+        [
+          {
+            "node": "Guardião decide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "errorWorkflow": "redeFalhas000001"
+  }
+}

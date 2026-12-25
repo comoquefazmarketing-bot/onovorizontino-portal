@@ -4,6 +4,7 @@
 import { createHmac, createECDH, createPrivateKey, sign, type KeyObject } from 'crypto';
 import { sql, garantirSchema } from '@/lib/db';
 import { kv, kvDisponivel } from '@/lib/kv';
+import { pausado } from '@/lib/rede/pausa';
 
 const SEGREDO = process.env.AUTH_SECRET ?? '';
 export const pushDisponivel = SEGREDO.length >= 16;
@@ -80,6 +81,13 @@ export async function notificar(usuarios: string[]) {
   if (!pushDisponivel || !usuarios.length) return 0;
   await garantirSchema();
   let alvo = [...new Set(usuarios)];
+  // Rede pausada: a torcida não recebe push, mas os alertas da Duda continuam chegando ao admin
+  if (await pausado('push')) {
+    const emails = (process.env.TIGRE_FC_ADMINS ?? '').split(',').map((s) => s.trim().toLowerCase().replace(/"/g, '')).filter(Boolean);
+    const admins = new Set((await sql(`SELECT id FROM tfc_usuarios WHERE lower(email) = ANY($1::text[])`, [`{${emails.map((e) => `"${e}"`).join(',')}}`])).map((l) => l.id!));
+    alvo = alvo.filter((u) => admins.has(u));
+    if (!alvo.length) return 0;
+  }
   if (kvDisponivel) {
     const livres: string[] = [];
     for (const u of alvo) if (await kv(['SET', `tfc:push:ult:${u}`, '1', 'NX', 'EX', 180]).catch(() => 'OK')) livres.push(u);

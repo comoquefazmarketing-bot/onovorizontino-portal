@@ -306,6 +306,7 @@ async function faxina() {
     await sql(`DELETE FROM tfc_avisos WHERE criado_em < now() - interval '180 days'`);
     await limparRelatos();
     await limparRadar();
+    await import('@/lib/rede/barramento').then((r) => r.limparRede());
   }
 }
 

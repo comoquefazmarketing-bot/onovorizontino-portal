@@ -28,8 +28,8 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "apikey",        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indob2dsbnB2cWpiYWN6Z25lYmJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3ODA2MTksImV4cCI6MjA4OTM1NjYxOX0.4JMjKuE3G5aBIIP-VEa8qc9M6c1NMKiSe0ZfgjIXY_Y" },
-            { "name": "Authorization", "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indob2dsbnB2cWpiYWN6Z25lYmJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3ODA2MTksImV4cCI6MjA4OTM1NjYxOX0.4JMjKuE3G5aBIIP-VEa8qc9M6c1NMKiSe0ZfgjIXY_Y" }
+            { "name": "apikey",        "value": "REMOVIDO_USE_CREDENCIAL" },
+            { "name": "Authorization", "value": "Bearer REMOVIDO_USE_CREDENCIAL" }
           ]
         },
         "options": {}
@@ -69,8 +69,8 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "apikey",        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indob2dsbnB2cWpiYWN6Z25lYmJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3ODA2MTksImV4cCI6MjA4OTM1NjYxOX0.4JMjKuE3G5aBIIP-VEa8qc9M6c1NMKiSe0ZfgjIXY_Y" },
-            { "name": "Authorization", "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indob2dsbnB2cWpiYWN6Z25lYmJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3ODA2MTksImV4cCI6MjA4OTM1NjYxOX0.4JMjKuE3G5aBIIP-VEa8qc9M6c1NMKiSe0ZfgjIXY_Y" }
+            { "name": "apikey",        "value": "REMOVIDO_USE_CREDENCIAL" },
+            { "name": "Authorization", "value": "Bearer REMOVIDO_USE_CREDENCIAL" }
           ]
         },
         "options": {}
@@ -110,7 +110,7 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "Bearer WkltA2CFxI6d3RDqEzHva4y1Xs8Y0TmcjOfZurSG" },
+            { "name": "Authorization", "value": "Bearer REMOVIDO_USE_CREDENCIAL" },
             { "name": "Content-Type",  "value": "application/json" }
           ]
         },
@@ -149,7 +149,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.telegram.org/bot8564078131:AAFXL10HzW-9trv4SpAoZF-C37GJ_0guXeY/sendMessage",
+        "url": "https://api.telegram.org/botREMOVIDO_USE_CREDENCIAL/sendMessage",
         "sendBody": true,
         "contentType": "json",
         "jsonBody": "={{ (function(){ const titulo = $('Gabi — Publicar Artigo').item.json?.postagem?.titulo || 'Artigo publicado'; const copy = $('Léo — Gerar Copy Social').item.json?.script?.copy || ''; return JSON.stringify({ chat_id: '8597307408', text: '📰 <b>' + titulo + '</b>\\n\\n' + copy, parse_mode: 'HTML' }); })() }}",

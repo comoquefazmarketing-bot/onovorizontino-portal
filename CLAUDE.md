@@ -63,6 +63,11 @@ limites e cache.
 - Simulação com bots (admin): `simulacao.ts`; partidas/ligas com `simulacao = true` e usuários com `bot = true`
   ficam fora de XP, conquistas, rankings reais e da contagem regressiva.
 
+### Rede de agentes (`src/lib/rede/`, `n8n/`)
+
+n8n no PC da redação orquestra; o site guarda eventos e auditoria (`rede_*` no Neon) e decide pelo Guardião. Rotas `/api/rede/*` exigem `REDE_SECRET`.
+**Toda saída nova** (post, e-mail, push, publicação) precisa checar `pausado(setor)` de `src/lib/rede/pausa.ts` antes de enviar. Ver docs/REDE-AGENTES.md.
+
 ### Sistema de agentes de IA (`src/lib/agents/`)
 
 Seis agentes nomeados exportados de `src/lib/agents/index.ts` como `Equipe`:
@@ -135,6 +140,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY
 AGENTS_SECRET          # Opcional: protege as rotas de API dos agentes
 WEBHOOK_SECRET         # Opcional: alternativa ao AGENTS_SECRET
+REDE_SECRET            # Opcional: liga as rotas /api/rede/* para o n8n (mín. 16 caracteres)
 TIGRE_FC_ADMIN_SECRET  # Protege rotas de admin do portal (limpeza de posts; mín. 16 caracteres)
 DATABASE_URL           # Neon (Tigre FC 2027)
 UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN  # (ou KV_REST_API_*) ranking e limites

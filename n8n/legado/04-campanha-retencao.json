@@ -28,7 +28,7 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "Bearer WkltA2CFxI6d3RDqEzHva4y1Xs8Y0TmcjOfZurSG" },
+            { "name": "Authorization", "value": "Bearer REMOVIDO_USE_CREDENCIAL" },
             { "name": "Content-Type", "value": "application/json" }
           ]
         },
@@ -72,7 +72,7 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "Bearer WkltA2CFxI6d3RDqEzHva4y1Xs8Y0TmcjOfZurSG" },
+            { "name": "Authorization", "value": "Bearer REMOVIDO_USE_CREDENCIAL" },
             { "name": "Content-Type", "value": "application/json" }
           ]
         },
@@ -90,7 +90,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.telegram.org/bot8564078131:AAFXL10HzW-9trv4SpAoZF-C37GJ_0guXeY/sendMessage",
+        "url": "https://api.telegram.org/botREMOVIDO_USE_CREDENCIAL/sendMessage",
         "sendBody": true,
         "contentType": "json",
         "jsonBody": "={{ JSON.stringify({ chat_id: '8597307408', text: '📲 <b>Bruno — Campanha Disparada</b>\\n\\n👥 Inativos notificados: ' + $('Bruno — Contar Inativos').item.json.total_inativos + '\\n⏰ Janela: 48h', parse_mode: 'HTML' }) }}",
@@ -105,7 +105,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.telegram.org/bot8564078131:AAFXL10HzW-9trv4SpAoZF-C37GJ_0guXeY/sendMessage",
+        "url": "https://api.telegram.org/botREMOVIDO_USE_CREDENCIAL/sendMessage",
         "sendBody": true,
         "contentType": "json",
         "jsonBody": "={{ JSON.stringify({ chat_id: '8597307408', text: '✅ <b>Bruno — Sem inativos</b>\\nTodos os usuários do TigreFC estão ativos nas últimas 48h. 🐯', parse_mode: 'HTML' }) }}",

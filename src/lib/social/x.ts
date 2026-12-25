@@ -9,6 +9,7 @@
 // não posta o acervo antigo e não responde ninguém. Um post por rodada (o agendador roda a cada 10 min).
 import crypto from 'node:crypto';
 import { kv, kvPipeline, kvDisponivel } from '@/lib/kv';
+import { pausado } from '@/lib/rede/pausa';
 import { todasMaterias } from '@/lib/materias-auto';
 import type { MateriaEstatica } from '@/data/materias-estaticas';
 import { registrar } from '@/lib/tigre-fc/automacao';
@@ -64,6 +65,7 @@ async function tokenDeAcesso(): Promise<string> {
 }
 
 export async function postarNoX(texto: string): Promise<{ ok: boolean; id?: string; status: number; motivo?: string }> {
+  if (await pausado('social')) return { ok: false, status: 0, motivo: 'rede pausada' };
   const res = await fetch('https://api.x.com/2/tweets', {
     method: 'POST',
     headers: { Authorization: `Bearer ${await tokenDeAcesso()}`, 'Content-Type': 'application/json' },
@@ -132,7 +134,7 @@ const horaSP = () => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Americ
 const ligado = () => process.env.X_AUTOPOST !== 'off' && xConfigurado() && kvDisponivel;
 
 async function postarUmaVez(chave: string, texto: string): Promise<string | null> {
-  if (!ligado()) return null;
+  if (!ligado() || (await pausado('social'))) return null;
   const kFeito = `x:feito:${chave}`;
   if ((await kv(['SET', kFeito, '1', 'NX', 'EX', 7 * 86400])) !== 'OK') return null;
   const kDia = `x:rotina:${diaSP()}`;
@@ -209,7 +211,7 @@ export async function escalacaoNoX(p: Partida, v: AoVivo) {
 /** Uma rodada: posta no máximo uma matéria nova. Retorna o que fez (ou por que não fez). */
 export async function rodarX(): Promise<string | null> {
   if (process.env.X_AUTOPOST === 'off') return null;
-  if (!xConfigurado() || !kvDisponivel) return null;
+  if (!xConfigurado() || !kvDisponivel || (await pausado('social'))) return null;
 
   const trava = await kv(['SET', 'x:trava', '1', 'NX', 'EX', 120]);
   if (trava !== 'OK') return null;
