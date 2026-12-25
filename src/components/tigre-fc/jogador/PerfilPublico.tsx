@@ -13,6 +13,8 @@ import { registrarEvento } from '@/lib/analytics';
 import { comOrigem } from '@/lib/origem';
 import { CONQUISTAS } from '@/lib/tigre-fc/pontuacao';
 import type { perfilPublico, circulo, TipoMoral } from '@/lib/tigre-fc/perfis';
+import GorroNatal from '@/components/natal/GorroNatal';
+import { natalAtivo } from '@/lib/natal';
 
 type Dados = NonNullable<Awaited<ReturnType<typeof perfilPublico>>>;
 type ItemCirculo = Awaited<ReturnType<typeof circulo>>[number];
@@ -37,11 +39,14 @@ function haQuanto(iso: string | null) {
 
 function Hex({ src, nome, raridade, tamanho }: { src: string | null; nome: string; raridade: string; tamanho: string }) {
   return (
-    <span className="relative block" style={{ width: tamanho, aspectRatio: '1', clipPath: HEX, background: BORDA[raridade] ?? BORDA.prata, padding: 3 }}>
-      <span className="flex h-full w-full items-center justify-center overflow-hidden bg-zinc-900" style={{ clipPath: HEX }}>
-        {src ? <img src={src} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
-          : <span className="text-4xl font-black text-yellow-500">{nome.slice(0, 1).toUpperCase()}</span>}
+    <span className="relative block" style={{ width: tamanho, aspectRatio: '1' }}>
+      <span className="block h-full w-full" style={{ clipPath: HEX, background: BORDA[raridade] ?? BORDA.prata, padding: 3 }}>
+        <span className="flex h-full w-full items-center justify-center overflow-hidden bg-zinc-900" style={{ clipPath: HEX }}>
+          {src ? <img src={src} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+            : <span className="text-4xl font-black text-yellow-500">{nome.slice(0, 1).toUpperCase()}</span>}
+        </span>
       </span>
+      <GorroNatal />
     </span>
   );
 }
@@ -158,10 +163,10 @@ export default function PerfilPublico({ id }: { id: string }) {
         <img src="/tigre-fc/arena-tigre-fc.webp" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-25" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/70 to-[#050608]" />
         <div aria-hidden className="absolute inset-0 opacity-40" style={{ background: 'repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 4px)' }} />
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center px-4 pb-8 pt-8 text-center">
+        <div className={`relative mx-auto flex max-w-3xl flex-col items-center px-4 pb-8 text-center ${natalAtivo() ? 'pt-14' : 'pt-8'}`}>
           <div className="relative">
             {(p.raridade === 'lenda' || p.raridade === 'neon' || p.posicao === 1) && <div aria-hidden className="absolute -inset-8 rounded-full bg-yellow-500/30 blur-3xl" />}
-            {p.posicao && p.posicao <= 3 && <span aria-hidden className="absolute -top-7 left-1/2 -translate-x-1/2 text-3xl">{['👑', '🥈', '🥉'][p.posicao - 1]}</span>}
+            {p.posicao && p.posicao <= 3 && <span aria-hidden className={`absolute text-3xl ${natalAtivo() ? '-top-5 left-[14%] -translate-x-1/2 -rotate-12' : '-top-7 left-1/2 -translate-x-1/2'}`}>{['👑', '🥈', '🥉'][p.posicao - 1]}</span>}
             <Hex src={p.avatar} nome={p.nome} raridade={p.raridade} tamanho="clamp(112px,34vw,150px)" />
             <span className="absolute -bottom-3 left-1/2 -translate-x-1/2"><EmblemaPatente patente={p.patente} nivel={p.nivel} tamanho={44} /></span>
           </div>

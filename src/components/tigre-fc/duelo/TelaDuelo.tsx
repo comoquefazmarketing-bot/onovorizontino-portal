@@ -12,6 +12,8 @@ import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 import { som } from '@/lib/tigre-fc/som';
 import type { Duelo, Lado } from '@/lib/tigre-fc/duelos';
 import { CLUBE } from '@/data/clube';
+import GorroNatal from '@/components/natal/GorroNatal';
+import { natalAtivo } from '@/lib/natal';
 
 const corte = (c: number) => `polygon(${c}px 0,100% 0,100% calc(100% - ${c}px),calc(100% - ${c}px) 100%,0 100%,0 ${c}px)`;
 const HEX = 'polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)';
@@ -33,7 +35,7 @@ function Jogador({ l, vazio, venceu, perdeu, mostrarPts }: { l: Lado | null; vaz
     <div className={`flex min-w-0 flex-col items-center text-center transition-opacity ${perdeu ? 'opacity-55' : ''}`}>
       <div className="relative">
         {venceu && <div aria-hidden className="absolute -inset-6 rounded-full bg-yellow-500/35 blur-2xl" />}
-        {venceu && <span aria-hidden className="absolute -top-7 left-1/2 -translate-x-1/2 text-3xl">👑</span>}
+        {venceu && <span aria-hidden className={`absolute text-3xl ${natalAtivo() ? '-top-5 left-[14%] -translate-x-1/2 -rotate-12' : '-top-7 left-1/2 -translate-x-1/2'}`}>👑</span>}
         <span className="relative block" style={{ width: 'clamp(84px,26vw,120px)', aspectRatio: '1', clipPath: HEX, background: borda, padding: 3 }}>
           <span className="flex h-full w-full items-center justify-center overflow-hidden bg-zinc-900" style={{ clipPath: HEX }}>
             {l?.avatar ? <img src={l.avatar} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
@@ -41,6 +43,7 @@ function Jogador({ l, vazio, venceu, perdeu, mostrarPts }: { l: Lado | null; vaz
           </span>
         </span>
         {l && <span className="absolute -bottom-4 left-1/2 -translate-x-1/2"><EmblemaPatente patente={l.patente} nivel={l.nivel} tamanho={36} /></span>}
+        {l && <GorroNatal />}
       </div>
       <p className="mt-6 w-full truncate text-[clamp(.9rem,4.2vw,1.4rem)] font-black uppercase italic leading-none">{l ? l.nome : vazio}</p>
       <p className="mt-1 text-[9px] font-black uppercase tracking-widest text-zinc-500">{l ? `${l.patente} · Nv ${l.nivel}` : 'Aguardando'}</p>

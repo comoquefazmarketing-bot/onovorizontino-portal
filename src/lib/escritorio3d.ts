@@ -6,6 +6,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { AgenteEscritorio, Acessorio, SetorId, Uniforme } from '@/data/escritorio';
 import { uniformeDe } from '@/data/escritorio';
+import { natalAtivo } from './natal';
 
 export type StatusAgente = 'trabalhando' | 'parado' | 'erro' | 'aguardando';
 export type Vista = string;
@@ -403,6 +404,131 @@ function acessorio(tipo: Acessorio, cor: string): THREE.Object3D {
   return g;
 }
 
+// ─── Natal (25/12/2026): gorro nos bonecos e a árvore gigante no meio-campo. Some sozinho depois de 06/01. ───
+let NATAL = false;
+let _gorro: THREE.Group | null = null;
+/** Gorro de veludo vermelho com pelo branco, a ponta caída para trás e para o lado (coordenadas da cabeça). */
+function gorro3d(): THREE.Group {
+  if (!_gorro) {
+    const g = new THREE.Group();
+    const veludo = new THREE.MeshStandardMaterial({ color: 0xc8102e, roughness: 0.92, metalness: 0 });
+    const pelo = new THREE.MeshStandardMaterial({ color: 0xf8f8f8, roughness: 1 });
+    const curva = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 0.14, -0.01), new THREE.Vector3(0.02, 0.55, -0.04), new THREE.Vector3(0.27, 0.37, -0.13));
+    // um tubo só, liso, que afina da faixa até a ponta (sem emendas)
+    const NT = 48, NR = 24;
+    const tubo = new THREE.TubeGeometry(curva, NT, 1, NR, false);
+    const pos = tubo.attributes.position as THREE.BufferAttribute;
+    const raio = (u: number) => 0.205 * Math.pow(1 - u, 0.8) + 0.02;
+    const c = new THREE.Vector3(), v = new THREE.Vector3();
+    for (let k = 0; k < pos.count; k++) {
+      const anel = Math.floor(k / (NR + 1)), u = anel / NT;
+      curva.getPointAt(u, c); v.fromBufferAttribute(pos, k).sub(c).multiplyScalar(raio(u)).add(c);
+      pos.setXYZ(k, v.x, v.y, v.z);
+    }
+    tubo.computeVertexNormals();
+    g.add(new THREE.Mesh(tubo, veludo));
+    const faixa = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.052, 12, 32), pelo);
+    faixa.rotation.x = Math.PI / 2; faixa.position.set(0, 0.15, -0.01); g.add(faixa);
+    const pompom = new THREE.Mesh(new THREE.IcosahedronGeometry(0.066, 3), pelo); pompom.position.copy(curva.getPoint(1)); g.add(pompom);
+    g.rotation.x = -0.2; g.position.y = 0.0;
+    _gorro = g;
+  }
+  return _gorro.clone();
+}
+
+/** Árvore de Natal gigante: camadas de galhos, festão dourado em espiral, bolas nas cores do clube, pisca-pisca e estrela. */
+function arvoreNatal(altura = 7.2): { grupo: THREE.Group; animar: (t: number) => void } {
+  const g = new THREE.Group(); g.name = 'arvore-natal';
+  const verdes = [0x1f6b3a, 0x175a30, 0x22763f, 0x135028];
+  // saia preta com friso amarelo e o tronco
+  const saia = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.15, 0.08, 56), mat(PRETO, { ri: 0.5 })); saia.position.y = 0.04; g.add(saia);
+  const friso = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.04, 8, 72), mat(AMARELO, { em: 0.35, me: 0.5, ri: 0.3 })); friso.rotation.x = Math.PI / 2; friso.position.y = 0.08; g.add(friso);
+  const tronco = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.7, 12), mat(0x5b3a22, { ri: 0.9 })); tronco.position.y = 0.4; g.add(tronco);
+  // camadas: cada uma é um cone com a borda serrilhada (galhos) e um leve giro, mais clara no alto
+  const camadas = 10, base = 0.55, topo = altura - 0.6;
+  const superf: { y: number; r: number }[] = [];
+  for (let k = 0; k < camadas; k++) {
+    const t = k / (camadas - 1);
+    const y0 = base + (topo - base) * t * 0.88, h = 1.5 - t * 0.6, r = 1.95 * (1 - t * 0.88) + 0.12;
+    const cone = new THREE.ConeGeometry(r, h, 28, 3, true);
+    const pos = cone.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), z = pos.getZ(i), yy = pos.getY(i);
+      if (yy < -h / 2 + 0.001) { const a = Math.atan2(z, x); const serra = 1 + 0.09 * Math.sin(a * 14) ; pos.setX(i, x * serra); pos.setZ(i, z * serra); pos.setY(i, yy - 0.06 * (0.5 + 0.5 * Math.cos(a * 14))); }
+    }
+    cone.computeVertexNormals();
+    const m = new THREE.Mesh(cone, new THREE.MeshStandardMaterial({ color: verdes[k % verdes.length], roughness: 0.85, side: THREE.DoubleSide }));
+    m.position.y = y0 + h / 2; m.rotation.y = k * 0.5; g.add(m);
+    // fundo da camada fechado (não dá para ver o vazio por baixo)
+    const tampa = new THREE.Mesh(new THREE.CircleGeometry(r * 0.98, 28), mat(0x0d3a1d, { ri: 1 })); tampa.rotation.x = Math.PI / 2; tampa.position.y = y0 + 0.02; g.add(tampa);
+    superf.push({ y: y0, r });
+  }
+  // raio da árvore numa altura y (para pendurar enfeites na superfície)
+  const raioEm = (y: number) => {
+    let melhor = 0;
+    for (let k = 0; k < camadas; k++) { const t = k / (camadas - 1); const y0 = superf[k].y, h = 1.5 - t * 0.6; if (y >= y0 && y <= y0 + h) melhor = Math.max(melhor, superf[k].r * (1 - (y - y0) / h)); }
+    return melhor;
+  };
+  // festão dourado em espiral
+  const pts: THREE.Vector3[] = [];
+  for (let i = 0; i <= 260; i++) { const t = i / 260; const y = base + 0.25 + t * (topo - base - 0.6); const a = t * Math.PI * 2 * 5.5; const r = raioEm(y) * 0.98 + 0.03; pts.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r)); }
+  const festao = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 400, 0.035, 6, false), mat(AMARELO, { me: 0.85, ri: 0.25, em: 0.25 }));
+  g.add(festao);
+  // bolas: amarelo do portal, preto brilhante, vermelho e branco
+  const coresBola = [AMARELO, PRETO, 0xd4142b, 0xf4f4f5, AMARELO, 0xd4142b];
+  let semente = 7; const rnd = () => ((semente = (semente * 16807) % 2147483647) / 2147483647);
+  const bolaGeo = new THREE.SphereGeometry(1, 16, 12);
+  const bolasMat = new THREE.MeshStandardMaterial({ roughness: 0.18, metalness: 0.65 });
+  const nBolas = 120; const bolas = new THREE.InstancedMesh(bolaGeo, bolasMat, nBolas); const o = new THREE.Object3D();
+  for (let i = 0; i < nBolas; i++) {
+    const y = base + 0.2 + rnd() * (topo - base - 0.7); const a = rnd() * Math.PI * 2; const r = raioEm(y) * 0.92;
+    const s = 0.08 + rnd() * 0.07 * (1 - (y - base) / (topo - base)) + 0.02;
+    o.position.set(Math.cos(a) * r, y - 0.05, Math.sin(a) * r); o.scale.setScalar(s); o.updateMatrix(); bolas.setMatrixAt(i, o.matrix);
+    bolas.setColorAt(i, new THREE.Color(coresBola[i % coresBola.length]));
+  }
+  g.add(bolas);
+  // pisca-pisca: três grupos que acendem em tempos diferentes
+  const luzGeo = new THREE.SphereGeometry(0.032, 8, 6);
+  const luzMats = [0, 1, 2].map(() => new THREE.MeshStandardMaterial({ color: 0xfff1b8, emissive: new THREE.Color(0xffd34d), emissiveIntensity: 2.2, roughness: 0.4 }));
+  const nLuz = 300;
+  for (let gi = 0; gi < 3; gi++) {
+    const luzes = new THREE.InstancedMesh(luzGeo, luzMats[gi], nLuz / 3);
+    for (let i = 0; i < nLuz / 3; i++) {
+      const t = (i * 3 + gi) / nLuz; const y = base + 0.15 + t * (topo - base - 0.5); const a = t * Math.PI * 2 * 11 + 1.3; const r = raioEm(y) + 0.02;
+      o.position.set(Math.cos(a) * r, y, Math.sin(a) * r); o.scale.setScalar(1); o.updateMatrix(); luzes.setMatrixAt(i, o.matrix);
+    }
+    luzes.userData.semSombra = true; g.add(luzes);
+  }
+  // estrela dourada no topo, com brilho
+  const forma = new THREE.Shape();
+  for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5; const r = i % 2 ? 0.17 : 0.42; const x = Math.cos(a) * r, y = Math.sin(a) * r; if (i === 0) forma.moveTo(x, y); else forma.lineTo(x, y); }
+  forma.closePath();
+  const estrelaGeo = new THREE.ExtrudeGeometry(forma, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.025, bevelSegments: 2 }); estrelaGeo.center();
+  const estrelaMat = new THREE.MeshStandardMaterial({ color: AMARELO, emissive: new THREE.Color(AMARELO), emissiveIntensity: 0.9, metalness: 0.7, roughness: 0.25 });
+  const estrela = new THREE.Mesh(estrelaGeo, estrelaMat); estrela.position.y = altura - 0.05; g.add(estrela);
+  const brilho = canvasTex(128, 128, (c) => { const gr = c.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,246,200,1)'); gr.addColorStop(0.3, 'rgba(245,196,0,.55)'); gr.addColorStop(1, 'rgba(245,196,0,0)'); c.fillStyle = gr; c.fillRect(0, 0, 128, 128); });
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: brilho.tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); halo.scale.setScalar(2.2); halo.position.y = altura - 0.05; g.add(halo);
+  const luzEstrela = new THREE.PointLight(0xffd34d, 4, 12, 2); luzEstrela.position.y = altura - 0.4; g.add(luzEstrela);
+  // presentes embrulhados nas cores do clube
+  const embrulhos: [number, number, number, number, number, number][] = [
+    [1.5, 0.3, 0.5, 0.4, AMARELO, PRETO], [-1.15, 1.1, 0.58, 0.34, PRETO, AMARELO], [0.45, 1.6, 0.42, 0.5, 0xd4142b, AMARELO], [1.05, 1.3, 0.34, 0.26, 0xf4f4f5, PRETO],
+    [-1.6, -0.5, 0.44, 0.32, 0xf4f4f5, 0xd4142b], [1.15, -1.2, 0.54, 0.42, PRETO, AMARELO], [-0.4, -1.55, 0.4, 0.3, AMARELO, 0xd4142b], [1.7, 1.0, 0.36, 0.26, 0xd4142b, 0xf4f4f5], [-1.5, 0.45, 0.3, 0.46, AMARELO, PRETO],
+  ];
+  for (const [x, z, w, h, cor, fita] of embrulhos) {
+    const caixa = new THREE.Group(); caixa.position.set(x, 0.08, z); caixa.rotation.y = x * 1.7 + z; g.add(caixa);
+    const cx = new THREE.Mesh(new THREE.BoxGeometry(w, h, w * 0.9), mat(cor, { ri: 0.55 })); cx.position.y = h / 2; caixa.add(cx);
+    const f1 = new THREE.Mesh(new THREE.BoxGeometry(w * 1.01, h * 1.01, w * 0.14), mat(fita, { ri: 0.35, me: 0.3 })); f1.position.y = h / 2; caixa.add(f1);
+    const f2 = new THREE.Mesh(new THREE.BoxGeometry(w * 0.14, h * 1.01, w * 0.91), mat(fita, { ri: 0.35, me: 0.3 })); f2.position.y = h / 2; caixa.add(f2);
+    const laco = new THREE.Mesh(new THREE.TorusKnotGeometry(0.05, 0.016, 32, 6, 2, 3), mat(fita, { ri: 0.35, me: 0.3 })); laco.position.y = h + 0.04; caixa.add(laco);
+  }
+  const animar = (t: number) => {
+    luzMats.forEach((m, i) => { m.emissiveIntensity = 0.6 + 2.2 * (0.5 + 0.5 * Math.sin(t * 2.4 + i * 2.1)); });
+    estrela.rotation.y = t * 0.6; estrelaMat.emissiveIntensity = 0.8 + 0.3 * Math.sin(t * 1.8);
+    halo.material.opacity = 0.75 + 0.25 * Math.sin(t * 1.8);
+  };
+  return { grupo: g, animar };
+}
+
 type Posto = {
   id: string; grupo: THREE.Group; corpo: THREE.Group; cabeca: THREE.Group; bracoE: THREE.Mesh; bracoD: THREE.Mesh;
   olhos: THREE.Mesh[]; halo: THREE.Mesh; haloMat: THREE.MeshStandardMaterial; tela: THREE.Mesh; nota: THREE.Mesh;
@@ -489,6 +615,8 @@ function montarPosto(a: AgenteEscritorio, i: number): Posto {
   const nariz = new THREE.Mesh(G.nariz, pele); nariz.position.set(0, -0.015, 0.185); cabeca.add(nariz);
   const boca = new THREE.Mesh(G.boca, mat(0x8a4a42, { ri: 0.6 })); boca.position.set(0, -0.075, 0.172); cabeca.add(boca);
   const acc = acessorio(a.acessorio, a.cor); acc.scale.setScalar(0.78); cabeca.add(acc);
+  // Natal: gorro em toda a equipe (o Felipe segue com a coroa); boné e coroa saem para o gorro caber
+  if (NATAL && a.id !== 'felipe') { if (a.acessorio === 'bone' || a.acessorio === 'coroa') acc.visible = false; cabeca.add(gorro3d()); }
   const manga = mat(uni === 'listrado' ? '#F5C400' : uni === 'branco' ? '#F4F4F5' : a.cor, { ri: 0.88 });
   const bracoE = new THREE.Mesh(G.bracoSup, manga); bracoE.position.set(-0.235, 0.1, 0); bracoE.rotation.x = -1.2; corpo.add(bracoE);
   const bracoD = new THREE.Mesh(G.bracoSup, manga); bracoD.position.set(0.235, 0.1, 0); bracoD.rotation.x = -1.2; corpo.add(bracoD);
@@ -631,6 +759,7 @@ export type Telao = { hojeVisitantes: number | null; hojePaginas: number | null;
 export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscritorio[], setores: { id: SetorId; nome: string; cor: string }[], op: Opcoes): Promise<Escritorio> {
   const W = () => el.clientWidth || 360, H = () => el.clientHeight || 560;
   const celular = W() < 700;
+  NATAL = natalAtivo();
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(W(), H()); renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -669,6 +798,9 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   const circulo = new THREE.Mesh(new THREE.RingGeometry(2.1, 2.22, 96), mat(AMARELO, { em: 0.1, ri: 0.4 })); circulo.rotation.x = -Math.PI / 2; circulo.position.set(0, 0.007, -3.5); cena.add(circulo);
   const marca = new THREE.Mesh(new THREE.CircleGeometry(0.16, 24), mat(PRETO)); marca.rotation.x = -Math.PI / 2; marca.position.set(0, 0.008, -3.5); cena.add(marca);
   for (const m of [corredor, corredor2, circulo, marca]) m.userData.soRecebe = true;
+  // Natal: a árvore gigante fica no meio-campo pintado no chão; quem anda pelo corredor dá a volta nela
+  const arvore = NATAL ? arvoreNatal() : null;
+  if (arvore) { arvore.grupo.position.set(0, 0, -3.5); cena.add(arvore.grupo); }
 
   // paredes brancas grossas (o corte mostra o concreto em cima) no fundo e na esquerda
   const concreto = mat(0xcac6bf, { ri: 0.95 });
@@ -1193,6 +1325,32 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   const PORTA_SAI = [V(17.8, -9.2), V(17.8, -8.0), V(17.8, CORR)];
   const ocupadas = new Set<THREE.Vector3>();
   const sentaEm = new Map<string, boolean>();
+  // Natal: nenhum trecho atravessa a árvore; quem cruzaria o meio-campo contorna pela borda da roda pintada
+  const ARV = V(0, CORR), R_ARV = 2.45;
+  const contornarArvore = (rota: THREE.Vector3[], de: THREE.Vector3) => {
+    if (!arvore) return rota;
+    const out: THREE.Vector3[] = []; let ant = de;
+    for (const q of rota) {
+      let p = q;
+      { const dx = p.x - ARV.x, dz = p.z - ARV.z, d = Math.hypot(dx, dz);
+        if (d < R_ARV) { let ux = dx, uz = dz; if (d < 1e-3) { ux = ant.x - ARV.x; uz = ant.z - ARV.z; } let n = Math.hypot(ux, uz); if (n < 1e-3) { ux = 0; uz = 1; n = 1; } p = V(ARV.x + (ux / n) * R_ARV, ARV.z + (uz / n) * R_ARV); } }
+      const sx = p.x - ant.x, sz = p.z - ant.z, L2 = sx * sx + sz * sz;
+      if (L2 > 1e-6) {
+        const t = ((ARV.x - ant.x) * sx + (ARV.z - ant.z) * sz) / L2;
+        const cx = ant.x + sx * t, cz = ant.z + sz * t, dist = Math.hypot(cx - ARV.x, cz - ARV.z);
+        if (t > 0 && t < 1 && dist < R_ARV - 0.05) {
+          const a1 = Math.atan2(ant.z - ARV.z, ant.x - ARV.x), a2 = Math.atan2(p.z - ARV.z, p.x - ARV.x);
+          const lado = dist < 0.05 ? Math.PI / 2 : Math.atan2(cz - ARV.z, cx - ARV.x);
+          let delta = a2 - a1; while (delta <= -Math.PI) delta += 2 * Math.PI; while (delta > Math.PI) delta -= 2 * Math.PI;
+          if (Math.cos(a1 + delta / 2 - lado) < 0) delta = delta > 0 ? delta - 2 * Math.PI : delta + 2 * Math.PI;
+          const n = Math.max(2, Math.ceil(Math.abs(delta) / 0.45));
+          for (let i = 0; i <= n; i++) { const a = a1 + (delta * i) / n; out.push(V(ARV.x + Math.cos(a) * R_ARV, ARV.z + Math.sin(a) * R_ARV)); }
+        }
+      }
+      out.push(p); ant = p;
+    }
+    return out;
+  };
   function mover(ids: string[], destino: Destino) {
     for (const id of ids) {
       const p = postos.find((x) => x.id === id); if (!p) continue;
@@ -1214,7 +1372,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
         else rota.push(...ateCorredor(inicio), ...doCorredor(livre.p), livre.p.clone());
         p.rotAlvo = livre.rot;
       }
-      p.caminho = rota; p.destino = destino; p.modo = 'andando';
+      p.caminho = contornarArvore(rota, de); p.destino = destino; p.modo = 'andando';
     }
   }
 
@@ -1232,6 +1390,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     copa: { pos: new THREE.Vector3(3.9, celular ? 10 : 6.5, -5), alvo: new THREE.Vector3(3.9, 0.8, -14) },
     entrada: { pos: new THREE.Vector3(-9, celular ? 9 : 6, celular ? 3 : 1.5), alvo: new THREE.Vector3(-11.2, celular ? 0.3 : 1.2, -13) },
     frentechefe: { pos: new THREE.Vector3(16, celular ? 12 : 8, 1.5), alvo: new THREE.Vector3(17, 0.8, -9) },
+    natal: { pos: new THREE.Vector3(celular ? 10 : 9, celular ? 6 : 4.4, celular ? -1 : -1.6), alvo: new THREE.Vector3(0, 3.2, -3.5) },
   };
   for (const [id, c] of Object.entries(centrosSetor)) VISTAS[id] = { pos: new THREE.Vector3(c.x, celular ? 15 : 9.5, c.z + (celular ? 9 : 11)), alvo: new THREE.Vector3(c.x, celular ? -1 : 0.8, c.z - 2) };
   camera.position.copy(iso(240, 0.9, 0.75, CENTRO));
@@ -1289,6 +1448,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       if (voo.t >= 1) voo = null;
     }
     controles.update();
+    arvore?.animar(t);
     {
       const visitas = postos.filter((p) => p.destino === 'chefe' && p.modo === 'fora').length;
       felipe.cabeca.rotation.y = visitas ? Math.sin(t * 0.9) * 0.45 : Math.sin(t * 0.4) * 0.15;
@@ -1449,7 +1609,8 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
 
 /** Retratos de crachá a partir do boneco 3D (23/12): mesma pele, cabelo e uniforme do escritório, fundo de estúdio.
  *  Usado só para gerar as imagens estáticas de /img/escritorio/retratos; não roda na página. */
-export async function renderizarRetratos(agentes: AgenteEscritorio[], setores: { id: SetorId }[], tamanho = 320): Promise<Record<string, string>> {
+export async function renderizarRetratos(agentes: AgenteEscritorio[], setores: { id: SetorId }[], tamanho = 320, natal = false): Promise<Record<string, string>> {
+  NATAL = natal; // com gorro: o enquadramento abre um pouco para caber a ponta e o pompom
   // a mesma ordem em que o escritório monta os postos (é ela que escolhe a pele e o cabelo de cada um)
   const ordem: AgenteEscritorio[] = [];
   const dirSup = agentes.find((a) => a.setor === 'diretoria' && a.supervisor); if (dirSup) ordem.push(dirSup);
@@ -1479,7 +1640,8 @@ export async function renderizarRetratos(agentes: AgenteEscritorio[], setores: {
     p.bracoE.rotation.x = 0.12; p.bracoD.rotation.x = 0.12; p.bracoE.rotation.z = -0.08; p.bracoD.rotation.z = 0.08;
     cena.add(p.grupo);
     const cabecaY = 1.3 + 0.33;
-    camera.position.set(0.24, cabecaY + 0.03, 1.3); camera.lookAt(0, cabecaY - 0.1, 0);
+    if (natal) { camera.position.set(0.26, cabecaY + 0.1, 1.58); camera.lookAt(0, cabecaY - 0.03, 0); }
+    else { camera.position.set(0.24, cabecaY + 0.03, 1.3); camera.lookAt(0, cabecaY - 0.1, 0); }
     renderer.render(cena, camera);
     saida[a.id] = renderer.domElement.toDataURL('image/png');
     cena.remove(p.grupo);

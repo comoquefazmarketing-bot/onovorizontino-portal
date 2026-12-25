@@ -8,6 +8,8 @@ import EmblemaPatente from './EmblemaPatente';
 import { rotuloPatente, PATENTES } from '@/lib/tigre-fc/progresso';
 import { useAoVoltar } from './useAoVoltar';
 import { useEntrada, NumeroRolando } from './RankingAnimado';
+import GorroNatal from '@/components/natal/GorroNatal';
+import { natalAtivo } from '@/lib/natal';
 
 export type ItemRanking = { posicao: number; id: string; nome: string; avatar: string | null; xp: number; nivel: number; patente: string; pontos?: number };
 /** O que o placar mostra: XP (pré-temporada) ou pontos das rodadas. */
@@ -36,12 +38,15 @@ export function useRankingXp() {
 
 function Foto({ src, nome, tamanho, borda }: { src: string | null; nome: string; tamanho: number; borda: string }) {
   return (
-    <span className="relative inline-block shrink-0" style={{ width: tamanho, height: tamanho, clipPath: 'polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)', background: borda, padding: 3 }}>
-      <span className="block h-full w-full overflow-hidden bg-zinc-900" style={{ clipPath: 'polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)' }}>
-        {src
-          ? <img src={src} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
-          : <span className="flex h-full w-full items-center justify-center font-black text-yellow-500" style={{ fontSize: tamanho / 2.4 }}>{nome.slice(0, 1).toUpperCase()}</span>}
+    <span className="relative inline-block shrink-0" style={{ width: tamanho, height: tamanho }}>
+      <span className="block h-full w-full" style={{ clipPath: 'polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)', background: borda, padding: 3 }}>
+        <span className="block h-full w-full overflow-hidden bg-zinc-900" style={{ clipPath: 'polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)' }}>
+          {src
+            ? <img src={src} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+            : <span className="flex h-full w-full items-center justify-center font-black text-yellow-500" style={{ fontSize: tamanho / 2.4 }}>{nome.slice(0, 1).toUpperCase()}</span>}
+        </span>
       </span>
+      <GorroNatal />
     </span>
   );
 }
@@ -62,7 +67,7 @@ export function PodioGame({ top, meuId, grande = false, unidade = 'XP' }: { top:
   const ordem = [top[1], top[0], top[2]];
   const { ref, ativo, reduzido } = useEntrada<HTMLOListElement>();
   return (
-    <ol ref={ref} className="grid grid-cols-3 items-end gap-2 overflow-hidden sm:gap-3">
+    <ol ref={ref} className={`grid grid-cols-3 items-end gap-2 overflow-hidden sm:gap-3 ${natalAtivo() ? 'pt-7' : ''}`}>
       {ordem.map((p, i) => {
         if (!p) return <li key={i} />;
         const sobe = SOBE_EM[p.posicao] ?? 0;

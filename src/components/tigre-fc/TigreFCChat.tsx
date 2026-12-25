@@ -4,6 +4,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { supabase } from '@/lib/supabase';
+import GorroNatal from '@/components/natal/GorroNatal';
 
 // ── Design tokens LED ─────────────────────────────────────
 const C = {
@@ -53,6 +54,7 @@ function Avatar({ src, nome, nivel, size = 32 }: { src?: string | null; nome: st
   const p = getPatente(nivel);
   const initials = nome.slice(0, 2).toUpperCase();
   return (
+    <div style={{ position: 'relative', width: size, height: size, flexShrink: 0 }}>
     <div style={{
       width: size, height: size, borderRadius: '50%', flexShrink: 0,
       border: `1.5px solid ${p.cor}44`,
@@ -63,6 +65,8 @@ function Avatar({ src, nome, nivel, size = 32 }: { src?: string | null; nome: st
       fontFamily: "'Barlow Condensed',sans-serif",
     }}>
       {src ? <img src={src} alt={nome} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : initials}
+    </div>
+    <GorroNatal />
     </div>
   );
 }

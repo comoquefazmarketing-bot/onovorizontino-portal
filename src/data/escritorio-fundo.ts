@@ -36,6 +36,10 @@ export const FUNDO = {
   } as Record<'telao' | 'reuniao' | 'chefe' | 'lounge' | 'cafe', Ponto[]>,
   /** Telão no painel de mármore atrás da recepção (desenhado por cima da imagem). */
   telao: { x: 29.6, y: 26.6, largura: 9.4, inclinacao: -19 },
+  /** Árvore de Natal (25/12): base do tronco ao lado da recepção; largura em % da imagem. */
+  arvore: { x: 39.2, y: 43.4, largura: 10.5 },
+  /** Lugares extras de frente para o telão, em volta da árvore, enquanto ela estiver montada. */
+  arvoreVizinhos: [[32.6, 45.6], [34.4, 46.8], [45.6, 44.8], [47.2, 43.2], [30.4, 44.4], [46.4, 40.2]].map(([x, y]) => ({ x, y })) as Ponto[],
   /** Sala do Felipe (a do canto da frente, com quadros). */
   salaChefe: { x: 41, y: 70, w: 15, h: 19, rotulo: { x: 46, y: 72.5 } },
   vistas: {
@@ -45,5 +49,6 @@ export const FUNDO = {
     reuniao: { x: 64, y: 40, zoom: 2.4 }, lounge: { x: 36, y: 60, zoom: 2.3 }, copa: { x: 29, y: 52, zoom: 2.4 },
     diretoria: { x: 79, y: 51, zoom: 2.6 }, redacao: { x: 48, y: 48, zoom: 2.2 }, operacoes: { x: 63, y: 59, zoom: 2.2 },
     conteudo: { x: 60, y: 60, zoom: 2.2 }, apuracao: { x: 64, y: 40, zoom: 2.4 },
+    natal: { x: 39.5, y: 34, zoom: 2.3 },
   } as Record<string, VistaFoto>,
 };

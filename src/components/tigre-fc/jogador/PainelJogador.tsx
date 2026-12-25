@@ -15,6 +15,7 @@ import XpDoDia from './XpDoDia';
 import CardConvite from './Convite';
 import PreferenciasAvisos from './PreferenciasAvisos';
 import BomDiaEmail from './BomDiaEmail';
+import GorroNatal from '@/components/natal/GorroNatal';
 
 const fmtData = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', timeZone: 'America/Sao_Paulo' }) : '';
@@ -90,6 +91,7 @@ export default function PainelJogador() {
               </span>
             </span>
             <span className="absolute -bottom-5 left-1/2 -translate-x-1/2"><EmblemaPatente patente={eu.patente.nome} nivel={eu.nivel} tamanho={56} /></span>
+            <GorroNatal />
           </div>
 
           <p className="mt-8 text-[11px] font-black uppercase tracking-[0.35em]" style={{ color: eu.patente.cor }}>{eu.patente.nome === 'Fundador' ? `Fundador · Nv ${eu.nivel}` : rotuloPatente(eu.nivel)}</p>

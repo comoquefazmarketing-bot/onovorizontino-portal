@@ -8,6 +8,8 @@ import { uniformeDe } from '@/data/escritorio';
 const CAMISA = { listrado: 'repeating-linear-gradient(90deg,#F5C400 0 3px,#111 3px 5px)', branco: 'linear-gradient(#111 0 3px,#F5C400 3px 5px,#F4F4F5 5px)' } as const;
 import { FUNDO, type Ponto } from '@/data/escritorio-fundo';
 import type { Destino, Escritorio, StatusAgente, Telao } from './escritorio3d';
+import { arvoreSvg, gorroSvg } from './natal-arte';
+import { natalAtivo } from './natal';
 
 type Opcoes = { aoTocar: (id: string) => void; posicao2d: (id: string, x: number, y: number, visivel: boolean) => void };
 const COR: Record<StatusAgente, string> = { trabalhando: '#22c55e', aguardando: '#f59e0b', parado: '#6b7280', erro: '#ef4444' };
@@ -70,6 +72,17 @@ export function montarEscritorioFoto(el: HTMLDivElement, agentes: AgenteEscritor
   felipe.textContent = '♛';
   mundo.appendChild(felipe);
 
+  // Natal (25/12): árvore gigante ao lado da recepção, de frente para o telão. Some sozinha depois de 06/01.
+  const natal = natalAtivo();
+  if (natal) {
+    const arv = document.createElement('div'); const base = px(FUNDO.arvore);
+    const aw = (FUNDO.arvore.largura / 100) * W0, ah = aw * 1.5;
+    Object.assign(arv.style, { position: 'absolute', left: `${base.x - aw / 2}px`, top: `${base.y - ah * (278 / 300)}px`, width: `${aw}px`, height: `${ah}px`,
+      zIndex: String(2 + Math.round(FUNDO.arvore.y)), pointerEvents: 'none', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,.25))' });
+    arv.innerHTML = arvoreSvg();
+    mundo.appendChild(arv);
+  }
+
   // mesas das vagas abertas
   for (const v of FUNDO.vagas) {
     const m = document.createElement('div'); const p = px(v);
@@ -96,6 +109,11 @@ export function montarEscritorioFoto(el: HTMLDivElement, agentes: AgenteEscritor
     const nota = document.createElement('span');
     Object.assign(nota.style, { position: 'absolute', left: '-6px', top: '-6px', width: '9px', height: '9px', background: '#fde047', border: '1px solid #a16207', transform: 'rotate(-12deg)', display: 'none' });
     corpo.appendChild(nota);
+    if (natal) {
+      const gorro = document.createElement('span');
+      Object.assign(gorro.style, { position: 'absolute', left: '4px', top: '-15px', width: '23px', height: '21px', transform: 'rotate(16deg)', pointerEvents: 'none' });
+      gorro.innerHTML = gorroSvg(); corpo.appendChild(gorro);
+    }
     f.appendChild(corpo); mundo.appendChild(f);
     f.addEventListener('click', (e) => { e.stopPropagation(); op.aoTocar(a.id); });
     fichas.push({ id: a.id, el: f, corpo, ponto, nota, casa, pos: { ...casa }, caminho: [], destino: 'mesa', vaga: null, manual: false, autoVolta: 0,
@@ -133,6 +151,13 @@ export function montarEscritorioFoto(el: HTMLDivElement, agentes: AgenteEscritor
   vista.addEventListener('wheel', onWheel, { passive: false });
 
   // ── movimento ──
+  // Natal: ninguém fica parado dentro da árvore; quem iria para trás dela no dia de jogo fica em volta
+  const destinos = { ...FUNDO.destinos };
+  if (natal) {
+    const a = FUNDO.arvore, meia = a.largura * 0.5, alto = (a.largura * 1.5 * (W0 / H0)) * (242 / 300);
+    const dentro = (p: Ponto) => { const subida = a.y - p.y; if (subida < -1.2 || subida > alto) return false; return Math.abs(p.x - a.x) < meia * (1 - Math.max(0, subida) / alto) + 1.2; };
+    destinos.telao = [...FUNDO.destinos.telao.filter((p) => !dentro(p)), ...FUNDO.arvoreVizinhos];
+  }
   const ocupadas = new Set<Ponto>();
   const mover = (ids: string[], destino: Destino) => {
     for (const id of ids) {
@@ -141,7 +166,7 @@ export function montarEscritorioFoto(el: HTMLDivElement, agentes: AgenteEscritor
       if (f.vaga) { ocupadas.delete(f.vaga); f.vaga = null; }
       let para: Ponto;
       if (destino === 'mesa') para = f.casa;
-      else { const lista = FUNDO.destinos[destino]; const livre = lista.find((v) => !ocupadas.has(v)) ?? lista[Math.floor(Math.random() * lista.length)]; ocupadas.add(livre); f.vaga = livre; para = livre; }
+      else { const lista = destinos[destino]; const livre = lista.find((v) => !ocupadas.has(v)) ?? lista[Math.floor(Math.random() * lista.length)]; ocupadas.add(livre); f.vaga = livre; para = livre; }
       f.caminho = [para]; f.destino = destino;
     }
   };
@@ -189,7 +214,7 @@ export function montarEscritorioFoto(el: HTMLDivElement, agentes: AgenteEscritor
       f.el.style.zIndex = String(2 + Math.round(f.pos.y));
       const sx = tx + p.x * escala, sy = ty + p.y * escala - pulo * 1.15;
       const vis = sx > -20 && sx < r.width + 20 && sy > -20 && sy < r.height + 20;
-      op.posicao2d(f.id, sx, sy - 16, vis);
+      op.posicao2d(f.id, sx, sy - (natal ? 22 : 16), vis);
     }
     const rc = px(FUNDO.salaChefe.rotulo);
     op.posicao2d('chefe', tx + rc.x * escala, ty + rc.y * escala, !celular() || escala > caber() * 1.4);

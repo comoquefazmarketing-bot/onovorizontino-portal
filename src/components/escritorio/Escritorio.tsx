@@ -10,6 +10,10 @@ import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d
 import { interpretar, interpretarPedido } from './comandos';
 import { proximaConversa } from './conversas';
 import { linkPermitido, type Relatorio } from '@/lib/escritorio-relatorios';
+import { natalAtivo } from '@/lib/natal';
+
+// Natal (25/12): retratos com gorro, renderizados do mesmo boneco 3D; os originais voltam sozinhos depois de 06/01
+const RETRATOS = natalAtivo() ? '/img/escritorio/retratos-natal' : '/img/escritorio/retratos';
 
 type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string };
 type StatusVivo = { status: StatusAgente; texto: string; numero?: string; link?: string; em?: string };
@@ -331,6 +335,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
         </div>
         <nav className="pointer-events-auto mt-3 flex gap-2 overflow-x-auto pb-1 text-[11px] font-black uppercase">
           <Chip onClick={() => vista('geral')}>Visão geral</Chip>
+          {natalAtivo() && <Chip forte onClick={() => vista('natal')}>🎄 Árvore de Natal</Chip>}
           <Chip onClick={() => { setSel(null); setJogo(false); setModo(modo === 'foto' ? '3d' : 'foto'); }}>{modo === 'foto' ? '🧊 Ver em 3D' : '📷 Ver foto realista'}</Chip>
           <Chip forte onClick={() => abrir('chefe')}>♛ Minha sala</Chip>
           <Chip forte={novosNaMesa > 0} onClick={() => abrir('chefe')}>📥 Minha mesa{novosNaMesa ? ` · ${novosNaMesa} novo${novosNaMesa > 1 ? 's' : ''}` : ''}</Chip>
@@ -377,7 +382,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           <div className="flex items-start gap-3">
             <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 border-black bg-zinc-200">
               {/* retrato de crachá feito a partir do boneco 3D (23/12) */}
-              <img src={`/img/escritorio/retratos/${agente.id}.webp`} alt={`Retrato de ${agente.nome}`} width={64} height={64} className="h-full w-full object-cover" />
+              <img src={`${RETRATOS}/${agente.id}.webp`} alt={`Retrato de ${agente.nome}`} width={64} height={64} className="h-full w-full object-cover" />
               <span className="absolute bottom-0 right-0 rounded-tl-md bg-black px-1 text-[10px] font-black text-yellow-300">{agente.numero}</span>
             </span>
             <div className="min-w-0">
@@ -617,7 +622,7 @@ const Num = ({ n, r, alerta }: { n: string; r: string; alerta?: boolean }) => (
 function Balao({ texto, id }: { texto: string; id?: string }) {
   return (
     <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 block w-52 -translate-x-1/2 whitespace-normal rounded-xl border-2 border-black bg-white px-2.5 py-1.5 text-left text-[11px] font-semibold leading-snug text-black shadow-lg sm:w-60 sm:text-[12px]">
-      {id && <img src={`/img/escritorio/retratos/${id}.webp`} alt="" width={22} height={22} className="float-left mr-1.5 mt-0.5 h-[22px] w-[22px] rounded-full border border-black object-cover" />}
+      {id && <img src={`${RETRATOS}/${id}.webp`} alt="" width={22} height={22} className="float-left mr-1.5 mt-0.5 h-[22px] w-[22px] rounded-full border border-black object-cover" />}
       {texto}
       <span className="absolute left-1/2 top-full -mt-px block h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border-b-2 border-r-2 border-black bg-white" />
     </span>
