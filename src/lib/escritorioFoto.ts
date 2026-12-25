@@ -10,7 +10,7 @@ import { FUNDO, type Ponto } from '@/data/escritorio-fundo';
 import type { Destino, Escritorio, StatusAgente, Telao } from './escritorio3d';
 
 type Opcoes = { aoTocar: (id: string) => void; posicao2d: (id: string, x: number, y: number, visivel: boolean) => void };
-const COR: Record<StatusAgente, string> = { trabalhando: '#22c55e', aguardando: '#f59e0b', parado: '#6b7280', erro: '#ef4444' };
+const COR: Record<StatusAgente, string> = { trabalhando: '#22c55e', escala: '#6b8fbf', aguardando: '#f59e0b', parado: '#6b7280', erro: '#ef4444' };
 
 type Ficha = {
   id: string; el: HTMLDivElement; corpo: HTMLDivElement; ponto: HTMLSpanElement; nota: HTMLSpanElement;

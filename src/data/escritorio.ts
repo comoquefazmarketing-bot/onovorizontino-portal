@@ -33,7 +33,8 @@ export type AgenteEscritorio = {
   /** Responsabilidades do cargo no organograma (só no escritório visual). */
   responsabilidades?: string[];
   /** Status fixo para agentes sem leitura ao vivo. Os do site são recalculados pela rota. */
-  status: 'trabalhando' | 'parado' | 'erro' | 'aguardando';
+  /** escala = só espera a vez (conta como em campo); aguardando (amarelo) = espera o Felipe. */
+  status: 'trabalhando' | 'escala' | 'parado' | 'erro' | 'aguardando';
   statusTexto: string;
   /** Ação real e segura disponível no painel (nada que publique). */
   acao?: { id: AcaoRealId; rotulo: string; explica: string };
@@ -121,7 +122,7 @@ export const AGENTES: AgenteEscritorio[] = [
     funcao: 'Narra os lances ao vivo no portal e, no apito final, monta a matéria de resultado.',
     limite: 'Só usa o que a fonte do jogo registrou.',
     lembretes: ['Primeiro jogo: 09/01 contra o Corinthians. Em casa: 12/01 contra o Capivariano.'],
-    status: 'aguardando', statusTexto: 'Sem jogo hoje: aquece para 09/01',
+    status: 'escala', statusTexto: 'Sem jogo hoje: aquece para 09/01',
   },
   {
     // Contratado em 23/12 como redator de teste; no mesmo dia o Felipe tirou do teste: publica sozinho o anúncio oficial.
@@ -130,7 +131,7 @@ export const AGENTES: AgenteEscritorio[] = [
     funcao: 'Lê a fila de pautas do Termômetro e as notícias do clube e escreve matérias robustas seguindo a skill redacao-tigre: status do Placar do Mercado, SEO para Google Notícias e as regras do Tigre FC.',
     limite: 'Publica sozinho só o anúncio oficial do clube, revisado, com fonte e checagem de fato novo, até 4 por dia. Especulação e notícia só da imprensa esperam o seu ok. Nunca altera matéria publicada.',
     lembretes: ['Saiu do teste em 23/12, por decisão do Felipe.'],
-    status: 'aguardando', statusTexto: 'Próximas rodadas: 11h20 e 17h20',
+    status: 'escala', statusTexto: 'Próximas rodadas: 11h20 e 17h20',
   },
   {
     // 23/12: entrou na equipe da Duda a pedido do Felipe, como gerente executivo, para cuidar da identidade visual.
@@ -145,7 +146,7 @@ export const AGENTES: AgenteEscritorio[] = [
       'Selo amarelo com o tema e crédito de foto, fonte e arte no rodapé.',
     ],
     lembretes: ['O quadro de direções é lido de hora em hora, das 8h às 22h: o andamento volta escrito no próprio quadro.'],
-    status: 'aguardando', statusTexto: 'Próxima arte do dia: 18h',
+    status: 'escala', statusTexto: 'Próxima arte do dia: 18h',
   },
   {
     id: 'bomdia', setor: 'conteudo', nome: 'Bia', apelido: 'Bom dia, Tigre', cargo: 'E-mail da manhã', ala: 'site', numero: 6, cor: '#FDE047', acessorio: 'antena',
@@ -197,7 +198,7 @@ export const AGENTES: AgenteEscritorio[] = [
     funcao: 'Faz as matérias, artes e conteúdos que você pede no canal do portal, sempre em prévia.',
     limite: 'Anúncio oficial do clube, já revisado, sai sem esperar o seu sim (decidido em 22/12). O resto vai ao ar só com o seu sim.',
     lembretes: ['A matéria do Gui Negão está pronta em prévia, esperando anúncio oficial.'],
-    status: 'aguardando', statusTexto: 'Espera o seu próximo pedido',
+    status: 'escala', statusTexto: 'Sob demanda, no canal do portal',
   },
   {
     id: 'manha', setor: 'apuracao', nome: 'Manu', apelido: 'Madrugador', cargo: 'Varredura da manhã', ala: 'claude', numero: 2, cor: '#FCD34D', acessorio: 'oculos',
@@ -253,7 +254,7 @@ export const AGENTES: AgenteEscritorio[] = [
     funcao: 'Monta num documento as matérias, artes e legendas de sábado e domingo para você aprovar.',
     limite: 'Só prepara.',
     lembretes: ['Próxima: amanhã, 23/12, já com o fim de semana de Natal.'],
-    status: 'aguardando', statusTexto: 'Próxima: quarta 23/12, 17h47',
+    status: 'escala', statusTexto: 'Toda quarta às 17h47',
   },
   {
     // 23/12: realocada pelo Felipe para a Audiência da meta (escolha dele no canal principal).
@@ -262,7 +263,7 @@ export const AGENTES: AgenteEscritorio[] = [
     funcao: 'Lê a audiência do portal na Vercel e diz quanto falta para a meta da semana da estreia (750 visitantes e 4.000 páginas vistas), com uma sugestão de pauta, no canal principal.',
     limite: 'Só lê os números e sugere. Não publica, não posta e não muda nada no site.',
     lembretes: ['Antes conferia o elenco do Tigre FC; desligada em 20/12 porque o Vigia do site passou a fazer isso.', 'Realocada em 23/12; primeira leitura hoje às 10h07.'],
-    status: 'aguardando', statusTexto: 'Ligada · primeira leitura hoje às 10h07'
+    status: 'escala', statusTexto: 'Todo dia às 10h07'
   },
   // ── Contratados para o Tigre FC em 22/12 (o Felipe aprovou as duas vagas). Ainda não rodam: começam quando a função existir de verdade ──
   {
@@ -271,7 +272,7 @@ export const AGENTES: AgenteEscritorio[] = [
     funcao: 'Confere os pontos e os scouts de cada jogador do Tigre FC com a estatística oficial antes de o ranking da rodada fechar, e avisa você se algo não bater ou travar.',
     limite: 'Só confere e avisa. Se algo grave não bater, segura o fechamento por até 3 h. Nunca muda ponto, placar ou scout.',
     lembretes: ['No ar desde 22/12. Desliga com TIGRE_FC_CONFERENCIA=off na Vercel.', '09/01: primeira rodada de verdade, na estreia do Paulistão.'],
-    status: 'aguardando', statusTexto: 'No ar desde 22/12 · primeira rodada em 09/01',
+    status: 'escala', statusTexto: 'No ar desde 22/12 · primeira rodada em 09/01',
   },
   {
     id: 'engajamento', setor: 'operacoes', nome: 'Júlia', apelido: 'Engajamento', cargo: 'Engajamento do Tigre FC', ala: 'claude', numero: 20, cor: '#4ADE80', acessorio: 'microfone',
@@ -279,7 +280,7 @@ export const AGENTES: AgenteEscritorio[] = [
     funcao: 'Monta o ranking da rodada, os duelos e os convites em posts e avisos, só para quem aceitou receber, e deixa tudo em prévia para você aprovar.',
     limite: 'Só prepara. Nada é postado ou enviado sem o seu ok.',
     lembretes: ['Contratada em 22/12. Começa quando a tarefa agendada dela for criada.'],
-    status: 'aguardando', statusTexto: 'Contratada em 22/12 · ainda não começou',
+    status: 'escala', statusTexto: 'Contratada em 22/12 · ainda não começou',
   },
   {
     // 24/12: reforços do Tigre FC escolhidos pelo Felipe (quase 70 técnicos no jogo). Retrato e visual repetem o de outro agente.
@@ -288,7 +289,7 @@ export const AGENTES: AgenteEscritorio[] = [
     funcao: 'Monta a disputa entre as cidades do Tigre FC: quantos técnicos cada cidade tem, a média e a melhor pontuação, com post de feed e story para cada uma.',
     limite: 'Prepara num documento para você aprovar. Não usa nome de técnico, só números por cidade, e nunca inventa número.',
     lembretes: ['Antes da 1ª rodada (09/01) ainda não há pontos: a primeira entrega é o convite para pôr a cidade no perfil.'],
-    status: 'aguardando', statusTexto: 'Primeira entrega: segunda, 28/12, às 9h30',
+    status: 'escala', statusTexto: 'Primeira entrega: segunda, 28/12, às 9h30',
   },
   {
     id: 'tati', setor: 'operacoes', nome: 'Tati', apelido: 'Convocação', cargo: 'Convocação da rodada · contratada em 24/12', ala: 'claude', numero: 8, cor: '#FB923C', acessorio: 'antena', aparencia: 1,
@@ -296,7 +297,7 @@ export const AGENTES: AgenteEscritorio[] = [
     funcao: 'Lembra a torcida de escalar o time antes de a rodada travar: post de feed, story e o texto do aviso, com adversário, horário e quantos já escalaram.',
     limite: 'Prepara num documento para você aprovar. Não manda aviso nem posta sozinha.',
     lembretes: ['Primeira convocação: quinta, 07/01, para Corinthians x FURIA Novorizontino (sábado, 09/01, 16h).'],
-    status: 'aguardando', statusTexto: 'Primeira entrega: quinta, 07/01',
+    status: 'escala', statusTexto: 'Primeira entrega: quinta, 07/01',
   },
   {
     id: 'dani', setor: 'operacoes', nome: 'Dani', apelido: 'Dicas da rodada', cargo: 'Dicas da rodada · contratado em 24/12', ala: 'claude', numero: 12, cor: '#818CF8', acessorio: 'oculos', aparencia: 19,
@@ -304,7 +305,7 @@ export const AGENTES: AgenteEscritorio[] = [
     funcao: 'Escreve a matéria "Quem escalar no Tigre FC" com elenco, chegadas, desfalques e pontos da rodada anterior, mais um post para o Instagram.',
     limite: 'Só dados oficiais e com fonte. A matéria espera o seu ok antes de sair.',
     lembretes: ['Primeira matéria: sexta, 08/01, véspera da estreia.'],
-    status: 'aguardando', statusTexto: 'Primeira entrega: sexta, 08/01',
+    status: 'escala', statusTexto: 'Primeira entrega: sexta, 08/01',
   },
 ];
 

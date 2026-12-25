@@ -32,8 +32,8 @@ export async function lerItensMesa(): Promise<Record<string, unknown>> {
 }
 
 /** Lê os relatórios da mesa. Aceita o agente pelo código ("elenco"), pelo nome ("Cris") ou pela chave (rel_elenco). */
-export async function lerRelatoriosMesa(agentes: { id: string; nome: string }[]): Promise<Relatorio[]> {
-  const itens = await lerItensMesa();
+export async function lerRelatoriosMesa(agentes: { id: string; nome: string }[], itensProntos?: Record<string, unknown>): Promise<Relatorio[]> {
+  const itens = itensProntos ?? (await lerItensMesa());
   const achar = (t: string) => agentes.find((a) => a.id === t || a.nome.toLowerCase() === t.toLowerCase())?.id;
   const lista: Relatorio[] = [];
   for (const [k, v] of Object.entries(itens)) {
@@ -47,4 +47,24 @@ export async function lerRelatoriosMesa(agentes: { id: string; nome: string }[])
     lista.push({ id: k, agente, titulo, resumo, em: new Date(em).toISOString(), link: link && linkPermitido(link) ? link : undefined, precisaVoce: o.precisaVoce === true || o.precisa_voce === true });
   }
   return lista.sort((a, b) => b.em.localeCompare(a.em)).slice(0, 30);
+}
+
+/** Ronda (25/12, opção 3 do Felipe): cada rotina do Claude grava ronda_<agente> toda vez que roda, mesmo sem entrega,
+ *  para o agente aparecer trabalhando. Não substitui o relatório (rel_): a entrega que espera o ok continua amarela. */
+export type Ronda = { agente: string; em: string; resumo: string };
+export async function lerRondasMesa(agentes: { id: string; nome: string }[], itensProntos?: Record<string, unknown>): Promise<Map<string, Ronda>> {
+  const itens = itensProntos ?? (await lerItensMesa());
+  const achar = (t: string) => agentes.find((a) => a.id === t || a.nome.toLowerCase() === t.toLowerCase())?.id;
+  const mapa = new Map<string, Ronda>();
+  for (const [k, v] of Object.entries(itens)) {
+    if (!k.startsWith('ronda_') || !v || typeof v !== 'object') continue;
+    const o = v as Record<string, unknown>;
+    const agente = achar(k.slice(6)) ?? achar(limpo(o.agente, 40));
+    const em = limpo(o.em, 40);
+    if (!agente || !Number.isFinite(Date.parse(em))) continue;
+    const r: Ronda = { agente, em: new Date(em).toISOString(), resumo: limpo(o.resumo, 200) };
+    const atual = mapa.get(agente);
+    if (!atual || r.em > atual.em) mapa.set(agente, r);
+  }
+  return mapa;
 }

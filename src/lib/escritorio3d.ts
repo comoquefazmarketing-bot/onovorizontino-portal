@@ -7,7 +7,8 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import type { AgenteEscritorio, Acessorio, SetorId, Uniforme } from '@/data/escritorio';
 import { uniformeDe } from '@/data/escritorio';
 
-export type StatusAgente = 'trabalhando' | 'parado' | 'erro' | 'aguardando';
+/** escala (25/12): agente que só espera a vez (rotina com horário, jogo marcado); conta como em campo. Amarelo (aguardando) fica só para o que espera o Felipe. */
+export type StatusAgente = 'trabalhando' | 'escala' | 'parado' | 'erro' | 'aguardando';
 export type Vista = string;
 export type Escritorio = {
   telao: (d: Telao) => void;
@@ -25,7 +26,7 @@ export type Escritorio = {
 type Opcoes = { aoTocar: (id: string) => void; posicao2d: (id: string, x: number, y: number, visivel: boolean) => void; vagas?: { setor: SetorId; titulo: string }[] };
 
 const AMARELO = 0xf5c400, PRETO = 0x0b0b0c;
-export const COR_STATUS: Record<StatusAgente, number> = { trabalhando: 0x22c55e, aguardando: 0xf59e0b, parado: 0x6b7280, erro: 0xef4444 };
+export const COR_STATUS: Record<StatusAgente, number> = { trabalhando: 0x22c55e, escala: 0x6b8fbf, aguardando: 0xf59e0b, parado: 0x6b7280, erro: 0xef4444 };
 
 // ─── Texturas desenhadas em canvas (nada externo além das logos do próprio portal) ──────────────────────
 function canvasTex(w: number, h: number, desenhar: (c: CanvasRenderingContext2D) => void) {
@@ -1361,6 +1362,10 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
         p.bracoE.rotation.x = -1.2 + Math.sin(f * 14) * 0.12; p.bracoD.rotation.x = -1.2 + Math.cos(f * 13) * 0.12;
         p.cabeca.rotation.y = Math.sin(f * 0.7) * 0.18; p.cabeca.rotation.x = 0.12 + Math.sin(f * 2) * 0.03; p.corpo.position.y = 0.95 + Math.sin(f * 4) * 0.01;
         (p.tela.material as THREE.MeshBasicMaterial).map!.offset.y = (f * 0.25) % 1;
+      } else if (p.status === 'escala') {
+        // na escala: na mesa, calmo, mexendo de leve (espera a vez sem pedir nada)
+        p.bracoE.rotation.x = -1.0; p.bracoD.rotation.x = -1.0 + Math.sin(f * 1.2) * 0.08;
+        p.cabeca.rotation.y = Math.sin(f * 0.4) * 0.15; p.cabeca.rotation.x = 0.08; p.corpo.position.y = 0.95;
       } else if (p.status === 'aguardando') {
         p.bracoE.rotation.x = -0.4; p.bracoD.rotation.x = -1.2 + Math.sin(f * 1.5) * 0.4;
         p.cabeca.rotation.y = Math.sin(f * 0.9) * 0.7; p.cabeca.rotation.x = 0; p.corpo.position.y = 0.95;

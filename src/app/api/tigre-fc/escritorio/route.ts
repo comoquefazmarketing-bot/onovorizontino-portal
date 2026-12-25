@@ -18,7 +18,7 @@ import { AGENTES } from '@/data/escritorio';
 import { sql } from '@/lib/db';
 import { garantirMetricas, META_ESTREIA } from '@/lib/metricas';
 import { todasMaterias } from '@/lib/materias-auto';
-import { lerRelatoriosMesa } from '@/lib/escritorio-relatorios';
+import { lerItensMesa, lerRelatoriosMesa, lerRondasMesa } from '@/lib/escritorio-relatorios';
 import { K_DIRECOES, lerDirecoes, aplicarRetornos, triar, anunciar, type Direcao } from '@/lib/escritorio-fila';
 
 // Telão da entrada: visitas de hoje e dos últimos 7 dias (métricas próprias do portal) e as matérias de hoje.
@@ -54,7 +54,7 @@ export const maxDuration = 60;
 const negado = () => NextResponse.json({ ok: false }, { status: 403 });
 const MIN = 60_000;
 
-type Status = { status: 'trabalhando' | 'parado' | 'erro' | 'aguardando'; texto: string; numero?: string; link?: string; em?: string };
+type Status = { status: 'trabalhando' | 'escala' | 'parado' | 'erro' | 'aguardando'; texto: string; numero?: string; link?: string; em?: string };
 
 const haQuanto = (iso?: string | null) => {
   if (!iso) return null;
@@ -63,6 +63,8 @@ const haQuanto = (iso?: string | null) => {
   return m < 1 ? 'agora há pouco' : m < 60 ? `há ${m} min` : m < 48 * 60 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} dias`;
 };
 const idadeMin = (iso?: string | null) => (iso ? (Date.now() - Date.parse(iso)) / MIN : Infinity);
+/** Rotinas semanais: a ronda vale até a próxima execução. As outras rodam pelo menos uma vez por dia. */
+const JANELA_RONDA_H: Record<string, number> = { beto: 8 * 24, fimdesemana: 8 * 24 };
 
 export async function GET(req: NextRequest) {
   const s = lerSessao(req);
@@ -75,8 +77,8 @@ export async function GET(req: NextRequest) {
     // pautas abertas do Radar (base fica de fora: nunca expor atleta menor de idade)
     listarRadar('novos').then((l) => l.filter((x) => x.categoria !== 'base').slice(0, 8)
       .map((x) => ({ titulo: x.titulo, fonte: x.fonte, categoria: x.categoria, furo: x.furo, termometro: x.termometro }))),
-    // relatórios na mesa do Felipe (Edge Config gravado pelo canal principal; só leitura aqui)
-    lerRelatoriosMesa(AGENTES),
+    // relatórios e rondas na mesa do Felipe (Edge Config gravado pelo Claude; só leitura aqui)
+    lerItensMesa().then(async (itens) => ({ rels: await lerRelatoriosMesa(AGENTES, itens), rondas: await lerRondasMesa(AGENTES, itens) })),
   ]);
 
   if (duda.status === 'fulfilled') {
@@ -136,18 +138,32 @@ export async function GET(req: NextRequest) {
   st.redator = { status: 'parado', texto: 'Saiu de cena em 23/12: as notícias verdes agora viram pauta do Igor' };
 
   // Entrega real de cada agente: o último relatório gravado na mesa (rotinas e tarefas do Claude), com hora e link.
-  // Sem relatório, o agente do Claude aparece esperando, sem atividade inventada.
-  const rels = relatorios.status === 'fulfilled' ? relatorios.value : [];
+  // Sem relatório, o agente do Claude aparece na escala (esperando a vez), sem atividade inventada.
+  // Amarelo (aguardando) só quando a entrega espera o ok do Felipe.
+  const rels = relatorios.status === 'fulfilled' ? relatorios.value.rels : [];
+  const rondas = relatorios.status === 'fulfilled' ? relatorios.value.rondas : new Map<string, { em: string; resumo: string }>();
   const ultimoDe = new Map<string, (typeof rels)[number]>();
   for (const r of rels) if (!ultimoDe.has(r.agente)) ultimoDe.set(r.agente, r);
   for (const a of AGENTES) {
+    if (a.ala !== 'claude' && st[a.id]) continue; // robô do site com leitura ao vivo
     const r = ultimoDe.get(a.id);
-    if (r && (a.ala === 'claude' || !st[a.id])) {
-      st[a.id] = { status: r.precisaVoce ? 'aguardando' : 'trabalhando', texto: `Entregou ${haQuanto(r.em) ?? ''}: ${r.titulo}${r.precisaVoce ? ' · espera o seu ok' : ''}`.slice(0, 200), link: r.link, em: r.em };
-    } else if (!r && a.ala === 'claude' && !st[a.id]) {
+    const ronda = rondas.get(a.id);
+    // Ronda ou entrega contam como trabalhando enquanto estiverem dentro do ciclo da rotina (semanal: 8 dias; o resto: 26 h).
+    // Fora do ciclo, o agente fica na escala. Entrega que espera o ok fica amarela até a próxima entrega.
+    const janela = (JANELA_RONDA_H[a.id] ?? 26) * 60;
+    const rondaViva = ronda && idadeMin(ronda.em) <= janela;
+    if (r?.precisaVoce) {
+      st[a.id] = { status: 'aguardando', texto: `Entregou ${haQuanto(r.em) ?? ''}: ${r.titulo} · espera o seu ok`.slice(0, 200), link: r.link, em: r.em };
+    } else if (rondaViva && (!r || ronda!.em >= r.em)) {
+      st[a.id] = { status: 'trabalhando', texto: `Rodou ${haQuanto(ronda!.em) ?? ''}${ronda!.resumo ? `: ${ronda!.resumo}` : ''}`.slice(0, 200), link: r?.link, em: ronda!.em };
+    } else if (r && idadeMin(r.em) <= janela) {
+      st[a.id] = { status: 'trabalhando', texto: `Entregou ${haQuanto(r.em) ?? ''}: ${r.titulo}`.slice(0, 200), link: r.link, em: r.em };
+    } else if (r) {
+      st[a.id] = { status: 'escala', texto: `Na escala · ${a.horario} · última entrega ${haQuanto(r.em)}: ${r.titulo}`.slice(0, 200), link: r.link, em: r.em };
+    } else if (a.ala === 'claude') {
       st[a.id] = a.id === 'assessor'
         ? { status: 'trabalhando', texto: 'Coordena a equipe e leva cada entrega para a sua mesa' }
-        : { status: 'aguardando', texto: 'Ainda sem entrega registrada na mesa' };
+        : { status: 'escala', texto: `Na escala · ${a.horario}${ronda ? ` · última ronda ${haQuanto(ronda.em)}` : ''}`.slice(0, 200) };
     }
   }
 
@@ -157,7 +173,7 @@ export async function GET(req: NextRequest) {
     redis: kvDisponivel,
     telao: telao.status === 'fulfilled' ? telao.value : null,
     pautas: pautas.status === 'fulfilled' ? pautas.value : [],
-    relatorios: relatorios.status === 'fulfilled' ? relatorios.value : [],
+    relatorios: rels,
   }, { headers: { 'Cache-Control': 'private, no-store' } });
 }
 

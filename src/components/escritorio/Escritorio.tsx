@@ -16,8 +16,8 @@ type StatusVivo = { status: StatusAgente; texto: string; numero?: string; link?:
 type Pauta = { titulo: string; fonte: string; categoria: string; furo: boolean; termometro: number | null };
 type Leitura = { versao?: string; lidoEm: string; status: Record<string, StatusVivo>; direcoes: Direcao[]; redis: boolean; telao: Omit<Telao, 'previa'> | null; pautas?: Pauta[]; relatorios?: Relatorio[] };
 
-const ROTULO: Record<StatusAgente, string> = { trabalhando: 'Trabalhando', aguardando: 'Aguardando', parado: 'Parado', erro: 'Com erro' };
-const PONTO: Record<StatusAgente, string> = { trabalhando: 'bg-green-500', aguardando: 'bg-amber-500', parado: 'bg-zinc-400', erro: 'bg-red-500 animate-pulse' };
+const ROTULO: Record<StatusAgente, string> = { trabalhando: 'Trabalhando', escala: 'Na escala', aguardando: 'Espera você', parado: 'Parado', erro: 'Com erro' };
+const PONTO: Record<StatusAgente, string> = { trabalhando: 'bg-green-500', escala: 'bg-[#6b8fbf]', aguardando: 'bg-amber-500', parado: 'bg-zinc-400', erro: 'bg-red-500 animate-pulse' };
 const fmt = (iso: string) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
 const setorNome = (id: string) => SETORES.find((s) => s.id === id)?.nome ?? id;
 const supervisorDe = (setor: string) => AGENTES.find((a) => a.setor === setor && a.supervisor);
@@ -94,13 +94,15 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     const out: Record<string, StatusVivo> = {};
     for (const a of AGENTES) {
       const esperando = a.ala === 'site' && !leitura && !previa;
-      out[a.id] = leitura?.status[a.id] ?? { status: esperando ? 'aguardando' : a.status, texto: esperando ? 'Lendo ao vivo…' : previa && a.ala === 'site' && !leitura ? 'Na prévia, o status ao vivo não é lido' : a.statusTexto };
+      out[a.id] = leitura?.status[a.id] ?? { status: esperando ? 'escala' : a.status, texto: esperando ? 'Lendo ao vivo…' : previa && a.ala === 'site' && !leitura ? 'Na prévia, o status ao vivo não é lido' : a.statusTexto };
     }
     return out;
   }, [leitura, previa]);
   const abertas = useMemo(() => (leitura?.direcoes ?? []).filter((d) => !d.feita), [leitura]);
   const porAgente = useMemo(() => { const c: Record<string, number> = {}; for (const d of abertas) c[d.agente] = (c[d.agente] ?? 0) + 1; return c; }, [abertas]);
-  const trabalhando = AGENTES.filter((a) => status[a.id].status === 'trabalhando').length;
+  // Em campo (25/12): quem trabalha agora e quem está na escala, esperando a vez. Amarelo é só o que espera o Felipe.
+  const trabalhando = AGENTES.filter((a) => status[a.id].status === 'trabalhando' || status[a.id].status === 'escala').length;
+  const esperamVoce = AGENTES.filter((a) => status[a.id].status === 'aguardando').length;
   const tl = leitura?.telao;
 
   // Conversas: uma troca de falas a cada ~9 s (sem chamar o servidor; usa o que a página já leu)
@@ -325,7 +327,8 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           </div>
           <div className="ml-auto flex items-center gap-2 text-[11px] font-black uppercase">
             <span className="hidden rounded-full bg-black px-3 py-1 text-yellow-300 md:inline">Meta da estreia · faltam {resumo.dias} dias</span>
-            <span className="rounded-full bg-green-100 px-3 py-1 text-green-800">{trabalhando}/{AGENTES.length} em campo</span>
+            <span className="rounded-full bg-green-100 px-3 py-1 text-green-800" title="Verde: trabalhando agora. Cinza-azulado: na escala, esperando a vez. Os dois contam como em campo.">{trabalhando}/{AGENTES.length} em campo</span>
+            {esperamVoce > 0 && <span className="rounded-full bg-amber-100 px-3 py-1 text-amber-800" title="Amarelo: entrega ou item esperando o seu ok.">{esperamVoce} {esperamVoce > 1 ? 'esperam' : 'espera'} você</span>}
             <button type="button" onClick={ler} disabled={lendo || demo} className="rounded-full border-2 border-black bg-white px-3 py-1 disabled:opacity-40">{lendo ? 'Lendo…' : '↻ Atualizar'}</button>
           </div>
         </div>
