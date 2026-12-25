@@ -6151,6 +6151,34 @@ const MIRASSOL_2_0_TRIO = `
 <p class="m-credito">Fontes: ge (23/12/2026), recorte do trio sem custo de transferência e fala de Roberto de Biasi; anúncios oficiais do FURIA Novorizontino (Carlos Eduardo em 14/12, Neto Moura em 21/12 e Eduardo em 22/12); números de Neto Moura e Eduardo segundo o ge e o FURIA Novorizontino; números de Carlos Eduardo segundo a Gazeta Esportiva e o ogol; entrevista exclusiva de Edgard Montemor ao Portal O Novorizontino. Análise: Portal O Novorizontino. Fotos dos jogadores: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
 `;
 
+const TIGRE_PELO_MUNDO = `
+<p>O <strong>Portal O Novorizontino</strong> foi acessado em <strong>23 países, em quatro continentes</strong>, nos últimos 30 dias. A cobertura do <strong>FURIA Novorizontino</strong>, feita em Novo Horizonte, chegou a leitores das Américas, da Europa, da Ásia e da África.</p>
+
+<div class="m-stats">
+  <div><b>23</b><span>países</span></div>
+  <div><b>4</b><span>continentes</span></div>
+  <div><b>30</b><span>dias de medição</span></div>
+</div>
+
+<h2>Onde o portal chegou</h2>
+<ul>
+  <li><strong>Américas:</strong> Brasil, Estados Unidos, Argentina, Canadá, Paraguai e Bolívia.</li>
+  <li><strong>Europa:</strong> Portugal, Reino Unido, França, Alemanha, Irlanda, Bélgica, Suécia, Romênia e Ucrânia.</li>
+  <li><strong>Ásia:</strong> China, Hong Kong, Singapura, Vietnã, Coreia do Sul, Israel e Arábia Saudita.</li>
+  <li><strong>África:</strong> Angola.</li>
+</ul>
+<p>O Brasil concentra a maior parte dos acessos, como era de esperar de um portal feito por torcedor e para torcedor. Mas as bandeiras mostram que a notícia do Tigre já atravessa fronteiras.</p>
+
+<h2>Um dezembro cheio de notícia</h2>
+<p>O mês teve assunto de sobra fora de campo: a parceria com a FURIA e o nome novo, os reforços para a primeira Série A da história, a tabela do Paulistão e do Brasileirão e o lançamento do Tigre FC 2027, o jogo do portal.</p>
+<p>Em 2027, com o Tigre na elite do Brasileirão e a marca FURIA ao lado, a expectativa da redação é ir ainda mais longe.</p>
+
+<h2>Você torce pelo Tigre de fora do Brasil?</h2>
+<p>Queremos conhecer a torcida do FURIA Novorizontino espalhada pelo mundo. Se você mora fora do Brasil e acompanha o Tigre, conte a sua história para a redação pelo Instagram do portal, <a href="https://www.instagram.com/o_novorizontino" target="_blank" rel="noopener">@o_novorizontino</a>.</p>
+
+<p class="m-credito">Como medimos: os números são do Vercel Analytics, ferramenta que registra os acessos ao site, no período de 30 dias encerrado em 24/12/2026. Arte: Portal O Novorizontino.</p>
+`;
+
 const COPA_DO_BRASIL_2027 = `
 <p>O <strong>FURIA Novorizontino</strong> vai estrear na <strong>Copa do Brasil de 2027</strong> direto na quinta fase, em confronto de ida e volta. A CBF reservou quatro datas para essa etapa: <strong>24 de fevereiro, 3 de março, 17 de março e 21 de abril</strong>. O adversário e a ordem dos mandos vão sair em sorteio, ainda sem data divulgada.</p>
 
@@ -6387,6 +6415,25 @@ const RAIO_X_ELENCO_ESQUADRAO = `
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-tigre-pelo-mundo-23-paises',
+    titulo: 'O Tigre pelo mundo: Portal O Novorizontino chega a 23 países',
+    slug: 'portal-o-novorizontino-23-paises-tigre-pelo-mundo',
+    categoria: 'Torcida',
+    resumo_ia: 'Em dezembro, o Portal O Novorizontino foi acessado em 23 países, em quatro continentes: da Argentina a Angola, de Portugal à Coreia do Sul. Veja as bandeiras e conte se você torce pelo Tigre de fora do Brasil.',
+    titulo_seo: 'Portal O Novorizontino chega a 23 países',
+    descricao_seo: 'Em 30 dias, o Portal O Novorizontino foi acessado em 23 países e quatro continentes. Veja onde a cobertura do FURIA Novorizontino chegou.',
+    palavras_chave: ['Portal O Novorizontino', 'FURIA Novorizontino', 'torcida do Novorizontino no exterior', 'Tigre pelo mundo', 'notícias do Novorizontino'],
+    enquete: { pergunta: 'De onde você acompanha o Tigre?', opcoes: ['Novo Horizonte', 'Outra cidade de SP', 'Outro estado', 'Fora do Brasil'] },
+    conteudo: TIGRE_PELO_MUNDO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/portal-o-novorizontino-23-paises-tigre-pelo-mundo.webp',
+    capa_mobile: '/img/materias/portal-o-novorizontino-23-paises-tigre-pelo-mundo-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino · Dados: Vercel Analytics',
+    criado_em: '2026-12-24T23:45:00-03:00',
+    fonte_nome: 'Vercel Analytics (acessos ao portal, 30 dias até 24/12/2026)',
+    fonte_url: 'https://vercel.com/docs/analytics',
+  },
   {
     id: 'estatica-raio-x-elenco-esquadrao-enderson-2027',
     titulo: 'Raio-x do elenco do FURIA Novorizontino: o esquadrão de Enderson para 2027',
