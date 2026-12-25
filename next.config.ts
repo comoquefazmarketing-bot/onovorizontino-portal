@@ -63,6 +63,7 @@ const nextConfig: NextConfig = {
       { source: '/noticias/novorizontino-x-ceara-jorjao-23-05-2026-serie-b', destination: '/noticias/retrospectiva-2026-novorizontino-ano-do-acesso-mes-a-mes', permanent: true },
       { source: '/noticias/pre-jogo-novorizontino-x-londrina-serie-b-2026', destination: '/noticias/retrospectiva-2026-novorizontino-ano-do-acesso-mes-a-mes', permanent: true },
       { source: '/noticias/tigre-vira-jorjao-novorizontino-bate-athletic-g4-serie-b-2026', destination: '/noticias/retrospectiva-2026-novorizontino-ano-do-acesso-mes-a-mes', permanent: true },
+      { source: '/noticias/maturidade-elenco-novorizontino-serie-b-2026-fator-mental', destination: '/noticias/retrospectiva-2026-novorizontino-ano-do-acesso-mes-a-mes', permanent: true },
       { source: '/noticias/estrategia-enderson-moreira-novorizontino-eficiente-serie-b-2026', destination: '/assunto/enderson-moreira', permanent: true },
       { source: '/noticias/enderson-moreira-aproveitamento-historico-serie-b-2026', destination: '/assunto/enderson-moreira', permanent: true },
       { source: '/noticias/o-tabuleiro-de-enderson-moreira-2026', destination: '/assunto/enderson-moreira', permanent: true },
