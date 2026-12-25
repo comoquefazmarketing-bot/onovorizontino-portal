@@ -9,6 +9,7 @@ import { resumoRadar, varrerRadar, limparRadar, listarRadar } from '@/lib/tigre-
 import { statusAutomacao, rodarAutomacao } from '@/lib/tigre-fc/automacao';
 import { saudeDoSite, alertasDosRelatos } from '@/lib/tigre-fc/sentinela';
 import { xConfigurado } from '@/lib/social/x';
+import { painelInstagram } from '@/lib/social/instagram';
 import { emailConfigurado } from '@/lib/email';
 import { diaSP } from '@/lib/tigre-fc/progresso';
 import { kv, kvPipeline, kvDisponivel } from '@/lib/kv';
@@ -122,6 +123,14 @@ export async function GET(req: NextRequest) {
   st.x = xConfigurado()
     ? { status: 'trabalhando', texto: `Ligado · ${xDia.status === 'fulfilled' && xDia.value ? Number(xDia.value) : 0} post(s) de matéria hoje` }
     : { status: 'parado', texto: 'Desligado: faltam as chaves do X na Vercel' };
+
+  // Setor Instagram: Nati (comentários) e Zeca (convites)
+  const insta = await painelInstagram().catch(() => null);
+  const desligado: Status = { status: 'parado', texto: insta ? 'Desligado: falta a chave do Instagram na Vercel' : 'Não consegui ler o setor Instagram agora' };
+  st.nati = !insta?.configurado ? desligado : insta.ronda?.erro ? { status: 'erro', texto: `Última ronda falhou: ${insta.ronda.erro}`.slice(0, 180) }
+    : { status: insta.fila.length ? 'aguardando' : 'trabalhando', texto: `${insta.numeros?.respostas ?? 0} resposta(s) em 7 dias · ${insta.fila.length} item(ns) esperando você`, numero: String(insta.fila.length) };
+  st.zeca = !insta?.configurado ? desligado : insta.ronda?.erro ? st.nati
+    : { status: 'trabalhando', texto: `${insta.numeros?.directs ?? 0} convite(s) para o Tigre FC em 7 dias` };
 
   // Davi (robô das notas automáticas) saiu de cena em 23/12: quem escreve as verdes é o Igor
   st.redator = { status: 'parado', texto: 'Saiu de cena em 23/12: as notícias verdes agora viram pauta do Igor' };

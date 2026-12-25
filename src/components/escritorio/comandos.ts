@@ -12,7 +12,7 @@ const tem = (t: string, ...ps: string[]) => ps.some((p) => new RegExp(`(^| )${p}
 const EQUIPES: { id: string; chaves: string[] }[] = [
   { id: 'redacao', chaves: ['redacao'] },
   { id: 'operacoes', chaves: ['operac', 'tigre fc'] },
-  { id: 'conteudo', chaves: ['conteudo', 'audiencia'] },
+  { id: 'conteudo', chaves: ['conteudo', 'audiencia', 'instagram'] },
   { id: 'apuracao', chaves: ['apuracao', 'revisao'] },
   { id: 'diretoria', chaves: ['diretoria', 'gabinete'] },
 ];

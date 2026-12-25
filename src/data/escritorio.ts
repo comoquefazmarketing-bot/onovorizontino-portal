@@ -41,7 +41,7 @@ export type AgenteEscritorio = {
 
 /** Uniforme do FURIA Novorizontino (ideia do Felipe, 23/12): camisa listrada preta e amarela para os homens
  *  e branca para as mulheres. Lista proposta, para o Felipe conferir. */
-export const UNIFORME_BRANCO = new Set(['duda', 'radar', 'vigia', 'sentinela', 'bomdia', 'canal', 'manha', 'brief', 'elenco', 'engajamento', 'tati']);
+export const UNIFORME_BRANCO = new Set(['duda', 'radar', 'vigia', 'sentinela', 'bomdia', 'canal', 'manha', 'brief', 'elenco', 'engajamento', 'tati', 'nati']);
 export type Uniforme = 'listrado' | 'branco';
 export const uniformeDe = (id: string): Uniforme => (UNIFORME_BRANCO.has(id) ? 'branco' : 'listrado');
 
@@ -162,6 +162,24 @@ export const AGENTES: AgenteEscritorio[] = [
     limite: 'Fica desligado sem as chaves do X; X_AUTOPOST=off pausa; até 10 matérias por dia.',
     lembretes: [],
     status: 'trabalhando', statusTexto: 'Lendo ao vivo…',
+  },
+  // 25/12: setor Instagram, pedido do Felipe. No prédio, a dupla senta com a equipe da Lara (não cabe uma quinta sala);
+  // a operação é separada: interruptor próprio ("instagram") e painel próprio em /admin/tigre-fc.
+  {
+    id: 'nati', setor: 'conteudo', nome: 'Nati', apelido: 'Comentários', cargo: 'Setor Instagram · respostas aos comentários', ala: 'site', numero: 23, cor: '#F472B6', acessorio: 'fone', aparencia: 4,
+    horario: 'A cada 10 min · publica das 7h às 23h',
+    funcao: 'Lê cada comentário novo do @o_novorizontino, separa o que é leve do que é delicado e escreve uma resposta própria para aquele comentário, sem repetir as últimas.',
+    limite: 'Pergunta, crítica, boato e assunto sensível esperam você; ofensa fica sem resposta. Comentário leve só sai sozinho se você ligar o automático.',
+    lembretes: ['Começa desligada: falta a chave do Instagram na Vercel.'],
+    status: 'parado', statusTexto: 'Desligada até você liberar',
+  },
+  {
+    id: 'zeca', setor: 'conteudo', nome: 'Zeca', apelido: 'Convites', cargo: 'Setor Instagram · convite para o Tigre FC', ala: 'site', numero: 24, cor: '#F472B6', acessorio: 'antena', aparencia: 7,
+    horario: 'A cada 10 min · envia das 7h às 23h',
+    funcao: 'Manda o convite do Tigre FC no direct de quem comenta e registra para quem já foi.',
+    limite: 'Um convite por pessoa, para sempre. Nunca para quem ofendeu nem para contas do clube e da FURIA.',
+    lembretes: ['Começa desligado: falta a chave do Instagram na Vercel.'],
+    status: 'parado', statusTexto: 'Desligado até você liberar',
   },
 
   // ── Ala do Claude (rotinas agendadas e conversas no Claude Duet) ──
@@ -296,7 +314,7 @@ export const SETORES: Setor[] = [
   { id: 'diretoria', nome: 'Diretoria', missao: 'Prioridades, metas da estreia e o que precisa de você hoje', cor: '#111111' },
   { id: 'redacao', nome: 'Redação', missao: 'Achar, medir, escrever e revisar as notícias do Tigre, com o site no ar', cor: '#F5C400' },
   { id: 'operacoes', nome: 'Tigre FC', missao: 'O jogo do portal: rodadas, pontos, duelos, ranking e torcida', cor: '#22D3EE' },
-  { id: 'conteudo', nome: 'Conteúdo e Audiência', missao: 'Matérias sob pedido, e-mail, X e pauta do fim de semana', cor: '#C084FC' },
+  { id: 'conteudo', nome: 'Conteúdo e Audiência', missao: 'Matérias sob pedido, e-mail, X, Instagram e pauta do fim de semana', cor: '#C084FC' },
   { id: 'apuracao', nome: 'Apuração e Revisão', missao: 'Varreduras do dia, mercado e revisão do que foi publicado', cor: '#34D399' },
 ];
 

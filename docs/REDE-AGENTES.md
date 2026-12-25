@@ -45,13 +45,23 @@ O Termômetro não publica sozinho desde 23/12/2026.
 ## Pausar
 
 - **Painel:** `/admin/tigre-fc`, bloco da Duda, botão **Pausar tudo**. Vale em até 10 segundos.
-- **n8n:** `POST /api/rede/pausa` com `{"alvo":"tudo"}` ou um setor (`social`, `email`, `push`, `redacao`, `atendimento`).
+- **n8n:** `POST /api/rede/pausa` com `{"alvo":"tudo"}` ou um setor (`social`, `email`, `push`, `redacao`, `atendimento`, `instagram`).
 - **Religar:** só pelo painel.
 
 Pausado, a pontuação do jogo, o Radar e os alertas ao admin continuam. E-mail interrompido no meio continua de onde parou. Mensagem de
 torcedor fica pendente. Push perdido não é reenviado. Se o Redis não responder, tudo conta como pausado.
 
 **Fora do alcance do interruptor:** as rotinas do Claude (Igor e as demais), que se pausam em claude.ai, e os posts agendados no Metricool.
+
+## Setor Instagram
+
+Roda na Vercel, não no n8n: com o PC desligado, continua. Código em `src/lib/social/instagram.ts` e regras puras em `instagram-regras.ts`.
+
+- **Liga** com `IG_ACCESS_TOKEN`. Sem a chave, nada é lido nem enviado. `IG_ROBO=off` desliga.
+- **Modos**, em `/admin/tigre-fc`: resposta e convite começam em "esperam o seu ok". O automático é ligado pelo Felipe, cada um no seu botão.
+- **No automático**, só comentário leve é respondido sozinho; o convite sai para leve e pergunta. Crítica, boato, assunto sensível e contas do clube ou da FURIA esperam. Ofensa não recebe nada.
+- **Garantias:** uma resposta por comentário, um convite por pessoa, das 7h às 23h, até 80 envios por dia. Falha não é repetida sozinha.
+- **Registro:** `ig_comentarios`, 180 dias. `ig_convidados` guarda só o código embaralhado de quem já recebeu.
 
 ## Instalar ou reinstalar no PC
 

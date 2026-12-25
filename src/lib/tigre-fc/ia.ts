@@ -34,7 +34,7 @@ async function dentroDoTeto(): Promise<boolean> {
   } catch { return true; }
 }
 
-async function textoGemini(sistema: string, usuario: string, maxTokens: number, timeoutMs: number): Promise<string | null> {
+async function textoGemini(sistema: string, usuario: string, maxTokens: number, timeoutMs: number, temperatura: number): Promise<string | null> {
   for (const modelo of MODELOS_GEMINI) {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:generateContent`, {
       method: 'POST',
@@ -42,7 +42,7 @@ async function textoGemini(sistema: string, usuario: string, maxTokens: number, 
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: sistema }] },
         contents: [{ role: 'user', parts: [{ text: usuario }] }],
-        generationConfig: { temperature: 0.2, maxOutputTokens: Math.max(maxTokens, 1024), responseMimeType: 'application/json' },
+        generationConfig: { temperature: temperatura, maxOutputTokens: Math.max(maxTokens, 1024), responseMimeType: 'application/json' },
       }),
       signal: AbortSignal.timeout(timeoutMs),
       cache: 'no-store',
@@ -55,11 +55,11 @@ async function textoGemini(sistema: string, usuario: string, maxTokens: number, 
   return null;
 }
 
-async function textoClaude(sistema: string, usuario: string, maxTokens: number, timeoutMs: number): Promise<string | null> {
+async function textoClaude(sistema: string, usuario: string, maxTokens: number, timeoutMs: number, temperatura: number): Promise<string | null> {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': CLAUDE, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: MODELO_CLAUDE, max_tokens: maxTokens, temperature: 0.2, system: sistema, messages: [{ role: 'user', content: usuario }] }),
+    body: JSON.stringify({ model: MODELO_CLAUDE, max_tokens: maxTokens, temperature: temperatura, system: sistema, messages: [{ role: 'user', content: usuario }] }),
     signal: AbortSignal.timeout(timeoutMs),
     cache: 'no-store',
   });
@@ -79,14 +79,14 @@ function tokenGateway(): string {
   return limpa(process.env.VERCEL_OIDC_TOKEN);
 }
 
-async function textoGateway(sistema: string, usuario: string, maxTokens: number, timeoutMs: number): Promise<string | null> {
+async function textoGateway(sistema: string, usuario: string, maxTokens: number, timeoutMs: number, temperatura: number): Promise<string | null> {
   const token = tokenGateway();
   if (!token) return null;
   const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
     body: JSON.stringify({
-      model: MODELO_GATEWAY, max_tokens: Math.max(maxTokens, 1024), temperature: 0.2,
+      model: MODELO_GATEWAY, max_tokens: Math.max(maxTokens, 1024), temperature: temperatura,
       response_format: { type: 'json_object' },
       messages: [{ role: 'system', content: sistema }, { role: 'user', content: usuario }],
     }),
@@ -99,17 +99,17 @@ async function textoGateway(sistema: string, usuario: string, maxTokens: number,
 }
 
 /** Pede um JSON ao modelo. Devolve null se a IA não estiver configurada, passar do teto, demorar ou falhar. */
-export async function perguntarJson<T>(sistema: string, usuario: string, o: { maxTokens?: number; timeoutMs?: number } = {}): Promise<T | null> {
+export async function perguntarJson<T>(sistema: string, usuario: string, o: { maxTokens?: number; timeoutMs?: number; temperatura?: number } = {}): Promise<T | null> {
   if (!provedorIa || !(await dentroDoTeto())) return null;
-  const max = o.maxTokens ?? 700, tempo = o.timeoutMs ?? 15000;
+  const max = o.maxTokens ?? 700, tempo = o.timeoutMs ?? 15000, temp = o.temperatura ?? 0.2;
   let texto: string | null = null;
   try {
-    texto = provedorIa === 'gemini' ? await textoGemini(sistema, usuario, max, tempo)
-      : provedorIa === 'claude' ? await textoClaude(sistema, usuario, max, tempo) : null;
+    texto = provedorIa === 'gemini' ? await textoGemini(sistema, usuario, max, tempo, temp)
+      : provedorIa === 'claude' ? await textoClaude(sistema, usuario, max, tempo, temp) : null;
   } catch { texto = null; }
   // Reserva: se o provedor principal falhou (limite grátis, fora do ar, demora), tenta o AI Gateway da Vercel.
   if (!texto && GATEWAY) {
-    try { texto = await textoGateway(sistema, usuario, max, tempo); } catch { texto = null; }
+    try { texto = await textoGateway(sistema, usuario, max, tempo, temp); } catch { texto = null; }
   }
   return texto ? extrairJson<T>(texto) : null;
 }

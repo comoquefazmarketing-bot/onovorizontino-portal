@@ -21,6 +21,10 @@
     {
       "path": "/api/social/x",
       "schedule": "6-59/10 * * * *"
+    },
+    {
+      "path": "/api/social/instagram",
+      "schedule": "8-59/10 * * * *"
     }
   ],
   "git": {

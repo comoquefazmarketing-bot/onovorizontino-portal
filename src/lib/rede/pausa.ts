@@ -1,10 +1,10 @@
 // Interruptor geral da rede de agentes. Vale para TUDO o que sai do portal: X, e-mail, push, WhatsApp, matéria de
-// resultado e resposta automática do suporte. Pontuação do Tigre FC, leitura do Radar e alertas ao Felipe continuam.
+// resultado, resposta automática do suporte e o setor Instagram (comentários e direct). Pontuação do Tigre FC, leitura do Radar e alertas ao Felipe continuam.
 // Fica num hash do Redis: campo "tudo" (pausa geral) ou o nome do setor. Só o admin religa.
 // Se o Redis falhar na leitura, considera PAUSADO (falha fechada): melhor atrasar um envio do que ignorar a pausa.
 import { kv, kvPipeline, kvDisponivel } from '@/lib/kv';
 
-export const SETORES_REDE = ['social', 'email', 'push', 'redacao', 'atendimento'] as const;
+export const SETORES_REDE = ['social', 'email', 'push', 'redacao', 'atendimento', 'instagram'] as const;
 export type SetorRede = (typeof SETORES_REDE)[number];
 export type AlvoPausa = SetorRede | 'tudo';
 export type Pausa = { alvo: AlvoPausa; por: string; em: string };

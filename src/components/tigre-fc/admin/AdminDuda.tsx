@@ -71,7 +71,7 @@ export default function AdminDuda({ avisar }: { avisar: (ok: boolean, t: string)
       {p && (
         <div className={`mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3 text-sm ${pausa ? 'border-red-500/50 bg-red-500/10 text-red-200' : 'border-white/10 text-zinc-300'}`}>
           <span>{pausa ? <><b>⏸️ Rede pausada</b> ({p.pausas!.map((x) => x.alvo).join(', ')}) desde {fmt(pausa.em)}. Nada sai para a torcida; os alertas para você continuam.</>
-            : 'Envios ligados: X, e-mail, notificações, matéria de resultado e atendimento.'}</span>
+            : 'Envios ligados: X, e-mail, notificações, matéria de resultado, atendimento e Instagram (se ligado).'}</span>
           <button type="button" disabled={ocupado} onClick={() => {
             if (pausa && !window.confirm('Religar todos os envios da rede?')) return;
             acao({ acao: pausa ? 'retomar' : 'pausar', alvo: 'tudo' }, pausa ? 'Rede religada.' : 'Tudo pausado.');

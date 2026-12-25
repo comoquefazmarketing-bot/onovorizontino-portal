@@ -13,6 +13,7 @@ import AdminDuda from './AdminDuda';
 import AdminRadar from './AdminRadar';
 import AdminPatrocinio from './AdminPatrocinio';
 import AdminFunil from './AdminFunil';
+import AdminInstagram from './AdminInstagram';
 
 type Partida = {
   id: string; competicao: string; rodada: number; adversario: string; mando: string; inicio: string; status: string;
@@ -65,6 +66,7 @@ export default function AdminTigreFc() {
       {/* Dia a dia: alertas, Radar e jogos */}
       <AdminDuda avisar={avisar} />
       <div className="mt-6"><AdminRadar avisar={avisar} /></div>
+      <div className="mt-6"><Gaveta titulo="💬 Instagram: comentários e direct"><AdminInstagram avisar={avisar} /></Gaveta></div>
 
       <section className="mt-8">
         <h2 className="text-xl font-black uppercase italic">Partidas</h2>

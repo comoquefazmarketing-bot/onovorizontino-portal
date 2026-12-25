@@ -8,7 +8,7 @@ on:
 jobs:
   disparar:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 6
     steps:
       - name: Chamar a automação
         run: |
@@ -19,6 +19,9 @@ jobs:
       - name: Programação de e-mails (Bom dia, Tigre)
         run: |
           curl -fsS --max-time 70 -A "tigre-fc-agendador" "https://www.onovorizontino.com.br/api/newsletter/programa" || echo "falhou (tenta de novo em 10 min)"
+      - name: Comentários e direct do Instagram (desligado sem a chave)
+        run: |
+          curl -fsS --max-time 130 -A "tigre-fc-agendador" "https://www.onovorizontino.com.br/api/social/instagram" || echo "falhou (tenta de novo em 10 min)"
       - name: Postagem automática no X (@ONovorizontino; desligada sem as chaves)
         run: |
           curl -fsS --max-time 40 -A "tigre-fc-agendador" "https://www.onovorizontino.com.br/api/social/x" || echo "falhou (tenta de novo em 10 min)"
