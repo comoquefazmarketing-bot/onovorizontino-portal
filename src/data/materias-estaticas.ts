@@ -6508,7 +6508,138 @@ const SILENCIO_TROVAO = `
 <p class="m-credito">Fontes: site oficial do FURIA Novorizontino (posts de 18, 20, 21 e 22/12/2026 e tabela da Copinha); anúncios oficiais do clube (Perotti e Kauan Alemão em 16/12, Neto Moura em 21/12 e Eduardo em 22/12); entrevista do presidente Genilson Rocha Santos ao Vox Sports, da Vox FM (22/12); ge (19/12, Edgard Montemor; 21/12, Gui Negão; 23/12, trio ex-Mirassol sem custo); Itatiaia (24/12, propostas por Gui Negão); Terra (22/12); Gazeta Esportiva; blog do Jorge Nicola, no R7 (20/12); Lance! (26/12); Central da Toca (24/12); ge, Placar e Lucas Rossafa (Hereda); ogol (Yago Felipe); O Liberal (David Braga). Análise e opinião: Portal O Novorizontino. Fotos: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
 `;
 
+const ROMULO_ESPERANCA = `
+<p class="m-credito">Mercado · Informações da entrevista do presidente Genilson Rocha Santos ao NewsFut (25/12) e à rádio Futebol Energia 97 (22/12), do Palmeiras Online, da CartaCapital, do ge, do site oficial do FURIA Novorizontino e da Gazeta Digital · Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino</p>
+
+<p>O presidente do <strong>FURIA Novorizontino</strong>, <strong>Genilson Rocha Santos</strong>, não desistiu de <strong>Rômulo</strong>. Em entrevista ao canal <strong>NewsFut</strong>, publicada no YouTube na sexta-feira (25), ele disse que o meia "sempre será bem-vindo" em Novo Horizonte e que espera que o Palmeiras, dono do contrato, olhe "com bons olhos" uma nova volta do camisa 10 do acesso, a não ser que apareça uma grande venda.</p>
+
+<p>A fala reacende uma história que parecia encerrada. Em 18 de dezembro, o executivo de futebol Edgard Montemor tinha dito no site oficial do clube que "a gente perdeu ali o Rômulo que tem contrato com o Palmeiras". Uma semana depois, o presidente deixa claro que a porta continua aberta. O portal reuniu o que Genilson disse nas duas últimas entrevistas, o que a imprensa do Palmeiras publicou e os números do jogador para explicar por que a esperança ainda faz sentido, e o que pode acabar com ela. É especulação de mercado: tudo o que tem fonte está atribuído, e a leitura do portal aparece identificada como análise.</p>
+
+<div class="m-stats">
+  <div><b>18</b><span>gols em 2026, segundo o ge</span></div>
+  <div><b>13</b><span>assistências na temporada</span></div>
+  <div><b>2028</b><span>fim do contrato com o Palmeiras</span></div>
+  <div><b>6/1</b><span>reapresentação do Palmeiras, prazo citado pelo presidente</span></div>
+</div>
+
+<h2>O que o presidente disse no NewsFut</h2>
+<p>A entrevista foi gravada durante a Confut Nordeste 2026, no Recife Expo Center, e tem pouco mais de 26 minutos. O assunto Rômulo surgiu quando o entrevistador lembrou a final do Paulistão, em março, e perguntou se Genilson tentaria de novo ter o meia no Tigre. A resposta foi imediata: "É claro".</p>
+<p>Em seguida, o presidente explicou como enxerga a situação do jogador hoje. Segundo ele, Rômulo é "metade do Palmeiras, metade do Novo Horizontino": o vínculo federativo pertence ao clube paulistano, mas o Tigre manteve uma parte dos direitos econômicos quando vendeu o meia, em 2024.</p>
+
+<blockquote class="m-citacao">"O Novo Horizontino hoje mostrou que, no Novo Horizontino, o Rômulo sempre será bem-vindo e ele sempre vai conseguir ser projetado e valorizado." Genilson Rocha Santos, presidente do FURIA Novorizontino, ao NewsFut</blockquote>
+
+<p>O argumento central é a vitrine. "E agora a nossa vitrine ficou melhor ainda, né? Nós temos um Paulistão e um Brasileiro de Série A. Se Rômulo repete o que ele fez esse ano numa Série A, todo mundo ganha com isso", disse. Para Genilson, a volta de 2025 já foi um bom negócio para os dois lados: o Palmeiras recuperou um jogador valorizado, e o Tigre teve o seu principal criador na campanha do título.</p>
+<p>O presidente também fez questão de lembrar a relação entre os clubes. "Espero que novamente o Palmeiras aí, se não tiver uma grande negociação, né? Mas no mínimo eles vão nos olhar com bons olhos. Somos parceiros, somos equipes aí parceiras e amigas", afirmou. As frases foram conferidas pelo portal na legenda em português do vídeo do NewsFut, gerada automaticamente pelo YouTube, e podem ter pequenas diferenças em relação à fala exata.</p>
+
+<h2>"Um filho de volta": o resgate de 2025</h2>
+<p>Na mesma resposta, Genilson contou como enxergou a primeira volta do jogador. Segundo ele, Rômulo vivia "um momento da carreira preocupante": não tinha conseguido sequência no Palmeiras, também não tinha se firmado no Ceará e estava "perdendo a confiança". "O Novo Horizontino trouxe, vamos dizer assim, um filho de volta, onde ele se sentiu em casa, se sentiu acolhido", disse.</p>
+<p>O presidente admitiu que a recuperação não foi imediata. "Num primeiro momento, demorou um pouco para adquirir a melhor condição dele, mas uma vez que adquiriu, todos ganhamos", afirmou. A frase resume bem a trajetória do meia, que voltou a Novo Horizonte em agosto de 2025 e terminou 2026 como o jogador mais decisivo do Tigre.</p>
+
+<ol class="m-linha">
+  <li><time>2019</time><div><b>A chegada</b>Depois de passar pela base de União São João, Independente de Limeira e Matonense, Rômulo chega ao Novorizontino para o sub-20.</div></li>
+  <li><time>2021</time><div><b>Acesso à Série B</b>Já no time principal, participa da campanha do acesso da Série C para a Série B, segundo a Gazeta Digital.</div></li>
+  <li><time>2023</time><div><b>O primeiro grande ano</b>São 51 jogos, 11 gols e nove assistências, e o Tigre bate na trave do acesso à Série A.</div></li>
+  <li><time>Fev/2024</time><div><b>A venda</b>O Palmeiras anuncia a contratação até o fim de 2028. Na época, o clube paulistano ficou com 70% dos direitos econômicos, segundo a Gazeta Digital.</div></li>
+  <li><time>2025</time><div><b>Sem espaço</b>Com poucos jogos no Palmeiras, é emprestado ao Ceará em fevereiro e perde espaço no meio do ano. Em agosto, volta a Novo Horizonte, também por empréstimo.</div></li>
+  <li><time>2026</time><div><b>O auge</b>Meia da seleção do Paulistão, campeão da Série B e dono de 18 gols e 13 assistências no ano, segundo o ge.</div></li>
+  <li><time>Dez/2026</time><div><b>Fim do empréstimo</b>O vínculo com o Tigre termina, e o jogador fica à disposição do Palmeiras para 2027.</div></li>
+</ol>
+
+<h2>O camisa 10 que carregou o Tigre em 2026</h2>
+<p>Os números explicam a insistência do presidente. Segundo o ge, Rômulo fechou 2026 com <strong>18 gols e 13 assistências</strong>, o melhor ano da carreira. Só na Série B, foram 12 gols e dez passes para gol na campanha do título inédito. A CartaCapital, em texto publicado neste sábado (26), registra os mesmos 18 gols e 13 assistências, em 50 partidas.</p>
+<ul>
+  <li><b>Paulistão:</b> foi escolhido para a seleção do campeonato. Até a final, tinha cinco gols e três assistências, pelos números da FPF. Marcou o primeiro gol na vitória por 2 a 1 sobre o Santos, nas quartas, e deu o passe que começou a jogada do gol de Mayk contra o Corinthians, na semifinal.</li>
+  <li><b>Série B:</b> 12 gols e dez assistências, segundo o ge, numa parceria marcante com o atacante Robson, que também deixou o clube.</li>
+  <li><b>Temporada:</b> 18 gols e 13 assistências, ou 31 participações diretas em gols.</li>
+</ul>
+<p>Depois do título, contra o Criciúma, o próprio jogador já tinha deixado o futuro em aberto. "Realmente pode ser que sim, que seja meu último jogo, mas também pode ser que não. A gente não sabe, vamos ver o que acontece", disse ao ge, em 15 de novembro. "É um clube que vou guardar no coração para sempre."</p>
+
+<h2>A final que ficou sem ele</h2>
+<p>A pergunta do NewsFut tocou numa ferida da torcida. Na final do Paulistão de 2026, contra o próprio Palmeiras, Rômulo só poderia jogar se o Novorizontino pagasse uma multa prevista no contrato de empréstimo. Segundo Genilson contou ao ge em 2 de março, a cláusula previa R$ 1 milhão por jogo, ou R$ 2 milhões pelas duas partidas.</p>
+<p>O Palmeiras avisou que não abriria mão do valor, e o presidente, na época, tratou o assunto com elegância. "Contrato é para ser cumprido e honrado. Quem dera todos tivessem esse posicionamento", disse ao ge. O Tigre perdeu a ida por 1 a 0, em Barueri, e a volta por 2 a 1, no Jorjão, e ficou com o vice. Agora, ao ser perguntado se tentaria de novo, Genilson não hesitou. A leitura do portal é que a relação com a presidente do Palmeiras, Leila Pereira, segue cordial o bastante para uma nova conversa, mesmo depois daquele episódio.</p>
+
+<h2>Quanto do Rômulo é do Tigre: 30% ou 50%?</h2>
+<p>Há uma diferença de números nas falas recentes do próprio presidente, e o portal prefere mostrar as duas. No NewsFut, gravado no Recife e publicado em 25/12, Genilson disse: "direitos econômicos nós temos 50%". Três dias antes, em 22/12, ao programa <strong>Vox Sports</strong>, da Vox FM, de Novo Horizonte, ele tinha falado em 30%: "Tem 30% do Rômulo. Então, se sair, vai ser por um bom motivo".</p>
+<p>O número de 30% bate com o que foi publicado na época da venda. Em fevereiro de 2024, a Gazeta Digital informou que o Palmeiras adquiriu 70% dos direitos econômicos do atleta e que o restante seguiu com o Novorizontino. O clube não divulgou nenhuma mudança nesse acordo desde então. Seja qual for o número exato, o ponto do presidente é o mesmo: o Tigre tem uma fatia do jogador e ganha com qualquer valorização dele.</p>
+
+<h2>O que o Palmeiras quer fazer</h2>
+<p>Do outro lado, os sinais apontam para uma venda. A CartaCapital, com conteúdo do Esporte News Mundo, publicou neste sábado (26) que a prioridade da diretoria palmeirense é negociar Rômulo em definitivo, para arrecadar recursos e investir em outras contratações, enquanto o Novorizontino gostaria de manter o jogador. Segundo o texto, os números de 2026 valorizaram o meia, mas não devem garantir espaço no elenco de Abel Ferreira.</p>
+<p>O nome dele também apareceu numa negociação maior. O Palmeiras tentou contratar o volante Danilo, do Botafogo, e chegou a oferecer dinheiro e os direitos econômicos de Rômulo, segundo a CartaCapital. Na terça-feira (22), porém, Genilson disse ao programa Tempo de Jogo, da rádio Futebol Energia 97, que o meia estava descartado dessa troca, porque as conversas não avançaram, como registrou o Palmeiras Online em 23/12. No mesmo programa, segundo o site, o presidente afirmou que o Novorizontino ainda vai tentar negociar com o Palmeiras a permanência do jogador em 2027.</p>
+<p>A versão do Palmeiras, porém, ainda inclui o meia. Na manhã de sábado (26), o Notícias ao Minuto publicou que o clube paulistano ofereceu ao Botafogo 15 milhões de euros mais Rômulo pelo volante, considera que chegou ao limite e não pretende aumentar a proposta. Danilo também tem interessados no exterior, segundo o site. Se o Botafogo recusar, Rômulo fica livre dessa negociação. Se aceitar, o meia vai para o Rio, e a esperança do Tigre acaba ali.</p>
+<p>No Vox Sports, também em 22/12, Genilson deu mais detalhes. Ele contou que conversou com o executivo do Palmeiras na véspera, que houve conversas com o Botafogo e propostas dos Estados Unidos que não avançaram, e que o empresário do meia apontou o Novorizontino como preferência. O prazo, segundo ele, é a reapresentação do elenco palmeirense.</p>
+
+<blockquote class="m-citacao">"Se até o dia 6, que é o dia da apresentação do Palmeiras, não tiver nenhuma negociação, ele se apresenta e a partir daí vão procurar no mercado interno." Genilson Rocha Santos, ao Vox Sports, em 22/12</blockquote>
+
+<p>Antes disso, no início de dezembro, outros clubes já tinham aparecido no radar. Segundo a ESPN, o Fluminense sondou a situação do meia, e o Portal do Palestra apontou o Botafogo como observador, como o portal mostrou na matéria <a href="/noticias/romulo-futuro-novorizontino-palmeiras-fluminense">"Rômulo fica?"</a>, de 1º de dezembro. Nenhuma dessas conversas virou proposta oficial anunciada.</p>
+
+<table class="m-tabela">
+  <thead><tr><th>Caminho</th><th>O que se sabe</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td><b>Novo empréstimo ao FURIA</b></td><td>Presidente quer e diz que o empresário prefere o Tigre; Palmeiras não se manifestou publicamente</td><td>Especulação</td></tr>
+    <tr><td><b>Venda definitiva</b></td><td>Prioridade do Palmeiras, segundo a CartaCapital (26/12)</td><td>Especulação</td></tr>
+    <tr><td><b>Troca por Danilo</b></td><td>Descartado, segundo o presidente (22/12); ainda na proposta do Palmeiras, segundo o Notícias ao Minuto (26/12)</td><td>Em aberto</td></tr>
+    <tr><td><b>Estados Unidos e Botafogo</b></td><td>Conversas que não avançaram, segundo o presidente ao Vox Sports</td><td>Sem avanço</td></tr>
+    <tr><td><b>Ficar no Palmeiras</b></td><td>Contrato até 2028; reapresentação em 6/1, segundo o presidente</td><td>Indefinido</td></tr>
+  </tbody>
+</table>
+
+<h2>Por que a esperança não morreu</h2>
+<p>Juntando as peças, há três motivos concretos para o torcedor do Tigre ainda sonhar. O primeiro é o calendário. Se o Palmeiras não vender Rômulo até a reapresentação, o clube vai procurar uma solução no mercado interno, como disse o presidente, e um novo empréstimo a um clube da Série A que já conhece o jogador é uma solução natural.</p>
+<p>O segundo é a parte dos direitos econômicos. Com 30% ou 50%, o Novorizontino ganha com a valorização do meia. Um ano de Série A bem jogado aumenta o preço para o Palmeiras e para o Tigre ao mesmo tempo. É exatamente o argumento da vitrine que Genilson usou no NewsFut.</p>
+<p>O terceiro é o próprio jogador. O empresário apontou o Novorizontino como preferência, segundo o presidente, e Rômulo falou em novembro de quase seis anos de clube e de um sonho realizado. "O Novorizontino abriu as portas para mim, me acolheu, e sempre procurei fazer o meu melhor para retribuir", disse ao ge depois do título.</p>
+
+<h2>O que pode acabar com ela</h2>
+<p>A esperança, porém, tem prazo e tem preço. Se aparecer uma proposta grande, o Palmeiras vai vender, e o próprio presidente reconheceu isso ao dizer "se não tiver uma grande negociação". A CartaCapital indica que a venda é a prioridade alviverde, e a janela do mercado brasileiro ainda vai movimentar muitos clubes até o fim de janeiro.</p>
+<p>Há também a questão financeira. O Tigre de 2027 tem outra receita, mas Genilson, na mesma entrevista ao NewsFut, defendeu cautela: falou em manter "uma espinha dorsal" e trazer "peças pontuais que também se encaixem dentro daquilo que é a realidade do teu clube". Um empréstimo com salário alto ou com taxa de vínculo pesada pode não caber nessa conta, e nenhum valor foi divulgado por nenhum dos clubes.</p>
+<p>Por fim, o elenco não espera. A estreia no Paulistão é no sábado, 9 de janeiro, contra o Corinthians, em Itaquera, só três dias depois da data citada pelo presidente. Mesmo que um acordo saia logo depois da reapresentação, Rômulo dificilmente estaria pronto para o primeiro jogo.</p>
+
+<div class="m-painel">
+  <p><b>Em resumo</b></p>
+  <ul>
+    <li>O presidente quer Rômulo de volta e disse ao NewsFut (25/12) que ele "sempre será bem-vindo".</li>
+    <li>O Palmeiras tem o contrato até 2028 e, segundo a CartaCapital (26/12), prioriza vender o meia.</li>
+    <li>O prazo citado pelo presidente é 6 de janeiro, dia da reapresentação do Palmeiras.</li>
+    <li>O Tigre tem parte dos direitos econômicos: 50%, segundo o presidente em 25/12, ou 30%, segundo ele mesmo em 22/12 e a Gazeta Digital em 2024.</li>
+    <li>Não há proposta oficial anunciada por nenhum dos clubes.</li>
+  </ul>
+</div>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Presidente de clube não fala de jogador de outro time à toa, ainda mais duas vezes na mesma semana. Ao repetir em público que Rômulo é bem-vindo e ao lembrar que os clubes são "parceiros e amigos", Genilson faz o que pode fazer sem ferir a negociação: deixa claro ao Palmeiras, ao empresário e ao próprio jogador que o FURIA Novorizontino vai estar pronto se a venda não sair.</p>
+<p>A volta de Rômulo também conversaria com o discurso do próprio presidente sobre a Série A. Ele não é um nome caro e consagrado de fora, do tipo que Genilson disse querer evitar. É alguém que conhece o clube, o técnico Enderson Moreira e o jeito de jogar do Tigre, e que já mostrou em 2026 o que rende quando se sente em casa. Para um clube que acabou de perder Robson e que ainda busca peças no ataque, como mostra o <a href="/mercado">Placar do Mercado</a>, seria uma reposição de impacto sem precisar de adaptação.</p>
+<p>O mais provável, pelo que se sabe hoje, é que a resposta venha só depois do dia 6. Até lá, a palavra certa é mesmo esperança: não é promessa, não é negociação anunciada, mas também não é um caso encerrado. Se nenhuma proposta grande aparecer na mesa do Palmeiras, o camisa 10 do acesso pode voltar a vestir aurinegro, agora na Série A.</p>
+
+<p>Leia também a <a href="/noticias/genilson-presidente-furia-novorizontino-gui-negao-patrick-romulo-jorjao-vox-sports">entrevista completa do presidente ao Vox Sports</a> e a análise <a href="/noticias/silencio-que-antecede-o-trovao-furia-novorizontino-mercado-reforcos">"o silêncio que antecede o trovão"</a>, sobre os reforços que ainda faltam. No <a href="/tigre-fc">Tigre FC</a>, o jogo do portal, a escalação para Corinthians x FURIA Novorizontino já está aberta.</p>
+
+<p class="m-credito">Fontes: entrevista de Genilson Rocha Santos ao NewsFut, publicada no YouTube em 25/12/2026 e gravada na Confut Nordeste 2026, no Recife (falas conferidas na legenda automática em português do vídeo); entrevista ao programa Tempo de Jogo, da rádio Futebol Energia 97 (22/12/2026), como publicou o Palmeiras Online (23/12/2026); entrevista ao Vox Sports, da Vox FM (22/12/2026); CartaCapital, com Esporte News Mundo (26/12/2026); Notícias ao Minuto (26/12/2026, proposta por Danilo); ge (2/3/2026, multa da final; 15/11/2026, números de 2026 e declarações de Rômulo); site oficial do FURIA Novorizontino (18/12/2026, Edgard Montemor); Gazeta Digital (fevereiro de 2024, venda ao Palmeiras); FPF (números do Paulistão 2026); ESPN e Portal do Palestra (interesse de outros clubes, citados na matéria do portal de 1/12/2026). Análise e opinião: Portal O Novorizontino. Foto: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-romulo-esperanca-nao-morreu',
+    titulo: 'Rômulo: a esperança não morreu, e o presidente do FURIA explica por quê',
+    slug: 'romulo-esperanca-nao-morreu-furia-novorizontino-palmeiras-2027',
+    categoria: 'Mercado',
+    resumo_ia: 'Ao NewsFut, o presidente Genilson Rocha Santos disse que Rômulo "sempre será bem-vindo" e espera que o Palmeiras olhe "com bons olhos" uma nova volta, se não houver uma grande venda. O Palmeiras prioriza negociar o meia, e o prazo citado pelo presidente é 6 de janeiro. Entenda o caso, os números e o que pode acabar com a esperança.',
+    titulo_seo: 'Rômulo no Novorizontino em 2027? A esperança não morreu',
+    descricao_seo: 'Presidente do FURIA Novorizontino diz que Rômulo sempre será bem-vindo e espera nova volta do Palmeiras. Prazo, direitos, números e o que falta.',
+    palavras_chave: ['Rômulo Novorizontino', 'Rômulo Palmeiras', 'Rômulo 2027', 'FURIA Novorizontino', 'Genilson Rocha Santos', 'mercado Novorizontino', 'reforços Novorizontino 2027', 'Novorizontino Série A 2027'],
+    faq: [
+      { pergunta: 'O Rômulo vai voltar ao FURIA Novorizontino em 2027?', resposta: 'Não há definição. O presidente Genilson Rocha Santos disse ao NewsFut, em 25/12, que espera que o Palmeiras olhe com bons olhos uma nova volta, se não houver uma grande negociação. Nenhum dos clubes anunciou proposta.' },
+      { pergunta: 'Até quando o Palmeiras decide o futuro do Rômulo?', resposta: 'Segundo o presidente do Novorizontino ao Vox Sports, em 22/12, se não houver negociação até 6 de janeiro, dia da reapresentação do Palmeiras, o jogador se apresenta e o clube procura uma solução no mercado interno.' },
+      { pergunta: 'Quanto dos direitos do Rômulo pertence ao Novorizontino?', resposta: 'O presidente falou em 50% dos direitos econômicos ao NewsFut, em 25/12, e em 30% ao Vox Sports, em 22/12. Na venda, em 2024, a Gazeta Digital informou que o Palmeiras comprou 70%.' },
+      { pergunta: 'Quantos gols o Rômulo fez em 2026?', resposta: 'Foram 18 gols e 13 assistências na temporada, segundo o ge, com 12 gols e dez assistências na Série B, que o Novorizontino venceu.' },
+    ],
+    enquete: { pergunta: 'O Rômulo volta para o Tigre em 2027?', opcoes: ['Volta por empréstimo', 'Palmeiras vende para outro clube', 'Fica no Palmeiras', 'Só depois do dia 6 saberemos'] },
+    conteudo: ROMULO_ESPERANCA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/romulo-esperanca-nao-morreu-furia-novorizontino-palmeiras-2027.webp',
+    capa_mobile: '/img/materias/romulo-esperanca-nao-morreu-furia-novorizontino-palmeiras-2027-mobile.webp',
+    credito_capa: 'Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-27T09:00:00-03:00',
+    fonte_nome: 'NewsFut (YouTube); Futebol Energia 97 via Palmeiras Online; Vox Sports (Vox FM); CartaCapital; ge; site oficial do FURIA Novorizontino; Gazeta Digital',
+    fonte_url: 'https://www.youtube.com/watch?v=2X2gtvqyGU4',
+  },
   {
     id: 'estatica-silencio-que-antecede-o-trovao',
     titulo: 'FURIA Novorizontino: o silêncio que antecede o trovão no mercado',
