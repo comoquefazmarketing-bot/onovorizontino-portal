@@ -6414,7 +6414,126 @@ const RAIO_X_ELENCO_ESQUADRAO = `
 <p class="m-credito">Fontes: anúncios oficiais do FURIA Novorizontino (14/12 a 22/12); Placar do Mercado do Portal O Novorizontino (23/12); Edgard Montemor, em entrevista exclusiva ao portal; Tudo Sobre Paulista (escalação e esquema de Criciúma 0 x 1 Novorizontino, 14/11/2026); Livescore (16/07/2026); Carolina Bertazzi, no X (08/11/2025); Agência Futebol Interior (semifinal do Paulistão, 28/02/2026); Correio (recorde de Enderson Moreira); Sofascore (números da Série B 2026); ge (Bianqui, 21/12; Kauan Alemão, 21/12; trio do Mirassol, 23/12; Gui Negão, 23/12); ogol (Gui Negão, 23/12); Itatiaia (Lucas Ribeiro e Gui Negão); Band, Os Donos da Bola (21/12); Boa Informação (Léo Naldi); MeuSport (Perotti); Gazeta Esportiva e ogol (Carlos Eduardo; formato do Paulistão 2027); Transfermarkt (Neto Moura, Eduardo, Kauan Alemão); FPF (Paulistão 2026 e tabela de 2027); CBF (tabela básica da Série A 2027, 19/12). Escalações e notas por setor: análise do Portal O Novorizontino. Arte de capa: Portal O Novorizontino, com fotos de divulgação do FURIA Novorizontino.</p>
 `;
 
+const SILENCIO_TROVAO = `
+<p class="m-credito">Análise de bastidor · Informações do site oficial do FURIA Novorizontino, do ge, da Itatiaia, do Terra, do Lance!, da Gazeta Esportiva, da Central da Toca e da entrevista do presidente ao Vox Sports (Vox FM) · Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino</p>
+
+<p>Desde <strong>22 de dezembro</strong>, quando anunciou o meia <a href="/elenco/eduardo">Eduardo</a>, o <strong>FURIA Novorizontino</strong> não oficializou mais nenhum reforço. O site do clube também não publica nada desde aquela terça-feira. São quatro dias de silêncio em pleno mercado da bola, a 14 dias da estreia no Paulistão, contra o Corinthians, em Itaquera, e com pelo menos três contratações prometidas pelo próprio presidente.</p>
+
+<p>Para quem acompanha o Tigre todos os dias, o contraste é grande. Na segunda quinzena de dezembro, o clube anunciou um reforço atrás do outro. Depois, nada. O Portal O Novorizontino conferiu o site oficial, o noticiário dos últimos dias e as falas mais recentes da diretoria para entender o que está parado, o que está em aberto e por que essa calmaria tem cara de véspera. É uma análise: o que tem fonte está atribuído a ela, e o que é leitura do portal está identificado como opinião.</p>
+
+<div class="m-stats">
+  <div><b>4</b><span>dias sem anúncio oficial</span></div>
+  <div><b>8</b><span>chegadas oficiais até aqui</span></div>
+  <div><b>+3</b><span>reforços prometidos, no mínimo</span></div>
+  <div><b>14</b><span>dias para a estreia</span></div>
+</div>
+
+<h2>O último barulho e o silêncio depois dele</h2>
+<p>A sequência de dezembro foi intensa. Segundo os anúncios oficiais do clube, chegaram o zagueiro Jefferson Maciel e o atacante Carlos Eduardo, o zagueiro Lucas Ribeiro, o lateral Marcelo Hermes, o centroavante Perotti além da volta do zagueiro Kauan Alemão, do Athletico-PR. Na reta final, o volante Neto Moura foi anunciado na noite de 21 e o meia Eduardo, em 22. São oito chegadas no <a href="/mercado">Placar do Mercado</a> do portal.</p>
+<p>A última notícia publicada no site oficial é de 22 de dezembro, às 16h38: a tabela do Paulistão e a estreia na Série A, contra o Coritiba, no Jorjão, prevista para 27 ou 28 de janeiro. Antes dela, o clube tinha publicado o encerramento do projeto social Tigres em Ação (21/12) e os exames cardiológicos do elenco (20/12). Desde então, nenhuma linha nova.</p>
+<p>Fora do clube, o noticiário também esfriou. Na busca feita pelo portal na manhã deste sábado (26), o único texto novo sobre o Tigre nas últimas 48 horas era um perfil do zagueiro Patrick publicado pelo Lance!, que já o trata como reforço do São Paulo. O portal não encontrou comunicado do clube sobre folga de Natal no período.</p>
+
+<ol class="m-linha">
+  <li><time>16.12</time><div><b>Reapresentação</b>O elenco volta ao CT, e o clube confirma a volta de Kauan Alemão e a chegada de Perotti.</div></li>
+  <li><time>19.12</time><div><b>A meta de Montemor</b>Ao ge, o executivo fala em "11 a 12 nomes" para 2027.</div></li>
+  <li><time>21.12</time><div><b>Neto Moura</b>Anúncio oficial às 21h, no Instagram do clube.</div></li>
+  <li><time>22.12</time><div><b>Eduardo e o presidente</b>O meia é anunciado, e Genilson Rocha Santos promete pelo menos mais três reforços.</div></li>
+  <li><time>23 a 26.12</time><div><b>Silêncio</b>Nenhum anúncio oficial e nenhuma notícia nova no site do clube.</div></li>
+</ol>
+
+<h2>O que a diretoria prometeu antes de silenciar</h2>
+<p>O silêncio chama atenção justamente porque veio depois de promessas. Na terça-feira (22), ao programa <strong>Vox Sports</strong>, da Vox FM, de Novo Horizonte, o presidente <strong>Genilson Rocha Santos</strong> disse que viriam "pelo menos mais três contratações nesse início", sem dar nomes. Na mesma entrevista, falou de Gui Negão como o nome "mais próximo de ser o verdadeiro" e brincou com a data.</p>
+
+<blockquote class="m-citacao">"Quem sabe é o presente de Natal." Genilson Rocha Santos, presidente do FURIA Novorizontino, ao Vox Sports, em 22/12</blockquote>
+
+<p>O Natal passou sem o presente. Três dias antes, em 19 de dezembro, o executivo de futebol <strong>Edgard Montemor</strong> já tinha dito ao ge que o clube deve chegar a "11 a 12 nomes, nessa faixa", e que não podia "cravar". A conta tem duas leituras. O ge escreveu que seriam mais de dez reforços além dos já apresentados. O portal, no <a href="/noticias/mercado-furia-novorizontino-virada-do-ano-oito-reforcos-quinze-saidas-falta-ataque">balanço do mercado na virada do ano</a>, fez a conta mais conservadora: com oito anunciados, faltariam de três a quatro. Nas duas leituras, a fila ainda não terminou.</p>
+<p>Montemor também disse ao ge que o clube vai reforçar o departamento de futebol, com um analista de dados e "mais um ou dois profissionais muito importantes", e que já mexe no refeitório e na academia do CT. Em entrevista exclusiva ao portal, o executivo tinha falado na busca por <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">dois centroavantes</a>. Só um, Perotti, chegou.</p>
+
+<h2>Os três reforços prometidos: onde o trovão pode cair</h2>
+<p>Juntando o que a diretoria disse e o que a imprensa apurou, há pelo menos cinco frentes em aberto. Nenhuma delas tem assinatura ou anúncio oficial até a publicação desta matéria.</p>
+
+<table class="m-tabela">
+  <thead><tr><th>Frente</th><th>O que se sabe</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td><b>Gui Negão</b> (atacante, Corinthians)</td><td>Termos alinhados com o Tigre, segundo o ge; Corinthians avalia propostas, segundo a Itatiaia</td><td>Em negociação</td></tr>
+    <tr><td><b>Zagueiro</b> para o lugar de Patrick</td><td>Presidente diz que o departamento de mercado já busca o nome</td><td>Sem nome</td></tr>
+    <tr><td><b>Hereda</b> (lateral-direito, CRB)</td><td>Encaminhado, segundo ge, Placar e Lucas Rossafa (15/12)</td><td>Em negociação</td></tr>
+    <tr><td><b>Yago Felipe</b> e <b>David Braga</b></td><td>Yago encaminhado, segundo o ogol (08/12); conversas com o Remo por Braga, segundo O Liberal (11/12)</td><td>Em negociação</td></tr>
+    <tr><td><b>Vinícius</b> (atacante, Náutico)</td><td>"Ainda tem coisas em aberto", disse o presidente em 22/12</td><td>Em negociação</td></tr>
+  </tbody>
+</table>
+
+<h3>Gui Negão, a novela que segura o mercado</h3>
+<p>É o caso que mais explica o silêncio. Segundo o ge, em 21 de dezembro o Tigre acertou com o Corinthians os termos do empréstimo do atacante de 19 anos: cerca de R$ 1 milhão pela cessão e salários pagos integralmente pelo clube do interior. A Gazeta Esportiva acrescentou que o Novorizontino receberia 15% de uma eventual venda durante o empréstimo. Segundo o Terra, o empréstimo vai até o fim de 2027 e não tem opção de compra.</p>
+<p>O que travou foi a Turquia. Segundo a Itatiaia, o Erzurumspor formalizou proposta em 22 de dezembro, de empréstimo por seis meses com opção de compra de 3,5 milhões de euros. O Konyaspor sinalizou que faria uma oferta formal até sexta-feira (25). A mesma reportagem, publicada na véspera de Natal, diz que o Corinthians tem em mãos propostas do Internacional, do FURIA Novorizontino e do Erzurumspor, e que o clube paulista "vê com bons olhos" manter o jogador, por ter poucas opções no ataque. O Tigre, ainda segundo a Itatiaia, chegou a ter acordo verbal pelo empréstimo.</p>
+<p>Ou seja: a decisão hoje está no Parque São Jorge, não em Novo Horizonte. Se o Corinthians liberar e o jogador escolher o Tigre, o anúncio vai ser o maior barulho do mercado aurinegro até aqui. Se não liberar, a diretoria vai precisar partir para outro nome no ataque. Os detalhes da negociação estão em <a href="/noticias/gui-negao-erzurumspor-turquia-disputa-furia-novorizontino">Gui Negão: time turco entra na briga</a>.</p>
+
+<h3>A zaga sem Patrick</h3>
+<p>A saída do zagueiro é a outra peça que ainda vai fazer barulho, nos dois sentidos. O presidente disse ao Vox Sports que a venda ao São Paulo está "tudo concretizado, só não tá assinado", depois de resolver diretamente com o presidente da Portuguesa, que tem um percentual do atleta. Segundo o blog do Jorge Nicola, no R7, o São Paulo aceitou pagar R$ 7,3 milhões. O anúncio do São Paulo ainda não saiu, mas o Lance! publicou nesta manhã um perfil do jogador já como "reforço do São Paulo".</p>
+<p>Quando a saída for oficializada, a diretoria vai ter uma vaga a preencher. Genilson disse que a ideia é trazer "um outro zagueiro" para disputar posição com Eduardo Brock, Jefferson Maciel e Lucas Ribeiro.</p>
+
+<h3>O nome "midiático" e o camisa 10</h3>
+<p>Na mesma entrevista, o presidente foi perguntado sobre um jogador "midiático" ligado à FURIA. "Tem a possibilidade", respondeu, mas disse que o atleta "precisa ter a sua utilidade" e se encaixar no grupo. "É algo que tá sendo trabalhado", completou, sem dar nomes. O portal não apurou quem seria e não vai especular sobre isso.</p>
+<p>Sobre o camisa 10, Genilson contou que o técnico <strong>Enderson Moreira</strong> disse que não há pressa depois da chegada de Eduardo. O clube chegou a trabalhar um nome que "não andou" e só vai trazer alguém que "verdadeiramente se encaixe".</p>
+
+<h2>Por que o silêncio não é só do Tigre</h2>
+<p>Há uma explicação simples para parte da calmaria: é a semana do Natal. Contratos dependem de diretorias, empresários, advogados e, às vezes, de clubes estrangeiros, e a véspera de Natal e o próprio dia 25 tiram quase todo mundo da mesa. Em 24 de dezembro, a Central da Toca, site de notícias do Cruzeiro, listou os reforços dos clubes da Série A e resumiu o momento: as movimentações ainda são "tímidas".</p>
+<p>O próprio presidente indicou que parte da espera tem data. Segundo ele, Neto Moura se apresenta em <strong>26 de dezembro</strong>, e Eduardo e Carlos Eduardo, "no início, ali dia 2", por causa do calendário estendido do Mirassol na Série A. Rômulo, que voltou ao Palmeiras, depende de uma decisão do clube paulista até <strong>6 de janeiro</strong>, dia da reapresentação alviverde, ainda segundo Genilson. O Tigre tem 30% do jogador, segundo o presidente.</p>
+
+<div class="m-painel">
+  <h3>O relógio do Tigre até a estreia</h3>
+  <p><b>26/12</b> · Neto Moura se apresenta, segundo o presidente</p>
+  <p><b>02/01</b> · Eduardo e Carlos Eduardo chegam ao CT, segundo o presidente</p>
+  <p><b>04/01</b> · Estreia na Copinha, contra o Bahia, em Jaú</p>
+  <p><b>06/01</b> · Prazo do Palmeiras para definir o futuro de Rômulo</p>
+  <p><b>09/01</b> · Corinthians x FURIA Novorizontino, 16h, em Itaquera</p>
+  <p><b>12/01</b> · Estreia no Jorjão, contra o Capivariano, 19h</p>
+</div>
+
+<h2>A base também entra em cena</h2>
+<p>Enquanto o profissional espera reforços, a base vai fazer barulho primeiro. Segundo a tabela do site oficial, o Tigre estreia na Copa São Paulo de Futebol Júnior em <strong>4 de janeiro</strong>, contra o Bahia, no Estádio Zezinho Magalhães, em Jaú. Depois enfrenta o XV de Jaú, em 7 de janeiro, e o Ji-Paraná, em 10 de janeiro, no mesmo estádio. É a primeira Copinha com o nome FURIA Novorizontino e uma vitrine para quem pode subir ao elenco da Série A.</p>
+
+<h2>O que o silêncio pode estar escondendo</h2>
+<p>Há quem leia a quietude como sinal de problema. Para esse lado, quatro dias sem anúncio, depois de uma promessa de "presente de Natal", mostram que a negociação mais importante emperrou e que o clube não tem um plano B pronto. O argumento tem fatos a seu favor: o Corinthians, segundo a Itatiaia, considera manter Gui Negão, e há clubes turcos com dinheiro maior na mesa.</p>
+<p>Há quem leia o contrário. Para esse lado, o silêncio é método. A diretoria anunciou reforço atrás de reforço em dezembro, sem vazamento de valores e com o presidente evitando citar alvos. Em 22 de dezembro, Genilson disse que trabalha "mais em encontrar e fechar com a pessoa certa" do que em fazer volume. O mesmo clube que contratou três jogadores do Mirassol sem custo de transferência, segundo o ge, prefere fechar antes de falar.</p>
+<p>E há a leitura do calendário: com Eduardo e Carlos Eduardo chegando só em 2 de janeiro e a estreia em 9, a pré-temporada ainda tem uma semana inteira de trabalho com o elenco completo. Anunciar reforços entre o Natal e o Ano-Novo nunca foi garantia de nada no futebol brasileiro.</p>
+
+<h2>Análise do portal (opinião)</h2>
+<p>O silêncio de agora é diferente do silêncio de quem não tem o que dizer. A diretoria do FURIA Novorizontino falou muito até 22 de dezembro: prometeu três reforços, disse que procura um zagueiro, falou em dois centroavantes e deixou no ar um nome com apelo de marca. Quem promete tanto em público e depois fica quieto, em geral, está esperando a assinatura para falar de novo.</p>
+<p>O ponto sensível é o ataque. Das oito chegadas, só Perotti é centroavante de origem, e o Tigre perdeu Robson, Nicolas Careca, Carlão e Pedro Zenatti, entre outros, como mostra o Placar do Mercado. A resposta para Gui Negão vai definir o tamanho do próximo anúncio: se vier o atacante do Corinthians, é o trovão que a torcida espera. Se não vier, a diretoria vai ter poucos dias para achar outro nome antes de Itaquera.</p>
+<p>Pelo calendário, a janela mais provável para o barulho voltar é a primeira semana de janeiro, entre a chegada de Eduardo e Carlos Eduardo ao CT, no dia 2, e a estreia, no dia 9. Até lá, cada dia sem anúncio aumenta a expectativa. E, em Novo Horizonte, a torcida já aprendeu que silêncio na sala da diretoria costuma vir antes de foto nova com a camisa aurinegra.</p>
+
+<p>Todas as chegadas, saídas e negociações, com o status de cada uma, estão no <a href="/mercado">Placar do Mercado 2027</a>. No <a href="/tigre-fc">Tigre FC</a>, o jogo do portal, a escalação para Corinthians x FURIA Novorizontino já está aberta.</p>
+
+<p class="m-credito">Fontes: site oficial do FURIA Novorizontino (posts de 18, 20, 21 e 22/12/2026 e tabela da Copinha); anúncios oficiais do clube (Perotti e Kauan Alemão em 16/12, Neto Moura em 21/12 e Eduardo em 22/12); entrevista do presidente Genilson Rocha Santos ao Vox Sports, da Vox FM (22/12); ge (19/12, Edgard Montemor; 21/12, Gui Negão; 23/12, trio ex-Mirassol sem custo); Itatiaia (24/12, propostas por Gui Negão); Terra (22/12); Gazeta Esportiva; blog do Jorge Nicola, no R7 (20/12); Lance! (26/12); Central da Toca (24/12); ge, Placar e Lucas Rossafa (Hereda); ogol (Yago Felipe); O Liberal (David Braga). Análise e opinião: Portal O Novorizontino. Fotos: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-silencio-que-antecede-o-trovao',
+    titulo: 'FURIA Novorizontino: o silêncio que antecede o trovão no mercado',
+    slug: 'silencio-que-antecede-o-trovao-furia-novorizontino-mercado-reforcos',
+    categoria: 'Análise',
+    resumo_ia: 'Desde 22 de dezembro, o FURIA Novorizontino não anuncia reforço e o site oficial não publica nada. O presidente prometeu pelo menos mais três contratações, e a decisão sobre Gui Negão está com o Corinthians. Veja o que está em aberto, o relógio até a estreia e a análise do portal.',
+    titulo_seo: 'Novorizontino: o silêncio que antecede o trovão no mercado',
+    descricao_seo: 'Quatro dias sem anúncio no FURIA Novorizontino. O que está em aberto: Gui Negão, um zagueiro para o lugar de Patrick, Hereda, Vinícius e o relógio até 9/01.',
+    palavras_chave: ['FURIA Novorizontino', 'mercado Novorizontino', 'reforços Novorizontino 2027', 'Gui Negão Novorizontino', 'Novorizontino Série A 2027', 'Paulistão 2027', 'Corinthians x Novorizontino'],
+    faq: [
+      { pergunta: 'Quando o FURIA Novorizontino anunciou o último reforço?', resposta: 'Em 22 de dezembro, o meia Eduardo, ex-Mirassol. Até a manhã de 26/12 não houve outro anúncio oficial, e o site do clube não publicava nada desde aquele dia.' },
+      { pergunta: 'Quantos reforços ainda vão chegar ao Novorizontino?', resposta: 'O presidente Genilson Rocha Santos disse ao Vox Sports, em 22/12, que vêm pelo menos mais três. O executivo Edgard Montemor falou ao ge em 11 a 12 nomes.' },
+      { pergunta: 'O Gui Negão vai jogar no Novorizontino?', resposta: 'Ainda não há definição. Segundo a Itatiaia (24/12), o Corinthians tem propostas do Internacional, do FURIA Novorizontino e do Erzurumspor, e considera manter o atacante.' },
+      { pergunta: 'Quando o Novorizontino estreia em 2027?', resposta: 'No sábado, 9 de janeiro, às 16h, contra o Corinthians, em Itaquera, pelo Paulistão. A base estreia antes, na Copinha, em 4 de janeiro, contra o Bahia, em Jaú.' },
+    ],
+    enquete: { pergunta: 'Qual vai ser o trovão do Tigre antes da estreia?', opcoes: ['Gui Negão', 'Um zagueiro novo', 'Um nome com apelo da FURIA', 'Nada até 9 de janeiro'] },
+    conteudo: SILENCIO_TROVAO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/silencio-que-antecede-o-trovao-furia-novorizontino-mercado-reforcos.webp',
+    capa_mobile: '/img/materias/silencio-que-antecede-o-trovao-furia-novorizontino-mercado-reforcos-mobile.webp',
+    credito_capa: 'Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-26T10:00:00-03:00',
+    fonte_nome: 'Site oficial do FURIA Novorizontino; Vox Sports (Vox FM); ge; Itatiaia; Terra; Gazeta Esportiva; Lance!; Central da Toca',
+    fonte_url: 'https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-paulista/corinthians/corinthians-acumula-propostas-por-gui-negao-internacional-segue-na-disputa/',
+  },
   {
     id: 'estatica-tigre-pelo-mundo-23-paises',
     titulo: 'O Tigre pelo mundo: Portal O Novorizontino chega a 23 países',
