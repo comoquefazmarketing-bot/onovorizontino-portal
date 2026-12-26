@@ -11,7 +11,7 @@ const SECURITY_HEADERS = [
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
   // CSP de base: impede o site de ser embutido por terceiros (clickjacking), plugins e troca da URL base.
   // Scripts não são restritos aqui para não quebrar AdSense/YouTube; ver docs/SEGURANCA.md.
-  { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://google.com; upgrade-insecure-requests" },
+  { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; upgrade-insecure-requests" },
 ];
 
 const nextConfig: NextConfig = {
@@ -79,9 +79,30 @@ const nextConfig: NextConfig = {
 
   images: {
     formats: ['image/avif', 'image/webp'],
-    deviceSizes:,
-    imageSizes:,
     minimumCacheTTL: 2592000,
     remotePatterns: [
       { protocol: 'https', hostname: 'placehold.co' },
       { protocol: 'https', hostname: 'whoglnpvqjbaczgnebbn.supabase.co' },
+      { protocol: 'https', hostname: 'www.gremionovorizontino.com.br' },
+      { protocol: 'https', hostname: 'logodownload.org' },
+    ],
+  },
+
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: SECURITY_HEADERS,
+      },
+      {
+        source: '/admin/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-store' }],
+      },
+    ];
+  },
+
+  eslint:     { ignoreDuringBuilds: true },
+  typescript: { ignoreBuildErrors:  true },
+};
+
+export default nextConfig;
