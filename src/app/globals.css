@@ -498,3 +498,4 @@ html, body { overflow-x: clip; max-width: 100%; }
   .tfc-cena[data-ao-vivo] { transform: none; animation: none; }
   .tfc-flash, .tfc-feixe, .tfc-telao, .tfc-tarja { animation: none; }
 }
+

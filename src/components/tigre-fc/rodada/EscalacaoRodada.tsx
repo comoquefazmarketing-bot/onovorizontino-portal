@@ -79,7 +79,22 @@ function Contagem({ ate }: { ate: string }) {
   return <div className="flex items-center gap-1.5">{d > 0 && cel(d, 'dias')}{cel(h, 'h')}<b className="text-yellow-500">:</b>{cel(m, 'min')}<b className="text-yellow-500">:</b>{cel(s, 's')}</div>;
 }
 
-export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
+/**
+ * Põe o jogador que veio da matéria (?jogador=) na escalação: na primeira vaga livre da posição dele ou, sem vaga,
+ * no lugar do primeiro da mesma posição. Se ele já está no time ou no banco, nada muda.
+ */
+function comDestaque(e: Estado, id: string): Estado {
+  const atleta = ATLETA[id];
+  if (!atleta || Object.values(e.escolhas).includes(id) || e.reservas.includes(id)) return e;
+  const slots = FORMACOES[e.formacao] ?? FORMACOES['4-3-3'];
+  const daPosicao = slots.filter((s) => s.posicao === atleta.posicao);
+  const alvo = daPosicao.find((s) => !e.escolhas[s.id]) ?? daPosicao[0]
+    ?? slots.find((s) => !e.escolhas[s.id] && VIZINHAS[atleta.posicao].includes(s.posicao));
+  if (!alvo) return e;
+  return { ...e, escolhas: { ...e.escolhas, [alvo.id]: id } };
+}
+
+export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: string; destaque?: string }) {
   const [dados, setDados] = useState<Resposta | null>(null);
   const [est, setEst] = useState<Estado>(VAZIO);
   const [ajustes, setAjustes] = useState<Record<string, { x: number; y: number }>>({});
@@ -102,19 +117,32 @@ export default function EscalacaoRodada({ partidaId }: { partidaId?: string }) {
           setEst(deMinha(d.minha, !d.partida.travada));
           if (!d.partida.travada && temQuemSaiu(d.minha)) setAviso({ tipo: 'erro', texto: AVISO_SAIU });
         } else {
+          let inicial: Estado = VAZIO;
           try {
             const raw = localStorage.getItem(chaveRascunho(d.partida.id));
             if (raw) {
               const e = { ...VAZIO, ...JSON.parse(raw) } as Estado;
               const escolhas = Object.fromEntries(Object.entries(e.escolhas ?? {}).filter(([, id]) => ATLETA[id]));
               const ok = (slot: string | null) => (slot && escolhas[slot] ? slot : null);
-              setEst({ ...e, escolhas, capitao: ok(e.capitao), heroi: ok(e.heroi), reservas: completarBanco((e.reservas ?? []).map((r) => (r && ATLETA[r] ? r : ''))) });
+              inicial = { ...e, escolhas, capitao: ok(e.capitao), heroi: ok(e.heroi), reservas: completarBanco((e.reservas ?? []).map((r) => (r && ATLETA[r] ? r : ''))) };
             }
           } catch { /* sem storage */ }
+          // Veio de uma matéria: o jogador dela já entra no time (só antes da trava e sem escalação salva).
+          if (destaque && ATLETA[destaque] && !d.partida.travada) {
+            const comEle = comDestaque(inicial, destaque);
+            if (comEle !== inicial) {
+              // Se ele tomou o lugar do capitão ou do herói, a marca sai (o torcedor escolhe de novo).
+              const slot = Object.keys(comEle.escolhas).find((k) => comEle.escolhas[k] === destaque) ?? null;
+              const trocou = slot && inicial.escolhas[slot];
+              inicial = { ...comEle, capitao: trocou && comEle.capitao === slot ? null : comEle.capitao, heroi: trocou && comEle.heroi === slot ? null : comEle.heroi };
+              setAviso({ tipo: 'ok', texto: `${ATLETA[destaque].nome} já está no seu time. Complete a escalação e salve.` });
+            }
+          }
+          setEst(inicial);
         }
       }
     } catch { setDados({ partida: null, erro: 'rede' }); }
-  }, [partidaId]);
+  }, [partidaId, destaque]);
 
   useEffect(() => { carregar(); }, [carregar]);
 

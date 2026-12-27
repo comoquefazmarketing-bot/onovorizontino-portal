@@ -26,6 +26,10 @@ import CardQuemE from '@/components/tigre-fc/quem-e/CardQuemE';
 import ChamadaDesafio from '@/components/portal/ChamadaDesafio';
 import PartidaEncontrada from '@/components/home/PartidaEncontrada';
 import { timeLd } from '@/lib/seo/organizacao';
+import ProximaMateria from '@/components/portal/ProximaMateria';
+import EscaleNoTigre from '@/components/portal/EscaleNoTigre';
+import { sugestoesDaMateria, inserirLeiaTambem, jogadorDaMateria } from '@/lib/sugestoes-materia';
+import { recorteJogador } from '@/data/recortes-jogadores';
 
 const SITE_NAME = 'Portal O Novorizontino';
 const ORG_ID    = 'https://www.onovorizontino.com.br/#organization';
@@ -75,7 +79,8 @@ async function getPostBanco(slug: string) {
 
 async function getRelacionadas(slug: string) {
   // O banco antigo está fora do ar: as matérias do portal vêm de materias-estaticas.ts.
-  const locais = materiasRelacionadas(slug);
+  // Pega 6 para sobrar 3 depois de tirar as que já aparecem no "A seguir" e no "Leia também" do meio.
+  const locais = materiasRelacionadas(slug, 6);
   if (locais.length) return locais;
   const url = `${SUPA_URL}/rest/v1/postagens?status=eq.published&slug=neq.${encodeURIComponent(
     slug,
@@ -161,6 +166,13 @@ export default async function NoticiaSlugPage({ params }: Props) {
   const [post, relacionadas] = await Promise.all([getPost(slug), getRelacionadas(slug)]);
 
   if (!post) notFound();
+
+  // Para o leitor seguir no portal: próxima matéria (card "A seguir"), "Leia também" no meio do texto e o jogador
+  // da matéria (botão do Tigre FC). Calculado na hora; o texto da matéria não muda.
+  const sug = sugestoesDaMateria(post);
+  const jaSugeridas = new Set([sug.proxima?.slug, ...sug.leiaTambem.map((s) => s.slug)].filter(Boolean));
+  const maisNoticias = (relacionadas ?? []).filter((r: { slug: string }) => !jaSugeridas.has(r.slug)).slice(0, 3);
+  const jogador = jogadorDaMateria(post);
 
   const articleUrl   = `${SITE_URL}/noticias/${post.slug}`;
   const imageUrl     = post.imagem_capa || FALLBACK_IMAGE;
@@ -422,12 +434,18 @@ export default async function NoticiaSlugPage({ params }: Props) {
             prose-a:text-[#F5C400] prose-a:no-underline hover:prose-a:underline
             prose-blockquote:border-[#F5C400] prose-blockquote:text-zinc-300
             prose-img:rounded-xl"
-          dangerouslySetInnerHTML={{ __html: linkarElenco(desligarLinksAgendados(htmlSeguro(post.conteudo))) }}
+          dangerouslySetInnerHTML={{ __html: inserirLeiaTambem(linkarElenco(desligarLinksAgendados(htmlSeguro(post.conteudo))), sug.leiaTambem) }}
         />
         <AnuncioAdSense espaco="materia" />
         {seo.enquete && <EnqueteMateria slug={post.slug} pergunta={seo.enquete.pergunta} opcoes={seo.enquete.opcoes} />}
         <MateriaFx />
         <LeituraXp slug={post.slug} />
+
+        {/* Da matéria para o jogo: o jogador de quem a matéria fala, já escalado no Tigre FC */}
+        {jogador && (
+          <EscaleNoTigre origem={post.slug} id={jogador.id} nome={jogador.nome} posicao={jogador.posicao}
+            foto={recorteJogador(jogador.id) ?? undefined} />
+        )}
 
         <div className="mt-6">
           <CompartilharMateria
@@ -439,6 +457,12 @@ export default async function NoticiaSlugPage({ params }: Props) {
             credito={'credito_capa' in post ? post.credito_capa : null}
           />
         </div>
+
+        {/* "A seguir": a próxima matéria do mesmo assunto abre sozinha em 8 s (com botão para cancelar) */}
+        {sug.proxima && (
+          <ProximaMateria origem={post.slug} slug={sug.proxima.slug} titulo={sug.proxima.titulo}
+            categoria={sug.proxima.categoria} capa={sug.proxima.capa} />
+        )}
 
         <ApoieChamada />
 
@@ -504,14 +528,14 @@ export default async function NoticiaSlugPage({ params }: Props) {
       </div>
 
       {/* Relacionadas */}
-      {relacionadas?.length > 0 && (
+      {maisNoticias.length > 0 && (
         <div className="border-t border-white/5 bg-zinc-900/20 py-16 px-4">
           <div className="max-w-5xl mx-auto">
             <h2 className="text-[#F5C400] text-[10px] font-black uppercase tracking-[0.5em] mb-8">
-              Leia Também
+              Mais notícias do Tigre
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {relacionadas.map((rel: any) => (
+              {maisNoticias.map((rel: any) => (
                 <Link
                   key={rel.id ?? rel.slug}
                   href={`/noticias/${rel.slug}`}
