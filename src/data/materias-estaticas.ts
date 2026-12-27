@@ -6787,7 +6787,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/gui-negao-fica-corinthians-2027-janikian-furia-novorizontino.webp',
     capa_mobile: '/img/materias/gui-negao-fica-corinthians-2027-janikian-furia-novorizontino-mobile.webp',
     credito_capa: 'Foto do jogador: reprodução · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
-    criado_em: '2026-12-27T05:15:00-03:00',
+    criado_em: '2026-12-27T10:33:00-03:00',
     fonte_nome: 'Bolavip (Time do Povo); Rádio Itatiaia; ge; Gazeta Esportiva; R7/Estadão Conteúdo; Timão Web; Band',
     fonte_url: 'https://br.bolavip.com/corinthians/gui-negao-sergio-janikian-corinthians-mercado',
   },
