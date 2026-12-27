@@ -9,6 +9,7 @@ import { HABILIDADES, MEMORIA } from '@/data/escritorio-memoria';
 import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d';
 import { interpretar, interpretarPedido } from './comandos';
 import { proximaConversa } from './conversas';
+import SetorMarketing from './SetorMarketing';
 import { linkPermitido, type Relatorio } from '@/lib/escritorio-relatorios';
 
 type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string };
@@ -337,6 +338,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           <Chip onClick={() => { setSel(null); setJogo(false); setModo(modo === 'foto' ? '3d' : 'foto'); }}>{modo === 'foto' ? '🧊 Ver em 3D' : '📷 Ver foto realista'}</Chip>
           <Chip forte onClick={() => abrir('chefe')}>♛ Minha sala</Chip>
           <Chip forte={novosNaMesa > 0} onClick={() => abrir('chefe')}>📥 Minha mesa{novosNaMesa ? ` · ${novosNaMesa} novo${novosNaMesa > 1 ? 's' : ''}` : ''}</Chip>
+          <Chip forte onClick={() => setSel('marketing')}>💰 Marketing & Patrocínios</Chip>
           <Chip onClick={() => abrir('organograma')}>Organograma</Chip>
           <Chip onClick={() => abrir('telao')}>Telão</Chip>
           {SETORES.map((s) => <Chip key={s.id} onClick={() => vista(s.id)}><span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: s.cor }} />{s.nome}</Chip>)}
@@ -484,6 +486,9 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           <p className="mt-3 text-xs text-zinc-500">O organograma vale para o escritório: cada robô continua fazendo o que já fazia.</p>
         </Painel>
       )}
+
+      {/* Marketing & Patrocínios */}
+      {sel === 'marketing' && <Painel fechar={() => vista('geral')} largo><SetorMarketing demo={demo} /></Painel>}
 
       {/* Telão */}
       {sel === 'telao' && (

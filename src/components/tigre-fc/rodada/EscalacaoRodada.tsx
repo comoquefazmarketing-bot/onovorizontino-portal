@@ -21,6 +21,7 @@ import ArteEscalacao, { type DadosArteEscalacao } from './ArteEscalacao';
 import DuelosDaRodada from '../duelo/DuelosDaRodada';
 import { CLUBE } from '@/data/clube';
 import Celebracao from '../Celebracao';
+import BannerBonani from '@/components/patrocinio/BannerBonani';
 
 const EntradaEmCampo = dynamic(() => import('../arena/EntradaEmCampo'), { ssr: false });
 
@@ -470,6 +471,7 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
               <CompartilharEscalacao texto={textoDesafio} arte={arteEscalacao} />
               </>
             )}
+            <BannerBonani local="escalar" />
             {dados.logado && !processada && <DuelosDaRodada partidaId={partida.id} aberta={editavel} />}
             {aviso && <p role="status" className={`rounded-xl border p-3 text-sm ${aviso.tipo === 'ok' ? 'border-green-400/40 bg-green-400/10 text-green-200' : 'border-red-400/40 bg-red-500/10 text-red-200'}`}>{aviso.texto}</p>}
             <p className="text-[11px] leading-relaxed text-zinc-600">

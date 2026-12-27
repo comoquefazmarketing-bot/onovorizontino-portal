@@ -12,6 +12,7 @@ import ChamadaDesafio from '@/components/portal/ChamadaDesafio';
 import PartidaEncontrada from '@/components/home/PartidaEncontrada';
 import ContagemJogo from '@/components/tigre-fc/ContagemJogo';
 import PlacarTorcida from '@/components/tigre-fc/jogador/PlacarTorcida';
+import BannerBonani from '@/components/patrocinio/BannerBonani';
 import PlacarMercado from '@/components/portal/PlacarMercado';
 
 // Revalida a cada 60 s: matérias agendadas entram na home sozinhas no horário marcado.
@@ -69,6 +70,7 @@ export default function Home() {
         </p>
         <ContagemJogo explicar />
         <HomeHero />
+        <div className="mx-auto max-w-7xl px-4 py-6"><BannerBonani local="home" /></div>
         <UltimasMaterias />
         <div className="mx-auto max-w-7xl px-4 pb-10"><ChamadaDesafio /></div>
         <PlacarMercado />

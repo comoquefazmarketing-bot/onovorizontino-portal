@@ -2,10 +2,12 @@
 // Topo do Tigre FC: a câmera sai do túnel, os refletores acendem um a um e o drone fica rodando a arena.
 // Rolar a página sobe a câmera. Sem WebGL, com "reduzir movimento" ou economia de dados, fica a foto da arena.
 import { useEffect, useRef, useState } from 'react';
+import { useExposicao } from '@/components/patrocinio/sponsor';
 
 export default function ArenaHero() {
   const ref = useRef<HTMLDivElement>(null);
   const [pronto, setPronto] = useState(false);
+  useExposicao(ref, 'arena_3d', pronto); // placas de LED da Bonani: só conta com o 3D aberto
   useEffect(() => {
     const caixa = ref.current; if (!caixa) return;
     const rede = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;

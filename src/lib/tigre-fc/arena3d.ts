@@ -452,10 +452,10 @@ export class Arena3D {
     const mureta = faixa(1.38, 0, 1.38, 1, 0x222329); this.estrutura.push(mureta); this.cena.add(mureta, cidade());
     this.cena.add(novoJorjao(), barreiraVidro(), this.po);
     // Placas de LED em volta do campo
-    const [lc, lg] = tela(2048, 64); lg.fillStyle = '#0a0a0a'; lg.fillRect(0, 0, 2048, 64); lg.font = 'italic 900 46px Inter, Arial'; lg.textBaseline = 'middle';
-    // Trident em azul, intercalada com o clube e o jogo
-    ([['TRIDENT', '#0b4fd6', '#ffffff'], ['FURIA NOVORIZONTINO', '#0a0a0a', '#ffd21f'], ['TRIDENT', '#0b4fd6', '#ffffff'], ['TIGRE FC', '#f5c400', '#0a0a0a']] as const).forEach(([x, f, cor], i) => { lg.fillStyle = f; lg.fillRect(i * 512, 0, 512, 64); lg.fillStyle = cor; lg.textAlign = 'center'; lg.fillText(x, i * 512 + 256, 35, 480); });
-    this.led = textura(lc); this.led.wrapS = THREE.RepeatWrapping; this.led.repeat.x = 8;
+    const [lc, lg] = tela(3072, 64); lg.fillStyle = '#0a0a0a'; lg.fillRect(0, 0, 3072, 64); lg.font = 'italic 900 46px Inter, Arial'; lg.textBaseline = 'middle';
+    // Bonani (patrocinadora do portal) em painel sim, painel não, intercalada com a Trident, o clube e o jogo
+    ([['BONANI PIZZAS & ESFIHAS', '#c8140c', '#ffe14a'], ['TRIDENT', '#0b4fd6', '#ffffff'], ['BONANI PIZZAS & ESFIHAS', '#c8140c', '#ffe14a'], ['FURIA NOVORIZONTINO', '#0a0a0a', '#ffd21f'], ['BONANI PIZZAS & ESFIHAS', '#c8140c', '#ffe14a'], ['TIGRE FC', '#f5c400', '#0a0a0a']] as const).forEach(([x, f, cor], i) => { lg.fillStyle = f; lg.fillRect(i * 512, 0, 512, 64); lg.fillStyle = cor; lg.textAlign = 'center'; lg.fillText(x, i * 512 + 256, 35, 480); });
+    this.led = textura(lc); this.led.wrapS = THREE.RepeatWrapping; this.led.repeat.x = 5;
     const placa = faixa(-1.6, .1, -1.6, 1.15, 0xffffff); (placa.material as THREE.MeshBasicMaterial).map = this.led; this.cena.add(placa, faixa(-1.5, .1, -1.5, 1.15, 0x15161b)); // verso escuro: por trás não se lê o letreiro ao contrário
     // Refletores
     const tex = brilho(), lampadas = refletores();
