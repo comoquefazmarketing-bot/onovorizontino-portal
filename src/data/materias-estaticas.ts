@@ -6764,7 +6764,119 @@ const GUI_NEGAO_FICA = `
 
 `;
 
+const LIDERA_MERCADO_SERIE_A = `
+<p class="m-credito">Mercado · informações do ge, da TV Sim Brasil, do Bolavip e do site oficial do FURIA Novorizontino · Fotos dos jogadores: Divulgação/FURIA Novorizontino</p>
+
+<p>O FURIA Novorizontino é o clube da Série A 2027 com mais contratações anunciadas até agora. Segundo um levantamento do <strong>ge</strong> publicado neste domingo (27), o Tigre do Vale soma <strong>sete reforços oficiais e um acerto encaminhado</strong>, à frente dos outros 19 times da elite, a um mês do início do Brasileirão.</p>
+
+<p>O segundo lugar é do <strong>Vila Nova</strong>, com seis contratações. Os dois subiram juntos da Série B ao fim de 2026, lembra o ge. Na outra ponta, sete clubes ainda não anunciaram nenhum reforço: Atlético-MG, Corinthians, Cruzeiro, Flamengo, Fluminense, Fortaleza e Santos.</p>
+
+<div class="m-stats">
+  <div><b>7</b><span>reforços anunciados</span></div>
+  <div><b>1</b><span>acerto encaminhado</span></div>
+  <div><b>1º</b><span>no mercado da Série A</span></div>
+  <div><b>7</b><span>clubes da elite sem reforço</span></div>
+</div>
+<p class="m-credito">Contagem do ge, publicada em 27/12/2026. O levantamento só conta jogadores que chegam de outros clubes.</p>
+
+<h2>Quem chegou ao FURIA Novorizontino</h2>
+<p>A lista do ge para o Tigre tem oito nomes: os sete anunciados pelo clube e um acerto ainda sem anúncio.</p>
+<table class="m-tabela">
+  <thead><tr><th>Jogador</th><th>Posição</th><th>Situação</th></tr></thead>
+  <tbody>
+    <tr><td>Jefferson Maciel</td><td>Zagueiro</td><td>Anunciado</td></tr>
+    <tr><td>Lucas Ribeiro</td><td>Zagueiro</td><td>Anunciado</td></tr>
+    <tr><td>Marcelo Hermes</td><td>Lateral-esquerdo</td><td>Anunciado</td></tr>
+    <tr><td>Neto Moura</td><td>Volante</td><td>Anunciado</td></tr>
+    <tr><td>Eduardo</td><td>Meio-campista</td><td>Anunciado</td></tr>
+    <tr><td>Carlos Eduardo</td><td>Atacante</td><td>Anunciado</td></tr>
+    <tr><td>Pedro Perotti</td><td>Atacante</td><td>Anunciado</td></tr>
+    <tr class="m-destaque"><td>Hereda</td><td>Lateral-direito</td><td>Acerto encaminhado, segundo o ge</td></tr>
+  </tbody>
+</table>
+<p>Como o levantamento só conta quem chega de fora, a compra definitiva do volante Léo Naldi, que pertencia ao Vitória e renovou até 2029, não entra na lista. O mesmo vale para as renovações do elenco do título da Série B.</p>
+<p>Três dos reforços vieram juntos do Mirassol: Neto Moura, Eduardo e Carlos Eduardo. Segundo o ge, os três chegaram sem custo de transferência. O portal contou essa história na matéria <a href="/noticias/mirassol-2-0-furia-novorizontino-trio-neto-moura-eduardo-carlos-eduardo">Mirassol 2.0?</a>.</p>
+
+<h2>Como estão os outros 19 clubes</h2>
+<p>O ge separa quem já anunciou de quem só tem acerto encaminhado. Pela ordem da lista:</p>
+<table class="m-tabela">
+  <thead><tr><th>Clube</th><th>Reforços</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td><b>FURIA Novorizontino</b></td><td><b>7 anunciados e 1 encaminhado</b></td></tr>
+    <tr><td>Vila Nova</td><td>6 anunciados</td></tr>
+    <tr><td>Juventude</td><td>5 encaminhados</td></tr>
+    <tr><td>Grêmio</td><td>4 encaminhados</td></tr>
+    <tr><td>Vasco</td><td>3 encaminhados</td></tr>
+    <tr><td>Bahia, Mirassol e São Paulo</td><td>2 encaminhados cada</td></tr>
+    <tr><td>Athletico-PR</td><td>1 anunciado (Luan Cândido)</td></tr>
+    <tr><td>Bragantino, Coritiba, Palmeiras e Vitória</td><td>1 encaminhado cada</td></tr>
+    <tr><td>Atlético-MG, Corinthians, Cruzeiro, Flamengo, Fluminense, Fortaleza e Santos</td><td>Nenhum</td></tr>
+  </tbody>
+</table>
+<p class="m-credito">Fonte: ge, "Raio-X do mercado: saiba como estão as contratações dos 20 times a um mês do início da Série A" (Samuel Conrado, 27/12/2026).</p>
+<p>Segundo o ge, a maioria dos jogadores ainda está de férias, e os clubes só anunciam quando o contrato está assinado e o atleta passou pelos exames médicos. Por isso tantos times aparecem só com acertos encaminhados.</p>
+
+<h3>Os clubes que não podem contratar</h3>
+<p>Três dos sete times zerados têm um motivo a mais. Segundo o ge, <strong>Corinthians, Santos e Fortaleza</strong> estão impedidos de registrar jogadores por punições da Fifa, os chamados transfer bans. Para inscrever reforços no BID da CBF, precisam quitar as dívidas e provar o pagamento à Fifa.</p>
+<p>No caso do Corinthians, a TV Sim Brasil informa que a Fifa retirou seis punições do clube em dezembro, mas que duas seguem ativas, ligadas a dívidas de cerca de R$ 13,5 milhões.</p>
+
+<h2>Patrick aparece na conta do São Paulo</h2>
+<p>Um dos dois acertos encaminhados do São Paulo no levantamento é justamente o zagueiro <strong>Patrick</strong>, titular do Tigre no título da Série B. Segundo a TV Sim Brasil, o acordo é de 1 milhão de euros, cerca de R$ 6,05 milhões, e a Portuguesa, dona de 30% dos direitos econômicos do jogador, só deve receber a parte dela no meio do ano.</p>
+<p>O percentual da Portuguesa segue sem confirmação dos clubes: o ge e a TV Sim falam em 30%, e o Avante Meu Tricolor e a TMC falaram em 15%. No <a href="/mercado">Placar do Mercado</a> do portal, a saída de Patrick aparece como confirmada pela diretoria, porque o presidente Genilson Rocha Santos disse que o negócio <a href="/noticias/patrick-sao-paulo-presidente-confirma-acerto-nao-tem-mais-volta-furia-novorizontino">"não tem mais volta"</a>. O anúncio oficial ainda não saiu.</p>
+
+<h2>E Gui Negão?</h2>
+<p>O atacante do Corinthians, que o Tigre tentava trazer por empréstimo, não entra na conta. No dia 25, o presidente eleito do Corinthians, Sérgio Janikian, disse ao Time do Povo, em fala publicada pelo Bolavip, que Gui Negão vai jogar no clube em 2027. Janikian só toma posse em 4 de janeiro, e nenhum dos clubes publicou nota oficial. O portal explicou o caso em <a href="/noticias/gui-negao-fica-corinthians-2027-janikian-furia-novorizontino">Gui Negão fica no Corinthians em 2027?</a>.</p>
+
+<h2>O que vem pela frente</h2>
+<ul>
+  <li><strong>Janela de transferências:</strong> abre em 4 de janeiro e fecha em 2 de março, segundo a TV Sim Brasil.</li>
+  <li><strong>Mais reforços:</strong> o presidente Genilson Rocha Santos prometeu pelo menos mais três contratações, em entrevista ao programa Vox Sports, da Vox FM, em 22 de dezembro. No site oficial do clube, em 18 de dezembro, o executivo Edgard Montemor projetou de 11 a 12 reforços para a temporada.</li>
+  <li><strong>Paulistão:</strong> a estreia é no sábado, 9 de janeiro, às 16h, contra o Corinthians, na Neo Química Arena.</li>
+  <li><strong>Série A:</strong> o Brasileirão começa em 27 de janeiro, segundo o ge, e o Tigre estreia contra o Coritiba, segundo o site oficial do clube.</li>
+</ul>
+
+<h2>Por que liderar o mercado importa</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>Sair na frente não ganha jogo, mas mostra planejamento. O FURIA Novorizontino montou a base cedo e buscou jogadores que já se conhecem, como o trio do Mirassol. Para um estreante na elite, isso pesa: quem chega primeiro tem mais tempo de pré-temporada para entrar no jeito de jogar do técnico Enderson Moreira antes do Paulistão.</p>
+<p>O calendário reforça o ponto. Com a Série A começando em 27 de janeiro, no meio do estadual, quem contratar tarde vai ter pouco tempo para encaixar as peças.</p>
+
+<h2>O que ainda falta</h2>
+<p><em>Análise do Portal O Novorizontino</em></p>
+<p>A conta não fecha. A própria diretoria fala em mais reforços, a saída de Patrick abre um buraco no lado esquerdo da zaga, e a tentativa por Gui Negão esfriou com a fala do presidente eleito do Corinthians. O torcedor vai querer ver, além do volume, um nome de peso no ataque.</p>
+<p>E há um detalhe que dá sabor à estreia: o primeiro adversário do Tigre em 2027 é um Corinthians que, até aqui, não anunciou nenhum reforço e ainda tem punições da Fifa para resolver.</p>
+<blockquote class="m-citacao">Liderar o mercado em dezembro é um bom começo. O que conta é o time que entra em campo em janeiro.</blockquote>
+
+<p>Acompanhe todas as chegadas e saídas no <a href="/mercado">Placar do Mercado 2027</a> e o grupo atualizado em <a href="/elenco">Elenco 2027</a>.</p>
+
+<p class="m-credito">Fontes: ge (levantamento de Samuel Conrado, 27/12/2026; e matérias sobre os reforços do Mirassol); TV Sim Brasil (27/12/2026); Bolavip, com fala ao Time do Povo (25/12/2026); Avante Meu Tricolor e TMC (22/12/2026); site oficial do FURIA Novorizontino (18/12 e 22/12/2026); programa Vox Sports, da Vox FM (22/12/2026). Fotos dos jogadores e fundo da capa: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-lidera-mercado-serie-a-2027',
+    titulo: 'FURIA Novorizontino lidera o mercado da Série A 2027 com sete reforços',
+    slug: 'furia-novorizontino-lidera-mercado-serie-a-2027-sete-reforcos',
+    categoria: 'Mercado',
+    resumo_ia: 'Levantamento do ge coloca o Tigre do Vale no topo das contratações entre os 20 clubes da elite, com sete reforços anunciados e um acerto encaminhado, a um mês do Brasileirão. Sete times, entre eles Flamengo e Corinthians, ainda não anunciaram ninguém. Veja a lista, o ranking, Patrick, Gui Negão e a análise do portal.',
+    titulo_seo: 'Novorizontino lidera o mercado da Série A 2027, diz ge',
+    descricao_seo: 'Levantamento do ge põe o FURIA Novorizontino no topo das contratações da Série A 2027, com sete reforços. Flamengo e Corinthians seguem sem reforços.',
+    palavras_chave: ['FURIA Novorizontino', 'reforços Novorizontino 2027', 'contratações Série A 2027', 'mercado da bola Série A', 'Novorizontino lidera mercado', 'Vila Nova reforços 2027', 'mercado Novorizontino'],
+    faq: [
+      { pergunta: 'Qual clube da Série A 2027 fez mais contratações?', resposta: 'Segundo levantamento do ge de 27 de dezembro de 2026, o FURIA Novorizontino, com sete reforços anunciados e um acerto encaminhado. O Vila Nova vem em segundo, com seis.' },
+      { pergunta: 'Quem são os reforços do Novorizontino para 2027?', resposta: 'Pela lista do ge: os zagueiros Jefferson Maciel e Lucas Ribeiro, o lateral-esquerdo Marcelo Hermes, o volante Neto Moura, o meia Eduardo, os atacantes Carlos Eduardo e Pedro Perotti e, ainda sem anúncio, o lateral-direito Hereda.' },
+      { pergunta: 'Quais clubes da Série A ainda não contrataram?', resposta: 'Atlético-MG, Corinthians, Cruzeiro, Flamengo, Fluminense, Fortaleza e Santos, segundo o ge. Corinthians, Santos e Fortaleza ainda têm punições da Fifa que impedem registrar jogadores.' },
+      { pergunta: 'Quando abre a janela de transferências de 2027?', resposta: 'Em 4 de janeiro, e fecha em 2 de março, segundo a TV Sim Brasil.' },
+    ],
+    enquete: { pergunta: 'Liderar o mercado em dezembro deixa o Tigre mais forte para 2027?', opcoes: ['Sim, é planejamento', 'Só se vier um nome de peso', 'Ainda é cedo para dizer'] },
+    conteudo: LIDERA_MERCADO_SERIE_A.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/furia-novorizontino-lidera-mercado-serie-a-2027-sete-reforcos.webp',
+    capa_mobile: '/img/materias/furia-novorizontino-lidera-mercado-serie-a-2027-sete-reforcos-mobile.webp',
+    credito_capa: 'Fotos dos jogadores e fundo: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino · Dados: ge',
+    criado_em: '2026-12-27T11:30:00-03:00',
+    fonte_nome: 'ge (levantamento de 27/12); TV Sim Brasil; Bolavip; site oficial do FURIA Novorizontino',
+    fonte_url: 'https://ge.globo.com/ce/futebol/brasileirao-serie-a/noticia/2026/12/27/raio-x-do-mercado-saiba-como-estao-as-contratacoes-dos-20-times-a-um-mes-do-inicio-da-serie-a.ghtml',
+  },
   {
     id: 'estatica-gui-negao-fica-corinthians-2027',
     titulo: "Gui Negão fica no Corinthians em 2027, diz presidente eleito; o que muda para o FURIA Novorizontino",
