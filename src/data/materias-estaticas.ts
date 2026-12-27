@@ -6614,7 +6614,183 @@ const ROMULO_ESPERANCA = `
 <p class="m-credito">Fontes: entrevista de Genilson Rocha Santos ao NewsFut, publicada no YouTube em 25/12/2026 e gravada na Confut Nordeste 2026, no Recife (falas conferidas na legenda automática em português do vídeo); entrevista ao programa Tempo de Jogo, da rádio Futebol Energia 97 (22/12/2026), como publicou o Palmeiras Online (23/12/2026); entrevista ao Vox Sports, da Vox FM (22/12/2026); CartaCapital, com Esporte News Mundo (26/12/2026); Notícias ao Minuto (26/12/2026, proposta por Danilo); ge (2/3/2026, multa da final; 15/11/2026, números de 2026 e declarações de Rômulo); site oficial do FURIA Novorizontino (18/12/2026, Edgard Montemor); Gazeta Digital (fevereiro de 2024, venda ao Palmeiras); FPF (números do Paulistão 2026); ESPN e Portal do Palestra (interesse de outros clubes, citados na matéria do portal de 1/12/2026). Análise e opinião: Portal O Novorizontino. Foto: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
 `;
 
+const GUI_NEGAO_FICA = `
+<p class="m-credito">Mercado · informações de Bolavip (Time do Povo), Itatiaia, ge, Gazeta Esportiva, R7/Estadão Conteúdo, Timão Web e Band · Foto do jogador: reprodução</p>
+
+<p>O caso <strong>Gui Negão</strong> ganhou no dia de Natal a virada mais forte desde que o FURIA Novorizontino entrou na disputa pelo atacante. O presidente eleito do Corinthians, <strong>Sérgio Janikian</strong>, disse ao canal <strong>Time do Povo</strong> que o jogador de 19 anos vai ficar no clube em 2027. A fala foi publicada pelo <strong>Bolavip</strong> na sexta-feira (25), às 17h30: <em>"Todos que estão especulando sobre nosso atacante estão errados. Gui Negão jogará no Corinthians em 2027"</em>.</p>
+
+<p>Segundo o Bolavip, o presidente eleito garantiu que o camisa 56 não vai ser negociado nesta janela de transferências e vai ficar à disposição do técnico Clarence Seedorf. É uma declaração dada à imprensa, e não um comunicado. <strong>Até a manhã deste domingo (27), nem o Corinthians nem o FURIA Novorizontino tinham publicado nota oficial sobre o atacante.</strong> E há um detalhe de calendário que pesa: Janikian só vai tomar posse em <strong>4 de janeiro de 2027</strong>, segundo o Conselho Deliberativo do clube, em informação do Estadão Conteúdo publicada pelo R7.</p>
+
+<div class="m-stats">
+  <div><b>25/12</b><span>dia da fala do presidente eleito</span></div>
+  <div><b>4/1</b><span>posse de Janikian</span></div>
+  <div><b>3</b><span>propostas na mesa, segundo a Itatiaia</span></div>
+  <div><b>9/1</b><span>Corinthians x FURIA Novorizontino</span></div>
+</div>
+<p class="m-credito">Fala: Bolavip, citando o Time do Povo (25/12, 17h30). Posse: R7/Estadão Conteúdo (23/12). Propostas: Itatiaia (24/12). Jogo: tabela do Paulistão 2027.</p>
+
+<div class="m-painel">
+  <h3>Situação em 27/12, de manhã</h3>
+  <p><b>O presidente eleito do Corinthians diz que Gui Negão fica em 2027.</b> Antes da fala, a Itatiaia informou que o clube tinha três propostas na mesa, incluindo a do Tigre, e que via com bons olhos a permanência por falta de atacantes. <b>Sem nota oficial</b> de Corinthians ou FURIA Novorizontino. O portal trata a permanência como posição pública da futura diretoria, ainda não como decisão anunciada pelo clube.</p>
+</div>
+
+<h2>O que o presidente eleito disse</h2>
+<p>A frase veio de um contato do canal Time do Povo com Janikian e foi publicada pelo jornalista Pedro Zanuzzi, do Bolavip. O texto diz que o nome de Gui Negão vinha sendo cotado como um dos próximos a deixar o Corinthians, porque vários contatos de interessados chegaram nos últimos dias. Para o presidente eleito, essas especulações "não condizem com a verdade".</p>
+<p>O Bolavip lista os interessados citados nos últimos dias: clubes da Turquia, o Internacional e o FURIA Novorizontino. Segundo o site, as ofertas envolviam empréstimos com opção de compra, e "a falta de opções no setor deve pesar na decisão final pela permanência". O mesmo texto lembra que Yuri Alberto, Lingard, Vitinho e possivelmente Kaio César aparecem como nomes de saída do elenco corintiano para 2027.</p>
+<p>A fala correu as redes no mesmo dia. No sábado (26), o 1News, do Correio Braziliense, e o Timão Web repercutiram a declaração, sempre com o Bolavip e o Time do Povo como origem. Nenhum dos dois trouxe fala nova do presidente, do jogador ou dos empresários.</p>
+
+<h2>Por que a palavra de um presidente eleito pesa, mas ainda não fecha o caso</h2>
+<p>Janikian foi eleito em novembro para o triênio 2027 a 2029. A posse dele chegou a ser suspensa pela Justiça por causa de questionamentos sobre o processo eleitoral, mas foi liberada. Em 23 de dezembro, a presidência do Conselho Deliberativo confirmou a data: a nova gestão vai assumir o Corinthians em <strong>4 de janeiro</strong>, segundo o R7, com informação do Estadão Conteúdo.</p>
+<p>Isso significa que, na prática, quem responde hoje pelos contratos do Corinthians ainda é a gestão que está saindo. A fala de Janikian mostra o que a próxima diretoria vai querer fazer, e ela vai ter a caneta a partir do dia 4. Mas uma declaração a um canal não é um documento, e o mercado ainda vai ficar aberto depois da posse.</p>
+<p>A data de 4 de janeiro tem uma coincidência que o torcedor do Tigre já conhece. Em 21 de dezembro, o comentarista Magrão, no programa Os Donos da Bola, da Band, disse que o empréstimo ao Novorizontino só sairia se não chegasse proposta do exterior até 4 de janeiro, segundo o perfil oficial do programa. Agora, o dia que era prazo para uma proposta de fora também vai ser o primeiro dia da gestão que diz que o atacante fica.</p>
+
+<h2>Como o caso chegou até aqui</h2>
+<div class="m-linha">
+  <p><b>Antes de 21/12</b> O Internacional procura os empresários e oferece empréstimo até o fim de 2027, com Alan Patrick ou Vitinho na negociação, segundo o ge.</p>
+  <p><b>21/12, 12h54</b> A Itatiaia publica que o Corinthians deu "ok" para emprestar o atacante ao Tigre por R$ 1 milhão, com salário pago pelo Novorizontino e 15% de vitrine, sem opção de compra.</p>
+  <p><b>21/12, 17h17</b> O ge confirma os termos com o FURIA Novorizontino, mas diz que o estafe espera uma oferta da Turquia.</p>
+  <p><b>22/12</b> O Erzurumspor, da Turquia, formaliza proposta ao Corinthians, segundo a Itatiaia e a Gazeta Esportiva.</p>
+  <p><b>23/12</b> O ge detalha a oferta turca: seis meses de empréstimo, cerca de US$ 100 mil e opção de compra de 3,5 milhões de euros.</p>
+  <p><b>24/12, 14h39</b> A Itatiaia informa três propostas na mesa e diz que o Corinthians vê com bons olhos a permanência, pelas poucas opções no ataque.</p>
+  <p><b>25/12, 17h30</b> O Bolavip publica a fala de Janikian ao Time do Povo: "Gui Negão jogará no Corinthians em 2027".</p>
+  <p><b>4/1</b> Posse da nova diretoria do Corinthians.</p>
+  <p><b>9/1, 16h</b> Corinthians x FURIA Novorizontino, na Neo Química Arena, pela primeira rodada do Paulistão.</p>
+</div>
+<p class="m-credito">Linha do tempo montada pelo portal com as datas publicadas por cada veículo.</p>
+
+<h2>As propostas que estavam na mesa</h2>
+<p>Na véspera da fala do presidente eleito, a Itatiaia, em texto de Nikolas Mondadori e Iúri Medeiros, informou que o Corinthians já tinha em mãos três propostas pelo atacante, e que um quarto clube tinha sinalizado uma oferta. Veja o que cada uma oferecia, segundo os veículos:</p>
+<table class="m-tabela">
+  <thead><tr><th>Clube</th><th>O que oferecia</th><th>Fonte</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td>FURIA Novorizontino</td><td>Empréstimo de um ano, R$ 1 milhão, 100% do salário, 15% de vitrine, sem opção de compra</td><td>Itatiaia e ge (21/12)</td></tr>
+    <tr><td>Erzurumspor (Turquia)</td><td>Seis meses de empréstimo, cerca de US$ 100 mil (R$ 567 mil), salário integral, opção de compra de €3,5 milhões (cerca de R$ 21 milhões)</td><td>ge (23/12) e Gazeta Esportiva (23/12)</td></tr>
+    <tr><td>Internacional</td><td>Empréstimo com obrigação de compra por metas, com Alan Patrick e Vitinho oferecidos na negociação</td><td>Itatiaia (24/12) e ge (23/12)</td></tr>
+    <tr><td>Konyaspor (Turquia)</td><td>Sinalizou que faria oferta formal até 25/12</td><td>Itatiaia (24/12)</td></tr>
+  </tbody>
+</table>
+<p class="m-credito">Valores em real conforme a conversão publicada pelo ge e pela Gazeta Esportiva. Nenhum clube confirmou os números.</p>
+<p>A Itatiaia também registrou que o Novorizontino "chegou a ter um acordo verbal" com o Corinthians, mas que o interesse de clubes do exterior travou a negociação. No caso do Inter, segundo a rádio, a conversa esfriou depois que o clube gaúcho contratou um novo camisa 9, mas a oferta seguiu de pé. O portal não encontrou registro, até a manhã deste domingo, de que a proposta do Konyaspor tenha sido formalizada.</p>
+
+<h2>Por que o Corinthians mudou de ideia</h2>
+<p>O ponto central é o ataque. Segundo a Itatiaia, depois de liberar Gui Negão para procurar interessados, o Corinthians passou a ver com bons olhos a permanência dele pelas poucas opções no setor ofensivo. A informação foi dada primeiro pelo perfil Identidade Corinthiana e confirmada pela rádio.</p>
+<p>A lista explica a preocupação. Segundo a Itatiaia, Yuri Alberto está de saída, Pedro Raul está fechado com o Internacional e Vitinho e Kaio César têm futuro indefinido. Sem Gui Negão, Seedorf começaria o Paulistão com poucas peças para o comando de ataque, e a estreia é justamente contra o FURIA Novorizontino.</p>
+<p>A própria Itatiaia, porém, fez uma ressalva no texto de 24 de dezembro: o clube ia analisar as propostas e "pensar também no lado de Gui Negão, que quer mais minutos em campo". A fala de Janikian, um dia depois, deixa de lado essa análise e diz que a decisão está tomada.</p>
+
+<h2>O que o jogador busca: minutos</h2>
+<p>Desde o começo, o motivo do empréstimo era tempo de jogo. Revelado na base, Gui Negão ganhou espaço no time principal em 2025, com Dorival Júnior, e perdeu espaço ao longo de 2026, segundo a Gazeta Esportiva. Os números contam essa história:</p>
+<div class="m-hud">
+  <div class="m-barra"><span>Minutos em 2025</span><i style="width:100%"></i><b>1.262</b></div>
+  <div class="m-barra"><span>Minutos em 2026</span><i style="width:82%"></i><b>1.041</b></div>
+  <div class="m-barra"><span>Média por jogo em 2025</span><i style="width:100%"></i><b>52,6 min</b></div>
+  <div class="m-barra"><span>Média por jogo em 2026</span><i style="width:83%"></i><b>43,4 min</b></div>
+</div>
+<p class="m-credito">Minutos: dados publicados pelo ge e reproduzidos pelo Timão Web. Médias calculadas sobre 24 jogos em cada temporada.</p>
+<table class="m-tabela">
+  <thead><tr><th>Recorte</th><th>Jogos</th><th>Como titular</th><th>Gols</th><th>Assistências</th></tr></thead>
+  <tbody>
+    <tr><td>Pelo Corinthians (total)</td><td>48</td><td>23</td><td>7</td><td>2</td></tr>
+    <tr><td>Em 2026</td><td>24</td><td>9</td><td>2</td><td>0</td></tr>
+  </tbody>
+</table>
+<p class="m-credito">Fonte: Itatiaia (24/12) e Gazeta Esportiva (23/12). O Bolavip fala em 26 jogos em 2026; o portal usa os 24 jogos de Itatiaia, ge e Gazeta.</p>
+<p>Segundo o ge, os representantes de Gui Negão davam preferência a uma transferência para o exterior. Segundo a Gazeta Esportiva, a possibilidade de uma saída era vista "com bons olhos" pelo estafe, que busca mais minutos. O contrato com o Corinthians vai até junho de 2030, segundo a Gazeta, com multa de R$ 140 milhões para clubes do Brasil, segundo o Meu Timão e a Itatiaia. Até agora, nem o jogador nem os empresários falaram publicamente sobre a declaração do presidente eleito.</p>
+
+<h2>O que muda para o FURIA Novorizontino</h2>
+<p>Para o Tigre, a fala de Janikian fecha, ao menos por enquanto, a porta que parecia mais aberta do mercado. Em 21 de dezembro, o Novorizontino era o único interessado com termos alinhados, segundo a Itatiaia e o ge. Seis dias depois, o atacante aparece como peça do Corinthians para 2027, na palavra de quem vai comandar o clube.</p>
+<p>O FURIA Novorizontino não comentou a negociação em nenhum momento, nem antes nem depois da fala. Também não há informação pública de que o clube tenha retirado a proposta. Por isso, o portal não pode afirmar que o Tigre desistiu, nem que vai insistir. O que dá para dizer é que, se a posição do presidente eleito se mantiver, o Novorizontino vai precisar de outra solução para o ataque.</p>
+<p>Há também o lado financeiro. Na matéria de 22 de dezembro, o portal fez uma projeção do custo do empréstimo para o Tigre, somando os R$ 1 milhão da cessão e o salário publicado pelo Esporte News Mundo: cerca de R$ 3,4 milhões em um ano. Sem o negócio, esse dinheiro vai ficar livre para outra contratação. A conta é uma projeção do portal, e não um número divulgado pelo clube.</p>
+
+<h2>Gui Negão contra o Tigre na estreia</h2>
+<p>Se a fala do presidente eleito se confirmar, o primeiro jogo de Gui Negão em 2027 pode ser justamente contra o clube que tentou contratá-lo. O Corinthians vai receber o FURIA Novorizontino no sábado, <strong>9 de janeiro, às 16h</strong>, na Neo Química Arena, pela primeira rodada do Paulistão.</p>
+<p>Segundo o Timão Web, que cita nota oficial do clube, o elenco corintiano vai se reapresentar em 2 de janeiro. Ou seja, Gui Negão vai ter sete dias de treino com Seedorf antes do jogo, e a nova diretoria vai assumir cinco dias antes da estreia. Se vai ser titular ou reserva, só o técnico vai responder.</p>
+
+<h2>Pontos de vista</h2>
+<div class="m-duo">
+  <div>
+    <h3>O lado do Corinthians</h3>
+    <p>Segurar um centroavante de 19 anos, com contrato longo e multa alta, num elenco que está perdendo atacantes, é uma decisão que faz sentido esportivo. Emprestar para um rival direto na estreia do Paulistão também nunca seria a opção mais confortável para a futura diretoria.</p>
+  </div>
+  <div>
+    <h3>O lado do jogador</h3>
+    <p>O estafe queria minutos e preferia o exterior, segundo o ge. Ficar no Corinthians só vai resolver isso se ele de fato entrar mais em campo. Se a minutagem continuar caindo, a conversa sobre empréstimo pode voltar no meio do ano.</p>
+  </div>
+</div>
+<div class="m-duo">
+  <div>
+    <h3>O lado do FURIA Novorizontino</h3>
+    <p>O Tigre fez uma proposta que, segundo a Itatiaia, chegou a ter acordo verbal. Perder o jogador para uma decisão interna do dono do atleta é parte do jogo. O clube não se pronunciou, e o silêncio é coerente com quem nunca tratou o caso em público.</p>
+  </div>
+  <div>
+    <h3>O lado da torcida</h3>
+    <p>Para o torcedor do Tigre, a notícia frustra, mas não surpreende quem acompanhou a semana: o atacante vinha valorizando com ofertas da Turquia e do Inter. A boa notícia é que o mercado do Novorizontino não depende de um nome só.</p>
+  </div>
+</div>
+
+<h2>Os cenários daqui para frente</h2>
+<p>O portal vê três caminhos possíveis. São leituras do portal com base no que foi publicado, e não informações de bastidor:</p>
+<ol>
+  <li><b>Fica e joga.</b> É o cenário que o presidente eleito descreveu. Gui Negão se reapresenta em 2 de janeiro, entra na rotação de Seedorf e pode até enfrentar o Tigre no dia 9.</li>
+  <li><b>Fica agora e o assunto volta mais tarde.</b> Se os minutos não aparecerem, um empréstimo pode voltar à mesa numa janela futura. O contrato até 2030 dá tempo ao Corinthians para esperar.</li>
+  <li><b>Reviravolta.</b> Uma proposta muito alta do exterior, com opção ou obrigação de compra, mudaria a conta financeira de um clube que, segundo o ge, vive atrasos salariais. Hoje, nada indica esse caminho, e a fala do presidente vai no sentido contrário.</li>
+</ol>
+<p>Em nenhum dos três cenários o retorno ao FURIA Novorizontino aparece como provável no curto prazo, a não ser que a nova diretoria mude de posição.</p>
+
+<h2>Análise do portal</h2>
+<p>A fala de Janikian é a informação mais forte até agora sobre o futuro de Gui Negão, porque vem de quem vai decidir. Mas ela tem três limites que o torcedor precisa conhecer. Primeiro, foi dada a um canal, e não em nota oficial. Segundo, quem fala ainda não tomou posse. Terceiro, o próprio Corinthians, segundo a Itatiaia, ainda estava analisando propostas um dia antes.</p>
+<p>Para o FURIA Novorizontino, o caso deixa uma lição de mercado: um empréstimo sem opção de compra é barato, mas deixa o Tigre na mão de quem é dono do jogador. Quando surgiram propostas com dinheiro de compra, e quando o Corinthians percebeu que estava sem atacantes, a oferta do Novorizontino perdeu força, mesmo com os termos alinhados.</p>
+<p>O portal vai seguir acompanhando. Se o Corinthians ou o FURIA Novorizontino se pronunciarem, ou se surgir fato novo, a informação vai virar uma nova matéria.</p>
+
+<h2>O que ainda falta confirmar</h2>
+<ul>
+  <li>Nota oficial do Corinthians ou do FURIA Novorizontino sobre o atacante.</li>
+  <li>Se o Tigre vai manter ou retirar a proposta.</li>
+  <li>Se o Konyaspor formalizou a oferta que a Itatiaia esperava até 25/12.</li>
+  <li>A posição do jogador e dos empresários depois da fala do presidente eleito.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+  <li>Bolavip, Pedro Zanuzzi, 25/12/2026, 17h30, com fala de Sérgio Janikian ao Time do Povo.</li>
+  <li>Rádio Itatiaia, Nikolas Mondadori e Iúri Medeiros, 24/12/2026, 14h39; e Iúri Medeiros, 21/12/2026, 12h54.</li>
+  <li>ge, 21/12/2026 (17h17) e 23/12/2026.</li>
+  <li>Gazeta Esportiva, Andre Costa, 23/12/2026, 13h28.</li>
+  <li>R7, com Estadão Conteúdo, 23/12/2026, 18h22 (posse da nova diretoria).</li>
+  <li>Timão Web, 26/12/2026 (reapresentação e minutos) e 1News/Correio Braziliense, 26/12/2026 (repercussão).</li>
+  <li>Band, programa Os Donos da Bola, 21/12/2026, via perfil oficial do programa.</li>
+  <li>Projeção de custo: matéria do Portal O Novorizontino de 22/12/2026, com salário publicado pelo Esporte News Mundo.</li>
+</ul>
+<p class="m-credito">Foto do jogador: reprodução · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino</p>
+
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-gui-negao-fica-corinthians-2027',
+    titulo: "Gui Negão fica no Corinthians em 2027, diz presidente eleito; o que muda para o FURIA Novorizontino",
+    slug: 'gui-negao-fica-corinthians-2027-janikian-furia-novorizontino',
+    categoria: 'Mercado',
+    resumo_ia: "O presidente eleito do Corinthians, Sérgio Janikian, disse ao Time do Povo que Gui Negão vai jogar no clube em 2027. A fala foi publicada pelo Bolavip em 25/12. Ele só toma posse em 4 de janeiro, e nenhum dos clubes publicou nota oficial. Veja as propostas que estavam na mesa, os números do atacante, os cenários e o que muda para o Tigre.",
+    titulo_seo: "Gui Negão fica no Corinthians, diz presidente eleito",
+    descricao_seo: "Sérgio Janikian diz que Gui Negão joga no Corinthians em 2027. Sem nota oficial. As propostas, os números e o que muda para o FURIA Novorizontino.",
+    palavras_chave: ["Gui Negão", "Gui Negão Corinthians 2027", "Gui Negão Novorizontino", "Sérgio Janikian", "Gui Negão fica", "FURIA Novorizontino", "mercado Novorizontino", "Corinthians x Novorizontino"],
+    faq: [
+      { pergunta: "O Gui Negão vai jogar no FURIA Novorizontino em 2027?", resposta: "Hoje, a tendência é que não. O presidente eleito do Corinthians, Sérgio Janikian, disse ao Time do Povo, em fala publicada pelo Bolavip em 25/12, que o atacante vai jogar no Corinthians em 2027. Nenhum dos clubes publicou nota oficial." },
+      { pergunta: "O que o presidente do Corinthians disse sobre Gui Negão?", resposta: "\"Todos que estão especulando sobre nosso atacante estão errados. Gui Negão jogará no Corinthians em 2027\", segundo o Bolavip, citando o canal Time do Povo." },
+      { pergunta: "Quando Sérgio Janikian assume o Corinthians?", resposta: "Em 4 de janeiro de 2027, segundo o Conselho Deliberativo do clube, em informação do Estadão Conteúdo publicada pelo R7 em 23/12." },
+      { pergunta: "Quais clubes fizeram proposta por Gui Negão?", resposta: "Segundo a Itatiaia (24/12), o Corinthians tinha propostas do Internacional, do FURIA Novorizontino e do Erzurumspor, da Turquia, e o Konyaspor sinalizou uma oferta formal." },
+      { pergunta: "Gui Negão pode enfrentar o Novorizontino na estreia?", resposta: "Pode. O Corinthians recebe o FURIA Novorizontino no sábado, 9 de janeiro, às 16h, na Neo Química Arena, pela primeira rodada do Paulistão." },
+    ],
+    enquete: { pergunta: "O Gui Negão fica mesmo no Corinthians em 2027?", opcoes: ["Fica e joga", "Fica agora e sai no meio do ano", "Ainda vai para a Turquia", "Ainda vem para o Tigre"] },
+    conteudo: GUI_NEGAO_FICA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/gui-negao-fica-corinthians-2027-janikian-furia-novorizontino.webp',
+    capa_mobile: '/img/materias/gui-negao-fica-corinthians-2027-janikian-furia-novorizontino-mobile.webp',
+    credito_capa: 'Foto do jogador: reprodução · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-27T05:15:00-03:00',
+    fonte_nome: 'Bolavip (Time do Povo); Rádio Itatiaia; ge; Gazeta Esportiva; R7/Estadão Conteúdo; Timão Web; Band',
+    fonte_url: 'https://br.bolavip.com/corinthians/gui-negao-sergio-janikian-corinthians-mercado',
+  },
   {
     id: 'estatica-romulo-esperanca-nao-morreu',
     titulo: 'Rômulo: a esperança não morreu, e o presidente do FURIA explica por quê',
