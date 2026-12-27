@@ -6852,7 +6852,7 @@ const LIDERA_MERCADO_SERIE_A = `
 `;
 
 const PRIMEIRA_COLETIVA_JORJAO = `
-<p class="m-credito">Bastidores · informações da assessoria de imprensa do FURIA Novorizontino e da redação · Foto e arte: Portal O Novorizontino</p>
+<p class="m-credito">Bastidores · informações da assessoria de imprensa do FURIA Novorizontino e da redação · Arte: Portal O Novorizontino</p>
 
 <p>O <strong>Portal O Novorizontino</strong> vai participar, nesta <strong>segunda-feira (28), às 13h30</strong>, da sua primeira entrevista coletiva presencial. Será na sala de imprensa Walter de Biasi, no Jorjão, com o técnico <strong>Enderson Moreira</strong> e o diretor executivo de futebol <strong>Edgard Montemor</strong>. A credencial foi confirmada pela assessoria de imprensa do FURIA Novorizontino no sábado (26).</p>
 
@@ -6902,7 +6902,7 @@ const PRIMEIRA_COLETIVA_JORJAO = `
 <h2>Como acompanhar</h2>
 <p>O que Enderson Moreira e Edgard Montemor disserem vai virar matéria aqui no portal, com as falas e a análise da redação. E a pergunta pode ser sua: conte na enquete abaixo qual assunto não pode faltar.</p>
 
-<p class="m-credito">Fontes: assessoria de imprensa do FURIA Novorizontino (credenciamento, 26/12/2026); Federação Paulista de Futebol (tabela do Paulistão); ge (27/12/2026, levantamento de contratações); site oficial do clube (18/12/2026); arquivo do Portal O Novorizontino. Foto da fachada do Jorjão e arte: Portal O Novorizontino.</p>
+<p class="m-credito">Fontes: assessoria de imprensa do FURIA Novorizontino (credenciamento, 26/12/2026); Federação Paulista de Futebol (tabela do Paulistão); ge (27/12/2026, levantamento de contratações); site oficial do clube (18/12/2026); arquivo do Portal O Novorizontino. Arte da capa: Portal O Novorizontino.</p>
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
@@ -6922,9 +6922,9 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     enquete: { pergunta: 'Qual assunto não pode faltar na coletiva?', opcoes: ['Novos reforços', 'A zaga sem Patrick', 'Uma nova volta de Rômulo', 'O time da estreia'] },
     conteudo: PRIMEIRA_COLETIVA_JORJAO.trim(),
     autor_ia: 'Redação O Novorizontino',
-    imagem_capa: '/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor.webp',
-    capa_mobile: '/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor-mobile.webp',
-    credito_capa: 'Foto e arte: Portal O Novorizontino',
+    imagem_capa: '/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor-v2.webp',
+    capa_mobile: '/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor-v2-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
     criado_em: '2026-12-27T18:08:00-03:00',
     fonte_nome: 'Assessoria de imprensa do FURIA Novorizontino; FPF; ge; redação do portal',
     fonte_url: 'https://www.onovorizontino.com.br',
