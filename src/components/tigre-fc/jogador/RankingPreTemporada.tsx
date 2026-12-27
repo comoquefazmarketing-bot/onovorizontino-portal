@@ -33,7 +33,7 @@ function useRankingTeste() {
 }
 
 export default function RankingPreTemporada() {
-  const { lista, eu, logado } = useRankingXp();
+  const { lista, eu, logado, atualizar } = useRankingXp();
   const [aba, setAba] = useState<Aba>('xp');
   const teste = useRankingTeste();
   const ABAS: (readonly [Aba, string])[] = teste.length ? [...ABAS_BASE, ['teste', 'Teste 🤖']] : [...ABAS_BASE];
@@ -59,7 +59,7 @@ export default function RankingPreTemporada() {
             Na pré-temporada vale o XP: quem mais joga, sobe. A partir da estreia no Paulistão entram os pontos das rodadas.
           </p>
           {eu?.total ? <p className="mt-2 text-[11px] font-black uppercase tracking-widest text-zinc-500">{eu.total.toLocaleString('pt-BR')} torcedores na disputa</p> : null}
-          <CompartilharRanking eu={eu} logado={logado} />
+          <CompartilharRanking eu={eu} logado={logado} lista={lista} onDesatualizado={atualizar} />
         </div>
       </section>
 

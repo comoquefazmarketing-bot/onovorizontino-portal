@@ -2,7 +2,7 @@
 // Placar da Torcida com cara de game de console: pódio em painéis inclinados, emblemas de patente,
 // linhas de classificação e o "você" sempre destacado. Usado na home do portal, no início do Tigre FC
 // e (em tamanho completo) na página de ranking.
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import EmblemaPatente from './EmblemaPatente';
 import { rotuloPatente, PATENTES } from '@/lib/tigre-fc/progresso';
@@ -31,7 +31,9 @@ export function useRankingXp() {
       .then((d) => { setLogado(Boolean(d.logado)); setEu(d.eu ?? null); }).catch(() => setLogado((v) => v ?? false));
   }, [versao]);
   useAoVoltar(() => setVersao((v) => v + 1));
-  return { lista, eu, logado };
+  // Busca de novo, ao vivo (sem o cache da borda): usado quando o card de compartilhar vê um ranking mais novo
+  const atualizar = useCallback(() => setVersao((v) => v + 1), []);
+  return { lista, eu, logado, atualizar };
 }
 
 function Foto({ src, nome, tamanho, borda }: { src: string | null; nome: string; tamanho: number; borda: string }) {

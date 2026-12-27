@@ -6,6 +6,7 @@ import { ImageResponse } from 'next/og';
 import sharp from 'sharp';
 import { minhaPosicaoXp, rankingXp } from '@/lib/tigre-fc/jogador';
 import { rotuloDoJogador } from '@/lib/tigre-fc/progresso';
+import { assinaturaRanking } from '@/lib/tigre-fc/assinatura-ranking';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 30;
@@ -82,10 +83,19 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     meu ? foto(meu.avatar, origem) : Promise.resolve(null),
   ]);
   const CORES = [GOLD, PRATA, BRONZE];
-  if (req.nextUrl.searchParams.get('formato') === 'og') return await cardPrevia({ lista, meu, total: eu?.total ?? 0, fotos, minhaFoto, anton, inter });
+  const total = eu?.total ?? 0;
+  // A tela manda no endereço (?v=) a assinatura do ranking que ela mostra. Card igual à tela: pode ficar no cache,
+  // porque dado novo muda o endereço. Diferente (tela com ranking de um minuto atrás): não guarda, e a assinatura
+  // do card volta no cabeçalho para a tela se atualizar e pedir o card de novo.
+  const assinatura = assinaturaRanking(lista, meu, total);
+  const v = req.nextUrl.searchParams.get('v');
+  const cabecalhos = {
+    'Cache-Control': v === assinatura ? 'public, s-maxage=300' : v ? 'private, no-store' : 'public, s-maxage=30',
+    'X-Ranking-Assinatura': assinatura,
+  };
+  if (req.nextUrl.searchParams.get('formato') === 'og') return await cardPrevia({ lista, meu, total, fotos, minhaFoto, anton, inter, cabecalhos });
   const hexPodio = await Promise.all([0, 1, 2].map((i) => hexagono(fotos[i] ?? null, CORES[i], i === 0 ? 210 : 180)));
   const hexMeu = meu ? await hexagono(minhaFoto, GOLD, 110) : '';
-  const total = eu?.total ?? 0;
 
   const painel = (i: 0 | 1 | 2) => {
     const l = lista[i]; const lugar = i + 1;
@@ -184,7 +194,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     {
       width: 1080, height: 1920,
       fonts: [{ name: 'Anton', data: anton, weight: 400 }, { name: 'Inter', data: inter, weight: 700 }],
-      headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' },
+      headers: cabecalhos,
     },
   );
 }
@@ -193,9 +203,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
  * Prévia do link (1200×630, JPEG leve): é a imagem que o WhatsApp mostra em cima da mensagem do convite.
  * Mesmo visual do card: à esquerda o título e a posição de quem convidou; à direita o pódio.
  */
-async function cardPrevia({ lista, meu, total, fotos, minhaFoto, anton, inter }: {
+async function cardPrevia({ lista, meu, total, fotos, minhaFoto, anton, inter, cabecalhos }: {
   lista: Linha[]; meu: (Linha & { total: number }) | null; total: number;
-  fotos: (Buffer | null)[]; minhaFoto: Buffer | null; anton: ArrayBuffer; inter: ArrayBuffer;
+  fotos: (Buffer | null)[]; minhaFoto: Buffer | null; anton: ArrayBuffer; inter: ArrayBuffer; cabecalhos: Record<string, string>;
 }) {
   const CORES = [GOLD, PRATA, BRONZE];
   const [hexes, hexMeu] = await Promise.all([
@@ -265,5 +275,5 @@ async function cardPrevia({ lista, meu, total, fotos, minhaFoto, anton, inter }:
   );
   // JPEG leve: o WhatsApp ignora imagem de prévia pesada
   const jpg = await sharp(Buffer.from(await img.arrayBuffer())).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
-  return new Response(new Uint8Array(jpg), { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' } });
+  return new Response(new Uint8Array(jpg), { headers: { 'Content-Type': 'image/jpeg', ...cabecalhos } });
 }
