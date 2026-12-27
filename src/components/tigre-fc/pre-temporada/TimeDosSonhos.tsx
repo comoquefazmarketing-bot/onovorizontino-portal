@@ -12,7 +12,7 @@ import SalvoNaConta from '../SalvoNaConta';
 import dynamic from 'next/dynamic';
 import NumeroRolante from '../NumeroRolante';
 import { vibrar } from '@/lib/tigre-fc/vibrar';
-import { ambiente, som } from '@/lib/tigre-fc/som';
+import { som } from '@/lib/tigre-fc/som';
 
 interface Estado {
   formacao: string;
@@ -51,8 +51,7 @@ export default function TimeDosSonhos() {
   const completoAntes = useRef(false);
 
   useEffect(() => { setEstado(carregar()); setPronto(true); }, []);
-  // Arquibancada viva ao fundo enquanto o torcedor monta o time (grita quando o card cai no campo)
-  useEffect(() => { ambiente(.22); return () => ambiente(null); }, []);
+  // Sem arquibancada de fundo na Home (dez/2026: cansava); a torcida só aparece na comemoração
   // Save na nuvem trouxe o time salvo na conta (outro aparelho)
   useEffect(() => {
     const h = (e: Event) => { if ((e as CustomEvent<string[]>).detail?.includes(STORAGE)) setEstado(carregar()); };
@@ -89,7 +88,6 @@ export default function TimeDosSonhos() {
     const completo = preenchidos === 11;
     if (completo && !completoAntes.current) {
       setTimeout(() => som.festa(), 900);
-      setTimeout(() => som.tigre(), 2200); // time completo: o rugido do Tigre
       import('canvas-confetti').then((m) => m.default({ particleCount: 140, spread: 75, origin: { y: 0.7 }, colors: ['#F5C400', '#ffffff', '#000000'] })).catch(() => {});
       setAviso('Time completo! Toque num jogador para escolher o capitão (ele ganha o card LENDA dourado) e compartilhe.');
     }

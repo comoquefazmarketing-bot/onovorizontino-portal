@@ -18,6 +18,8 @@
 //   arquibancadas + cauda longa e escura) para impactos e torcida. Os cards soam do lado do campo onde caem.
 // - Masterização: compressor de "cola", presença para caixinha de celular, saturação macia e limitador no fim.
 const CHAVE = 'tfc27:som';
+// Volume geral (dez/2026, pedido do Felipe: estava alto demais). 1 = o volume antigo.
+const VOLUME_GERAL = .55;
 let ligado: boolean | null = null;
 let ctx: AudioContext | null = null;
 type Canal = 'ui' | 'sfx' | 'torcida' | 'musica';
@@ -34,7 +36,7 @@ export function somLigado() {
 export function ligarSom(v: boolean) {
   ligado = v;
   try { localStorage.setItem(CHAVE, v ? 'on' : 'off'); } catch { /* modo privado */ }
-  if (ctx && mix) mix.saida.gain.setTargetAtTime(v ? 1 : 0, ctx.currentTime, .02);
+  if (ctx && mix) mix.saida.gain.setTargetAtTime(v ? VOLUME_GERAL : 0, ctx.currentTime, .02);
   if (!v) { arquibancada(null); ambiente(null); sessao('auto'); }
   window.dispatchEvent(new CustomEvent('tfc:som', { detail: v }));
   if (v) { destravar(); som.moeda(); }
@@ -622,11 +624,11 @@ export function acordar() {
       ar.type = 'highshelf'; ar.frequency.value = 9000; ar.gain.value = -6;
       drive.gain.value = 1;
       limite.threshold.value = -4; limite.knee.value = 2; limite.ratio.value = 20; limite.attack.value = .002; limite.release.value = .15;
-      saida.gain.value = 1;
+      saida.gain.value = VOLUME_GERAL;
       soma.connect(hp); hp.connect(cola); cola.connect(presenca); presenca.connect(ar); ar.connect(drive); drive.connect(saturador(c, 1.3)); saturador(c, 1.3).connect(limite); limite.connect(saida); saida.connect(c.destination);
       const canal = (v: number, d: AudioNode = soma) => { const g = c.createGain(); g.gain.value = v; g.connect(d); return g; };
       const abaixo = canal(1); // ducking da torcida
-      const canais = { ui: canal(.8), sfx: canal(1), torcida: canal(.9, abaixo), musica: canal(.75) };
+      const canais = { ui: canal(.45), sfx: canal(.8), torcida: canal(.6, abaixo), musica: canal(.55) };
       // ecos
       const salaC = c.createConvolver(); salaC.buffer = respostaEstadio(c, .8, true); const sala = canal(1, salaC); salaC.connect(canal(.4));
       const estC = c.createConvolver(); estC.buffer = respostaEstadio(c, 3, false); const estHp = c.createBiquadFilter(); estHp.type = 'highpass'; estHp.frequency.value = 160;
@@ -663,6 +665,8 @@ function via(canal: Canal, sala = 0, estadio = 0) {
   return g;
 }
 
+/** Som ao passar o mouse nos botões: desligado (cansava). */
+const HOVER = false;
 const PENTA = [523.3, 587.3, 659.3, 784, 880, 1046.5, 1174.7, 1318.5, 1568, 1760, 2093, 2349.3, 2637];
 let ultimoBoom = -1e9, ultimoGrito = -1e9;
 function gritoTorcida(em: number, forca: number, pan = 0) {
@@ -675,6 +679,7 @@ export const som = {
   // ===== CAMADA 1: UI táteis (menus e prancheta) =====
   /** Passar o mouse num botão (só em computador): micro-clique abafado, quase só sentido. */
   hover: efeito('hover', 70, (c, t) => {
+    if (!HOVER) return;
     const d = via('ui');
     sopro(c, d, { tipo: 'lowpass', f: varia(1500, .08), q: .7, t, dur: .012, vol: .12, ataque: .0008 });
     tom(c, d, { f: varia(190, .05), ate: 140, t, dur: .03, vol: .12, ataque: .001 });
@@ -769,12 +774,11 @@ export const som = {
     if (!arquivo('rugido', { canal: 'torcida', vol: .8, em: .2, estadio: .3 })) amostra('rugido', { canal: 'torcida', vol: .85, em: .2, estadio: .35 });
   }),
   /** GOL: bola na rede, "GOOOOL!" do estádio, rugido e corneta. */
-  gol: efeito('gol', 1500, (c) => {
+  gol: efeito('gol', 1500, () => {
     garantirTorcida(); subir(1, .12); setTimeout(() => voltarTorcida(1.4), 4200);
     abaixar(.6, .3);
     if (!arquivo('rede', { vol: 1, sala: .1, estadio: .25 })) amostra('rede', { vol: 1, estadio: .3 });
     if (!arquivo('rugido', { canal: 'torcida', vol: 1, em: .18, estadio: .35 })) { amostra('gol', { canal: 'torcida', vol: 1, em: .18, estadio: .45 }); amostra('rugido', { canal: 'torcida', vol: .6, em: .3, estadio: .35 }); }
-    corneta(c, .7); corneta(c, 1.5, 1.06);
   }),
   /** Erro / alerta: apito curto do árbitro. */
   errado: efeito('errado', 250, (c, t) => {
@@ -882,8 +886,8 @@ function garantirTorcida() {
   // de tempos em tempos a arquibancada reage sozinha ("uôô", palmas): o fundo nunca soa em loop
   t.relogio = setInterval(() => {
     if (!ctx || torcida !== t || ctx.state !== 'running') return;
-    if (t.nivel > .12 && Math.random() < .03 + t.nivel * .04) amostra('grito', { canal: 'torcida', vol: .25 + t.nivel * .4, pan: sorte(-.8, .8), estadio: .4 });
-    else if (t.nivel > .3 && Math.random() < .03) amostra('aplausos', { canal: 'torcida', vol: .2 + t.nivel * .3, pan: sorte(-.6, .6) });
+    if (t.nivel > .4 && Math.random() < .02 + t.nivel * .03) amostra('grito', { canal: 'torcida', vol: .25 + t.nivel * .4, pan: sorte(-.8, .8), estadio: .4 });
+    else if (t.nivel > .6 && Math.random() < .02) amostra('aplausos', { canal: 'torcida', vol: .2 + t.nivel * .3, pan: sorte(-.6, .6) });
   }, 900);
   return t;
 }
