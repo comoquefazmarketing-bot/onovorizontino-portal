@@ -164,11 +164,11 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
 
         {/* Braçadeira */}
         {capitao && (
-          <div style={{ position: 'absolute', top: mini ? 2 : 34, right: mini ? 2 : 8, height: mini ? 14 : 24, padding: mini ? '0 3px' : '0 8px', borderRadius: 999, background: 'linear-gradient(140deg,#fff1a8,#F5C400 55%,#b88a00)', color: '#000', fontWeight: 900, fontSize: mini ? 8 : 12, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #000`, boxShadow: paraImagem ? undefined : '0 0 12px rgba(245,196,0,.9)' }}>C 2×</div>
+          <div style={{ position: 'absolute', top: mini ? 2 : 54, ...(mini ? { right: 2 } : { left: 8 }), height: mini ? 14 : 24, padding: mini ? '0 3px' : '0 8px', borderRadius: 999, background: 'linear-gradient(140deg,#fff1a8,#F5C400 55%,#b88a00)', color: '#000', fontWeight: 900, fontSize: mini ? 8 : 12, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #000`, boxShadow: paraImagem ? undefined : '0 0 12px rgba(245,196,0,.9)' }}>{mini ? '2×' : 'C 2×'}</div>
         )}
         {/* Estrela do herói (desce um degrau se ele também for o capitão) */}
         {heroi && (
-          <div style={{ position: 'absolute', top: (mini ? 2 : 34) + (capitao ? (mini ? 16 : 28) : 0), right: mini ? 2 : 8, width: mini ? 15 : 24, height: mini ? 15 : 24, borderRadius: '50%', background: 'linear-gradient(140deg,#e0f2fe,#38bdf8)', color: '#04121c', fontWeight: 900, fontSize: mini ? 9 : 13, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #04121c`, boxShadow: paraImagem ? undefined : '0 0 12px rgba(56,189,248,.9)' }}>★</div>
+          <div style={{ position: 'absolute', top: (mini ? 2 : 54) + (capitao ? (mini ? 16 : 28) : 0), ...(mini ? { right: 2 } : { left: 8 }), width: mini ? 15 : 24, height: mini ? 15 : 24, borderRadius: '50%', background: 'linear-gradient(140deg,#e0f2fe,#38bdf8)', color: '#04121c', fontWeight: 900, fontSize: mini ? 9 : 13, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #04121c`, boxShadow: paraImagem ? undefined : '0 0 12px rgba(56,189,248,.9)' }}>★</div>
         )}
 
         {/* Rodapé de vidro com o nome */}

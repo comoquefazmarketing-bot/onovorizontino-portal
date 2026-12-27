@@ -321,17 +321,17 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
                 <div aria-hidden className={`absolute inset-0 -m-3 rounded-full blur-xl ${time === CLUBE ? 'bg-yellow-500/30' : 'bg-white/10'}`} />
                 <Escudo nome={time} tamanho={84} className="relative drop-shadow-[0_8px_16px_rgba(0,0,0,.7)]" />
               </div>
-              <p className="mt-3 line-clamp-2 w-full text-[clamp(.8rem,3.6vw,1.35rem)] font-black uppercase italic leading-[.95] tracking-tight [overflow-wrap:anywhere]">{time}</p>
+              <p className="mt-3 line-clamp-2 w-full text-[clamp(.68rem,3.05vw,1.35rem)] font-black uppercase italic leading-[.95] tracking-tight [overflow-wrap:anywhere]">{time}</p>
               <p className={`mt-1 text-[9px] font-black uppercase tracking-[0.3em] ${time === CLUBE ? 'text-yellow-500' : 'text-zinc-500'}`}>{k === 0 ? 'Mandante' : 'Visitante'}</p>
             </div>
           ))}
-          <div className="tfc-vidro order-2 flex flex-col items-center rounded-2xl px-3 py-3">
+          <div className="tfc-vidro order-2 flex flex-col items-center rounded-2xl px-2 py-3">
             {processada ? (
               <p className="text-[clamp(2rem,10vw,3.5rem)] font-black italic leading-none tabular-nums">
                 {casa ? partida.placarNov : partida.placarAdv}<span className="mx-1 text-yellow-500">×</span>{casa ? partida.placarAdv : partida.placarNov}
               </p>
             ) : (
-              <p className="text-[clamp(2.2rem,11vw,4rem)] font-black italic leading-none text-yellow-400 [text-shadow:0_0_24px_rgba(245,196,0,.7)]">VS</p>
+              <p className="text-[clamp(2rem,9.5vw,4rem)] font-black italic leading-none text-yellow-400 [text-shadow:0_0_24px_rgba(245,196,0,.7)]">VS</p>
             )}
             <p className="mt-2 rounded bg-white/5 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-zinc-400">{processada ? 'Encerrado' : partida.travada ? 'Em jogo' : 'Pré-jogo'}</p>
           </div>
