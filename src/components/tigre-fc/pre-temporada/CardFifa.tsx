@@ -95,6 +95,11 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
   const negociando = emNegociacao(atleta?.id);
   const ativo = selecionado || capitao || heroi || arrastando;
   const nome = atleta?.nome ?? sonho?.nome ?? '';
+  const fotoOrig = atleta?.foto || sonho?.foto;
+  const temFoto = !!fotoOrig;
+  // Recorte com fundo transparente (public/tigre-fc/atletas-recorte): a foto fica por cima do grid, sem tingir
+  const recortada = !!fotoOrig?.startsWith('/tigre-fc/atletas/');
+  const fotoCard = recortada ? fotoOrig!.replace('/tigre-fc/atletas/', '/tigre-fc/atletas-recorte/') : fotoOrig;
   const pos = atleta?.posicao ?? sonho?.posicao ?? '';
   const MESES = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
   // Sem a duração do contrato divulgada, o selo não pode mostrar um ano (antes caía no "ATÉ 2028" padrão do ouro).
@@ -137,13 +142,18 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
 
         {/* Foto ou iniciais */}
         {(atleta?.foto || sonho?.foto) ? (
-          <div style={{ position: 'absolute', inset: 0, background: R.foto }}>
-            {/* textura de linhas diagonais, como nos cards de game */}
-            <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(rgba(7,8,12,.34) 1px, transparent 1px) 0 0 / 100% ${mini ? 7 : 14}px, linear-gradient(90deg, rgba(7,8,12,.34) 1px, transparent 1px) 0 0 / ${mini ? 7 : 14}px 100%, repeating-linear-gradient(135deg, rgba(255,255,255,.18) 0 2px, transparent 2px 9px)`, opacity: .55 }} />
-            <img src={(atleta?.foto || sonho?.foto)!} alt="" draggable={false} loading={paraImagem ? undefined : 'lazy'} decoding="async"
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', mixBlendMode: 'multiply', maskImage: 'linear-gradient(to bottom,#000 62%,transparent 96%)', WebkitMaskImage: 'linear-gradient(to bottom,#000 62%,transparent 96%)' }} />
-            {/* escurece a base para o nome ler bem */}
-            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 45%, rgba(0,0,0,.55) 100%)' }} />
+          <div style={{ position: 'absolute', inset: 0, zIndex: 0, background: recortada ? '#05050A' : R.foto }}>
+            {/* z-0: brilho neon e cyber-grid da posição atrás do jogador (só eles acendem no hover/toque) */}
+            <div className="tfc-card-fundo" style={{ position: 'absolute', inset: 0, zIndex: 0, background: `radial-gradient(circle at 50% 36%, ${corPos ? `${corPos}cc` : R.brilho} 0%, ${corPos ? `${corPos}33` : 'transparent'} 46%, transparent 76%)` }} />
+            <div className="tfc-card-grid" style={{ position: 'absolute', inset: 0, zIndex: 0, background: `linear-gradient(${corPos ? `${corPos}59` : 'rgba(255,255,255,.18)'} 1px, transparent 1px) 0 0 / 100% ${mini ? 7 : 14}px, linear-gradient(90deg, ${corPos ? `${corPos}59` : 'rgba(255,255,255,.18)'} 1px, transparent 1px) 0 0 / ${mini ? 7 : 14}px 100%` }} />
+            <div className="card-fifa-reflexo" style={{ zIndex: 1 }} />
+            {inclina && <div className="card-fifa-holo" style={{ zIndex: 1 }} />}
+            {!paraImagem && <div className="card-fifa-foil" style={{ zIndex: 1 }} />}
+            {/* z-10: foto recortada em cores naturais, sem filtro nem mistura de cor */}
+            <img src={fotoCard} alt="" draggable={false} loading={paraImagem ? undefined : 'lazy'} decoding="async"
+              style={{ position: 'absolute', inset: 0, zIndex: 10, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', mixBlendMode: recortada ? undefined : 'multiply', maskImage: 'linear-gradient(to bottom,#000 62%,transparent 96%)', WebkitMaskImage: 'linear-gradient(to bottom,#000 62%,transparent 96%)' }} />
+            {/* escurece só a base para o nome ler bem */}
+            <div style={{ position: 'absolute', inset: 0, zIndex: 11, background: 'linear-gradient(to bottom, transparent 62%, rgba(0,0,0,.55) 100%)' }} />
           </div>
         ) : rar !== 'vazio' ? (
           <div style={{ position: 'absolute', top: '24%', left: 0, right: 0, textAlign: 'center', color: R.texto, fontSize: mini ? 20 : 46, fontWeight: 900, fontStyle: 'italic', textShadow: `0 0 18px ${R.brilho}` }}>
@@ -152,17 +162,17 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
         ) : null}
 
         {/* Reflexo de vidro + brilho dourado que segue o dedo */}
-        <div className="card-fifa-reflexo" />
-        {inclina && <div className="card-fifa-holo" />}
-        {!paraImagem && rar !== 'vazio' && <div className="card-fifa-foil" />}
+        {!temFoto && <div className="card-fifa-reflexo" />}
+        {!temFoto && inclina && <div className="card-fifa-holo" />}
+        {!temFoto && !paraImagem && rar !== 'vazio' && <div className="card-fifa-foil" />}
 
         {/* Topo: posição + número */}
         {rar !== 'vazio' && (
           <div style={{ position: 'absolute', top: mini ? 3 : 8, left: mini ? 4 : 9, lineHeight: 1, textAlign: 'left' }}>
             {!mini && atleta?.numero != null && (
-              <div style={{ color: '#0a0a0a', fontSize: 26, fontWeight: 900, fontStyle: 'italic', textShadow: '0 1px 0 rgba(255,255,255,.5)' }}>{atleta.numero}</div>
+              <div style={{ color: recortada ? '#fff' : '#0a0a0a', fontSize: 26, fontWeight: 900, fontStyle: 'italic', textShadow: recortada ? `0 0 8px ${R.brilho}, 0 1px 2px #000` : '0 1px 0 rgba(255,255,255,.5)' }}>{atleta.numero}</div>
             )}
-            <div style={{ color: (atleta?.foto || sonho?.foto) ? '#0a0a0a' : R.texto, fontSize: mini ? 8 : 10, fontWeight: 900, letterSpacing: 1 }}>{pos}</div>
+            <div style={{ color: temFoto && !recortada ? '#0a0a0a' : R.texto, fontSize: mini ? 8 : 10, fontWeight: 900, letterSpacing: 1, textShadow: recortada ? '0 1px 2px #000' : undefined }}>{pos}</div>
           </div>
         )}
 

@@ -15,6 +15,16 @@ export type Unidade = 'XP' | 'pts';
 const valorDe = (p: ItemRanking, u: Unidade) => (u === 'pts' ? p.pontos ?? 0 : p.xp);
 type Eu = (Partial<ItemRanking> & { posicao: number | null; total: number }) | null;
 
+/** Patentes cyber por faixa de nível: Base, Titular, Craque, Ídolo e Topo (Lenda/Imortal, dourado + roxo pulsante). */
+export const TIER_CYBER = [
+  { min: 40, nome: 'Topo', cor: '#FFD600', cor2: '#B829FF' },
+  { min: 30, nome: 'Ídolo', cor: '#B829FF' },
+  { min: 20, nome: 'Craque', cor: '#00FF66' },
+  { min: 10, nome: 'Titular', cor: '#00F0FF' },
+  { min: 0, nome: 'Base', cor: '#94A3B8' },
+] as const;
+export const tierCyber = (nivel: number) => TIER_CYBER.find((t) => (nivel ?? 0) >= t.min) ?? TIER_CYBER[TIER_CYBER.length - 1];
+
 const corte = (c: number) => `polygon(${c}px 0,100% 0,100% calc(100% - ${c}px),calc(100% - ${c}px) 100%,0 100%,0 ${c}px)`;
 const fmt = (n: number) => n.toLocaleString('pt-BR');
 
@@ -81,7 +91,7 @@ export function PodioGame({ top, meuId, grande = false, unidade = 'XP' }: { top:
             </span>
             <span className="-mt-3 relative"><EmblemaPatente patente={p.patente} nivel={p.nivel} tamanho={campeao ? 34 : 28} /></span>
             <span className={`mt-1 w-full truncate px-1 font-black uppercase italic ${campeao ? 'text-sm sm:text-base' : 'text-xs sm:text-sm'} ${p.id === meuId ? 'text-yellow-400' : ''}`}>{p.nome}</span>
-            <span className="mb-2 text-[9px] font-black uppercase tracking-widest text-zinc-500">Nv {p.nivel}</span>
+            <span className="tfc-tier-txt mb-2 text-[9px] font-black uppercase tracking-widest" data-tier={tierCyber(p.nivel).nome} style={{ ['--tier' as string]: tierCyber(p.nivel).cor, ['--tier2' as string]: '#B829FF' }}>{tierCyber(p.nivel).nome} · Nv {p.nivel}</span>
             {/* o degrau: posição e pontos */}
             <span className="flex w-full flex-col items-center justify-start pt-2"
               style={{ height: altura, clipPath: 'polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%,0 10px)', borderTop: `3px solid ${cor}`,
@@ -99,9 +109,10 @@ export function PodioGame({ top, meuId, grande = false, unidade = 'XP' }: { top:
 /** Linha de classificação: posição grande, emblema, nome/patente, barra de nível e XP. */
 export function LinhaGame({ p, eu = false, extra, unidade = 'XP' }: { p: ItemRanking; eu?: boolean; extra?: React.ReactNode; unidade?: Unidade }) {
   const { ref, ativo, reduzido } = useEntrada<HTMLLIElement>();
+  const t = tierCyber(p.nivel);
   return (
-    <li ref={ref} className={`relative flex items-center gap-3 px-3 py-2.5 ${eu ? 'bg-yellow-500/[.12]' : 'odd:bg-white/[.025]'}`}
-      style={eu ? { boxShadow: 'inset 4px 0 0 #F5C400' } : undefined}>
+    <li ref={ref} id={eu ? 'tfc-eu' : undefined} data-tier={t.nome} className={`tfc-linha relative flex items-center gap-3 px-3 py-2.5 ${eu ? 'tfc-linha-eu' : 'odd:bg-white/[.025]'}`}
+      style={{ ['--tier' as string]: t.cor, ['--tier2' as string]: 'cor2' in t ? t.cor2 : t.cor, boxShadow: `inset 3px 0 0 ${t.cor}`, contentVisibility: 'auto', containIntrinsicSize: '0 58px' }}>
       <Link href={`/tigre-fc/jogador/${p.id}`} aria-label={`Ver o perfil de ${p.nome}`} className="absolute inset-0 z-10 hover:bg-white/[.04]" />
       <span className={`w-9 shrink-0 text-center text-xl font-black italic tabular-nums ${eu ? 'text-yellow-400' : 'text-zinc-500'}`}>{p.posicao}</span>
       <EmblemaPatente patente={p.patente} nivel={p.nivel} tamanho={32} />
@@ -110,7 +121,10 @@ export function LinhaGame({ p, eu = false, extra, unidade = 'XP' }: { p: ItemRan
           <span className="truncate text-sm font-black uppercase italic">{p.nome}</span>
           {eu && <span className="shrink-0 rounded-sm bg-yellow-500 px-1.5 py-px text-[9px] font-black tracking-widest text-black">VOCÊ</span>}
         </span>
-        <span className="block truncate text-[10px] font-bold uppercase tracking-widest text-zinc-500">{p.patente === 'Fundador' ? 'Fundador' : rotuloPatente(p.nivel)} · Nv {p.nivel}</span>
+        <span className="flex min-w-0 items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+          <span className="tfc-tier shrink-0 rounded-sm px-1.5 py-px text-[9px] font-black tracking-widest">{t.nome}</span>
+          <span className="truncate">{p.patente === 'Fundador' ? 'Fundador' : rotuloPatente(p.nivel)} · Nv {p.nivel}</span>
+        </span>
       </span>
       <span className="shrink-0 text-right font-black italic tabular-nums text-yellow-400"><NumeroRolando valor={valorDe(p, unidade)} ativo={ativo} reduzido={reduzido} atraso={p.posicao <= 10 ? 450 + Math.max(0, p.posicao - 4) * 50 : 0} duracao={950} /><span className="ml-1 text-[10px] text-zinc-500">{unidade}</span></span>
       {extra && <span className="relative z-20">{extra}</span>}

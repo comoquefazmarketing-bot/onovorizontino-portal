@@ -639,3 +639,29 @@ body:has(.tfc-atmos), .tfc-atmos ~ main { background: transparent; }
 .tfc-btn { min-height: 52px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--n) 55%, transparent), 0 0 20px color-mix(in srgb, var(--n) 45%, transparent); }
 .tfc-btn-c { --n: var(--neon-ve); }
 .tfc-btn-h { --n: var(--neon-he); }
+
+/* ── Tigre FC: card com foto natural na frente (z-10) e só a moldura/fundo neon acendendo ── */
+.card-fifa .tfc-card-fundo { opacity: .45; transition: opacity .3s ease, filter .3s ease; }
+.card-fifa .tfc-card-grid { opacity: .5; transition: opacity .3s ease; }
+.card-fifa:active .tfc-card-fundo, .card-fifa[data-ativo='true'] .tfc-card-fundo { opacity: 1; filter: saturate(1.4); }
+.card-fifa:active .tfc-card-grid, .card-fifa[data-ativo='true'] .tfc-card-grid { opacity: 1; }
+@media (hover: hover) {
+  .card-fifa:hover .tfc-card-fundo { opacity: 1; filter: saturate(1.4); }
+  .card-fifa:hover .tfc-card-grid { opacity: 1; }
+  .card-fifa:hover::before { content: ''; position: absolute; inset: -4px; border-radius: 13px; pointer-events: none; border: 1.5px solid var(--n); box-shadow: 0 0 14px var(--n), inset 0 0 6px var(--n); animation: tfc-neon 1.6s ease-in-out infinite; }
+}
+/* O pulso do card ativo brilha por fora (moldura), sem mexer na cor da foto */
+@keyframes card-fifa-pulso { 50% { filter: drop-shadow(0 0 10px var(--n, #B829FF)); } }
+@media (prefers-reduced-motion: reduce) { .card-fifa:hover::before { animation: none; } }
+
+/* ── Tigre FC: patentes cyber no ranking (Base cinza, Titular ciano, Craque verde, Ídolo roxo, Topo dourado + roxo pulsante) ── */
+.tfc-tier { color: var(--tier); border: 1px solid var(--tier); background: color-mix(in srgb, var(--tier) 14%, transparent); text-shadow: 0 0 6px color-mix(in srgb, var(--tier) 70%, transparent); box-shadow: 0 0 8px color-mix(in srgb, var(--tier) 35%, transparent); }
+.tfc-tier-txt { color: var(--tier); text-shadow: 0 0 6px color-mix(in srgb, var(--tier) 60%, transparent); }
+.tfc-tier[data-tier='Topo'], .tfc-tier-txt[data-tier='Topo'] { animation: tfc-topo 1.8s ease-in-out infinite; }
+.tfc-linha[data-tier='Topo'] { animation: tfc-topo-linha 1.8s ease-in-out infinite; }
+@keyframes tfc-topo { 0%, 100% { color: #FFD600; border-color: #FFD600; box-shadow: 0 0 8px rgba(255,214,0,.55); text-shadow: 0 0 6px #FFD600; } 50% { color: #E3B3FF; border-color: #B829FF; box-shadow: 0 0 14px rgba(184,41,255,.75); text-shadow: 0 0 8px #B829FF; } }
+@keyframes tfc-topo-linha { 0%, 100% { box-shadow: inset 3px 0 0 #FFD600; } 50% { box-shadow: inset 3px 0 0 #B829FF, inset 40px 0 30px -30px rgba(184,41,255,.35); } }
+/* Você no ranking: neon ciano por cima da patente */
+.tfc-linha-eu { background: linear-gradient(90deg, rgba(0,240,255,.16), rgba(0,240,255,.04)); outline: 1.5px solid #00F0FF; outline-offset: -1.5px; animation: tfc-eu 2.2s ease-in-out infinite; }
+@keyframes tfc-eu { 50% { outline-color: rgba(0,240,255,.4); } }
+@media (prefers-reduced-motion: reduce) { .tfc-tier[data-tier='Topo'], .tfc-tier-txt[data-tier='Topo'], .tfc-linha[data-tier='Topo'], .tfc-linha-eu { animation: none; } }
