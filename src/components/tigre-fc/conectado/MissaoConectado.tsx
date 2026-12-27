@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 import { prepararArte, compartilharArte, type ArteCompartilhavel } from '@/lib/tigre-fc/compartilhar-arte';
+import { comOrigem } from '@/lib/origem';
 
 export type Estado = {
   logado: boolean; xp?: number; cadastrado?: boolean; celular?: string | null; sms?: boolean; whatsapp?: boolean;
@@ -141,7 +142,7 @@ export function VitoriaConectado({ ganho, comCard, onFechar }: { ganho: number; 
   }, [ganho, comCard]);
   const compartilhar = async () => {
     if (!arte) return;
-    const r = await compartilharArte(arte, { titulo: 'Torcedor conectado', texto: 'Sou Torcedor conectado do Tigre FC 🐯 onovorizontino.com.br/tigre-fc' });
+    const r = await compartilharArte(arte, { titulo: 'Torcedor conectado', texto: `Sou Torcedor conectado do Tigre FC 🐯 ${comOrigem('https://www.onovorizontino.com.br/tigre-fc', 'story', 'conectado')}` });
     if (r === 'baixado') setAviso('Arte salva no aparelho. É só postar no story!');
   };
   return (

@@ -7,13 +7,15 @@ import Avatar from './Avatar';
 import BotaoGoogle from './BotaoGoogle';
 import type { RespostaEu } from './tipos';
 import { useAoVoltar } from './useAoVoltar';
+import { lembrarMeuId } from '@/lib/origem';
 
 export default function BarraJogador() {
   const [eu, setEu] = useState<RespostaEu | null>(null);
   const [xpHoje, setXpHoje] = useState(0);
   const [versao, setVersao] = useState(0);
   useEffect(() => {
-    fetch('/api/tigre-fc/eu', { cache: 'no-store' }).then((r) => r.json()).then(setEu).catch(() => setEu((v) => v));
+    fetch('/api/tigre-fc/eu', { cache: 'no-store' }).then((r) => r.json())
+      .then((d: RespostaEu) => { setEu(d); if ('usuario' in d && d.usuario?.id) lembrarMeuId(d.usuario.id); }).catch(() => setEu((v) => v));
     fetch('/api/tigre-fc/xp-hoje', { cache: 'no-store' }).then((r) => r.json())
       .then((d: { logado?: boolean; falta?: number }) => setXpHoje(d.logado ? d.falta ?? 0 : 0)).catch(() => undefined);
   }, [versao]);

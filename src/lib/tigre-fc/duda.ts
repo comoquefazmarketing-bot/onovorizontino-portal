@@ -193,6 +193,23 @@ export async function vigiar(agora = Date.now()): Promise<{ alertas: Alerta[]; c
   try { alertas.push(...(await saudeDoSite())); } catch { /* não derruba a vigia */ }
   try { alertas.push(...(await alertasDosRelatos())); } catch { /* idem */ }
 
+  // Convite 2.0: quem trouxe 5+ contas em 30 dias e quase nenhuma joga pode estar criando contas falsas.
+  try {
+    const suspeitos = await sql(
+      `SELECT u.id, COALESCE(u.apelido, split_part(u.nome, ' ', 1)) AS nome, count(*) AS entraram,
+              count(*) FILTER (WHERE EXISTS (SELECT 1 FROM tfc_xp_eventos e2 WHERE e2.usuario_id::text = e.ref AND e2.acao = 'convite_estreia')) AS jogam
+         FROM tfc_xp_eventos e JOIN tfc_usuarios u ON u.id = e.usuario_id
+        WHERE e.acao = 'convite_amigo' AND e.criado_em > now() - interval '30 days' AND e.criado_em < now() - interval '7 days'
+        GROUP BY u.id, u.apelido, u.nome HAVING count(*) >= 5`);
+    for (const x of suspeitos) {
+      const entraram = Number(x.entraram ?? 0), jogam = Number(x.jogam ?? 0);
+      if (jogam / entraram > 0.2) continue;
+      alertas.push({ chave: `convites:${x.id}`, nivel: 'atencao',
+        texto: `${x.nome}: ${entraram} amigos entraram pelo convite em 30 dias e só ${jogam} começaram a jogar. Pode ser conta falsa.`,
+        acao: 'Confira o perfil no admin do Tigre FC antes de banir. Os 75 XP só saem para amigo que joga.' });
+    }
+  } catch { /* não derruba a vigia */ }
+
   return { alertas, correcoes };
 }
 

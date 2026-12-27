@@ -11,6 +11,7 @@ import { som } from '@/lib/tigre-fc/som';
 import ArteStory from './ArteStory';
 import { capturarPng } from '@/lib/tigre-fc/captura';
 import { compartilharArte, ehAndroid, prepararArte, type ArteCompartilhavel } from '@/lib/tigre-fc/compartilhar-arte';
+import { comOrigem } from '@/lib/origem';
 
 type Estado = 'certo' | 'perto' | 'errado';
 type Comparacao = {
@@ -163,7 +164,7 @@ export default function QuemEoTigre() {
   async function compartilharStory() {
     if (!jogo || !chaveArte) return;
     setAviso(null);
-    const texto = 'Jogue em onovorizontino.com.br/tigre-fc/quem-e';
+    const texto = `Jogue em ${comOrigem('https://www.onovorizontino.com.br/tigre-fc/quem-e', 'story', 'quem-e')}`;
     let arte = arteProntaRef.current?.chave === chaveArte ? arteProntaRef.current.arte : null;
     if (!arte) {
       // Ainda gerando (ou falhou): espera e tenta assim mesmo
