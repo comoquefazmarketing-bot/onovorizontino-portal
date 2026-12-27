@@ -24,7 +24,8 @@ export function useExposicao(ref: RefObject<Element | null>, local: Local, ligad
     const soma = () => total + (desde === null ? 0 : performance.now() - desde);
     const mandar = () => { const s = Math.round(soma() / 1000); if (contou && s > enviado) { enviado = s; enviarEvento('impression', local, { visible_seconds: s, carga }); } };
     const ajustar = () => {
-      const vendo = naTela && document.visibilityState === 'visible';
+      // Janela por cima (tutorial, gaveta, celebração): o anúncio está na página, mas ninguém está vendo
+      const vendo = naTela && document.visibilityState === 'visible' && !document.querySelector('[role="dialog"][aria-modal="true"]');
       if (vendo && desde === null) {
         desde = performance.now();
         if (!contou) espera = setTimeout(() => { contou = true; mandar(); }, 1000);
@@ -37,7 +38,8 @@ export function useExposicao(ref: RefObject<Element | null>, local: Local, ligad
     };
     const io = new IntersectionObserver((es) => { const e = es[es.length - 1]; naTela = e.isIntersecting && e.intersectionRatio >= .5; ajustar(); }, { threshold: [0, .5, 1] });
     io.observe(el);
+    const ronda = setInterval(ajustar, 500);
     document.addEventListener('visibilitychange', ajustar); window.addEventListener('pagehide', mandar);
-    return () => { io.disconnect(); if (espera) clearTimeout(espera); mandar(); document.removeEventListener('visibilitychange', ajustar); window.removeEventListener('pagehide', mandar); };
+    return () => { io.disconnect(); clearInterval(ronda); if (espera) clearTimeout(espera); mandar(); document.removeEventListener('visibilitychange', ajustar); window.removeEventListener('pagehide', mandar); };
   }, [ref, local, ligado]);
 }
