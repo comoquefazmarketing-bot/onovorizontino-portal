@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
   // versão do build no navegador: o escritório compara com a do servidor e pede para recarregar quando há versão nova
   env: { NEXT_PUBLIC_VERSAO: (process.env.VERCEL_GIT_COMMIT_SHA ?? 'local').slice(0, 7) },
   poweredByHeader: false,
+  productionBrowserSourceMaps: false, // o código-fonte original não vai para o navegador
 
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion'],
