@@ -26,7 +26,7 @@ export const RARIDADE: Record<Raridade, { borda: string; brilho: string; fundo: 
   neon:  { borda: 'linear-gradient(140deg,#7CFFB2,#18c964 50%,#7CFFB2)',              brilho: 'rgba(74,222,128,.55)', fundo: 'linear-gradient(165deg,rgba(6,48,26,.8),rgba(6,8,8,.92) 70%)', texto: '#7CFFB2', selo: 'RENOVOU' },
   prata: { borda: 'linear-gradient(140deg,#f4f4f5,#9ca3af 50%,#f4f4f5)',              brilho: 'rgba(212,212,216,.45)', fundo: 'linear-gradient(165deg,rgba(39,39,42,.85),rgba(8,8,8,.92) 70%)', texto: '#E4E4E7', selo: 'ATÉ 2026' },
   sonho: { borda: 'linear-gradient(140deg,#a5b4fc,#60a5fa 35%,#c084fc 70%,#a5b4fc)',   brilho: 'rgba(129,140,248,.6)', fundo: 'linear-gradient(165deg,rgba(30,27,75,.85),rgba(8,6,20,.92) 70%)', texto: '#C7D2FE', selo: 'SONHO' },
-  heroi: { borda: 'linear-gradient(140deg,#f0f9ff,#38bdf8 22%,#075985 42%,#bae6fd 56%,#0284c7 78%,#e0f2fe)', brilho: 'rgba(56,189,248,.65)', fundo: 'linear-gradient(165deg,rgba(3,50,78,.88),rgba(6,8,12,.94) 70%)', texto: '#BAE6FD', selo: 'HERÓI' },
+  heroi: { borda: 'linear-gradient(140deg,#e6feff,#00F0FF 22%,#04606b 42%,#a5faff 56%,#00a9b8 78%,#e6feff)', brilho: 'rgba(0,240,255,.65)', fundo: 'linear-gradient(165deg,rgba(3,50,78,.88),rgba(6,8,12,.94) 70%)', texto: '#7DF7FF', selo: 'HERÓI' },
   vazio: { borda: 'linear-gradient(140deg,#e8c55a,#8a6a14 50%,#e8c55a)',              brilho: 'rgba(212,175,55,.35)', fundo: '#000', texto: '#D4AF37', selo: '' },
 };
 
@@ -37,7 +37,7 @@ export const FUNDO_FOTO: Record<Raridade, string> = {
   neon:  'radial-gradient(circle at 50% 30%, #d9ffe9 0%, #4ade80 60%, #15803d 100%)',
   prata: 'radial-gradient(circle at 50% 30%, #ffffff 0%, #d4d4d8 55%, #71717a 100%)',
   sonho: 'radial-gradient(circle at 50% 30%, #eef0ff 0%, #a5b4fc 55%, #7c3aed 100%)',
-  heroi: 'radial-gradient(circle at 50% 30%, #f0f9ff 0%, #7dd3fc 55%, #0369a1 100%)',
+  heroi: 'radial-gradient(circle at 50% 30%, #f0feff 0%, #5ff5ff 55%, #007c8a 100%)',
   vazio: '#000',
 };
 
@@ -96,6 +96,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
       onPointerMove={inclina ? inclinar : undefined} onPointerLeave={inclina ? soltar : undefined}
       onPointerUp={inclina ? soltar : undefined} onPointerCancel={inclina ? soltar : undefined}
       data-especial={inclina && (capitao || atleta?.status === 'reforco') ? 'true' : undefined}
+      data-neon={paraImagem || rar === 'vazio' ? undefined : mini || ativo ? 'true' : undefined}
       data-destaque={paraImagem ? undefined : capitao ? 'capitao' : heroi ? 'heroi' : undefined}
       data-ativo={ativo && !paraImagem ? 'true' : 'false'}
       style={{
@@ -123,7 +124,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
         {(atleta?.foto || sonho?.foto) ? (
           <div style={{ position: 'absolute', inset: 0, background: FUNDO_FOTO[rar] }}>
             {/* textura de linhas diagonais, como nos cards de game */}
-            <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(135deg, rgba(255,255,255,.18) 0 2px, transparent 2px 9px)', opacity: .5 }} />
+            <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(rgba(7,8,12,.34) 1px, transparent 1px) 0 0 / 100% ${mini ? 7 : 14}px, linear-gradient(90deg, rgba(7,8,12,.34) 1px, transparent 1px) 0 0 / ${mini ? 7 : 14}px 100%, repeating-linear-gradient(135deg, rgba(255,255,255,.18) 0 2px, transparent 2px 9px)`, opacity: .55 }} />
             <img src={(atleta?.foto || sonho?.foto)!} alt="" draggable={false} loading={paraImagem ? undefined : 'lazy'} decoding="async"
               style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', mixBlendMode: 'multiply', maskImage: 'linear-gradient(to bottom,#000 62%,transparent 96%)', WebkitMaskImage: 'linear-gradient(to bottom,#000 62%,transparent 96%)' }} />
             {/* escurece a base para o nome ler bem */}
@@ -164,11 +165,11 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
 
         {/* Braçadeira */}
         {capitao && (
-          <div style={{ position: 'absolute', top: mini ? 2 : 54, ...(mini ? { right: 2 } : { left: 8 }), height: mini ? 14 : 24, padding: mini ? '0 3px' : '0 8px', borderRadius: 999, background: 'linear-gradient(140deg,#fff1a8,#F5C400 55%,#b88a00)', color: '#000', fontWeight: 900, fontSize: mini ? 8 : 12, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #000`, boxShadow: paraImagem ? undefined : '0 0 12px rgba(245,196,0,.9)' }}>{mini ? '2×' : 'C 2×'}</div>
+          <div style={{ position: 'absolute', top: mini ? 2 : 54, ...(mini ? { right: 2 } : { left: 8 }), height: mini ? 14 : 24, padding: mini ? '0 3px' : '0 8px', borderRadius: 3, transform: 'skewX(-10deg)', background: '#07080C', color: '#FFD600', fontWeight: 900, fontSize: mini ? 8 : 12, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #FFD600`, boxShadow: paraImagem ? undefined : '0 0 10px #FFD600, inset 0 0 6px rgba(255,214,0,.45)' }}>{mini ? '2×' : 'C 2×'}</div>
         )}
         {/* Estrela do herói (desce um degrau se ele também for o capitão) */}
         {heroi && (
-          <div style={{ position: 'absolute', top: (mini ? 2 : 54) + (capitao ? (mini ? 16 : 28) : 0), ...(mini ? { right: 2 } : { left: 8 }), width: mini ? 15 : 24, height: mini ? 15 : 24, borderRadius: '50%', background: 'linear-gradient(140deg,#e0f2fe,#38bdf8)', color: '#04121c', fontWeight: 900, fontSize: mini ? 9 : 13, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #04121c`, boxShadow: paraImagem ? undefined : '0 0 12px rgba(56,189,248,.9)' }}>★</div>
+          <div style={{ position: 'absolute', top: (mini ? 2 : 54) + (capitao ? (mini ? 16 : 28) : 0), ...(mini ? { right: 2 } : { left: 8 }), width: mini ? 15 : 24, height: mini ? 15 : 24, borderRadius: 3, transform: 'skewX(-10deg)', background: '#07080C', color: '#00F0FF', fontWeight: 900, fontSize: mini ? 9 : 13, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #00F0FF`, boxShadow: paraImagem ? undefined : '0 0 10px #00F0FF, inset 0 0 6px rgba(0,240,255,.45)' }}>★</div>
         )}
 
         {/* Rodapé de vidro com o nome */}

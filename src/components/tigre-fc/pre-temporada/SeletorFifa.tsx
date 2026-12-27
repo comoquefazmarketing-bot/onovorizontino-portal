@@ -80,7 +80,7 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
               <div className="no-scrollbar flex gap-2 overflow-x-auto">
                 {FILTROS.map((f) => (
                   <button key={f} type="button" onClick={() => setFiltro(f)}
-                    className={`shrink-0 rounded-full border px-4 py-2 text-[11px] font-black uppercase tracking-widest transition-all ${filtro === f ? 'border-yellow-500 bg-yellow-500 text-black shadow-[0_0_14px_rgba(245,196,0,.5)]' : 'border-white/15 text-white/70'}`}>
+                    className={`tfc-btn tfc-btn-c shrink-0 rounded-full border px-4 py-2 text-[11px] font-black uppercase tracking-widest transition-all ${filtro === f ? 'border-yellow-500 bg-yellow-500 text-black shadow-[0_0_14px_rgba(245,196,0,.5)]' : 'border-white/15 text-white/70'}`}>
                     {f === 'TODOS' ? 'Todos' : f}
                   </button>
                 ))}
@@ -127,23 +127,23 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
           <button type="button"
             disabled={aba === 'elenco' ? !marcado : true}
             onClick={() => aba === 'elenco' && marcado && onEscolher({ tipo: 'elenco', id: marcado })}
-            className={`${onHeroi && onCapitao ? 'col-span-4 sm:col-span-1' : onCapitao ? 'col-span-3 sm:col-span-1' : 'col-span-2 sm:col-span-1'} rounded-xl bg-yellow-500 py-4 text-sm font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] transition-transform active:scale-[.98] disabled:opacity-30`}>
+            className={`${onHeroi && onCapitao ? 'col-span-4 sm:col-span-1' : onCapitao ? 'col-span-3 sm:col-span-1' : 'col-span-2 sm:col-span-1'} tfc-btn rounded-xl bg-yellow-500 py-4 text-sm font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] transition-transform active:scale-[.98] disabled:opacity-30`}>
             {aba === 'sonho' ? 'Escolha no olheiro ↑' : temAtual ? 'Substituir' : 'Escalar'}
           </button>
           {onCapitao && (
             <button type="button" onClick={onCapitao} disabled={!temAtual || capitao}
-              className="rounded-xl border border-yellow-500/50 py-4 text-xs font-black uppercase text-yellow-500 disabled:opacity-30 col-span-1 sm:col-span-1">
+              className="tfc-btn rounded-xl border border-yellow-500/50 py-4 text-xs font-black uppercase text-yellow-500 disabled:opacity-30 col-span-1 sm:col-span-1">
               {capitao ? 'Capitão ✓' : 'Capitão'}
             </button>
           )}
           {onHeroi && onCapitao && (
             <button type="button" onClick={onHeroi} disabled={!temAtual || heroi}
-              className="rounded-xl border border-cyan-400/50 py-4 text-xs font-black uppercase text-cyan-300 disabled:opacity-30">
+              className="tfc-btn tfc-btn-c rounded-xl border border-cyan-400/50 py-4 text-xs font-black uppercase text-cyan-300 disabled:opacity-30">
               {heroi ? 'Herói ✓' : 'Herói'}
             </button>
           )}
           <button type="button" onClick={() => onEscolher(null)} disabled={!temAtual}
-            className="rounded-xl border border-white/15 py-4 text-xs font-black uppercase text-white/70 disabled:opacity-30">
+            className="tfc-btn tfc-btn-m rounded-xl border border-white/15 py-4 text-xs font-black uppercase text-white/70 disabled:opacity-30">
             Remover
           </button>
           <button type="button" onClick={onFechar}

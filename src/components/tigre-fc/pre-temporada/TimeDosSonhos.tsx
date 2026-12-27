@@ -213,7 +213,7 @@ export default function TimeDosSonhos() {
           <div className="no-scrollbar ml-auto flex gap-1.5 overflow-x-auto">
             {Object.keys(FORMACOES).map((f) => (
               <button key={f} type="button" onClick={() => trocarFormacao(f)}
-                className={`shrink-0 rounded-full border px-3 py-2 text-[11px] font-black transition-all ${estado.formacao === f ? 'border-yellow-500 bg-yellow-500 text-black shadow-[0_0_14px_rgba(245,196,0,.45)]' : 'border-white/15 text-zinc-300'}`}>
+                className={`tfc-btn tfc-btn-c shrink-0 rounded-full border px-3 py-2 text-[11px] font-black transition-all ${estado.formacao === f ? 'border-yellow-500 bg-yellow-500 text-black shadow-[0_0_14px_rgba(245,196,0,.45)]' : 'border-white/15 text-zinc-300'}`}>
                 {f}
               </button>
             ))}
@@ -258,7 +258,7 @@ export default function TimeDosSonhos() {
         </div>
 
         <button type="button" onClick={autoEscalar} disabled={preenchidos === 11}
-          className="w-full rounded-xl border border-yellow-500/50 bg-yellow-500/10 py-4 text-xs font-black uppercase tracking-widest text-yellow-400 transition-transform active:scale-[.98] disabled:opacity-30">
+          className="tfc-btn w-full rounded-xl border border-yellow-500/50 bg-yellow-500/10 py-4 text-xs font-black uppercase tracking-widest text-yellow-400 transition-transform active:scale-[.98] disabled:opacity-30">
           ⚡ Auto-escalar com o elenco 2027
         </button>
 

@@ -88,7 +88,8 @@ const LINHAS = 'M0 346H186M428 346H614M186 348a121 29 0 1 0 242 0a121 29 0 1 0 -
 function LinhasAcesas() {
   return (
     <svg aria-hidden className="tfc-linhas" viewBox="0 0 614 768" preserveAspectRatio="xMidYMid slice">
-      <path className="halo" d={LINHAS} /><path className="fio" d={LINHAS} />
+      <defs><linearGradient id="tfc-neon" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="614" y2="730"><stop offset="0" stopColor="#00F0FF" /><stop offset=".55" stopColor="#00F0FF" /><stop offset="1" stopColor="#B026FF" /></linearGradient></defs>
+      <path className="halo" d={LINHAS} style={{ stroke: 'url(#tfc-neon)' }} /><path className="fio" d={LINHAS} />
     </svg>
   );
 }
@@ -229,10 +230,14 @@ export default function Campo3D({ slots, capitao, heroi, selecionado, onTocar, o
       <div className="pointer-events-none absolute inset-0"
         style={{ background: 'linear-gradient(to bottom, rgba(2,6,18,.35) 0%, rgba(2,6,18,.05) 34%, rgba(2,6,18,.12) 65%, rgba(2,6,18,.6) 100%), radial-gradient(ellipse at 50% 58%, transparent 45%, rgba(2,6,18,.55) 100%)' }} />
       <LinhasAcesas />
+      {/* Letreiro do telão, por cima do nome que vem na foto */}
+      <div aria-hidden className="tfc-letreiro"><span className="tfc-glitch" data-texto="ARENA TIGRE FC">ARENA TIGRE FC</span></div>
       <div className="pointer-events-none absolute -top-10 left-[6%] h-40 w-40 rounded-full bg-yellow-100/10 blur-3xl" />
       <div className="pointer-events-none absolute -top-10 right-[6%] h-40 w-40 rounded-full bg-yellow-100/10 blur-3xl" />
       <TorresHolofote />
       <EstadioVivo />
+
+      <i aria-hidden className="tfc-scan" />
 
       {/* Jogadores */}
       {slots.map((s) => {

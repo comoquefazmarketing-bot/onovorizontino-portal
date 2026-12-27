@@ -381,7 +381,7 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
               <div className="no-scrollbar mb-3 flex gap-1.5 overflow-x-auto">
                 {Object.keys(FORMACOES).map((f) => (
                   <button key={f} type="button" onClick={() => trocarFormacao(f)}
-                    className={`shrink-0 rounded-full border px-3 py-2 text-[11px] font-black ${est.formacao === f ? 'border-yellow-500 bg-yellow-500 text-black' : 'border-white/15 text-zinc-300'}`}>{f}</button>
+                    className={`tfc-btn tfc-btn-c shrink-0 rounded-full border px-3 py-2 text-[11px] font-black ${est.formacao === f ? 'border-yellow-500 bg-yellow-500 text-black' : 'border-white/15 text-zinc-300'}`}>{f}</button>
                 ))}
               </div>
             )}
@@ -395,7 +395,7 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
             {/* Banco de reservas */}
             <div className="tfc-vidro mt-3 rounded-2xl p-3">
               <div className="flex items-baseline justify-between px-1">
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">Banco · {noBanco}/{MAX_RESERVAS}</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500"><b className="tfc-glitch" data-texto="Banco">Banco</b> · {noBanco}/{MAX_RESERVAS}</span>
                 <span className="text-[10px] text-zinc-500">Reserva que entrar em campo pontua</span>
               </div>
               <ul className="mt-2 grid grid-cols-5 gap-2">
@@ -435,7 +435,7 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
 
             {/* Palpite */}
             <div className="tfc-vidro rounded-2xl p-4">
-              <span className="text-sm font-black uppercase">Palpite de placar</span>
+              <span className="tfc-glitch text-sm font-black uppercase" data-texto="Palpite de placar">Palpite de placar</span>
               <p className="text-xs text-zinc-500">Placar exato +15 · resultado certo +5</p>
               <div className="mt-3 flex items-center justify-center gap-3">
                 <Placar rotulo={casa ? CLUBE : partida.adversario} valor={casa ? est.nov : est.adv} editavel={editavel}
@@ -450,16 +450,16 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
               <>
                 {dados.ultima && !dados.minha && (
                   <button type="button" onClick={repetirUltimo}
-                    className="w-full rounded-xl border border-white/20 bg-white/5 py-4 text-xs font-black uppercase tracking-widest text-white">
+                    className="tfc-btn tfc-btn-m w-full rounded-xl border border-white/20 bg-white/5 py-4 text-xs font-black uppercase tracking-widest text-white">
                     🔁 Repetir meu último time
                   </button>
                 )}
                 <button type="button" onClick={() => autoEscalar()} disabled={Boolean(pronto)}
-                  className="w-full rounded-xl border border-yellow-500/50 bg-yellow-500/10 py-4 text-xs font-black uppercase tracking-widest text-yellow-400 disabled:opacity-30">
+                  className="tfc-btn w-full rounded-xl border border-yellow-500/50 bg-yellow-500/10 py-4 text-xs font-black uppercase tracking-widest text-yellow-400 disabled:opacity-30">
                   ⚡ {preenchidos === 0 ? 'Escalação rápida (time completo em 1 toque)' : 'Completar com o elenco'}
                 </button>
                 <button type="button" onClick={salvar} disabled={!pronto || salvando || !dados.logado}
-                  className="w-full rounded-xl bg-yellow-500 py-4 text-sm font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] disabled:opacity-40">
+                  className="tfc-btn w-full rounded-xl bg-yellow-500 py-4 text-sm font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] disabled:opacity-40">
                   {salvando ? 'Salvando…' : dados.minha ? 'Atualizar escalação' : 'Confirmar escalação'}
                 </button>
               </>
@@ -558,7 +558,7 @@ function CompartilharEscalacao({ arte, texto }: { arte: DadosArteEscalacao; text
       <p className="mt-1 text-sm text-zinc-300">Mostre seu time antes do jogo e chame os amigos para montar o deles.</p>
       <div className="mt-3 grid gap-2">
         <button type="button" onClick={gerar} disabled={gerando}
-          className="w-full rounded-xl bg-yellow-500 py-3.5 text-[11px] font-black uppercase tracking-widest text-black transition-colors hover:bg-white disabled:opacity-60">
+          className="tfc-btn w-full rounded-xl bg-yellow-500 py-3.5 text-[11px] font-black uppercase tracking-widest text-black transition-colors hover:bg-white disabled:opacity-60">
           {gerando ? 'Gerando card…' : '📸 Card da escalação'}
         </button>
         <a href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener noreferrer"
@@ -702,9 +702,9 @@ function Placar({ rotulo, valor, editavel, mudar }: { rotulo: string; valor: num
     <div className="flex flex-col items-center gap-2">
       <span className="max-w-[110px] truncate text-[10px] font-black uppercase tracking-widest text-zinc-400">{rotulo}</span>
       <div className="flex items-center gap-1">
-        {editavel && <button type="button" aria-label={`Menos um gol para ${rotulo}`} onClick={() => { som.conta(Math.max(0, valor - 1)); vibrar(10); mudar(Math.max(0, valor - 1)); }} className="h-11 w-11 rounded-full border border-white/15 text-xl font-black">−</button>}
+        {editavel && <button type="button" aria-label={`Menos um gol para ${rotulo}`} onClick={() => { som.conta(Math.max(0, valor - 1)); vibrar(10); mudar(Math.max(0, valor - 1)); }} className="tfc-btn tfc-btn-c h-11 w-11 rounded-full border border-white/15 text-xl font-black">−</button>}
         <span className="tfc-vidro w-14 rounded-lg py-1 text-center text-4xl font-black italic tabular-nums">{valor}</span>
-        {editavel && <button type="button" aria-label={`Mais um gol para ${rotulo}`} onClick={() => { som.conta(valor + 1); vibrar(10); mudar(Math.min(15, valor + 1)); }} className="h-11 w-11 rounded-full border border-yellow-500/50 text-xl font-black text-yellow-400">+</button>}
+        {editavel && <button type="button" aria-label={`Mais um gol para ${rotulo}`} onClick={() => { som.conta(valor + 1); vibrar(10); mudar(Math.min(15, valor + 1)); }} className="tfc-btn tfc-btn-c h-11 w-11 rounded-full border border-yellow-500/50 text-xl font-black text-yellow-400">+</button>}
       </div>
     </div>
   );
@@ -715,5 +715,5 @@ function Item({ ok, texto }: { ok: boolean; texto: string }) {
 }
 
 function Caixa({ children }: { children: React.ReactNode }) {
-  return <main className="min-h-screen bg-black text-white"><div className="mx-auto max-w-6xl px-4 py-8">{children}</div></main>;
+  return <main className="min-h-screen bg-[#07080C] text-white"><div className="mx-auto max-w-6xl px-4 py-8">{children}</div></main>;
 }
