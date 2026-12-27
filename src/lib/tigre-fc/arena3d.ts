@@ -1,7 +1,7 @@
 // Arena Tigre FC em 3D (three.js). Carregado só quando a tela precisa (import dinâmico).
 // Arquitetura inspirada nas projeções do Novo Jorjão (matéria do portal): marquise nas Cadeiras Inferiores (x < 0), blocos de
 // canto, camarotes suspensos na Geral (x > 0), vidro no lugar do alambrado e LED da Trident.
-// Poucas chamadas de desenho: a torcida inteira é UM InstancedMesh animado na placa de vídeo; nada usa luz em tempo real.
+// Poucas chamadas de desenho: a torcida é pintada por shader na arquibancada; nada usa luz em tempo real.
 import * as THREE from 'three';
 
 export type JogadorArena = { nome: string; posicao: string; foto?: string; x: number; y: number; capitao?: boolean };
@@ -27,8 +27,8 @@ function anel(d: number, s: number): [number, number] {
 }
 const perimetro = (d: number) => 4 * (40 + d - 14 - d) + 4 * (60 + d - 14 - d) + 2 * Math.PI * (14 + d);
 
-function faixa(d0: number, y0: number, d1: number, y1: number, cor: number) {
-  const n = 96, p: number[] = [], uv: number[] = [], ix: number[] = [];
+function faixa(d0: number, y0: number, d1: number, y1: number, cor: number, n = 96) {
+  const  p: number[] = [], uv: number[] = [], ix: number[] = [];
   for (let i = 0; i <= n; i++) {
     const [x0, z0] = anel(d0, i / n), [x1, z1] = anel(d1, i / n);
     p.push(x0, y0, z0, x1, y1, z1); uv.push(i / n, 0, i / n, 1);
@@ -49,7 +49,7 @@ function gramado() {
   const faixas = 18;
   for (let i = 0; i < faixas; i++) if (i % 2) { g.fillStyle = '#2d8427'; g.fillRect(0, (H / faixas) * i, W, H / faixas); }
   for (let i = 0; i < 9000; i++) { g.fillStyle = Math.random() > .5 ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.06)'; g.fillRect(Math.random() * W, Math.random() * H, 2, 5); }
-  g.translate(W / 2, H / 2); g.scale(E, E); g.strokeStyle = 'rgba(255,255,255,.92)'; g.lineWidth = .32;
+  g.translate(W / 2, H / 2); g.scale(E, E); g.strokeStyle = 'rgba(255,255,255,.92)'; g.lineWidth = .2;
   g.strokeRect(-MW, -ML, MW * 2, ML * 2);
   g.beginPath(); g.moveTo(-MW, 0); g.lineTo(MW, 0); g.stroke();
   g.beginPath(); g.arc(0, 0, 9.15, 0, 7); g.stroke();
@@ -59,100 +59,84 @@ function gramado() {
     g.beginPath(); g.arc(0, ML - 11, .4, 0, 7); g.fillStyle = '#fff'; g.fill(); g.restore();
   }
   // Letreiro neon do círculo central
-  g.shadowColor = '#ffd21f'; g.shadowBlur = 26; g.lineWidth = .3; g.strokeStyle = '#ffe34d'; g.font = 'italic 900 4.6px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.shadowColor = '#ffd21f'; g.shadowBlur = 20; g.lineWidth = .2; g.strokeStyle = '#ffe34d'; g.font = 'italic 900 3.1px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.strokeText('TIGRE FC', 0, .3); g.strokeText('TIGRE FC', 0, .3);
   const t = textura(c); t.anisotropy = 8;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(MW * 2 + 12, ML * 2 + 14), new THREE.MeshBasicMaterial({ map: t }));
   m.rotation.x = -Math.PI / 2; return m;
 }
 
-/** Torcedor de corpo arredondado: tronco, cabeça, cabelo e braços numa geometria só. `parte`: 0 tronco, 1 cabeça, 2 cabelo, 3 braço. */
-function corpoTorcedor(leve: boolean) {
-  const pos: number[] = [], nor: number[] = [], parte: number[] = [], ix: number[] = [];
-  const junta = (g: THREE.BufferGeometry, p: number) => {
-    const b = pos.length / 3; pos.push(...(g.attributes.position.array as Float32Array)); nor.push(...(g.attributes.normal.array as Float32Array));
-    for (let i = 0; i < g.attributes.position.count; i++) parte.push(p);
-    const x = g.index!; for (let i = 0; i < x.count; i++) ix.push(b + x.getX(i)); g.dispose();
-  };
-  const lados = leve ? 5 : 7;
-  const perfil = [[.2, 0], [.27, .3], [.34, .72], [.27, .92], [.09, 1.02]].map(([x, y]) => new THREE.Vector2(x, y));
-  const tronco = new THREE.LatheGeometry(perfil, lados); tronco.scale(1, 1, .72); junta(tronco, 0);
-  const cabeca = new THREE.SphereGeometry(.17, lados, 4); cabeca.scale(1, 1.2, 1); cabeca.translate(0, 1.2, 0); junta(cabeca, 1);
-  const cabelo = new THREE.SphereGeometry(.186, lados, 2, 0, Math.PI * 2, 0, Math.PI * .48); cabelo.scale(1, 1.2, 1); cabelo.translate(0, 1.22, -.02); junta(cabelo, 2);
-  for (const l of [-1, 1]) { const b = new THREE.CylinderGeometry(.055, .085, .62, 4, 1, true); b.translate(0, .31, 0); b.rotateZ(-l * .22); b.translate(l * .3, .8, 0); junta(b, 3); }
-  const g = new THREE.InstancedBufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  g.setAttribute('parte', new THREE.Float32BufferAttribute(parte, 1)); g.setIndex(ix); return g;
-}
-
 type UniTorcida = { t: { value: number }; luz: { value: number }; esc: { value: number }; festa: { value: number } };
-/** Torcida (InstancedMesh) e flashes das câmeras (Points de brilho macio), com os mesmos controles de luz e festa. */
-function torcida(leve: boolean, uniforms: UniTorcida) {
-  const mats: THREE.Matrix4[] = [], cor: number[] = [], fase: number[] = [], volta: number[] = [], fPos: number[] = [], fFase: number[] = [];
-  const passo = leve ? 1.6 : 1.2, o = new THREE.Object3D();
-  const C = [[1, .76, .03], [1, .84, .16], [.94, .68, 0], [.05, .05, .06], [.11, .11, .13], [.92, .92, .9]];
-  for (let r = 0; r < 17; r++) {
-    if (r === 8) continue; // corredor entre os anéis
-    const d = 2.4 + r * 1.15, y = 1.75 + r * .82, n = Math.floor(perimetro(d) / passo);
-    for (let i = 0; i < n; i++) {
-      const s = (i + (Math.random() - .5) * .45) / n; if ((((s * 34) % 1) + 1) % 1 < .07 || Math.random() < .06) continue; // escadas e lugares vazios
-      const [x, z] = anel(d, s), setor = Math.sin(s * 34 * 1.9 + 1), k = Math.random();
-      const c = C[k < .5 + setor * .2 ? Math.floor(Math.random() * 3) : k < .93 ? 3 + Math.floor(Math.random() * 2) : 5], b = .85 + Math.random() * .25;
-      o.position.set(x, y, z); o.rotation.y = Math.atan2(-x, -z * .6) + (Math.random() - .5) * .7; const e = 1 + Math.random() * .22; o.scale.set(e * (.92 + Math.random() * .2), e, e); o.updateMatrix();
-      mats.push(o.matrix.clone()); cor.push(c[0] * b, c[1] * b, c[2] * b); fase.push(Math.random()); volta.push(s);
-      if (Math.random() < (leve ? .13 : .12)) { fPos.push(x * .985, y + 2, z * .985); fFase.push(Math.random()); }
-    }
-  }
-  const g = corpoTorcedor(leve);
-  g.setAttribute('cor', new THREE.InstancedBufferAttribute(new Float32Array(cor), 3)); g.setAttribute('fase', new THREE.InstancedBufferAttribute(new Float32Array(fase), 1)); g.setAttribute('volta', new THREE.InstancedBufferAttribute(new Float32Array(volta), 1));
-  const m = new THREE.ShaderMaterial({
-    uniforms,
-    vertexShader: `attribute vec3 cor; attribute float fase, volta, parte; uniform float t, festa; varying vec3 vc; varying float vs;
-      void main(){ float ola = smoothstep(.93, 1., cos((volta - t*.075)*6.2831)); vec3 p = position;
-        float anima = clamp(festa*(.35+fract(fase*37.3)) + ola, 0., 1.);
-        if (parte > 2.5) { float l = sign(p.x); vec3 q = p - vec3(l*.3,.8,0.); // braço: gira do lado do corpo até o alto, no ombro
-          float a = mix(-2.7, .1 + sin(t*(3.+fase*2.)+fase*20.)*.32, smoothstep(.25,.7,anima)) * -l; float c = cos(a), s = sin(a); q.xy = mat2(c,s,-s,c)*q.xy; p = q + vec3(l*.3,.8,0.); }
-        float alto = p.y; p.x += sin(t*(1.1+fase*.9)+fase*6.28)*.1*alto*(.5+festa); p.z += cos(t*(.9+fase)+fase*9.)*.05*alto;
-        float pulo = .5+.5*sin(t*(4.2+fase*1.6)+fase*6.28); p.y += pulo*pulo*(.05+festa*.42)*step(.3,fract(fase*17.)) + ola*.55;
-        vec4 w = instanceMatrix*vec4(p,1.); vec3 n = normalize(mat3(instanceMatrix)*normal);
-        vs = .5 + .38*max(n.y,0.) + .22*max(dot(n, normalize(vec3(-w.x, 14., -w.z))),0.);
-        float pele = fract(fase*53.1); vec3 cp = mix(vec3(.24,.13,.08), vec3(.78,.55,.41), pele); vec3 cc = mix(vec3(.03,.02,.02), vec3(.22,.13,.06), fract(fase*71.7)); if (fract(fase*29.3) > .72) cc = cor; // parte da torcida de boné
-        vc = parte < .5 ? cor : parte < 1.5 ? cp : parte < 2.5 ? cc : mix(cor, cp, smoothstep(.2,.3,position.y-.8)); vc *= 1.+ola*.3;
-        gl_Position = projectionMatrix*viewMatrix*modelMatrix*w; }`,
-    fragmentShader: `uniform float luz; varying vec3 vc; varying float vs;
-      void main(){ gl_FragColor = vec4(vc*vs*(.07+luz*.93), 1.);
+/** Arquibancada lotada à noite: a multidão é pintada por shader na própria arquibancada (~24 mil lugares), sem bonecos em 3D.
+ *  De perto aparecem cabeças e ombros; de longe vira grão de cor, na medida do pixel, para não cintilar. */
+function multidao(uniforms: UniTorcida) {
+  const m: THREE.Mesh = faixa(1.4, 1.2, 22.5, 16, 0xffffff, 256);
+  (m.material as THREE.Material).dispose();
+  m.material = new THREE.ShaderMaterial({
+    side: THREE.DoubleSide, uniforms,
+    vertexShader: 'varying vec2 vu; void main(){ vu = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: `uniform float t, luz, festa; varying vec2 vu;
+      const vec2 N = vec2(748., 32.); // lugares por fileira e fileiras
+      float h(vec2 p){ p = fract(p*vec2(.1031,.1030)); p += dot(p, p.yx+33.33); return fract((p.x+p.y)*p.x*7.31+p.y); }
+      float ruido(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+      vec3 roupa(float k, float amarelo){ return k < amarelo ? mix(vec3(.78,.47,.01), vec3(1.,.74,.08), fract(k*17.)) : k < .95 ? mix(vec3(.012,.012,.016), vec3(.06,.06,.075), fract(k*23.)) : vec3(.6,.58,.52); }
+      // Uma mancha macia de gente (ombros e cabeça desfocados), fora de alinhamento para não formar grade
+      void vulto(inout vec3 c, vec2 g, float cam, float am, float ola){
+        vec2 id = floor(g), p = fract(g)-.5; float a = h(id+cam*17.3), f = h(id+cam*31.1+4.); if (a > .93) return;
+        float anima = clamp(festa*.7 + ola, 0., 1.);
+        p -= vec2((a-.46)*.36 + sin(t*(.7+f)+f*40.)*.04, (f-.5)*.24 + pow(.5+.5*sin(t*(3.+f*1.6)+f*50.), 2.)*.09*anima);
+        float aa = fwidth(g.x)*1.2; float lado = .24 + .07*f; vec3 r = roupa(h(id+cam*7.7), am)*(.32+.75*fract(a*9.7));
+        float corpo = 1.-smoothstep(.62-aa, 1.12+aa, length((p+vec2(0.,.15))/vec2(lado,.27)));
+        c = mix(c, r*smoothstep(-.42,.08,p.y), corpo*.96);
+        float cab = 1.-smoothstep(.6-aa*2., 1.15+aa*2., length((p-vec2((f-.5)*.06,.17))/vec2(.095,.125)));
+        vec3 pele = mix(vec3(.1,.05,.03), vec3(.44,.27,.17), fract(f*5.3)); c = mix(c, mix(pele, vec3(.02,.015,.012), smoothstep(.16,.25,p.y)), cab);
+      }
+      void main(){
+        vec2 g = vu*N; vec2 fw = fwidth(g); float px = max(fw.x, fw.y);
+        float setor = vu.x*34., bloco = h(vec2(floor(setor), 5.)); float am = .5 + (bloco-.5)*.5; // blocos mais amarelos ou mais pretos
+        float ola = smoothstep(.9, 1., cos((vu.x - t*.06)*6.2831));
+        // Perto: três camadas de vultos sobrepostos, da mais funda para a mais próxima
+        vec3 perto = vec3(.008);
+        if (px < 1.1) { vec2 w = g + vec2(ruido(g*.21)*.9, ruido(g*.17+40.)*.7); vulto(perto, w+vec2(.37,.66), 1., am, ola); perto *= .55; vulto(perto, w+vec2(.71,.31), 2., am, ola); perto *= .8; vulto(perto, w, 3., am, ola); }
+        // Longe: grão de cor do tamanho do pixel
+        float nv = max(0., log2(max(px,.0001)*1.3)); float e0 = exp2(floor(nv)), e1 = e0*2.;
+        vec3 l0 = roupa(h(floor(g/e0)), am), l1 = roupa(h(floor(g/e1)+9.), am); vec3 media = mix(vec3(.035,.034,.036), vec3(.86,.58,.04), am*.82);
+        vec3 longe = mix(media, mix(l0, l1, fract(nv)), .62)*.62;
+        vec3 c = mix(perto, longe, smoothstep(.35, 1., px));
+        // Escadas e corredor entre os anéis
+        float esc = fract(setor), fe = fwidth(setor); float escada = 1.-smoothstep(.045, .045+fe, esc); c = mix(c, vec3(.075,.075,.085)*(.6+.8*step(.5,fract(g.y))), escada);
+        float cor = smoothstep(.455,.462,vu.y)*(1.-smoothstep(.49,.497,vu.y)); c = mix(c, vec3(.03,.03,.036), cor);
+        // Noite: manchas de luz, fundo mais escuro no alto e onda de luz que percorre a torcida
+        float mancha = .32 + .95*ruido(vec2(vu.x*46., vu.y*3. + t*.05)); float alto = mix(1., .3, smoothstep(.1,1.,vu.y));
+        float onda = .5+.5*sin(vu.x*50.26 - t*.9 + vu.y*3.);
+        c *= mancha*alto*(.78 + .22*onda + ola*.75 + festa*.12);
+        gl_FragColor = vec4(c*(.05+luz*.95), 1.);
         #include <colorspace_fragment>
       }`,
   });
-  const gente = new THREE.InstancedMesh(g, m, mats.length); mats.forEach((x, i) => gente.setMatrixAt(i, x)); gente.frustumCulled = false;
-  const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(fPos, 3)); fg.setAttribute('fase', new THREE.Float32BufferAttribute(fFase, 1));
-  const flashes = new THREE.Points(fg, new THREE.ShaderMaterial({
+  return m;
+}
+
+/** Flashes das câmeras: pontos brancos e dourados que piscam ao acaso na arquibancada. */
+function flashesTorcida(uniforms: UniTorcida) {
+  const pos: number[] = [], fase: number[] = [];
+  for (let i = 0; i < 900; i++) { const v = Math.random(), [x, z] = anel(1.4 + v * 21.1, Math.random()); pos.push(x * .99, 2.3 + v * 14.8, z * .99); fase.push(Math.random()); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('fase', new THREE.Float32BufferAttribute(fase, 1));
+  const p = new THREE.Points(g, new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms,
-    vertexShader: `attribute float fase; uniform float t, esc, festa; varying float va;
-      void main(){ float ciclo = t*(.16+fase*.12) + fase*91.7; float k = fract(ciclo); float liga = step(fract(sin(floor(ciclo)*12.99+fase*78.2)*43758.5), .3+festa*.6);
-        va = liga*smoothstep(0.,.006,k)*(1.-smoothstep(.006,.045,k)); vec4 mv = modelViewMatrix*vec4(position,1.); gl_Position = projectionMatrix*mv;
-        gl_PointSize = va > .01 ? clamp(7.*esc/-mv.z, 8., 120.) : 0.; }`,
-    fragmentShader: `varying float va; void main(){ vec2 q = gl_PointCoord-.5; float d = length(q); float raio = max(0., 1.-abs(q.x)*22.)*max(0.,1.-abs(q.y)*2.2) + max(0.,1.-abs(q.y)*22.)*max(0.,1.-abs(q.x)*2.2);
-        float a = (smoothstep(.5,0.,d)*.45 + smoothstep(.13,.03,d) + raio*.5)*va; if (a < .01) discard; gl_FragColor = vec4(.9,.96,1., min(a,1.)); }`,
-  })); flashes.frustumCulled = false;
-  return { gente, flashes };
+    vertexShader: `attribute float fase; uniform float t, esc, festa, luz; varying float va; varying vec3 vc;
+      void main(){ float ciclo = t*(.2+fase*.16) + fase*91.7; float k = fract(ciclo); float sorte = fract(sin(floor(ciclo)*12.99+fase*78.2)*43758.5);
+        va = step(sorte, .4+festa*.6)*smoothstep(0.,.008,k)*(1.-smoothstep(.012,.075,k))*(.25+.75*luz); vc = fract(fase*37.7) > .62 ? vec3(1.,.8,.36) : vec3(.92,.96,1.);
+        vec4 mv = modelViewMatrix*vec4(position,1.); gl_Position = projectionMatrix*mv; gl_PointSize = va > .01 ? clamp((2.6+fract(fase*13.1)*3.)*esc/-mv.z, 6., 80.) : 0.; }`,
+    fragmentShader: `varying float va; varying vec3 vc; void main(){ vec2 q = gl_PointCoord-.5; float d = length(q); float raio = max(0., 1.-abs(q.x)*24.)*max(0.,1.-abs(q.y)*2.2) + max(0.,1.-abs(q.y)*24.)*max(0.,1.-abs(q.x)*2.2);
+        float a = (smoothstep(.5,0.,d)*.35 + smoothstep(.12,.02,d) + raio*.45)*va; if (a < .01) discard; gl_FragColor = vec4(mix(vc, vec3(1.), smoothstep(.12,.0,d)), min(a,1.)); }`,
+  })); p.frustumCulled = false; return p;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
 // NOVO JORJÃO
 const liso = (cor: number, extra: THREE.MeshBasicMaterialParameters = {}) => new THREE.MeshBasicMaterial({ color: cor, ...extra });
 function caixa(w: number, h: number, p: number, x: number, y: number, z: number, m: THREE.Material | THREE.Material[]) { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, p), m); q.position.set(x, y, z); return q; }
-
-/** Cadeiras em blocos amarelos e pretos, com degraus e escadas alinhados à torcida. */
-function cadeiras() {
-  const [c, g] = tela(2176, 340), bloco = 64;
-  for (let i = 0; i < 34; i++) {
-    g.fillStyle = i % 5 === 1 || i % 5 === 3 ? '#1b1c21' : '#c99a08'; g.fillRect(i * bloco, 0, bloco, 340);
-    g.fillStyle = '#6d6f78'; g.fillRect(i * bloco, 0, bloco * .07, 340);
-  }
-  for (let r = 0; r < 17; r++) { g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(0, r * 20, 2176, 7); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(0, r * 20 + 7, 2176, 2); }
-  g.fillStyle = '#34363d'; g.fillRect(0, 340 - 9 * 20, 2176, 20); return textura(c);
-}
 
 /** Fachada de vidro acesa: módulos com gente dentro, montantes escuros e friso amarelo. */
 function vidraca(modulos: number, andares: number, neon: string) {
@@ -178,18 +162,18 @@ function letreiro(txt: string, w: number, h: number, cor: string, fundo = '#0a0b
 function novoJorjao() {
   const g = new THREE.Group(), escuro = liso(0x15161b), medio = liso(0x23252c), ouro = liso(0xf5c400), roxo = liso(0xb829ff), Z = 52;
   // 1. Marquise das Cadeiras Inferiores: cobertura de ponta a ponta em balanço, treliças e imprensa envidraçada
-  const teto = new THREE.Group(); teto.position.set(-69, 29, 0); teto.rotation.z = .09;
+  const teto = new THREE.Group(); teto.position.set(-69, 25.5, 0); teto.rotation.z = .09;
   const [rc, rg] = tela(64, 512); rg.fillStyle = '#24262d'; rg.fillRect(0, 0, 64, 512); for (let y = 0; y < 512; y += 8) { rg.fillStyle = '#181a1f'; rg.fillRect(0, y, 64, 3); }
-  teto.add(caixa(29, .7, Z * 2, 14.5, 0, 0, new THREE.MeshBasicMaterial({ map: textura(rc) })), caixa(.5, 2.4, Z * 2, 29, -.4, 0, escuro), caixa(.3, .28, Z * 2, 29.2, -1.75, 0, ouro));
-  const nT = 16, trelica = new THREE.InstancedMesh(new THREE.BoxGeometry(28, .8, .35), medio, nT), colunas = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 29, 1), medio, nT), o = new THREE.Object3D();
-  for (let i = 0; i < nT; i++) { const z = -Z + 2 + (i * (Z * 2 - 4)) / (nT - 1); o.position.set(14.5, -.8, z); o.updateMatrix(); trelica.setMatrixAt(i, o.matrix); o.position.set(-68, 14.5, z); o.updateMatrix(); colunas.setMatrixAt(i, o.matrix); }
+  teto.add(caixa(29, .7, Z * 2, 14.5, 0, 0, new THREE.MeshBasicMaterial({ map: textura(rc) })), caixa(.5, 1.7, Z * 2, 29, -.3, 0, escuro), caixa(.3, .2, Z * 2, 29.2, -1.25, 0, ouro));
+  const nT = 16, trelica = new THREE.InstancedMesh(new THREE.BoxGeometry(28, .8, .35), medio, nT), colunas = new THREE.InstancedMesh(new THREE.BoxGeometry(.8, 25.5, .8), medio, nT), o = new THREE.Object3D();
+  for (let i = 0; i < nT; i++) { const z = -Z + 2 + (i * (Z * 2 - 4)) / (nT - 1); o.position.set(14.5, -.8, z); o.updateMatrix(); trelica.setMatrixAt(i, o.matrix); o.position.set(-68, 12.7, z); o.updateMatrix(); colunas.setMatrixAt(i, o.matrix); }
   teto.add(trelica);
   // Luz embutida sob a cobertura
   for (const x of [9, 19]) teto.add(caixa(.35, .12, Z * 2 - 6, x, -1.25, 0, liso(0xfff0c0)));
-  const nome = letreiro('ESTÁDIO DR. JORGE ISMAEL DE BIASI   ·   JORJÃO', 88, 2.2, '#ffd21f'); nome.rotation.y = Math.PI / 2; nome.position.set(29.32, -.4, 0); teto.add(nome);
+  const nome = letreiro('ESTÁDIO DR. JORGE ISMAEL DE BIASI   ·   JORJÃO', 62, 1.45, '#ffd21f'); nome.rotation.y = Math.PI / 2; nome.position.set(29.32, -.3, 0); teto.add(nome);
   g.add(teto, colunas);
-  const imprensa = new THREE.Mesh(new THREE.PlaneGeometry(98, 6.4), new THREE.MeshBasicMaterial({ map: vidraca(20, 1, '#f5c400') })); imprensa.rotation.y = Math.PI / 2; imprensa.position.set(-63.4, 21.6, 0);
-  g.add(imprensa, caixa(4, 7.6, 100, -65.6, 21.4, 0, escuro));
+  const imprensa = new THREE.Mesh(new THREE.PlaneGeometry(98, 3.4), new THREE.MeshBasicMaterial({ map: vidraca(30, 1, '#f5c400') })); imprensa.rotation.y = Math.PI / 2; imprensa.position.set(-63.4, 20.2, 0);
+  g.add(imprensa, caixa(4, 4.8, 100, -65.6, 20, 0, escuro));
   // Brises da fachada, em preto e amarelo
   const nB = 24, brises = new THREE.InstancedMesh(new THREE.BoxGeometry(.6, 15, 4.4), liso(0xffffff), nB);
   for (let i = 0; i < nB; i++) { o.position.set(-69.6, 13, -Z + 3 + (i * (Z * 2 - 6)) / (nB - 1)); o.updateMatrix(); brises.setMatrixAt(i, o.matrix); brises.setColorAt(i, new THREE.Color(i % 2 ? 0x17181c : 0xc99a08)); }
@@ -197,22 +181,22 @@ function novoJorjao() {
   // 2. Blocos de canto: dois andares de camarotes, mais altos que a arquibancada, ligados à marquise
   for (const l of [-1, 1]) {
     const b = new THREE.Group(); b.position.set(-57, 0, l * 77); b.rotation.y = Math.atan2(1, -l);
-    b.add(caixa(28, 35, 13, 0, 17.5, 0, escuro), caixa(30, .9, 16, 0, 35.4, .8, medio), caixa(30, .3, .3, 0, 34.8, 8.8, ouro), caixa(28.4, .35, .4, 0, 18, 6.7, roxo));
-    const v = new THREE.Mesh(new THREE.PlaneGeometry(26, 12.6), new THREE.MeshBasicMaterial({ map: vidraca(6, 2, '#b829ff') })); v.position.set(0, 24.8, 6.56); b.add(v);
-    const n = letreiro('FURIA NOVORIZONTINO', 24, 2.4, '#ffd21f'); n.position.set(0, 32.8, 6.6); b.add(n); g.add(b);
+    b.add(caixa(24, 28, 11, 0, 14, 0, escuro), caixa(25.5, .6, 13.5, 0, 28.3, .7, medio), caixa(25.5, .2, .2, 0, 27.9, 7.5, ouro), caixa(24.2, .22, .3, 0, 17.9, 5.6, roxo));
+    const v = new THREE.Mesh(new THREE.PlaneGeometry(22.4, 7), new THREE.MeshBasicMaterial({ map: vidraca(7, 2, '#b829ff') })); v.position.set(0, 21.7, 5.56); b.add(v);
+    const n = letreiro('FURIA NOVORIZONTINO', 16, 1.5, '#ffd21f'); n.position.set(0, 26.5, 5.6); b.add(n); g.add(b);
   }
   // 3. Camarotes modulares suspensos sobre a Geral
-  const nM = 13, mod = 8.4, mz = (i: number) => (i - (nM - 1) / 2) * mod;
-  const casulo = new THREE.InstancedMesh(new THREE.BoxGeometry(9, 5.6, mod - .7), escuro, nM), pes = new THREE.InstancedMesh(new THREE.BoxGeometry(.6, 20, .6), medio, nM), friso = new THREE.InstancedMesh(new THREE.BoxGeometry(.25, .3, mod - .7), liso(0xffffff), nM), vidros = new THREE.InstancedMesh(new THREE.PlaneGeometry(mod - 1.2, 4.5), new THREE.MeshBasicMaterial({ map: vidraca(2, 1, '#f5c400') }), nM);
+  const nM = 20, mod = 5.2, mz = (i: number) => (i - (nM - 1) / 2) * mod;
+  const casulo = new THREE.InstancedMesh(new THREE.BoxGeometry(7, 3.5, mod - .5), escuro, nM), pes = new THREE.InstancedMesh(new THREE.BoxGeometry(.45, 18, .45), medio, nM), friso = new THREE.InstancedMesh(new THREE.BoxGeometry(.2, .18, mod - .5), liso(0xffffff), nM), vidros = new THREE.InstancedMesh(new THREE.PlaneGeometry(mod - .9, 2.8), new THREE.MeshBasicMaterial({ map: vidraca(2, 1, '#f5c400') }), nM);
   for (let i = 0; i < nM; i++) {
-    o.rotation.set(0, 0, 0); o.position.set(62.5, 22.3, mz(i)); o.updateMatrix(); casulo.setMatrixAt(i, o.matrix);
-    o.position.set(65.5, 10, mz(i)); o.updateMatrix(); pes.setMatrixAt(i, o.matrix);
-    o.position.set(57.95, 19.6, mz(i)); o.updateMatrix(); friso.setMatrixAt(i, o.matrix); friso.setColorAt(i, new THREE.Color(i % 2 ? 0xb829ff : 0xf5c400));
-    o.position.set(57.94, 22.4, mz(i)); o.rotation.y = -Math.PI / 2; o.updateMatrix(); vidros.setMatrixAt(i, o.matrix);
+    o.rotation.set(0, 0, 0); o.position.set(62.5, 20.2, mz(i)); o.updateMatrix(); casulo.setMatrixAt(i, o.matrix);
+    o.position.set(65.2, 9, mz(i)); o.updateMatrix(); pes.setMatrixAt(i, o.matrix);
+    o.position.set(58.95, 18.5, mz(i)); o.updateMatrix(); friso.setMatrixAt(i, o.matrix); friso.setColorAt(i, new THREE.Color(i % 2 ? 0xb829ff : 0xf5c400));
+    o.position.set(58.94, 20.25, mz(i)); o.rotation.y = -Math.PI / 2; o.updateMatrix(); vidros.setMatrixAt(i, o.matrix);
   }
   o.rotation.set(0, 0, 0);
-  const furia = letreiro('FURIA NOVORIZONTINO   ·   CAMAROTES   ·   FURIA NOVORIZONTINO', 100, 2.3, '#ffffff'); furia.rotation.y = -Math.PI / 2; furia.position.set(56.4, 26.9, 0);
-  g.add(casulo, pes, friso, vidros, caixa(12.5, .6, nM * mod + 2, 62.7, 25.5, 0, medio), caixa(.4, 2.6, nM * mod + 2, 56.7, 26.9, 0, escuro), caixa(.3, .25, nM * mod + 2, 56.4, 25.5, 0, ouro), furia);
+  const furia = letreiro('FURIA NOVORIZONTINO   ·   CAMAROTES   ·   FURIA NOVORIZONTINO', 66, 1.4, '#ffffff'); furia.rotation.y = -Math.PI / 2; furia.position.set(57.6, 23, 0);
+  g.add(casulo, pes, friso, vidros, caixa(9.5, .4, nM * mod + 2, 62.6, 22.2, 0, medio), caixa(.3, 1.6, nM * mod + 2, 57.8, 23, 0, escuro), caixa(.2, .16, nM * mod + 2, 57.6, 22.15, 0, ouro), furia);
   for (const i of [casulo, pes, friso, vidros, trelica, colunas, brises]) i.frustumCulled = false;
   return g;
 }
@@ -221,8 +205,8 @@ function novoJorjao() {
 function barreiraVidro() {
   const g = new THREE.Group(), [c, x] = tela(64, 64); x.fillStyle = 'rgba(170,225,255,.13)'; x.fillRect(0, 0, 64, 64);
   x.fillStyle = 'rgba(255,255,255,.16)'; x.beginPath(); x.moveTo(20, 0); x.lineTo(36, 0); x.lineTo(16, 64); x.lineTo(0, 64); x.fill(); x.fillStyle = 'rgba(225,245,255,.7)'; x.fillRect(0, 0, 2, 64);
-  const t = textura(c); t.wrapS = THREE.RepeatWrapping; t.repeat.x = 130; const p = faixa(.7, .1, .7, 2.7, 0xffffff);
-  p.material = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide }); p.renderOrder = 3; g.add(p, faixa(.7, 2.7, .7, 2.82, 0xd8f3ff)); return g;
+  const t = textura(c); t.wrapS = THREE.RepeatWrapping; t.repeat.x = 130; const p = faixa(.7, .1, .7, 2.1, 0xffffff);
+  p.material = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide }); p.renderOrder = 3; g.add(p, faixa(.7, 2.1, .7, 2.17, 0xd8f3ff)); return g;
 }
 
 /** Poeira e torrões que sobem quando a carta bate no gramado. Um Points só, animado na placa de vídeo. */
@@ -284,8 +268,8 @@ async function cartaJogador(j: JogadorArena) {
 }
 
 export class Arena3D {
-  cena = new THREE.Scene(); cam = new THREE.PerspectiveCamera(52, 1, .5, 420); render: THREE.WebGLRenderer;
-  private uni: UniTorcida = { t: { value: 0 }, luz: { value: 0 }, esc: { value: 600 }, festa: { value: .35 } }; private arq: THREE.Mesh; private campo: THREE.Mesh; private estrutura: THREE.Mesh[] = [];
+  cena = new THREE.Scene(); cam = new THREE.PerspectiveCamera(52, 1, .5, 520); render: THREE.WebGLRenderer;
+  private uni: UniTorcida = { t: { value: 0 }, luz: { value: 0 }, esc: { value: 600 }, festa: { value: .35 } }; private campo: THREE.Mesh; private estrutura: THREE.Mesh[] = [];
   private torres: { luz: THREE.Sprite; feixe: THREE.Mesh; v: number }[] = []; private led: THREE.Texture; private telao: { c: HTMLCanvasElement; g: CanvasRenderingContext2D; t: THREE.Texture; chave: string };
   private tigre: HTMLImageElement | null = null; private papel?: THREE.Points; private cartas: { m: THREE.Mesh; onda: THREE.Mesh; em: number; base: THREE.Vector3; bateu: boolean }[] = [];
   private po = poeira(); private vez = 0; private tremor = 0;
@@ -299,24 +283,24 @@ export class Arena3D {
     const leve = (navigator.hardwareConcurrency ?? 4) <= 4;
     this.dpr = Math.min(window.devicePixelRatio || 1, leve ? 1.25 : 1.6);
     this.render = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', alpha: false });
-    this.cena.background = new THREE.Color(0x04060a); this.cena.fog = new THREE.Fog(0x04060a, 120, 300);
+    this.cena.background = new THREE.Color(0x04060a); this.cena.fog = new THREE.Fog(0x04060a, 190, 420);
     this.campo = gramado(); this.cena.add(this.campo);
     const chao = new THREE.Mesh(new THREE.PlaneGeometry(300, 340), new THREE.MeshBasicMaterial({ color: 0x0c0d0f })); chao.rotation.x = -Math.PI / 2; chao.position.y = -.08; this.cena.add(chao); this.estrutura.push(chao);
-    this.arq = faixa(1.4, 1.2, 22.5, 16, 0xffffff); (this.arq.material as THREE.MeshBasicMaterial).map = cadeiras(); this.cena.add(this.arq);
+    this.cena.add(multidao(this.uni), flashesTorcida(this.uni));
     for (const f of [faixa(1.4, 0, 1.4, 1.2, 0x222329), faixa(22.5, 16, 24, 16, 0x2a2c33), faixa(24, 0, 24, 17.6, 0x3a3c44), faixa(23.98, 17.3, 23.98, 17.7, 0xf5c400)]) { this.estrutura.push(f); this.cena.add(f); }
-    const povo = torcida(leve || window.matchMedia('(pointer: coarse)').matches, this.uni); this.cena.add(povo.gente, povo.flashes, novoJorjao(), barreiraVidro(), this.po);
+    this.cena.add(novoJorjao(), barreiraVidro(), this.po);
     // Placas de LED em volta do campo
     const [lc, lg] = tela(2048, 64); lg.fillStyle = '#0a0a0a'; lg.fillRect(0, 0, 2048, 64); lg.font = 'italic 900 46px Inter, Arial'; lg.textBaseline = 'middle';
     // Trident em azul, intercalada com o clube e o jogo
     ([['TRIDENT', '#0b4fd6', '#ffffff'], ['FURIA NOVORIZONTINO', '#0a0a0a', '#ffd21f'], ['TRIDENT', '#0b4fd6', '#ffffff'], ['TIGRE FC', '#f5c400', '#0a0a0a']] as const).forEach(([x, f, cor], i) => { lg.fillStyle = f; lg.fillRect(i * 512, 0, 512, 64); lg.fillStyle = cor; lg.textAlign = 'center'; lg.fillText(x, i * 512 + 256, 35, 480); });
-    this.led = textura(lc); this.led.wrapS = THREE.RepeatWrapping; this.led.repeat.x = 5;
-    const placa = faixa(-1.6, .1, -1.6, 1.5, 0xffffff); (placa.material as THREE.MeshBasicMaterial).map = this.led; this.cena.add(placa);
+    this.led = textura(lc); this.led.wrapS = THREE.RepeatWrapping; this.led.repeat.x = 8;
+    const placa = faixa(-1.6, .1, -1.6, 1.15, 0xffffff); (placa.material as THREE.MeshBasicMaterial).map = this.led; this.cena.add(placa, faixa(-1.5, .1, -1.5, 1.15, 0x15161b)); // verso escuro: por trás não se lê o letreiro ao contrário
     // Refletores
     const tex = brilho();
     for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
       const p = new THREE.Vector3(x * 68, 46, z * 86);
-      const poste = new THREE.Mesh(new THREE.CylinderGeometry(.5, .9, 46, 6), new THREE.MeshBasicMaterial({ color: 0x25272d })); poste.position.set(p.x, 23, p.z); this.cena.add(poste);
-      const luz = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, transparent: true })); luz.position.copy(p); luz.scale.setScalar(26); this.cena.add(luz);
+      const poste = new THREE.Mesh(new THREE.CylinderGeometry(.35, .7, 46, 6), new THREE.MeshBasicMaterial({ color: 0x25272d })); poste.position.set(p.x, 23, p.z); this.cena.add(poste);
+      const luz = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, transparent: true })); luz.position.copy(p); luz.scale.setScalar(20); this.cena.add(luz);
       const g = new THREE.ConeGeometry(16, 100, 28, 6, true); g.translate(0, -50, 0); g.rotateX(-Math.PI / 2);
       const n = g.attributes.position.count, col = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const d = Math.min(1, Math.max(0, Math.abs(g.attributes.position.getZ(i)) / 100)); const k = Math.pow(1 - d, 1.7) * .085; col.set([k, k * .93, k * .7], i * 3); }
       g.setAttribute('color', new THREE.BufferAttribute(col, 3));
@@ -325,9 +309,9 @@ export class Arena3D {
     }
     // Telão atrás do gol do fundo
     const [tc, tg] = tela(768, 432); this.telao = { c: tc, g: tg, t: textura(tc), chave: '' };
-    const quadro = new THREE.Mesh(new THREE.BoxGeometry(47, 27, 1.5), new THREE.MeshBasicMaterial({ color: 0x1b1d22 })); quadro.position.set(0, 35, -80); this.cena.add(quadro);
-    const vis = new THREE.Mesh(new THREE.PlaneGeometry(44.4, 25), new THREE.MeshBasicMaterial({ map: this.telao.t, fog: false })); vis.position.set(0, 35, -79.1); this.cena.add(vis);
-    for (const x of [-15, 15]) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.6, 24, 1.6), new THREE.MeshBasicMaterial({ color: 0x1b1d22 })); p.position.set(x, 12, -80); this.cena.add(p); }
+    const quadro = new THREE.Mesh(new THREE.BoxGeometry(25.4, 14.6, 1.2), new THREE.MeshBasicMaterial({ color: 0x1b1d22 })); quadro.position.set(0, 27, -84); this.cena.add(quadro);
+    const vis = new THREE.Mesh(new THREE.PlaneGeometry(24, 13.5), new THREE.MeshBasicMaterial({ map: this.telao.t, fog: false })); vis.position.set(0, 27, -83.3); this.cena.add(vis);
+    for (const x of [-8, 8]) { const p = new THREE.Mesh(new THREE.BoxGeometry(.9, 22, .9), new THREE.MeshBasicMaterial({ color: 0x1b1d22 })); p.position.set(x, 11, -84.2); this.cena.add(p); }
     this.mostrarTelao('ARENA TIGRE FC'); carregarImg('/tigre-fc/arena-tigre-fc.webp').then((i) => { this.tigre = i; this.telao.chave = ''; this.mostrarTelao('ARENA TIGRE FC'); });
     // Traves
     for (const s of [-1, 1]) {
@@ -344,7 +328,7 @@ export class Arena3D {
     let soma = 0;
     this.torres.forEach((t, i) => { t.v = v[i] ?? 0; soma += t.v; t.luz.material.opacity = t.v; (t.feixe.material as THREE.MeshBasicMaterial).opacity = t.v * .8; t.feixe.visible = t.v > .01; });
     const l = soma / this.torres.length; (this.campo.material as THREE.MeshBasicMaterial).color.setScalar(.06 + l * .94);
-    (this.arq.material as THREE.MeshBasicMaterial).color.setScalar(.05 + l * .6); this.uni.luz.value = l; (this.po.material as THREE.ShaderMaterial).uniforms.luz.value = l;
+    this.uni.luz.value = l; (this.po.material as THREE.ShaderMaterial).uniforms.luz.value = l;
   }
   festa(v: number) { this.uni.festa.value = v; }
 
@@ -362,7 +346,7 @@ export class Arena3D {
   async porJogadores(js: JogadorArena[]) {
     const tx = await Promise.all(js.map(cartaJogador)); if (!this.vivo) return;
     js.forEach((j, i) => {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 10.55), new THREE.MeshBasicMaterial({ map: tx[i], transparent: true, alphaTest: .4, side: THREE.DoubleSide, fog: false })); m.geometry.translate(0, 5.3, 0);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(6, 8.33), new THREE.MeshBasicMaterial({ map: tx[i], transparent: true, alphaTest: .4, side: THREE.DoubleSide, fog: false })); m.geometry.translate(0, 4.2, 0);
       const base = noCampo(j.x, j.y); m.position.copy(base); m.visible = false; this.cena.add(m);
       const onda = new THREE.Mesh(new THREE.RingGeometry(.86, 1, 48), new THREE.MeshBasicMaterial({ color: 0xffd21f, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); onda.rotation.x = -Math.PI / 2; onda.position.set(base.x, .12, base.z); this.cena.add(onda);
       this.cartas.push({ m, onda, em: Infinity, base, bateu: false });
