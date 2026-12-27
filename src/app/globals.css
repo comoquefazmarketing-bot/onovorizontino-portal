@@ -498,3 +498,10 @@ html, body { overflow-x: clip; max-width: 100%; }
   .tfc-cena[data-ao-vivo] { transform: none; animation: none; }
   .tfc-flash, .tfc-feixe, .tfc-telao, .tfc-tarja { animation: none; }
 }
+
+/* "Leia também" no meio do texto da matéria (src/lib/sugestoes-materia.ts): cores próprias, sem o estilo de link da matéria */
+.materia .leia-tambem-meio a { color: #fff !important; text-decoration: none !important; }
+.materia .leia-tambem-meio .lt-titulo { color: #fff; transition: color .2s; }
+.materia .leia-tambem-meio a:hover .lt-titulo, .materia .leia-tambem-meio a:focus-visible .lt-titulo { color: #F5C400; }
+.materia .leia-tambem-meio .lt-cat { color: #F5C400; }
+.materia .leia-tambem-meio img { margin: 0 !important; border-radius: 0 !important; }

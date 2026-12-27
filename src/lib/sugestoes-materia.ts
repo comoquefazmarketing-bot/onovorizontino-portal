@@ -87,10 +87,10 @@ function blocoLeiaTambem(itens: Sugestao[]) {
     <a href="/noticias/${encodeURIComponent(s.slug)}" data-leia-tambem="${esc(s.slug)}" class="group flex items-center gap-3 py-3 first:pt-0 last:pb-0">
       <span class="relative block h-16 w-24 shrink-0 overflow-hidden rounded-md bg-zinc-800">${s.capa ? `<img src="${esc(s.capa)}" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover" />` : ''}</span>
       <span class="min-w-0 flex-1">
-        <span class="block text-[9px] font-black uppercase tracking-[0.25em] text-[#F5C400]">${esc(s.categoria || 'Tigre')}</span>
-        <span class="mt-0.5 block text-[15px] font-black uppercase italic leading-[1.1] tracking-tight text-white group-hover:text-[#F5C400] line-clamp-3">${esc(s.titulo)}</span>
+        <span class="lt-cat block text-[9px] font-black uppercase tracking-[0.25em]">${esc(s.categoria || 'Tigre')}</span>
+        <span class="lt-titulo mt-0.5 block text-[15px] font-black uppercase italic leading-[1.1] tracking-tight line-clamp-3">${esc(s.titulo)}</span>
       </span>
-      <span aria-hidden="true" class="shrink-0 text-lg font-black text-[#F5C400] transition-transform group-hover:translate-x-1">›</span>
+      <span aria-hidden="true" class="lt-cat shrink-0 text-lg font-black transition-transform group-hover:translate-x-1">›</span>
     </a>`).join('<span class="block h-px bg-white/10"></span>');
   return `<aside class="not-prose leia-tambem-meio my-8 border-l-4 border-[#F5C400] bg-zinc-900/70 px-4 py-4" aria-label="Leia também">
     <p class="mb-3 text-[10px] font-black uppercase tracking-[0.35em] text-zinc-400">Leia também</p>${linhas}

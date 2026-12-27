@@ -64,14 +64,29 @@ export default function ProximaMateria({ origem, slug, titulo, categoria, capa }
   const automatico = !cancelado && !indo;
   const segundos = Math.ceil(restante / 1000);
   const progresso = 1 - restante / (SEGUNDOS * 1000);
-  const R = 26, VOLTA = 2 * Math.PI * R;
+  const R = 15, VOLTA = 2 * Math.PI * R;
 
   return (
     <div ref={ref} className="mt-10 overflow-hidden rounded-xl border border-[#F5C400]/40 bg-gradient-to-b from-zinc-900 to-black shadow-[0_20px_60px_-20px_rgba(245,196,0,.25)]">
       <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5">
-        <p className="text-[10px] font-black uppercase tracking-[0.35em] text-[#F5C400]">
-          {indo ? 'Abrindo…' : automatico && visivel ? `A seguir em ${segundos}s` : 'A seguir'}
-        </p>
+        <div className="flex items-center gap-2.5">
+          {/* Anel de contagem, como o do YouTube, com os segundos no meio */}
+          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 36 36" className="absolute inset-0 h-full w-full -rotate-90">
+              <circle cx="18" cy="18" r={R} fill="none" stroke="rgba(255,255,255,.15)" strokeWidth="3" />
+              {automatico && (
+                <circle cx="18" cy="18" r={R} fill="none" stroke="#F5C400" strokeWidth="3" strokeLinecap="round"
+                  strokeDasharray={VOLTA} strokeDashoffset={VOLTA * (1 - progresso)} />
+              )}
+            </svg>
+            {automatico
+              ? <b className="relative text-[13px] font-black tabular-nums text-white">{segundos}</b>
+              : <svg viewBox="0 0 24 24" className="relative ml-0.5 h-4 w-4 fill-[#F5C400]"><path d="M8 5.5v13l10.5-6.5z" /></svg>}
+          </span>
+          <p className="text-[10px] font-black uppercase tracking-[0.35em] text-[#F5C400]" aria-live="polite">
+            {indo ? 'Abrindo…' : automatico ? 'A seguir' : 'Próxima matéria'}
+          </p>
+        </div>
         {automatico && (
           <button type="button" onClick={cancelar} className="rounded-full border border-white/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-zinc-300 hover:border-white hover:text-white">
             Cancelar
@@ -80,41 +95,28 @@ export default function ProximaMateria({ origem, slug, titulo, categoria, capa }
       </div>
 
       <Link href={href} onClick={(e) => { e.preventDefault(); abrir('toque'); }} className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F5C400]">
+        {/* Capa limpa: muitas capas do portal são artes com texto, então nada vai por cima dela */}
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-800">
           {capa && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={capa} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/10" />
-          {/* Anel de contagem (como o do YouTube) com o "play" no meio */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="relative flex h-16 w-16 items-center justify-center">
-              <svg viewBox="0 0 64 64" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
-                <circle cx="32" cy="32" r={R} fill="rgba(0,0,0,.55)" stroke="rgba(255,255,255,.18)" strokeWidth="4" />
-                {automatico && (
-                  <circle cx="32" cy="32" r={R} fill="none" stroke="#F5C400" strokeWidth="4" strokeLinecap="round"
-                    strokeDasharray={VOLTA} strokeDashoffset={VOLTA * (1 - progresso)} />
-                )}
-              </svg>
-              <svg viewBox="0 0 24 24" className="relative ml-1 h-6 w-6 fill-white" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
-            </span>
-          </div>
-          <div className="absolute inset-x-0 bottom-0 p-4">
-            <span className="inline-block bg-[#F5C400] px-2 py-0.5 text-[9px] font-black uppercase italic tracking-wider text-black">{categoria || 'Tigre'}</span>
-            <h2 className="mt-2 line-clamp-3 text-xl font-black uppercase italic leading-[0.95] tracking-tighter text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.8)] group-hover:text-[#F5C400] sm:text-2xl">
-              {titulo}
-            </h2>
-          </div>
         </div>
-        {/* Barra fina de progresso embaixo da capa */}
+        {/* Barra de progresso embaixo da capa */}
         <div className="h-1 w-full bg-white/10">
           <div className="h-full bg-[#F5C400]" style={{ width: `${automatico ? progresso * 100 : 0}%` }} />
         </div>
+        <div className="px-4 pt-4">
+          <span className="inline-block bg-[#F5C400] px-2 py-0.5 text-[9px] font-black uppercase italic tracking-wider text-black">{categoria || 'Tigre'}</span>
+          <h2 className="mt-2 line-clamp-3 text-xl font-black uppercase italic leading-[0.95] tracking-tighter text-white transition-colors group-hover:text-[#F5C400] sm:text-2xl">
+            {titulo}
+          </h2>
+        </div>
       </Link>
 
-      <div className="flex items-center justify-between gap-3 px-4 py-3">
+      <div className="flex items-center justify-between gap-3 px-4 pb-4 pt-3">
         <p className="text-[11px] font-bold text-zinc-400">
-          {automatico ? 'Abre sozinha se você não fizer nada.' : 'Toque para ler a próxima.'}
+          {automatico ? `Abre sozinha em ${segundos}s se você não fizer nada.` : 'Toque para ler a próxima.'}
         </p>
         <Link href={href} onClick={(e) => { e.preventDefault(); abrir('toque'); }}
           className="shrink-0 bg-[#F5C400] px-4 py-2.5 text-[11px] font-black uppercase tracking-widest text-black hover:bg-white">
