@@ -33,7 +33,7 @@ export default function EntradaEmCampo({ slots, capitao, nomeTime, onFechar, onC
       try {
         const { Arena3D, noCampo, misturar, suave, saida } = await import('@/lib/tigre-fc/arena3d');
         if (!vivo || !ref.current) return;
-        const a = new Arena3D(ref.current); arena.current = a;
+        const a = new Arena3D(ref.current); arena.current = a; a.aoFalhar = () => { if (vivo) { setCarregando(false); setFim(true); } };
         await a.porJogadores(time); if (!vivo) return;
         const final = INICIO + time.length * PASSO; let ultimo = -1, acabou = false, luz = 0;
         // Som, vibração e poeira saem juntos, no quadro em que a carta toca o gramado

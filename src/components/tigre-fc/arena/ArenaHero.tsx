@@ -4,18 +4,21 @@
 import { useEffect, useRef, useState } from 'react';
 
 export default function ArenaHero() {
-  const ref = useRef<HTMLCanvasElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const [pronto, setPronto] = useState(false);
   useEffect(() => {
-    const canvas = ref.current; if (!canvas) return;
+    const caixa = ref.current; if (!caixa) return;
     const rede = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || rede?.saveData) return;
     let vivo = true, limpar = () => {};
     const ligar = async () => {
+      // Canvas novo a cada montagem: um que já perdeu o contexto da placa de vídeo ficaria vazio para sempre
+      const canvas = document.createElement('canvas'); canvas.className = 'absolute inset-0 h-full w-full';
+      const desistir = () => { setPronto(false); limpar(); limpar = () => {}; canvas.remove(); };
       try {
         const { Arena3D, trilho, misturar, suave } = await import('@/lib/tigre-fc/arena3d');
         if (!vivo) return;
-        const a = new Arena3D(canvas);
+        caixa.appendChild(canvas); const a = new Arena3D(canvas); limpar = () => a.destruir(); a.aoFalhar = desistir;
         // Quem já viu a abertura nesta visita entra direto no voo do drone
         let visto = false; try { visto = sessionStorage.getItem('tfc27:abertura') === '1'; sessionStorage.setItem('tfc27:abertura', '1'); } catch { /* */ }
         const atraso = visto ? 6 : 0;
@@ -35,10 +38,11 @@ export default function ArenaHero() {
           const r = canvas.getBoundingClientRect(); const rol = Math.min(1, Math.max(0, (90 - r.top) / (r.height * .9)));
           a.camera(misturar(q, { pos: [0, 118, 56], olha: [0, 0, -4] }, suave(rol)));
         };
+        a.desenhar(0); if (a.falhou) return desistir();
         a.iniciar(); setPronto(true);
         const io = new IntersectionObserver(([e]) => a.pausar(!e.isIntersecting)); io.observe(canvas);
-        limpar = () => { io.disconnect(); a.destruir(); };
-      } catch { /* sem WebGL: fica a foto */ }
+        limpar = () => { io.disconnect(); a.destruir(); canvas.remove(); };
+      } catch { desistir(); /* sem WebGL: fica a foto */ }
     };
     const t = setTimeout(ligar, 150);
     return () => { vivo = false; clearTimeout(t); limpar(); };
@@ -46,7 +50,7 @@ export default function ArenaHero() {
   return (
     <div aria-hidden className="absolute inset-0 overflow-hidden bg-black">
       <img src="/tigre-fc/arena-tigre-fc.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-top opacity-40" />
-      <canvas ref={ref} className="absolute inset-0 h-full w-full transition-opacity duration-500" style={{ opacity: pronto ? 1 : 0 }} />
+      <div ref={ref} className="absolute inset-0 transition-opacity duration-500" style={{ opacity: pronto ? 1 : 0 }} />
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/10" />
     </div>
   );
