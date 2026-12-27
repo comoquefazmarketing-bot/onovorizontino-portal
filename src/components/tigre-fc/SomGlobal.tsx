@@ -1,6 +1,6 @@
 'use client';
 // Som que vale para todas as telas do Tigre FC: libera o áudio no iPhone (inclusive no silencioso) a cada toque,
-// dá o micro-clique tátil em todo botão, o deslize de card ao trocar de aba,
+// dá o micro-clique tátil em todo botão (e um bem baixinho ao passar o mouse, no computador), o deslize de card ao trocar de aba,
 // o whoosh ao trocar de tela e pausa tudo quando a aba do navegador vai para o fundo.
 // Para um elemento ficar sem o clique (porque já tem som próprio), marque-o com data-sem-som.
 import { useEffect } from 'react';
@@ -23,11 +23,19 @@ export default function SomGlobal() {
       else if (el.getAttribute('role') === 'tab' || el.closest('[role="tablist"]')) som.aba();
       else som.toque();
     };
-    // sem som ao passar o mouse (dez/2026): só o toque de verdade faz barulho
+    // micro-clique bem baixinho ao passar o mouse: só em computador (mouse de verdade), uma vez por elemento
+    const temMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let ultimoHover: Element | null = null;
+    const passou = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const el = alvo(e); if (!el || el === ultimoHover) return;
+      ultimoHover = el; som.hover();
+    };
     const visivel = () => fundo(document.hidden);
     document.addEventListener('click', clique, true);
+    if (temMouse) document.addEventListener('pointerover', passou, true);
     document.addEventListener('visibilitychange', visivel);
-    return () => { tira(); document.removeEventListener('click', clique, true); document.removeEventListener('visibilitychange', visivel); };
+    return () => { tira(); document.removeEventListener('click', clique, true); document.removeEventListener('pointerover', passou, true); document.removeEventListener('visibilitychange', visivel); };
   }, []);
   return null;
 }
