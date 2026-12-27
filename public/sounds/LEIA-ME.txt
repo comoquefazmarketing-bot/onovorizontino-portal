@@ -4,7 +4,7 @@ Cortados, nivelados e convertidos para mp3. Se um arquivo faltar, aquele som fic
 
 arquivo                origem no Pixabay (título, autor, id) e trecho
 torcida-gol.mp3        The Decisive Second, zoedit, 553669 (0:04 a 0:11)
-torcida-quase.mp3      Live Football Match Stadium Crowd Cheering, arunangshubanerjee, 563439 (0:00 a 0:04)
+torcida-quase.mp3      Live Football Match Stadium Crowd Cheering, arunangshubanerjee, 563439 (0:06 a 0:09, o auge do "Uuuuh!")
 ambiente-1.mp3         Soccer Stadium 10, freesound_community, 6709 (0:15 a 0:35)
 ambiente-2.mp3         Soccer Stadium 10, freesound_community, 6709 (1:10 a 1:30)
 clique.mp3             Heavy Walking Footsteps, universfield, 352771 (um passo)
