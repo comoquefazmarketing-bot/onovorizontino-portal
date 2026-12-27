@@ -1,7 +1,7 @@
 'use client';
 // Bonani Pizzas & Esfihas: chamada de pedido no horário de funcionamento e selo de parceira fora dele. Sempre rotulada.
 import { useEffect, useRef, useState } from 'react';
-import { MessageCircle, Pizza, UtensilsCrossed } from 'lucide-react';
+import { MessageCircle, UtensilsCrossed } from 'lucide-react';
 import { BONANI, situacaoBonani } from '@/data/bonani';
 import { enviarEvento, useExposicao } from './sponsor';
 
@@ -23,7 +23,7 @@ export default function BannerBonani({ local, className = '' }: { local: 'home' 
       <div aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(50% 130% at 0% 50%, rgba(220,38,38,${s.aberto ? .5 : .22}), transparent), radial-gradient(40% 120% at 100% 0%, rgba(245,196,0,${s.aberto ? .24 : .12}), transparent)` }} />
       <div className={`relative flex flex-col gap-4 ${faixa ? 'lg:flex-row lg:items-center lg:gap-6' : ''}`}>
         <div className="flex min-w-0 flex-1 items-start gap-4">
-          <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-yellow-400 text-red-700"><Pizza size={32} /></span>
+          <img src={BONANI.logo} alt="" width={96} height={96} className="h-20 w-20 shrink-0 object-contain sm:h-24 sm:w-24" />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="text-[11px] font-bold text-zinc-400">Publicidade</span>
@@ -31,7 +31,7 @@ export default function BannerBonani({ local, className = '' }: { local: 'home' 
             </div>
             {s.aberto ? (
               <>
-                <p className="mt-1.5 text-lg font-black leading-tight sm:text-xl">🔥 Hora da Esfiha Aberta FURIA Novorizontino (R$ 14,00)!</p>
+                <p className="mt-1.5 text-lg font-black leading-tight sm:text-xl">🔥 Hora da Esfiha Aberta FURIA Novorizontino (R$ 14,00)!</p>
                 <p className="mt-1 text-sm text-zinc-200"><b>{BONANI.nome}</b> · A 4 min do Jorjão · Tel: {fone}</p>
               </>
             ) : (

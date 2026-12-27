@@ -1,5 +1,7 @@
 // Campanha Bonani Pizzas & Esfihas. Horário e contatos conferidos em bonani.foodzap.com.br (27/12/2026).
 export const BONANI = {
+  // Logo de Natal enquanto a Bonani usar; a normal já está pronta em /img/patrocinadores/bonani.webp
+  logo: '/img/patrocinadores/bonani-natal.webp',
   id: 'bonani', nome: 'Bonani Pizzas & Esfihas', telefone: '(17) 3542-3759', tel: 'tel:+551735423759',
   whatsapp: 'https://wa.me/5517997791448?text=Ol%C3%A1%20Bonani!%20Vim%20pelo%20Portal%20O%20Novorizontino%20%2F%20Tigre%20FC%20e%20quero%20pedir%20a%20Esfiha%20FURIA%20Novorizontino!',
   cardapio: 'https://bonani.foodzap.com.br/',
