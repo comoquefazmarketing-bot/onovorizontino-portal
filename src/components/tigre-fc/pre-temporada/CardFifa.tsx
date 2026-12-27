@@ -18,14 +18,15 @@ function soltar(e: React.PointerEvent<HTMLButtonElement>) {
   for (const v of ['--rx', '--ry', '--holo']) e.currentTarget.style.removeProperty(v);
 }
 
-export type Raridade = 'lenda' | 'ouro' | 'neon' | 'prata' | 'sonho' | 'vazio';
+export type Raridade = 'lenda' | 'ouro' | 'neon' | 'prata' | 'sonho' | 'heroi' | 'vazio';
 
 export const RARIDADE: Record<Raridade, { borda: string; brilho: string; fundo: string; texto: string; selo: string }> = {
-  lenda: { borda: 'linear-gradient(140deg,#fff6c8,#F5C400 35%,#8a6500 65%,#fff1a8)', brilho: 'rgba(245,196,0,.65)', fundo: 'linear-gradient(165deg,rgba(60,44,0,.85),rgba(8,8,8,.92) 70%)', texto: '#FFE27A', selo: 'LENDA' },
-  ouro:  { borda: 'linear-gradient(140deg,#ffe58a,#c99a12 50%,#ffe58a)',              brilho: 'rgba(245,196,0,.45)', fundo: 'linear-gradient(165deg,rgba(45,34,0,.8),rgba(8,8,8,.9) 70%)',  texto: '#F5C400', selo: 'ATÉ 2028' },
+  lenda: { borda: 'linear-gradient(140deg,#fffbe0,#F5C400 18%,#8a6500 34%,#ffe98f 50%,#b88a00 66%,#5c4300 82%,#fff1a8)', brilho: 'rgba(245,196,0,.65)', fundo: 'linear-gradient(165deg,rgba(60,44,0,.85),rgba(8,8,8,.92) 70%)', texto: '#FFE27A', selo: 'LENDA' },
+  ouro:  { borda: 'linear-gradient(140deg,#fff0b0,#c99a12 24%,#6e5208 42%,#ffe58a 56%,#a87f0e 76%,#ffe58a)',              brilho: 'rgba(245,196,0,.45)', fundo: 'linear-gradient(165deg,rgba(45,34,0,.8),rgba(8,8,8,.9) 70%)',  texto: '#F5C400', selo: 'ATÉ 2028' },
   neon:  { borda: 'linear-gradient(140deg,#7CFFB2,#18c964 50%,#7CFFB2)',              brilho: 'rgba(74,222,128,.55)', fundo: 'linear-gradient(165deg,rgba(6,48,26,.8),rgba(6,8,8,.92) 70%)', texto: '#7CFFB2', selo: 'RENOVOU' },
   prata: { borda: 'linear-gradient(140deg,#f4f4f5,#9ca3af 50%,#f4f4f5)',              brilho: 'rgba(212,212,216,.45)', fundo: 'linear-gradient(165deg,rgba(39,39,42,.85),rgba(8,8,8,.92) 70%)', texto: '#E4E4E7', selo: 'ATÉ 2026' },
   sonho: { borda: 'linear-gradient(140deg,#a5b4fc,#60a5fa 35%,#c084fc 70%,#a5b4fc)',   brilho: 'rgba(129,140,248,.6)', fundo: 'linear-gradient(165deg,rgba(30,27,75,.85),rgba(8,6,20,.92) 70%)', texto: '#C7D2FE', selo: 'SONHO' },
+  heroi: { borda: 'linear-gradient(140deg,#f0f9ff,#38bdf8 22%,#075985 42%,#bae6fd 56%,#0284c7 78%,#e0f2fe)', brilho: 'rgba(56,189,248,.65)', fundo: 'linear-gradient(165deg,rgba(3,50,78,.88),rgba(6,8,12,.94) 70%)', texto: '#BAE6FD', selo: 'HERÓI' },
   vazio: { borda: 'linear-gradient(140deg,#e8c55a,#8a6a14 50%,#e8c55a)',              brilho: 'rgba(212,175,55,.35)', fundo: '#000', texto: '#D4AF37', selo: '' },
 };
 
@@ -36,8 +37,12 @@ export const FUNDO_FOTO: Record<Raridade, string> = {
   neon:  'radial-gradient(circle at 50% 30%, #d9ffe9 0%, #4ade80 60%, #15803d 100%)',
   prata: 'radial-gradient(circle at 50% 30%, #ffffff 0%, #d4d4d8 55%, #71717a 100%)',
   sonho: 'radial-gradient(circle at 50% 30%, #eef0ff 0%, #a5b4fc 55%, #7c3aed 100%)',
+  heroi: 'radial-gradient(circle at 50% 30%, #f0f9ff 0%, #7dd3fc 55%, #0369a1 100%)',
   vazio: '#000',
 };
+
+/** Trama de fibra de carbono (só gradiente: sai igual na imagem de compartilhar). */
+const CARBONO = 'repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(0,0,0,.4) 0 2px, transparent 2px 5px)';
 
 export function raridadeDe(a: Atleta2027): Raridade {
   if (a.status === 'renovado') return 'neon';
@@ -50,6 +55,7 @@ interface Props {
   sonho?: { nome: string; clube: string; posicao: string; foto?: string } | null;
   tamanho?: 'campo' | 'menu' | 'vitrine';
   capitao?: boolean;
+  heroi?: boolean;
   selecionado?: boolean;
   arrastando?: boolean;
   /** Para artes de compartilhar: sem desfoque de vidro (vira um quadrado escuro na captura da imagem). */
@@ -64,15 +70,16 @@ function iniciais(nome: string) {
   return nome.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
 }
 
-export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, selecionado, arrastando, paraImagem, vazioLabel = 'A anunciar', onClick }: Props) {
-  const vidro = (v: string) => (paraImagem ? undefined : v);
+export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, heroi, selecionado, arrastando, paraImagem, vazioLabel = 'A anunciar', onClick }: Props) {
   const d = DIM[tamanho];
   const mini = tamanho === 'campo';
-  const rar: Raridade = atleta ? (capitao ? 'lenda' : raridadeDe(atleta)) : sonho ? 'sonho' : 'vazio';
+  // Sem desfoque nos 11 mini-cards do campo: o fundo deles é opaco e o celular agradece
+  const vidro = (v: string) => (paraImagem || mini ? undefined : v);
+  const rar: Raridade = atleta ? (capitao ? 'lenda' : heroi ? 'heroi' : raridadeDe(atleta)) : sonho ? 'sonho' : 'vazio';
   const R = RARIDADE[rar];
   const inclina = !mini && !paraImagem && rar !== 'vazio';
   const negociando = emNegociacao(atleta?.id);
-  const ativo = selecionado || capitao || arrastando;
+  const ativo = selecionado || capitao || heroi || arrastando;
   const nome = atleta?.nome ?? sonho?.nome ?? '';
   const pos = atleta?.posicao ?? sonho?.posicao ?? '';
   const MESES = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
@@ -89,6 +96,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
       onPointerMove={inclina ? inclinar : undefined} onPointerLeave={inclina ? soltar : undefined}
       onPointerUp={inclina ? soltar : undefined} onPointerCancel={inclina ? soltar : undefined}
       data-especial={inclina && (capitao || atleta?.status === 'reforco') ? 'true' : undefined}
+      data-destaque={paraImagem ? undefined : capitao ? 'capitao' : heroi ? 'heroi' : undefined}
       data-ativo={ativo && !paraImagem ? 'true' : 'false'}
       style={{
         width: d.w, height: d.h, borderRadius: d.r, padding: rar === 'vazio' ? 1 : 2, flexShrink: 0, position: 'relative',
@@ -104,7 +112,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
       }}>
       <div style={{
         position: 'relative', width: '100%', height: '100%', borderRadius: d.r - 2, overflow: 'hidden',
-        background: R.fundo, backdropFilter: vidro('blur(14px) saturate(160%)'), WebkitBackdropFilter: vidro('blur(14px) saturate(160%)'),
+        background: rar === 'vazio' ? R.fundo : `${CARBONO}, ${R.fundo}`, backdropFilter: vidro('blur(14px) saturate(160%)'), WebkitBackdropFilter: vidro('blur(14px) saturate(160%)'),
       }}>
         {/* Arte do card vazio: Novorizontino + FURIA */}
         {rar === 'vazio' && (
@@ -130,6 +138,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
         {/* Reflexo de vidro + brilho dourado que segue o dedo */}
         <div className="card-fifa-reflexo" />
         {inclina && <div className="card-fifa-holo" />}
+        {!paraImagem && rar !== 'vazio' && <div className="card-fifa-foil" />}
 
         {/* Topo: posição + número */}
         {rar !== 'vazio' && (
@@ -155,13 +164,17 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
 
         {/* Braçadeira */}
         {capitao && (
-          <div style={{ position: 'absolute', top: mini ? 2 : 34, right: mini ? 2 : 8, width: mini ? 15 : 24, height: mini ? 15 : 24, borderRadius: '50%', background: '#F5C400', color: '#000', fontWeight: 900, fontSize: mini ? 9 : 12, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #000', boxShadow: '0 0 12px rgba(245,196,0,.9)' }}>C</div>
+          <div style={{ position: 'absolute', top: mini ? 2 : 34, right: mini ? 2 : 8, height: mini ? 14 : 24, padding: mini ? '0 3px' : '0 8px', borderRadius: 999, background: 'linear-gradient(140deg,#fff1a8,#F5C400 55%,#b88a00)', color: '#000', fontWeight: 900, fontSize: mini ? 8 : 12, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #000`, boxShadow: paraImagem ? undefined : '0 0 12px rgba(245,196,0,.9)' }}>C 2×</div>
+        )}
+        {/* Estrela do herói (desce um degrau se ele também for o capitão) */}
+        {heroi && (
+          <div style={{ position: 'absolute', top: (mini ? 2 : 34) + (capitao ? (mini ? 16 : 28) : 0), right: mini ? 2 : 8, width: mini ? 15 : 24, height: mini ? 15 : 24, borderRadius: '50%', background: 'linear-gradient(140deg,#e0f2fe,#38bdf8)', color: '#04121c', fontWeight: 900, fontSize: mini ? 9 : 13, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #04121c`, boxShadow: paraImagem ? undefined : '0 0 12px rgba(56,189,248,.9)' }}>★</div>
         )}
 
         {/* Rodapé de vidro com o nome */}
         <div style={{
           position: 'absolute', left: 0, right: 0, bottom: 0, padding: mini ? '3px 2px' : '9px 6px 8px', textAlign: 'center',
-          background: rar === 'vazio' ? '#000' : 'linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.35))',
+          background: rar === 'vazio' ? '#000' : `${CARBONO}, linear-gradient(to top,rgba(0,0,0,.94),rgba(0,0,0,.5))`,
           borderTop: `1px solid ${R.brilho}`, backdropFilter: vidro('blur(8px)'),
         }}>
           <div style={{ color: rar === 'vazio' ? '#D4AF37' : '#fff', fontSize: mini ? 9 : (rar === 'vazio' ? 10 : 13), fontWeight: 900, textTransform: 'uppercase', lineHeight: 1.1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', letterSpacing: rar === 'vazio' ? 1 : 0 }}>
@@ -173,6 +186,8 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
             </div>
           )}
         </div>
+        {/* Filete interno: a luz bate no canto de cima, como metal chanfrado */}
+        {rar !== 'vazio' && <div style={{ position: 'absolute', inset: 0, borderRadius: d.r - 2, pointerEvents: 'none', border: '1px solid', borderColor: 'rgba(255,255,255,.65) rgba(255,255,255,.12) rgba(0,0,0,.6) rgba(255,255,255,.4)' }} />}
       </div>
     </button>
   );

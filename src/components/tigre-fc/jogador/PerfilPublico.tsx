@@ -181,8 +181,8 @@ export default function PerfilPublico({ id }: { id: string }) {
             <div className="flex justify-between text-[10px] font-black uppercase tracking-widest text-zinc-500">
               <span>Nv {p.nivel}</span><span>{fmt(Math.max(0, p.xpProximo - p.xp))} XP para o Nv {p.nivel + 1}</span>
             </div>
-            <div className="mt-1 h-2 overflow-hidden bg-white/10" style={{ clipPath: corte(3) }}>
-              <div className="h-full bg-gradient-to-r from-yellow-600 to-yellow-300" style={{ width: `${pct}%` }} />
+            <div className="tfc-xp mt-1 h-3">
+              <div className="tfc-xp-fill" style={{ width: `${pct}%` }} />
             </div>
           </div>
         </div>

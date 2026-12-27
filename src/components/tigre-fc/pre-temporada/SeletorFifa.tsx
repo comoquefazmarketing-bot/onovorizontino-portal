@@ -54,7 +54,7 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
   return (
     <div className="fixed inset-0 z-[2000] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6" onClick={onFechar}>
       <div onClick={(e) => e.stopPropagation()}
-        className="tfc-gaveta flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-zinc-950/90 backdrop-blur-2xl sm:max-w-3xl sm:rounded-3xl"
+        className="tfc-gaveta flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border border-white/10 tfc-carbono sm:max-w-3xl sm:rounded-3xl"
         style={{ boxShadow: '0 -10px 60px rgba(245,196,0,.15)' }}>
 
         {/* Cabeçalho */}
@@ -98,6 +98,7 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
                 {lista.map((a) => (
                   <div key={a.id} className={`relative ${emUso(a.id) ? 'opacity-40' : ''}`}>
                     <CardFifa tamanho="menu" atleta={a} selecionado={marcado === a.id}
+                      capitao={capitao && atual?.tipo === 'elenco' && atual.id === a.id} heroi={heroi && atual?.tipo === 'elenco' && atual.id === a.id}
                       onClick={() => !emUso(a.id) && setMarcado(a.id)} />
                     {emUso(a.id) && <span className="absolute inset-x-0 top-1/2 text-center text-[10px] font-black uppercase text-white">Já escalado</span>}
                   </div>

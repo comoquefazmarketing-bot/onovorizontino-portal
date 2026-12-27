@@ -5,7 +5,23 @@ import { PISTAS, lerProgresso, salvarProgresso, resolvidas, dePrimeira, type Pro
 import { registrarEvento } from '@/lib/analytics';
 import { comOrigem } from '@/lib/origem';
 
+/** Cronômetro da partida: só visual, não vale ponto nem fica salvo. */
+function Cronometro({ correndo }: { correndo: boolean }) {
+  const [seg, setSeg] = useState(0);
+  useEffect(() => {
+    if (!correndo) return;
+    const t = setInterval(() => setSeg((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, [correndo]);
+  return (
+    <span role="timer" aria-label="Tempo de jogo" className="tfc-crono tfc-vidro text-sm font-black" data-correndo={correndo}>
+      <i aria-hidden />{String(Math.floor(seg / 60)).padStart(2, '0')}:{String(seg % 60).padStart(2, '0')}
+    </span>
+  );
+}
+
 export default function DesafioPistas() {
+  const [partida, setPartida] = useState(0);
   const [p, setP] = useState<Progresso | null>(null);
   // O progresso mora no aparelho: só dá para ler depois de montar (evita diferença entre servidor e navegador).
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -20,18 +36,22 @@ export default function DesafioPistas() {
     setP(novo); salvarProgresso(novo);
     registrarEvento('desafio_chute', { pista: id, acertou: i === certa });
     if (resolvidas(novo) === PISTAS.length) registrarEvento('desafio_fim', { cravadas: dePrimeira(novo) });
+    if (resolvidas(novo) === PISTAS.length) import('canvas-confetti').then((m) => m.default({ particleCount: 140, spread: 85, origin: { y: .6 }, colors: ['#F5C400', '#FFE27A', '#B8860B', '#ffffff'], disableForReducedMotion: true })).catch(() => undefined);
   };
-  const recomecar = () => { setP({}); salvarProgresso({}); window.scrollTo({ top: 0 }); };
+  const recomecar = () => { setP({}); setPartida((n) => n + 1); salvarProgresso({}); window.scrollTo({ top: 0 }); };
   const zap = `Cravei ${cravadas} de ${PISTAS.length} no Desafio das 7 pistas do Tigre 🐯\nE você, acerta quantas de primeira?\n\n${comOrigem('https://www.onovorizontino.com.br/desafio', 'whatsapp', 'desafio-7-pistas')}`;
 
   return (
     <>
-      <div className="sticky z-20 -mx-4 mt-6 border-y border-white/10 bg-[#070707]/95 px-4 py-3" style={{ top: 'var(--shell-top, 0px)' }}>
+      <div className="sticky z-20 -mx-4 mt-6 border-y border-white/10 bg-[#070707]/75 backdrop-blur-xl px-4 py-3" style={{ top: 'var(--shell-top, 0px)' }}>
         <div className="flex items-center justify-between text-xs font-black uppercase tracking-widest" aria-live="polite">
           <span>{feitas} de {PISTAS.length} resolvidas</span><span className="text-[#F5C400]">{cravadas} de primeira</span>
         </div>
-        <div className="mt-2 flex gap-1" aria-hidden="true">
+        <div className="mt-2 flex items-center gap-3">
+        <div className="flex flex-1 gap-1" aria-hidden="true">
           {PISTAS.map((x) => <span key={x.id} className={`h-1.5 flex-1 ${prog[x.id]?.ok ? (prog[x.id].erros.length ? 'bg-zinc-400' : 'bg-[#F5C400]') : 'bg-white/15'}`} />)}
+        </div>
+        <Cronometro key={partida} correndo={Boolean(p) && !fim} />
         </div>
       </div>
 

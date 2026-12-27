@@ -172,8 +172,8 @@ function Tela({ s, onFechar }: { s: Subida; onFechar: () => void }) {
           <span className="pb-2 text-[11px] font-black uppercase tracking-[0.35em] text-zinc-400">Nível</span>
           <span className="text-6xl font-black italic tabular-nums leading-none text-yellow-400 [text-shadow:0_0_24px_rgba(245,196,0,.6)]">{nivel}</span>
         </div>
-        <div className="mt-3 h-2 w-56 overflow-hidden bg-white/10" style={{ clipPath: 'polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)' }}>
-          <div className="tfcup-mov h-full bg-gradient-to-r from-yellow-600 via-yellow-300 to-white" style={{ animation: `tfcup-barra .9s ${IMPACTO + 0.3}s ease-out both` }} />
+        <div className="tfc-xp mt-3 h-3 w-64" style={{ boxShadow: `0 0 26px ${cor}` }}>
+          <div className="tfcup-mov tfc-xp-fill" style={{ animation: `tfcup-barra .9s ${IMPACTO + 0.3}s ease-out both` }} />
         </div>
 
         {/* ações */}

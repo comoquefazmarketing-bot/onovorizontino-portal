@@ -499,3 +499,63 @@ html, body { overflow-x: clip; max-width: 100%; }
   .tfc-flash, .tfc-feixe, .tfc-telao, .tfc-tarja { animation: none; }
 }
 
+
+/* ── Tigre FC: visual de console (cards metálicos, campo noturno, HUD de vidro) ── */
+.tfc-vidro { background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03) 45%, rgba(0,0,0,.35)), rgba(10,11,14,.72); border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 10px 28px rgba(0,0,0,.45); backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%); }
+.tfc-carbono { background-color: #0a0b0d; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(0,0,0,.5) 0 2px, transparent 2px 5px); }
+
+/* Foil: arco-íris metálico que aparece no hover/toque e segue o dedo quando o card inclina */
+.card-fifa-foil { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: color-dodge; transition: opacity .3s; background: linear-gradient(115deg, transparent 18%, rgba(255,214,80,.55) 32%, rgba(120,255,214,.4) 44%, rgba(130,160,255,.45) 54%, rgba(255,130,220,.4) 64%, transparent 80%); background-size: 260% 260%; background-position: var(--gx, 50%) var(--gy, 50%); }
+.card-fifa:active .card-fifa-foil, .card-fifa[data-ativo='true'] .card-fifa-foil { opacity: .55; }
+@media (hover: hover) { .card-fifa:hover .card-fifa-foil { opacity: .55; } }
+.card-fifa[data-destaque]::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 1px #ffe27a, 0 0 18px 2px rgba(255,210,31,.8); animation: tfc-contorno 2.2s ease-in-out infinite; }
+.card-fifa[data-destaque='heroi']::after { box-shadow: 0 0 0 1px #bae6fd, 0 0 18px 2px rgba(56,189,248,.85); }
+
+/* Aura girando atrás do capitão (ouro) e do herói (ciano) no campo */
+.tfc-aura { position: absolute; inset: -20px -30px; border-radius: 50%; pointer-events: none; background: repeating-conic-gradient(rgba(255,214,60,.9) 0 9deg, transparent 9deg 30deg); -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent); mask-image: radial-gradient(closest-side, #000 35%, transparent); animation: tfc-aura 14s linear infinite; }
+.tfc-aura[data-tipo='heroi'] { background: repeating-conic-gradient(rgba(56,189,248,.9) 0 9deg, transparent 9deg 30deg); animation-direction: reverse; }
+@keyframes tfc-aura { to { transform: rotate(360deg); } }
+
+/* Base de luz de cada posição: é nela que o card encaixa */
+.tfc-base { position: absolute; left: 50%; top: 90%; width: 78px; height: 28px; border-radius: 50%; pointer-events: none; transform: translate(-50%,-50%); border: 1.5px solid rgba(255,255,255,.5); background: radial-gradient(closest-side, rgba(255,255,255,.22), transparent); transition: transform .2s, border-color .2s; }
+.tfc-base[data-tipo='vazio'] { border-color: rgba(255,210,31,.85); background: radial-gradient(closest-side, rgba(255,210,31,.35), transparent); animation: tfc-base 1.8s ease-in-out infinite; }
+.tfc-base[data-tipo='capitao'] { border-color: #ffd21f; background: radial-gradient(closest-side, rgba(255,210,31,.5), transparent); }
+.tfc-base[data-tipo='heroi'] { border-color: #38bdf8; background: radial-gradient(closest-side, rgba(56,189,248,.5), transparent); }
+@keyframes tfc-base { 50% { opacity: .4; } }
+.tfc-slot-alvo .tfc-base { border: 3px solid #ffe27a; transform: translate(-50%,-50%) scale(1.45); animation: none; }
+/* Card encaixado por ímã sobre o alvo */
+.tfc-ima .card-fifa { outline: 2px solid #ffe27a; outline-offset: 2px; }
+
+/* Campo noturno: linhas acesas e painéis de refletor */
+.tfc-linhas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; }
+.tfc-linhas .halo { stroke: #ffe27a; stroke-width: 7; opacity: .16; animation: tfc-linhas 4.5s ease-in-out infinite; }
+.tfc-linhas .fio { stroke: #fffdf0; stroke-width: 1.6; opacity: .8; }
+@keyframes tfc-linhas { 50% { opacity: .34; } }
+.tfc-refletor { position: absolute; top: 3%; width: 13%; height: 6.5%; border-radius: 4px; background: radial-gradient(circle, #fff 0 32%, rgba(255,246,205,.5) 46%, transparent 62%) 0 0 / 25% 50%, rgba(20,22,26,.9); box-shadow: 0 0 34px 12px rgba(255,247,214,.5); }
+
+/* Barra de XP com brilho dourado correndo */
+.tfc-xp { position: relative; overflow: hidden; border-radius: 999px; background: rgba(0,0,0,.55); box-shadow: inset 0 1px 3px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.1); }
+.tfc-xp-fill { position: relative; height: 100%; overflow: hidden; border-radius: inherit; background: linear-gradient(90deg, #8a6500, #f5c400 60%, #fff1a8); transform-origin: 0 50%; animation: tfc-xp-enche 1s cubic-bezier(.2,.8,.2,1) both; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+.tfc-xp-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.85) 50%, transparent 70%); transform: translateX(-100%); animation: m-brilho 2.8s 1s ease-in-out infinite; }
+@keyframes tfc-xp-enche { from { transform: scaleX(0); } }
+.tfc-xp-gomo { animation: tfc-xp-gomo .35s calc(var(--k) * 45ms) cubic-bezier(.2,1.3,.4,1) both; }
+@keyframes tfc-xp-gomo { from { transform: scaleY(.1); opacity: 0; } }
+
+/* Cronômetro: bate uma vez por segundo */
+.tfc-crono { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
+.tfc-crono i { width: 8px; height: 8px; border-radius: 50%; background: #f5c400; box-shadow: 0 0 10px #f5c400; }
+.tfc-crono[data-correndo='true'] { animation: tfc-crono 1s ease-out infinite; }
+@keyframes tfc-crono { 0% { transform: scale(1.09); } 35%, 100% { transform: none; } }
+
+/* Celebração em tela cheia */
+.tfc-celebra { background: radial-gradient(circle at 50% 40%, rgba(74,54,0,.94), rgba(6,6,8,.98) 68%); animation: pe-fade .25s ease both; }
+.tfc-celebra-raios { position: fixed; left: 50%; top: 42%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax; pointer-events: none; background: repeating-conic-gradient(rgba(245,196,0,.2) 0 5deg, transparent 5deg 15deg); -webkit-mask-image: radial-gradient(circle, #000, transparent 45%); mask-image: radial-gradient(circle, #000, transparent 45%); animation: tfc-aura 40s linear infinite; }
+.tfc-celebra-titulo { text-shadow: 0 0 34px rgba(245,196,0,.7); animation: tfc-celebra-bate .5s .12s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes tfc-celebra-bate { from { transform: scale(2.2); opacity: 0; } }
+.tfc-celebra-cards > * { animation: tfc-celebra-carta .6s .4s cubic-bezier(.2,.9,.3,1.2) backwards; }
+.tfc-celebra-cards > *:nth-child(2) { animation-delay: .54s; }
+@keyframes tfc-celebra-carta { from { transform: perspective(620px) translateY(60px) rotateY(120deg); opacity: 0; } }
+.tfc-celebra-item { animation: tfc-sobe .4s .75s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .card-fifa[data-destaque]::after, .tfc-aura, .tfc-base[data-tipo], .tfc-linhas .halo, .tfc-xp-fill, .tfc-xp-fill::after, .tfc-xp-gomo, .tfc-crono[data-correndo='true'], .tfc-celebra, .tfc-celebra-raios, .tfc-celebra-titulo, .tfc-celebra-cards > *, .tfc-celebra-item { animation: none; }
+}

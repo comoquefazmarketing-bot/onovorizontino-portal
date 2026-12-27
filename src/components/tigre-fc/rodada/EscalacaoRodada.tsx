@@ -20,6 +20,7 @@ import ArteRodada, { type DadosArteRodada } from './ArteRodada';
 import ArteEscalacao, { type DadosArteEscalacao } from './ArteEscalacao';
 import DuelosDaRodada from '../duelo/DuelosDaRodada';
 import { CLUBE } from '@/data/clube';
+import Celebracao from '../Celebracao';
 
 const EntradaEmCampo = dynamic(() => import('../arena/EntradaEmCampo'), { ssr: false });
 
@@ -71,7 +72,7 @@ function Contagem({ ate }: { ate: string }) {
   const falta = Math.max(0, new Date(ate).getTime() - agora);
   const d = Math.floor(falta / 86400000), h = Math.floor(falta / 3600000) % 24, m = Math.floor(falta / 60000) % 60, s = Math.floor(falta / 1000) % 60;
   const cel = (v: number, r: string) => (
-    <span className="flex min-w-[56px] flex-col items-center rounded-lg border border-yellow-500/30 bg-gradient-to-b from-zinc-900 to-black px-2 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,.08)]">
+    <span className="flex min-w-[56px] flex-col items-center tfc-vidro rounded-lg px-2 py-1.5">
       <b className="text-2xl font-black italic tabular-nums text-white">{String(v).padStart(2, '0')}</b>
       <span className="text-[9px] font-black uppercase tracking-widest text-zinc-500">{r}</span>
     </span>
@@ -104,6 +105,8 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
   const [aviso, setAviso] = useState<{ tipo: 'ok' | 'erro'; texto: string } | null>(null);
 
   const [entrada, setEntrada] = useState(false);
+  const [celebrar, setCelebrar] = useState(false);
+  const celebrarDepois = useRef(false); // 1ª confirmação: a celebração vem depois da entrada em campo
 
   const chaveRascunho = (id: string) => `tfc27:rodada:${id}`;
 
@@ -249,9 +252,11 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
         setAviso({ tipo: 'ok', texto: 'Escalação salva! Dá para mudar até o apito inicial.' });
         vibrar([30, 50, 80]); som.confirmar();
         // Primeira vez que confirma nesta rodada: o time entra em campo (dá para pular; depois, só pelo botão)
-        if (!dados?.minha && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => setEntrada(true), 900);
+        if (!dados?.minha && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          celebrarDepois.current = true; setTimeout(() => setEntrada(true), 900);
+          import('canvas-confetti').then((m) => m.default({ particleCount: 90, spread: 70, origin: { y: 0.8 }, colors: ['#F5C400', '#fff', '#000'] })).catch(() => {});
+        } else setCelebrar(true);
         if (d.xp) mostrarXp(d.xp);
-        import('canvas-confetti').then((m) => m.default({ particleCount: 90, spread: 70, origin: { y: 0.8 }, colors: ['#F5C400', '#fff', '#000'] })).catch(() => {});
         carregar();
       } else setAviso({ tipo: 'erro', texto: d.motivo ?? 'Não deu certo agora. Tente de novo.' });
     } catch { setAviso({ tipo: 'erro', texto: 'Sem conexão. Sua escalação ficou salva neste aparelho.' }); }
@@ -282,11 +287,20 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
 
   const casa = partida.mando === 'casa';
   const processada = partida.status === 'processada';
+  const arteEscalacao: DadosArteEscalacao = {
+    competicao: nomeCompeticao(partida.competicao), rodada: partida.rodada, adversario: partida.adversario, casa,
+    formacao: est.formacao, palpite: { nov: est.nov, adv: est.adv },
+    slots, capitao: est.capitao, heroi: est.heroi,
+    banco: est.reservas.filter(Boolean).map((id) => ATLETA[id]).filter(Boolean),
+    nome: dados.eu?.nome ?? 'Torcedor', avatar: dados.eu?.avatar ?? null,
+  };
+  const noSlot = (slot: string | null) => (slot ? ATLETA[est.escolhas[slot]] : undefined);
+  const capAtleta = noSlot(est.capitao), heroiAtleta = noSlot(est.heroi);
 
   return (
     <Caixa>
       {/* Cabeçalho da partida: tela de confronto de game (escudo × escudo, VS ou placar no meio) */}
-      <section className="relative overflow-hidden rounded-3xl border border-yellow-500/25 bg-black p-4 md:p-7">
+      <section className="relative overflow-hidden tfc-carbono rounded-3xl border border-yellow-500/25 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_18px_50px_rgba(0,0,0,.6)] md:p-7">
         {/* metades: Tigre em amarelo, adversário em cinza, cortadas na diagonal */}
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: casa
           ? 'linear-gradient(105deg, rgba(245,196,0,.22) 0%, rgba(245,196,0,.06) 47%, rgba(255,255,255,.05) 53%, rgba(255,255,255,.02) 100%)'
@@ -311,7 +325,7 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
               <p className={`mt-1 text-[9px] font-black uppercase tracking-[0.3em] ${time === CLUBE ? 'text-yellow-500' : 'text-zinc-500'}`}>{k === 0 ? 'Mandante' : 'Visitante'}</p>
             </div>
           ))}
-          <div className="order-2 flex flex-col items-center px-1">
+          <div className="tfc-vidro order-2 flex flex-col items-center rounded-2xl px-3 py-3">
             {processada ? (
               <p className="text-[clamp(2rem,10vw,3.5rem)] font-black italic leading-none tabular-nums">
                 {casa ? partida.placarNov : partida.placarAdv}<span className="mx-1 text-yellow-500">×</span>{casa ? partida.placarAdv : partida.placarNov}
@@ -372,14 +386,14 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
               </div>
             )}
             <div className="rounded-2xl bg-[#050505] p-3">
-              <Campo3D formacao={est.formacao} slots={slots} capitao={est.capitao} selecionado={slotAberto}
+              <Campo3D formacao={est.formacao} slots={slots} capitao={est.capitao} heroi={est.heroi} selecionado={slotAberto}
                 onTocar={(id) => editavel && setSlotAberto(id)}
                 onMover={(id, p) => editavel && setAjustes((a) => ({ ...a, [id]: p }))}
                 onTrocar={(a, b) => editavel && trocar(a, b)} />
             </div>
 
             {/* Banco de reservas */}
-            <div className="mt-3 rounded-2xl border border-white/10 bg-white/[.03] p-3">
+            <div className="tfc-vidro mt-3 rounded-2xl p-3">
               <div className="flex items-baseline justify-between px-1">
                 <span className="text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">Banco · {noBanco}/{MAX_RESERVAS}</span>
                 <span className="text-[10px] text-zinc-500">Reserva que entrar em campo pontua</span>
@@ -406,7 +420,7 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
           </div>
 
           <div className="space-y-4">
-            <div className="rounded-2xl border border-white/10 bg-white/[.03] p-4">
+            <div className="tfc-vidro rounded-2xl p-4">
               <div className="flex items-baseline justify-between">
                 <span className="text-sm font-black uppercase">Escalados</span>
                 <span className="text-2xl font-black italic text-yellow-500">{preenchidos}<span className="text-base text-zinc-500">/11</span></span>
@@ -420,7 +434,7 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
             </div>
 
             {/* Palpite */}
-            <div className="rounded-2xl border border-white/10 bg-white/[.03] p-4">
+            <div className="tfc-vidro rounded-2xl p-4">
               <span className="text-sm font-black uppercase">Palpite de placar</span>
               <p className="text-xs text-zinc-500">Placar exato +15 · resultado certo +5</p>
               <div className="mt-3 flex items-center justify-center gap-3">
@@ -453,13 +467,7 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
             {dados.minha && preenchidos === 11 && est.capitao && est.heroi && (
               <>
               <button type="button" onClick={() => setEntrada(true)} className="btn-arcade w-full rounded-xl py-4 text-sm font-black uppercase tracking-widest">▶ Ver meu time entrar em campo</button>
-              <CompartilharEscalacao texto={textoDesafio} arte={{
-                competicao: nomeCompeticao(partida.competicao), rodada: partida.rodada, adversario: partida.adversario, casa: partida.mando === 'casa',
-                formacao: est.formacao, palpite: { nov: est.nov, adv: est.adv },
-                slots, capitao: est.capitao, heroi: est.heroi,
-                banco: est.reservas.filter(Boolean).map((id) => ATLETA[id]).filter(Boolean),
-                nome: dados.eu?.nome ?? 'Torcedor', avatar: dados.eu?.avatar ?? null,
-              }} />
+              <CompartilharEscalacao texto={textoDesafio} arte={arteEscalacao} />
               </>
             )}
             {dados.logado && !processada && <DuelosDaRodada partidaId={partida.id} aberta={editavel} />}
@@ -472,8 +480,16 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
         </div>
       )}
 
-      {entrada && <EntradaEmCampo slots={slots} capitao={est.capitao} nomeTime={dados.eu?.nome ? `Time de ${dados.eu.nome.split(' ')[0]}` : 'Meu time'} rotuloAcao="Compartilhar meu time" onFechar={() => setEntrada(false)}
+      {entrada && <EntradaEmCampo slots={slots} capitao={est.capitao} nomeTime={dados.eu?.nome ? `Time de ${dados.eu.nome.split(' ')[0]}` : 'Meu time'} rotuloAcao="Compartilhar meu time" onFechar={() => { setEntrada(false); if (celebrarDepois.current) { celebrarDepois.current = false; setCelebrar(true); } }}
         onCompartilhar={() => document.getElementById('compartilhar-escalacao')?.scrollIntoView({ behavior: 'smooth', block: 'center' })} />}
+
+      {celebrar && !entrada && (
+        <Celebracao selo={`${nomeCompeticao(partida.competicao)} · Rodada ${partida.rodada}`} titulo="Escalação confirmada" linha={`${est.formacao} contra ${partida.adversario}. Dá para mudar até o apito inicial.`}
+          cards={capAtleta && heroiAtleta && capAtleta.id === heroiAtleta.id ? [{ atleta: capAtleta, capitao: true, heroi: true }]
+            : [...(capAtleta ? [{ atleta: capAtleta, capitao: true }] : []), ...(heroiAtleta ? [{ atleta: heroiAtleta, heroi: true }] : [])]}
+          arte={(ref) => <ArteEscalacao ref={ref} d={arteEscalacao} />} arquivo={`tigre-fc-escalacao-r${partida.rodada}`}
+          tituloEnvio="Minha escalação no Tigre FC" texto={textoDesafio} onFechar={() => setCelebrar(false)} />
+      )}
 
       {bancoAberto !== null && editavel && (() => {
         const i = bancoAberto;
@@ -592,6 +608,19 @@ function PainelResultado({ r, partida }: { r: Resultado; partida: Partida }) {
   }, [linhas.length]);
   const parcial = reveladas >= linhas.length ? r.total : linhas.slice(0, reveladas).reduce((t, [, p]) => t + p, 0);
 
+  // Vitória do Tigre: celebração uma vez por partida, depois que todos os pontos entraram
+  const [vitoria, setVitoria] = useState(false);
+  const venceu = (partida.placarNov ?? 0) > (partida.placarAdv ?? 0);
+  const tudoRevelado = linhas.length > 0 && reveladas >= linhas.length;
+  useEffect(() => {
+    if (!venceu || !tudoRevelado) return;
+    const chave = `tfc27:vitoria:${partida.id}`;
+    try { if (localStorage.getItem(chave)) return; } catch { return; }
+    const t = setTimeout(() => { try { localStorage.setItem(chave, '1'); } catch { /* sem storage */ } setVitoria(true); }, 1100);
+    return () => clearTimeout(t);
+  }, [venceu, tudoRevelado, partida.id]);
+  const capitaoAtleta = r.capitao ? ATLETA[r.capitao.id] : undefined;
+
   const arte: DadosArteRodada = {
     competicao: comp, rodada: partida.rodada, adversario: partida.adversario, casa: partida.mando === 'casa',
     placarNov: partida.placarNov ?? 0, placarAdv: partida.placarAdv ?? 0,
@@ -658,6 +687,12 @@ function PainelResultado({ r, partida }: { r: Resultado; partida: Partida }) {
       <div aria-hidden style={{ position: 'fixed', left: -99999, top: 0, pointerEvents: 'none' }}>
         <ArteRodada ref={arteRef} d={arte} />
       </div>
+      {vitoria && (
+        <Celebracao selo={`${comp} · Rodada ${partida.rodada}`} titulo="Vitória do Tigre" linha={`${CLUBE} ${partida.placarNov} × ${partida.placarAdv} ${partida.adversario}. Você fez ${r.total} pontos.`}
+          cards={capitaoAtleta ? [{ atleta: capitaoAtleta, capitao: true }] : []}
+          arte={(ref) => <ArteRodada ref={ref} d={arte} />} arquivo={`tigre-fc-rodada-${partida.rodada}`}
+          tituloEnvio="Minha rodada no Tigre FC" texto={provocacao} onFechar={() => setVitoria(false)} />
+      )}
     </section>
   );
 }
@@ -668,7 +703,7 @@ function Placar({ rotulo, valor, editavel, mudar }: { rotulo: string; valor: num
       <span className="max-w-[110px] truncate text-[10px] font-black uppercase tracking-widest text-zinc-400">{rotulo}</span>
       <div className="flex items-center gap-1">
         {editavel && <button type="button" aria-label={`Menos um gol para ${rotulo}`} onClick={() => { som.conta(Math.max(0, valor - 1)); vibrar(10); mudar(Math.max(0, valor - 1)); }} className="h-11 w-11 rounded-full border border-white/15 text-xl font-black">−</button>}
-        <span className="w-12 text-center text-4xl font-black italic tabular-nums">{valor}</span>
+        <span className="tfc-vidro w-14 rounded-lg py-1 text-center text-4xl font-black italic tabular-nums">{valor}</span>
         {editavel && <button type="button" aria-label={`Mais um gol para ${rotulo}`} onClick={() => { som.conta(valor + 1); vibrar(10); mudar(Math.min(15, valor + 1)); }} className="h-11 w-11 rounded-full border border-yellow-500/50 text-xl font-black text-yellow-400">+</button>}
       </div>
     </div>

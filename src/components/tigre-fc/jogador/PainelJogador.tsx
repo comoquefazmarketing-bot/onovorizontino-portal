@@ -120,7 +120,7 @@ export default function PainelJogador() {
             </div>
             <div className="mt-2 flex gap-1" aria-label={`${eu.pct}% do nível`}>
               {Array.from({ length: 20 }).map((_, k) => (
-                <span key={k} className={`h-3 flex-1 ${k < Math.round(eu.pct / 5) ? 'bg-yellow-400 shadow-[0_0_10px_rgba(245,196,0,.6)]' : 'bg-white/10'}`} style={{ clipPath: 'polygon(30% 0,100% 0,70% 100%,0 100%)' }} />
+                <span key={k} className={`tfc-xp-gomo h-3 flex-1 ${k < Math.round(eu.pct / 5) ? 'bg-yellow-400 shadow-[0_0_10px_rgba(245,196,0,.6)]' : 'bg-white/10'}`} style={{ clipPath: 'polygon(30% 0,100% 0,70% 100%,0 100%)', ['--k' as string]: k }} />
               ))}
             </div>
             {proxima && (
