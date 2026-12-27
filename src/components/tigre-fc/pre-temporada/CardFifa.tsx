@@ -44,17 +44,15 @@ export const FUNDO_FOTO: Record<Raridade, string> = {
 /** Trama de fibra de carbono (só gradiente: sai igual na imagem de compartilhar). */
 const CARBONO = 'repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(0,0,0,.4) 0 2px, transparent 2px 5px)';
 
-/** Identidade de cor por setor do campo (goleiro âmbar, defesa ciano, meio verde, ataque magenta). */
-export const COR_POSICAO: Record<string, string> = { GOL: '#FF9F0A', ZAG: '#00F0FF', LAT: '#00F0FF', VOL: '#00FF66', MEI: '#00FF66', ATA: '#B829FF' };
+/** Identidade de cor por setor do campo, em tons sóbrios (goleiro âmbar, defesa azul-aço, meio sálvia, ataque violeta). */
+export const COR_POSICAO: Record<string, string> = { GOL: '#D9A441', ZAG: '#5B9BB5', LAT: '#5B9BB5', VOL: '#62A583', MEI: '#62A583', ATA: '#9A80C6' };
+/** Padrão único dos cards: grafite fosco, borda fina na cor do setor; o capitão é o único dourado. */
+export const GRAFITE = '#0D1117', OURO_CAPITAO = '#E0B84C', COR_HEROI = '#CF6679';
 type Tom = Omit<(typeof RARIDADE)['ouro'], 'selo'> & { foto: string };
-const tom = (c: string, rgb: string, claro: string, escuro: string): Tom => ({
-  borda: `linear-gradient(140deg,#fff,${c} 20%,${escuro} 42%,${claro} 56%,${c} 78%,#fff)`, brilho: `rgba(${rgb},.7)`,
-  fundo: `linear-gradient(165deg,rgba(${rgb},.3),rgba(5,5,10,.95) 70%)`, texto: claro, foto: `radial-gradient(circle at 50% 30%, #fff 0%, ${claro} 22%, ${c} 68%, ${escuro} 100%)`,
+const tom = (c: string): Tom => ({
+  borda: `linear-gradient(160deg, color-mix(in srgb, ${c} 78%, #fff), ${c} 40%, color-mix(in srgb, ${c} 62%, ${GRAFITE}))`, brilho: `${c}4d`,
+  fundo: GRAFITE, texto: `color-mix(in srgb, ${c} 72%, #fff)`, foto: `radial-gradient(circle at 50% 30%, #fff 0%, #d8dde3 45%, ${c} 100%)`,
 });
-const TOM: Record<string, Tom> = {
-  '#FF9F0A': tom('#FF9F0A', '255,159,10', '#FFD79A', '#7A3E00'), '#00F0FF': tom('#00F0FF', '0,240,255', '#A6FAFF', '#00606B'),
-  '#00FF66': tom('#00FF66', '0,255,102', '#A8FFC8', '#006B2B'), '#B829FF': tom('#B829FF', '184,41,255', '#E3B3FF', '#4B0080'),
-};
 
 export function raridadeDe(a: Atleta2027): Raridade {
   if (a.status === 'renovado') return 'neon';
@@ -90,7 +88,8 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
   const rar: Raridade = atleta ? (capitao ? 'lenda' : heroi ? 'heroi' : raridadeDe(atleta)) : sonho ? 'sonho' : 'vazio';
   const corPos = COR_POSICAO[atleta?.posicao ?? sonho?.posicao ?? ''];
   // A cor vem da posição; a raridade fica no selo (contrato, lenda, herói)
-  const R = rar !== 'vazio' && corPos ? { ...TOM[corPos], selo: RARIDADE[rar].selo } : { ...RARIDADE[rar], foto: FUNDO_FOTO[rar] };
+  const corCard = capitao ? OURO_CAPITAO : heroi ? COR_HEROI : corPos;
+  const R = rar !== 'vazio' && corCard ? { ...tom(corCard), selo: RARIDADE[rar].selo } : { ...RARIDADE[rar], foto: FUNDO_FOTO[rar] };
   const inclina = !mini && !paraImagem && rar !== 'vazio';
   const negociando = emNegociacao(atleta?.id);
   const ativo = selecionado || capitao || heroi || arrastando;
@@ -119,21 +118,21 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
       data-destaque={paraImagem ? undefined : capitao ? 'capitao' : heroi ? 'heroi' : undefined}
       data-ativo={ativo && !paraImagem ? 'true' : 'false'}
       style={{
-        ['--tom' as string]: corPos,
-        width: d.w, height: d.h, borderRadius: d.r, padding: rar === 'vazio' ? 1 : 2, flexShrink: 0, position: 'relative',
+        ['--tom' as string]: corCard,
+        width: d.w, height: d.h, borderRadius: d.r, padding: 1.5, flexShrink: 0, position: 'relative',
         background: R.borda, cursor: onClick ? 'pointer' : 'default',
         // Só o mini-card do campo bloqueia o gesto (é arrastado); nos outros o dedo rola a fileira normalmente
         touchAction: mini ? 'none' : 'manipulation',
         // Na imagem de compartilhar o iPhone desenha box-shadow como retângulo: quem usa paraImagem põe o brilho por fora.
         boxShadow: paraImagem ? undefined : ativo
-          ? `0 0 0 1px rgba(255,255,255,.25), 0 0 ${mini ? 14 : 26}px ${R.brilho}, 0 ${mini ? 6 : 14}px ${mini ? 14 : 30}px rgba(0,0,0,.6)`
+          ? `0 0 ${mini ? 10 : 18}px ${R.brilho}, 0 ${mini ? 4 : 12}px ${mini ? 10 : 26}px rgba(0,0,0,.55)`
           : `0 ${mini ? 4 : 10}px ${mini ? 10 : 24}px rgba(0,0,0,.55)`,
         transform: arrastando ? 'scale(1.12) rotate(-2deg)' : undefined,
         transition: 'box-shadow .25s, transform .2s',
       }}>
       <div style={{
-        position: 'relative', width: '100%', height: '100%', borderRadius: d.r - 2, overflow: 'hidden',
-        background: rar === 'vazio' ? R.fundo : `${CARBONO}, ${R.fundo}`, backdropFilter: vidro('blur(14px) saturate(160%)'), WebkitBackdropFilter: vidro('blur(14px) saturate(160%)'),
+        position: 'relative', width: '100%', height: '100%', borderRadius: d.r - 1.5, overflow: 'hidden',
+        background: rar === 'vazio' ? GRAFITE : `${CARBONO}, ${R.fundo}`, backdropFilter: vidro('blur(14px) saturate(160%)'), WebkitBackdropFilter: vidro('blur(14px) saturate(160%)'),
       }}>
         {/* Arte do card vazio: Novorizontino + FURIA */}
         {rar === 'vazio' && (
@@ -142,21 +141,21 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
 
         {/* Foto ou iniciais */}
         {(atleta?.foto || sonho?.foto) ? (
-          <div style={{ position: 'absolute', inset: 0, zIndex: 0, background: recortada ? '#05050A' : R.foto }}>
+          <div style={{ position: 'absolute', inset: 0, zIndex: 0, background: recortada ? GRAFITE : R.foto }}>
             {/* z-0: brilho neon e cyber-grid da posição atrás do jogador (só eles acendem no hover/toque) */}
-            <div className="tfc-card-fundo" style={{ position: 'absolute', inset: 0, zIndex: 0, background: `radial-gradient(circle at 50% 36%, ${corPos ? `${corPos}cc` : R.brilho} 0%, ${corPos ? `${corPos}33` : 'transparent'} 46%, transparent 76%)` }} />
-            <div className="tfc-card-grid" style={{ position: 'absolute', inset: 0, zIndex: 0, background: `linear-gradient(${corPos ? `${corPos}59` : 'rgba(255,255,255,.18)'} 1px, transparent 1px) 0 0 / 100% ${mini ? 7 : 14}px, linear-gradient(90deg, ${corPos ? `${corPos}59` : 'rgba(255,255,255,.18)'} 1px, transparent 1px) 0 0 / ${mini ? 7 : 14}px 100%` }} />
+            <div className="tfc-card-fundo" style={{ position: 'absolute', inset: 0, zIndex: 0, background: `radial-gradient(circle at 50% 36%, ${corCard ? `${corCard}33` : R.brilho} 0%, ${corCard ? `${corCard}12` : 'transparent'} 48%, transparent 78%)` }} />
+            <div className="tfc-card-grid" style={{ position: 'absolute', inset: 0, zIndex: 0, background: `linear-gradient(${corCard ? `${corCard}14` : 'rgba(255,255,255,.08)'} 1px, transparent 1px) 0 0 / 100% ${mini ? 7 : 14}px, linear-gradient(90deg, ${corCard ? `${corCard}14` : 'rgba(255,255,255,.08)'} 1px, transparent 1px) 0 0 / ${mini ? 7 : 14}px 100%` }} />
             <div className="card-fifa-reflexo" style={{ zIndex: 1 }} />
             {inclina && <div className="card-fifa-holo" style={{ zIndex: 1 }} />}
-            {!paraImagem && <div className="card-fifa-foil" style={{ zIndex: 1 }} />}
+            {inclina && <div className="card-fifa-foil" style={{ zIndex: 1 }} />}
             {/* z-10: foto recortada em cores naturais, sem filtro nem mistura de cor */}
             <img src={fotoCard} alt="" draggable={false} loading={paraImagem ? undefined : 'lazy'} decoding="async"
-              style={{ position: 'absolute', inset: 0, zIndex: 10, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', mixBlendMode: recortada ? undefined : 'multiply', maskImage: 'linear-gradient(to bottom,#000 62%,transparent 96%)', WebkitMaskImage: 'linear-gradient(to bottom,#000 62%,transparent 96%)' }} />
+              style={{ position: 'absolute', left: 0, top: mini ? 9 : 0, zIndex: 10, width: '100%', height: mini ? 'calc(100% - 9px)' : '100%', objectFit: 'cover', objectPosition: 'center top', mixBlendMode: recortada ? undefined : 'multiply', maskImage: 'linear-gradient(to bottom,#000 62%,transparent 96%)', WebkitMaskImage: 'linear-gradient(to bottom,#000 62%,transparent 96%)' }} />
             {/* escurece só a base para o nome ler bem */}
             <div style={{ position: 'absolute', inset: 0, zIndex: 11, background: 'linear-gradient(to bottom, transparent 62%, rgba(0,0,0,.55) 100%)' }} />
           </div>
         ) : rar !== 'vazio' ? (
-          <div style={{ position: 'absolute', top: '24%', left: 0, right: 0, textAlign: 'center', color: R.texto, fontSize: mini ? 20 : 46, fontWeight: 900, fontStyle: 'italic', textShadow: `0 0 18px ${R.brilho}` }}>
+          <div style={{ position: 'absolute', top: '24%', left: 0, right: 0, textAlign: 'center', color: R.texto, fontSize: mini ? 20 : 46, fontWeight: 900, fontStyle: 'italic', textShadow: '0 1px 3px rgba(0,0,0,.8)' }}>
             {iniciais(nome)}
           </div>
         ) : null}
@@ -164,7 +163,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
         {/* Reflexo de vidro + brilho dourado que segue o dedo */}
         {!temFoto && <div className="card-fifa-reflexo" />}
         {!temFoto && inclina && <div className="card-fifa-holo" />}
-        {!temFoto && !paraImagem && rar !== 'vazio' && <div className="card-fifa-foil" />}
+        {!temFoto && inclina && <div className="card-fifa-foil" />}
 
         {/* Topo: posição + número */}
         {rar !== 'vazio' && (
@@ -172,7 +171,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
             {!mini && atleta?.numero != null && (
               <div style={{ color: recortada ? '#fff' : '#0a0a0a', fontSize: 26, fontWeight: 900, fontStyle: 'italic', textShadow: recortada ? `0 0 8px ${R.brilho}, 0 1px 2px #000` : '0 1px 0 rgba(255,255,255,.5)' }}>{atleta.numero}</div>
             )}
-            <div style={{ color: temFoto && !recortada ? '#0a0a0a' : R.texto, fontSize: mini ? 8 : 10, fontWeight: 900, letterSpacing: 1, textShadow: recortada ? '0 1px 2px #000' : undefined }}>{pos}</div>
+            <div style={{ color: temFoto && !recortada ? '#0a0a0a' : R.texto, fontSize: mini ? 7.5 : 10, fontWeight: 900, letterSpacing: mini ? .4 : 1, textShadow: recortada ? '0 1px 2px #000' : undefined }}>{pos}</div>
           </div>
         )}
 
@@ -190,21 +189,21 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
 
         {/* Braçadeira */}
         {capitao && (
-          <div style={{ position: 'absolute', top: mini ? 2 : 54, ...(mini ? { right: 2 } : { left: 8 }), height: mini ? 14 : 24, padding: mini ? '0 3px' : '0 8px', borderRadius: 3, transform: 'skewX(-10deg)', background: '#07080C', color: '#FFD600', fontWeight: 900, fontSize: mini ? 8 : 12, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #FFD600`, boxShadow: paraImagem ? undefined : '0 0 10px #FFD600, inset 0 0 6px rgba(255,214,0,.45)' }}>{mini ? '2×' : 'C 2×'}</div>
+          <div style={{ position: 'absolute', top: mini ? 2 : 54, ...(mini ? { right: 2 } : { left: 8 }), height: mini ? 14 : 24, padding: mini ? '0 3px' : '0 8px', borderRadius: 3, transform: 'skewX(-10deg)', background: OURO_CAPITAO, color: GRAFITE, fontWeight: 900, fontSize: mini ? 8 : 12, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #F3DB94`, boxShadow: paraImagem ? undefined : '0 1px 4px rgba(0,0,0,.6)' }}>{mini ? '2×' : 'C 2×'}</div>
         )}
         {/* Estrela do herói (desce um degrau se ele também for o capitão) */}
         {heroi && (
-          <div style={{ position: 'absolute', top: (mini ? 2 : 54) + (capitao ? (mini ? 16 : 28) : 0), ...(mini ? { right: 2 } : { left: 8 }), width: mini ? 15 : 24, height: mini ? 15 : 24, borderRadius: 3, transform: 'skewX(-10deg)', background: '#07080C', color: '#FF3B6B', fontWeight: 900, fontSize: mini ? 9 : 13, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #FF3B6B`, boxShadow: paraImagem ? undefined : '0 0 10px #FF3B6B, inset 0 0 6px rgba(255,59,107,.45)' }}>★</div>
+          <div style={{ position: 'absolute', top: (mini ? 2 : 54) + (capitao ? (mini ? 16 : 28) : 0), ...(mini ? { right: 2 } : { left: 8 }), width: mini ? 15 : 24, height: mini ? 15 : 24, borderRadius: 3, transform: 'skewX(-10deg)', background: GRAFITE, color: COR_HEROI, fontWeight: 900, fontSize: mini ? 9 : 13, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid ${COR_HEROI}`, boxShadow: paraImagem ? undefined : '0 1px 4px rgba(0,0,0,.6)' }}>★</div>
         )}
 
         {/* Rodapé de vidro com o nome */}
         <div style={{
-          position: 'absolute', left: 0, right: 0, bottom: 0, padding: mini ? '3px 2px' : '9px 6px 8px', textAlign: 'center',
-          background: rar === 'vazio' ? '#000' : `${CARBONO}, linear-gradient(to top,rgba(0,0,0,.94),rgba(0,0,0,.5))`,
+          position: 'absolute', left: 0, right: 0, bottom: 0, minHeight: mini ? 16 : undefined, display: mini ? 'grid' : undefined, alignContent: 'center', padding: mini ? '2px 1px' : '9px 6px 8px', textAlign: 'center',
+          background: GRAFITE,
           borderTop: `1px solid ${R.brilho}`, backdropFilter: vidro('blur(8px)'),
         }}>
-          <div style={{ color: rar === 'vazio' ? '#D4AF37' : '#fff', fontSize: mini ? 9 : (rar === 'vazio' ? 10 : 13), fontWeight: 900, textTransform: 'uppercase', lineHeight: 1.1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', letterSpacing: rar === 'vazio' ? 1 : 0 }}>
-            {rar === 'vazio' ? (mini ? '+' : vazioLabel) : nome}
+          <div style={{ color: rar === 'vazio' ? '#D4AF37' : '#fff', fontSize: mini ? Math.max(6.3, Math.min(9, 72 / Math.max(1, nome.length))) : (rar === 'vazio' ? 10 : 13), fontWeight: 900, textTransform: 'uppercase', lineHeight: 1.1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', letterSpacing: rar === 'vazio' ? 1 : 0 }}>
+            {rar === 'vazio' ? (mini ? (vazioLabel === 'A anunciar' ? '+' : `+ ${vazioLabel}`) : vazioLabel) : nome}
           </div>
           {!mini && rar !== 'vazio' && (
             <div style={{ color: R.texto, fontSize: 9, fontWeight: 700, marginTop: 2, textTransform: 'uppercase', letterSpacing: 1, opacity: .9 }}>
@@ -213,7 +212,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
           )}
         </div>
         {/* Filete interno: a luz bate no canto de cima, como metal chanfrado */}
-        {rar !== 'vazio' && <div style={{ position: 'absolute', inset: 0, borderRadius: d.r - 2, pointerEvents: 'none', border: '1px solid', borderColor: 'rgba(255,255,255,.65) rgba(255,255,255,.12) rgba(0,0,0,.6) rgba(255,255,255,.4)' }} />}
+        {rar !== 'vazio' && <div style={{ position: 'absolute', inset: 0, borderRadius: d.r - 1.5, pointerEvents: 'none', border: '1px solid', borderColor: 'rgba(255,255,255,.16) rgba(255,255,255,.05) rgba(0,0,0,.4) rgba(255,255,255,.08)' }} />}
       </div>
     </button>
   );

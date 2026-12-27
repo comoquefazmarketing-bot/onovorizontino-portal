@@ -665,3 +665,17 @@ body:has(.tfc-atmos), .tfc-atmos ~ main { background: transparent; }
 .tfc-linha-eu { background: linear-gradient(90deg, rgba(0,240,255,.16), rgba(0,240,255,.04)); outline: 1.5px solid #00F0FF; outline-offset: -1.5px; animation: tfc-eu 2.2s ease-in-out infinite; }
 @keyframes tfc-eu { 50% { outline-color: rgba(0,240,255,.4); } }
 @media (prefers-reduced-motion: reduce) { .tfc-tier[data-tier='Topo'], .tfc-tier-txt[data-tier='Topo'], .tfc-linha[data-tier='Topo'], .tfc-linha-eu { animation: none; } }
+
+/* ── Tigre FC: padrão único dos cards (grafite fosco, borda de 1,5px, brilho discreto, capitão dourado) ── */
+.card-fifa { --n: var(--tom, #5B9BB5); }
+.card-fifa[data-neon]::before, .card-fifa:hover::before { display: none; }
+.card-fifa[data-destaque]::after, .card-fifa[data-destaque='heroi']::after { inset: -3px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--n) 55%, transparent); box-shadow: 0 0 6px color-mix(in srgb, var(--n) 20%, transparent); animation: none; }
+.card-fifa-3d[data-destaque]::after { border-radius: 19px; }
+.card-fifa[data-especial='true']:not([data-destaque])::after { box-shadow: 0 0 14px color-mix(in srgb, var(--n) 35%, transparent); animation: none; }
+.card-fifa[data-ativo='true'] { animation: none; }
+.card-fifa .tfc-card-fundo, .card-fifa .tfc-card-grid { opacity: 1; filter: none !important; }
+.card-fifa:active .card-fifa-foil, .card-fifa[data-ativo='true'] .card-fifa-foil, .card-fifa:hover .card-fifa-foil { opacity: .22; }
+.tfc-base, .tfc-base[data-tipo] { border-color: color-mix(in srgb, var(--pos) 60%, transparent); background: radial-gradient(closest-side, color-mix(in srgb, var(--pos) 28%, transparent), transparent); }
+.tfc-base[data-tipo='capitao'] { --pos: #E0B84C !important; }
+.tfc-linhas .halo { stroke: #fff; stroke-width: 5; opacity: .1; }
+.tfc-cena .tfc-feixe { opacity: .4; }

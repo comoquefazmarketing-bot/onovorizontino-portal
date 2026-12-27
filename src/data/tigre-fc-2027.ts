@@ -165,16 +165,16 @@ export const FORMACOES: Record<string, Slot[]> = {
     { id: 'ze',  posicao: 'ZAG', x: 34, y: 76 }, { id: 'le', posicao: 'LAT', x: 10, y: 68 },
     { id: 'v1',  posicao: 'VOL', x: 62, y: 52 }, { id: 'v2', posicao: 'VOL', x: 38, y: 52 },
     { id: 'md',  posicao: 'MEI', x: 85, y: 40 }, { id: 'me', posicao: 'MEI', x: 15, y: 40 },
-    { id: 'a1',  posicao: 'ATA', x: 62, y: 16 }, { id: 'a2', posicao: 'ATA', x: 38, y: 16 },
+    { id: 'a1',  posicao: 'ATA', x: 67, y: 16 }, { id: 'a2', posicao: 'ATA', x: 33, y: 16 },
   ],
   '3-5-2': [
     { id: 'gol', posicao: 'GOL', x: 50, y: 96 },
-    { id: 'z1',  posicao: 'ZAG', x: 72, y: 74 }, { id: 'z2', posicao: 'ZAG', x: 50, y: 77 },
-    { id: 'z3',  posicao: 'ZAG', x: 28, y: 74 },
-    { id: 'ld',  posicao: 'LAT', x: 88, y: 48 }, { id: 'le', posicao: 'LAT', x: 12, y: 48 },
-    { id: 'v1',  posicao: 'VOL', x: 62, y: 56 }, { id: 'v2', posicao: 'VOL', x: 38, y: 56 },
+    { id: 'z1',  posicao: 'ZAG', x: 77, y: 74 }, { id: 'z2', posicao: 'ZAG', x: 50, y: 77 },
+    { id: 'z3',  posicao: 'ZAG', x: 23, y: 74 },
+    { id: 'ld',  posicao: 'LAT', x: 91, y: 48 }, { id: 'le', posicao: 'LAT', x: 9, y: 48 },
+    { id: 'v1',  posicao: 'VOL', x: 64, y: 56 }, { id: 'v2', posicao: 'VOL', x: 36, y: 56 },
     { id: 'mc',  posicao: 'MEI', x: 50, y: 36 },
-    { id: 'a1',  posicao: 'ATA', x: 62, y: 16 }, { id: 'a2', posicao: 'ATA', x: 38, y: 16 },
+    { id: 'a1',  posicao: 'ATA', x: 67, y: 16 }, { id: 'a2', posicao: 'ATA', x: 33, y: 16 },
   ],
 };
 

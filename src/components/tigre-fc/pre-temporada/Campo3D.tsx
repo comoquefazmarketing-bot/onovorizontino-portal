@@ -4,7 +4,7 @@
 // Os cards encolhem com a distância e podem ser arrastados; soltar sobre outro jogador troca os dois.
 import { useEffect, useRef, useState } from 'react';
 import CardFifa, { COR_POSICAO } from './CardFifa';
-import { SombrasHolofote, BrilhoHolofote } from './Holofotes';
+import { SombrasHolofote } from './Holofotes';
 import { som } from '@/lib/tigre-fc/som';
 import { projetar, desprojetar } from '@/lib/tigre-fc/perspectiva';
 import { FORMACOES, type Atleta2027, type Posicao } from '@/data/tigre-fc-2027';
@@ -35,18 +35,22 @@ const SETOR: Record<string, number> = { ATA: 0, MEI: 1, VOL: 2, LAT: 3, ZAG: 3, 
 function deslocamentoPorSetor(formacao?: string): Record<string, number> {
   const base = formacao ? FORMACOES[formacao] : undefined;
   if (!base) return {};
-  const setores = [...new Set(base.map((s) => SETOR[s.posicao] ?? 2))].sort((a, b) => a - b);
+  // Ala adiantado (3-5-2) joga na linha dos volantes, não na dos zagueiros
+  const setor = (s: { posicao: string; y: number }) => (s.posicao === 'LAT' && s.y < 60 ? 2 : SETOR[s.posicao] ?? 2);
+  const setores = [...new Set(base.map(setor))].sort((a, b) => a - b);
   const out: Record<string, number> = {};
   for (const k of setores) {
-    const doSetor = base.filter((s) => (SETOR[s.posicao] ?? 2) === k);
+    const doSetor = base.filter((s) => setor(s) === k);
     const meio = doSetor.reduce((t, s) => t + s.y, 0) / doSetor.length;
-    // Curva < 1: abre mais espaço do meio para a frente (o fundo do campo é mais "achatado" pela perspectiva)
     const t = setores.length > 1 ? setores.indexOf(k) / (setores.length - 1) : 0.5;
-    const alvo = 1 + Math.pow(t, 0.82) * 93;
-    for (const s of doSetor) out[s.id] = alvo - meio;
+    // O vão entre as linhas cresce junto com o card (que aumenta perto da câmera): sobra a mesma folga em todas
+    const alvo = 1.5 + ((Math.pow(1 / LONGE, t) - 1) / (1 / LONGE - 1)) * 94;
+    for (const s of doSetor) out[s.id] = alvo + (s.y - meio) * .1 - s.y;
   }
   return out;
 }
+/** Tamanho do card na linha de ataque em relação ao do goleiro. */
+const LONGE = .8;
 const limitarY = (y: number) => Math.min(97, Math.max(0, y));
 
 const LIMIAR_TOQUE = 6;     // px: abaixo disso é toque, não arraste
@@ -113,7 +117,7 @@ export default function Campo3D({ slots, capitao, heroi, selecionado, onTocar, o
   const ref = useRef<HTMLDivElement>(null);
   const arraste = useRef<{ id: string; x0: number; y0: number; moveu: boolean } | null>(null);
   const [vivo, setVivo] = useState<{ id: string; x: number; y: number } | null>(null);
-  // Cards crescem com o campo: ~62px no celular, até ~2,2x no desktop
+  // Cards crescem com a altura do campo, na medida em que cinco linhas cabem sem um cobrir o outro
   const [fator, setFator] = useState(1.1);
   // Câmera entra voando quando o campo aparece na tela; durante o arraste a cena fica parada (o dedo manda)
   const [aoVivo, setAoVivo] = useState(false);
@@ -124,7 +128,7 @@ export default function Campo3D({ slots, capitao, heroi, selecionado, onTocar, o
   }, []);
   useEffect(() => {
     const el = ref.current; if (!el) return;
-    const medir = () => setFator(Math.min(2.2, Math.max(1.1, el.clientWidth / 330)));
+    const medir = () => setFator(Math.min(2.2, Math.max(.8, el.clientHeight / 555)));
     medir();
     const ro = new ResizeObserver(medir); ro.observe(el);
     return () => ro.disconnect();
@@ -158,7 +162,7 @@ export default function Campo3D({ slots, capitao, heroi, selecionado, onTocar, o
     novos.forEach((s, i) => setTimeout(() => som.encaixe(novos.length > 1 ? .8 : 1, lado(s)), i * 70 + 225)); // lock-in: batida grave e seca
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // o campo inteiro sente a batida
-    ref.current?.querySelector('.tfc-cena > img')?.animate([{ transform: 'none' }, { transform: 'translateY(3px) scale(1.006)' }, { transform: 'translateY(-2px)' }, { transform: 'none' }], { duration: 240, delay: 215, iterations: Math.min(4, novos.length) });
+    ref.current?.querySelector('.tfc-gramado')?.animate([{ transform: 'none' }, { transform: 'translateY(3px) scale(1.006)' }, { transform: 'translateY(-2px)' }, { transform: 'none' }], { duration: 240, delay: 215, iterations: Math.min(4, novos.length) });
     novos.forEach((s, i) => {
       const el = ref.current?.querySelector<HTMLElement>(`[data-slot="${s.id}"]`); if (!el) return;
       const delay = i * 70; levantarPoeira(el, delay + 215);
@@ -221,10 +225,12 @@ export default function Campo3D({ slots, capitao, heroi, selecionado, onTocar, o
   useEffect(() => { if (alvoAtual) { try { navigator.vibrate?.(8); } catch { /* sem vibração (iPhone) */ } } }, [alvoAtual]);
 
   return (
-    <div ref={ref} className="relative w-full select-none overflow-hidden rounded-2xl"
-      style={{ aspectRatio: '4 / 5', background: '#050805', touchAction: 'none' }}>
+    <div ref={ref} className="relative aspect-[5/8] w-full select-none overflow-hidden rounded-2xl sm:aspect-[3/4]"
+      style={{ background: '#050805', touchAction: 'none' }}>
 
       <div className="tfc-cena absolute inset-0" data-ao-vivo={aoVivo}>
+      {/* A foto e o que se alinha a ela ficam numa caixa 4:5 (proporção da imagem); o campo mais alto só corta as laterais */}
+      <div className="pointer-events-none absolute inset-y-0 left-1/2 aspect-[4/5] h-full -translate-x-1/2">
       {/* Arena Tigre FC: arquibancada, telão e gramado vistos de trás do gol */}
       <img src="/tigre-fc/arena-tigre-fc.webp" alt="" draggable={false}
         className="tfc-gramado pointer-events-none absolute inset-0 h-full w-full object-cover" />
@@ -234,8 +240,9 @@ export default function Campo3D({ slots, capitao, heroi, selecionado, onTocar, o
       <LinhasAcesas />
       {/* Letreiro do telão, por cima do nome que vem na foto */}
       <div aria-hidden className="tfc-letreiro"><span className="tfc-glitch" data-texto="ARENA TIGRE FC">ARENA TIGRE FC</span></div>
-      <div aria-hidden className="tfc-nevoa" />
       <EstadioVivo />
+      </div>
+      <div aria-hidden className="tfc-nevoa" />
 
       <i aria-hidden className="tfc-scan" />
 
@@ -256,7 +263,7 @@ export default function Campo3D({ slots, capitao, heroi, selecionado, onTocar, o
             style={{
               ['--pos' as string]: COR_POSICAO[s.posicao],
               left: `${q.left}%`, top: `${q.top}%`, zIndex: emArraste ? 200 : q.z,
-              transform: `translate(-50%,-62%) scale(${q.escala * fator})`, transformOrigin: '50% 62%',
+              transform: `translate(-50%,-62%) scale(${(LONGE + (1 - LONGE) * Math.min(1, Math.max(0, pos.y / 100))) * fator})`, transformOrigin: '50% 62%',
               transition: ima ? 'left .12s ease-out, top .12s ease-out' : emArraste ? 'none' : 'left .35s cubic-bezier(.2,.9,.3,1.1), top .35s cubic-bezier(.2,.9,.3,1.1), transform .35s',
               cursor: emArraste ? 'grabbing' : 'grab', touchAction: 'none',
             }}>
@@ -265,12 +272,9 @@ export default function Campo3D({ slots, capitao, heroi, selecionado, onTocar, o
             {!emArraste && <span aria-hidden className="tfc-base" data-tipo={tipo} />}
             <span aria-hidden className="tfc-onda" /><span aria-hidden className="tfc-onda tfc-onda-2" />
             <div className="tfc-corpo relative">
-              {(tipo === 'capitao' || tipo === 'heroi') && <i aria-hidden className="tfc-aura" data-tipo={tipo} />}
               <CardFifa tamanho="campo" atleta={s.atleta} sonho={s.sonho} capitao={capitao === s.id} heroi={!vazio && heroi === s.id}
-                selecionado={selecionado === s.id} arrastando={emArraste} />
-              {!vazio && <BrilhoHolofote raio={9} />}
+                selecionado={selecionado === s.id} arrastando={emArraste} vazioLabel={s.posicao} />
             </div>
-            {vazio && <div className="pointer-events-none mt-1 text-center text-[9px] font-black text-white/80 drop-shadow">{s.posicao}</div>}
             {s.sonho && <div className="pointer-events-none absolute -inset-1 rounded-xl sonho-aura" />}
           </div>
         );
@@ -278,7 +282,7 @@ export default function Campo3D({ slots, capitao, heroi, selecionado, onTocar, o
 
       </div>
       <div className="pointer-events-none absolute bottom-2 right-3 text-[9px] font-black uppercase tracking-widest text-white/35">
-        Arraste para ajustar · solte sobre outro para trocar
+        Arraste para ajustar<span className="hidden sm:inline"> · solte sobre outro para trocar</span>
       </div>
     </div>
   );
