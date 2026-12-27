@@ -42,7 +42,7 @@ export default function ArenaHero() {
         };
         a.desenhar(0); if (a.falhou) return desistir();
         a.iniciar(); setPronto(true);
-        const io = new IntersectionObserver(([e]) => a.pausar(!e.isIntersecting)); io.observe(canvas);
+        const io = new IntersectionObserver((es) => a.pausar(!es[es.length - 1].isIntersecting)); io.observe(canvas);
         limpar = () => { io.disconnect(); a.destruir(); canvas.remove(); };
       } catch { desistir(); /* sem WebGL: fica a foto */ }
     };

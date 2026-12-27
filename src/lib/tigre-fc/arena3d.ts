@@ -430,7 +430,7 @@ export class Arena3D {
   private po = poeira(); private vez = 0; private tremor = 0;
   /** Chamado no quadro exato em que a carta toca o gramado. */
   aoImpacto: (i: number) => void = () => {};
-  private anterior = 0; private lentos = 0; private quadros = 0; private raf = 0; private vivo = true; private ativo = true; private tam = [0, 0]; private dpr: number;
+  private anterior = 0; private lentos = 0; private medidos = 0; private quadros = 0; private raf = 0; private vivo = true; private ativo = true; private tam = [0, 0]; private dpr: number;
   /** A placa de vídeo desistiu (memória, driver): quem usa troca a cena pela foto. */
   aoFalhar: () => void = () => {}; falhou = false; private povo: THREE.InstancedMesh;
   private falhar = () => { if (this.falhou || !this.vivo) return; this.falhou = true; cancelAnimationFrame(this.raf); this.aoFalhar(); };
@@ -571,9 +571,15 @@ export class Arena3D {
       if (!this.vivo || this.falhou) return; this.raf = requestAnimationFrame(passo);
       if (!this.ativo || document.hidden) { this.anterior = 0; return; }
       const bruto = this.anterior ? (ms - this.anterior) / 1000 : 1 / 60; this.anterior = ms;
-      // Celular fraco: se a média ficar abaixo de ~32 fps, baixa a resolução em vez de engasgar
-      if (++this.quadros > 20) { if (bruto > .031) this.lentos++; if (this.quadros % 45 === 0) { if (this.lentos > 25 && this.dpr > .7) { this.dpr = Math.max(.7, this.dpr * .75); this.tam = [0, 0]; } else if (this.lentos > 25) this.povo.count = Math.max(4000, Math.ceil(this.povo.count * .7)); this.lentos = 0; } }
-      try { this.desenhar(Math.min(bruto, .06)); } catch { this.falhar(); }
+      // Aparelho lento: baixa a resolução e depois a torcida. Abaixo de ~11 fps a decisão sai em 12 quadros, não em 45
+      if (++this.quadros > 5) {
+        const janela = bruto > .09 ? 12 : 45; this.medidos++; if (bruto > .031) this.lentos++;
+        if (this.medidos >= janela) {
+          if (this.lentos > this.medidos * .55) { if (this.dpr > .55) { this.dpr = Math.max(.55, this.dpr * (janela === 12 ? .6 : .75)); this.tam = [0, 0]; } else this.povo.count = Math.min(this.povo.count, Math.max(2500, Math.ceil(this.povo.count * .6))); }
+          this.lentos = this.medidos = 0;
+        }
+      }
+      try { this.desenhar(Math.min(bruto, .3)); } catch { this.falhar(); }
     };
     this.raf = requestAnimationFrame(passo);
   }
