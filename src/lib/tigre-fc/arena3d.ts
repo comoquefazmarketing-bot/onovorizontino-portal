@@ -108,7 +108,9 @@ function gramado() {
   const E = 16, LW = MW * 2 + 8.6, LH = ML * 2 + 11.6, W = Math.round(LW * E), H = Math.round(LH * E), [c, g] = tela(W, H);
   g.translate(W / 2, H / 2); g.scale(E, E);
   const cx = 68 / 12, cz = 105 / 20;
-  for (let i = -8; i < 8; i++) for (let j = -12; j < 12; j++) { g.fillStyle = (i + j) % 2 ? '#41ab22' : '#1c7a14'; g.fillRect(i * cx, j * cz, cx + .02, cz + .02); }
+  // Corte cruzado: a faixa horizontal soma com a vertical. Sem faixa = claro, uma faixa = médio, cruzamento = bem escuro
+  const TONS = ['#4dbb2a', '#2f9120', '#125a10'];
+  for (let i = -8; i < 8; i++) for (let j = -12; j < 12; j++) { g.fillStyle = TONS[(i & 1) + (j & 1)]; g.fillRect(i * cx, j * cz, cx + .02, cz + .02); }
   // Textura da grama, mais fina no sentido do corte
   for (let i = 0; i < 26000; i++) { g.fillStyle = Math.random() > .5 ? 'rgba(210,255,150,.05)' : 'rgba(0,20,0,.08)'; g.fillRect((Math.random() - .5) * LW, (Math.random() - .5) * LH, .07, .34); }
   const poca = (x: number, z: number, r: number, cor: string, fim: string, modo: GlobalCompositeOperation) => { const l = g.createRadialGradient(x, z, 0, x, z, r); l.addColorStop(0, cor); l.addColorStop(1, fim); g.globalCompositeOperation = modo; g.fillStyle = l; g.fillRect(-LW / 2, -LH / 2, LW, LH); };
