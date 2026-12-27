@@ -4,6 +4,7 @@
 // Vidro no lugar do alambrado, LED da Trident e quatro mastros. Poucas chamadas de desenho: a torcida inteira é UM InstancedMesh
 // animado na placa de vídeo; nada usa luz em tempo real.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 export type JogadorArena = { nome: string; posicao: string; foto?: string; x: number; y: number; capitao?: boolean };
 export type Quadro = { pos: [number, number, number]; olha: [number, number, number] };
@@ -133,79 +134,72 @@ function gramado() {
 
 type UniTorcida = { t: { value: number }; luz: { value: number }; esc: { value: number }; festa: { value: number } };
 /** Um torcedor de ~1,75 m, sem quinas: tronco, cabeça, cabelo e braços. `parte`: 0 tronco, 1 cabeça, 2 cabelo, 3 braço. */
+const LUGARES = 14000;
 function corpoTorcedor() {
-  const pos: number[] = [], nor: number[] = [], parte: number[] = [], ix: number[] = [], lados = 5;
-  const junta = (g: THREE.BufferGeometry, p: number) => {
-    const b = pos.length / 3; pos.push(...(g.attributes.position.array as Float32Array)); nor.push(...(g.attributes.normal.array as Float32Array));
-    for (let i = 0; i < g.attributes.position.count; i++) parte.push(p);
-    const x = g.index!; for (let i = 0; i < x.count; i++) ix.push(b + x.getX(i)); g.dispose();
-  };
-  const tronco = new THREE.LatheGeometry([[.15, .1], [.15, .74], [.17, .8], [.225, 1.26], [.06, 1.46]].map(([x, y]) => new THREE.Vector2(x, y)), lados); tronco.scale(1, 1, .62); junta(tronco, 0);
-  const cabeca = new THREE.SphereGeometry(.105, lados, 3); cabeca.scale(1, 1.2, 1.05); cabeca.translate(0, 1.6, 0); junta(cabeca, 1);
-  const cabelo = new THREE.SphereGeometry(.117, lados, 2, 0, Math.PI * 2, 0, Math.PI * .5); cabelo.scale(1, 1.2, 1.05); cabelo.translate(0, 1.62, 0); junta(cabelo, 2);
-  for (const l of [-1, 1]) { const b = new THREE.CylinderGeometry(.036, .052, .66, 4, 1, true); b.translate(0, .33, 0); b.translate(l * .22, 1.28, 0); junta(b, 3); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  g.setAttribute('parte', new THREE.Float32BufferAttribute(parte, 1)); g.setIndex(ix); return g;
+  // aPartId: 0 tronco, 1 rosto, 2 cabelo/boné, 3 braço esquerdo, 4 braço direito, 5 pernas
+  const parte = (g: THREE.BufferGeometry, id: number) => { g.deleteAttribute('uv'); g.setAttribute('aPartId', new THREE.Float32BufferAttribute(new Array(g.attributes.position.count).fill(id), 1)); return g; };
+  const tronco = new THREE.LatheGeometry([[.135, .78], [.15, 1.0], [.215, 1.3], [.06, 1.46]].map(([x, y]) => new THREE.Vector2(x, y)), 5); tronco.scale(1, 1, .6);
+  const cabeca = new THREE.SphereGeometry(.105, 5, 3); cabeca.scale(1, 1.2, 1.05); cabeca.translate(0, 1.6, 0);
+  const cabelo = new THREE.SphereGeometry(.118, 5, 2, 0, Math.PI * 2, 0, Math.PI * .5); cabelo.scale(1, 1.2, 1.08); cabelo.translate(0, 1.62, -.01);
+  const membro = (x: number, y: number, h: number, cima: number, baixo: number) => { const g = new THREE.CylinderGeometry(cima, baixo, h, 3, 1, true); g.translate(x, y + h / 2, 0); return g; };
+  return mergeGeometries([parte(tronco, 0), parte(cabeca, 1), parte(cabelo, 2), parte(membro(-.21, 1.3, .62, .034, .052), 3), parte(membro(.21, 1.3, .62, .034, .052), 4), parte(membro(-.085, 0, .84, .08, .055), 5), parte(membro(.085, 0, .84, .08, .055), 5)]);
 }
 
 /** Torcida em escala humana (InstancedMesh, um lugar a cada ~55 cm) e flashes das câmeras, com os mesmos controles de luz e festa. */
 function torcida(leve: boolean, uniforms: UniTorcida) {
   const lugar: number[] = [], cor: number[] = [], fase: number[] = [], volta: number[] = [], fPos: number[] = [], fFase: number[] = [];
-  const passo = leve ? .92 : .7, total = LU + OESTE * 2 + 40, alt = 1.03;
+  const passo = .43, total = LU + OESTE * 2 + 40;
   const C = [[1, .7, .02], [1, .78, .1], [.9, .6, 0], [.035, .035, .042], [.07, .07, .085], [.85, .84, .8]];
   const senta = (x: number, y: number, z: number, giro: number, v: number, amarelo: number) => {
     const k = Math.random(), c = C[k < amarelo ? Math.floor(Math.random() * 3) : k < .95 ? 3 + Math.floor(Math.random() * 2) : 5], b = .8 + Math.random() * .3;
-    lugar.push(x, y - (Math.random() < .4 ? .38 : 0), z, giro + (Math.random() - .5) * .6); cor.push(c[0] * b, c[1] * b, c[2] * b); fase.push(Math.random()); volta.push(v / total);
-    if (Math.random() < (leve ? .09 : .065)) { fPos.push(x * .992, y + 1.75, z * .992); fFase.push(Math.random()); }
+    lugar.push(x, y, z, giro + (Math.random() - .5) * .6); cor.push(c[0] * b, c[1] * b, c[2] * b); fase.push(Math.random()); volta.push(v / total);
+    if (Math.random() < .045) { fPos.push(x * .992, y + 1.75, z * .992); fFase.push(Math.random()); }
   };
   for (let r = 0; r < FILAS_U; r++) {
     const d = D0 + (r + .55) * FILA, y = Y_U + r * SOBE; let u = Math.random() * passo;
     while (u < LU) {
       const curva = (u > U1 && u < U2) || (u > U3 && u < U4), du = passo * (.82 + Math.random() * .36) * (curva ? CURVA / ((Math.PI / 2) * (14 + d)) : 1); u += du;
-      if (u >= LU || r > filasEm(u) - 1.6 || naEscada(ESCADAS_U, u) || Math.random() < .1) continue;
+      if (u >= LU || r > filasEm(u) - 1.6 || naEscada(ESCADAS_U, u) || Math.random() < .02) continue;
       const [x, z] = pontoU(d + (Math.random() - .5) * .2, u); senta(x, y, z, Math.atan2(-x, -z * .5), u, amareloEm(u) ? .66 : .42);
     }
   }
   for (let r = 0; r < FILAS_O; r++) for (let z = -OESTE + .5; z < OESTE - .4; z += passo * (.82 + Math.random() * .36)) {
-    if (naEscada(ESCADAS_O, z) || Math.random() < .12) continue;
+    if (naEscada(ESCADAS_O, z) || Math.random() < .02) continue;
     senta(X_O - (r + .55) * FILA, Y_O + r * SOBE_O, z, Math.PI / 2, LU + 20 + OESTE - z, .5);
   }
-  const base = corpoTorcedor(), n = fase.length;
-  const m = new THREE.ShaderMaterial({
-    uniforms,
-    vertexShader: `attribute vec3 cor; attribute float fase, volta, parte; uniform float t, festa; varying vec3 vc; varying float vs;
-      void main(){ float ola = smoothstep(.93, 1., cos((volta - t*.06)*6.2831)); vec3 p = position;
-        float anima = clamp(festa*(.3+fract(fase*37.3)*.8) + ola, 0., 1.);
-        if (parte > 2.5) { float l = sign(p.x); vec3 o = vec3(l*.22,1.28,0.); vec3 q = p - o; // braço: gira do lado do corpo até o alto
-          float a = mix(-2.95, .18 + sin(t*(3.+fase*2.)+fase*20.)*.25, smoothstep(.42,.8,anima)) * -l; float c = cos(a), s = sin(a); q.xy = mat2(c,s,-s,c)*q.xy; p = q + o; }
-        float alto = p.y; p.x += sin(t*(.9+fase*.8)+fase*6.28)*.035*alto; p.z += cos(t*(.7+fase)+fase*9.)*.025*alto;
-        float pulo = .5+.5*sin(t*(4.+fase*1.6)+fase*6.28); p.y += pulo*pulo*(.02+festa*.22)*step(.45,fract(fase*17.)) + ola*.32;
-        vec4 w = instanceMatrix*vec4(p,1.); vec3 n = normalize(mat3(instanceMatrix)*normal);
-        vs = .34 + .42*max(n.y,0.) + .34*max(dot(n, normalize(vec3(-w.x, 26., -w.z))),0.); vs *= mix(.45, 1., smoothstep(.5,1.25,position.y));
-        vec3 cp = mix(vec3(.2,.1,.06), vec3(.72,.48,.34), fract(fase*53.1)); vec3 cc = mix(vec3(.02,.015,.012), vec3(.16,.09,.04), fract(fase*71.7)); if (fract(fase*29.3) > .9) cc = cor; // parte de boné
-        vec3 calca = mix(vec3(.02,.025,.045), vec3(.09,.1,.14), fract(fase*41.3)); vc = parte < .5 ? mix(calca, cor*.86, smoothstep(.74,.8,position.y)) : parte < 1.5 ? cp : parte < 2.5 ? cc : mix(cor, cp, smoothstep(1.4,1.5,position.y));
-        float onda = .5+.5*sin(volta*50. - t*.9); vc *= (.82+.26*onda)*(1.+ola*.5);
-        vc *= 1. + .08*vec3(.45,-.35,1.)*smoothstep(20.,70.,-w.x*sign(w.z)) + .06*vec3(-.4,.7,.1)*smoothstep(20.,70.,w.x*sign(w.z)); // tons roxo e verde dos mastros
-        gl_Position = projectionMatrix*viewMatrix*modelMatrix*w; }`,
-    fragmentShader: `uniform float luz; varying vec3 vc; varying float vs;
-      void main(){ gl_FragColor = vec4(vc*vs*(.05+luz*.95), 1.);
-        #include <colorspace_fragment>
-      }`,
-  });
-  // Em pedaços, para a placa pular os setores fora da câmera
-  const gente = new THREE.Group(), o = new THREE.Object3D(), T = 1400;
-  const ordem = Array.from({ length: n }, (_, i) => i); // sorteada dentro do pedaço: dá para desenhar só uma parte sem abrir buraco
-  for (let i = n - 1; i > 0; i--) { const ini = i - (i % T), j = ini + Math.floor(Math.random() * (i - ini + 1)); [ordem[i], ordem[j]] = [ordem[j], ordem[i]]; }
-  const pega = (v: number[], k: number) => { const f = new Float32Array(n * k); ordem.forEach((o, i) => { for (let c = 0; c < k; c++) f[i * k + c] = v[o * k + c]; }); return f; };
-  const fCor = pega(cor, 3), fFas = pega(fase, 1), fVol = pega(volta, 1);
-  for (let a = 0; a < n; a += T) {
-    const q = Math.min(T, n - a), g = base.clone(); g.setAttribute('cor', new THREE.InstancedBufferAttribute(fCor.slice(a * 3, (a + q) * 3), 3));
-    g.setAttribute('fase', new THREE.InstancedBufferAttribute(fFas.slice(a, a + q), 1)); g.setAttribute('volta', new THREE.InstancedBufferAttribute(fVol.slice(a, a + q), 1));
-    const im = new THREE.InstancedMesh(g, m, q);
-    for (let i = 0; i < q; i++) { const k = ordem[a + i] * 4, e = alt * (.94 + Math.random() * .1); o.position.set(lugar[k], lugar[k + 1], lugar[k + 2]); o.rotation.y = lugar[k + 3]; o.scale.set(e * (.95 + Math.random() * .2), e, e); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }
-    im.computeBoundingSphere(); gente.add(im);
-  }
-  base.dispose();
+  // Todos os lugares do Jorjão num InstancedMesh só; ordem sorteada para aparelho fraco desenhar uma parte sem abrir buraco
+  const ordem = fase.map((_, i) => i); for (let i = ordem.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ordem[i], ordem[j]] = [ordem[j], ordem[i]]; }
+  const n = Math.min(LUGARES, ordem.length), g = corpoTorcedor(), o = new THREE.Object3D();
+  const pega = (v: number[], k: number) => { const f = new Float32Array(n * k); for (let i = 0; i < n; i++) for (let c = 0; c < k; c++) f[i * k + c] = v[ordem[i] * k + c]; return new THREE.InstancedBufferAttribute(f, k); };
+  g.setAttribute('cor', pega(cor, 3)); g.setAttribute('fase', pega(fase, 1)); g.setAttribute('volta', pega(volta, 1));
+  const m = new THREE.MeshBasicMaterial({ fog: false });
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, uniforms);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
+      attribute vec3 cor; attribute float fase, volta, aPartId; uniform float t, festa; varying vec3 vTom;`).replace('#include <begin_vertex>', `
+      vec3 transformed = position; vec3 nv = normal; float ola = smoothstep(.93, 1., cos((volta - t*.06)*6.2831));
+      float anima = clamp(festa*(.3+fract(fase*37.3)*.8) + ola, 0., 1.);
+      if (aPartId > 2.5 && aPartId < 4.5) { // braços: giram no ombro, do lado do corpo até o alto, ou batem palma na frente
+        float l = aPartId < 3.5 ? -1. : 1.; vec3 ombro = vec3(l*.21, 1.3, 0.); vec3 q = transformed - ombro;
+        float k = smoothstep(.35, .75, anima); vec3 d = mix(vec3(l*.18,-1.,.08), vec3(l*(.28+.2*sin(t*(3.+fase*2.)+fase*20.)),1.,.1), k) + vec3(0.,0.,1.)*sin(k*3.1416);
+        float palma = step(.62, fract(fase*61.7))*(1.-ola); d = mix(d, vec3(-l*(.02+.32*abs(sin(t*(5.+fase*2.)+fase*30.))), .3, .9), palma);
+        d = normalize(d); vec3 dz = normalize(cross(vec3(1.,0.,0.), d)); vec3 dx = cross(d, dz);
+        transformed = ombro + dx*q.x + d*q.y + dz*q.z; nv = dx*nv.x + d*nv.y + dz*nv.z; }
+      if (aPartId < 4.5) { // da cintura para cima balança; as pernas ficam firmes no degrau
+        float alto = max(position.y - .78, 0.); transformed.x += sin(t*(.9+fase*.8)+fase*6.28)*.07*alto; transformed.z += cos(t*(.7+fase)+fase*9.)*.05*alto;
+        transformed.y += (.5+.5*sin(t*(4.+fase*1.6)+fase*6.28))*.045*anima*step(.01, alto) + ola*.06*step(.01, alto); }
+      vec4 noMundo = instanceMatrix*vec4(transformed, 1.); vec3 n = normalize(mat3(instanceMatrix)*nv);
+      float sombra = (.34 + .42*max(n.y,0.) + .34*max(dot(n, normalize(vec3(-noMundo.x, 26., -noMundo.z))),0.))*mix(.45, 1., smoothstep(.5,1.25,position.y));
+      vec3 pele = mix(vec3(.2,.1,.06), vec3(.72,.48,.34), fract(fase*53.1)); vec3 cabelo = fract(fase*29.3) > .8 ? cor : mix(vec3(.02,.015,.012), vec3(.16,.09,.04), fract(fase*71.7));
+      vec3 calca = mix(vec3(.02,.025,.045), vec3(.09,.1,.14), fract(fase*41.3));
+      vTom = aPartId < .5 ? cor*.86 : aPartId < 1.5 ? pele : aPartId < 2.5 ? cabelo : aPartId < 4.5 ? mix(cor, pele, step(1.5, position.y)) : calca;
+      vTom *= sombra*(.82+.26*(.5+.5*sin(volta*50. - t*.9)))*(1.+ola*.5);
+      vTom *= 1. + .08*vec3(.45,-.35,1.)*smoothstep(20.,70.,-noMundo.x*sign(noMundo.z)) + .06*vec3(-.4,.7,.1)*smoothstep(20.,70.,noMundo.x*sign(noMundo.z)); // tons roxo e verde dos mastros`);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n uniform float luz; varying vec3 vTom;').replace('#include <color_fragment>', 'diffuseColor.rgb = vTom*(.05+luz*.95);');
+  };
+  const gente = new THREE.InstancedMesh(g, m, n); gente.frustumCulled = false;
+  for (let i = 0; i < n; i++) { const k = ordem[i] * 4, e = 1.03 * (.92 + Math.random() * .12); o.position.set(lugar[k], lugar[k + 1], lugar[k + 2]); o.rotation.y = lugar[k + 3]; o.scale.set(e * (.95 + Math.random() * .2), e, e); o.updateMatrix(); gente.setMatrixAt(i, o.matrix); }
+  if (leve) gente.count = Math.round(n * .6);
   const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(fPos, 3)); fg.setAttribute('fase', new THREE.Float32BufferAttribute(fFase, 1));
   const flashes = new THREE.Points(fg, new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms,
@@ -438,7 +432,7 @@ export class Arena3D {
   aoImpacto: (i: number) => void = () => {};
   private anterior = 0; private lentos = 0; private quadros = 0; private raf = 0; private vivo = true; private ativo = true; private tam = [0, 0]; private dpr: number;
   /** A placa de vídeo desistiu (memória, driver): quem usa troca a cena pela foto. */
-  aoFalhar: () => void = () => {}; falhou = false; private povo: THREE.Group;
+  aoFalhar: () => void = () => {}; falhou = false; private povo: THREE.InstancedMesh;
   private falhar = () => { if (this.falhou || !this.vivo) return; this.falhou = true; cancelAnimationFrame(this.raf); this.aoFalhar(); };
   aoQuadro: (t: number, dt: number) => void = () => {};
   tempo = 0;
@@ -578,7 +572,7 @@ export class Arena3D {
       if (!this.ativo || document.hidden) { this.anterior = 0; return; }
       const bruto = this.anterior ? (ms - this.anterior) / 1000 : 1 / 60; this.anterior = ms;
       // Celular fraco: se a média ficar abaixo de ~32 fps, baixa a resolução em vez de engasgar
-      if (++this.quadros > 20) { if (bruto > .031) this.lentos++; if (this.quadros % 45 === 0) { if (this.lentos > 25 && this.dpr > .7) { this.dpr = Math.max(.7, this.dpr * .75); this.tam = [0, 0]; } else if (this.lentos > 25) this.povo.children.forEach((p) => { const i = p as THREE.InstancedMesh; i.count = Math.max(500, Math.ceil(i.count * .7)); }); this.lentos = 0; } }
+      if (++this.quadros > 20) { if (bruto > .031) this.lentos++; if (this.quadros % 45 === 0) { if (this.lentos > 25 && this.dpr > .7) { this.dpr = Math.max(.7, this.dpr * .75); this.tam = [0, 0]; } else if (this.lentos > 25) this.povo.count = Math.max(4000, Math.ceil(this.povo.count * .7)); this.lentos = 0; } }
       try { this.desenhar(Math.min(bruto, .06)); } catch { this.falhar(); }
     };
     this.raf = requestAnimationFrame(passo);
