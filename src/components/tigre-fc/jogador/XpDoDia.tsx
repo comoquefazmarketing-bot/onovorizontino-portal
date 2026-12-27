@@ -5,9 +5,12 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAoVoltar } from './useAoVoltar';
+import { FolhaConectado, type Estado as EstadoConectado } from '../conectado/MissaoConectado';
+import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 
 type Item = { acao: string; titulo: string; link: string; cta: string; xpCada: number; bonusXp: number; limite: number; feitos: number; max: number; pego: number; falta: number };
-type Resp = { logado: boolean; itens?: Item[]; falta?: number; pego?: number; sequencia?: number; erro?: string };
+type Unica = { acao: string; titulo: string; texto: string; icone: string; xp: number; feito: boolean };
+type Resp = { logado: boolean; itens?: Item[]; falta?: number; pego?: number; sequencia?: number; erro?: string; unicas?: Unica[] };
 
 function useXpDoDia() {
   const [d, setD] = useState<Resp | null>(null);
@@ -23,6 +26,22 @@ const corte = (c: number) => `polygon(${c}px 0,100% 0,100% calc(100% - ${c}px),c
 
 export default function XpDoDia() {
   const d = useXpDoDia();
+  const [folha, setFolha] = useState(false);
+  const [conectado, setConectado] = useState<EstadoConectado | null>(null);
+  const [feitas, setFeitas] = useState<string[]>([]);
+  const [ocupado, setOcupado] = useState(false);
+  const abrirCelular = async () => {
+    const e = await fetch('/api/tigre-fc/contato', { cache: 'no-store' }).then((r) => r.json()).catch(() => null) as EstadoConectado | null;
+    setConectado(e); setFolha(true);
+  };
+  const receberEmail = async () => {
+    setOcupado(true);
+    const r = await fetch('/api/newsletter/minha', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ativo: true }) })
+      .then((x) => x.json()).catch(() => null) as { ok?: boolean; ganho?: number } | null;
+    setOcupado(false);
+    if (r?.ok) { setFeitas((f) => [...f, 'bomdia_email']); if (r.ganho) mostrarXp(r.ganho); }
+  };
+  const unicas = (d?.unicas ?? []).filter((u) => !u.feito && !feitas.includes(u.acao));
   const pronto = !!(d?.logado && d.itens);
   // Links com #xp-do-dia (perfil de outro torcedor, aviso "Pegar") chegam antes do card carregar:
   // quando ele aparece, rola até ele e limpa o endereço. Os cards de cima ainda carregam e empurram a tela,
@@ -55,6 +74,28 @@ export default function XpDoDia() {
         {d.falta ? <>Ainda tem <b className="text-yellow-400">+{d.falta} XP</b> para pegar hoje.</> : <>Você pegou todo o XP do dia. Volte amanhã! 🏆</>}
       </p>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-yellow-500 transition-all" style={{ width: `${pct}%` }} /></div>
+      {unicas.length > 0 && (
+        <div className="mt-4">
+          <p className="mb-2 text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">⭐ Missões especiais · valem uma vez</p>
+          <ul className="space-y-2">
+            {unicas.map((u) => (
+              <li key={u.acao} className="flex items-center gap-3 border border-yellow-500/70 bg-gradient-to-r from-yellow-500/20 to-yellow-500/[.04] p-3 shadow-[0_0_24px_rgba(245,196,0,.15)]" style={{ clipPath: corte(8) }}>
+                <span className="text-2xl" aria-hidden>{u.icone}</span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-black uppercase text-white">{u.titulo}</p>
+                  <p className="truncate text-[11px] text-zinc-400">{u.texto}</p>
+                </div>
+                <button type="button" disabled={ocupado} onClick={u.acao === 'bomdia_email' ? receberEmail : abrirCelular}
+                  className="shrink-0 bg-yellow-500 px-3 py-2 text-[11px] font-black uppercase tracking-widest text-black disabled:opacity-50" style={{ clipPath: corte(6) }}>
+                  {u.acao === 'bomdia_email' ? 'Quero' : 'Pegar'} · +{u.xp}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <FolhaConectado aberta={folha} estado={conectado} origem="xp-do-dia" onAtualizar={setConectado}
+        onFechar={(pulou) => { setFolha(false); if (!pulou) setFeitas((f) => [...f, 'celular_cadastrado']); }} />
       <ul className="mt-4 space-y-2">
         {d.itens.map((i) => {
           const completo = i.falta === 0;

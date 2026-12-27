@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
 };
 
-const ATUALIZADO_EM = '14 de dezembro de 2026';
+const ATUALIZADO_EM = '27 de dezembro de 2026';
 
 export default function PoliticaPrivacidadePage() {
   return (
@@ -165,13 +165,16 @@ export default function PoliticaPrivacidadePage() {
           <p className="mt-3">
             Quem se inscreve no Bom dia, Tigre informa só o e-mail, com consentimento marcado, e pode cancelar pelo link em cada envio. Os inscritos recebem até três e-mails por dia, entre 7h e 22h: o resumo da manhã, um aviso quando sai matéria nova no portal e o resumo da noite, que também lembra datas do clube (como reapresentação e jogos). Os e-mails trazem links com marcação de campanha, para sabermos quais conteúdos interessam mais; não usamos esses dados para outro fim. Quem tem conta no Tigre FC pode receber um único convite por e-mail para o Bom dia, Tigre; sem clicar em “Quero receber”, o e-mail não entra na lista. Quem entra na lista de espera do Apoiador informa o plano escolhido e, sem login, o e-mail. Votos em enquetes e notas da torcida contam um por torcedor (pela conta) ou por aparelho, com um código embaralhado, sem guardar o IP. Nenhum desses dados é vendido ou repassado a patrocinadores.
           </p>
+          <p id="celular" className="mt-3 scroll-mt-24">
+            <strong className="text-white">Celular para SMS e WhatsApp (missão &ldquo;Torcedor conectado&rdquo;).</strong> Quem quiser pode cadastrar o número do celular no Tigre FC ou pelo link do e-mail do Bom dia, Tigre, para receber avisos do portal e do jogo, como escalação, gol e contratação, no máximo duas mensagens por semana. Cada canal (SMS e WhatsApp) tem seu próprio aceite, que vem desligado e só liga se você ligar, e o cadastro é só para maiores de 18 anos. Guardamos o número, os canais escolhidos, a data e a versão do texto que você aceitou, e de onde veio o cadastro. O número nunca aparece em perfil, ranking ou cartão de compartilhar, não é vendido e não é passado a patrocinadores nem a terceiros; quando houver envio, ele vai só para o serviço de mensagens contratado pelo portal, para essa finalidade. Ainda não enviamos SMS nem WhatsApp: antes do primeiro envio, cada número recebe uma confirmação, e o número que não for confirmado sai da lista e perde os 100 XP da missão. Para sair, responda SAIR, use o link da mensagem ou desligue em <em>Tigre FC → Perfil → Avisos por SMS e WhatsApp</em>; quem sai continua com os pontos. Quem não cadastra joga normalmente, sem perder nada.
+          </p>
         </Secao>
 
         {/* 6 */}
         <Secao titulo="9. Finalidades e base legal (LGPD)">
           <p>Tratamos seus dados para as seguintes finalidades:</p>
           <p>
-            Operar e proteger o site; medir e melhorar a experiência e o conteúdo; exibir publicidade que sustenta o veículo; responder a contatos; oferecer o Tigre FC (conta, rankings, notificações e atendimento); enviar o Bom dia, Tigre por e-mail a quem se inscreveu; e processar o apoio mensal ao portal. As bases legais aplicáveis são a <strong className="text-white">execução do serviço</strong> que você solicitou ao criar a conta do Tigre FC, o <strong className="text-white">consentimento</strong> (para cookies não essenciais, publicidade personalizada, notificações e e-mails do Bom dia, Tigre, que podem ser cancelados a qualquer momento), o <strong className="text-white">legítimo interesse</strong> (para segurança, prevenção a fraudes, medição e melhoria do atendimento) e o <strong className="text-white">cumprimento de obrigação legal</strong>, quando aplicável.
+            Operar e proteger o site; medir e melhorar a experiência e o conteúdo; exibir publicidade que sustenta o veículo; responder a contatos; oferecer o Tigre FC (conta, rankings, notificações e atendimento); enviar o Bom dia, Tigre por e-mail a quem se inscreveu; e processar o apoio mensal ao portal. As bases legais aplicáveis são a <strong className="text-white">execução do serviço</strong> que você solicitou ao criar a conta do Tigre FC, o <strong className="text-white">consentimento</strong> (para cookies não essenciais, publicidade personalizada, notificações, e-mails do Bom dia, Tigre e avisos por SMS e WhatsApp, que podem ser cancelados a qualquer momento), o <strong className="text-white">legítimo interesse</strong> (para segurança, prevenção a fraudes, medição e melhoria do atendimento) e o <strong className="text-white">cumprimento de obrigação legal</strong>, quando aplicável.
           </p>
         </Secao>
 

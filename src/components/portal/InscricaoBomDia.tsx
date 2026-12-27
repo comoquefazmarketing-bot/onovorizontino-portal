@@ -12,7 +12,13 @@ export default function InscricaoBomDia({ origem = 'site' }: { origem?: string }
       .then((x) => x.json()).catch(() => null) as { ok?: boolean; motivo?: string } | null;
     setMsg(r?.ok ? { ok: true, t: 'Pronto! Amanhã cedo o Bom dia, Tigre chega no seu e-mail.' } : { ok: false, t: r?.motivo ?? 'Não deu agora. Tente de novo.' });
   };
-  if (msg?.ok) return <p className="rounded-2xl border border-green-500/40 bg-green-500/10 p-4 text-center font-bold text-green-300">{msg.t}</p>;
+  if (msg?.ok) return (
+    <div className="rounded-2xl border border-green-500/40 bg-green-500/10 p-4 text-center">
+      <p className="font-bold text-green-300">{msg.t}</p>
+      <a href="/tigre-fc/perfil#torcedor-conectado" className="mt-3 inline-block bg-[#F5C400] px-4 py-2.5 text-[12px] font-black uppercase tracking-widest text-black">📲 Quer no celular também? +100 XP</a>
+      <p className="mt-2 text-[11px] text-zinc-400">Missão especial do Tigre FC. Pode pular, o e-mail já está garantido.</p>
+    </div>
+  );
   return (
     <form onSubmit={enviar} className="rounded-2xl border border-[#F5C400]/40 bg-gradient-to-br from-[#F5C400]/10 to-transparent p-5">
       <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#F5C400]">Grátis, todo dia às 7h</p>

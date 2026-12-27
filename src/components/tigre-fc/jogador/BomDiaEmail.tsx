@@ -1,6 +1,7 @@
 'use client';
 // Cartão "Bom dia, Tigre no seu e-mail": um toque para receber (ou parar de receber) com o e-mail da conta do Tigre FC.
 import { useEffect, useState } from 'react';
+import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 
 export default function BomDiaEmail({ destaque = false }: { destaque?: boolean }) {
   const [estado, setEstado] = useState<{ logado: boolean; inscrito: boolean } | null>(null);
@@ -11,8 +12,8 @@ export default function BomDiaEmail({ destaque = false }: { destaque?: boolean }
   const trocar = async (ativo: boolean) => {
     setEnviando(true);
     const r = await fetch('/api/newsletter/minha', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ativo }) })
-      .then((x) => x.json()).catch(() => null) as { ok?: boolean } | null;
-    if (r?.ok) setEstado({ logado: true, inscrito: ativo });
+      .then((x) => x.json()).catch(() => null) as { ok?: boolean; ganho?: number } | null;
+    if (r?.ok) { setEstado({ logado: true, inscrito: ativo }); if (r.ganho) mostrarXp(r.ganho); }
     setEnviando(false);
   };
   return (
@@ -28,7 +29,7 @@ export default function BomDiaEmail({ destaque = false }: { destaque?: boolean }
           <p className="mt-1 text-sm text-zinc-300">Notícias do Tigre, mercado e o desafio do dia no Tigre FC, direto no seu e-mail. Até 3 por dia, cancele quando quiser.</p>
           <button type="button" disabled={enviando} onClick={() => trocar(true)}
             className="mt-3 w-full bg-[#F5C400] py-3 text-[12px] font-black uppercase tracking-widest text-black hover:bg-white disabled:opacity-50">
-            {enviando ? 'Ativando…' : 'Quero receber'}
+            {enviando ? 'Ativando…' : 'Quero receber · missão +100 XP'}
           </button>
         </>
       )}

@@ -4,7 +4,7 @@
 export type Acao = 'primeiro_login' | 'login_diario' | 'voto_mercado' | 'time_sonhos' | 'leitura' | 'bau_semanal'
   | 'escalou_rodada' | 'sequencia_5' | 'cravou_placar' | 'leitura_perfeita' | 'tigre_do_dia' | 'tigre_do_dia_rapido' | 'boato_palpite' | 'boato_acerto'
   | 'duelo_aceito' | 'duelo_vitoria' | 'convite_amigo' | 'convite_aceito' | 'app_instalado' | 'mandar_moral' | 'enquete' | 'nota_jogo'
-  | 'primeiros_passos';
+  | 'primeiros_passos' | 'celular_cadastrado' | 'bomdia_email';
 
 export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: string }> = {
   primeiro_login: { xp: 50, rotulo: 'Boas-vindas ao Tigre FC' },
@@ -30,6 +30,9 @@ export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: strin
   enquete:        { xp: 5, limiteDia: 3, rotulo: 'Votou numa enquete do portal' },
   nota_jogo:      { xp: 15, rotulo: 'Deu as notas da torcida no jogo' },
   primeiros_passos: { xp: 60, rotulo: 'Completou os primeiros passos' },
+  // Missões "Torcedor conectado": uma vez por conta (ref 'v1'), só o servidor concede.
+  celular_cadastrado: { xp: 100, rotulo: 'Missão: celular cadastrado' },
+  bomdia_email:   { xp: 100, rotulo: 'Missão: Bom dia, Tigre no e-mail' },
 };
 
 /** XP que dá para pegar todo dia, na ordem em que aparece para o jogador ("XP do dia"). */
@@ -41,6 +44,12 @@ export const XP_DO_DIA: { acao: Acao; titulo: string; link: string; cta: string;
   { acao: 'leitura',       titulo: 'Leia matérias até o fim',       link: '/noticias',                 cta: 'Ler' },
   { acao: 'time_sonhos',   titulo: 'Compartilhe o Time dos Sonhos', link: '/tigre-fc#time-dos-sonhos', cta: 'Montar' },
   { acao: 'mandar_moral',  titulo: 'Mande moral para 3 torcedores',  link: '/tigre-fc/ranking',         cta: 'Ver torcedores' },
+];
+
+/** Missões que valem uma vez só por conta (aparecem no topo do XP do dia até serem cumpridas). */
+export const MISSOES_UNICAS: { acao: Acao; titulo: string; texto: string; icone: string }[] = [
+  { acao: 'celular_cadastrado', titulo: 'Cadastre seu celular', texto: 'Notícias quentes do Tigre por SMS ou WhatsApp', icone: '📲' },
+  { acao: 'bomdia_email', titulo: 'Bom dia, Tigre no e-mail', texto: 'O resumo da manhã no seu e-mail', icone: '☀️' },
 ];
 
 /** Ações que o navegador pode reportar (as outras só o servidor concede). */

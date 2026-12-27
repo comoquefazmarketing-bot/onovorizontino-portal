@@ -131,6 +131,9 @@ export async function enviarNewsletter(teste?: string): Promise<number> {
     for (const m of r.destaques) await sql(`INSERT INTO tfc_news_materias (slug, campanha) VALUES ($1, $2) ON CONFLICT (slug) DO NOTHING`, [m.slug, campanha]);
   }
   const assunto = evento?.assunto ?? `☀️ Bom dia, Tigre: ${r.destaques[0]?.titulo ?? 'o resumo do dia'}`;
+  // Convite da missão "Torcedor conectado" (deixar o celular), só para quem ainda não deixou.
+  const cont = await import('./contatos').catch(() => null);
+  const comCelular = cont ? await cont.emailsComCelular(lista.map((l) => String(l.email))).catch(() => new Set<string>()) : new Set<string>();
   let enviados = 0;
   const inicio = Date.now();
   for (const l of lista) {
@@ -142,7 +145,11 @@ export async function enviarNewsletter(teste?: string): Promise<number> {
       <p style="color:#F5C400;font-weight:bold">Notícias</p>
       ${r.destaques.map((m) => `<p style="margin:6px 0"><a style="color:#fff" href="${utm(`/noticias/${m.slug}`, campanha)}">${esc(m.titulo)}</a></p>`).join('')}
       ${r.mercado.negociando.length ? `<p>Mercado: em negociação com ${esc(r.mercado.negociando.join(', '))}. <a style="color:#F5C400" href="${utm('/mercado', campanha)}">Placar do Mercado</a></p>` : ''}
-      <p><a style="color:#F5C400" href="${utm('/tigre-fc/quem-e', campanha)}">Quem é o Tigre? de hoje</a> · <a style="color:#F5C400" href="${utm('/tigre-fc/ranking', campanha)}">Ranking</a></p>`;
+      <p><a style="color:#F5C400" href="${utm('/tigre-fc/quem-e', campanha)}">Quem é o Tigre? de hoje</a> · <a style="color:#F5C400" href="${utm('/tigre-fc/ranking', campanha)}">Ranking</a></p>
+      ${cont && !comCelular.has(email.toLowerCase()) ? `<div style="border:1px solid #F5C400;background:#1a1500;padding:16px;margin:18px 0 0;text-align:center">
+        <p style="color:#F5C400;font-weight:bold;margin:0 0 6px">📲 Missão especial: Torcedor conectado</p>
+        <p style="margin:0">Receba também por SMS ou WhatsApp, em dia de jogo e em notícia grande. Vale <b>+100 XP</b> no Tigre FC.</p>
+        ${botao('Quero no celular', utm(`/bom-dia/celular?e=${encodeURIComponent(email)}&t=${cont.tokenCelular(email)}`, campanha))}</div>` : ''}`;
     const ok = await enviarEmail(email, assunto, moldura(conteudo, `${SITE}/api/newsletter/sair?e=${encodeURIComponent(email)}&t=${tokenSaida(email)}`));
     if (ok) { enviados++; if (!teste) await sql(`UPDATE tfc_newsletter SET ultimo_envio = $2::date WHERE email = $1`, [email, r.dia]); }
     else if (teste) throw new Error('O Resend não aceitou o envio. Confira a chave e o domínio.');

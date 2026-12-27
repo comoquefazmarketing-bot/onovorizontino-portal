@@ -12,6 +12,7 @@ import BannerPatrocinado from '@/components/patrocinio/BannerPatrocinado';
 import { AvisoXpDoDia } from '@/components/tigre-fc/jogador/XpDoDia';
 import { CapturarConvite } from '@/components/tigre-fc/jogador/Convite';
 import InstalarApp, { EntrarNoApp } from '@/components/tigre-fc/InstalarApp';
+import { ConviteConectado } from '@/components/tigre-fc/conectado/MissaoConectado';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
@@ -25,6 +26,7 @@ export default function TigreFcLayout({ children }: { children: ReactNode }) {
       <BannerPatrocinado espaco="banner-tigre-fc" className="mx-auto mt-6 max-w-3xl px-5" />
       <CreditosTigreFc />
       <AvisoXpDoDia />
+      <ConviteConectado />
       <CapturarConvite />
       <InstalarApp />
       <EntrarNoApp />

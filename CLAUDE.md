@@ -60,6 +60,9 @@ limites e cache.
 - Radar da Redação: `radar.ts` (Google Notícias + site do clube a cada ~10 min, dentro da rotina da Duda; classifica com a IA,
   avisa furos e notícias quentes ao admin, gera rascunho de nota que cita a fonte; nunca publica sozinho; tabela `tfc_radar`).
   Sentinela: `sentinela.ts` + `components/shell/Sentinela.tsx` (layout vazando, erros, imagens e páginas fora do ar viram alertas da Duda).
+- Torcedor conectado: `src/lib/contatos.ts` (tabela `tfc_contatos`: celular com aceite separado para SMS e WhatsApp, 18+,
+  versão do texto aceito; número só no servidor, telas recebem mascarado). Missões únicas `celular_cadastrado` e `bomdia_email`
+  (100 XP cada, ref 'v1', só o servidor concede). Folha/convite em `components/tigre-fc/conectado/`. Ainda não há envio de SMS/WhatsApp.
 - Simulação com bots (admin): `simulacao.ts`; partidas/ligas com `simulacao = true` e usuários com `bot = true`
   ficam fora de XP, conquistas, rankings reais e da contagem regressiva.
 

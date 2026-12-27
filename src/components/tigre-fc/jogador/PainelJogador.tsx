@@ -12,6 +12,7 @@ import { CONQUISTAS, DIVISOES, nomeCompeticao } from '@/lib/tigre-fc/pontuacao';
 import type { RespostaEu } from './tipos';
 import { useAoVoltar } from './useAoVoltar';
 import XpDoDia from './XpDoDia';
+import { CartaoConectado } from '../conectado/MissaoConectado';
 import CardConvite from './Convite';
 import PreferenciasAvisos from './PreferenciasAvisos';
 import BomDiaEmail from './BomDiaEmail';
@@ -144,6 +145,7 @@ export default function PainelJogador() {
 
       <div className="mt-3 border border-white/10 bg-[#07080a]" style={{ clipPath: corte(14) }}><AtivarNotificacoes /></div>
       <div id="bom-dia-email"><BomDiaEmail /></div>
+      <CartaoConectado />
       <PreferenciasAvisos />
 
       {/* XP que ainda dá para pegar hoje */}
