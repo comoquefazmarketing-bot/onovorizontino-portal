@@ -278,7 +278,7 @@ async function lembreteXpDoDia() {
     const d = await xpDoDia(q.usuario_id!).catch(() => null);
     if (!d) continue;
     const fezCheckin = d.itens.some((i) => i.acao === 'login_diario' && i.falta === 0);
-    if (!fezCheckin && d.sequencia >= 2) {
+    if (!fezCheckin && d.sequencia >= 2 && d.folgaUsada) { // com a folga da semana ainda livre, hoje não quebra a sequência
       avisos.push({ usuario: q.usuario_id!, chave: `xp-dia:${dia}`, icone: '🔥', link: '/tigre-fc/perfil#xp-do-dia',
         texto: `Sua sequência de ${d.sequencia} dias acaba à meia-noite! Entra no Tigre FC e garante mais um dia.` });
     } else if (d.falta >= 30) {

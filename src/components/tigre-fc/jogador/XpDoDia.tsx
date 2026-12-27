@@ -10,7 +10,23 @@ import { mostrarXp } from '@/lib/tigre-fc/xp-cliente';
 
 type Item = { acao: string; titulo: string; link: string; cta: string; xpCada: number; bonusXp: number; limite: number; feitos: number; max: number; pego: number; falta: number };
 type Unica = { acao: string; titulo: string; texto: string; icone: string; xp: number; feito: boolean };
-type Resp = { logado: boolean; itens?: Item[]; falta?: number; pego?: number; sequencia?: number; erro?: string; unicas?: Unica[] };
+type Marco = { dias: number; xp: number; falta: number } | null;
+type Resp = { logado: boolean; itens?: Item[]; falta?: number; pego?: number; sequencia?: number; erro?: string; unicas?: Unica[]; proximoMarco?: Marco; folgaUsada?: boolean };
+
+/** Linha fina da sequência: quanto falta para o próximo bônus. Aceita dados prontos (prévia). */
+export function LinhaSequencia({ dias, marco, folgaUsada }: { dias: number; marco: Marco; folgaUsada?: boolean }) {
+  if (dias < 1) return null;
+  const pct = marco ? Math.round((dias / marco.dias) * 100) : 100;
+  return (
+    <div className="mt-2" title="Uma falta por semana não quebra a sequência">
+      <div className="h-1 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-orange-400 transition-all" style={{ width: `${pct}%` }} /></div>
+      <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+        {marco ? <>🔥 Faltam {marco.falta} {marco.falta === 1 ? 'dia' : 'dias'} para <span className="text-orange-400">+{marco.xp} XP</span></> : <>🔥 Todos os bônus de sequência pegos</>}
+        {' · '}{folgaUsada ? 'folga da semana usada' : '1 folga livre na semana'}
+      </p>
+    </div>
+  );
+}
 
 function useXpDoDia() {
   const [d, setD] = useState<Resp | null>(null);
@@ -74,6 +90,7 @@ export default function XpDoDia() {
         {d.falta ? <>Ainda tem <b className="text-yellow-400">+{d.falta} XP</b> para pegar hoje.</> : <>Você pegou todo o XP do dia. Volte amanhã! 🏆</>}
       </p>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-yellow-500 transition-all" style={{ width: `${pct}%` }} /></div>
+      <LinhaSequencia dias={d.sequencia ?? 0} marco={d.proximoMarco ?? null} folgaUsada={d.folgaUsada} />
       {unicas.length > 0 && (
         <div className="mt-4">
           <p className="mb-2 text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">⭐ Missões especiais · valem uma vez</p>

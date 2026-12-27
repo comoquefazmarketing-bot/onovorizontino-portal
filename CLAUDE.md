@@ -63,6 +63,8 @@ limites e cache.
 - Torcedor conectado: `src/lib/contatos.ts` (tabela `tfc_contatos`: celular com aceite separado para SMS e WhatsApp, 18+,
   versão do texto aceito; número só no servidor, telas recebem mascarado). Missões únicas `celular_cadastrado` e `bomdia_email`
   (100 XP cada, ref 'v1', só o servidor concede). Folha/convite em `components/tigre-fc/conectado/`. Ainda não há envio de SMS/WhatsApp.
+- Convite 2.0 (`creditarConvite` + `ativarConvite` em jogador.ts): 25 XP na entrada e 75 quando o amigo joga; 30/mês. Sequência com
+  uma folga por semana (`calcularSequencia` em progresso.ts) e marcos seq_3/7/14/30 pagos em `premiarSequencia`.
 - Simulação com bots (admin): `simulacao.ts`; partidas/ligas com `simulacao = true` e usuários com `bot = true`
   ficam fora de XP, conquistas, rankings reais e da contagem regressiva.
 

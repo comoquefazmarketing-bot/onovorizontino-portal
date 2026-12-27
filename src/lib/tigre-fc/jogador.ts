@@ -4,6 +4,7 @@ import { sql, garantirSchema, type Linha } from '@/lib/db';
 import { kvPipeline, kvDisponivel } from '@/lib/kv';
 import {
   ACOES, type Acao, diaSP, inicioDoDiaSP, semanaSP, missoesDaSemana, nivelDe, patenteDe, patenteDoJogador, XP_DO_DIA,
+  calcularSequencia, proximoMarco, MARCOS_SEQUENCIA,
 } from './progresso';
 import { ehFundador } from './sessao';
 
@@ -55,20 +56,83 @@ export async function entrarComGoogle(g: { sub: string; email?: string; name?: s
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** Novo torcedor que chegou por convite: +50 XP para quem convidou, +25 para quem chegou, e um aviso para quem convidou. */
+/** Teto de convites pagos por mês (o limite diário de 10 fica em ACOES). */
+const CONVITES_MES = 30;
+
+/**
+ * Convite 2.0. Novo torcedor que chegou por convite: +25 XP para quem convidou e +25 para quem chegou.
+ * Os outros +75 (e +25 para o amigo) saem quando o amigo começa a jogar: ver ativarConvite().
+ */
 export async function creditarConvite(novo: Usuario, convidadorId: string | undefined | null) {
   if (!convidadorId || !UUID.test(convidadorId) || convidadorId === novo.id) return false;
   const [c] = await sql(`SELECT id FROM tfc_usuarios WHERE id = $1 AND NOT banido AND NOT bot`, [convidadorId]);
   if (!c) return false;
-  const r = await darXp(convidadorId, 'convite_amigo', novo.id);
+  const [m] = await sql(`SELECT count(*) AS n FROM tfc_xp_eventos WHERE usuario_id = $1 AND acao = 'convite_amigo' AND criado_em > now() - interval '30 days'`, [convidadorId]);
+  const r = Number(m?.n ?? 0) < CONVITES_MES ? await darXp(convidadorId, 'convite_amigo', novo.id) : { ganho: 0 };
   await darXp(novo.id, 'convite_aceito', convidadorId);
   if (r.ganho) {
     const nome = (novo.apelido || novo.nome || 'Um amigo').split(' ')[0];
     const { salvarAvisos } = await import('./social');
     await salvarAvisos([{ usuario: convidadorId, chave: `convite:${novo.id}`, icone: '🤝', link: '/tigre-fc/perfil',
-      texto: `${nome} entrou no Tigre FC pelo seu convite: +${r.ganho} XP pra você!` }]).catch(() => 0);
+      texto: `${nome} entrou no Tigre FC pelo seu convite: +${r.ganho} XP pra você! Quando ${nome} começar a jogar, vem mais +${ACOES.convite_ativo.xp}.` }]).catch(() => 0);
   }
   return true;
+}
+
+/**
+ * Convite 2.0, segunda parte: o amigo começou a jogar (escalou uma rodada ou fez 3 check-ins em 7 dias).
+ * Só vale para convites da regra nova (o XP de entrada guardado é de 25), então convites antigos não mudam.
+ */
+export async function ativarConvite(usuarioId: string) {
+  const [a] = await sql(`SELECT ref FROM tfc_xp_eventos WHERE usuario_id = $1 AND acao = 'convite_aceito' LIMIT 1`, [usuarioId]);
+  const convidador = a?.ref;
+  if (!convidador || !UUID.test(convidador)) return;
+  const [ja] = await sql(`SELECT 1 AS ok FROM tfc_xp_eventos WHERE usuario_id = $1 AND acao = 'convite_estreia'`, [usuarioId]);
+  if (ja) return;
+  const [entrada] = await sql(`SELECT xp FROM tfc_xp_eventos WHERE usuario_id = $1 AND acao = 'convite_amigo' AND ref = $2`, [convidador, usuarioId]);
+  const [ativo] = await sql(
+    `SELECT (SELECT count(*) FROM tfc_escalacoes WHERE usuario_id = $1) AS esc,
+            (SELECT count(*) FROM tfc_xp_eventos WHERE usuario_id = $1 AND acao = 'login_diario' AND criado_em > now() - interval '7 days') AS dias`, [usuarioId]);
+  if (Number(ativo?.esc ?? 0) < 1 && Number(ativo?.dias ?? 0) < 3) return;
+  await darXp(usuarioId, 'convite_estreia', convidador);
+  if (Number(entrada?.xp ?? 0) !== ACOES.convite_amigo.xp) return; // convite antigo (50 XP na entrada) ou sem XP de entrada: não paga a 2ª parte
+  const [dono] = await sql(`SELECT id FROM tfc_usuarios WHERE id = $1 AND NOT banido AND NOT bot`, [convidador]);
+  if (!dono) return;
+  const r = await darXp(convidador, 'convite_ativo', usuarioId);
+  if (r.ganho) {
+    const [u] = await sql(`SELECT apelido, nome FROM tfc_usuarios WHERE id = $1`, [usuarioId]);
+    const nome = String(u?.apelido || u?.nome || 'Seu convidado').split(' ')[0];
+    const { salvarAvisos } = await import('./social');
+    await salvarAvisos([{ usuario: convidador, chave: `convite-ativo:${usuarioId}`, icone: '🤝', link: '/tigre-fc/perfil',
+      texto: `${nome} começou a jogar o Tigre FC: +${r.ganho} XP pelo seu convite!` }]).catch(() => 0);
+  }
+}
+
+/** Números do convite para o card do perfil: amigos que entraram, quantos já jogam e o selo. */
+export async function meusConvites(usuarioId: string) {
+  const [l] = await sql(
+    `SELECT count(*) AS entraram,
+            count(*) FILTER (WHERE EXISTS (SELECT 1 FROM tfc_xp_eventos e2 WHERE e2.usuario_id::text = e.ref AND e2.acao = 'convite_estreia')) AS ativos
+       FROM tfc_xp_eventos e WHERE e.usuario_id = $1 AND e.acao = 'convite_amigo'`, [usuarioId]);
+  const entraram = Number(l?.entraram ?? 0), ativos = Number(l?.ativos ?? 0);
+  const selo = ativos >= 10 ? 'Capitão da torcida' : ativos >= 3 ? 'Recrutador' : null;
+  return { entraram, ativos, esperando: Math.max(0, entraram - ativos), selo, xpEntrada: ACOES.convite_amigo.xp, xpAtivo: ACOES.convite_ativo.xp, xpAmigo: ACOES.convite_aceito.xp + ACOES.convite_estreia.xp };
+}
+
+/** Sequência de dias (com uma folga por semana) e o próximo marco. */
+export async function sequenciaDe(usuarioId: string) {
+  const dias = await sql(`SELECT ref FROM tfc_xp_eventos WHERE usuario_id = $1 AND acao = 'login_diario' ORDER BY ref DESC LIMIT 120`, [usuarioId]);
+  const s = calcularSequencia(new Set(dias.map((l) => String(l.ref))), diaSP());
+  return { ...s, proximo: proximoMarco(s.dias) };
+}
+
+/** Paga os marcos da sequência que já foram batidos (uma vez por sequência). Devolve o XP ganho agora. */
+export async function premiarSequencia(usuarioId: string) {
+  const s = await sequenciaDe(usuarioId);
+  let ganho = 0;
+  if (!s.inicio) return { ...s, ganho };
+  for (const m of MARCOS_SEQUENCIA) if (s.dias >= m.dias) ganho += (await darXp(usuarioId, m.acao, s.inicio)).ganho;
+  return { ...s, ganho };
 }
 
 /** Liga ou desliga a patente de Fundador conforme o e-mail da conta (sem precisar sair e entrar de novo). */
@@ -120,6 +184,8 @@ export async function darXp(usuarioId: string, acao: Acao, ref: string): Promise
 /** Painel do jogador: nível, patente, missões da semana (concede o baú quando completas). */
 export async function painel(u: Usuario) {
   await darXp(u.id, 'login_diario', diaSP());
+  await premiarSequencia(u.id).catch(() => null);
+  await ativarConvite(u.id).catch(() => undefined);
   const semana = semanaSP();
   const missoes = missoesDaSemana(semana.num);
   const contagens = await sql(
@@ -175,16 +241,11 @@ export async function xpDoDia(usuarioId: string) {
     const pego = Math.min(limite, feitos[d.acao] ?? 0) * def.xp + (d.bonus && feitos[d.bonus] ? bonus : 0);
     return { ...d, xpCada: def.xp, bonusXp: bonus, limite, feitos: Math.min(limite, feitos[d.acao] ?? 0), max, pego, falta: Math.max(0, max - pego) };
   });
-  // Sequência de dias seguidos com check-in (o ref do login_diario é o dia AAAA-MM-DD de São Paulo)
-  const dias = await sql(
-    `SELECT ref FROM tfc_xp_eventos WHERE usuario_id = $1 AND acao = 'login_diario' ORDER BY ref DESC LIMIT 60`, [usuarioId],
-  );
-  const set = new Set(dias.map((l) => String(l.ref)));
-  let sequencia = 0;
-  const cursor = new Date(`${diaSP()}T12:00:00-03:00`);
-  if (!set.has(diaSP())) cursor.setUTCDate(cursor.getUTCDate() - 1); // ainda não fez hoje: conta até ontem
-  while (set.has(cursor.toISOString().slice(0, 10))) { sequencia++; cursor.setUTCDate(cursor.getUTCDate() - 1); }
-  return { itens, falta: itens.reduce((t, i) => t + i.falta, 0), pego: itens.reduce((t, i) => t + i.pego, 0), sequencia };
+  // Sequência de dias seguidos com check-in, com uma folga por semana (ver calcularSequencia).
+  const seq = await sequenciaDe(usuarioId);
+  const sequencia = seq.dias;
+  return { itens, falta: itens.reduce((t, i) => t + i.falta, 0), pego: itens.reduce((t, i) => t + i.pego, 0), sequencia,
+    proximoMarco: seq.proximo, folgaUsada: seq.folgaUsadaNaSemana };
 }
 
 export async function rankingXp(limite = 50) {

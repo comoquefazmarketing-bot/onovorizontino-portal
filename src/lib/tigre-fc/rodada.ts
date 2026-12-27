@@ -171,6 +171,7 @@ export async function salvarEscalacao(usuarioId: string, partidaId: string, esc:
     const [c] = await sql(`SELECT count(*) AS n FROM tfc_escalacoes WHERE usuario_id = $1`, [usuarioId]);
     const total = Number(c?.n ?? 0);
     if (total > 0 && total % 5 === 0) xp += (await darXp(usuarioId, 'sequencia_5', String(total))).ganho;
+    if (total === 1) { const { ativarConvite } = await import('./jogador'); await ativarConvite(usuarioId).catch(() => undefined); }
   }
   return { ok: true as const, xp };
 }
