@@ -6851,7 +6851,84 @@ const LIDERA_MERCADO_SERIE_A = `
 <p class="m-credito">Fontes: ge (levantamento de Samuel Conrado, 27/12/2026; e matérias sobre os reforços do Mirassol); TV Sim Brasil (27/12/2026); Bolavip, com fala ao Time do Povo (25/12/2026); Avante Meu Tricolor e TMC (22/12/2026); site oficial do FURIA Novorizontino (18/12 e 22/12/2026); programa Vox Sports, da Vox FM (22/12/2026). Fotos dos jogadores e fundo da capa: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
 `;
 
+const PRIMEIRA_COLETIVA_JORJAO = `
+<p class="m-credito">Bastidores · informações da assessoria de imprensa do FURIA Novorizontino e da redação · Foto e arte: Portal O Novorizontino</p>
+
+<p>O <strong>Portal O Novorizontino</strong> vai participar, nesta <strong>segunda-feira (28), às 13h30</strong>, da sua primeira entrevista coletiva presencial. Será na sala de imprensa Walter de Biasi, no Jorjão, com o técnico <strong>Enderson Moreira</strong> e o diretor executivo de futebol <strong>Edgard Montemor</strong>. A credencial foi confirmada pela assessoria de imprensa do FURIA Novorizontino no sábado (26).</p>
+
+<p>A data tem um gosto especial para nós: ela chega quando o portal completa <strong>seis meses</strong>. Um projeto independente, feito de torcedor para torcedor em Novo Horizonte, vai ocupar uma cadeira na mesma sala em que também são esperadas equipes de veículos nacionais, como <strong>CazéTV</strong> e <strong>ESPN</strong>.</p>
+
+<div class="m-stats">
+  <div><b>1ª</b><span>coletiva presencial do portal</span></div>
+  <div><b>6</b><span>meses de O Novorizontino</span></div>
+  <div><b>20+</b><span>países com acessos ao portal</span></div>
+  <div><b>12</b><span>dias da coletiva até a estreia</span></div>
+</div>
+<p class="m-credito">Países: medição de acessos da Vercel, de junho a dezembro de 2026.</p>
+
+<h2>O que é a coletiva desta segunda</h2>
+<ul>
+  <li><strong>Quem fala:</strong> Enderson Moreira, técnico, e Edgard Montemor, diretor executivo de futebol.</li>
+  <li><strong>Quando:</strong> segunda-feira, 28 de dezembro de 2026, às 13h30.</li>
+  <li><strong>Onde:</strong> sala de imprensa Walter de Biasi, no Estádio Dr. Jorge Ismael de Biasi, o Jorjão, em Novo Horizonte (SP).</li>
+  <li><strong>Pelo portal:</strong> o jornalista e editor-chefe Felipe Makarios.</li>
+</ul>
+<p>O encontro acontece a 12 dias do primeiro jogo oficial da temporada. É a chance de ouvir, lado a lado, quem monta o elenco e quem vai colocar o time em campo no ano em que o Tigre disputa a Série A do Brasileiro pela primeira vez.</p>
+
+<h2>Da tela para a sala de imprensa</h2>
+<p>Em 30 de novembro, quando o clube fez a <a href="/noticias/coletiva-furia-novorizontino-ao-vivo">primeira coletiva com o novo nome</a>, na sede da Federação Paulista, o portal acompanhou pela transmissão oficial e publicou depois a <a href="/noticias/repercussao-coletiva-furia-novorizontino">repercussão</a>. Em dezembro veio um passo maior: a <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">entrevista exclusiva com Edgard Montemor</a>, em que ele avisou que o clube deveria trazer dois centroavantes.</p>
+<p>Agora a conversa será cara a cara. Para quem cobre o Tigre todos os dias, estar na sala muda o trabalho: dá para perguntar, ouvir a resposta inteira e levar ao torcedor o contexto que um corte de rede social não mostra.</p>
+
+<h2>O que o torcedor quer saber</h2>
+<p>Estes são os assuntos que a redação considera mais quentes para a conversa:</p>
+<ul>
+  <li><strong>Reforços:</strong> o Tigre <a href="/noticias/furia-novorizontino-lidera-mercado-serie-a-2027-sete-reforcos">lidera o mercado da Série A</a>, com sete contratações anunciadas, segundo levantamento do ge. Em 18 de dezembro, Montemor projetou de 11 a 12 nomes no site oficial. Quem ainda vem, e para quais posições?</li>
+  <li><strong>Defesa:</strong> o presidente Genilson Rocha Santos disse que a ida de Patrick para o São Paulo <a href="/noticias/patrick-sao-paulo-presidente-confirma-acerto-nao-tem-mais-volta-furia-novorizontino">"não tem mais volta"</a>. Como fica a zaga?</li>
+  <li><strong>Rômulo:</strong> o presidente ainda <a href="/noticias/romulo-esperanca-nao-morreu-furia-novorizontino-palmeiras-2027">não descarta uma nova volta</a> do camisa 10 do acesso.</li>
+  <li><strong>Time da estreia:</strong> quanto do <a href="/noticias/raio-x-elenco-furia-novorizontino-2027-esquadrao-enderson-moreira">elenco de 2027</a> Enderson já terá pronto para Itaquera?</li>
+</ul>
+
+<h2>A contagem para o Corinthians</h2>
+<p>O FURIA Novorizontino estreia no Paulistão no <strong>sábado, 9 de janeiro, às 16h</strong>, contra o Corinthians, na Neo Química Arena. O primeiro jogo no Jorjão será na terça-feira, 12 de janeiro, às 19h, contra o Capivariano. Quem vai a São Paulo pode conferir o nosso guia de <a href="/noticias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar">como chegar a Itaquera</a>.</p>
+
+<h2>Seis meses de um portal feito em Novo Horizonte</h2>
+<p>O Novorizontino nasceu para cobrir um clube que quase sempre aparecia no rodapé do noticiário nacional. Em seis meses, o torcedor passou a ter aqui notícias diárias, o <a href="/mercado">Placar do Mercado</a>, guias para quem visita a cidade e entrevistas próprias. E a história viajou: o portal já recebeu acessos de <strong>mais de 20 países</strong>.</p>
+<p>Também nasceu o <a href="/tigre-fc">Tigre FC</a>, o jogo gratuito em que o torcedor escala os 11, escolhe o capitão, crava o placar e disputa o ranking com a arquibancada. Sem aposta e sem dinheiro: só resenha. A primeira rodada de 2027 será justamente contra o Corinthians.</p>
+
+<h2>Análise do portal: por que uma cadeira importa</h2>
+<p><em>Opinião da redação.</em> A Série A traz para Novo Horizonte câmeras que antes passavam longe. Isso é ótimo para o clube e para a cidade. Mas a imprensa nacional vem, cobre e vai embora; quem fica é a imprensa daqui. Ter um veículo local e independente na sala, ao lado dos grandes, é garantir que também sejam feitas as perguntas de quem mora perto do Jorjão.</p>
+<p>Independência, para nós, quer dizer respeito e pergunta honesta ao mesmo tempo. O portal não tem vínculo com o clube nem com a FURIA. Vai à coletiva para ouvir, perguntar e contar.</p>
+
+<h2>Como acompanhar</h2>
+<p>O que Enderson Moreira e Edgard Montemor disserem vai virar matéria aqui no portal, com as falas e a análise da redação. E a pergunta pode ser sua: conte na enquete abaixo qual assunto não pode faltar.</p>
+
+<p class="m-credito">Fontes: assessoria de imprensa do FURIA Novorizontino (credenciamento, 26/12/2026); Federação Paulista de Futebol (tabela do Paulistão); ge (27/12/2026, levantamento de contratações); site oficial do clube (18/12/2026); arquivo do Portal O Novorizontino. Foto da fachada do Jorjão e arte: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-primeira-coletiva-portal-jorjao',
+    titulo: 'O Novorizontino vai à sua 1ª coletiva no Jorjão, com Enderson e Montemor',
+    slug: 'primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor',
+    categoria: 'Bastidores',
+    resumo_ia: 'Aos seis meses, o Portal O Novorizontino estreia na sala de imprensa do Jorjão nesta segunda (28), às 13h30, na coletiva com Enderson Moreira e Edgard Montemor. Veja o que está em pauta a 12 dias da estreia contra o Corinthians.',
+    titulo_seo: 'Coletiva no Jorjão: Enderson e Montemor falam na segunda',
+    descricao_seo: 'Enderson Moreira e Edgard Montemor falam nesta segunda (28), às 13h30, no Jorjão. Será a primeira coletiva presencial do Portal O Novorizontino.',
+    palavras_chave: ['coletiva Novorizontino', 'Enderson Moreira', 'Edgard Montemor', 'FURIA Novorizontino', 'Jorjão', 'Portal O Novorizontino', 'Corinthians x Novorizontino'],
+    faq: [
+      { pergunta: 'Quando é a coletiva de Enderson Moreira e Edgard Montemor?', resposta: 'Na segunda-feira, 28 de dezembro de 2026, às 13h30, na sala de imprensa Walter de Biasi, no Jorjão, em Novo Horizonte (SP).' },
+      { pergunta: 'Quando o FURIA Novorizontino estreia em 2027?', resposta: 'No sábado, 9 de janeiro, às 16h, contra o Corinthians, na Neo Química Arena, pelo Paulistão.' },
+    ],
+    enquete: { pergunta: 'Qual assunto não pode faltar na coletiva?', opcoes: ['Novos reforços', 'A zaga sem Patrick', 'Uma nova volta de Rômulo', 'O time da estreia'] },
+    conteudo: PRIMEIRA_COLETIVA_JORJAO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor.webp',
+    capa_mobile: '/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor-mobile.webp',
+    credito_capa: 'Foto e arte: Portal O Novorizontino',
+    criado_em: '2026-12-27T18:08:00-03:00',
+    fonte_nome: 'Assessoria de imprensa do FURIA Novorizontino; FPF; ge; redação do portal',
+    fonte_url: 'https://www.onovorizontino.com.br',
+  },
   {
     id: 'estatica-lidera-mercado-serie-a-2027',
     titulo: 'FURIA Novorizontino lidera o mercado da Série A 2027 com sete reforços',
