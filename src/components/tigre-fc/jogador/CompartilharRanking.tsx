@@ -8,12 +8,18 @@
 // WhatsApp for buscar.
 // Instagram: o card é gerado ao abrir a página, porque o iPhone só abre o compartilhamento com arquivo se ele for
 // chamado direto no toque (esperar o card depois do toque faz o iPhone recusar e cair no download).
+// O card é sempre o ranking que a tela mostra: o endereço leva a assinatura do ranking da tela (?v=), então a cada
+// atualização do ranking (voltar à aba, ganhar XP) sai um card novo. Se o servidor tiver um ranking mais novo que o
+// da tela, ele avisa e a tela se atualiza, para posição e XP baterem nos dois.
 import { useEffect, useRef, useState } from 'react';
 import { registrarEvento } from '@/lib/analytics';
+import { assinaturaRanking } from '@/lib/tigre-fc/assinatura-ranking';
 
 type Eu = { id?: string; posicao?: number | null; total?: number; xp?: number; patente?: string } | null | undefined;
 
-export default function CompartilharRanking({ eu, logado }: { eu: Eu; logado: boolean | null }) {
+export default function CompartilharRanking({ eu, logado, lista, onDesatualizado }: {
+  eu: Eu; logado: boolean | null; lista?: { id: string; xp: number }[] | null; onDesatualizado?: () => void;
+}) {
   const [ocupado, setOcupado] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
   // Endereço e menu do celular só existem no navegador: lidos depois de montar (evita diferença com o servidor)
@@ -31,27 +37,43 @@ export default function CompartilharRanking({ eu, logado }: { eu: Eu; logado: bo
   const texto = `${desafio}\n${link}`;
   const nav = typeof navigator !== 'undefined' ? (navigator as Navigator & { canShare?: (d: unknown) => boolean }) : null;
   const cardId = comPosicao ? eu!.id! : 'geral';
+  // O que a tela mostra, do mesmo jeito que o card calcula (sem lista ainda: "0", que nunca bate e não vai ao cache)
+  const assinatura = lista ? assinaturaRanking(lista, comPosicao ? { posicao: pos, xp: eu?.xp ?? 0 } : null, comPosicao ? (eu?.total ?? 0) : 0) : '0';
+  const chave = `${cardId}:${assinatura}`;
 
-  // Cards prontos de antemão (um por torcedor): o do Story para o toque no Instagram e a prévia do link do WhatsApp.
-  const card = useRef<{ id: string; arquivo: File } | null>(null);
-  const pedido = useRef<{ id: string; p: Promise<File> } | null>(null);
+  // Cards prontos de antemão, um por ranking mostrado: o do Story para o toque no Instagram e a prévia do link do WhatsApp.
+  const prontos = useRef(new Map<string, File>());
+  const pedidos = useRef(new Map<string, Promise<File>>());
+  const ultimoAviso = useRef(0);
   function carregarCard(): Promise<File> {
-    if (pedido.current?.id === cardId) return pedido.current.p;
+    const k = chave;
+    const emCurso = pedidos.current.get(k);
+    if (emCurso) return emCurso;
     const id = cardId;
-    const p = fetch(`/tigre-fc/ranking/card/${id}`, { cache: 'no-store' })
-      .then((r) => { if (!r.ok) throw new Error('card'); return r.blob(); })
-      .then((blob) => { const arquivo = new File([blob], 'ranking-tigre-fc.png', { type: 'image/png' }); card.current = { id, arquivo }; return arquivo; });
-    p.catch(() => { if (pedido.current?.p === p) pedido.current = null; });
-    pedido.current = { id, p };
+    const p = fetch(`/tigre-fc/ranking/card/${id}?v=${assinatura}`, { cache: 'no-store' })
+      .then(async (r) => {
+        if (!r.ok) throw new Error('card');
+        const doServidor = r.headers.get('x-ranking-assinatura');
+        const arquivo = new File([await r.blob()], 'ranking-tigre-fc.png', { type: 'image/png' });
+        prontos.current.set(k, arquivo);
+        if (doServidor && doServidor !== assinatura) {
+          // O card saiu com o ranking ao vivo, mais novo que o da tela: guarda para a tela atualizada e atualiza a tela
+          prontos.current.set(`${id}:${doServidor}`, arquivo);
+          if (Date.now() - ultimoAviso.current > 5000) { ultimoAviso.current = Date.now(); onDesatualizado?.(); }
+        }
+        return arquivo;
+      });
+    p.catch(() => { if (pedidos.current.get(k) === p) pedidos.current.delete(k); });
+    pedidos.current.set(k, p);
     return p;
   }
   useEffect(() => {
-    if (logado === null) return; // espera saber quem é, para não gerar o card errado
+    if (logado === null || !lista) return; // espera saber quem é e o ranking da tela, para não gerar o card errado
     carregarCard().catch(() => undefined);
-    fetch(`/tigre-fc/ranking/card/${cardId}?formato=og`).catch(() => undefined); // deixa a prévia do link no cache
+    fetch(`/tigre-fc/ranking/card/${cardId}?formato=og&v=${assinatura}`).catch(() => undefined); // deixa a prévia do link no cache
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cardId, logado]);
-  const cardPronto = () => (card.current?.id === cardId ? card.current.arquivo : null);
+  }, [chave, logado]);
+  const cardPronto = () => prontos.current.get(chave) ?? null;
 
   async function story() {
     setAviso(null);
