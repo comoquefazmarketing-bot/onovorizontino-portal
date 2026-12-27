@@ -38,8 +38,8 @@ export default function BarraJogador() {
   if (eu.erro) return null;
   const feitas = eu.semana.missoes.filter((m) => m.completa).length;
   return (
-    <div className="border-b border-white/10 bg-zinc-950">
-    <Link href="/tigre-fc/perfil" className="block transition-colors hover:bg-zinc-900">
+    <div className="tfc-carbono border-b border-white/10">
+    <Link href="/tigre-fc/perfil" className="tfc-vidro block !border-0 transition-[filter] hover:brightness-125">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6">
         <Avatar src={eu.usuario.avatar} nome={eu.usuario.nome} raridade={eu.patente.raridade} tamanho={48} />
         <div className="min-w-0 flex-1">
@@ -47,8 +47,8 @@ export default function BarraJogador() {
             <span className="max-w-full truncate text-sm font-black uppercase italic">{eu.usuario.nome}</span>
             <span className="shrink-0 text-[10px] font-black uppercase tracking-widest" style={{ color: eu.patente.cor }}>Nv {eu.nivel} · {eu.patente.nome}</span>
           </div>
-          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
-            <div className="h-full rounded-full bg-gradient-to-r from-yellow-600 to-yellow-300" style={{ width: `${eu.pct}%` }} />
+          <div className="tfc-xp mt-1.5 h-2.5">
+            <div className="tfc-xp-fill" style={{ width: `${eu.pct}%` }} />
           </div>
         </div>
         <div className="shrink-0 text-right">

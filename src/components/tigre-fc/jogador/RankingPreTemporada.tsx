@@ -9,7 +9,7 @@ import BuscarTorcedor from './BuscarTorcedor';
 import CompartilharRanking from './CompartilharRanking';
 import EmblemaPatente from './EmblemaPatente';
 import RankingPontos from '@/components/tigre-fc/rodada/RankingPontos';
-import { PodioGame, LinhaGame, useRankingXp, type ItemRanking } from './PlacarTorcida';
+import { PodioGame, LinhaGame, useRankingXp, TIER_CYBER, type ItemRanking } from './PlacarTorcida';
 import { PATENTES, nivelDe, patenteDe, rotuloPatente } from '@/lib/tigre-fc/progresso';
 
 const corte = (c: number) => `polygon(${c}px 0,100% 0,100% calc(100% - ${c}px),calc(100% - ${c}px) 100%,0 100%,0 ${c}px)`;
@@ -113,6 +113,12 @@ export default function RankingPreTemporada() {
         <section className="mt-10">
           <p className="text-[10px] font-black uppercase tracking-[0.4em] text-yellow-500">Progressão</p>
           <h2 className="mt-1 text-2xl font-black uppercase italic">Patentes</h2>
+          <ul className="mt-3 flex flex-wrap gap-1.5">
+            {[...TIER_CYBER].reverse().map((t) => (
+              <li key={t.nome} data-tier={t.nome} className="tfc-tier rounded-sm px-2 py-1 text-[10px] font-black uppercase tracking-widest"
+                style={{ ['--tier' as string]: t.cor, ['--tier2' as string]: 'cor2' in t ? t.cor2 : t.cor }}>{t.nome} · Nv {t.min || 1}+</li>
+            ))}
+          </ul>
           <ol className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-2">
             {[...PATENTES].reverse().map((p) => {
               const minha = eu?.patente === p.nome;

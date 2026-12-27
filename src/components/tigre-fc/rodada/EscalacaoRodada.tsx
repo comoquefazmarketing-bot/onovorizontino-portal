@@ -20,6 +20,7 @@ import ArteRodada, { type DadosArteRodada } from './ArteRodada';
 import ArteEscalacao, { type DadosArteEscalacao } from './ArteEscalacao';
 import DuelosDaRodada from '../duelo/DuelosDaRodada';
 import { CLUBE } from '@/data/clube';
+import Celebracao from '../Celebracao';
 
 const EntradaEmCampo = dynamic(() => import('../arena/EntradaEmCampo'), { ssr: false });
 
@@ -67,11 +68,11 @@ function Contagem({ ate }: { ate: string }) {
   const [agora, setAgora] = useState(() => Date.now());
   useEffect(() => { const t = setInterval(() => setAgora(Date.now()), 1000); return () => clearInterval(t); }, []);
   // Clima de estádio enquanto o torcedor escala: arquibancada viva ao fundo, que grita quando o card cai no campo
-  useEffect(() => { ambiente(.1); return () => ambiente(null); }, []); // murmúrio bem baixinho
+  useEffect(() => { ambiente(.18); return () => ambiente(null); }, []); // 18%, dois trechos revezando
   const falta = Math.max(0, new Date(ate).getTime() - agora);
   const d = Math.floor(falta / 86400000), h = Math.floor(falta / 3600000) % 24, m = Math.floor(falta / 60000) % 60, s = Math.floor(falta / 1000) % 60;
   const cel = (v: number, r: string) => (
-    <span className="flex min-w-[56px] flex-col items-center rounded-lg border border-yellow-500/30 bg-gradient-to-b from-zinc-900 to-black px-2 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,.08)]">
+    <span className="flex min-w-[56px] flex-col items-center tfc-vidro rounded-lg px-2 py-1.5">
       <b className="text-2xl font-black italic tabular-nums text-white">{String(v).padStart(2, '0')}</b>
       <span className="text-[9px] font-black uppercase tracking-widest text-zinc-500">{r}</span>
     </span>
@@ -104,6 +105,8 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
   const [aviso, setAviso] = useState<{ tipo: 'ok' | 'erro'; texto: string } | null>(null);
 
   const [entrada, setEntrada] = useState(false);
+  const [celebrar, setCelebrar] = useState(false);
+  const celebrarDepois = useRef(false); // 1ª confirmação: a celebração vem depois da entrada em campo
 
   const chaveRascunho = (id: string) => `tfc27:rodada:${id}`;
 
@@ -249,9 +252,11 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
         setAviso({ tipo: 'ok', texto: 'Escalação salva! Dá para mudar até o apito inicial.' });
         vibrar([30, 50, 80]); som.confirmar();
         // Primeira vez que confirma nesta rodada: o time entra em campo (dá para pular; depois, só pelo botão)
-        if (!dados?.minha && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => setEntrada(true), 900);
+        if (!dados?.minha && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          celebrarDepois.current = true; setTimeout(() => setEntrada(true), 900);
+          import('canvas-confetti').then((m) => m.default({ particleCount: 90, spread: 70, origin: { y: 0.8 }, colors: ['#F5C400', '#fff', '#000'] })).catch(() => {});
+        } else setCelebrar(true);
         if (d.xp) mostrarXp(d.xp);
-        import('canvas-confetti').then((m) => m.default({ particleCount: 90, spread: 70, origin: { y: 0.8 }, colors: ['#F5C400', '#fff', '#000'] })).catch(() => {});
         carregar();
       } else setAviso({ tipo: 'erro', texto: d.motivo ?? 'Não deu certo agora. Tente de novo.' });
     } catch { setAviso({ tipo: 'erro', texto: 'Sem conexão. Sua escalação ficou salva neste aparelho.' }); }
@@ -282,11 +287,20 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
 
   const casa = partida.mando === 'casa';
   const processada = partida.status === 'processada';
+  const arteEscalacao: DadosArteEscalacao = {
+    competicao: nomeCompeticao(partida.competicao), rodada: partida.rodada, adversario: partida.adversario, casa,
+    formacao: est.formacao, palpite: { nov: est.nov, adv: est.adv },
+    slots, capitao: est.capitao, heroi: est.heroi,
+    banco: est.reservas.filter(Boolean).map((id) => ATLETA[id]).filter(Boolean),
+    nome: dados.eu?.nome ?? 'Torcedor', avatar: dados.eu?.avatar ?? null,
+  };
+  const noSlot = (slot: string | null) => (slot ? ATLETA[est.escolhas[slot]] : undefined);
+  const capAtleta = noSlot(est.capitao), heroiAtleta = noSlot(est.heroi);
 
   return (
     <Caixa>
       {/* Cabeçalho da partida: tela de confronto de game (escudo × escudo, VS ou placar no meio) */}
-      <section className="relative overflow-hidden rounded-3xl border border-yellow-500/25 bg-black p-4 md:p-7">
+      <section className="relative overflow-hidden tfc-carbono rounded-3xl border border-yellow-500/25 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_18px_50px_rgba(0,0,0,.6)] md:p-7">
         {/* metades: Tigre em amarelo, adversário em cinza, cortadas na diagonal */}
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: casa
           ? 'linear-gradient(105deg, rgba(245,196,0,.22) 0%, rgba(245,196,0,.06) 47%, rgba(255,255,255,.05) 53%, rgba(255,255,255,.02) 100%)'
@@ -307,17 +321,17 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
                 <div aria-hidden className={`absolute inset-0 -m-3 rounded-full blur-xl ${time === CLUBE ? 'bg-yellow-500/30' : 'bg-white/10'}`} />
                 <Escudo nome={time} tamanho={84} className="relative drop-shadow-[0_8px_16px_rgba(0,0,0,.7)]" />
               </div>
-              <p className="mt-3 line-clamp-2 w-full text-[clamp(.8rem,3.6vw,1.35rem)] font-black uppercase italic leading-[.95] tracking-tight [overflow-wrap:anywhere]">{time}</p>
+              <p className="mt-3 line-clamp-2 w-full text-[clamp(.68rem,3.05vw,1.35rem)] font-black uppercase italic leading-[.95] tracking-tight [overflow-wrap:anywhere]">{time}</p>
               <p className={`mt-1 text-[9px] font-black uppercase tracking-[0.3em] ${time === CLUBE ? 'text-yellow-500' : 'text-zinc-500'}`}>{k === 0 ? 'Mandante' : 'Visitante'}</p>
             </div>
           ))}
-          <div className="order-2 flex flex-col items-center px-1">
+          <div className="tfc-vidro order-2 flex flex-col items-center rounded-2xl px-2 py-3">
             {processada ? (
               <p className="text-[clamp(2rem,10vw,3.5rem)] font-black italic leading-none tabular-nums">
                 {casa ? partida.placarNov : partida.placarAdv}<span className="mx-1 text-yellow-500">×</span>{casa ? partida.placarAdv : partida.placarNov}
               </p>
             ) : (
-              <p className="text-[clamp(2.2rem,11vw,4rem)] font-black italic leading-none text-yellow-400 [text-shadow:0_0_24px_rgba(245,196,0,.7)]">VS</p>
+              <p className="text-[clamp(2rem,9.5vw,4rem)] font-black italic leading-none text-yellow-400 [text-shadow:0_0_24px_rgba(245,196,0,.7)]">VS</p>
             )}
             <p className="mt-2 rounded bg-white/5 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-zinc-400">{processada ? 'Encerrado' : partida.travada ? 'Em jogo' : 'Pré-jogo'}</p>
           </div>
@@ -367,21 +381,21 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
               <div className="no-scrollbar mb-3 flex gap-1.5 overflow-x-auto">
                 {Object.keys(FORMACOES).map((f) => (
                   <button key={f} type="button" onClick={() => trocarFormacao(f)}
-                    className={`shrink-0 rounded-full border px-3 py-2 text-[11px] font-black ${est.formacao === f ? 'border-yellow-500 bg-yellow-500 text-black' : 'border-white/15 text-zinc-300'}`}>{f}</button>
+                    className={`tfc-btn tfc-btn-c shrink-0 rounded-full border px-5 py-3 text-sm font-black ${est.formacao === f ? 'border-yellow-500 bg-yellow-500 text-black' : 'border-white/15 text-zinc-300'}`}>{f}</button>
                 ))}
               </div>
             )}
             <div className="rounded-2xl bg-[#050505] p-3">
-              <Campo3D formacao={est.formacao} slots={slots} capitao={est.capitao} selecionado={slotAberto}
+              <Campo3D formacao={est.formacao} slots={slots} capitao={est.capitao} heroi={est.heroi} selecionado={slotAberto}
                 onTocar={(id) => editavel && setSlotAberto(id)}
                 onMover={(id, p) => editavel && setAjustes((a) => ({ ...a, [id]: p }))}
                 onTrocar={(a, b) => editavel && trocar(a, b)} />
             </div>
 
             {/* Banco de reservas */}
-            <div className="mt-3 rounded-2xl border border-white/10 bg-white/[.03] p-3">
+            <div className="tfc-vidro mt-3 rounded-2xl p-3">
               <div className="flex items-baseline justify-between px-1">
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500">Banco · {noBanco}/{MAX_RESERVAS}</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-yellow-500"><b className="tfc-glitch" data-texto="Banco">Banco</b> · {noBanco}/{MAX_RESERVAS}</span>
                 <span className="text-[10px] text-zinc-500">Reserva que entrar em campo pontua</span>
               </div>
               <ul className="mt-2 grid grid-cols-5 gap-2">
@@ -406,7 +420,7 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
           </div>
 
           <div className="space-y-4">
-            <div className="rounded-2xl border border-white/10 bg-white/[.03] p-4">
+            <div className="tfc-vidro rounded-2xl p-4">
               <div className="flex items-baseline justify-between">
                 <span className="text-sm font-black uppercase">Escalados</span>
                 <span className="text-2xl font-black italic text-yellow-500">{preenchidos}<span className="text-base text-zinc-500">/11</span></span>
@@ -420,8 +434,8 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
             </div>
 
             {/* Palpite */}
-            <div className="rounded-2xl border border-white/10 bg-white/[.03] p-4">
-              <span className="text-sm font-black uppercase">Palpite de placar</span>
+            <div className="tfc-vidro rounded-2xl p-4">
+              <span className="tfc-glitch text-sm font-black uppercase" data-texto="Palpite de placar">Palpite de placar</span>
               <p className="text-xs text-zinc-500">Placar exato +15 · resultado certo +5</p>
               <div className="mt-3 flex items-center justify-center gap-3">
                 <Placar rotulo={casa ? CLUBE : partida.adversario} valor={casa ? est.nov : est.adv} editavel={editavel}
@@ -436,16 +450,16 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
               <>
                 {dados.ultima && !dados.minha && (
                   <button type="button" onClick={repetirUltimo}
-                    className="w-full rounded-xl border border-white/20 bg-white/5 py-4 text-xs font-black uppercase tracking-widest text-white">
+                    className="tfc-btn tfc-btn-m w-full rounded-xl border border-white/20 bg-white/5 py-4 text-xs font-black uppercase tracking-widest text-white">
                     🔁 Repetir meu último time
                   </button>
                 )}
                 <button type="button" onClick={() => autoEscalar()} disabled={Boolean(pronto)}
-                  className="w-full rounded-xl border border-yellow-500/50 bg-yellow-500/10 py-4 text-xs font-black uppercase tracking-widest text-yellow-400 disabled:opacity-30">
+                  className="tfc-btn w-full rounded-xl border border-yellow-500/50 bg-yellow-500/10 py-4 text-xs font-black uppercase tracking-widest text-yellow-400 disabled:opacity-30">
                   ⚡ {preenchidos === 0 ? 'Escalação rápida (time completo em 1 toque)' : 'Completar com o elenco'}
                 </button>
                 <button type="button" onClick={salvar} disabled={!pronto || salvando || !dados.logado}
-                  className="w-full rounded-xl bg-yellow-500 py-4 text-sm font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] disabled:opacity-40">
+                  className="tfc-btn w-full rounded-xl bg-yellow-500 py-4 text-sm font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] disabled:opacity-40">
                   {salvando ? 'Salvando…' : dados.minha ? 'Atualizar escalação' : 'Confirmar escalação'}
                 </button>
               </>
@@ -453,13 +467,7 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
             {dados.minha && preenchidos === 11 && est.capitao && est.heroi && (
               <>
               <button type="button" onClick={() => setEntrada(true)} className="btn-arcade w-full rounded-xl py-4 text-sm font-black uppercase tracking-widest">▶ Ver meu time entrar em campo</button>
-              <CompartilharEscalacao texto={textoDesafio} arte={{
-                competicao: nomeCompeticao(partida.competicao), rodada: partida.rodada, adversario: partida.adversario, casa: partida.mando === 'casa',
-                formacao: est.formacao, palpite: { nov: est.nov, adv: est.adv },
-                slots, capitao: est.capitao, heroi: est.heroi,
-                banco: est.reservas.filter(Boolean).map((id) => ATLETA[id]).filter(Boolean),
-                nome: dados.eu?.nome ?? 'Torcedor', avatar: dados.eu?.avatar ?? null,
-              }} />
+              <CompartilharEscalacao texto={textoDesafio} arte={arteEscalacao} />
               </>
             )}
             {dados.logado && !processada && <DuelosDaRodada partidaId={partida.id} aberta={editavel} />}
@@ -472,8 +480,16 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
         </div>
       )}
 
-      {entrada && <EntradaEmCampo slots={slots} capitao={est.capitao} nomeTime={dados.eu?.nome ? `Time de ${dados.eu.nome.split(' ')[0]}` : 'Meu time'} rotuloAcao="Compartilhar meu time" onFechar={() => setEntrada(false)}
+      {entrada && <EntradaEmCampo slots={slots} capitao={est.capitao} nomeTime={dados.eu?.nome ? `Time de ${dados.eu.nome.split(' ')[0]}` : 'Meu time'} rotuloAcao="Compartilhar meu time" onFechar={() => { setEntrada(false); if (celebrarDepois.current) { celebrarDepois.current = false; setCelebrar(true); } }}
         onCompartilhar={() => document.getElementById('compartilhar-escalacao')?.scrollIntoView({ behavior: 'smooth', block: 'center' })} />}
+
+      {celebrar && !entrada && (
+        <Celebracao selo={`${nomeCompeticao(partida.competicao)} · Rodada ${partida.rodada}`} titulo="Escalação confirmada" linha={`${est.formacao} contra ${partida.adversario}. Dá para mudar até o apito inicial.`}
+          cards={capAtleta && heroiAtleta && capAtleta.id === heroiAtleta.id ? [{ atleta: capAtleta, capitao: true, heroi: true }]
+            : [...(capAtleta ? [{ atleta: capAtleta, capitao: true }] : []), ...(heroiAtleta ? [{ atleta: heroiAtleta, heroi: true }] : [])]}
+          arte={(ref) => <ArteEscalacao ref={ref} d={arteEscalacao} />} arquivo={`tigre-fc-escalacao-r${partida.rodada}`}
+          tituloEnvio="Minha escalação no Tigre FC" texto={textoDesafio} onFechar={() => setCelebrar(false)} />
+      )}
 
       {bancoAberto !== null && editavel && (() => {
         const i = bancoAberto;
@@ -484,6 +500,7 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
             onFechar={() => setBancoAberto(null)}
             onEscolher={(esc) => {
               setEst((e) => { const reservas = [...e.reservas]; reservas[i] = esc && esc.tipo === 'elenco' ? esc.id : ''; return { ...e, reservas }; });
+              if (!esc && atualId) som.quase();
               setBancoAberto(null);
             }} />
         );
@@ -542,7 +559,7 @@ function CompartilharEscalacao({ arte, texto }: { arte: DadosArteEscalacao; text
       <p className="mt-1 text-sm text-zinc-300">Mostre seu time antes do jogo e chame os amigos para montar o deles.</p>
       <div className="mt-3 grid gap-2">
         <button type="button" onClick={gerar} disabled={gerando}
-          className="w-full rounded-xl bg-yellow-500 py-3.5 text-[11px] font-black uppercase tracking-widest text-black transition-colors hover:bg-white disabled:opacity-60">
+          className="tfc-btn w-full rounded-xl bg-yellow-500 py-3.5 text-[11px] font-black uppercase tracking-widest text-black transition-colors hover:bg-white disabled:opacity-60">
           {gerando ? 'Gerando card…' : '📸 Card da escalação'}
         </button>
         <a href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener noreferrer"
@@ -591,6 +608,19 @@ function PainelResultado({ r, partida }: { r: Resultado; partida: Partida }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [linhas.length]);
   const parcial = reveladas >= linhas.length ? r.total : linhas.slice(0, reveladas).reduce((t, [, p]) => t + p, 0);
+
+  // Vitória do Tigre: celebração uma vez por partida, depois que todos os pontos entraram
+  const [vitoria, setVitoria] = useState(false);
+  const venceu = (partida.placarNov ?? 0) > (partida.placarAdv ?? 0);
+  const tudoRevelado = linhas.length > 0 && reveladas >= linhas.length;
+  useEffect(() => {
+    if (!venceu || !tudoRevelado) return;
+    const chave = `tfc27:vitoria:${partida.id}`;
+    try { if (localStorage.getItem(chave)) return; } catch { return; }
+    const t = setTimeout(() => { try { localStorage.setItem(chave, '1'); } catch { /* sem storage */ } setVitoria(true); }, 1100);
+    return () => clearTimeout(t);
+  }, [venceu, tudoRevelado, partida.id]);
+  const capitaoAtleta = r.capitao ? ATLETA[r.capitao.id] : undefined;
 
   const arte: DadosArteRodada = {
     competicao: comp, rodada: partida.rodada, adversario: partida.adversario, casa: partida.mando === 'casa',
@@ -658,6 +688,12 @@ function PainelResultado({ r, partida }: { r: Resultado; partida: Partida }) {
       <div aria-hidden style={{ position: 'fixed', left: -99999, top: 0, pointerEvents: 'none' }}>
         <ArteRodada ref={arteRef} d={arte} />
       </div>
+      {vitoria && (
+        <Celebracao selo={`${comp} · Rodada ${partida.rodada}`} titulo="Vitória do Tigre" linha={`${CLUBE} ${partida.placarNov} × ${partida.placarAdv} ${partida.adversario}. Você fez ${r.total} pontos.`}
+          cards={capitaoAtleta ? [{ atleta: capitaoAtleta, capitao: true }] : []}
+          arte={(ref) => <ArteRodada ref={ref} d={arte} />} arquivo={`tigre-fc-rodada-${partida.rodada}`}
+          tituloEnvio="Minha rodada no Tigre FC" texto={provocacao} onFechar={() => setVitoria(false)} />
+      )}
     </section>
   );
 }
@@ -666,10 +702,10 @@ function Placar({ rotulo, valor, editavel, mudar }: { rotulo: string; valor: num
   return (
     <div className="flex flex-col items-center gap-2">
       <span className="max-w-[110px] truncate text-[10px] font-black uppercase tracking-widest text-zinc-400">{rotulo}</span>
-      <div className="flex items-center gap-1">
-        {editavel && <button type="button" aria-label={`Menos um gol para ${rotulo}`} onClick={() => { som.conta(Math.max(0, valor - 1)); vibrar(10); mudar(Math.max(0, valor - 1)); }} className="h-11 w-11 rounded-full border border-white/15 text-xl font-black">−</button>}
-        <span className="w-12 text-center text-4xl font-black italic tabular-nums">{valor}</span>
-        {editavel && <button type="button" aria-label={`Mais um gol para ${rotulo}`} onClick={() => { som.conta(valor + 1); vibrar(10); mudar(Math.min(15, valor + 1)); }} className="h-11 w-11 rounded-full border border-yellow-500/50 text-xl font-black text-yellow-400">+</button>}
+      <span className="tfc-vidro w-[120px] rounded-xl py-2 text-center text-5xl font-black italic tabular-nums">{valor}</span>
+      <div className="flex items-center gap-2">
+        {editavel && <button type="button" aria-label={`Menos um gol para ${rotulo}`} onClick={() => { som.conta(Math.max(0, valor - 1)); vibrar(10); mudar(Math.max(0, valor - 1)); }} className="tfc-btn tfc-btn-c h-14 w-14 rounded-xl border border-white/15 text-xl font-black">−</button>}
+        {editavel && <button type="button" aria-label={`Mais um gol para ${rotulo}`} onClick={() => { som.conta(valor + 1); vibrar(10); mudar(Math.min(15, valor + 1)); }} className="tfc-btn tfc-btn-c h-14 w-14 rounded-xl border border-yellow-500/50 text-xl font-black text-yellow-400">+</button>}
       </div>
     </div>
   );
@@ -680,5 +716,5 @@ function Item({ ok, texto }: { ok: boolean; texto: string }) {
 }
 
 function Caixa({ children }: { children: React.ReactNode }) {
-  return <main className="min-h-screen bg-black text-white"><div className="mx-auto max-w-6xl px-4 py-8">{children}</div></main>;
+  return <main className="min-h-screen bg-[#05050A] text-white"><div className="mx-auto max-w-6xl px-4 py-8">{children}</div></main>;
 }

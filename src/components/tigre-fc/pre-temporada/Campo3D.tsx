@@ -3,8 +3,8 @@
 // (arquibancada e telão ao fundo), na mesma estética do projeto anterior.
 // Os cards encolhem com a distância e podem ser arrastados; soltar sobre outro jogador troca os dois.
 import { useEffect, useRef, useState } from 'react';
-import CardFifa from './CardFifa';
-import { SombrasHolofote, BrilhoHolofote, TorresHolofote } from './Holofotes';
+import CardFifa, { COR_POSICAO } from './CardFifa';
+import { SombrasHolofote, BrilhoHolofote } from './Holofotes';
 import { som } from '@/lib/tigre-fc/som';
 import { projetar, desprojetar } from '@/lib/tigre-fc/perspectiva';
 import { FORMACOES, type Atleta2027, type Posicao } from '@/data/tigre-fc-2027';
@@ -21,6 +21,7 @@ export interface SlotCampo {
 interface Props {
   slots: SlotCampo[];
   capitao: string | null;
+  heroi?: string | null;
   selecionado: string | null;
   onTocar: (slotId: string) => void;
   onMover: (slotId: string, pos: { x: number; y: number }) => void;
@@ -65,6 +66,33 @@ function levantarPoeira(el: HTMLElement, delay: number) {
   }
 }
 
+/** Jogador saiu da vaga: o card estoura em lascas douradas e a base sente o tranco. */
+function estilhacar(el: HTMLElement) {
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('i'); p.setAttribute('aria-hidden', 'true'); el.appendChild(p);
+    p.style.cssText = `position:absolute;left:50%;top:42%;width:${5 + (i % 3) * 3}px;height:${8 + (i % 4) * 3}px;pointer-events:none;z-index:6;background:linear-gradient(140deg,#fff1a8,#f5c400 50%,#6e5208);clip-path:polygon(20% 0,100% 30%,70% 100%,0 70%)`;
+    const ang = (i / 12) * Math.PI * 2, r = 42 + Math.random() * 34;
+    const a = p.animate([
+      { transform: 'translate(-50%,-50%) scale(1.3)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${Math.cos(ang) * r}px), calc(-50% + ${Math.sin(ang) * r + 18}px)) rotate(${200 + i * 40}deg) scale(.3)`, opacity: 0 },
+    ], { duration: 520 + Math.random() * 200, easing: 'cubic-bezier(.1,.8,.3,1)', fill: 'both' });
+    a.onfinish = a.oncancel = () => p.remove();
+  }
+  el.querySelector('.tfc-corpo')?.animate([
+    { transform: 'scale(1.3)', filter: 'brightness(4)' }, { transform: 'scale(.86)', filter: 'brightness(1.4)', offset: .45 }, { transform: 'none', filter: 'none' },
+  ], { duration: 360, easing: 'ease-out' });
+}
+
+/** Linhas do gramado acesas, traçadas por cima das linhas da foto da arena (614×768, mesmo corte da imagem). */
+const LINHAS = 'M0 346H186M428 346H614M186 348a121 29 0 1 0 242 0a121 29 0 1 0 -242 0M0 519H614M155 518Q307 461 458 518M24 726L62 638H552L592 726M0 727H614M150 254L127 275H487L463 254M0 278L43 254M572 252L614 278';
+function LinhasAcesas() {
+  return (
+    <svg aria-hidden className="tfc-linhas" viewBox="0 0 614 768" preserveAspectRatio="xMidYMid slice">
+      <path className="halo" d={LINHAS} /><path className="fio" d={LINHAS} />
+    </svg>
+  );
+}
+
 /** Vida no estádio: flashes na arquibancada, telão piscando e dois feixes varrendo o gramado. */
 function EstadioVivo() {
   return (
@@ -73,12 +101,13 @@ function EstadioVivo() {
         <i key={i} className="tfc-flash" style={{ left: `${(i * 37 + 5) % 97}%`, top: `${21.5 + ((i * 53) % 90) / 10}%`, animationDelay: `${((i * 71) % 60) / 10}s` }} />
       ))}
       <i className="tfc-feixe" style={{ left: '6%' }} /><i className="tfc-feixe tfc-feixe-d" style={{ right: '6%' }} />
+      <i className="tfc-refletor" style={{ left: '5%' }} /><i className="tfc-refletor" style={{ right: '5%' }} />
       <i className="tfc-telao" />
     </div>
   );
 }
 
-export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover, onTrocar, formacao }: Props) {
+export default function Campo3D({ slots, capitao, heroi, selecionado, onTocar, onMover, onTrocar, formacao }: Props) {
   const dy = deslocamentoPorSetor(formacao);
   const yVis = (s: { id: string; y: number }) => limitarY(s.y + (dy[s.id] ?? 0));
   const ref = useRef<HTMLDivElement>(null);
@@ -112,8 +141,16 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
     const antes = ocupantes.current; ocupantes.current = agora;
     // Time salvo sendo carregado ao abrir a página não conta como jogada
     if (!antes || performance.now() - nascido.current < 900) return;
+    const noCampo = new Set(Object.values(agora).filter(Boolean));
+    const sairam = slots.filter((s) => antes[s.id] && !agora[s.id] && !noCampo.has(antes[s.id]));
+    if (sairam.length) som.quase();
+    if (sairam.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const s of sairam) { const el = ref.current?.querySelector<HTMLElement>(`[data-slot="${s.id}"]`); if (el) estilhacar(el); }
+    }
     const novos = slots.filter((s) => agora[s.id] && agora[s.id] !== antes[s.id]);
     if (!novos.length) return;
+    const cheio = (o: Record<string, string>) => slots.every((s) => o[s.id]);
+    if (cheio(agora) && !cheio(antes)) setTimeout(() => som.tigre(), novos.length * 70 + 350); // time completo: o Tigre ruge
     try { navigator.vibrate?.(30); } catch { /* sem vibração (iPhone) */ }
     // o som sai do lado do campo onde o card cai (esquerda/direita no estéreo)
     const lado = (s: SlotCampo) => Math.max(-1, Math.min(1, (s.x - 50) / 40));
@@ -179,6 +216,9 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
   }
 
   const alvoAtual = vivo ? alvoDeTroca(vivo.id, vivo.x, vivo.y) : null;
+  const slotAlvo = alvoAtual ? slots.find((s) => s.id === alvoAtual) ?? null : null;
+  // O ímã "pegou": um toque curto no dedo
+  useEffect(() => { if (alvoAtual) { try { navigator.vibrate?.(8); } catch { /* sem vibração (iPhone) */ } } }, [alvoAtual]);
 
   return (
     <div ref={ref} className="relative w-full select-none overflow-hidden rounded-2xl"
@@ -187,36 +227,46 @@ export default function Campo3D({ slots, capitao, selecionado, onTocar, onMover,
       <div className="tfc-cena absolute inset-0" data-ao-vivo={aoVivo}>
       {/* Arena Tigre FC: arquibancada, telão e gramado vistos de trás do gol */}
       <img src="/tigre-fc/arena-tigre-fc.webp" alt="" draggable={false}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+        className="tfc-gramado pointer-events-none absolute inset-0 h-full w-full object-cover" />
       {/* Escurece levemente e dá brilho de refletor */}
       <div className="pointer-events-none absolute inset-0"
-        style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(0,0,0,.35) 100%)' }} />
-      <div className="pointer-events-none absolute -top-10 left-[6%] h-40 w-40 rounded-full bg-yellow-100/10 blur-3xl" />
-      <div className="pointer-events-none absolute -top-10 right-[6%] h-40 w-40 rounded-full bg-yellow-100/10 blur-3xl" />
-      <TorresHolofote />
+        style={{ background: 'linear-gradient(to bottom, rgba(2,6,18,.35) 0%, rgba(2,6,18,.05) 34%, rgba(2,6,18,.12) 65%, rgba(2,6,18,.6) 100%), radial-gradient(ellipse at 50% 58%, transparent 45%, rgba(2,6,18,.55) 100%)' }} />
+      <LinhasAcesas />
+      {/* Letreiro do telão, por cima do nome que vem na foto */}
+      <div aria-hidden className="tfc-letreiro"><span className="tfc-glitch" data-texto="ARENA TIGRE FC">ARENA TIGRE FC</span></div>
+      <div aria-hidden className="tfc-nevoa" />
       <EstadioVivo />
+
+      <i aria-hidden className="tfc-scan" />
 
       {/* Jogadores */}
       {slots.map((s) => {
         const emArraste = vivo?.id === s.id;
-        const pos = emArraste ? vivo! : { x: s.x, y: yVis(s) };
+        // Encaixe magnético: perto de outra posição, o card arrastado é puxado para ela (a troca continua sendo ao soltar)
+        const ima = emArraste && slotAlvo;
+        const pos = ima ? { x: vivo!.x + (slotAlvo.x - vivo!.x) * .75, y: vivo!.y + (yVis(slotAlvo) - vivo!.y) * .75 }
+          : emArraste ? vivo! : { x: s.x, y: yVis(s) };
         const q = projetar(pos.x, pos.y);
         const vazio = !s.atleta && !s.sonho;
+        const tipo = vazio ? 'vazio' : capitao === s.id ? 'capitao' : heroi === s.id ? 'heroi' : 'normal';
         return (
           <div key={s.id} data-slot={s.id}
             data-arrastar onPointerDown={(e) => down(e, s.id)} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { arraste.current = null; setVivo(null); }}
-            className={`absolute ${alvoAtual === s.id ? 'tfc-slot-alvo' : ''}`}
+            className={`tfc-slot absolute ${alvoAtual === s.id ? 'tfc-slot-alvo' : ''} ${ima ? 'tfc-ima' : ''}`}
             style={{
+              ['--pos' as string]: COR_POSICAO[s.posicao],
               left: `${q.left}%`, top: `${q.top}%`, zIndex: emArraste ? 200 : q.z,
               transform: `translate(-50%,-62%) scale(${q.escala * fator})`, transformOrigin: '50% 62%',
-              transition: emArraste ? 'none' : 'left .35s cubic-bezier(.2,.9,.3,1.1), top .35s cubic-bezier(.2,.9,.3,1.1), transform .35s',
+              transition: ima ? 'left .12s ease-out, top .12s ease-out' : emArraste ? 'none' : 'left .35s cubic-bezier(.2,.9,.3,1.1), top .35s cubic-bezier(.2,.9,.3,1.1), transform .35s',
               cursor: emArraste ? 'grabbing' : 'grab', touchAction: 'none',
             }}>
             {/* Sombras dos holofotes no gramado */}
             {!emArraste && !vazio && <SombrasHolofote w={56} x={pos.x} />}
+            {!emArraste && <span aria-hidden className="tfc-base" data-tipo={tipo} />}
             <span aria-hidden className="tfc-onda" /><span aria-hidden className="tfc-onda tfc-onda-2" />
             <div className="tfc-corpo relative">
-              <CardFifa tamanho="campo" atleta={s.atleta} sonho={s.sonho} capitao={capitao === s.id}
+              {(tipo === 'capitao' || tipo === 'heroi') && <i aria-hidden className="tfc-aura" data-tipo={tipo} />}
+              <CardFifa tamanho="campo" atleta={s.atleta} sonho={s.sonho} capitao={capitao === s.id} heroi={!vazio && heroi === s.id}
                 selecionado={selecionado === s.id} arrastando={emArraste} />
               {!vazio && <BrilhoHolofote raio={9} />}
             </div>

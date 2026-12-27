@@ -33,7 +33,7 @@ export default function EntradaEmCampo({ slots, capitao, nomeTime, onFechar, onC
       try {
         const { Arena3D, noCampo, misturar, suave, saida } = await import('@/lib/tigre-fc/arena3d');
         if (!vivo || !ref.current) return;
-        const a = new Arena3D(ref.current); arena.current = a;
+        const a = new Arena3D(ref.current); arena.current = a; a.aoFalhar = () => { if (vivo) { setCarregando(false); setFim(true); } };
         await a.porJogadores(time); if (!vivo) return;
         const final = INICIO + time.length * PASSO; let ultimo = -1, acabou = false, luz = 0;
         // Som, vibração e poeira saem juntos, no quadro em que a carta toca o gramado
@@ -55,8 +55,8 @@ export default function EntradaEmCampo({ slots, capitao, nomeTime, onFechar, onC
             if (!acabou) { acabou = true; time.forEach((_, n) => a.entrar(n)); a.chuva(); a.mostrarTelao(nomeTime.toUpperCase() || 'MEU TIME DOS SONHOS', 'Tigre FC 2027'); setFim(true); vibrar([40, 60, 120]); som.apito(1); arquibancada(.7); setTimeout(() => som.tigre(), 900); setTimeout(() => arquibancada(.25), 2600); }
             const s = t - final, alto = window.innerHeight > window.innerWidth, ang = Math.PI / 2 + Math.sin(s * .2) * (alto ? .26 : .55);
             a.camera(misturar(plano(time.length - 1, 1), alto
-              ? { pos: [Math.cos(ang) * 96, 80 + Math.sin(s * .3) * 3, Math.sin(ang) * 96], olha: [0, 0, 15] }
-              : { pos: [Math.cos(ang) * 46, 33 + Math.sin(s * .3) * 2.5, Math.sin(ang) * 64], olha: [0, 3, 6] }, suave(s / 2.2)));
+              ? { pos: [Math.cos(ang) * 106, 92 + Math.sin(s * .3) * 3, Math.sin(ang) * 106], olha: [0, 0, 15] }
+              : { pos: [Math.cos(ang) * 58, 40 + Math.sin(s * .3) * 2.5, Math.sin(ang) * 84], olha: [0, 1, 2] }, suave(s / 2.2)));
           }
         };
         a.iniciar(); setCarregando(false);

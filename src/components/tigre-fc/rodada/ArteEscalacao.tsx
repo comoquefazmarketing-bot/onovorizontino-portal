@@ -94,7 +94,7 @@ const ArteEscalacao = forwardRef<HTMLDivElement, { d: DadosArteEscalacao }>(func
       <div style={{ position: 'absolute', left: 70, right: 70, top: 200, display: 'flex', flexWrap: 'nowrap', gap: 10 }}>
         <Chip rotulo="FORMAÇÃO" valor={d.formacao} />
         <Chip rotulo="CAPITÃO ×2" valor={nomeDe(d.capitao)} cor="#FFE27A" />
-        <Chip rotulo="HERÓI" valor={nomeDe(d.heroi)} cor="#7dd3fc" />
+        <Chip rotulo="HERÓI" valor={nomeDe(d.heroi)} cor="#FF8FA8" />
       </div>
 
       {/* Campo da Arena (igual à tela de escalar) */}
@@ -112,14 +112,14 @@ const ArteEscalacao = forwardRef<HTMLDivElement, { d: DadosArteEscalacao }>(func
               <SombrasHolofote w={150} x={s.x} />
               {(d.capitao === s.id || heroi) && (
                 <div style={{ position: 'absolute', left: -46, right: -46, top: -46, bottom: -46, borderRadius: '50%',
-                  background: `radial-gradient(closest-side, ${d.capitao === s.id ? 'rgba(245,196,0,.55)' : 'rgba(56,189,248,.5)'}, rgba(0,0,0,0))` }} />
+                  background: `radial-gradient(closest-side, ${d.capitao === s.id ? 'rgba(245,196,0,.55)' : 'rgba(255,59,107,.5)'}, rgba(0,0,0,0))` }} />
               )}
               <div style={{ position: 'relative' }}>
                 <CardFifa paraImagem tamanho="vitrine" atleta={s.atleta} capitao={d.capitao === s.id} selecionado={d.capitao === s.id || heroi} />
                 <BrilhoHolofote raio={16} />
               </div>
               {heroi && (
-                <div style={{ position: 'absolute', top: -22, left: '50%', marginLeft: -22, width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(140deg,#e0f2fe,#38bdf8)', color: '#04121c', border: '3px solid #04121c', boxShadow: '0 0 18px rgba(56,189,248,.9)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, fontWeight: 900 }}>★</div>
+                <div style={{ position: 'absolute', top: -22, left: '50%', marginLeft: -22, width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(140deg,#ffd9e2,#FF3B6B)', color: '#1a0208', border: '3px solid #1a0208', boxShadow: '0 0 18px rgba(255,59,107,.9)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, fontWeight: 900 }}>★</div>
               )}
             </div>
           );

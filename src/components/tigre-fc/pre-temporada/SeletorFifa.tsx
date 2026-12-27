@@ -2,7 +2,7 @@
 // Menu de escolha estilo EA FC: gaveta inferior (thumb zone), filtros rápidos por posição,
 // busca, cards de vidro e barra de ações fixa (Escalar / Substituir / Capitão / Remover).
 import { useMemo, useState } from 'react';
-import CardFifa from './CardFifa';
+import CardFifa, { COR_POSICAO } from './CardFifa';
 import OlheiroSonho from './OlheiroSonho';
 import { ELENCO_2027, POSICAO_LABEL, type Atleta2027, type Posicao } from '@/data/tigre-fc-2027';
 
@@ -54,7 +54,7 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
   return (
     <div className="fixed inset-0 z-[2000] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6" onClick={onFechar}>
       <div onClick={(e) => e.stopPropagation()}
-        className="tfc-gaveta flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-zinc-950/90 backdrop-blur-2xl sm:max-w-3xl sm:rounded-3xl"
+        className="tfc-gaveta flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border border-white/10 tfc-carbono sm:max-w-3xl sm:rounded-3xl"
         style={{ boxShadow: '0 -10px 60px rgba(245,196,0,.15)' }}>
 
         {/* Cabeçalho */}
@@ -79,8 +79,8 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
             <div className="space-y-3 border-b border-white/5 px-4 py-3">
               <div className="no-scrollbar flex gap-2 overflow-x-auto">
                 {FILTROS.map((f) => (
-                  <button key={f} type="button" onClick={() => setFiltro(f)}
-                    className={`shrink-0 rounded-full border px-4 py-2 text-[11px] font-black uppercase tracking-widest transition-all ${filtro === f ? 'border-yellow-500 bg-yellow-500 text-black shadow-[0_0_14px_rgba(245,196,0,.5)]' : 'border-white/15 text-white/70'}`}>
+                  <button key={f} type="button" onClick={() => setFiltro(f)} style={COR_POSICAO[f] ? { ['--n' as string]: COR_POSICAO[f], ...(filtro === f ? { background: COR_POSICAO[f] } : { color: COR_POSICAO[f] }) } : undefined}
+                    className={`tfc-btn tfc-btn-c shrink-0 rounded-full border px-4 py-2 text-[11px] font-black uppercase tracking-widest transition-all ${filtro === f ? 'border-yellow-500 bg-yellow-500 text-black shadow-[0_0_14px_rgba(245,196,0,.5)]' : 'border-white/15 text-white/70'}`}>
                     {f === 'TODOS' ? 'Todos' : f}
                   </button>
                 ))}
@@ -98,6 +98,7 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
                 {lista.map((a) => (
                   <div key={a.id} className={`relative ${emUso(a.id) ? 'opacity-40' : ''}`}>
                     <CardFifa tamanho="menu" atleta={a} selecionado={marcado === a.id}
+                      capitao={capitao && atual?.tipo === 'elenco' && atual.id === a.id} heroi={heroi && atual?.tipo === 'elenco' && atual.id === a.id}
                       onClick={() => !emUso(a.id) && setMarcado(a.id)} />
                     {emUso(a.id) && <span className="absolute inset-x-0 top-1/2 text-center text-[10px] font-black uppercase text-white">Já escalado</span>}
                   </div>
@@ -126,23 +127,23 @@ export default function SeletorFifa({ posicao, atual, capitao, idsUsados, onFech
           <button type="button"
             disabled={aba === 'elenco' ? !marcado : true}
             onClick={() => aba === 'elenco' && marcado && onEscolher({ tipo: 'elenco', id: marcado })}
-            className={`${onHeroi && onCapitao ? 'col-span-4 sm:col-span-1' : onCapitao ? 'col-span-3 sm:col-span-1' : 'col-span-2 sm:col-span-1'} rounded-xl bg-yellow-500 py-4 text-sm font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] transition-transform active:scale-[.98] disabled:opacity-30`}>
+            className={`${onHeroi && onCapitao ? 'col-span-4 sm:col-span-1' : onCapitao ? 'col-span-3 sm:col-span-1' : 'col-span-2 sm:col-span-1'} tfc-btn rounded-xl bg-yellow-500 py-4 text-sm font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] transition-transform active:scale-[.98] disabled:opacity-30`}>
             {aba === 'sonho' ? 'Escolha no olheiro ↑' : temAtual ? 'Substituir' : 'Escalar'}
           </button>
           {onCapitao && (
             <button type="button" onClick={onCapitao} disabled={!temAtual || capitao}
-              className="rounded-xl border border-yellow-500/50 py-4 text-xs font-black uppercase text-yellow-500 disabled:opacity-30 col-span-1 sm:col-span-1">
+              className="tfc-btn rounded-xl border border-yellow-500/50 py-4 text-xs font-black uppercase text-yellow-500 disabled:opacity-30 col-span-1 sm:col-span-1">
               {capitao ? 'Capitão ✓' : 'Capitão'}
             </button>
           )}
           {onHeroi && onCapitao && (
             <button type="button" onClick={onHeroi} disabled={!temAtual || heroi}
-              className="rounded-xl border border-cyan-400/50 py-4 text-xs font-black uppercase text-cyan-300 disabled:opacity-30">
+              className="tfc-btn tfc-btn-h rounded-xl border py-4 text-xs font-black uppercase text-[#FF8FA8] disabled:opacity-30">
               {heroi ? 'Herói ✓' : 'Herói'}
             </button>
           )}
           <button type="button" onClick={() => onEscolher(null)} disabled={!temAtual}
-            className="rounded-xl border border-white/15 py-4 text-xs font-black uppercase text-white/70 disabled:opacity-30">
+            className="tfc-btn tfc-btn-m rounded-xl border border-white/15 py-4 text-xs font-black uppercase text-white/70 disabled:opacity-30">
             Remover
           </button>
           <button type="button" onClick={onFechar}

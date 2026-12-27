@@ -110,10 +110,13 @@ export default function TigreFC2027Page() {
             </div>
           </div>
 
-          {/* Legenda de status */}
+          {/* Legenda: a cor é a posição; a situação do contrato vem no selo do card */}
           <div className="mb-8 flex flex-wrap gap-2 text-[10px] font-black uppercase tracking-widest">
-            <span className="rounded-full border border-green-400/40 bg-green-400/10 px-3 py-1.5 text-green-300">Renovou para 2027</span>
-            <span className="rounded-full border border-yellow-500/40 bg-yellow-500/10 px-3 py-1.5 text-yellow-400">Contrato até 2027+</span>
+            {[['Goleiro', '#FF9F0A'], ['Defesa', '#00F0FF'], ['Meio-campo', '#00FF66'], ['Ataque', '#B829FF']].map(([r, c]) => (
+              <span key={r} className="rounded-full border px-3 py-1.5" style={{ color: c, borderColor: c, boxShadow: `0 0 12px ${c}66` }}>{r}</span>
+            ))}
+            <span className="rounded-full border border-white/20 px-3 py-1.5 text-zinc-300">Renovou para 2027</span>
+            <span className="rounded-full border border-white/20 px-3 py-1.5 text-zinc-300">Contrato até 2027+</span>
             <span className="rounded-full border border-zinc-400/40 bg-zinc-400/10 px-3 py-1.5 text-zinc-300">Até o fim de 2026 · a definir</span>
             <span className="rounded-full border border-[#D4AF37]/50 bg-black px-3 py-1.5 text-[#D4AF37]">Reforço a anunciar</span>
           </div>
@@ -146,7 +149,7 @@ export default function TigreFC2027Page() {
         </section>
 
         {/* TIME DOS SONHOS */}
-        <section className="border-y border-white/10 bg-[#070707]" id="time-dos-sonhos">
+        <section className="border-y border-white/10 bg-[#05050A]/60" id="time-dos-sonhos">
           <div className="max-w-7xl mx-auto px-6 py-16">
             <div className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em] mb-2">Time dos Sonhos</div>
             <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter mb-8">Escale o Tigre da Série A</h2>
