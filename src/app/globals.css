@@ -600,3 +600,42 @@ html, body { overflow-x: clip; max-width: 100%; }
 .tfc-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .tfc-btn:disabled { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .card-fifa[data-neon]::before, .tfc-glitch::before, .tfc-glitch::after { animation: none; } }
+
+/* ── Tigre FC: arena cyberpunk (preto #05050A, magenta #B829FF, verde #00FF66; cor do card = posição) ── */
+:root { --neon-mg: #B829FF; --neon-ve: #00FF66; --neon-he: #FF3B6B; }
+html:has(.tfc-atmos) { background-color: #05050A; }
+body:has(.tfc-atmos), .tfc-atmos ~ main { background: transparent; }
+.tfc-atmos { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 4px), radial-gradient(60% 42% at 0% 0%, rgba(184,41,255,.34), transparent), radial-gradient(55% 38% at 100% 8%, rgba(0,255,102,.17), transparent), radial-gradient(60% 40% at 100% 100%, rgba(184,41,255,.3), transparent), radial-gradient(50% 36% at 0% 100%, rgba(0,255,102,.16), transparent), #05050A; }
+.tfc-atmos::after { content: ''; position: absolute; left: 0; right: 0; bottom: 44vh; height: 2px; background: linear-gradient(90deg, transparent, #B829FF 30%, #f3d6ff 50%, #B829FF 70%, transparent); box-shadow: 0 0 24px 4px rgba(184,41,255,.7); }
+.tfc-atmos > i { position: absolute; left: -60%; right: -60%; top: 56vh; height: 90vh; transform-origin: 50% 0; transform: perspective(46vh) rotateX(62deg); background: linear-gradient(rgba(184,41,255,.75) 2px, transparent 2px) 0 0 / 100% 64px, linear-gradient(90deg, rgba(184,41,255,.75) 2px, transparent 2px) 50% 0 / 64px 100%; -webkit-mask-image: linear-gradient(#000, rgba(0,0,0,.25) 75%); mask-image: linear-gradient(#000, rgba(0,0,0,.25) 75%); opacity: .6; }
+.tfc-nav { background: rgba(5,5,10,.88); border-color: rgba(184,41,255,.55); box-shadow: 0 0 20px rgba(184,41,255,.35); }
+.tfc-carbono { background-color: #05050A; }
+.tfc-vidro { background: linear-gradient(160deg, rgba(184,41,255,.16), rgba(255,255,255,.02) 45%, rgba(0,255,102,.09)), rgba(5,5,10,.72); border-color: rgba(184,41,255,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 0 20px rgba(184,41,255,.4); }
+
+/* Cards: anel na cor da posição; capitão e herói ganham dois anéis que pulsam em contratempo */
+.card-fifa { --n: var(--tom, var(--neon-mg)); }
+.card-fifa[data-destaque='heroi'] { --n: var(--neon-he); }
+.card-fifa[data-destaque]::after, .card-fifa[data-destaque='heroi']::after { inset: -9px; border-radius: 18px; border: 1.5px solid var(--n); box-shadow: 0 0 20px 2px var(--n); animation: tfc-neon 2.4s 1.2s ease-in-out infinite; }
+.card-fifa-foil { background-image: linear-gradient(115deg, transparent 14%, rgba(255,214,0,.6) 28%, rgba(0,255,102,.5) 42%, rgba(0,240,255,.55) 54%, rgba(184,41,255,.6) 68%, transparent 84%); }
+.card-fifa:active .card-fifa-foil { opacity: .8; }
+.tfc-base { border-color: var(--pos); background: radial-gradient(closest-side, var(--pos), transparent); opacity: .7; }
+.tfc-base[data-tipo='vazio'] { border-color: var(--pos); background: radial-gradient(closest-side, var(--pos), transparent); }
+.tfc-base[data-tipo='heroi'] { border-color: var(--neon-he); background: radial-gradient(closest-side, var(--neon-he), transparent); }
+.tfc-aura[data-tipo='heroi'] { background: repeating-conic-gradient(rgba(255,59,107,.95) 0 9deg, transparent 9deg 30deg); }
+/* Alvo de toque maior que o card */
+.tfc-slot::before { content: ''; position: absolute; inset: -6px -8px -10px; }
+
+/* Gramado escuro, linhas verdes e feixes magenta/verde */
+.tfc-gramado { filter: brightness(.5) contrast(1.2) saturate(.75) hue-rotate(28deg); }
+.tfc-nevoa { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 34% at 0% 0%, rgba(184,41,255,.5), transparent), radial-gradient(60% 34% at 100% 0%, rgba(0,255,102,.32), transparent), radial-gradient(70% 30% at 50% 100%, rgba(184,41,255,.28), transparent); }
+.tfc-linhas .halo { stroke: var(--neon-ve); stroke-width: 8; opacity: .36; }
+.tfc-linhas .fio { stroke: #b6ffd2; }
+.tfc-feixe { background: linear-gradient(to bottom, rgba(184,41,255,.62), rgba(184,41,255,0) 84%); }
+.tfc-feixe-d { background: linear-gradient(to bottom, rgba(0,255,102,.46), rgba(0,255,102,0) 84%); }
+.tfc-refletor { box-shadow: 0 0 34px 12px rgba(184,41,255,.65); }
+.tfc-refletor + .tfc-refletor { box-shadow: 0 0 34px 12px rgba(0,255,102,.5); }
+.tfc-letreiro { box-shadow: 0 0 20px rgba(184,41,255,.6); }
+
+.tfc-btn { min-height: 52px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--n) 55%, transparent), 0 0 20px color-mix(in srgb, var(--n) 45%, transparent); }
+.tfc-btn-c { --n: var(--neon-ve); }
+.tfc-btn-h { --n: var(--neon-he); }

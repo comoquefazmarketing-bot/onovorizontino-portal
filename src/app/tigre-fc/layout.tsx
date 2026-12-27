@@ -21,6 +21,7 @@ export const metadata: Metadata = {
 export default function TigreFcLayout({ children }: { children: ReactNode }) {
   return (
     <>
+      <div aria-hidden className="tfc-atmos"><i /></div>
       <TigreFcNav />
       {children}
       <BannerPatrocinado espaco="banner-tigre-fc" className="mx-auto mt-6 max-w-3xl px-5" />

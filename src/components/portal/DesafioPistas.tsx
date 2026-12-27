@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { PISTAS, lerProgresso, salvarProgresso, resolvidas, dePrimeira, type Progresso } from '@/data/desafio';
 import { registrarEvento } from '@/lib/analytics';
 import { comOrigem } from '@/lib/origem';
+import { destravar, som } from '@/lib/tigre-fc/som';
 
 /** Cronômetro da partida: só visual, não vale ponto nem fica salvo. */
 function Cronometro({ correndo }: { correndo: boolean }) {
@@ -34,6 +35,7 @@ export default function DesafioPistas() {
     const antes = p[id] ?? { erros: [], ok: false };
     const novo: Progresso = { ...p, [id]: i === certa ? { ...antes, ok: true } : { ...antes, erros: [...new Set([...antes.erros, i])] } };
     setP(novo); salvarProgresso(novo);
+    destravar(); if (i !== certa) som.errado(); else if (resolvidas(novo) === PISTAS.length) som.confirmar(); else som.rede();
     registrarEvento('desafio_chute', { pista: id, acertou: i === certa });
     if (resolvidas(novo) === PISTAS.length) registrarEvento('desafio_fim', { cravadas: dePrimeira(novo) });
     if (resolvidas(novo) === PISTAS.length) import('canvas-confetti').then((m) => m.default({ particleCount: 140, spread: 85, origin: { y: .6 }, colors: ['#F5C400', '#FFE27A', '#B8860B', '#ffffff'], disableForReducedMotion: true })).catch(() => undefined);

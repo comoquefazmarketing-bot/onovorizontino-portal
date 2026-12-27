@@ -3,8 +3,8 @@
 // (arquibancada e telão ao fundo), na mesma estética do projeto anterior.
 // Os cards encolhem com a distância e podem ser arrastados; soltar sobre outro jogador troca os dois.
 import { useEffect, useRef, useState } from 'react';
-import CardFifa from './CardFifa';
-import { SombrasHolofote, BrilhoHolofote, TorresHolofote } from './Holofotes';
+import CardFifa, { COR_POSICAO } from './CardFifa';
+import { SombrasHolofote, BrilhoHolofote } from './Holofotes';
 import { som } from '@/lib/tigre-fc/som';
 import { projetar, desprojetar } from '@/lib/tigre-fc/perspectiva';
 import { FORMACOES, type Atleta2027, type Posicao } from '@/data/tigre-fc-2027';
@@ -88,8 +88,7 @@ const LINHAS = 'M0 346H186M428 346H614M186 348a121 29 0 1 0 242 0a121 29 0 1 0 -
 function LinhasAcesas() {
   return (
     <svg aria-hidden className="tfc-linhas" viewBox="0 0 614 768" preserveAspectRatio="xMidYMid slice">
-      <defs><linearGradient id="tfc-neon" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="614" y2="730"><stop offset="0" stopColor="#00F0FF" /><stop offset=".55" stopColor="#00F0FF" /><stop offset="1" stopColor="#B026FF" /></linearGradient></defs>
-      <path className="halo" d={LINHAS} style={{ stroke: 'url(#tfc-neon)' }} /><path className="fio" d={LINHAS} />
+      <path className="halo" d={LINHAS} /><path className="fio" d={LINHAS} />
     </svg>
   );
 }
@@ -144,11 +143,14 @@ export default function Campo3D({ slots, capitao, heroi, selecionado, onTocar, o
     if (!antes || performance.now() - nascido.current < 900) return;
     const noCampo = new Set(Object.values(agora).filter(Boolean));
     const sairam = slots.filter((s) => antes[s.id] && !agora[s.id] && !noCampo.has(antes[s.id]));
+    if (sairam.length) som.quase();
     if (sairam.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       for (const s of sairam) { const el = ref.current?.querySelector<HTMLElement>(`[data-slot="${s.id}"]`); if (el) estilhacar(el); }
     }
     const novos = slots.filter((s) => agora[s.id] && agora[s.id] !== antes[s.id]);
     if (!novos.length) return;
+    const cheio = (o: Record<string, string>) => slots.every((s) => o[s.id]);
+    if (cheio(agora) && !cheio(antes)) setTimeout(() => som.tigre(), novos.length * 70 + 350); // time completo: o Tigre ruge
     try { navigator.vibrate?.(30); } catch { /* sem vibração (iPhone) */ }
     // o som sai do lado do campo onde o card cai (esquerda/direita no estéreo)
     const lado = (s: SlotCampo) => Math.max(-1, Math.min(1, (s.x - 50) / 40));
@@ -225,16 +227,14 @@ export default function Campo3D({ slots, capitao, heroi, selecionado, onTocar, o
       <div className="tfc-cena absolute inset-0" data-ao-vivo={aoVivo}>
       {/* Arena Tigre FC: arquibancada, telão e gramado vistos de trás do gol */}
       <img src="/tigre-fc/arena-tigre-fc.webp" alt="" draggable={false}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+        className="tfc-gramado pointer-events-none absolute inset-0 h-full w-full object-cover" />
       {/* Escurece levemente e dá brilho de refletor */}
       <div className="pointer-events-none absolute inset-0"
         style={{ background: 'linear-gradient(to bottom, rgba(2,6,18,.35) 0%, rgba(2,6,18,.05) 34%, rgba(2,6,18,.12) 65%, rgba(2,6,18,.6) 100%), radial-gradient(ellipse at 50% 58%, transparent 45%, rgba(2,6,18,.55) 100%)' }} />
       <LinhasAcesas />
       {/* Letreiro do telão, por cima do nome que vem na foto */}
       <div aria-hidden className="tfc-letreiro"><span className="tfc-glitch" data-texto="ARENA TIGRE FC">ARENA TIGRE FC</span></div>
-      <div className="pointer-events-none absolute -top-10 left-[6%] h-40 w-40 rounded-full bg-yellow-100/10 blur-3xl" />
-      <div className="pointer-events-none absolute -top-10 right-[6%] h-40 w-40 rounded-full bg-yellow-100/10 blur-3xl" />
-      <TorresHolofote />
+      <div aria-hidden className="tfc-nevoa" />
       <EstadioVivo />
 
       <i aria-hidden className="tfc-scan" />
@@ -252,8 +252,9 @@ export default function Campo3D({ slots, capitao, heroi, selecionado, onTocar, o
         return (
           <div key={s.id} data-slot={s.id}
             data-arrastar onPointerDown={(e) => down(e, s.id)} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { arraste.current = null; setVivo(null); }}
-            className={`absolute ${alvoAtual === s.id ? 'tfc-slot-alvo' : ''} ${ima ? 'tfc-ima' : ''}`}
+            className={`tfc-slot absolute ${alvoAtual === s.id ? 'tfc-slot-alvo' : ''} ${ima ? 'tfc-ima' : ''}`}
             style={{
+              ['--pos' as string]: COR_POSICAO[s.posicao],
               left: `${q.left}%`, top: `${q.top}%`, zIndex: emArraste ? 200 : q.z,
               transform: `translate(-50%,-62%) scale(${q.escala * fator})`, transformOrigin: '50% 62%',
               transition: ima ? 'left .12s ease-out, top .12s ease-out' : emArraste ? 'none' : 'left .35s cubic-bezier(.2,.9,.3,1.1), top .35s cubic-bezier(.2,.9,.3,1.1), transform .35s',

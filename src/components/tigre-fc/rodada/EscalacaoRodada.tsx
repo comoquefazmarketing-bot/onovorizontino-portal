@@ -68,7 +68,7 @@ function Contagem({ ate }: { ate: string }) {
   const [agora, setAgora] = useState(() => Date.now());
   useEffect(() => { const t = setInterval(() => setAgora(Date.now()), 1000); return () => clearInterval(t); }, []);
   // Clima de estádio enquanto o torcedor escala: arquibancada viva ao fundo, que grita quando o card cai no campo
-  useEffect(() => { ambiente(.1); return () => ambiente(null); }, []); // murmúrio bem baixinho
+  useEffect(() => { ambiente(.18); return () => ambiente(null); }, []); // 18%, dois trechos revezando
   const falta = Math.max(0, new Date(ate).getTime() - agora);
   const d = Math.floor(falta / 86400000), h = Math.floor(falta / 3600000) % 24, m = Math.floor(falta / 60000) % 60, s = Math.floor(falta / 1000) % 60;
   const cel = (v: number, r: string) => (
@@ -381,7 +381,7 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
               <div className="no-scrollbar mb-3 flex gap-1.5 overflow-x-auto">
                 {Object.keys(FORMACOES).map((f) => (
                   <button key={f} type="button" onClick={() => trocarFormacao(f)}
-                    className={`tfc-btn tfc-btn-c shrink-0 rounded-full border px-3 py-2 text-[11px] font-black ${est.formacao === f ? 'border-yellow-500 bg-yellow-500 text-black' : 'border-white/15 text-zinc-300'}`}>{f}</button>
+                    className={`tfc-btn tfc-btn-c shrink-0 rounded-full border px-5 py-3 text-sm font-black ${est.formacao === f ? 'border-yellow-500 bg-yellow-500 text-black' : 'border-white/15 text-zinc-300'}`}>{f}</button>
                 ))}
               </div>
             )}
@@ -500,6 +500,7 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
             onFechar={() => setBancoAberto(null)}
             onEscolher={(esc) => {
               setEst((e) => { const reservas = [...e.reservas]; reservas[i] = esc && esc.tipo === 'elenco' ? esc.id : ''; return { ...e, reservas }; });
+              if (!esc && atualId) som.quase();
               setBancoAberto(null);
             }} />
         );
@@ -701,10 +702,10 @@ function Placar({ rotulo, valor, editavel, mudar }: { rotulo: string; valor: num
   return (
     <div className="flex flex-col items-center gap-2">
       <span className="max-w-[110px] truncate text-[10px] font-black uppercase tracking-widest text-zinc-400">{rotulo}</span>
-      <div className="flex items-center gap-1">
-        {editavel && <button type="button" aria-label={`Menos um gol para ${rotulo}`} onClick={() => { som.conta(Math.max(0, valor - 1)); vibrar(10); mudar(Math.max(0, valor - 1)); }} className="tfc-btn tfc-btn-c h-11 w-11 rounded-full border border-white/15 text-xl font-black">−</button>}
-        <span className="tfc-vidro w-14 rounded-lg py-1 text-center text-4xl font-black italic tabular-nums">{valor}</span>
-        {editavel && <button type="button" aria-label={`Mais um gol para ${rotulo}`} onClick={() => { som.conta(valor + 1); vibrar(10); mudar(Math.min(15, valor + 1)); }} className="tfc-btn tfc-btn-c h-11 w-11 rounded-full border border-yellow-500/50 text-xl font-black text-yellow-400">+</button>}
+      <span className="tfc-vidro w-[120px] rounded-xl py-2 text-center text-5xl font-black italic tabular-nums">{valor}</span>
+      <div className="flex items-center gap-2">
+        {editavel && <button type="button" aria-label={`Menos um gol para ${rotulo}`} onClick={() => { som.conta(Math.max(0, valor - 1)); vibrar(10); mudar(Math.max(0, valor - 1)); }} className="tfc-btn tfc-btn-c h-14 w-14 rounded-xl border border-white/15 text-xl font-black">−</button>}
+        {editavel && <button type="button" aria-label={`Mais um gol para ${rotulo}`} onClick={() => { som.conta(valor + 1); vibrar(10); mudar(Math.min(15, valor + 1)); }} className="tfc-btn tfc-btn-c h-14 w-14 rounded-xl border border-yellow-500/50 text-xl font-black text-yellow-400">+</button>}
       </div>
     </div>
   );
@@ -715,5 +716,5 @@ function Item({ ok, texto }: { ok: boolean; texto: string }) {
 }
 
 function Caixa({ children }: { children: React.ReactNode }) {
-  return <main className="min-h-screen bg-[#07080C] text-white"><div className="mx-auto max-w-6xl px-4 py-8">{children}</div></main>;
+  return <main className="min-h-screen bg-[#05050A] text-white"><div className="mx-auto max-w-6xl px-4 py-8">{children}</div></main>;
 }

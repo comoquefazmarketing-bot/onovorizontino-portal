@@ -76,7 +76,7 @@ export default function Celebracao({ selo, titulo, linha, cards, arte, arquivo, 
         <p className="tfc-celebra-item text-sm font-black text-yellow-400">{selo}</p>
         <h2 className="tfc-celebra-titulo mt-2 text-[clamp(2.4rem,12vw,3.8rem)] font-black uppercase italic leading-[.88]">{titulo}</h2>
         {cards.length > 0 && (
-          <div className="tfc-celebra-cards mt-8 flex items-center justify-center gap-4">
+          <div className="tfc-celebra-cards mt-8 flex items-center justify-center gap-8">
             {cards.map((c) => <CardFifa key={c.atleta.id} tamanho="menu" {...c} />)}
           </div>
         )}

@@ -27,7 +27,7 @@ export const RARIDADE: Record<Raridade, { borda: string; brilho: string; fundo: 
   prata: { borda: 'linear-gradient(140deg,#f4f4f5,#9ca3af 50%,#f4f4f5)',              brilho: 'rgba(212,212,216,.45)', fundo: 'linear-gradient(165deg,rgba(39,39,42,.85),rgba(8,8,8,.92) 70%)', texto: '#E4E4E7', selo: 'ATÉ 2026' },
   sonho: { borda: 'linear-gradient(140deg,#a5b4fc,#60a5fa 35%,#c084fc 70%,#a5b4fc)',   brilho: 'rgba(129,140,248,.6)', fundo: 'linear-gradient(165deg,rgba(30,27,75,.85),rgba(8,6,20,.92) 70%)', texto: '#C7D2FE', selo: 'SONHO' },
   heroi: { borda: 'linear-gradient(140deg,#e6feff,#00F0FF 22%,#04606b 42%,#a5faff 56%,#00a9b8 78%,#e6feff)', brilho: 'rgba(0,240,255,.65)', fundo: 'linear-gradient(165deg,rgba(3,50,78,.88),rgba(6,8,12,.94) 70%)', texto: '#7DF7FF', selo: 'HERÓI' },
-  vazio: { borda: 'linear-gradient(140deg,#e8c55a,#8a6a14 50%,#e8c55a)',              brilho: 'rgba(212,175,55,.35)', fundo: '#000', texto: '#D4AF37', selo: '' },
+  vazio: { borda: 'linear-gradient(140deg,var(--pos,#e8c55a),#14141c 50%,var(--pos,#e8c55a))', brilho: 'var(--pos,rgba(212,175,55,.35))', fundo: '#05050A', texto: '#D4AF37', selo: '' },
 };
 
 // Fundo claro atrás da foto: com mix-blend-mode multiply, o branco do estúdio vira a cor do card
@@ -43,6 +43,18 @@ export const FUNDO_FOTO: Record<Raridade, string> = {
 
 /** Trama de fibra de carbono (só gradiente: sai igual na imagem de compartilhar). */
 const CARBONO = 'repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(0,0,0,.4) 0 2px, transparent 2px 5px)';
+
+/** Identidade de cor por setor do campo (goleiro âmbar, defesa ciano, meio verde, ataque magenta). */
+export const COR_POSICAO: Record<string, string> = { GOL: '#FF9F0A', ZAG: '#00F0FF', LAT: '#00F0FF', VOL: '#00FF66', MEI: '#00FF66', ATA: '#B829FF' };
+type Tom = Omit<(typeof RARIDADE)['ouro'], 'selo'> & { foto: string };
+const tom = (c: string, rgb: string, claro: string, escuro: string): Tom => ({
+  borda: `linear-gradient(140deg,#fff,${c} 20%,${escuro} 42%,${claro} 56%,${c} 78%,#fff)`, brilho: `rgba(${rgb},.7)`,
+  fundo: `linear-gradient(165deg,rgba(${rgb},.3),rgba(5,5,10,.95) 70%)`, texto: claro, foto: `radial-gradient(circle at 50% 30%, #fff 0%, ${claro} 22%, ${c} 68%, ${escuro} 100%)`,
+});
+const TOM: Record<string, Tom> = {
+  '#FF9F0A': tom('#FF9F0A', '255,159,10', '#FFD79A', '#7A3E00'), '#00F0FF': tom('#00F0FF', '0,240,255', '#A6FAFF', '#00606B'),
+  '#00FF66': tom('#00FF66', '0,255,102', '#A8FFC8', '#006B2B'), '#B829FF': tom('#B829FF', '184,41,255', '#E3B3FF', '#4B0080'),
+};
 
 export function raridadeDe(a: Atleta2027): Raridade {
   if (a.status === 'renovado') return 'neon';
@@ -76,7 +88,9 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
   // Sem desfoque nos 11 mini-cards do campo: o fundo deles é opaco e o celular agradece
   const vidro = (v: string) => (paraImagem || mini ? undefined : v);
   const rar: Raridade = atleta ? (capitao ? 'lenda' : heroi ? 'heroi' : raridadeDe(atleta)) : sonho ? 'sonho' : 'vazio';
-  const R = RARIDADE[rar];
+  const corPos = COR_POSICAO[atleta?.posicao ?? sonho?.posicao ?? ''];
+  // A cor vem da posição; a raridade fica no selo (contrato, lenda, herói)
+  const R = rar !== 'vazio' && corPos ? { ...TOM[corPos], selo: RARIDADE[rar].selo } : { ...RARIDADE[rar], foto: FUNDO_FOTO[rar] };
   const inclina = !mini && !paraImagem && rar !== 'vazio';
   const negociando = emNegociacao(atleta?.id);
   const ativo = selecionado || capitao || heroi || arrastando;
@@ -100,6 +114,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
       data-destaque={paraImagem ? undefined : capitao ? 'capitao' : heroi ? 'heroi' : undefined}
       data-ativo={ativo && !paraImagem ? 'true' : 'false'}
       style={{
+        ['--tom' as string]: corPos,
         width: d.w, height: d.h, borderRadius: d.r, padding: rar === 'vazio' ? 1 : 2, flexShrink: 0, position: 'relative',
         background: R.borda, cursor: onClick ? 'pointer' : 'default',
         // Só o mini-card do campo bloqueia o gesto (é arrastado); nos outros o dedo rola a fileira normalmente
@@ -122,7 +137,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
 
         {/* Foto ou iniciais */}
         {(atleta?.foto || sonho?.foto) ? (
-          <div style={{ position: 'absolute', inset: 0, background: FUNDO_FOTO[rar] }}>
+          <div style={{ position: 'absolute', inset: 0, background: R.foto }}>
             {/* textura de linhas diagonais, como nos cards de game */}
             <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(rgba(7,8,12,.34) 1px, transparent 1px) 0 0 / 100% ${mini ? 7 : 14}px, linear-gradient(90deg, rgba(7,8,12,.34) 1px, transparent 1px) 0 0 / ${mini ? 7 : 14}px 100%, repeating-linear-gradient(135deg, rgba(255,255,255,.18) 0 2px, transparent 2px 9px)`, opacity: .55 }} />
             <img src={(atleta?.foto || sonho?.foto)!} alt="" draggable={false} loading={paraImagem ? undefined : 'lazy'} decoding="async"
@@ -169,7 +184,7 @@ export default function CardFifa({ atleta, sonho, tamanho = 'vitrine', capitao, 
         )}
         {/* Estrela do herói (desce um degrau se ele também for o capitão) */}
         {heroi && (
-          <div style={{ position: 'absolute', top: (mini ? 2 : 54) + (capitao ? (mini ? 16 : 28) : 0), ...(mini ? { right: 2 } : { left: 8 }), width: mini ? 15 : 24, height: mini ? 15 : 24, borderRadius: 3, transform: 'skewX(-10deg)', background: '#07080C', color: '#00F0FF', fontWeight: 900, fontSize: mini ? 9 : 13, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #00F0FF`, boxShadow: paraImagem ? undefined : '0 0 10px #00F0FF, inset 0 0 6px rgba(0,240,255,.45)' }}>★</div>
+          <div style={{ position: 'absolute', top: (mini ? 2 : 54) + (capitao ? (mini ? 16 : 28) : 0), ...(mini ? { right: 2 } : { left: 8 }), width: mini ? 15 : 24, height: mini ? 15 : 24, borderRadius: 3, transform: 'skewX(-10deg)', background: '#07080C', color: '#FF3B6B', fontWeight: 900, fontSize: mini ? 9 : 13, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `${mini ? 1 : 2}px solid #FF3B6B`, boxShadow: paraImagem ? undefined : '0 0 10px #FF3B6B, inset 0 0 6px rgba(255,59,107,.45)' }}>★</div>
         )}
 
         {/* Rodapé de vidro com o nome */}
