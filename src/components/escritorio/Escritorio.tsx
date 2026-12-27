@@ -4,7 +4,7 @@
 // uma vez ao abrir e quando o chefe toca em "Atualizar" (sem polling). Os comandos de voz só movem a equipe na cena.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, VAGAS, type AgenteEscritorio } from '@/data/escritorio';
+import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, VAGAS, type AgenteEscritorio, MARKETING } from '@/data/escritorio';
 import { HABILIDADES, MEMORIA } from '@/data/escritorio-memoria';
 import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d';
 import { interpretar, interpretarPedido } from './comandos';
@@ -40,7 +40,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   const [ocupado, setOcupado] = useState(false);
   const [cenaPronta, setCenaPronta] = useState(false);
   const [semWebgl, setSemWebgl] = useState<string | false>(false);
-  const [modo, setModo] = useState<'foto' | '3d'>('foto');
+  const [modo, setModo] = useState<'foto' | '3d'>('3d');
   const [ouvindo, setOuvindo] = useState(false);
   const [falado, setFalado] = useState('');
   const [entendi, setEntendi] = useState<{ ok: boolean; t: string } | null>(null);
@@ -170,6 +170,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           e.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`; e.style.opacity = vis ? '1' : '0'; e.style.pointerEvents = vis ? 'auto' : 'none';
         },
         vagas: VAGAS,
+        metricas: () => fetch('/api/sponsor-metrics?sponsor=bonani&days=7', { cache: 'no-store' }).then((r) => r.json()).then((d) => (d.ok ? d : null)),
       });
       if (!vivo) { c.destruir(); return; }
       cena.current = c; setCenaPronta(true);
@@ -309,6 +310,10 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
             {baloes[a.id] && <Balao texto={baloes[a.id]} id={a.id} />}
           </button>
         ))}
+        {MARKETING.map((m) => (
+          <button key={m.id} ref={(e) => { etiquetas.current[m.id] = e; }} type="button" onClick={() => abrir('marketing')}
+            className="absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 bg-black px-1.5 py-0.5 text-left text-[10px] font-black leading-tight shadow-md transition-opacity sm:px-2 sm:text-[13px]" style={{ opacity: 0, borderColor: m.cor, color: m.cor }}>★ {m.nome}<span className="block text-[9px] text-white sm:text-[10px]">{m.cargo}</span></button>
+        ))}
         <button ref={(e) => { etiquetas.current.chefe = e; }} type="button" onClick={() => abrir('chefe')} style={{ opacity: 0 }}
           className="absolute left-0 top-0 rounded-lg border-2 border-black bg-yellow-400 px-3 py-1 text-[13px] font-black text-black shadow-lg">♛ Sala do Felipe{baloes.chefe && <Balao texto={baloes.chefe} />}</button>
       </div>
@@ -338,7 +343,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           <Chip onClick={() => { setSel(null); setJogo(false); setModo(modo === 'foto' ? '3d' : 'foto'); }}>{modo === 'foto' ? '🧊 Ver em 3D' : '📷 Ver foto realista'}</Chip>
           <Chip forte onClick={() => abrir('chefe')}>♛ Minha sala</Chip>
           <Chip forte={novosNaMesa > 0} onClick={() => abrir('chefe')}>📥 Minha mesa{novosNaMesa ? ` · ${novosNaMesa} novo${novosNaMesa > 1 ? 's' : ''}` : ''}</Chip>
-          <Chip forte onClick={() => setSel('marketing')}>💰 Marketing & Patrocínios</Chip>
+          <Chip forte onClick={() => abrir('marketing')}>💰 Marketing & Patrocínios</Chip>
           <Chip onClick={() => abrir('organograma')}>Organograma</Chip>
           <Chip onClick={() => abrir('telao')}>Telão</Chip>
           {SETORES.map((s) => <Chip key={s.id} onClick={() => vista(s.id)}><span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: s.cor }} />{s.nome}</Chip>)}

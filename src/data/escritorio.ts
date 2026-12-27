@@ -319,6 +319,14 @@ export const SETORES: Setor[] = [
   { id: 'apuracao', nome: 'Apuração e Revisão', missao: 'Varreduras do dia, mercado e revisão do que foi publicado', cor: '#34D399' },
 ];
 
+/** Mezanino de Marketing & Patrocínios (27/12): três especialistas que leem os números reais do patrocinador.
+ *  Não entram na contagem da equipe; o toque em qualquer um abre o painel do setor. */
+export const MARKETING = [
+  { id: 'mkt-exposicao', nome: 'Maya', cargo: 'Exposição & EMV', cor: '#B829FF' },
+  { id: 'mkt-conversao', nome: 'Léo', cargo: 'Conversão & Pico', cor: '#22C55E' },
+  { id: 'mkt-contas', nome: 'Breno', cargo: 'Diretor de Contas', cor: '#F5C400' },
+];
+
 /** Vagas abertas no organograma. Em 22/12 o Felipe aprovou Conferência da rodada (Rafa) e Engajamento (Júlia);
  *  Moderação e Mercado do jogo não foram aprovadas e saíram. */
 export type Vaga = { setor: SetorId; titulo: string; funcao: string };
