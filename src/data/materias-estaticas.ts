@@ -6957,6 +6957,27 @@ const COLETIVA_O_QUE_ESPERAR = `
 <p>O portal vai acompanhar a coletiva e publicar o que Enderson e Montemor disserem.</p>
 `;
 
+const COLETIVA_DIA = `
+<p>Hoje é dia de <strong>Jorjão</strong> para o <strong>Portal O Novorizontino</strong>. Com credencial confirmada pela assessoria do <strong>FURIA Novorizontino</strong>, o portal tem lugar na entrevista coletiva desta segunda-feira (28), às 13h30, na sala de imprensa Walter de Biasi. É a nossa primeira coletiva presencial.</p>
+<p>Quem fala é o técnico <strong>Enderson Moreira</strong>, ao lado do diretor executivo de futebol <strong>Edgard Montemor</strong>.</p>
+<h2>O que vamos acompanhar</h2>
+<ul>
+  <li>Os próximos reforços e as posições que ainda faltam.</li>
+  <li>A recomposição da zaga depois do caso Patrick.</li>
+  <li>A situação de Rômulo.</li>
+  <li>A preparação para a estreia contra o Corinthians, em 9 de janeiro, às 16h.</li>
+</ul>
+<p>Para um portal independente, feito em Novo Horizonte, estar na sala é poder perguntar, ouvir a resposta inteira e contar ao torcedor com contexto. Acompanhe aqui ao longo do dia.</p>
+`;
+
+const COLETIVA_COMECOU = `
+<p>Chegou a hora da coletiva no <strong>Jorjão</strong>. Marcada para as <strong>13h30</strong> desta segunda-feira (28), a entrevista reúne o técnico <strong>Enderson Moreira</strong> e o diretor executivo de futebol <strong>Edgard Montemor</strong> na sala de imprensa Walter de Biasi.</p>
+<p>O <strong>Portal O Novorizontino</strong> é um dos veículos credenciados para a conversa, a primeira presencial da nossa história.</p>
+<h2>De olho em quatro assuntos</h2>
+<p>Reforços, zaga, Rômulo e a preparação para a estreia contra o Corinthians são os temas que a redação considera centrais. A partida abre o Paulistão do FURIA Novorizontino em 9 de janeiro, às 16h, na Neo Química Arena.</p>
+<p>As declarações e a análise do portal serão publicadas em seguida.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
   {
     id: 'estatica-primeira-coletiva-portal-jorjao',
@@ -9368,6 +9389,42 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     credito_capa: 'Foto: Higor Basso/Novorizontino · Arte: Portal O Novorizontino',
     criado_em: '2026-12-28T00:12:00-03:00',
     fonte_nome: 'Assessoria de imprensa e site oficial do FURIA Novorizontino; ge',
+    fonte_url: 'https://www.gremionovorizontino.com.br',
+  },
+  {
+    id: 'estatica-portal-o-novorizontino-coletiva-hoje-credenciado-jorjao',
+    titulo: 'Dia de coletiva: O Novorizontino vai ao Jorjão',
+    slug: 'portal-o-novorizontino-coletiva-hoje-credenciado-jorjao',
+    categoria: 'Bastidores',
+    resumo_ia: 'Com credencial confirmada, o portal tem lugar na coletiva de Enderson Moreira e Edgard Montemor, às 13h30.',
+    titulo_seo: 'Dia de coletiva: O Novorizontino vai ao Jorjão',
+    descricao_seo: 'Com credencial confirmada, o portal tem lugar na coletiva de Enderson Moreira e Edgard Montemor, às 13h30.',
+    palavras_chave: ['coletiva Novorizontino', 'Enderson Moreira', 'Edgard Montemor', 'Jorjão', 'FURIA Novorizontino'],
+    conteudo: COLETIVA_DIA.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor-v2.webp',
+    capa_mobile: '/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor-v2-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-28T09:00:00-03:00',
+    fonte_nome: 'Assessoria de imprensa do FURIA Novorizontino; redação do portal',
+    fonte_url: 'https://www.gremionovorizontino.com.br',
+  },
+  {
+    id: 'estatica-ao-vivo-hora-da-coletiva-enderson-montemor-jorjao',
+    titulo: 'Hora da coletiva: Enderson e Montemor falam no Jorjão',
+    slug: 'ao-vivo-hora-da-coletiva-enderson-montemor-jorjao',
+    categoria: 'Bastidores',
+    resumo_ia: 'A entrevista está marcada para as 13h30 desta segunda, e o portal é um dos veículos credenciados.',
+    titulo_seo: 'Hora da coletiva: Enderson e Montemor falam no Jorjão',
+    descricao_seo: 'A entrevista está marcada para as 13h30 desta segunda, e o portal é um dos veículos credenciados.',
+    palavras_chave: ['coletiva Novorizontino', 'Enderson Moreira', 'Edgard Montemor', 'Jorjão', 'FURIA Novorizontino'],
+    conteudo: COLETIVA_COMECOU.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor-v2.webp',
+    capa_mobile: '/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor-v2-mobile.webp',
+    credito_capa: 'Arte: Portal O Novorizontino',
+    criado_em: '2026-12-28T13:30:00-03:00',
+    fonte_nome: 'Assessoria de imprensa do FURIA Novorizontino; redação do portal',
     fonte_url: 'https://www.gremionovorizontino.com.br',
   },
 ];
