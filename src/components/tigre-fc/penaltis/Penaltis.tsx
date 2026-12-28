@@ -9,13 +9,14 @@ import { vibrar } from '@/lib/tigre-fc/vibrar';
 import { ganharXp } from '@/lib/tigre-fc/xp-cliente';
 import type { Penalti, Fim, Qualidade } from '@/lib/tigre-fc/penalti3d';
 
-const TEXTO: Record<Fim, string> = { gol: 'GOOOL!', defesa: 'DEFENDEU!', trave: 'NA TRAVE!', fora: 'PRA FORA!' };
+const TEXTO: Record<Fim, string> = { gol: 'GOOOL!', defesa: 'DEFENDEU!', trave: 'NA TRAVE!', fora: 'PRA FORA!', barreira: 'NA BARREIRA!' };
 const COR: Record<Qualidade, string> = { verde: '#22c55e', amarelo: '#facc15', vermelho: '#ef4444' };
 /** Anel fecha e abre no ritmo da respiração: 1 = aberto (vermelho), 0 = fechado (verde). */
 const anelEm = (ms: number) => Math.abs(Math.sin((ms / 1500) * Math.PI));
 const qualidade = (a: number): Qualidade => (a < .3 ? 'verde' : a < .75 ? 'amarelo' : 'vermelho');
 
-export default function Penaltis() {
+export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'falta' }) {
+  const falta = modo === 'falta', titulo = falta ? 'Faltas no Jorjão' : 'Pênalti no Jorjão';
   const caixa = useRef<HTMLDivElement>(null), anel = useRef<HTMLDivElement>(null), traco = useRef<SVGPolylineElement>(null);
   const jogo = useRef<Penalti | null>(null), pontos = useRef<{ x: number; y: number; t: number }[]>([]);
   const [estado, setEstado] = useState<'carregando' | 'pronto' | 'erro'>('carregando');
@@ -25,7 +26,7 @@ export default function Penaltis() {
   const fila = useRef(Promise.resolve());
   const livre = useRef(true), feitos = useRef<Fim[]>([]), ultimo = useRef(''), espera = useRef<ReturnType<typeof setTimeout> | null>(null);
   useExposicao(caixa, 'arena_3d', estado === 'pronto');
-  const somarXp = (acao: 'penalti_gol' | 'penalti_bonus', ref?: string) => { fila.current = fila.current.then(() => ganharXp(acao, ref)).then((x) => setXp((t) => t + x)); };
+  const somarXp = (acao: 'penalti_gol' | 'penalti_bonus' | 'falta_gol', ref?: string) => { fila.current = fila.current.then(() => ganharXp(acao, ref)).then((x) => setXp((t) => t + x)); };
 
   useEffect(() => {
     const el = caixa.current; if (!el) return;
@@ -34,10 +35,10 @@ export default function Penaltis() {
     (async () => {
       const canvas = document.createElement('canvas'); canvas.className = 'absolute inset-0 h-full w-full';
       try {
-        const [{ Arena3D }, { Penalti }] = await Promise.all([import('@/lib/tigre-fc/arena3d'), import('@/lib/tigre-fc/penalti3d')]);
+        const [{ Arena3D }, { Penalti }, { Falta }] = await Promise.all([import('@/lib/tigre-fc/arena3d'), import('@/lib/tigre-fc/penalti3d'), import('@/lib/tigre-fc/falta3d')]);
         if (!vivo) return;
-        el.prepend(canvas); const a = new Arena3D(canvas), p = await Penalti.criar(a); if (!vivo) { a.destruir(); return; } jogo.current = p;
-        a.aoFalhar = () => setEstado('erro'); a.luzes([1, 1, 1, 1]); a.mostrarTelao('PÊNALTI NO JORJÃO');
+        el.prepend(canvas); const a = new Arena3D(canvas), p = falta ? await Falta.criar(a) : await Penalti.criar(a); if (!vivo) { a.destruir(); return; } jogo.current = p;
+        a.aoFalhar = () => setEstado('erro'); a.luzes([1, 1, 1, 1]); a.mostrarTelao(titulo.toUpperCase());
         a.aoQuadro = (t, dt) => {
           p.quadro(t, dt);
           const n = anel.current;
@@ -47,21 +48,25 @@ export default function Penaltis() {
         p.aoFim = (f) => {
           const n = feitos.current.length + 1; feitos.current = [...feitos.current, f]; setPlacar(feitos.current);
           setAviso({ texto: TEXTO[f], sub: ultimo.current }); a.mostrarTelao(TEXTO[f]);
-          if (f === 'gol') { p.nivel++; a.festa(1); som.gol(); somarXp('penalti_gol', String(n)); }
+          if (f === 'gol') { p.nivel++; a.festa(1); som.gol(); somarXp(falta ? 'falta_gol' : 'penalti_gol', String(n)); }
           else { a.festa(.3); som.quase(); }
-          // Bônus entra depois do último gol ser gravado
-          if (n === 5 && feitos.current.filter((x) => x === 'gol').length >= 4) somarXp('penalti_bonus');
-          espera.current = setTimeout(() => {
+          // Bônus dos pênaltis entra depois do último gol ser gravado
+          if (!falta && n === 5 && feitos.current.filter((x) => x === 'gol').length >= 4) somarXp('penalti_bonus');
+          const proxima = () => {
+            if (!vivo) return;
             setAviso(null);
-            if (n < 5) { p.repor(); a.festa(.35); livre.current = true; som.apito(); }
-          }, 2700);
+            if (n < 5) { p.indice = n; p.repor(); a.festa(.35); livre.current = true; som.apito(); }
+          };
+          // Golaço de falta: replay em câmera lenta antes da próxima
+          if (falta && f === 'gol') espera.current = setTimeout(() => { setAviso({ texto: 'REPLAY', sub: ultimo.current }); p.replay(proxima); }, 1500);
+          else espera.current = setTimeout(proxima, 2700);
         };
         a.desenhar(0); a.iniciar(); setEstado('pronto');
         limpar = () => { p.destruir(); a.destruir(); canvas.remove(); };
       } catch { canvas.remove(); setEstado('erro'); }
     })();
     return () => { vivo = false; if (espera.current) clearTimeout(espera.current); destrave(); limpar(); };
-  }, []);
+  }, [falta, titulo]);
 
   const ponto = (e: React.PointerEvent) => { const r = caixa.current!.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }; };
   const desce = (e: React.PointerEvent) => {
@@ -72,31 +77,39 @@ export default function Penaltis() {
     const ps = pontos.current; if (!ps.length || !jogo.current) return;
     const p = ponto(e); ps.push(p); traco.current?.setAttribute('points', ps.map((q) => `${q.x},${q.y}`).join(' '));
     // Mira parada no mesmo lado por tempo demais: o goleiro antecipa
-    jogo.current.mira = p.t - ps[0].t > 900 ? Math.sign(p.x - ps[0].x) : 0;
+    jogo.current.mira = !falta && p.t - ps[0].t > 900 ? Math.sign(p.x - ps[0].x) : 0;
+    jogo.current.previa(ler(ps, p));
   };
-  const solta = (e: React.PointerEvent) => {
-    const ps = pontos.current, j = jogo.current, el = caixa.current; pontos.current = []; traco.current?.setAttribute('points', '');
-    if (!ps.length || !j || !el) return;
-    ps.push(ponto(e));
-    const a = ps[0], b = ps[ps.length - 1], W = el.clientWidth, H = el.clientHeight, dx = b.x - a.x, dy = b.y - a.y, corda = Math.hypot(dx, dy);
-    if (dy > -H * .08) return; // precisa arrastar para o gol
+  /** Lê o gesto: fim = alvo no gol, velocidade = força, arco = curva, começar por baixo da bola = folha seca. */
+  const ler = (ps: { x: number; y: number; t: number }[], b: { x: number; y: number; t: number }) => {
+    const j = jogo.current, el = caixa.current; if (!j || !el || ps.length < 2) return null;
+    const a = ps[0], W = el.clientWidth, H = el.clientHeight, dx = b.x - a.x, dy = b.y - a.y, corda = Math.hypot(dx, dy);
+    if (dy > -H * .08) return null; // precisa arrastar para o gol
     let desvio = 0, comp = 0;
     ps.forEach((p, i) => { const d = ((p.x - a.x) * -dy + (p.y - a.y) * dx) / corda; if (Math.abs(d) > Math.abs(desvio)) desvio = d; if (i) comp += Math.hypot(p.x - ps[i - 1].x, p.y - ps[i - 1].y); });
     // Velocidade do trecho final: segurar a mira antes de soltar não enfraquece o chute
     let i = ps.length - 1; while (i > 0 && b.t - ps[i].t < 140) i--;
     const vel = Math.max(comp / H / Math.max(.12, (b.t - a.t) / 1000), Math.hypot(b.x - ps[i].x, b.y - ps[i].y) / H / Math.max(.05, (b.t - ps[i].t) / 1000));
-    const q = qualidade(anelEm(performance.now()));
     const alvo = j.alvo((b.x / W) * 2 - 1, 1 - (b.y / H) * 2);
-    let kmh = Math.round(Math.max(58, Math.min(125, 58 + vel * 32)));
-    if (q === 'verde') kmh = Math.round(kmh * 1.08);
-    const curva = Math.max(-2.6, Math.min(2.6, (desvio / corda) * 9));
+    const kmh = Math.round(Math.max(58, Math.min(125, 58 + vel * 32)));
+    const top = falta ? Math.max(0, Math.min(1, (a.y - j.naTela().y * H) / 45)) : 0;
+    return { ...alvo, curva: Math.max(-2.6, Math.min(2.6, (desvio / corda) * 9)), kmh, top };
+  };
+  const solta = (e: React.PointerEvent) => {
+    const ps = pontos.current, j = jogo.current; pontos.current = []; traco.current?.setAttribute('points', '');
+    if (!ps.length || !j) return;
+    j.previa(null);
+    ps.push(ponto(e));
+    const tiro = ler(ps, ps[ps.length - 1]); if (!tiro) return;
+    const q = qualidade(anelEm(performance.now()));
+    const kmh = q === 'verde' ? Math.round(tiro.kmh * 1.08) : tiro.kmh;
     livre.current = false;
-    ultimo.current = `${kmh} km/h${Math.abs(curva) > .6 ? ' · com efeito' : ''}${q === 'verde' ? ' · tempo perfeito' : ''}`;
-    som.encaixe(1.4); vibrar(45); j.chutar({ ...alvo, curva, kmh, q });
+    ultimo.current = `${kmh} km/h${tiro.top > .4 ? ' · folha seca' : Math.abs(tiro.curva) > .6 ? ' · com efeito' : ''}${q === 'verde' ? ' · tempo perfeito' : ''}`;
+    som.encaixe(1.4); vibrar(45); j.chutar({ ...tiro, kmh, q });
   };
 
   const gols = placar.filter((f) => f === 'gol').length, acabou = placar.length === 5 && !aviso;
-  const denovo = () => { const j = jogo.current; if (!j) return; feitos.current = []; setPlacar([]); setXp(0); j.nivel = 0; j.repor(); livre.current = true; som.apito(); };
+  const denovo = () => { const j = jogo.current; if (!j) return; feitos.current = []; setPlacar([]); setXp(0); j.nivel = 0; j.indice = 0; j.repor(); livre.current = true; som.apito(); };
 
   return (
     <main className="bg-black text-white">
@@ -107,7 +120,7 @@ export default function Penaltis() {
 
         {/* Placar de transmissão */}
         <div className="pointer-events-none absolute left-3 top-3 z-20 overflow-hidden rounded-lg border border-white/15 bg-[#0D1117]/90">
-          <div className="flex items-center gap-3 px-3 py-1.5 text-xs font-black uppercase italic"><span className="text-yellow-400">Tigre</span><span className="text-xl leading-none">{gols}</span><span className="text-zinc-500">Pênalti no Jorjão</span></div>
+          <div className="flex items-center gap-3 px-3 py-1.5 text-xs font-black uppercase italic"><span className="text-yellow-400">Tigre</span><span className="text-xl leading-none">{gols}</span><span className="text-zinc-500">{titulo}</span></div>
           <div className="flex gap-1.5 border-t border-white/10 px-3 py-1.5">
             {Array.from({ length: 5 }, (_, i) => <span key={i} className={`h-3 w-3 rounded-full ${placar[i] ? (placar[i] === 'gol' ? 'bg-green-500' : 'bg-red-500') : 'border border-white/30'}`} />)}
           </div>
@@ -115,7 +128,7 @@ export default function Penaltis() {
         <Link href="/tigre-fc" className="absolute right-3 top-3 z-20 rounded-lg border border-white/15 bg-[#0D1117]/90 px-3 py-2 text-xs font-black uppercase">Sair</Link>
 
         {aviso && <div role="status" className="pointer-events-none absolute inset-x-0 top-[22%] z-20 text-center drop-shadow-[0_4px_12px_rgba(0,0,0,.9)]"><div className="text-5xl font-black italic text-yellow-400 sm:text-7xl">{aviso.texto}</div><div className="mt-1 text-sm font-black uppercase tracking-widest">{aviso.sub}</div></div>}
-        {estado === 'pronto' && !placar.length && !aviso && <p className="pointer-events-none absolute inset-x-4 bottom-4 z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]">Arraste da bola até o gol. Curve o dedo para dar efeito e solte com o anel verde.</p>}
+        {estado === 'pronto' && !placar.length && !aviso && <p className="pointer-events-none absolute inset-x-4 bottom-4 z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]">Arraste da bola até o gol. Curve o dedo para dar efeito{falta ? ', comece por baixo da bola para folha seca' : ''} e solte com o anel verde.</p>}
         {estado === 'carregando' && <p className="absolute inset-0 grid place-items-center text-sm font-black uppercase tracking-widest text-yellow-400">Entrando no Jorjão…</p>}
         {estado === 'erro' && <p className="absolute inset-0 grid place-items-center px-6 text-center text-sm font-bold">Seu aparelho não conseguiu abrir o estádio 3D.</p>}
 

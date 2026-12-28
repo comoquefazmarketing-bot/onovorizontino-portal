@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
 
   let ref = diaSP();
   if (acao === 'app_instalado') ref = 'unico'; // uma vez por conta
-  if (acao === 'penalti_gol') { // uma vez por cobrança (1 a 5) por dia
+  if (acao === 'penalti_gol' || acao === 'falta_gol') { // uma vez por cobrança (1 a 5) por dia
     if (!/^[1-5]$/.test(body.ref ?? '')) return NextResponse.json({ ok: false }, { status: 400 });
     ref = `${ref}-${body.ref}`;
   }

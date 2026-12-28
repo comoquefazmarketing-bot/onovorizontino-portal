@@ -2,6 +2,7 @@
 // O uniforme é pintado por osso com materiais PBR; as poses apontam cada osso para uma direção no espaço do goleiro.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { clone as clonar } from 'three/examples/jsm/utils/SkeletonUtils.js';
 
 const ALTURA = 2.05;
 export type Pose = {
@@ -39,9 +40,11 @@ function vestir(m: THREE.SkinnedMesh, mats: THREE.Material[]) {
   m.material = mats; m.castShadow = true; m.frustumCulled = false;
 }
 
-export async function carregarGoleiro() {
-  const gltf = await new GLTFLoader().loadAsync('/models/goalkeeper.glb');
-  const modelo = gltf.scene, raiz = new THREE.Group(), corpo = new THREE.Group();
+let arquivo: ReturnType<GLTFLoader['loadAsync']> | null = null;
+export type Cores = { camisa: number; calcao: number; meia: number; luva: number };
+export async function carregarGoleiro(cores?: Cores) {
+  arquivo ??= new GLTFLoader().loadAsync('/models/goalkeeper.glb').catch((e) => { arquivo = null; throw e; });
+  const gltf = await arquivo, modelo = clonar(gltf.scene), raiz = new THREE.Group(), corpo = new THREE.Group();
   corpo.add(modelo); raiz.add(corpo);
   modelo.updateMatrixWorld(true);
   const caixa = new THREE.Box3().setFromObject(modelo);
@@ -49,7 +52,9 @@ export async function carregarGoleiro() {
   modelo.position.y -= new THREE.Box3().setFromObject(modelo).min.y;
   raiz.updateMatrixWorld(true);
   const mats = MATERIAIS(), ossos: Record<string, THREE.Bone> = {};
+  if (cores) [cores.camisa, cores.calcao, null, cores.luva, cores.meia].forEach((c, i) => { if (c !== null) mats[i].color.setHex(c); });
   modelo.traverse((o) => {
+    const m = o as THREE.SkinnedMesh; if (m.isSkinnedMesh) m.geometry = m.geometry.clone(); // cada um reparte os próprios triângulos
     if ((o as THREE.Bone).isBone) ossos[o.name.replace(/^mixamorig:?/, '')] = o as THREE.Bone;
     if ((o as THREE.SkinnedMesh).isSkinnedMesh) vestir(o as THREE.SkinnedMesh, mats);
   });
@@ -87,6 +92,16 @@ export async function carregarGoleiro() {
         apontar(`${nome}Leg`, `${nome}Foot`, l * (.03 + pes * .2) + lado * abre * .15, -1, -dobra * .95 - solta * .9 - queda * (l === lado ? .2 : .6));
       }
       raiz.updateMatrixWorld(true);
+    },
+    /** Jogador de barreira: mãos protegendo à frente; `salto` 0 a 1 dobra um pouco os joelhos no ar. */
+    barreira(salto: number) {
+      for (const [o, r] of repouso) o.quaternion.copy(r);
+      for (const [nome, l] of [['Left', 1], ['Right', -1]] as const) {
+        apontar(`${nome}Arm`, `${nome}ForeArm`, l * .12, -1, .2);
+        apontar(`${nome}ForeArm`, `${nome}Hand`, -l * .55, -.75, .3);
+        apontar(`${nome}UpLeg`, `${nome}Leg`, l * .12, -1, salto * .25);
+        apontar(`${nome}Leg`, `${nome}Foot`, l * .02, -1, -salto * .5);
+      }
     },
     /** Altura do ponto mais baixo do corpo (negativa = dentro do gramado). */
     maisBaixo() {

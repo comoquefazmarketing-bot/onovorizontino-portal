@@ -9,10 +9,11 @@ import type { Arena3D } from './arena3d';
 import { carregarGoleiro, type Goleiro } from './goleiro3d';
 
 const ARRASTO = .0133, MAGNUS = .0058, PASSO = .09, DISPERSAO: Record<'verde' | 'amarelo' | 'vermelho', number> = { verde: .18, amarelo: .55, vermelho: 1.3 };
-const Z = -52.5, MEIA = 4.6, ALT = 3, FUNDO = 2.6, R = .22, MARCA = Z + 11;
+export const Z = -52.5, MEIA = 4.6, ALT = 3, R = .22;
+const FUNDO = 2.6, MARCA = Z + 11;
 export type Qualidade = 'verde' | 'amarelo' | 'vermelho';
-export type Chute = { x: number; y: number; curva: number; kmh: number; q: Qualidade };
-export type Fim = 'gol' | 'defesa' | 'trave' | 'fora';
+export type Chute = { x: number; y: number; curva: number; kmh: number; q: Qualidade; top?: number };
+export type Fim = 'gol' | 'defesa' | 'trave' | 'fora' | 'barreira';
 export type Som = 'trave' | 'luva' | 'rede';
 
 function texturaBola() {
@@ -22,13 +23,18 @@ function texturaBola() {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
+const SEM_GIRO = new THREE.Vector3();
+
 export class Penalti {
-  private bola: THREE.Mesh; private rastro: THREE.Mesh[] = []; private rede: THREE.LineSegments; private base: Float32Array; private gkX = 0;
-  private fogos: THREE.Points; private vel = new THREE.Vector3(); private fase: 'parado' | 'voo' | 'solto' = 'parado';
-  private chute!: Chute; private t = 0; private dur = .6; private pulo = { x: 0, y: 1, espera: .1, olha: false }; private tempos = { relogio: 0, passo: 0, vai: 0, queda: 0 }; private giro = 0;
-  private batida = { x: 0, y: 1, t: 99 }; private fim: Fim | null = null; private jaBateu = false; private fogoT = 99;
-  private defende = false; private dificil = false; private lenta = 0; private jaLenta = false; private tremor = 0;
+  protected bola: THREE.Mesh; protected rastro: THREE.Mesh[] = []; private rede: THREE.LineSegments; private base: Float32Array; protected gkX = 0;
+  private fogos: THREE.Points; protected vel = new THREE.Vector3(); protected fase: 'parado' | 'voo' | 'solto' = 'parado';
+  protected chute!: Chute; protected t = 0; protected dur = .6; protected pulo = { x: 0, y: 1, espera: .1, olha: false }; protected tempos = { relogio: 0, passo: 0, vai: 0, queda: 0 }; protected giro = new THREE.Vector3();
+  protected batida = { x: 0, y: 1, t: 99 }; protected fim: Fim | null = null; private jaBateu = false; protected fogoT = 99;
+  protected defende = false; protected dificil = false; private lenta = 0; private jaLenta = false; protected tremor = 0;
   private ajuste = new THREE.Vector3(); private composer: EffectComposer | null = null; private tela = '';
+  /** Onde a bola é batida e onde o goleiro se posta. */
+  protected origem = new THREE.Vector3(0, R, Z + 11); protected posto = 0;
+  protected sol!: THREE.DirectionalLight; protected dtJogo = 0;
   /** -1 a 1: lado que o batedor está mirando há tempo (o goleiro dá um passo). */
   mira = 0; nivel = 0;
   aoFim: (f: Fim) => void = () => {}; aoSom: (s: Som) => void = () => {};
@@ -51,13 +57,13 @@ export class Penalti {
   }
   destruir() { this.arena.pintar = null; this.composer?.passes.forEach((q) => q.dispose()); this.composer?.dispose(); }
 
-  private constructor(private arena: Arena3D, private gk: Goleiro) {
+  protected constructor(protected arena: Arena3D, protected gk: Goleiro) {
     this.cinema();
     const cena = arena.cena;
     cena.children.filter((o) => (o as THREE.LineSegments).isLineSegments).forEach((o) => cena.remove(o));
     cena.add(new THREE.HemisphereLight(0xdfeaff, 0x1d3a1d, 1.5));
     const sol = new THREE.DirectionalLight(0xfff2d8, 2.2); sol.position.set(7, 14, Z + 16); sol.target.position.set(0, 0, Z + 4); sol.castShadow = true;
-    sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 4; sol.shadow.bias = -.0004; Object.assign(sol.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 40 }); cena.add(sol, sol.target);
+    sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 4; sol.shadow.bias = -.0004; Object.assign(sol.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 40 }); cena.add(sol, sol.target); this.sol = sol;
     // Luz de recorte: os refletores atrás do gol contornam o goleiro
     for (const x of [-14, 14]) { const l = new THREE.DirectionalLight(0xbfdcff, 2.6); l.position.set(x, 9, Z - 10); l.target.position.set(0, 1, Z); cena.add(l, l.target); }
     const chao = new THREE.Mesh(new THREE.PlaneGeometry(20, 18), new THREE.ShadowMaterial({ opacity: .42 })); chao.rotation.x = -Math.PI / 2; chao.position.set(0, .04, Z + 7); chao.receiveShadow = true; cena.add(chao);
@@ -89,36 +95,43 @@ export class Penalti {
     this.repor();
   }
 
-  repor() { this.fase = 'parado'; this.fim = null; this.t = 0; this.mira = 0; this.jaBateu = false; this.defende = this.dificil = this.jaLenta = false; this.tempos = { relogio: 0, passo: 0, vai: 0, queda: 0 }; this.lenta = 0; this.ajuste.set(0, 0, 0); this.bola.position.set(0, R, MARCA); this.rastro.forEach((q) => (q.visible = false)); this.gkX = 0; }
+  repor() { this.fase = 'parado'; this.fim = null; this.t = 0; this.mira = 0; this.jaBateu = false; this.defende = this.dificil = this.jaLenta = false; this.tempos = { relogio: 0, passo: 0, vai: 0, queda: 0 }; this.lenta = 0; this.ajuste.set(0, 0, 0); this.bola.position.copy(this.origem); this.rastro.forEach((q) => (q.visible = false)); this.gkX = this.posto; }
 
-  /** Um passo da bola: gravidade 9,81, arrasto do ar, Magnus (rotação × velocidade) e quique no gramado. */
-  private integrar(p: THREE.Vector3, v: THREE.Vector3, giro: number, h: number) {
-    const s = v.length(), ax = -ARRASTO * s * v.x + MAGNUS * giro * v.z, az = -ARRASTO * s * v.z - MAGNUS * giro * v.x;
-    v.x += ax * h; v.y += (-9.81 - ARRASTO * s * v.y) * h; v.z += az * h; p.addScaledVector(v, h);
+  /** Um passo da bola: gravidade 9,81, arrasto do ar, Magnus k·(ω × v) e quique no gramado. */
+  protected integrar(p: THREE.Vector3, v: THREE.Vector3, w: THREE.Vector3, h: number) {
+    const s = v.length(), ax = -ARRASTO * s * v.x + MAGNUS * (w.y * v.z - w.z * v.y), ay = -9.81 - ARRASTO * s * v.y + MAGNUS * (w.z * v.x - w.x * v.z), az = -ARRASTO * s * v.z + MAGNUS * (w.x * v.y - w.y * v.x);
+    v.x += ax * h; v.y += ay * h; v.z += az * h; p.addScaledVector(v, h);
     if (p.y < R) { p.y = R; if (v.y < 0) v.y *= -.45; v.x *= .985; v.z *= .985; }
   }
   /** Acha a velocidade de saída que leva a bola ao ponto mirado; depois do pé, só a física manda. */
-  private lancar(x: number, y: number, curva: number, rapidez: number) {
-    const inicio = new THREE.Vector3(0, R, MARCA), mira = new THREE.Vector3(x, y, Z), v0 = new THREE.Vector3(), p = new THREE.Vector3(), v = new THREE.Vector3();
-    const tempo = 11 / rapidez, giro = Math.max(-75, Math.min(75, (8 * curva) / (tempo * tempo) / (MAGNUS * rapidez)));
+  protected lancar(x: number, y: number, curva: number, top: number, rapidez: number) {
+    const inicio = this.origem, mira = new THREE.Vector3(x, y, Z), v0 = new THREE.Vector3(), p = new THREE.Vector3(), v = new THREE.Vector3(), w = new THREE.Vector3();
+    const tempo = Math.hypot(x - inicio.x, Z - inicio.z) / rapidez;
+    // Rotação vertical curva para o lado; horizontal, atravessada ao chute, é o topspin (folha seca)
+    w.set(x - inicio.x, 0, Z - inicio.z).normalize(); w.crossVectors(new THREE.Vector3(0, 1, 0), w).multiplyScalar(top * 60);
+    w.y = Math.max(-75, Math.min(75, (8 * curva) / (tempo * tempo) / (MAGNUS * rapidez)));
     let chega = 0;
     for (let n = 0; n < 9; n++) {
       v0.subVectors(mira, inicio).setLength(rapidez); p.copy(inicio); v.copy(v0); chega = 0;
-      while (p.z > Z && chega < 3) { this.integrar(p, v, giro, 1 / 240); chega += 1 / 240; }
-      if (n < 8) { mira.x += x - p.x; mira.y += y - p.y; }
+      while (p.z > Z && chega < 3) { this.integrar(p, v, w, 1 / 240); chega += 1 / 240; }
+      if (n < 8) { mira.x += x - p.x; mira.y = Math.min(14, mira.y + y - p.y); }
     }
-    return { v0, giro, dur: chega, x: p.x, y: p.y };
+    return { v0, giro: w, dur: chega, x: p.x, y: p.y };
   }
 
   chutar(c: Chute) {
     if (this.fase !== 'parado') return;
-    // Cone de dispersão: depende do tempo do toque e cresce com a potência
-    const forca = Math.max(0, Math.min(1, (c.kmh - 58) / 70)), raio = DISPERSAO[c.q] * (.7 + .3 * forca) * Math.sqrt(Math.random()), ang = Math.random() * Math.PI * 2;
-    const tiro = this.lancar(c.x + Math.cos(ang) * raio, Math.max(R, c.y + Math.sin(ang) * raio), c.curva, c.kmh / 3.6);
-    this.chute = { ...c, x: tiro.x, y: tiro.y }; this.vel.copy(tiro.v0); this.giro = tiro.giro; this.dur = tiro.dur; this.fase = 'voo'; this.t = 0;
-    const { x, y } = tiro;
+    // Cone de dispersão: depende do tempo do toque, cresce com a potência e com a distância
+    const forca = Math.max(0, Math.min(1, (c.kmh - 58) / 70)), longe = Math.sqrt(Math.hypot(this.origem.x, this.origem.z - Z) / 11);
+    const raio = DISPERSAO[c.q] * (.7 + .3 * forca) * longe * Math.sqrt(Math.random()), ang = Math.random() * Math.PI * 2;
+    const tiro = this.lancar(c.x + Math.cos(ang) * raio, Math.max(R, c.y + Math.sin(ang) * raio), c.curva, c.top ?? 0, c.kmh / 3.6);
+    this.chute = { ...c, x: tiro.x, y: tiro.y }; this.vel.copy(tiro.v0); this.giro.copy(tiro.giro); this.dur = tiro.dur; this.fase = 'voo'; this.t = 0;
     this.rastro.forEach((q) => (q.material as THREE.MeshBasicMaterial).color.setHex(c.q === 'verde' ? 0x00f0ff : 0xf5c400));
-    // Goleiro paredão: chute fraco, no meio ou fora do verde é defendido 8 em cada 10
+    this.decidir(c, tiro.x, tiro.y);
+  }
+
+  /** Goleiro paredão: chute fraco, no meio ou fora do verde é defendido 8 em cada 10. */
+  protected decidir(c: Chute, x: number, y: number) {
     const noGol = Math.abs(x) < MEIA - R && y < ALT - R, angulo = Math.abs(x) > 3.2 && y > 2, ruim = c.q !== 'verde' || c.kmh < 80 || Math.abs(x) < 1.8;
     this.defende = noGol && Math.random() < (ruim ? .8 : angulo ? .12 : .22 + this.nivel * .06);
     this.dificil = this.defende ? !ruim || Math.abs(x) > 3 || c.kmh >= 90 : noGol && angulo;
@@ -127,8 +140,13 @@ export class Penalti {
     this.pulo = { x: this.defende ? x : curto, y: this.defende ? y : .5 + Math.random() * 1.6, espera: Math.max(.03, .1 - this.nivel * .015), olha: fora && Math.random() < .8 };
   }
 
-  private estufar(x: number, y: number) { this.batida = { x, y, t: 0 }; this.aoSom('rede'); }
-  private terminar(f: Fim) { if (this.fim) return; this.fim = f; if (f === 'gol') this.fogoT = 0; this.aoFim(f); }
+  /** Obstáculos entre a bola e o gol (nas faltas, a barreira). */
+  protected colidir() {}
+  protected pega() { return this.defende; }
+  protected semGol(): Fim { return this.jaBateu ? 'trave' : 'fora'; }
+
+  protected estufar(x: number, y: number) { this.batida = { x, y, t: 0 }; this.aoSom('rede'); }
+  protected terminar(f: Fim) { if (this.fim) return; this.fim = f; if (f === 'gol') this.fogoT = 0; this.aoFim(f); }
 
   /** Chegada na linha do gol: trave, goleiro, rede ou fora. A velocidade já é a da física. */
   private chegar() {
@@ -139,7 +157,7 @@ export class Penalti {
       const n = new THREE.Vector3(poste ? b.x - Math.sign(b.x) * MEIA : 0, poste ? 0 : b.y - ALT, .16).normalize();
       this.vel.addScaledVector(n, -1.65 * this.vel.dot(n)).multiplyScalar(.62); b.addScaledVector(n, .1); this.jaBateu = true; this.tremor = .14; this.aoSom('trave'); return;
     }
-    if (this.defende) {
+    if (this.pega()) {
       this.tremor = .09; this.vel.set((b.x - gk.x) * 3 + (Math.random() - .5) * 3, 2 + Math.random() * 3, Math.abs(this.vel.z) * .35); this.aoSom('luva'); this.terminar('defesa'); }
   }
 
@@ -147,17 +165,18 @@ export class Penalti {
     const b = this.bola.position, k = this.gk;
     // Câmera lenta (0,35x por 0,8 s) na defesa difícil ou na bola no ângulo
     if (this.fase === 'voo' && this.dificil && !this.jaLenta && this.t / this.dur > .68) { this.jaLenta = true; this.lenta = .8; }
-    const dt = this.lenta > 0 ? real * .35 : real; this.lenta -= real;
+    const dt = this.lenta > 0 ? real * .35 : real; this.lenta -= real; this.dtJogo = dt;
     if (this.fase === 'voo') {
       for (let i = 0; i < 6 && this.fase === 'voo'; i++) {
-        const h = dt / 6; this.t += h; this.integrar(b, this.vel, this.giro, h);
+        const h = dt / 6; this.t += h; this.integrar(b, this.vel, this.giro, h); this.colidir();
         if (b.z <= Z) this.chegar();
+        else if (this.t > 3.5 || this.vel.z > .5) { this.fase = 'solto'; this.t = 0; }
       }
-      this.bola.rotation.x -= dt * 14; this.bola.rotation.y += dt * this.giro;
+      this.bola.rotation.x -= dt * 14; this.bola.rotation.y += dt * this.giro.y;
     } else if (this.fase === 'solto') {
       this.t += dt;
       for (let i = 0; i < 4; i++) {
-        const zAntes = b.z; this.integrar(b, this.vel, 0, dt / 4);
+        const zAntes = b.z; this.integrar(b, this.vel, SEM_GIRO, dt / 4); this.colidir();
         const noGol = Math.abs(b.x) < MEIA && b.y < ALT;
         if (zAntes >= Z - R && b.z < Z - R && noGol && !this.fim) this.terminar('gol');
         if (this.fim === 'gol') {
@@ -166,13 +185,13 @@ export class Penalti {
         }
       }
       this.bola.rotation.x -= dt * this.vel.length() * 2;
-      if (!this.fim && (this.t > 1 || (b.z < Z - 1.5 && !(Math.abs(b.x) < MEIA && b.y < ALT)))) this.terminar(this.jaBateu ? 'trave' : 'fora');
+      if (!this.fim && (this.t > 1 || (b.z < Z - 1.5 && !(Math.abs(b.x) < MEIA && b.y < ALT)))) this.terminar(this.semGol());
     }
     for (let i = this.rastro.length - 1; i >= 0; i--) { const q = this.rastro[i]; if (this.fase === 'voo') { q.position.copy(i ? this.rastro[i - 1].position : b); q.visible = true; } else q.visible = false; }
 
     // Goleiro em 3 fases: posição base; passo de impulsão e salto diagonal; queda amortecida no gramado
     const voando = this.fase !== 'parado', p = this.pulo, g = this.tempos;
-    const lado = Math.sign(p.x) || 1, longe = Math.min(1, Math.abs(p.x) / 2.6), baixo = p.y < 1;
+    const lado = Math.sign(p.x - this.posto) || 1, longe = Math.min(1, Math.abs(p.x - this.posto) / 2.6), baixo = p.y < 1;
     if (voando && !p.olha) {
       g.relogio += dt;
       const salto = Math.max(.16, Math.min(.32, this.dur - p.espera - PASSO));
@@ -183,7 +202,7 @@ export class Penalti {
     }
     const v = 1 - Math.pow(1 - g.vai, 2.2), q = g.queda, cai = q * q * (3 - 2 * q), passo = Math.sin(g.passo * Math.PI / 2);
     const rot = v * longe * (baixo ? 1.45 : p.y > 2 ? .85 : 1.15), rotFim = rot + (1.52 * longe - rot) * cai;
-    const ginga = voando ? this.gkX : Math.sin(t * 2.6) * .35 + this.mira * .45;
+    const ginga = voando ? this.gkX : this.posto + Math.sin(t * 2.6) * .35 + this.mira * .45;
     this.gkX += (ginga - this.gkX) * Math.min(1, dt * 5);
     const apoio = this.gkX + lado * .4 * passo * longe;
     k.raiz.position.set(
@@ -200,8 +219,14 @@ export class Penalti {
     // Nada atravessa o gramado
     const baixou = k.maisBaixo(); if (baixou < 0) k.raiz.position.y -= baixou;
 
-    // Rede estufa onde a bola bateu e balança até parar
-    this.batida.t += dt;
+    this.batida.t += dt; this.moverRede();
+    // Fogos amarelos e pretos no gol
+    this.soltarFogos(dt);
+    this.enquadrar(t, real);
+  }
+
+  /** Rede estufa onde a bola bateu e balança até parar. */
+  protected moverRede() {
     const pos = this.rede.geometry.attributes.position as THREE.BufferAttribute;
     if (this.batida.t < 2.5) {
       const amp = .9 * Math.exp(-this.batida.t * 2.2) * Math.cos(this.batida.t * 13);
@@ -212,18 +237,25 @@ export class Penalti {
       }
       pos.needsUpdate = true;
     }
-    // Fogos amarelos e pretos no gol
+  }
+  private soltarFogos(dt: number) {
     if (this.fogoT < 1.6) {
       this.fogoT += dt; const f = this.fogos.geometry.attributes.position as THREE.BufferAttribute, r = this.fogoT * 4;
       for (let i = 0; i < f.count; i++) { const lado = i % 2 ? 1 : -1, a = i * 2.4, e = Math.acos(1 - 2 * ((i * .618) % 1)); f.setXYZ(i, lado * 5.6 + Math.sin(e) * Math.cos(a) * r, 4 + Math.cos(e) * r - this.fogoT ** 2 * 2, Z - 3 + Math.sin(e) * Math.sin(a) * r * .4); }
       f.needsUpdate = true; this.fogos.visible = true; (this.fogos.material as THREE.PointsMaterial).opacity = 1 - this.fogoT / 1.6;
     } else this.fogos.visible = false;
 
+  }
+  protected enquadrar(t: number, real: number) {
     const retrato = this.arena.cam.aspect < 1;
     const f = this.tremor; this.tremor *= Math.exp(-real * 7);
-    this.arena.camera({ pos: [Math.sin(t * .9) * .04 + Math.sin(t * 71) * f, (retrato ? 2.7 : 2.1) + Math.sin(t * 1.7) * .025 + Math.sin(t * 93) * f * .7, MARCA + (retrato ? 8.2 : 6.4)], olha: [0, retrato ? .7 : 1.1, Z] });
+    this.arena.camera({ pos: [Math.sin(t * .9) * .04 + Math.sin(t * 71) * f, (retrato ? 2.7 : 2.1) + Math.sin(t * 1.7) * .025 + Math.sin(t * 93) * f * .7, this.origem.z + (retrato ? 8.2 : 6.4)], olha: [0, retrato ? .7 : 1.1, Z] });
   }
 
+  /** Cobrança da série (usada nas faltas), prévia da saída e replay: no pênalti não fazem nada. */
+  indice = 0;
+  previa(_c: Omit<Chute, 'q'> | null) {}
+  replay(fim: () => void) { fim(); }
   /** Ponto da tela (-1 a 1) levado ao plano do gol. */
   alvo(nx: number, ny: number) {
     const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(nx, ny), this.arena.cam);

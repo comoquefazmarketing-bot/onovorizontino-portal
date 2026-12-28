@@ -75,6 +75,7 @@ export default function TigreFC2027Page() {
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
               <Link href="/tigre-fc/penaltis" className="btn-arcade rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4">⚽ Cobrar Pênalti no Jorjão</Link>
+              <Link href="/tigre-fc/faltas" className="btn-arcade rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4">🧱 Bater Falta no Jorjão</Link>
               <a href="#time-dos-sonhos" className="btn-arcade rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4">⚡ Montar meu time</a>
               <a href="#mercado" className="border border-yellow-500/50 text-yellow-500 hover:bg-yellow-500/10 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🗳️ Pedir reforço</a>
               <Link href="/tigre-fc/escalar" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🎯 Escalar rodada</Link>
