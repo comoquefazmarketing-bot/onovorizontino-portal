@@ -11,6 +11,7 @@ import { interpretar, interpretarPedido } from './comandos';
 import { proximaConversa } from './conversas';
 import SetorMarketing from './SetorMarketing';
 import SalaReuniao from './SalaReuniao';
+import ChatMarketing from './ChatMarketing';
 import { linkPermitido, type Relatorio } from '@/lib/escritorio-relatorios';
 
 type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string; setor?: string; acionadaEm?: string; execucao?: string };
@@ -54,6 +55,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   const [jogo, setJogo] = useState(false);
   const [atasNovas, setAtasNovas] = useState(0);
   const [mkt, setMkt] = useState('setor');
+  const [gs, setGs] = useState('studio');
   const palco = useRef<HTMLDivElement>(null);
   const cena = useRef<Cena | null>(null);
   const etiquetas = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -356,6 +358,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
         <nav className="pointer-events-auto mt-3 flex gap-2 overflow-x-auto pb-1 text-[11px] font-black uppercase">
           <Chip forte onClick={() => abrir('reuniao')}>📢 Convocar Reunião Geral</Chip>
           <Chip forte onClick={() => abrir('marketing')}>💰 Marketing & Patrocínios</Chip>
+          <Chip forte onClick={() => { setGs('studio'); abrir('studio'); }}>🎮 Game Studio</Chip>
           <Chip onClick={() => vista('geral')}>Visão geral</Chip>
           <Chip onClick={() => { setSel(null); setJogo(false); setModo(modo === 'foto' ? '3d' : 'foto'); }}>{modo === 'foto' ? '🧊 Ver em 3D' : '📷 Ver foto realista'}</Chip>
           <Chip forte onClick={() => abrir('chefe')}>♛ Minha sala</Chip>
@@ -510,6 +513,10 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
       )}
 
       {/* Marketing & Patrocínios */}
+      {sel === 'studio' && <Painel fechar={() => vista('geral')} largo>
+        <p className="text-xs font-black text-yellow-700">Jogos, arte e temporadas do Tigre FC</p><h2 className="mb-3 text-2xl font-black uppercase italic">Game Studio</h2>
+        <ChatMarketing demo={demo} quem={gs} trocar={setGs} />
+        <p className="mt-3 text-xs text-zinc-600">As respostas são propostas escritas por IA. Nada é criado nem publicado por aqui.</p></Painel>}
       {sel === 'marketing' && <Painel fechar={() => vista('geral')} largo><SetorMarketing demo={demo} quem={mkt} trocar={setMkt} /></Painel>}
 
       {sel === 'reuniao' && <Painel fechar={() => vista('geral')} largo><SalaReuniao demo={demo} aoMudar={setAtasNovas} aoAprovar={ler}

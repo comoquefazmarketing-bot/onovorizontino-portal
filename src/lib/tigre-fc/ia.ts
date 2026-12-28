@@ -34,8 +34,8 @@ async function dentroDoTeto(): Promise<boolean> {
   } catch { return true; }
 }
 
-async function textoGemini(sistema: string, usuario: string, maxTokens: number, timeoutMs: number, temperatura: number): Promise<string | null> {
-  for (const modelo of MODELOS_GEMINI) {
+async function textoGemini(sistema: string, usuario: string, maxTokens: number, timeoutMs: number, temperatura: number, preferido?: string): Promise<string | null> {
+  for (const modelo of preferido ? [...new Set([preferido, ...MODELOS_GEMINI])] : MODELOS_GEMINI) {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:generateContent`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': GEMINI },
@@ -99,12 +99,12 @@ async function textoGateway(sistema: string, usuario: string, maxTokens: number,
 }
 
 /** Pede um JSON ao modelo. Devolve null se a IA não estiver configurada, passar do teto, demorar ou falhar. */
-export async function perguntarJson<T>(sistema: string, usuario: string, o: { maxTokens?: number; timeoutMs?: number; temperatura?: number } = {}): Promise<T | null> {
+export async function perguntarJson<T>(sistema: string, usuario: string, o: { maxTokens?: number; timeoutMs?: number; temperatura?: number; /** Modelo do Gemini a tentar primeiro. */ modelo?: string } = {}): Promise<T | null> {
   if (!provedorIa || !(await dentroDoTeto())) return null;
   const max = o.maxTokens ?? 700, tempo = o.timeoutMs ?? 15000, temp = o.temperatura ?? 0.2;
   let texto: string | null = null;
   try {
-    texto = provedorIa === 'gemini' ? await textoGemini(sistema, usuario, max, tempo, temp)
+    texto = provedorIa === 'gemini' ? await textoGemini(sistema, usuario, max, tempo, temp, o.modelo)
       : provedorIa === 'claude' ? await textoClaude(sistema, usuario, max, tempo, temp) : null;
   } catch { texto = null; }
   // Reserva: se o provedor principal falhou (limite grátis, fora do ar, demora), tenta o AI Gateway da Vercel.

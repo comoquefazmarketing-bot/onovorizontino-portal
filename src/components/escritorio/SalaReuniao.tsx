@@ -1,9 +1,9 @@
 'use client';
 // Sala de Reunião do escritório: atas da Reunião Executiva (diárias, de pauta quente e convocadas) e a mesa ao vivo.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { GATILHOS, LIDERES, RODADAS, type Fala, type LiderId, type Reuniao } from '@/data/board-lideres';
+import { CONVIDADOS, GATILHOS, LIDERES, MESA, RODADAS, type Fala, type LiderId, type Reuniao } from '@/data/board-lideres';
 
-const lider = (id: LiderId) => LIDERES.find((l) => l.id === id)!;
+const lider = (id: LiderId) => MESA.find((l) => l.id === id)!;
 const quando = (iso: string) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
 type AoVivo = { falas: Fala[]; estado: string };
 
@@ -81,6 +81,8 @@ export default function SalaReuniao({ demo, aoMudar, aoAprovar, reunir }: { demo
       <p className="text-xs font-black text-yellow-700">Mesa redonda dos líderes</p>
       <h2 className="text-2xl font-black uppercase italic">Reunião Geral</h2>
       <ul className="mt-3 grid grid-cols-2 gap-2 text-xs">{LIDERES.map((l) => <li key={l.id} className="flex items-center gap-2"><i aria-hidden className="h-3 w-3 shrink-0 rounded-full" style={{ background: l.cor }} /><span><b>{l.nome}</b><br />{l.cargo}</span></li>)}</ul>
+
+      <p className="mt-3 text-xs text-zinc-600">No debate também entram especialistas: {CONVIDADOS.map((c) => c.nome).join(', ')}.</p>
 
       <form className="mt-4" onSubmit={(e) => { e.preventDefault(); if (!vivo) convocar(); }}>
         <label className="text-xs font-bold">Pauta (opcional)

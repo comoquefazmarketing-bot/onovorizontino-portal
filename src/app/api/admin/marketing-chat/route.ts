@@ -1,8 +1,8 @@
-// Chat do Felipe com Maya, Léo e Breno (só admin). POST { quem: 'mkt-…' | 'setor', mensagens: [{ de, texto }] }. Não grava nem envia nada.
+// Chat do Felipe com o Marketing e o Game Studio (só admin). POST { quem: 'mkt-…' | 'gs-…' | 'setor' | 'studio', mensagens: [{ de, texto }] }. Não grava nem envia nada.
 import { NextRequest, NextResponse } from 'next/server';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import { dentroDoLimite } from '@/lib/seguranca';
-import { MARKETING } from '@/data/escritorio';
+import { MARKETING, GAME_STUDIO } from '@/data/escritorio';
 import { conversar } from '@/lib/marketing-chat';
 
 export const dynamic = 'force-dynamic';
@@ -14,8 +14,8 @@ export async function POST(req: NextRequest) {
   const s = lerSessao(req);
   if (!s || !ehAdmin(s.email)) return falha('Só o admin.', 403);
   const c = (await req.json().catch(() => ({}))) as { quem?: string; mensagens?: { de?: unknown; texto?: unknown }[] };
-  const ids = MARKETING.map((m) => m.id);
-  if (c.quem !== 'setor' && !ids.includes(String(c.quem))) return falha('Especialista desconhecido.', 400);
+  const ids = [...MARKETING, ...GAME_STUDIO].map((m) => m.id);
+  if (c.quem !== 'setor' && c.quem !== 'studio' && !ids.includes(String(c.quem))) return falha('Especialista desconhecido.', 400);
   const historico = (Array.isArray(c.mensagens) ? c.mensagens : []).slice(-12)
     .map((m) => ({ de: ids.includes(String(m?.de)) ? String(m.de) : 'felipe', texto: String(m?.texto ?? '').trim().slice(0, 1500) })).filter((m) => m.texto);
   if (historico.at(-1)?.de !== 'felipe') return falha('Escreva a mensagem.', 400);

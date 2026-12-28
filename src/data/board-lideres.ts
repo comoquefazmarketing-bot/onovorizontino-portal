@@ -11,7 +11,16 @@ export const LIDERES = [
   { id: 'tech', nome: 'Sofia', cargo: 'Líder de Produto e Tech', cor: '#34D399', agente: 'sentinela', setor: 'redacao' as SetorId,
     foco: 'produto, viabilidade técnica, esforço, desempenho no celular e o que dá para lançar primeiro' },
 ] as const;
-export type LiderId = (typeof LIDERES)[number]['id'];
+/** Especialistas que entram no debate cruzado e podem ficar responsáveis por uma ideia. "agente" recebe a tarefa no quadro. */
+export const CONVIDADOS = [
+  { id: 'kenji', nome: 'Kenji', cargo: 'Head de Game Design', cor: '#EF4444', agente: 'automacao', setor: 'operacoes' as SetorId, foco: 'mecânica e diversão dos minigames' },
+  { id: 'chloe', nome: 'Chloe', cargo: 'Diretora de Arte e 3D', cor: '#EC4899', agente: 'automacao', setor: 'operacoes' as SetorId, foco: 'direção de arte, marca e experiência 3D' },
+  { id: 'marcus', nome: 'Marcus', cargo: 'Sistemas e Live-Ops', cor: '#6366F1', agente: 'automacao', setor: 'operacoes' as SetorId, foco: 'retenção, temporadas e desempenho' },
+  { id: 'maya', nome: 'Maya', cargo: 'Exposição e EMV', cor: '#D946EF', agente: null, setor: 'conteudo' as SetorId, foco: 'exposição e valor equivalente de mídia' },
+  { id: 'leo', nome: 'Léo', cargo: 'Conversão e Pico', cor: '#22C55E', agente: null, setor: 'conteudo' as SetorId, foco: 'cliques e horários de pico' },
+] as const;
+export const MESA = [...LIDERES, ...CONVIDADOS];
+export type LiderId = (typeof MESA)[number]['id'];
 export type Gatilho = 'daily_auto' | 'hot_news' | 'manual';
 /** Rodadas: 1 pitches, 2 debate cruzado, 3 ata final. Atas antigas não têm rodada. */
 export const RODADAS = ['Pitches', 'Debate cruzado', 'Ata final aprovada'] as const;

@@ -319,6 +319,13 @@ export const SETORES: Setor[] = [
   { id: 'apuracao', nome: 'Apuração e Revisão', missao: 'Varreduras do dia, mercado e revisão do que foi publicado', cor: '#34D399' },
 ];
 
+/** Game Studio (28/12): três especialistas que conversam no chat e entram no debate da Reunião Geral. Ainda sem bonecos na cena 3D. */
+export const GAME_STUDIO = [
+  { id: 'gs-design', nome: 'Kenji', cargo: 'Head de Game Design', cor: '#EF4444' },
+  { id: 'gs-arte', nome: 'Chloe', cargo: 'Arte, Branding & 3D', cor: '#EC4899' },
+  { id: 'gs-liveops', nome: 'Marcus', cargo: 'Sistemas & Live-Ops', cor: '#22D3EE' },
+];
+
 /** Mezanino de Marketing & Patrocínios (27/12): três especialistas que leem os números reais do patrocinador.
  *  Não entram na contagem da equipe; o toque em qualquer um abre o painel do setor. */
 export const MARKETING = [

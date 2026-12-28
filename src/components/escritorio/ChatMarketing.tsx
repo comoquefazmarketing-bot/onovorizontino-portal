@@ -1,15 +1,22 @@
 'use client';
-// Janela de conversa com Maya, Léo, Breno ou o setor todo. As respostas leem os números reais da Bonani no servidor.
+// Janela de conversa com o Marketing (Maya, Léo, Breno) ou o Game Studio (Kenji, Chloe, Marcus). As respostas leem os números reais no servidor.
 import { useEffect, useRef, useState } from 'react';
-import { MARKETING } from '@/data/escritorio';
+import { GAME_STUDIO, MARKETING } from '@/data/escritorio';
 import type { Mensagem } from '@/lib/marketing-chat';
 
 const SETOR = { id: 'setor', nome: 'Os três', cargo: 'Marketing & Patrocínios', cor: '#111111' };
-const PESSOAS = [...MARKETING, SETOR];
+const STUDIO = { id: 'studio', nome: 'Os três', cargo: 'Game Studio', cor: '#111111' };
+const TODOS = [...MARKETING, ...GAME_STUDIO];
+/** Quem abre no Game Studio: os ids gs-… e "studio". */
+export const doStudio = (id: string) => id === 'studio' || id.startsWith('gs-');
 const SUGESTOES: Record<string, string[]> = {
   'mkt-exposicao': ['Quanto vale a exposição desta semana?', 'Qual local rende mais para a Bonani?'],
   'mkt-conversao': ['Qual é o horário de pico?', 'Como gerar mais pedidos no WhatsApp?'],
   'mkt-contas': ['Monte uma proposta de renovação', 'Que ativação oferecer na estreia?'],
+  'gs-design': ['Crie um minigame de pênalti no Jorjão', 'Como prender o torcedor em 30 segundos?'],
+  'gs-arte': ['Como deixar a camisa virtual um objeto de desejo?', 'Dirija a cena de entrada no Jorjão'],
+  'gs-liveops': ['Monte o passe de temporada do Tigre FC', 'Missão relâmpago para a estreia'],
+  studio: ['Qual minigame lançar antes da estreia?', 'Um jogo para a Hora da Esfiha da Bonani'],
   setor: ['Qual o plano comercial da semana?', 'Que parceiro buscar depois da Bonani?'],
 };
 // Fica na memória da página: fechar o painel não apaga a conversa, recarregar apaga
@@ -23,7 +30,8 @@ export default function ChatMarketing({ demo, quem, trocar }: { demo: boolean; q
   const caixa = useRef<HTMLDivElement>(null);
   const vivo = useRef(true);
   useEffect(() => { vivo.current = true; return () => { vivo.current = false; }; }, []);
-  const p = PESSOAS.find((x) => x.id === quem) ?? SETOR, msgs = conversas[p.id] ?? [];
+  const studio = doStudio(quem), PESSOAS = studio ? [...GAME_STUDIO, STUDIO] : [...MARKETING, SETOR];
+  const p = PESSOAS.find((x) => x.id === quem) ?? PESSOAS[3], grupo = p.id === 'setor' || p.id === 'studio', msgs = conversas[p.id] ?? [];
   useEffect(() => { caixa.current?.scrollTo({ top: caixa.current.scrollHeight }); }, [msgs.length, esperando, quem]);
 
   async function enviar(t: string) {
@@ -49,16 +57,16 @@ export default function ChatMarketing({ demo, quem, trocar }: { demo: boolean; q
         <button key={x.id} type="button" aria-pressed={x.id === p.id} onClick={() => { trocar(x.id); setErro(''); }} className={`min-h-11 rounded-lg px-1 text-xs font-black ${x.id === p.id ? 'bg-black text-white' : 'bg-white text-black hover:bg-zinc-100'}`}>
           <i aria-hidden className="mr-1 inline-block h-2.5 w-2.5 rounded-full border border-white" style={{ background: x.cor }} />{x.nome}</button>))}</div>
       <div ref={caixa} className="h-64 space-y-3 overflow-y-auto p-3 text-sm" aria-live="polite">
-        {!msgs.length && <><p className="text-zinc-600">{p.id === 'setor' ? 'Maya, Léo e Breno respondem juntos' : `${p.nome}, ${p.cargo}, responde`} com os números reais da Bonani.</p>
+        {!msgs.length && <><p className="text-zinc-600">{p.id === 'studio' ? 'Kenji, Chloe e Marcus respondem juntos' : p.id === 'setor' ? 'Maya, Léo e Breno respondem juntos' : `${p.nome}, ${p.cargo}, responde`} com os números reais {studio ? 'do Tigre FC e do portal' : 'da Bonani'}.</p>
           <div className="flex flex-wrap gap-2">{SUGESTOES[p.id].map((s) => <button key={s} type="button" disabled={!!esperando} onClick={() => enviar(s)} className="min-h-11 rounded-xl border-2 border-black px-3 py-2 text-left text-xs font-bold disabled:opacity-50">{s}</button>)}</div></>}
-        {msgs.map((m, i) => { const a = MARKETING.find((x) => x.id === m.de); return a
+        {msgs.map((m, i) => { const a = TODOS.find((x) => x.id === m.de); return a
           ? <div key={i} className="mr-8 rounded-2xl rounded-tl-sm bg-zinc-100 p-3"><b className="flex items-center gap-1.5"><i aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: a.cor }} />{a.nome}</b><p className="mt-1 whitespace-pre-wrap">{m.texto}</p></div>
           : <p key={i} className="ml-8 whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-yellow-400 p-3 font-medium text-black">{m.texto}</p>; })}
-        {esperando === p.id && <p className="text-zinc-600 motion-safe:animate-pulse">{p.id === 'setor' ? 'Eles estão' : `${p.nome} está`} olhando os números…</p>}
+        {esperando === p.id && <p className="text-zinc-600 motion-safe:animate-pulse">{grupo ? 'Eles estão' : `${p.nome} está`} olhando os números…</p>}
       </div>
       {erro && <p role="alert" className="px-3 pb-2 text-sm font-bold text-red-700">{erro}</p>}
       <form className="flex gap-2 border-t-2 border-black p-2" onSubmit={(e) => { e.preventDefault(); enviar(texto); }}>
-        <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={1000} aria-label={`Mensagem para ${p.nome}`} placeholder="Peça uma estratégia ou um número" className="min-w-0 flex-1 rounded-xl border border-zinc-400 px-3 py-2 text-base" />
+        <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={1000} aria-label={`Mensagem para ${p.nome}`} placeholder={studio ? 'Peça um jogo, uma cena ou um sistema' : 'Peça uma estratégia ou um número'} className="min-w-0 flex-1 rounded-xl border border-zinc-400 px-3 py-2 text-base" />
         <button type="submit" disabled={!!esperando || !texto.trim()} className="min-h-11 rounded-xl bg-black px-4 text-sm font-black text-yellow-300 disabled:opacity-50">Enviar</button>
       </form>
     </section>
