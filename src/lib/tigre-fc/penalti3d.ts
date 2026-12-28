@@ -36,11 +36,11 @@ export class Penalti {
 
   /** Tom de cinema, sombras suaves e brilho nos refletores e LEDs (sem brilho em aparelho fraco). */
   private cinema() {
-    const r = this.arena.render; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.3;
+    const r = this.arena.render; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .95;
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
     if ((navigator.hardwareConcurrency ?? 4) <= 4) return;
     const c = new EffectComposer(r, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
-    c.addPass(new RenderPass(this.arena.cena, this.arena.cam)); c.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), .38, .45, .92)); c.addPass(new OutputPass());
+    c.addPass(new RenderPass(this.arena.cena, this.arena.cam)); c.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), .26, .4, .96)); c.addPass(new OutputPass());
     this.composer = c;
     this.arena.pintar = () => {
       const t = r.getSize(new THREE.Vector2()), dpr = r.getPixelRatio(), chave = `${t.x}x${t.y}@${dpr}`;
