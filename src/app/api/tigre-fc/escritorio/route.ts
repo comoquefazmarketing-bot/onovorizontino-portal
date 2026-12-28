@@ -5,7 +5,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { randomBytes } from 'node:crypto';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import { painelDuda, montarResumo, avisarResponsavel } from '@/lib/tigre-fc/duda';
-import { resumoRadar, varrerRadar, limparRadar, listarRadar } from '@/lib/tigre-fc/radar';
+import { resumoRadar, varrerRadar, limparRadar, listarRadar, type CategoriaRadar } from '@/lib/tigre-fc/radar';
+import { publicarVerdes } from '@/lib/publicacao-auto';
+import { mesmaNoticia } from '@/lib/termometro';
 import { statusAutomacao, rodarAutomacao } from '@/lib/tigre-fc/automacao';
 import { saudeDoSite, alertasDosRelatos } from '@/lib/tigre-fc/sentinela';
 import { xConfigurado } from '@/lib/social/x';
@@ -210,6 +212,25 @@ export async function POST(req: NextRequest) {
       // Mesma ação do painel do Radar: só lê e lista; não chama o Termômetro nem publica.
       await limparRadar(); const r = await varrerRadar();
       return NextResponse.json({ ok: true, texto: `Radar leu ${r.lidos} notícia(s) e achou ${r.novos.length} nova(s).` });
+    }
+    if (c.acao === 'redacao-rodar') {
+      // 1 clique do chefe: publica a verde de maior nota da fila (com as travas de texto); fila vazia, varre o Radar.
+      const publicadas = (await todasMaterias().catch(() => [])).map((m) => m.titulo);
+      const fila = async () => (await sql(`SELECT id, titulo, link, fonte, oficial, categoria, prioridade, furo, resumo, descricao, termometro
+          FROM tfc_radar WHERE relevante AND faixa = 'verde' AND publicado_slug IS NULL AND status <> 'descartado' AND categoria <> 'base'
+           AND COALESCE(publicado_em, encontrado_em) > now() - interval '48 hours' ORDER BY termometro DESC LIMIT 20`))
+        .filter((x) => !publicadas.some((t) => mesmaNoticia(t, x.titulo!)));
+      let itens = await fila();
+      if (!itens.length) {
+        const r = await varrerRadar();
+        return NextResponse.json({ ok: true, texto: `Redação rodou: nenhuma pauta verde pendente. O Radar leu ${r.lidos} notícia(s) e achou ${r.novos.length} nova(s).` });
+      }
+      const p = await publicarVerdes(itens.map((x) => ({
+        id: x.id!, titulo: x.titulo!, link: x.link!, fonte: x.fonte!, oficial: x.oficial === 't' || x.oficial === 'true',
+        categoria: x.categoria as CategoriaRadar, prioridade: Number(x.prioridade), furo: x.furo === 't' || x.furo === 'true',
+        resumo: x.resumo ?? '', descricao: x.descricao ?? '', nota: Number(x.termometro), faixa: 'verde' as const, travas: [],
+      })), true);
+      return NextResponse.json({ ok: true, texto: p.publicado ? `Publicada: ${p.titulo} (/noticias/${p.slug})` : `Não publiquei: ${p.motivo}${p.item ? ` · ${p.item}` : ''}. ${itens.length} pauta(s) na fila.` });
     }
     if (c.acao === 'duda-resumo') {
       const r = await montarResumo();

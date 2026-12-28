@@ -77,14 +77,14 @@ function horaSP() {
 export type ResultadoPublicacao = { publicado: false; motivo: string; item?: string } | { publicado: true; slug: string; titulo: string; nota: number };
 
 /** Tenta publicar o item VERDE de maior nota. Uma matéria por chamada. */
-export async function publicarVerdes(itens: NovoRadar[]): Promise<ResultadoPublicacao> {
+export async function publicarVerdes(itens: NovoRadar[], manual = false): Promise<ResultadoPublicacao> {
   const verdes = itens.filter((i) => i.faixa === 'verde').sort((a, b) => b.nota - a.nota);
   if (!verdes.length) return { publicado: false, motivo: 'nenhum item verde' };
   if (await pausado('redacao')) return { publicado: false, motivo: 'rede pausada' };
   if (!autoPublicacaoLigada()) return { publicado: false, motivo: 'publicação automática desligada' };
   if (!iaDisponivel) return { publicado: false, motivo: 'sem IA para escrever' };
   const h = horaSP();
-  if (h < 6 || h >= 23) return { publicado: false, motivo: 'fora do horário (6h às 23h)' };
+  if (!manual && (h < 6 || h >= 23)) return { publicado: false, motivo: 'fora do horário (6h às 23h)' };
   await garantirSchema();
   const [linha] = await sql(`SELECT count(*)::int AS n FROM tfc_radar WHERE publicado_slug IS NOT NULL AND encontrado_em > now() - interval '24 hours'`);
   const n = Number(linha?.n ?? 0);
@@ -131,6 +131,7 @@ export async function publicarVerdes(itens: NovoRadar[]): Promise<ResultadoPubli
     partidaId: `radar:${i.id}`, fonteNome: i.oficial ? 'Site oficial do clube' : i.fonte, fonteUrl: i.link,
   });
   if (!novo) return { publicado: false, motivo: 'já publicada antes', item: i.titulo };
-  await sql(`UPDATE tfc_radar SET publicado_slug = $2, status = 'visto' WHERE id = $1`, [i.id, slug]);
+  await sql(`UPDATE tfc_radar SET publicado_slug = $2, status = 'visto' WHERE id = $1`, [i.id, slug])
+    .catch((e) => console.warn(`[redacao] marcar ${i.id}: ${String((e as Error).message).slice(0, 120)}`)); // a matéria já está salva
   return { publicado: true, slug, titulo, nota: i.nota };
 }

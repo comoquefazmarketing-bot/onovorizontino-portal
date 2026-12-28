@@ -355,6 +355,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
             <span className="rounded-full bg-green-100 px-3 py-1 text-green-800" title="Verde: trabalhando agora. Cinza-azulado: na escala, esperando a vez. Os dois contam como em campo.">{trabalhando}/{AGENTES.length} em campo</span>
             {esperamVoce > 0 && <span className="rounded-full bg-amber-100 px-3 py-1 text-amber-800" title="Amarelo: entrega ou item esperando o seu ok.">{esperamVoce} {esperamVoce > 1 ? 'esperam' : 'espera'} você</span>}
             <button type="button" onClick={ler} disabled={lendo || demo} className="rounded-full border-2 border-black bg-white px-3 py-1 disabled:opacity-40">{lendo ? 'Lendo…' : '↻ Atualizar'}</button>
+            <button type="button" onClick={() => acaoReal('redacao-rodar')} disabled={ocupado || demo} className="rounded-full border-2 border-black bg-yellow-400 px-3 py-1 text-black disabled:opacity-40">{ocupado ? 'Rodando…' : '▶ Rodar Redação / Publicar Agora'}</button>
           </div>
         </div>
         <nav className="pointer-events-auto mt-3 flex gap-2 overflow-x-auto pb-1 text-[11px] font-black uppercase">

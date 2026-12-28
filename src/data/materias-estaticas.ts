@@ -6905,6 +6905,40 @@ const PRIMEIRA_COLETIVA_JORJAO = `
 <p class="m-credito">Fontes: assessoria de imprensa do FURIA Novorizontino (credenciamento, 26/12/2026); Federação Paulista de Futebol (tabela do Paulistão); ge (27/12/2026, levantamento de contratações); site oficial do clube (18/12/2026); arquivo do Portal O Novorizontino. Arte da capa: Portal O Novorizontino.</p>
 `;
 
+const ROMULO_TROCA_DANILO = `
+<p>O meia Rômulo, destaque do <strong>FURIA Novorizontino</strong> no título da Série B de 2026, está no centro de uma negociação entre Palmeiras e Botafogo. Segundo o ge, na quinta-feira (24), o Palmeiras incluiu o jogador na proposta pelo volante Danilo, mas o Botafogo via o acordo como distante.</p>
+<p>No sábado (26), o site Futebol Baiano informou que o Botafogo não se mostrou satisfeito com as propostas recebidas, incluindo a do Palmeiras com Rômulo, e mantém a pedida de 25 milhões de euros por Danilo.</p>
+<p>Rômulo estava emprestado ao Tigre e voltou ao Palmeiras, dono de 70% dos direitos, com o fim do contrato em dezembro. O FURIA Novorizontino tem os outros 30%, segundo o presidente Genilson Rocha Santos.</p>
+<h2>O que diz o ge</h2>
+<p>A primeira oferta do Palmeiras, segundo o ge, foi de 15 milhões de euros mais Rômulo. O Palmeiras avalia o meia em 6 milhões de euros e, por isso, calcula ter oferecido mais de 20 milhões de euros por Danilo.</p>
+<p>O Botafogo quer cerca de 25 milhões de euros e mais dinheiro na mão. Segundo o ge, o clube carioca também precisa do aval do novo técnico, Paulo Pezzolano, anunciado na quarta-feira (23), para aceitar ou não Rômulo no negócio.</p>
+<ul>
+  <li><b>Oferta do Palmeiras:</b> 15 milhões de euros + Rômulo (avaliado em 6 milhões de euros), segundo o ge.</li>
+  <li><b>Pedida do Botafogo:</b> cerca de 25 milhões de euros, segundo o ge.</li>
+  <li><b>Outras ofertas por Danilo:</b> Dínamo Moscou (19 milhões de euros), Besiktas (18,5 milhões) e um clube inglês (17 milhões + 2 milhões por metas), segundo o ge.</li>
+  <li><b>Preferência de Danilo:</b> jogar no Palmeiras, segundo o ge.</li>
+</ul>
+<h2>O que o presidente do Tigre já disse</h2>
+<p>Ao Vox Sports, na quarta-feira (23), Genilson contou que conversou com o executivo do Palmeiras na segunda (21). Segundo ele, o Palmeiras tenta vender Rômulo até 6 de janeiro, houve conversas com o Botafogo e propostas dos Estados Unidos que não avançaram.</p>
+<p>O presidente disse que o empresário do meia apontou o Novorizontino como preferência e que o Palmeiras prometeu avisar o Tigre antes de fechar qualquer coisa. “Tem 30% do Rômulo. Então, se sair, vai ser por um bom motivo”, afirmou.</p>
+<h2>Os números de Rômulo pelo Tigre em 2026</h2>
+<ul>
+  <li><b>Série B:</b> 12 gols e 10 assistências, eleito para a seleção do campeonato.</li>
+  <li><b>Temporada:</b> 18 gols e 13 assistências.</li>
+  <li><b>Paulistão 2026:</b> na seleção do campeonato, no vice do Tigre.</li>
+</ul>
+<h2>Os três cenários para o FURIA Novorizontino</h2>
+<ol>
+  <li><b>Rômulo vai ao Botafogo na troca por Danilo.</b> O Tigre perde a chance de tê-lo de volta. O que o clube recebe pelos 30% vai depender de como os direitos forem tratados na troca; nenhuma fonte informou isso até agora.</li>
+  <li><b>Palmeiras vende para outro clube até 6 de janeiro.</b> Mesmo caso: o meia sai do radar, e a parte do Tigre entra na conta.</li>
+  <li><b>Nenhuma venda sai.</b> Abre espaço para a volta, que o presidente diz desejar. Hoje é só especulação: não há proposta do Tigre informada por nenhuma fonte.</li>
+</ol>
+<h2>Análise do portal (opinião)</h2>
+<p>Na opinião do portal, a negociação é uma faca de dois gumes. Se Rômulo for avaliado em 6 milhões de euros numa troca, isso mostra o quanto o meia se valorizou em Novo Horizonte, e os 30% viram um ativo real.</p>
+<p>Por outro lado, cada dia que o nome dele aparece em negócios de clubes grandes, mais distante fica a volta do camisa 10 do acesso. O meio-campo de 2027 já ganhou Eduardo e Neto Moura, mas nenhum dos reforços repete o perfil de Rômulo: decisivo no último terço, com gol e assistência.</p>
+<p>Na nossa leitura, o Tigre faz bem em não entrar num leilão contra Botafogo e clubes do exterior. O mais importante é garantir que os 30% sejam respeitados em qualquer saída. Se o negócio com o Botafogo travar até 6 de janeiro, aí sim a preferência do empresário pelo Novorizontino pode voltar a pesar.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
   {
     id: 'estatica-primeira-coletiva-portal-jorjao',
@@ -9277,6 +9311,28 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     criado_em: '2026-11-28T20:01:00-03:00',
     fonte_nome: 'Brazil Journal, Exame e Gazeta Esportiva',
     fonte_url: 'https://braziljournal.com/o-gremio-novorizontino-subiu-a-serie-a-a-furia-vai-junto',
+  },
+  {
+    id: 'estatica-romulo-botafogo-palmeiras-danilo-proposta-furia-novorizontino-30-por-cento',
+    titulo: 'Rômulo no Botafogo? Palmeiras usa o ex-camisa 10 do Tigre para tentar Danilo',
+    slug: 'romulo-botafogo-palmeiras-danilo-proposta-furia-novorizontino-30-por-cento',
+    categoria: 'Mercado',
+    resumo_ia: 'Segundo o ge, o Palmeiras ofereceu 15 milhões de euros e Rômulo pelo volante Danilo. O Botafogo mantém a pedida, e o FURIA Novorizontino tem 30% do meia.',
+    titulo_seo: 'Rômulo no Botafogo? Palmeiras oferece o ex-meia do Tigre por Danilo',
+    descricao_seo: 'Segundo o ge, o Palmeiras ofereceu 15 milhões de euros e Rômulo por Danilo. O FURIA Novorizontino tem 30% do meia. Veja valores, cenários e análise.',
+    palavras_chave: ['Rômulo Botafogo', 'Rômulo Novorizontino', 'Rômulo Palmeiras', 'Danilo Palmeiras', 'FURIA Novorizontino', 'mercado Novorizontino 2027'],
+    faq: [
+      { pergunta: 'O Novorizontino tem parte de Rômulo?', resposta: 'Sim, 30%, segundo o presidente Genilson Rocha Santos.' },
+      { pergunta: 'Rômulo vai para o Botafogo?', resposta: 'Não há acordo. Segundo o ge, o Palmeiras o incluiu na proposta por Danilo, mas o negócio é visto como distante.' },
+    ],
+    conteudo: ROMULO_TROCA_DANILO.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/romulo-futuro.webp',
+    capa_mobile: '/img/materias/romulo-futuro-mobile.webp',
+    credito_capa: 'Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-27T23:20:00-03:00',
+    fonte_nome: 'ge, Vox Sports e Futebol Baiano',
+    fonte_url: 'https://futebolbaiano.com.br/2026/12/botafogo-rejeita-propostas-por-danilo-e-mantem-pedida-de-25-milhoes-de-euros.html',
   },
 ];
 
