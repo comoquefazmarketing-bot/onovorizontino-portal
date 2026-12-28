@@ -7055,6 +7055,105 @@ const GUI_NEGAO_MONTEMOR_COLETIVA = `
 <p class="m-credito">Fontes: coletiva de Edgard Montemor e Enderson Moreira no Jorjão, 28/12/2026 (<a href="https://youtu.be/GebXdo4S4Sk" target="_blank" rel="noopener">transmissão do FURIA Novorizontino</a> e <a href="https://www.instagram.com/reel/DhgKQxhBtkc/" target="_blank" rel="noopener">vídeo da Rádio Craque Neto</a>); <a href="https://www.gremionovorizontino.com.br/2026/12/28/furia-novorizontino-aposta-na-base-campea-e-qualifica-elenco-para-deixar-legado-em-2027/" target="_blank" rel="noopener">nota oficial do clube sobre a coletiva (28/12)</a>; <a href="https://www.espn.com.br/futebol/corinthians/artigo/_/id/17682749/corinthians-resiste-quer-segurar-gui-negao-agentes-marcam-reuniao-tentam-destravar-saida" target="_blank" rel="noopener">ESPN (28/12)</a>; matérias anteriores do portal, com Bolavip, Itatiaia, ge e Band. Imagens: Juan Rodrigues/FURIA Novorizontino; arte: Portal O Novorizontino.</p>
 `;
 
+const RECADOS_COLETIVA_28_12 = `
+<p class="m-credito">FURIA · falas de Enderson Moreira e Edgard Montemor na coletiva de 28/12 (transmissão da TV FURIA Novorizontino no YouTube) · Fotos: Felipe Makarios/O Novorizontino</p>
+
+<p>O técnico <strong>Enderson Moreira</strong> e o diretor executivo de futebol <strong>Edgard Montemor</strong> responderam por 1h16 às perguntas da imprensa nesta segunda-feira (28), na primeira coletiva do <strong>FURIA Novorizontino</strong> depois do título da Série B, na sala de imprensa do Jorjão, em Novo Horizonte.</p>
+<p>Foi também a primeira coletiva do <strong>Portal O Novorizontino</strong> como veículo credenciado. O portal esteve na sala, fez duas perguntas e reúne aqui os principais recados da tarde, além dos temas que já ganharam matéria própria.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/coletiva-28-12-mesa-enderson-montemor.webp" alt="Enderson Moreira e Edgard Montemor na mesa da coletiva do FURIA Novorizontino, no Jorjão" loading="lazy">
+  <figcaption>Enderson Moreira (à esquerda) e Edgard Montemor na mesa da coletiva desta segunda (28), no Jorjão · Foto: Felipe Makarios/O Novorizontino</figcaption>
+</figure>
+
+<div class="m-stats">
+  <div><b>1h16</b><span>de coletiva, segundo a transmissão do clube</span></div>
+  <div><b>12</b><span>veículos fizeram perguntas</span></div>
+  <div><b>4</b><span>zagueiros disponíveis hoje, segundo Montemor</span></div>
+  <div><b>9/1</b><span>estreia no Paulistão, contra o Corinthians</span></div>
+</div>
+<p class="m-credito">Duração e perguntas: transmissão da TV FURIA Novorizontino no YouTube (28/12). Zagueiros: Edgard Montemor na coletiva. Data: site oficial do clube.</p>
+
+<p>Dois assuntos da coletiva já estão no portal: a confirmação de que o clube conversa com o Corinthians por <a href="/noticias/gui-negao-montemor-confirma-conversas-corinthians-furia-novorizontino">Gui Negão</a> e a explicação de Enderson sobre os <a href="/noticias/enderson-furia-novorizontino-manteve-60-elenco-preparacao-longa">60% do elenco mantidos e a aposta na preparação longa</a>. Abaixo, o resto do que foi dito.</p>
+
+<h2>1. Paulistão, Série A e Copa do Brasil com a mesma prioridade</h2>
+<p>Perguntado pela TV TEM se a Série A passa a ser a competição número 1, Enderson disse que o time vai entrar com força máxima nas três. Mas explicou por que a permanência na elite pesa diferente:</p>
+<blockquote class="m-citacao">A manutenção numa Série A te oferece um recurso enorme. É uma diferença muito grande de quem disputa uma Série B e de quem disputa uma Série A. Isso pode mudar o patamar de uma equipe.</blockquote>
+<p>Sobre o Paulistão, o treinador chamou o torneio de "a melhor competição estadual disparado do Brasil" e lembrou que, por ser curto, é "extremamente traiçoeiro". Ele citou a virada por 4 a 3 sobre o Primavera, depois de estar perdendo por 3 a 1, como o jogo que mudou a campanha do vice-campeonato em 2026.</p>
+
+<h2>2. Um zagueiro a mais antes do Paulistão está em análise</h2>
+<p>Montemor contou quatro zagueiros à disposição de Enderson: os reforços Jefferson Maciel e Lucas Ribeiro, Eduardo Brock, que ficou, e Kauan Alemão, de volta do Athletico-PR. Gabriel Bahia se recupera de lesão e, segundo ele, não vai estar apto no começo do Paulistão.</p>
+<blockquote class="m-citacao">É algo que a gente vem conversando muito, se vale a pena trazer um zagueiro agora, pra gente estar mais tranquilo, principalmente em relação a essa competição. Pode acontecer. A gente não cravou ainda, mas tem conversado muito a respeito.</blockquote>
+<p>A situação do zagueiro Patrick, apontada pelos repórteres como saída próxima, não foi detalhada pelo clube na coletiva. Status no Placar do Mercado: <strong>em análise</strong>, sem nome citado.</p>
+
+<h2>3. Quem chegar ao ataque vai herdar o 9 e o 10</h2>
+<p>O ge e o Voa Esportes lembraram as saídas de Rômulo e Robson, garçom e artilheiro do título. Enderson respondeu que manteve uma espinha dorsal, com Jordi, Oyama, Bianqui e Sander, e explicou por que os jogadores dessas duas funções aparecem tanto nos times dele:</p>
+<blockquote class="m-citacao">Eu gosto do 10 centralizado, eu gosto do 9 ali. Eu não gosto de jogar com falso 9, de criar adaptações nessas posições. Nas equipes que eu trabalho, esses dois jogadores geralmente têm muito destaque, porque a gente preserva muito esse jogo deles.</blockquote>
+<p>O treinador também contou que conhece dois dos reforços vindos do Mirassol desde o começo da carreira deles: Neto Moura e Carlos Eduardo foram seus jogadores.</p>
+
+<h2>4. Dedo e Leleti: decisão "exclusivamente técnica"</h2>
+<p>Sobre os dois atletas da Kings League que treinam com o elenco desde a parceria com a FURIA, Enderson disse que eles fizeram todos os exames, participam de todas as atividades e não atrapalharam o planejamento.</p>
+<blockquote class="m-citacao">O nível técnico deles é muito bom para participar de uma pré-temporada. Eu não tenho nenhum tipo de preconceito com jogadores de várzea, do futsal, da Kings League, da base ou mais experientes. O critério que eu sempre utilizo é a questão técnica.</blockquote>
+<p>Se não forem aproveitados, disse o técnico, a pré-temporada fica como aprendizado para a carreira deles. Se forem, vão ser usados "na medida que a gente achar pertinente".</p>
+
+<h2>5. Vinícius, do Náutico: "nos ajudaria", mas tem contrato</h2>
+<p>Questionado pelo Resenha Esporte Clube sobre o atacante Vinícius, Montemor, que trabalhou com o jogador no acesso do Náutico, elogiou o atleta e deixou a porta entreaberta:</p>
+<blockquote class="m-citacao">É um atleta que nos ajudaria? Sim, na minha opinião. Mas hoje ele é atleta do Náutico. Se ele resolver a situação dele no Náutico, de pendências, quem sabe, pode ser um atleta interessante.</blockquote>
+<p>Status no Placar do Mercado: <strong>especulação</strong>. Há interesse declarado, mas o dirigente não falou em negociação.</p>
+
+<h2>6. Os reforços do Mirassol já estavam na lista</h2>
+<p>À Rádio Amizade FM, Montemor explicou que o departamento de futebol trabalhou com dois cenários durante a Série B, permanência ou acesso, e que os jogadores vindos do Mirassol estavam havia tempo numa lista de acompanhamento. Segundo ele, o mês de férias do elenco foi o período de mais trabalho da diretoria:</p>
+<blockquote class="m-citacao">A gente está construindo o alicerce de uma casa, o alicerce de um prédio, e a gente não pode errar. Esses três atletas fizeram muito sentido e por isso estão aqui com a gente hoje.</blockquote>
+
+<h2>7. A dívida do Santos segue em aberto</h2>
+<p>A BTV Sports perguntou sobre o valor que o Santos deve ao clube pelas negociações de Luizão e Lucas Barbosa, revelado no ano passado. Montemor confirmou que o débito não foi quitado e que o valor está "bem mais alto do que antes, por conta de juros e correção".</p>
+<p>Segundo ele, o clube vai cobrar pela CNRD e na Justiça e conta com as novas regras de fair play financeiro. À Rádio Esperança FM, o executivo descartou usar a dívida como moeda numa eventual contratação de jogador do Santos:</p>
+<blockquote class="m-citacao">Já ficou claro por parte dos investidores que a gente não vai misturar as coisas. Caso a gente entenda que no Santos existam atletas que possam agregar, a gente vai tratar isso com o futebol, sem envolver qualquer débito.</blockquote>
+
+<h2>8. A FURIA pode ajudar a pagar um nome de peso</h2>
+<p>O Portal O Novorizontino perguntou se a FURIA já ajudou ou vai ajudar a trazer um reforço de valor mais alto. Montemor disse que isso não é obrigação do parceiro, mas que a FURIA pode entrar buscando patrocínio para pagar parte do salário de um jogador mais caro:</p>
+<blockquote class="m-citacao">O Novorizontino vai continuar trabalhando da forma como sempre trabalhou, com orçamento condizente a uma equipe que acabou de subir pra Série A. Não vai fazer nenhuma loucura. É difícil achar essa peça.</blockquote>
+<p>A dificuldade, segundo ele, é encontrar um jogador que sirva aos dois lados: que tenha apelo para um patrocínio pessoal e, ao mesmo tempo, as características técnicas, físicas, táticas e de comportamento que o time precisa. Montemor fechou a resposta com uma frase que resume o momento do mercado: "a gente está satisfeito com a montagem, faltam poucas peças".</p>
+
+<h2>9. Trocar não é o primeiro pensamento</h2>
+<p>Ao responder se existe um plano B caso o time não encaixe na Série A, Montemor disse que mudanças podem acontecer, mas que o clube não vai "mandar 10 embora e contratar outros 10". Ele lembrou que, na janela do meio de 2026, a única troca foi a saída de Castrillon, que pediu para voltar à Colômbia, e a chegada de Matheus.</p>
+<p>O executivo também listou reforços que "o público às vezes não dá valor": a psicóloga e o nutricionista que o clube não tinha, e um analista de dados que chegou há cerca de dez dias. Segundo ele, o clube deve ter em mais ou menos um mês um software próprio para integrar os departamentos.</p>
+
+<h2>10. Videogame liberado na concentração</h2>
+<p>Na segunda pergunta do portal, Felipe Makarios lembrou que a FURIA é campeã de Counter-Strike e quis saber se Enderson vai deixar os jogadores jogarem na concentração ou vai "cortar o Wi-Fi do hotel". O técnico riu e liberou:</p>
+<blockquote class="m-citacao">A gente permite jogar, é distrair. A concentração é um momento para o jogador descontrair um pouco. Eu vim de uma infância muito carente, videogame para mim era uma coisa muito distante. No máximo era comprar umas fichas de fliperama.</blockquote>
+<p>Na mesma resposta, Enderson rebateu quem diz que a parceria com a FURIA acabou com a tradição do clube:</p>
+<blockquote class="m-citacao">A gente não pode manter a tradição e morrer com a tradição, como vários clubes no país estão morrendo. Não mudam nada, não incorporam nada, e daqui a pouco vão desaparecer.</blockquote>
+<p>Pela conta do treinador, só cinco dos 20 clubes da Série A 2027 têm patrocínio master, e o FURIA Novorizontino está entre eles.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/coletiva-28-12-o-novorizontino-montemor.webp" alt="Felipe Makarios, do Portal O Novorizontino, com Edgard Montemor na sala de imprensa do Jorjão" loading="lazy">
+  <figcaption>Felipe Makarios, jornalista do O Novorizontino, com Edgard Montemor na sala de imprensa do Jorjão, nesta segunda (28) · Foto: Felipe Makarios/O Novorizontino</figcaption>
+</figure>
+
+<h2>"A gente está aqui porque quer"</h2>
+<p>No encerramento, Montemor pediu licença a Enderson para lembrar que a permanência dos dois também foi uma escolha:</p>
+<blockquote class="m-citacao">Assim como atletas tiveram propostas e escolheram sair, o Novorizontino escolheu estar com o Enderson aqui, comigo aqui. Mas também é uma escolha nossa. A gente está aqui porque a gente acredita muito no processo que foi feito e no processo que será feito.</blockquote>
+<p>Enderson se despediu pedindo apoio e críticas "quando merecermos", e avisou: "o desafio é muito maior, podem ter certeza disso".</p>
+
+<h2>O que a coletiva deixou claro (análise)</h2>
+<p><em>Este trecho é opinião do portal.</em></p>
+<p>Na nossa leitura, a coletiva desenhou um clube que quer chegar à Série A sem mudar de personalidade: elenco mantido, nada de trocas em massa, orçamento sob controle e investimento fora de campo. A FURIA aparece como reforço de vitrine e de patrocínio, não como cofre aberto para contratações.</p>
+<p>O mercado, porém, ainda tem duas frentes abertas. Na zaga, a lesão de Gabriel Bahia e a situação de Patrick deixam o grupo curto para o Paulistão, e a própria diretoria admite isso. No ataque, a filosofia de Enderson depende de um 9 e de um 10 de destaque, justamente as funções de Robson e Rômulo. É por isso que nomes como Gui Negão e Vinícius aparecem nas perguntas.</p>
+<p>Com a estreia marcada para 9 de janeiro, em Itaquera, e a janela abrindo em 4 de janeiro, as "poucas peças" que faltam vão precisar chegar rápido.</p>
+
+<h2>O que observar nos próximos dias</h2>
+<ul>
+  <li><strong>Zagueiro:</strong> se a diretoria vai anunciar um nome antes do Paulistão.</li>
+  <li><strong>Ataque:</strong> o desfecho de Gui Negão e se Vinícius resolve as pendências com o Náutico.</li>
+  <li><strong>Dedo e Leleti:</strong> se ganham vaga no elenco inscrito no Paulistão.</li>
+  <li><strong>Íntegra:</strong> o portal vai publicar uma nova matéria com a coletiva completa.</li>
+</ul>
+<p>No <a href="/tigre-fc">Tigre FC</a>, o jogo do portal, o torcedor já pode escalar o seu time para Corinthians x FURIA Novorizontino. O andamento das negociações fica no <a href="/mercado">Placar do Mercado</a>.</p>
+
+<p class="m-credito">Fontes: coletiva de Enderson Moreira e Edgard Montemor no Jorjão, 28/12/2026, com perguntas de Rádio Craque Neto, ge, TV TEM, BTV Sports, Rádio Esperança FM, Rádio Amizade FM, Rádio Nazaré FM, Resenha Esporte Clube, Portal da Liga, Voa Esportes, O Novorizontino e site Gol (<a href="https://youtu.be/GebXdo4S4Sk">transmissão da TV FURIA Novorizontino no YouTube</a>); site oficial do clube (datas). Fotos: Felipe Makarios/O Novorizontino. Arte: Portal O Novorizontino.</p>
+`;
+
 const ENDERSON_60_ELENCO_COLETIVA = `
 <p class="m-credito">Elenco · falas de Enderson Moreira na coletiva de 28/12 (vídeo do FURIA Novorizontino e da Rádio Craque Neto) · nota oficial do clube · Foto: Juan Rodrigues/FURIA Novorizontino</p>
 
@@ -7122,6 +7221,27 @@ const ENDERSON_60_ELENCO_COLETIVA = `
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-recados-coletiva-28-12-enderson-montemor",
+    titulo: "FURIA Novorizontino: os 10 recados de Enderson e Montemor na coletiva",
+    slug: "furia-novorizontino-recados-enderson-montemor-coletiva-28-12",
+    categoria: "FURIA",
+    resumo_ia: "Na primeira coletiva depois do título da Série B, Enderson Moreira e Edgard Montemor falaram de zagueiro em análise, Vinícius, dívida do Santos, Dedo e Leleti e do papel da FURIA no mercado: \"faltam poucas peças\". O portal esteve lá e fez duas perguntas.",
+    titulo_seo: "Coletiva do Novorizontino: os 10 recados de Enderson e Montemor",
+    descricao_seo: "Zagueiro em análise, Vinícius, dívida do Santos, Dedo e Leleti e a FURIA no mercado: o que Enderson Moreira e Edgard Montemor disseram na coletiva de 28/12.",
+    palavras_chave: ["coletiva Novorizontino", "Enderson Moreira coletiva", "Edgard Montemor", "FURIA Novorizontino reforços", "Novorizontino zagueiro", "Novorizontino dívida Santos", "Dedo Leleti Novorizontino"],
+    faq: [{"pergunta": "O FURIA Novorizontino vai contratar mais um zagueiro?", "resposta": "Segundo Edgard Montemor, na coletiva de 28/12, o clube estuda trazer um zagueiro antes do Paulistão, mas ainda não decidiu. Hoje são quatro disponíveis, e Gabriel Bahia se recupera de lesão."}, {"pergunta": "O Santos pagou o que deve ao Novorizontino?", "resposta": "Não. Montemor disse na coletiva de 28/12 que a dívida segue em aberto, maior por juros e correção, e que o clube cobra na CNRD e na Justiça."}, {"pergunta": "Dedo e Leleti vão ficar no elenco?", "resposta": "Enderson Moreira disse que a decisão vai ser exclusivamente técnica e que os dois têm nível muito bom para a pré-temporada."}],
+    enquete: {"pergunta": "Qual recado da coletiva mais te animou?", "opcoes": ["Zagueiro a caminho", "Faltam poucas peças", "Videogame liberado"]},
+    conteudo: RECADOS_COLETIVA_28_12.trim(),
+    autor_ia: "Felipe Makarios",
+    imagem_capa: "/img/materias/furia-novorizontino-recados-enderson-montemor-coletiva-28-12.webp",
+    capa_mobile: "/img/materias/furia-novorizontino-recados-enderson-montemor-coletiva-28-12-mobile.webp",
+    credito_capa: "Fotos: Felipe Makarios/O Novorizontino · Arte: Portal O Novorizontino",
+    video_youtube: "GebXdo4S4Sk",
+    criado_em: "2026-12-28T19:46:00-03:00",
+    fonte_nome: "Coletiva de Enderson Moreira e Edgard Montemor (TV FURIA Novorizontino, 28/12/2026)",
+    fonte_url: "https://youtu.be/GebXdo4S4Sk",
+  },
   {
     id: "estatica-enderson-manteve-60-elenco-preparacao-longa",
     titulo: "Enderson: Tigre manteve 60% do elenco e aposta na preparação longa",
