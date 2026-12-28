@@ -2,8 +2,8 @@
 // Nada é sintetizado. Regras: só toca depois do primeiro toque do torcedor (exigência do navegador), um botão desliga
 // tudo e a escolha fica guardada no aparelho. Se um arquivo falhar, aquele som fica mudo e o jogo segue.
 const CHAVE = 'tfc27:som';
-/** Volume dos efeitos. O ambiente da arena tem volume próprio (o número passado em `ambiente`). */
-const VOLUME_EFEITOS = .65;
+/** Volumes finais, contra clipping: torcida ambiente 12%, apitos 18%, impactos e rede 35% (teto também dos demais). */
+const VOLUME_AMBIENTE = .12, VOLUME_APITO = .18, VOLUME_IMPACTO = .35;
 let ligado: boolean | null = null;
 let ctx: AudioContext | null = null;
 let mix: { saida: GainNode; efeitos: GainNode; arena: GainNode } | null = null;
@@ -77,8 +77,8 @@ export function acordar() {
       if (!AC) return null;
       const c = new AC(); ctx = c;
       const saida = c.createGain(), efeitos = c.createGain(), arena = c.createGain(), limite = c.createDynamicsCompressor();
-      limite.threshold.value = -4; limite.knee.value = 2; limite.ratio.value = 20; limite.attack.value = .002; limite.release.value = .15;
-      efeitos.gain.value = VOLUME_EFEITOS; arena.gain.value = 0;
+      limite.threshold.value = -12; limite.knee.value = 6; limite.ratio.value = 12; limite.attack.value = .002; limite.release.value = .15;
+      efeitos.gain.value = 1; arena.gain.value = 0;
       efeitos.connect(limite); arena.connect(limite); limite.connect(saida); saida.connect(c.destination);
       mix = { saida, efeitos, arena };
       // Efeitos curtos já ficam prontos; o ambiente (maior) só desce na tela que usa
@@ -100,7 +100,7 @@ function tocar(nome: Arquivo, o: Toque = {}) {
     // Primeira vez em conexão lenta: melhor calar do que tocar fora de hora
     if (!b || !mix || !somLigado() || performance.now() - pedido > 1500) return;
     const t = c.currentTime + (o.em ?? 0), s = c.createBufferSource(), g = c.createGain();
-    s.buffer = b; s.playbackRate.value = o.taxa ?? 1; g.gain.value = o.vol ?? 1; s.connect(g);
+    s.buffer = b; s.playbackRate.value = o.taxa ?? 1; g.gain.value = nome === 'apito' || nome === 'apitoFinal' ? VOLUME_APITO : ['encaixe', 'rede', 'cravar'].includes(nome) ? VOLUME_IMPACTO : Math.min(VOLUME_IMPACTO, (o.vol ?? 1) * .65); s.connect(g);
     if (o.pan && typeof c.createStereoPanner === 'function') { const p = c.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, o.pan)); g.connect(p); p.connect(mix.efeitos); }
     else g.connect(mix.efeitos);
     if (LONGOS.includes(nome)) {
@@ -182,7 +182,7 @@ async function emendar() {
 }
 /** Leva o fundo ao volume pedido pela tela; em zero, apaga e para. */
 function nivelar(rapidez: number) {
-  const alvo = Math.max(piso, pedido);
+  const alvo = Math.min(VOLUME_AMBIENTE, Math.max(piso, pedido));
   if (alvo > 0) {
     if (!acordar() || !ctx || !mix) return;
     mix.arena.gain.setTargetAtTime(alvo, ctx.currentTime, rapidez);
