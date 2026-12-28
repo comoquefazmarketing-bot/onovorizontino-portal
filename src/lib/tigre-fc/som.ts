@@ -51,7 +51,7 @@ export function instalarDestrave() {
 // ---------------------------------------------------------------------------------------------------------------
 // ARQUIVOS
 const ARQUIVOS = {
-  gol: 'torcida-gol', quase: 'torcida-quase', rugido: 'torcida-rugido', ambiente1: 'ambiente-1', ambiente2: 'ambiente-2',
+  gol: 'torcida-gol', quase: 'torcida-quase', rugido: 'torcida-suave', ambiente: 'ambiente-suave',
   clique: 'clique', encaixe: 'encaixe', rede: 'gol-rede', whoosh: 'whoosh', aba: 'aba', scifi: 'impacto-scifi',
   tigre: 'tigre-ataque', boom: 'boom', cravar: 'cravar', apito: 'apito-curto', apitoFinal: 'apito-final',
 } as const;
@@ -161,17 +161,16 @@ export const som = {
 };
 
 // ---------------------------------------------------------------------------------------------------------------
-// ARENA AO VIVO: dois trechos da mesma torcida se revezam por sorteio, com emenda suave, para o fundo não soar em loop.
+// ARENA AO VIVO: um trecho suave de torcida, sem cornetas, repetido com emenda.
 const EMENDA = 1.5;
-let piso = 0, pedido = 0, relogio: ReturnType<typeof setInterval> | null = null, proximo = 0, vez = 0, andando = false;
+let piso = 0, pedido = 0, relogio: ReturnType<typeof setInterval> | null = null, proximo = 0, andando = false;
 let fontes: { s: AudioBufferSourceNode; g: GainNode }[] = [];
 
 async function emendar() {
   if (!ctx || !mix || andando || ctx.state !== 'running' || ctx.currentTime < proximo - EMENDA) return;
   andando = true;
   try {
-    vez = !vez ? (Math.random() < .5 ? 1 : 2) : Math.random() < .75 ? 3 - vez : vez; // quase sempre troca, às vezes repete
-    const c = ctx, b = await carregar(vez === 1 ? 'ambiente1' : 'ambiente2');
+    const c = ctx, b = await carregar('ambiente');
     if (!b || !mix || !relogio) return;
     const t = c.currentTime + .05, s = c.createBufferSource(), g = c.createGain(), fim = t + b.duration;
     s.buffer = b; s.connect(g); g.connect(mix.arena);
@@ -186,7 +185,7 @@ function nivelar(rapidez: number) {
   if (alvo > 0) {
     if (!acordar() || !ctx || !mix) return;
     mix.arena.gain.setTargetAtTime(alvo, ctx.currentTime, rapidez);
-    if (!relogio) { proximo = 0; vez = 0; relogio = setInterval(() => { emendar().catch(() => undefined); }, 400); }
+    if (!relogio) { proximo = 0; relogio = setInterval(() => { emendar().catch(() => undefined); }, 400); }
     return;
   }
   if (relogio) { clearInterval(relogio); relogio = null; }

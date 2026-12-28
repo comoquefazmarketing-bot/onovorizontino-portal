@@ -5,8 +5,7 @@ Cortados, nivelados e convertidos para mp3. Se um arquivo faltar, aquele som fic
 arquivo                origem no Pixabay (título, autor, id) e trecho
 torcida-gol.mp3        The Decisive Second, zoedit, 553669 (0:04 a 0:11)
 torcida-quase.mp3      Live Football Match Stadium Crowd Cheering, arunangshubanerjee, 563439 (0:06 a 0:09, o auge do "Uuuuh!")
-ambiente-1.mp3         Soccer Stadium 10, freesound_community, 6709 (0:15 a 0:35)
-ambiente-2.mp3         Soccer Stadium 10, freesound_community, 6709 (1:10 a 1:30)
+ambiente-suave.mp3     Soccer Stadium 10, freesound_community, 6709 (0:15 a 0:35, agudos cortados em 1,5 kHz)
 clique.mp3             Heavy Walking Footsteps, universfield, 352771 (um passo)
 encaixe.mp3            Heavy Body Fall, universfield, 352446
 gol-rede.mp3           A football hits the net, goal, forza1903, 313216
@@ -14,7 +13,7 @@ whoosh.mp3             Short whoosh swipe sound effect, biww, 561941
 aba.mp3                Short whoosh swipe sound effect, biww, 561941 (trecho curto)
 impacto-scifi.mp3      Sci-fi cinematic impact heavy sub bass, chrysalyn, 577598
 tigre-ataque.mp3       Tiger Attack, dffdv, 195840 (primeiros 2 s)
-torcida-rugido.mp3     Crazy Soccer Crowd Cheering, freesound_community, 72194
+torcida-suave.mp3      Crazy Soccer Crowd Cheering, freesound_community, 72194 (a partir de 1,75 s, sem a corneta)
 apito-curto.mp3        Referee whistle blow, gymnasium, freesound_community, 6320
 apito-final.mp3        Referee Whistle, charlesheffley009, 568615
 boom.mp3               Big Impact, soundreality, 656083
