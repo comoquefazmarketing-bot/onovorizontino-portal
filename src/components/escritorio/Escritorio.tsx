@@ -53,6 +53,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   const [pausados, setPausados] = useState<Set<string>>(new Set());
   const [jogo, setJogo] = useState(false);
   const [atasNovas, setAtasNovas] = useState(0);
+  const [mkt, setMkt] = useState('setor');
   const palco = useRef<HTMLDivElement>(null);
   const cena = useRef<Cena | null>(null);
   const etiquetas = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -147,7 +148,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     let vivo = true;
     setCenaPronta(false); setSemWebgl(false);
     const opcoes = {
-      aoTocar: (id: string) => { setSel(id); setTexto(''); cena.current?.focar(id); },
+      aoTocar: (id: string) => abrir(id),
       posicao2d: (id: string, x: number, y: number, vis: boolean) => {
         const e = etiquetas.current[id]; if (!e) return;
         e.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`; e.style.opacity = vis ? '1' : '0'; e.style.pointerEvents = vis ? 'auto' : 'none';
@@ -167,7 +168,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     import('@/lib/escritorio3d').then(async ({ montarEscritorio }) => {
       if (!vivo || !palco.current) return;
       const c = await montarEscritorio(palco.current, AGENTES, SETORES, {
-        aoTocar: (id) => { setSel(id); setTexto(''); c.focar(id); },
+        aoTocar: (id) => abrir(id),
         posicao2d: (id, x, y, vis) => {
           const e = etiquetas.current[id]; if (!e) return;
           e.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`; e.style.opacity = vis ? '1' : '0'; e.style.pointerEvents = vis ? 'auto' : 'none';
@@ -199,7 +200,13 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
 
   useEffect(() => { if (cenaPronta) cena.current?.ataNova?.(atasNovas > 0); }, [atasNovas, cenaPronta]);
 
-  const abrir = (id: string) => { setSel(id); setTexto(''); cena.current?.focar(id); };
+  /** Crachá ou boneco do mezanino (mkt-…) abre o painel do setor já na conversa com aquela pessoa. */
+  function abrir(id: string) {
+    const setor = id === 'marketing' || id.startsWith('mkt-');
+    if (setor) setMkt(id === 'marketing' ? 'setor' : id);
+    const alvo = setor ? 'marketing' : id;
+    setSel(alvo); setTexto(''); cena.current?.focar(alvo);
+  }
   const vista = (v: string) => { setSel(null); cena.current?.vista(v); };
 
   // ── Comandos (voz ou texto) ──
@@ -316,7 +323,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           </button>
         ))}
         {MARKETING.map((m) => (
-          <button key={m.id} ref={(e) => { etiquetas.current[m.id] = e; }} type="button" onClick={() => abrir('marketing')}
+          <button key={m.id} ref={(e) => { etiquetas.current[m.id] = e; }} type="button" onClick={() => abrir(m.id)}
             className="absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 bg-black px-1.5 py-0.5 text-left text-[10px] font-black leading-tight shadow-md transition-opacity sm:px-2 sm:text-[13px]" style={{ opacity: 0, borderColor: m.cor, color: m.cor }}>★ {m.nome}<span className="block text-[9px] text-white sm:text-[10px]">{m.cargo}</span></button>
         ))}
         <button ref={(e) => { etiquetas.current.reuniao = e; }} type="button" onClick={() => abrir('reuniao')} style={{ opacity: 0 }}
@@ -347,12 +354,13 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           </div>
         </div>
         <nav className="pointer-events-auto mt-3 flex gap-2 overflow-x-auto pb-1 text-[11px] font-black uppercase">
+          <Chip forte onClick={() => abrir('reuniao')}>📢 Convocar Reunião Geral</Chip>
+          <Chip forte onClick={() => abrir('marketing')}>💰 Marketing & Patrocínios</Chip>
           <Chip onClick={() => vista('geral')}>Visão geral</Chip>
           <Chip onClick={() => { setSel(null); setJogo(false); setModo(modo === 'foto' ? '3d' : 'foto'); }}>{modo === 'foto' ? '🧊 Ver em 3D' : '📷 Ver foto realista'}</Chip>
           <Chip forte onClick={() => abrir('chefe')}>♛ Minha sala</Chip>
           <Chip forte={novosNaMesa > 0} onClick={() => abrir('chefe')}>📥 Minha mesa{novosNaMesa ? ` · ${novosNaMesa} novo${novosNaMesa > 1 ? 's' : ''}` : ''}</Chip>
-          <Chip forte onClick={() => abrir('marketing')}>💰 Marketing & Patrocínios</Chip>
-          <Chip forte={atasNovas > 0} onClick={() => abrir('reuniao')}>{atasNovas ? `🟢 Nova Ata Disponível · ${atasNovas}` : 'Sala de Reunião'}</Chip>
+          {atasNovas > 0 && <Chip forte onClick={() => abrir('reuniao')}>🟢 Nova Ata Disponível · {atasNovas}</Chip>}
           <Chip onClick={() => abrir('organograma')}>Organograma</Chip>
           <Chip onClick={() => abrir('telao')}>Telão</Chip>
           {SETORES.map((s) => <Chip key={s.id} onClick={() => vista(s.id)}><span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: s.cor }} />{s.nome}</Chip>)}
@@ -502,7 +510,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
       )}
 
       {/* Marketing & Patrocínios */}
-      {sel === 'marketing' && <Painel fechar={() => vista('geral')} largo><SetorMarketing demo={demo} /></Painel>}
+      {sel === 'marketing' && <Painel fechar={() => vista('geral')} largo><SetorMarketing demo={demo} quem={mkt} trocar={setMkt} /></Painel>}
 
       {sel === 'reuniao' && <Painel fechar={() => vista('geral')} largo><SalaReuniao demo={demo} aoMudar={setAtasNovas} aoAprovar={ler}
         reunir={(sim) => { const ids = ['duda', 'automacao', 'sentinela']; cena.current?.mover(ids, sim ? 'reuniao' : 'mesa'); cena.current?.vista('reuniao'); }} /></Painel>}

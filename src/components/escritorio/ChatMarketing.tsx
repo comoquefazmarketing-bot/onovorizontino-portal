@@ -1,0 +1,66 @@
+'use client';
+// Janela de conversa com Maya, Léo, Breno ou o setor todo. As respostas leem os números reais da Bonani no servidor.
+import { useEffect, useRef, useState } from 'react';
+import { MARKETING } from '@/data/escritorio';
+import type { Mensagem } from '@/lib/marketing-chat';
+
+const SETOR = { id: 'setor', nome: 'Os três', cargo: 'Marketing & Patrocínios', cor: '#111111' };
+const PESSOAS = [...MARKETING, SETOR];
+const SUGESTOES: Record<string, string[]> = {
+  'mkt-exposicao': ['Quanto vale a exposição desta semana?', 'Qual local rende mais para a Bonani?'],
+  'mkt-conversao': ['Qual é o horário de pico?', 'Como gerar mais pedidos no WhatsApp?'],
+  'mkt-contas': ['Monte uma proposta de renovação', 'Que ativação oferecer na estreia?'],
+  setor: ['Qual o plano comercial da semana?', 'Que parceiro buscar depois da Bonani?'],
+};
+// Fica na memória da página: fechar o painel não apaga a conversa, recarregar apaga
+const conversas: Record<string, Mensagem[]> = {};
+
+export default function ChatMarketing({ demo, quem, trocar }: { demo: boolean; quem: string; trocar: (id: string) => void }) {
+  const [, redesenhar] = useState(0);
+  const [texto, setTexto] = useState('');
+  const [esperando, setEsperando] = useState('');
+  const [erro, setErro] = useState('');
+  const caixa = useRef<HTMLDivElement>(null);
+  const vivo = useRef(true);
+  useEffect(() => { vivo.current = true; return () => { vivo.current = false; }; }, []);
+  const p = PESSOAS.find((x) => x.id === quem) ?? SETOR, msgs = conversas[p.id] ?? [];
+  useEffect(() => { caixa.current?.scrollTo({ top: caixa.current.scrollHeight }); }, [msgs.length, esperando, quem]);
+
+  async function enviar(t: string) {
+    const limpo = t.trim();
+    if (!limpo || esperando) return;
+    if (demo) { setErro('Na prévia não há conversa. No site, com o seu login, funciona.'); return; }
+    const id = p.id, antes = conversas[id] ?? [], lista = [...antes, { de: 'felipe', texto: limpo }];
+    conversas[id] = lista; setTexto(''); setErro(''); setEsperando(id);
+    try {
+      const d = await fetch('/api/admin/marketing-chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quem: id, mensagens: lista.slice(-12) }) }).then((r) => r.json());
+      if (!d.ok) throw new Error(d.motivo ?? 'Não consegui responder agora.');
+      conversas[id] = [...lista, ...d.respostas];
+    } catch (e) {
+      conversas[id] = antes; // devolve o texto ao campo para tentar de novo
+      if (vivo.current) { setTexto((x) => x || limpo); setErro(e instanceof SyntaxError || e instanceof TypeError ? 'Não consegui falar com o servidor. Tente de novo.' : (e as Error).message); }
+    }
+    if (vivo.current) { setEsperando(''); redesenhar((n) => n + 1); }
+  }
+
+  return (
+    <section className="rounded-2xl border-2 border-black" aria-label={`Conversa com ${p.nome}`}>
+      <div className="grid grid-cols-4 gap-1 border-b-2 border-black p-1.5">{PESSOAS.map((x) => (
+        <button key={x.id} type="button" aria-pressed={x.id === p.id} onClick={() => { trocar(x.id); setErro(''); }} className={`min-h-11 rounded-lg px-1 text-xs font-black ${x.id === p.id ? 'bg-black text-white' : 'bg-white text-black hover:bg-zinc-100'}`}>
+          <i aria-hidden className="mr-1 inline-block h-2.5 w-2.5 rounded-full border border-white" style={{ background: x.cor }} />{x.nome}</button>))}</div>
+      <div ref={caixa} className="h-64 space-y-3 overflow-y-auto p-3 text-sm" aria-live="polite">
+        {!msgs.length && <><p className="text-zinc-600">{p.id === 'setor' ? 'Maya, Léo e Breno respondem juntos' : `${p.nome}, ${p.cargo}, responde`} com os números reais da Bonani.</p>
+          <div className="flex flex-wrap gap-2">{SUGESTOES[p.id].map((s) => <button key={s} type="button" disabled={!!esperando} onClick={() => enviar(s)} className="min-h-11 rounded-xl border-2 border-black px-3 py-2 text-left text-xs font-bold disabled:opacity-50">{s}</button>)}</div></>}
+        {msgs.map((m, i) => { const a = MARKETING.find((x) => x.id === m.de); return a
+          ? <div key={i} className="mr-8 rounded-2xl rounded-tl-sm bg-zinc-100 p-3"><b className="flex items-center gap-1.5"><i aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: a.cor }} />{a.nome}</b><p className="mt-1 whitespace-pre-wrap">{m.texto}</p></div>
+          : <p key={i} className="ml-8 whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-yellow-400 p-3 font-medium text-black">{m.texto}</p>; })}
+        {esperando === p.id && <p className="text-zinc-600 motion-safe:animate-pulse">{p.id === 'setor' ? 'Eles estão' : `${p.nome} está`} olhando os números…</p>}
+      </div>
+      {erro && <p role="alert" className="px-3 pb-2 text-sm font-bold text-red-700">{erro}</p>}
+      <form className="flex gap-2 border-t-2 border-black p-2" onSubmit={(e) => { e.preventDefault(); enviar(texto); }}>
+        <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={1000} aria-label={`Mensagem para ${p.nome}`} placeholder="Peça uma estratégia ou um número" className="min-w-0 flex-1 rounded-xl border border-zinc-400 px-3 py-2 text-base" />
+        <button type="submit" disabled={!!esperando || !texto.trim()} className="min-h-11 rounded-xl bg-black px-4 text-sm font-black text-yellow-300 disabled:opacity-50">Enviar</button>
+      </form>
+    </section>
+  );
+}

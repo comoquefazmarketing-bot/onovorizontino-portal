@@ -2,6 +2,7 @@
 // Setor de Marketing & Patrocínios do Escritório: três especialistas lendo os números reais de sponsor_events.
 import { useEffect, useState } from 'react';
 import type { Local, Metricas } from '@/lib/sponsor';
+import ChatMarketing from './ChatMarketing';
 
 const LOCAL: Record<Local, string> = { home: 'Home', escalar: 'Escalação', arena_3d: 'Estádio 3D' };
 const num = (v: number) => v.toLocaleString('pt-BR');
@@ -10,7 +11,7 @@ const pct = (v: number) => `${v.toLocaleString('pt-BR', { minimumFractionDigits:
 const tempo = (s: number) => { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? `${h}h ${m}min` : m ? `${m}min ${s % 60}s` : `${s}s`; };
 const diaBR = (atras: number) => new Date(Date.now() - atras * 864e5).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
 
-export default function SetorMarketing({ demo }: { demo: boolean }) {
+export default function SetorMarketing({ demo, quem, trocar }: { demo: boolean; quem: string; trocar: (id: string) => void }) {
   const [dias, setDias] = useState(7);
   const [m, setM] = useState<Metricas | null>(null);
   const [erro, setErro] = useState('');
@@ -31,6 +32,8 @@ export default function SetorMarketing({ demo }: { demo: boolean }) {
     <>
       <p className="text-[10px] font-black uppercase tracking-[.2em] text-yellow-700">Marketing & Patrocínios</p>
       <h2 className="text-2xl font-black uppercase italic">Bonani Pizzas & Esfihas</h2>
+      <div className="mt-3"><ChatMarketing demo={demo} quem={quem} trocar={trocar} /></div>
+      <h3 className="mt-6 font-black">Números da campanha</h3>
       <div className="mt-3 flex gap-2">{[[7, 'Semanal'], [30, 'Mensal']].map(([d, r]) => (
         <button key={d} type="button" aria-pressed={dias === d} onClick={() => { setAviso(''); setDias(Number(d)); }} className={`rounded-full border-2 border-black px-4 py-2 text-xs font-black ${dias === d ? 'bg-yellow-400' : 'bg-white'}`}>{r}</button>))}</div>
     </>

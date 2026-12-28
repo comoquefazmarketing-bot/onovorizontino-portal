@@ -1279,7 +1279,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       for (const o of pecas) { const c = o.clone(); for (const [q, l] of [[o, -1], [c, 1]] as const) { q.position.x += l * 0.6; if ((q as THREE.Mesh).geometry !== G.peMonitor) q.position.y -= 0.14; } p.grupo.add(c); }
       led(2.2, 0.03, 0.03, 0, 0.73, 0.21, i % 2 ? limao : roxo, p.grupo);
       const cracha = led(0.15, 0.2, 0.012, 0.02, -0.1, 0.165, mat(e.cor, { em: 0.7 }), p.corpo); bloco(0.09, 0.05, 0.014, 0, -0.03, 0.002, mat(0xffffff, { ri: 0.5 }), cracha);
-      equipeMkt.push(p); p.ancora.userData.id = e.id; g.add(p.grupo);
+      equipeMkt.push(p); p.ancora.userData.id = e.id; p.alvoClique.userData.id = e.id; g.add(p.grupo);
     });
     for (const [x, c] of [[MZ.x0 + 2.9, ROXO], [MZ.x0 + 8.4, LIMAO]]) { const l = new THREE.PointLight(c, 5, 8, 2); l.position.set(x, 2.3, MZ.z0 + 5); g.add(l); }
     const alvo = new THREE.Mesh(new THREE.BoxGeometry(larg, AP + 0.3, prof), new THREE.MeshBasicMaterial({ visible: false })); alvo.position.set(mx, AP / 2, mz); alvo.userData.id = 'marketing'; g.add(alvo); salasAlvo.push(alvo);
@@ -1369,7 +1369,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
 
   // ── Toque ──
   const ray = new THREE.Raycaster(); const ponteiro = new THREE.Vector2();
-  const alvos = [...postos.map((p) => p.alvoClique), ...salasAlvo, alvoTelao, alvoOrg];
+  const alvos = [...postos.map((p) => p.alvoClique), ...equipeMkt.map((p) => p.alvoClique), ...salasAlvo, alvoTelao, alvoOrg];
   let toqueIni: { x: number; y: number; t: number } | null = null;
   const onDown = (e: PointerEvent) => { toqueIni = { x: e.clientX, y: e.clientY, t: performance.now() }; };
   const onUp = (e: PointerEvent) => {
@@ -1379,7 +1379,9 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     const r = renderer.domElement.getBoundingClientRect();
     ponteiro.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ponteiro, camera);
-    const hit = ray.intersectObjects(alvos, false)[0];
+    const hits = ray.intersectObjects(alvos, false);
+    // a caixa do mezanino envolve os três: se o toque pega um deles, vale a pessoa, não a sala
+    const hit = (hits[0]?.object.userData.id === 'marketing' && hits.find((h) => String(h.object.userData.id).startsWith('mkt-'))) || hits[0];
     if (hit) op.aoTocar(String(hit.object.userData.id));
   };
   renderer.domElement.addEventListener('pointerdown', onDown);

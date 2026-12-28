@@ -13,7 +13,9 @@ export const LIDERES = [
 ] as const;
 export type LiderId = (typeof LIDERES)[number]['id'];
 export type Gatilho = 'daily_auto' | 'hot_news' | 'manual';
-export type Fala = { lider: LiderId; texto: string };
+/** Rodadas: 1 pitches, 2 debate cruzado, 3 ata final. Atas antigas não têm rodada. */
+export const RODADAS = ['Pitches', 'Debate cruzado', 'Ata final aprovada'] as const;
+export type Fala = { lider: LiderId; texto: string; rodada?: 1 | 2 | 3 };
 export type Ideia = { id: string; titulo: string; descricao: string; lider: LiderId; tipo: string; execucao?: boolean; execucaoEm?: string; direcao?: string };
 export type Reuniao = { id: string; gatilho: Gatilho; tema: string; falas: Fala[]; ideias: Ideia[]; resumo: string; dados: string[]; lida: boolean; em: string };
 export const GATILHOS: Record<Gatilho, string> = { daily_auto: 'Diária', hot_news: 'Pauta quente', manual: 'Convocada' };

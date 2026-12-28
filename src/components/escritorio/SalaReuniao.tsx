@@ -1,7 +1,7 @@
 'use client';
 // Sala de Reunião do escritório: atas da Reunião Executiva (diárias, de pauta quente e convocadas) e a mesa ao vivo.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { GATILHOS, LIDERES, type Fala, type LiderId, type Reuniao } from '@/data/board-lideres';
+import { GATILHOS, LIDERES, RODADAS, type Fala, type LiderId, type Reuniao } from '@/data/board-lideres';
 
 const lider = (id: LiderId) => LIDERES.find((l) => l.id === id)!;
 const quando = (iso: string) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
@@ -56,7 +56,7 @@ export default function SalaReuniao({ demo, aoMudar, aoAprovar, reunir }: { demo
           const e = JSON.parse(p.slice(6));
           if (!montado.current) continue;
           if (e.tipo === 'pensando') setVivo((v) => v && { ...v, estado: `${lider(e.lider).nome} está com a palavra…` });
-          else if (e.tipo === 'fechando') setVivo((v) => v && { ...v, estado: 'A mesa está fechando as ideias…' });
+          else if (e.tipo === 'rodada') setVivo((v) => v && { ...v, estado: ['Os pitches vão começar…', 'Os líderes estão debatendo…', 'A mesa está escrevendo a ata final…'][e.n - 1] });
           else if (e.tipo === 'fala') setVivo((v) => v && { ...v, falas: [...v.falas, e.fala] });
           else if (e.tipo === 'erro') { acabou = true; setAviso({ ok: false, t: e.motivo }); }
           else if (e.tipo === 'fim') { acabou = true; setAtas((l) => [e.reuniao, ...(l ?? [])]); setAberta(e.reuniao.id); setTema(''); }
@@ -79,13 +79,13 @@ export default function SalaReuniao({ demo, aoMudar, aoAprovar, reunir }: { demo
   return (
     <>
       <p className="text-xs font-black text-yellow-700">Mesa redonda dos líderes</p>
-      <h2 className="text-2xl font-black uppercase italic">Sala de Reunião</h2>
+      <h2 className="text-2xl font-black uppercase italic">Reunião Geral</h2>
       <ul className="mt-3 grid grid-cols-2 gap-2 text-xs">{LIDERES.map((l) => <li key={l.id} className="flex items-center gap-2"><i aria-hidden className="h-3 w-3 shrink-0 rounded-full" style={{ background: l.cor }} /><span><b>{l.nome}</b><br />{l.cargo}</span></li>)}</ul>
 
       <form className="mt-4" onSubmit={(e) => { e.preventDefault(); if (!vivo) convocar(); }}>
         <label className="text-xs font-bold">Pauta (opcional)
-          <input value={tema} onChange={(e) => setTema(e.target.value)} maxLength={200} disabled={!!vivo} placeholder="Ex.: ação para a estreia do Paulistão" className="mt-1 w-full rounded-xl border-2 border-black px-3 py-2 text-base font-normal" /></label>
-        <button type="submit" disabled={!!vivo} className="mt-2 min-h-12 w-full rounded-xl bg-black px-4 py-3 text-sm font-black text-yellow-300 disabled:opacity-60">{vivo ? 'Reunião em andamento…' : 'Convocar Reunião Agora'}</button>
+          <input value={tema} onChange={(e) => setTema(e.target.value)} maxLength={200} disabled={!!vivo} placeholder="Ex.: Ideias pós-coletiva no Jorjão" className="mt-1 w-full rounded-xl border-2 border-black px-3 py-2 text-base font-normal" /></label>
+        <button type="submit" disabled={!!vivo} className="mt-2 min-h-12 w-full rounded-xl bg-black px-4 py-3 text-sm font-black text-yellow-300 disabled:opacity-60">{vivo ? 'Reunião em andamento…' : 'Iniciar Debate Agora'}</button>
       </form>
       {aviso && <p role={aviso.ok ? 'status' : 'alert'} className={`mt-3 text-sm font-bold ${aviso.ok ? 'text-green-800' : 'text-red-700'}`}>{aviso.t}</p>}
 
@@ -121,5 +121,5 @@ export default function SalaReuniao({ demo, aoMudar, aoAprovar, reunir }: { demo
 
 function Dialogo({ falas }: { falas: Fala[] }) {
   return <ol className="mt-2 space-y-3">{falas.map((f, i) => { const l = lider(f.lider); return (
-    <li key={i} className="flex gap-2 text-sm"><i aria-hidden className="mt-1.5 h-3 w-3 shrink-0 rounded-full" style={{ background: l.cor }} /><p><b>{l.nome}</b> <span className="text-xs text-zinc-600">{l.cargo}</span><br />{f.texto}</p></li>); })}</ol>;
+    <li key={i} className="flex flex-wrap gap-2 text-sm">{f.rodada && f.rodada !== falas[i - 1]?.rodada && <h5 className="mt-2 w-full rounded-lg bg-black px-3 py-1.5 text-xs font-black text-yellow-300">Rodada {f.rodada} · {RODADAS[f.rodada - 1]}</h5>}<i aria-hidden className="mt-1.5 h-3 w-3 shrink-0 rounded-full" style={{ background: l.cor }} /><p className="min-w-0 flex-1"><b>{l.nome}</b> <span className="text-xs text-zinc-600">{l.cargo}</span><br />{f.texto}</p></li>); })}</ol>;
 }

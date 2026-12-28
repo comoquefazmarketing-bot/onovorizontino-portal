@@ -1,6 +1,6 @@
 // Reunião Executiva Autônoma: os quatro líderes deliberam com os números reais do dia e a ata fica em board_meetings (Neon).
 // Gatilhos: diária (9h de Brasília), pauta quente (matéria nova ou alerta do Radar, no máximo 1 a cada 4 h) e manual.
-// São 5 chamadas de IA por reunião, dentro do teto diário de ia.ts. Sem IA não há reunião: nenhum diálogo pronto é inventado.
+// Três rodadas: pitches, debate cruzado e ata final. São 6 chamadas de IA por reunião, dentro do teto diário de ia.ts. Sem IA não há reunião: nenhum diálogo pronto é inventado.
 // Nada aqui publica nem posta: a ideia só vira tarefa quando o Felipe aprova no escritório.
 import { randomBytes } from 'node:crypto';
 import { sql, sqlTransacao, garantirSchema, type Linha } from '@/lib/db';
@@ -105,7 +105,7 @@ async function contexto(): Promise<{ dados: string[]; anteriores: string[] }> {
 }
 
 // ── A reunião ─────────────────────────────────────────────────────────────
-export type EventoReuniao = { tipo: 'inicio'; tema: string; dados: string[] } | { tipo: 'pensando'; lider: LiderId } | { tipo: 'fala'; fala: Fala } | { tipo: 'fechando' };
+export type EventoReuniao = { tipo: 'inicio'; tema: string; dados: string[] } | { tipo: 'pensando'; lider: LiderId } | { tipo: 'fala'; fala: Fala } | { tipo: 'rodada'; n: 1 | 2 | 3 };
 type Pedido = { gatilho: Gatilho; tema: string; detalhe?: string; ref?: string; ao?: (e: EventoReuniao) => void };
 type Resultado = { ok: true; reuniao: Reuniao; motivo?: undefined } | { ok: false; motivo: string; reuniao?: undefined };
 
@@ -131,33 +131,43 @@ export async function fazerReuniao(p: Pedido): Promise<Resultado> {
       : 'Revisem o último dia e proponham ideias novas de produto, minigames e ativações comerciais.';
     const falas: Fala[] = [];
     const ata = () => falas.map((f) => { const l = LIDERES.find((x) => x.id === f.lider)!; return `${l.nome} (${l.cargo}): ${f.texto}`; }).join('\n') || '(você abre a reunião)';
+    p.ao?.({ tipo: 'rodada', n: 1 });
     for (const l of LIDERES) {
       p.ao?.({ tipo: 'pensando', lider: l.id });
       const r = await perguntarJson<{ fala?: string }>(`${REGRAS}\nVocê é ${l.nome}, ${l.cargo}. Seu foco: ${l.foco}. ${missao}
-Fale a sua parte em 50 a 90 palavras: reaja ao que os colegas disseram, traga um dado do contexto e uma proposta concreta. Responda só JSON {"fala":"..."}.`,
+Faça o seu pitch em 50 a 90 palavras: traga um dado do contexto e uma proposta concreta. Responda só JSON {"fala":"..."}.`,
       `${base}\n\nCONVERSA ATÉ AQUI\n${ata()}`, { maxTokens: 500, timeoutMs: 20000, temperatura: 0.8 });
       const texto = limpo(r?.fala, 900);
       if (texto.length < 20) return await semIa(p.gatilho);
-      const fala = { lider: l.id, texto }; falas.push(fala); p.ao?.({ tipo: 'fala', fala });
+      const fala: Fala = { lider: l.id, texto, rodada: 1 }; falas.push(fala); p.ao?.({ tipo: 'fala', fala });
     }
-    p.ao?.({ tipo: 'fechando' });
-    const ids = LIDERES.map((l) => l.id);
-    const f = await perguntarJson<{ falas?: { lider?: string; texto?: string }[]; ideias?: { titulo?: string; descricao?: string; lider?: string; tipo?: string }[]; resumo?: string }>(`${REGRAS}
-Escreva o fechamento da mesa. ${missao}
-1. "falas": uma réplica curta (20 a 45 palavras) de cada líder, com discordância real quando houver, até chegarem a um acordo. A última é da Duda, fechando.
-2. "ideias": de 2 a 4 ideias que a mesa aprovou na conversa. "titulo" até 70 caracteres; "descricao" em até 60 palavras, com o primeiro passo; "lider" responsável; "tipo": "produto", "minigame", "conteúdo" ou "comercial".
+    const doLider = (x: unknown): x is LiderId => LIDERES.some((l) => l.id === x);
+    const nomes = LIDERES.map((l) => `"${l.id}" = ${l.nome}, ${l.cargo} (${l.foco})`).join('; ');
+
+    p.ao?.({ tipo: 'rodada', n: 2 });
+    const deb = await perguntarJson<{ falas?: { lider?: string; texto?: string }[] }>(`${REGRAS}
+Escreva a rodada de debate cruzado da mesa. ${missao}
+De 5 a 7 falas curtas (20 a 50 palavras). Cada líder fala ao menos uma vez e responde a um colega pelo nome: questiona viabilidade, esforço, credibilidade ou retorno, defende ou muda a proposta. Tem de haver discordância real e avanço, sem repetir os pitches.
+Líderes: ${nomes}.
+Responda só JSON {"falas":[{"lider":"tech","texto":"..."}]}.`, `${base}\n\nPITCHES\n${ata()}`, { maxTokens: 1500, timeoutMs: 30000, temperatura: 0.8 });
+    const debate = (Array.isArray(deb?.falas) ? deb.falas : []).filter((x) => doLider(x?.lider) && limpo(x?.texto, 600).length > 10).slice(0, 7);
+    if (debate.length < 3) return await semIa(p.gatilho);
+    for (const x of debate) { const fala: Fala = { lider: x.lider as LiderId, texto: limpo(x.texto, 600), rodada: 2 }; falas.push(fala); p.ao?.({ tipo: 'fala', fala }); }
+
+    p.ao?.({ tipo: 'rodada', n: 3 });
+    const f = await perguntarJson<{ fechamento?: string; ideias?: { titulo?: string; descricao?: string; lider?: string; tipo?: string }[]; resumo?: string }>(`${REGRAS}
+Escreva a ata final da mesa. ${missao}
+1. "fechamento": a Duda encerra em até 50 palavras, dizendo o que a mesa aprovou e o que ficou de fora.
+2. "ideias": de 2 a 4 ideias aprovadas no debate, já com os ajustes pedidos. "titulo" até 70 caracteres; "descricao" em até 60 palavras, com o primeiro passo; "lider" responsável; "tipo": "produto", "minigame", "conteúdo" ou "comercial".
 3. "resumo": a decisão em até 60 palavras.
-Líderes: ${LIDERES.map((l) => `"${l.id}" = ${l.nome}, ${l.cargo}`).join('; ')}.
-Responda só JSON {"falas":[{"lider":"games","texto":"..."}],"ideias":[{"titulo":"...","descricao":"...","lider":"tech","tipo":"produto"}],"resumo":"..."}.`,
-    `${base}\n\nCONVERSA ATÉ AQUI\n${ata()}`, { maxTokens: 1800, timeoutMs: 30000, temperatura: 0.7 });
-    const doLider = (x: unknown): x is LiderId => (ids as unknown[]).includes(x);
+Líderes: ${nomes}.
+Responda só JSON {"fechamento":"...","ideias":[{"titulo":"...","descricao":"...","lider":"tech","tipo":"produto"}],"resumo":"..."}.`,
+    `${base}\n\nCONVERSA\n${ata()}`, { maxTokens: 1500, timeoutMs: 30000, temperatura: 0.6 });
     const ideias: Ideia[] = (Array.isArray(f?.ideias) ? f.ideias : []).filter((i) => limpo(i?.titulo, 90).length > 3 && doLider(i?.lider)).slice(0, 4)
       .map((i, n) => ({ id: `i${n + 1}`, titulo: limpo(i.titulo, 90), descricao: limpo(i.descricao, 500), lider: i.lider as LiderId, tipo: limpo(i.tipo, 20) || 'produto' }));
     if (!ideias.length) return await semIa(p.gatilho);
-    for (const x of (Array.isArray(f?.falas) ? f.falas : []).slice(0, 5)) {
-      const texto = limpo(x?.texto, 600); if (!texto || !doLider(x?.lider)) continue;
-      const fala = { lider: x.lider, texto }; falas.push(fala); p.ao?.({ tipo: 'fala', fala });
-    }
+    const fim = limpo(f?.fechamento, 600);
+    if (fim) { const fala: Fala = { lider: 'editor', texto: fim, rodada: 3 }; falas.push(fala); p.ao?.({ tipo: 'fala', fala }); }
     const [l] = await sql(`INSERT INTO board_meetings (trigger_type, topic, transcript, approved_ideas, is_read, summary, context, topic_ref)
       VALUES ($1, $2, $3::jsonb, $4::jsonb, $5::boolean, $6, $7::jsonb, $8) ON CONFLICT DO NOTHING RETURNING *`,
     [p.gatilho, limpo(p.tema, 240), JSON.stringify(falas), JSON.stringify(ideias), p.gatilho === 'manual', limpo(f?.resumo, 600), JSON.stringify(dados), p.ref ?? null]);

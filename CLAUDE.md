@@ -72,7 +72,8 @@ limites e cache.
 
 Quatro líderes (`src/data/board-lideres.ts`) deliberam com dados reais e gravam a ata em `board_meetings` (Neon). Crons: diária às 9h
 (`/api/cron/daily-board-meeting`) e pauta quente a cada 10 min (`/api/cron/hot-board-meeting`, máx. 1 reunião a cada 4 h), ambos com `CRON_SECRET`.
-5 chamadas de IA por reunião; sem IA não há ata. Tela: Sala de Reunião em `/admin/escritorio`.
+3 rodadas (pitches, debate cruzado, ata final), 6 chamadas de IA por reunião; sem IA não há ata. Tela: Sala de Reunião em `/admin/escritorio`.
+Chat com Maya, Léo e Breno: `src/lib/marketing-chat.ts` + `/api/admin/marketing-chat` (lê `sponsor_events`, não grava nada).
 
 ### Rede de agentes (`src/lib/rede/`, `n8n/`)
 
