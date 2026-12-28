@@ -6978,7 +6978,191 @@ const COLETIVA_COMECOU = `
 <p>As declarações e a análise do portal serão publicadas em seguida.</p>
 `;
 
+const GUI_NEGAO_MONTEMOR_COLETIVA = `
+<p class="m-credito">Mercado · falas de Edgard Montemor na coletiva de 28/12 (vídeo do FURIA Novorizontino e da Rádio Craque Neto) · ESPN · Foto: Juan Rodrigues/FURIA Novorizontino</p>
+
+<p>O <strong>FURIA Novorizontino</strong> admitiu publicamente, pela primeira vez, que conversa com o <strong>Corinthians</strong> pelo empréstimo do atacante <strong>Gui Negão</strong>, de 19 anos. A confirmação veio do diretor executivo de futebol, <strong>Edgard Montemor</strong>, na coletiva desta segunda-feira (28), na sala de imprensa Walter de Biasi, no Jorjão, em Novo Horizonte.</p>
+<p>Montemor não falou em proposta aceita nem em prazo. Pelo contrário: avisou que a disputa "não é tão simples", porque o jogador tem mais de uma oferta. No mesmo dia, segundo a <strong>ESPN</strong>, o Corinthians passou a resistir à saída do atacante, e os empresários marcaram uma reunião com a diretoria corintiana para tentar destravar a negociação.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/gui-negao-montemor-coletiva-28-12-foto.webp" alt="Edgard Montemor fala aos microfones na coletiva do FURIA Novorizontino no Jorjão" loading="lazy">
+  <figcaption>Edgard Montemor durante a coletiva desta segunda (28), no Jorjão · Foto: Juan Rodrigues/FURIA Novorizontino</figcaption>
+</figure>
+
+<div class="m-stats">
+  <div><b>19</b><span>anos tem Gui Negão</span></div>
+  <div><b>3</b><span>clubes citados na disputa, segundo a ESPN</span></div>
+  <div><b>4/1</b><span>abre a janela de transferências</span></div>
+  <div><b>9/1</b><span>Corinthians x FURIA Novorizontino</span></div>
+</div>
+<p class="m-credito">Clubes: ESPN (28/12). Janela: TV Sim Brasil. Jogo: tabela do Paulistão 2027, confirmada pelo site oficial do clube.</p>
+
+<div class="m-painel">
+  <h3>Situação em 28/12, fim da tarde</h3>
+  <p><b>Em negociação.</b> O FURIA Novorizontino confirma conversas com o Corinthians, mas não há acordo anunciado nem assinatura. O Corinthians, segundo a ESPN, quer manter o atacante para o Paulistão. <b>Sem nota oficial</b> de nenhum dos clubes sobre o jogador. No <a href="/mercado">Placar do Mercado</a>, Gui Negão segue em "Em negociação" e não entra na conta de chegadas.</p>
+</div>
+
+<h2>O que Montemor disse</h2>
+<p>O executivo começou a resposta lembrando que não costuma comentar alvos de mercado. Abriu exceção porque o caso já ocupa a imprensa que cobre o Corinthians há mais de uma semana. E foi direto ao ponto:</p>
+<blockquote class="m-citacao">É um atleta que obviamente agregaria ao nosso elenco, ao jeito que a gente pensa de time, que o Enderson pensa de time. É um atleta jovem, promissor, e houve contato com o Corinthians e a gente está conversando.</blockquote>
+<p>Em seguida, Montemor baixou a expectativa de um desfecho rápido:</p>
+<blockquote class="m-citacao">Não é um atleta que tem apenas uma proposta. Então não é algo tão simples de construir, mas vamos ver se nos próximos dias a gente tem alguma novidade quanto a isso.</blockquote>
+<p class="m-credito">Falas transcritas do vídeo da coletiva publicado pela Rádio Craque Neto (reportagem de Júlia Fernanda) e da transmissão completa do FURIA Novorizontino no YouTube.</p>
+<p>Até aqui, tudo o que se sabia do lado do Tigre vinha da imprensa de São Paulo e de Porto Alegre. É a primeira vez que um dirigente do clube confirma, em público e com o próprio nome, que a conversa existe.</p>
+
+<h2>A concorrência pelo atacante</h2>
+<p>O FURIA Novorizontino não está sozinho, e a fala de Montemor sobre "mais de uma proposta" bate com o que a ESPN publicou nesta segunda, em texto de André Hernan e Bruno Andrade:</p>
+<ul>
+  <li><strong>Erzurumspor (Turquia):</strong> oferece empréstimo de seis meses, com pagamento de 100 mil euros (cerca de R$ 650 mil) ao Corinthians e opção de compra de 3,5 milhões de euros (cerca de R$ 22 milhões). Segundo a ESPN, o clube turco também se comprometeu a pagar todo o salário do jogador.</li>
+  <li><strong>Internacional:</strong> segue em contato, mesmo depois de contratar Pedro Raul por empréstimo.</li>
+  <li><strong>Corinthians:</strong> agora resiste à saída e quer o atacante para o Paulistão de 2027, depois das saídas de Pedro Raul e Yuri Alberto.</li>
+  <li><strong>Empresários do atleta:</strong> marcaram reunião com a diretoria corintiana nesta segunda (28) para tentar destravar a saída.</li>
+</ul>
+<p class="m-credito">Fonte: ESPN, "Corinthians resiste e quer segurar Gui Negão; agentes marcam reunião e tentam 'destravar' saída", 28/12/2026. Conversões em real publicadas pela ESPN.</p>
+<p>O resultado da reunião dos empresários com o Corinthians não tinha sido divulgado até a publicação desta matéria. Na última temporada, Gui Negão fez 24 jogos e dois gols pelo Corinthians, segundo a ESPN.</p>
+
+<h2>O que muda em relação aos últimos dias</h2>
+<p>No domingo (27), o portal mostrou que o presidente eleito do Corinthians, Sérgio Janikian, disse ao canal Time do Povo, em fala publicada pelo Bolavip no dia 25, que Gui Negão vai jogar no clube em 2027. Janikian só toma posse em 4 de janeiro. O caso está explicado em <a href="/noticias/gui-negao-fica-corinthians-2027-janikian-furia-novorizontino">Gui Negão fica no Corinthians em 2027?</a>.</p>
+<p>A fala de Montemor mostra o outro lado: do ponto de vista do Tigre, a porta continua aberta, e os clubes seguem conversando. Uma coisa não anula a outra. O Corinthians pode querer segurar o jogador agora e ainda assim manter o diálogo com quem pediu o empréstimo, à espera da janela, que abre em 4 de janeiro.</p>
+
+<h2>Como o caso chegou até aqui</h2>
+<div class="m-linha">
+  <p><b>19/12</b> O Bolavip publica que o FURIA Novorizontino tem prioridade pelo empréstimo, à frente de Inter e Göztepe.</p>
+  <p><b>21/12</b> A Itatiaia e o ge informam que Corinthians e Tigre alinharam os termos de um empréstimo de uma temporada, sem opção de compra.</p>
+  <p><b>23/12</b> O ge e a ESPN detalham a proposta do Erzurumspor, da Turquia.</p>
+  <p><b>25/12</b> O presidente eleito do Corinthians diz ao Time do Povo que o atacante fica em 2027, segundo o Bolavip.</p>
+  <p><b>28/12</b> A ESPN informa que o Corinthians resiste à saída. Na coletiva do Jorjão, Montemor confirma as conversas.</p>
+  <p><b>4/1</b> Abre a janela de transferências e toma posse a nova diretoria do Corinthians.</p>
+  <p><b>9/1, 16h</b> Corinthians x FURIA Novorizontino, na Neo Química Arena, pela primeira rodada do Paulistão.</p>
+</div>
+<p class="m-credito">Linha do tempo montada pelo portal com as datas publicadas por cada veículo, todas registradas em matérias anteriores do O Novorizontino.</p>
+<p>Para relembrar cada etapa: <a href="/noticias/gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe">a prioridade do Tigre</a>, <a href="/noticias/gui-negao-corinthians-ok-emprestimo-furia-novorizontino-sem-opcao-compra">os termos alinhados</a> e <a href="/noticias/gui-negao-erzurumspor-turquia-disputa-furia-novorizontino">a entrada do time turco na briga</a>.</p>
+
+<h2>Por que o Tigre insiste (análise)</h2>
+<p><em>Este trecho é opinião do portal.</em></p>
+<p>Em entrevista exclusiva ao O Novorizontino, em 17 de dezembro, o próprio Montemor disse que o clube "deve trazer dois centroavantes". Carlos Eduardo e Pedro Perotti já estão entre os reforços anunciados, mas o ataque segue como o setor que mais depende do mercado para a Série A. A entrevista completa está em <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">"A gente deve trazer dois centroavantes"</a>.</p>
+<p>Na nossa leitura, Gui Negão encaixa no modelo que a diretoria vem repetindo: jogador jovem, com vitrine, e empréstimo em vez de compra cara. Há também a regra da Lista B: um atleta Sub-23 pode ser inscrito sem ocupar uma das vagas principais do elenco.</p>
+<p>O problema é a concorrência. A proposta turca paga taxa ao Corinthians, paga salário integral e ainda deixa uma opção de compra na mesa, algo que o empréstimo ao Tigre, pelo que foi publicado em 21 de dezembro, não tinha. E se o Corinthians decidir mesmo segurar o atacante para o Paulistão, a estreia de 9 de janeiro em Itaquera pode ter Gui Negão do outro lado.</p>
+
+<h2>O que observar nos próximos dias</h2>
+<ul>
+  <li><strong>A reunião dos empresários:</strong> se o Corinthians liberar a saída, o Tigre e o Erzurumspor voltam a disputar a escolha do jogador.</li>
+  <li><strong>4 de janeiro:</strong> abre a janela e a nova diretoria corintiana assume. Em 21 de dezembro, o comentarista Magrão, da Band, já tinha apontado essa data como decisiva.</li>
+  <li><strong>Um plano B no ataque:</strong> se Gui Negão ficar no Corinthians, a diretoria vai precisar buscar outro nome para fechar a conta de dois centroavantes.</li>
+</ul>
+<p>Quando houver fato novo, o portal publica uma nova matéria. O andamento de todas as negociações do Tigre fica no <a href="/mercado">Placar do Mercado</a>.</p>
+
+<p class="m-credito">Fontes: coletiva de Edgard Montemor e Enderson Moreira no Jorjão, 28/12/2026 (<a href="https://youtu.be/GebXdo4S4Sk" target="_blank" rel="noopener">transmissão do FURIA Novorizontino</a> e <a href="https://www.instagram.com/reel/DhgKQxhBtkc/" target="_blank" rel="noopener">vídeo da Rádio Craque Neto</a>); <a href="https://www.gremionovorizontino.com.br/2026/12/28/furia-novorizontino-aposta-na-base-campea-e-qualifica-elenco-para-deixar-legado-em-2027/" target="_blank" rel="noopener">nota oficial do clube sobre a coletiva (28/12)</a>; <a href="https://www.espn.com.br/futebol/corinthians/artigo/_/id/17682749/corinthians-resiste-quer-segurar-gui-negao-agentes-marcam-reuniao-tentam-destravar-saida" target="_blank" rel="noopener">ESPN (28/12)</a>; matérias anteriores do portal, com Bolavip, Itatiaia, ge e Band. Imagens: Juan Rodrigues/FURIA Novorizontino; arte: Portal O Novorizontino.</p>
+`;
+
+const ENDERSON_60_ELENCO_COLETIVA = `
+<p class="m-credito">Elenco · falas de Enderson Moreira na coletiva de 28/12 (vídeo do FURIA Novorizontino e da Rádio Craque Neto) · nota oficial do clube · Foto: Juan Rodrigues/FURIA Novorizontino</p>
+
+<p>O técnico <strong>Enderson Moreira</strong> afirmou nesta segunda-feira (28), em coletiva no Jorjão, em Novo Horizonte, que o <strong>FURIA Novorizontino</strong> manteve cerca de <strong>60% do elenco</strong> campeão da Série B e que isso tem feito a pré-temporada "caminhar muito bem", a 12 dias da estreia no Paulistão.</p>
+<p>Ao lado do diretor executivo de futebol, Edgard Montemor, o treinador explicou por que 2027 será o calendário mais exigente da história do clube: pela primeira vez, o Tigre vai jogar o Paulistão e a Série A ao mesmo tempo. Foi a primeira entrevista coletiva do clube depois do título da Série B e do anúncio da parceria com a FURIA, segundo a nota oficial publicada no fim da tarde.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/enderson-coletiva-28-12-foto.webp" alt="Enderson Moreira fala na coletiva do FURIA Novorizontino, na sala de imprensa do Jorjão" loading="lazy">
+  <figcaption>Enderson Moreira na sala de imprensa Walter de Biasi, no Jorjão, nesta segunda (28) · Foto: Juan Rodrigues/FURIA Novorizontino</figcaption>
+</figure>
+
+<div class="m-stats">
+  <div><b>60%</b><span>do elenco campeão foi mantido</span></div>
+  <div><b>7</b><span>reforços anunciados pelo clube</span></div>
+  <div><b>12</b><span>dias até a estreia no Paulistão</span></div>
+  <div><b>27/1</b><span>estreia na Série A, contra o Coritiba</span></div>
+</div>
+<p class="m-credito">Elenco e reforços: Enderson Moreira e nota oficial do FURIA Novorizontino (28/12). Datas: site oficial do clube (22/12 e 28/12).</p>
+
+<h2>A base que fica</h2>
+<p>Para Enderson, manter a maior parte do grupo que conquistou a Série B ajuda quem chega:</p>
+<blockquote class="m-citacao">A gente manteve aproximadamente 60% do elenco, então isso ajuda muito no trabalho. Quem chega já percebe que o grupo tem esse tipo de comportamento, isso ajuda muito para que os outros possam se adaptar rapidamente.</blockquote>
+<p>Na nota oficial do clube, o treinador agradeceu a quem fez parte das conquistas de 2026 e admitiu que gostaria de ter mudado ainda menos. A ideia, segundo ele, foi não perder o nível de organização e competitividade da temporada do acesso e somar qualidade técnica a isso:</p>
+<blockquote class="m-citacao">Uma das coisas que eu sempre imaginei é que a gente não perdesse o nosso nível de organização e competitividade que tivemos em 2026. E que a gente pudesse agregar a esses comportamentos, de competitividade, organização, ainda mais qualidade técnica, e foi o que a gente foi buscar.</blockquote>
+<p class="m-credito">Primeira fala: transcrição do vídeo da coletiva (Rádio Craque Neto). Segunda fala: nota oficial do FURIA Novorizontino, 28/12.</p>
+
+<h2>Quem chegou e quem renovou</h2>
+<p>Segundo o site oficial, o FURIA Novorizontino já confirmou sete contratações para 2027:</p>
+<ul>
+  <li><strong>Zagueiros:</strong> Jefferson Maciel (ex-Avaí) e Lucas Ribeiro (ex-Goiás).</li>
+  <li><strong>Lateral-esquerdo:</strong> Marcelo Hermes (ex-Criciúma).</li>
+  <li><strong>Volante e meia:</strong> Neto Moura e Eduardo, ambos ex-Mirassol.</li>
+  <li><strong>Atacantes:</strong> Carlos Eduardo (ex-Mirassol) e Pedro Perotti (ex-Sport e Chapecoense).</li>
+</ul>
+<p>O clube também renovou com o volante Léo Naldi, o atacante Ronald Barcellos e os laterais Madson e Sander, e teve a volta do zagueiro Kauan Alemão, que estava emprestado ao Athletico-PR. Dedo e Leleti, da Kings League, do FURIA FC, foram integrados ao grupo na pré-temporada, segundo a mesma nota. O elenco completo, jogador por jogador, está no <a href="/noticias/raio-x-elenco-furia-novorizontino-2027-esquadrao-enderson-moreira">raio-x do elenco de 2027</a>.</p>
+
+<h2>Paulistão e Série A ao mesmo tempo</h2>
+<p>O técnico apontou a principal diferença de 2027. Em 2026, o Paulistão terminou antes do começo da Série B. Agora, os dois campeonatos vão correr juntos:</p>
+<blockquote class="m-citacao">Campeonato Paulista e o Campeonato Brasileiro da Série A vão estar acontecendo ao mesmo tempo. Isso é muito desafiador pra gente, porque a gente tem objetivos importantíssimos dentro dessas competições.</blockquote>
+<ul>
+  <li><strong>Paulistão:</strong> estreia no sábado, 9 de janeiro, às 16h, contra o Corinthians, na Neo Química Arena. A estreia em casa vai ser em 12 de janeiro, às 19h, contra o Capivariano.</li>
+  <li><strong>Série A:</strong> estreia em 27 de janeiro, no Jorjão, contra o Coritiba.</li>
+  <li><strong>Copa do Brasil:</strong> Enderson disse acreditar que o Tigre deve entrar numa fase mais adiantada (citou a quinta fase), o que deixa a competição "um pouquinho mais à frente" no calendário.</li>
+</ul>
+<p class="m-credito">Datas: site oficial do FURIA Novorizontino (22/12 e 28/12). Copa do Brasil: fala de Enderson na coletiva.</p>
+<p>O portal explicou o caso em <a href="/noticias/copa-do-brasil-2027-furia-novorizontino-quando-estreia-quinta-fase-regras">quando o FURIA estreia na Copa do Brasil</a>.</p>
+
+<h2>O recado sobre os grandes</h2>
+<p>Enderson lembrou a estreia de 2026, quando o Santos venceu o Tigre mesmo com pouco tempo de preparação. Disse que uma semana de treino basta para times de "altíssimo nível" fazerem bons jogos, mas que a aposta do Tigre é no longo prazo:</p>
+<blockquote class="m-citacao">A longo prazo a gente aposta que a nossa preparação possa manter o nível de desempenho durante a sequência de jogos. A gente sabe que plantando bem, a gente tem como colher coisas muito boas pra frente.</blockquote>
+
+<h2>O legado fora de campo</h2>
+<p>Montemor puxou o mesmo fio. Segundo a nota oficial, o executivo citou os processos de trabalho do clube, do financeiro à análise de mercado e dados, a chegada de nutricionista e psicólogo e o trato com os atletas. E retomou uma palavra de Enderson:</p>
+<blockquote class="m-citacao">Deixar um legado, não jogar uma Série A só por jogar. Óbvio que a gente vai brigar muito pela permanência, pra que a gente possa fazer uma Série A em 2028, fazer outra em 2029, mas independente do resultado dentro de campo, o resultado fora de campo ele já precisa acontecer.</blockquote>
+<p class="m-credito">Fala de Edgard Montemor reproduzida na nota oficial do FURIA Novorizontino, 28/12.</p>
+<p>Na mesma coletiva, Montemor confirmou conversas com o Corinthians pelo atacante Gui Negão. O portal contou essa parte em <a href="/noticias/gui-negao-montemor-confirma-conversas-corinthians-furia-novorizontino">Gui Negão: Montemor confirma conversas com o Corinthians</a>.</p>
+
+<h2>A continuidade como trunfo (análise)</h2>
+<p><em>Este trecho é opinião do portal.</em></p>
+<p>Segundo levantamento do ge publicado no domingo (27), o FURIA Novorizontino é o clube da Série A 2027 com mais contratações anunciadas até agora. O portal mostrou os números em <a href="/noticias/furia-novorizontino-lidera-mercado-serie-a-2027-sete-reforcos">FURIA Novorizontino lidera o mercado da Série A 2027</a>. Ao mesmo tempo, o clube manteve a espinha dorsal do título.</p>
+<p>Na nossa leitura, é essa combinação que Enderson está vendendo: menos tempo perdido com entrosamento e mais fôlego para um calendário apertado. O argumento faz sentido para um time que subiu jogando de forma organizada. O teste real vai ser fevereiro, quando Paulistão e Série A se cruzam e o elenco vai precisar de rodízio sem perder o padrão.</p>
+<p>A estreia em Itaquera, em 9 de janeiro, dá a primeira pista. No <a href="/tigre-fc">Tigre FC</a>, o jogo do portal, o torcedor já pode escalar o seu time para Corinthians x FURIA Novorizontino.</p>
+
+<p class="m-credito">Fontes: coletiva de Enderson Moreira e Edgard Montemor no Jorjão, 28/12/2026 (<a href="https://youtu.be/GebXdo4S4Sk" target="_blank" rel="noopener">transmissão do FURIA Novorizontino</a> e <a href="https://www.instagram.com/reel/DhgKQxhBtkc/" target="_blank" rel="noopener">vídeo da Rádio Craque Neto</a>); <a href="https://www.gremionovorizontino.com.br/2026/12/28/furia-novorizontino-aposta-na-base-campea-e-qualifica-elenco-para-deixar-legado-em-2027/" target="_blank" rel="noopener">nota oficial do clube sobre a coletiva (28/12)</a>; <a href="https://www.gremionovorizontino.com.br/2026/12/22/duas-estreias-em-janeiro-furia-novorizontino-abre-o-paulistao-contra-o-corinthians-e-o-brasileirao-diante-do-coritiba/" target="_blank" rel="noopener">site oficial, tabela (22/12)</a>; levantamento do ge (27/12). Imagens: Juan Rodrigues/FURIA Novorizontino; arte: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-enderson-manteve-60-elenco-preparacao-longa",
+    titulo: "Enderson: Tigre manteve 60% do elenco e aposta na preparação longa",
+    slug: "enderson-furia-novorizontino-manteve-60-elenco-preparacao-longa",
+    categoria: "Elenco",
+    resumo_ia: "Na coletiva desta segunda (28), no Jorjão, o técnico do FURIA Novorizontino disse que a base do título da Série B acelera a adaptação dos reforços e explicou por que jogar Paulistão e Série A ao mesmo tempo vai ser o maior desafio de 2027. Montemor falou em deixar um legado fora de campo.",
+    titulo_seo: "Enderson: FURIA Novorizontino manteve 60% do elenco para 2027",
+    descricao_seo: "Técnico do Tigre explica a pré-temporada e o desafio de jogar Paulistão e Série A ao mesmo tempo. Veja as falas da coletiva no Jorjão.",
+    palavras_chave: ["Enderson Moreira", "FURIA Novorizontino", "pré-temporada Novorizontino", "Paulistão 2027", "Série A 2027", "coletiva Novorizontino", "elenco Novorizontino 2027", "Edgard Montemor"],
+    faq: [{"pergunta": "Quanto do elenco campeão da Série B o Novorizontino manteve?", "resposta": "Cerca de 60%, segundo o técnico Enderson Moreira na coletiva de 28/12, no Jorjão."}, {"pergunta": "Quando o FURIA Novorizontino estreia em 2027?", "resposta": "No Paulistão, no sábado, 9 de janeiro, às 16h, contra o Corinthians, na Neo Química Arena. Na Série A, em 27 de janeiro, contra o Coritiba, no Jorjão."}, {"pergunta": "Quantos reforços o Novorizontino já anunciou?", "resposta": "Sete, segundo o site oficial: Jefferson Maciel, Lucas Ribeiro, Marcelo Hermes, Neto Moura, Eduardo, Carlos Eduardo e Pedro Perotti."}],
+    enquete: {"pergunta": "Manter 60% do elenco campeão foi a escolha certa?", "opcoes": ["Sim, entrosamento vale muito", "Precisava mudar mais", "Só o tempo vai dizer"]},
+    conteudo: ENDERSON_60_ELENCO_COLETIVA.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/enderson-furia-novorizontino-manteve-60-elenco-preparacao-longa.webp",
+    capa_mobile: "/img/materias/enderson-furia-novorizontino-manteve-60-elenco-preparacao-longa-mobile.webp",
+    credito_capa: "Foto: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    video_youtube: "GebXdo4S4Sk",
+    criado_em: "2026-12-28T17:48:00-03:00",
+    fonte_nome: "Coletiva de Enderson Moreira e Edgard Montemor (28/12); nota oficial do FURIA Novorizontino; ge",
+    fonte_url: "https://www.gremionovorizontino.com.br/2026/12/28/furia-novorizontino-aposta-na-base-campea-e-qualifica-elenco-para-deixar-legado-em-2027/",
+  },
+  {
+    id: "estatica-gui-negao-montemor-confirma-conversas-corinthians",
+    titulo: "Gui Negão: Montemor confirma conversas com o Corinthians por empréstimo",
+    slug: "gui-negao-montemor-confirma-conversas-corinthians-furia-novorizontino",
+    categoria: "Mercado",
+    resumo_ia: "Na coletiva desta segunda (28), no Jorjão, o diretor executivo do FURIA Novorizontino, Edgard Montemor, admitiu contato com o Corinthians pelo atacante de 19 anos, mas avisou que a disputa \"não é tão simples\": segundo a ESPN, o Erzurumspor, da Turquia, e o Inter também estão no páreo, e o Corinthians agora resiste à saída.",
+    titulo_seo: "Gui Negão: Montemor confirma conversas com o Corinthians",
+    descricao_seo: "Diretor do FURIA Novorizontino admite contato pelo empréstimo do atacante, mas Erzurumspor e Inter seguem na disputa, segundo a ESPN.",
+    palavras_chave: ["Gui Negão", "Gui Negão Novorizontino", "FURIA Novorizontino", "Edgard Montemor", "Corinthians", "mercado Novorizontino", "coletiva Novorizontino", "Erzurumspor"],
+    faq: [{"pergunta": "O FURIA Novorizontino negocia com o Corinthians por Gui Negão?", "resposta": "Sim. O diretor executivo de futebol, Edgard Montemor, disse na coletiva de 28/12, no Jorjão, que \"houve contato com o Corinthians e a gente está conversando\". Não há acordo anunciado nem assinatura."}, {"pergunta": "Quais clubes disputam Gui Negão?", "resposta": "Segundo a ESPN (28/12), o Erzurumspor, da Turquia, oferece empréstimo de seis meses com opção de compra de 3,5 milhões de euros, e o Internacional segue em contato. O Corinthians agora quer manter o atacante para o Paulistão."}, {"pergunta": "Gui Negão pode enfrentar o Novorizontino na estreia?", "resposta": "Pode. O Corinthians recebe o FURIA Novorizontino no sábado, 9 de janeiro, às 16h, na Neo Química Arena, pela primeira rodada do Paulistão."}],
+    enquete: {"pergunta": "Gui Negão ainda vem para o Tigre?", "opcoes": ["Vem, a conversa existe", "Fica no Corinthians", "Vai para a Turquia"]},
+    conteudo: GUI_NEGAO_MONTEMOR_COLETIVA.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/gui-negao-montemor-confirma-conversas-corinthians-furia-novorizontino.webp",
+    capa_mobile: "/img/materias/gui-negao-montemor-confirma-conversas-corinthians-furia-novorizontino-mobile.webp",
+    credito_capa: "Foto: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-28T17:45:00-03:00",
+    fonte_nome: "Coletiva de Edgard Montemor (28/12); ESPN; nota oficial do FURIA Novorizontino",
+    fonte_url: "https://www.espn.com.br/futebol/corinthians/artigo/_/id/17682749/corinthians-resiste-quer-segurar-gui-negao-agentes-marcam-reuniao-tentam-destravar-saida",
+  },
   {
     id: 'estatica-primeira-coletiva-portal-jorjao',
     titulo: 'O Novorizontino vai à sua 1ª coletiva no Jorjão, com Enderson e Montemor',
