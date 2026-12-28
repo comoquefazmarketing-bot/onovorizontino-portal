@@ -8,6 +8,7 @@ import BotaoSom from './BotaoSom';
 const ABAS: { href: string; rotulo: string; ativo: (p: string) => boolean }[] = [
   { href: '/tigre-fc', rotulo: 'Início', ativo: (p) => p === '/tigre-fc' },
   { href: '/tigre-fc/escalar', rotulo: 'Escalar', ativo: (p) => p.startsWith('/tigre-fc/escalar') },
+  { href: '/tigre-fc#desafios', rotulo: 'Jogar', ativo: () => false },
   { href: '/tigre-fc/penaltis', rotulo: 'Pênaltis', ativo: (p) => p.startsWith('/tigre-fc/penaltis') },
   { href: '/tigre-fc/faltas', rotulo: 'Faltas', ativo: (p) => p.startsWith('/tigre-fc/faltas') },
   { href: '/tigre-fc/ranking', rotulo: 'Ranking', ativo: (p) => p.startsWith('/tigre-fc/ranking') },
@@ -36,6 +37,7 @@ export default function TigreFcNav() {
                 <Link href={a.href} aria-current={on ? 'page' : undefined}
                   className={`flex min-h-11 items-center rounded-lg px-4 py-2 text-[11px] font-black uppercase tracking-widest transition-colors ${on ? 'bg-yellow-500 text-black' : 'text-zinc-400 hover:bg-white/5 hover:text-white'}`}>
                   {a.rotulo}
+                  {a.rotulo === 'Jogar' && <span className="ml-1.5 rounded bg-yellow-500 px-1.5 py-0.5 text-[9px] leading-none text-black">Novo</span>}
                 </Link>
               </li>
             );

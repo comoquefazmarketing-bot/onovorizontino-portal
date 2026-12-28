@@ -25,6 +25,18 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
   const [xp, setXp] = useState(0);
   const fila = useRef(Promise.resolve());
   const livre = useRef(true), feitos = useRef<Fim[]>([]), ultimo = useRef(''), espera = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Faltas: ponto de impacto na bola (x = lado, y = altura, de -1 a 1)
+  const [impacto, setImpacto] = useState({ x: 0, y: 0 });
+  const toque = useRef({ x: 0, y: 0 }), alvoBola = useRef<HTMLDivElement>(null), barra = useRef<HTMLDivElement>(null), forca = useRef<HTMLDivElement>(null);
+  const efeito = () => ({ curva: toque.current.x * 2.4, top: Math.max(0, Math.min(1, toque.current.y * 1.25)) });
+  const guia = () => { if (falta) jogo.current?.previa({ x: 0, y: 1.8, kmh: 100, ...efeito() }); };
+  const escolher = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!livre.current) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    let x = ((e.clientX - r.left) / r.width) * 2 - 1, y = 1 - ((e.clientY - r.top) / r.height) * 2;
+    const m = Math.max(1, Math.hypot(x, y)); x /= m; y /= m;
+    toque.current = { x, y }; setImpacto(toque.current); guia();
+  };
   useExposicao(caixa, 'arena_3d', estado === 'pronto');
   const somarXp = (acao: 'penalti_gol' | 'penalti_bonus' | 'falta_gol', ref?: string) => { fila.current = fila.current.then(() => ganharXp(acao, ref)).then((x) => setXp((t) => t + x)); };
 
@@ -43,6 +55,8 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
           p.quadro(t, dt);
           const n = anel.current;
           if (n) { const b = p.naTela(), v = anelEm(performance.now()), d = 46 + v * 74; Object.assign(n.style, { left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${d}px`, height: `${d}px`, borderColor: COR[qualidade(v)], opacity: livre.current ? '1' : '0' }); }
+          const m = alvoBola.current;
+          if (m) { const b = p.naTela(); Object.assign(m.style, { left: `${b.x * 100}%`, top: `${b.y * 100}%`, opacity: livre.current ? '1' : '0' }); }
         };
         p.aoSom = (s) => { vibrar(s === 'trave' ? [40, 30, 60] : 35); if (s === 'rede') som.rede(); else if (s === 'trave') som.cravar(); else som.encaixe(1.3); };
         p.aoFim = (f) => {
@@ -55,13 +69,13 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
           const proxima = () => {
             if (!vivo) return;
             setAviso(null);
-            if (n < 5) { p.indice = n; p.repor(); a.festa(.35); livre.current = true; som.apito(); }
+            if (n < 5) { p.indice = n; p.repor(); a.festa(.35); livre.current = true; som.apito(); guia(); }
           };
           // Golaço de falta: replay em câmera lenta antes da próxima
           if (falta && f === 'gol') espera.current = setTimeout(() => { setAviso({ texto: 'REPLAY', sub: ultimo.current }); p.replay(proxima); }, 1500);
           else espera.current = setTimeout(proxima, 2700);
         };
-        a.desenhar(0); a.iniciar(); setEstado('pronto');
+        a.desenhar(0); a.iniciar(); setEstado('pronto'); guia();
         limpar = () => { p.destruir(); a.destruir(); canvas.remove(); };
       } catch { canvas.remove(); setEstado('erro'); }
     })();
@@ -78,9 +92,12 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
     const p = ponto(e); ps.push(p); traco.current?.setAttribute('points', ps.map((q) => `${q.x},${q.y}`).join(' '));
     // Mira parada no mesmo lado por tempo demais: o goleiro antecipa
     jogo.current.mira = !falta && p.t - ps[0].t > 900 ? Math.sign(p.x - ps[0].x) : 0;
-    jogo.current.previa(ler(ps, p));
+    const tiro = ler(ps, p);
+    if (!falta) return;
+    if (tiro) jogo.current.previa(tiro);
+    if (barra.current && forca.current) { barra.current.style.opacity = '1'; forca.current.style.clipPath = `inset(0 ${100 - Math.max(6, Math.min(100, (((tiro?.kmh ?? 88) - 88) / 37) * 100))}% 0 0)`; }
   };
-  /** Lê o gesto: fim = alvo no gol, velocidade = força, arco = curva, começar por baixo da bola = folha seca. */
+  /** Lê o gesto: fim = alvo no gol, velocidade = força, arco = curva, nas faltas o ponto de impacto soma curva e folha seca. */
   const ler = (ps: { x: number; y: number; t: number }[], b: { x: number; y: number; t: number }) => {
     const j = jogo.current, el = caixa.current; if (!j || !el || ps.length < 2) return null;
     const a = ps[0], W = el.clientWidth, H = el.clientHeight, dx = b.x - a.x, dy = b.y - a.y, corda = Math.hypot(dx, dy);
@@ -93,15 +110,16 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
     const alvo = j.alvo((b.x / W) * 2 - 1, 1 - (b.y / H) * 2);
     const kmh = Math.round(Math.min(125, (falta ? 88 : 58) + vel * (falta ? 22 : 32)));
     if (falta) alvo.y = Math.min(4.2, alvo.y);
-    const top = falta ? Math.max(0, Math.min(1, (a.y - j.naTela().y * H) / 45)) : 0;
-    return { ...alvo, curva: Math.max(-2.6, Math.min(2.6, (desvio / corda) * 9)), kmh, top };
+    const e = falta ? efeito() : { curva: 0, top: 0 };
+    return { ...alvo, curva: Math.max(-2.6, Math.min(2.6, e.curva + (desvio / corda) * 9)), kmh, top: e.top };
   };
   const solta = (e: React.PointerEvent) => {
     const ps = pontos.current, j = jogo.current; pontos.current = []; traco.current?.setAttribute('points', '');
     if (!ps.length || !j) return;
-    j.previa(null);
+    if (barra.current) barra.current.style.opacity = '0';
     ps.push(ponto(e));
-    const tiro = ler(ps, ps[ps.length - 1]); if (!tiro) return;
+    const tiro = ler(ps, ps[ps.length - 1]); if (!tiro) return guia();
+    j.previa(null);
     const q = qualidade(anelEm(performance.now()));
     const kmh = q === 'verde' ? Math.round(tiro.kmh * 1.08) : tiro.kmh;
     livre.current = false;
@@ -110,14 +128,34 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
   };
 
   const gols = placar.filter((f) => f === 'gol').length, acabou = placar.length === 5 && !aviso;
-  const denovo = () => { const j = jogo.current; if (!j) return; feitos.current = []; setPlacar([]); setXp(0); j.nivel = 0; j.indice = 0; j.repor(); livre.current = true; som.apito(); };
+  const denovo = () => { const j = jogo.current; if (!j) return; feitos.current = []; setPlacar([]); setXp(0); j.nivel = 0; j.indice = 0; j.repor(); livre.current = true; som.apito(); guia(); };
 
   return (
     <main className="bg-black text-white">
-      <div ref={caixa} onPointerDown={desce} onPointerMove={move} onPointerUp={solta} onPointerCancel={() => { pontos.current = []; traco.current?.setAttribute('points', ''); }}
+      <div ref={caixa} onPointerDown={desce} onPointerMove={move} onPointerUp={solta} onPointerCancel={() => { pontos.current = []; traco.current?.setAttribute('points', ''); if (barra.current) barra.current.style.opacity = '0'; }}
         className="relative h-[calc(100svh-150px)] min-h-[440px] w-full touch-none select-none overflow-hidden">
         <svg className="pointer-events-none absolute inset-0 z-10 h-full w-full"><polyline ref={traco} fill="none" stroke="#F5C400" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" opacity=".85" /></svg>
         <div ref={anel} aria-hidden className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border-4" />
+
+        {falta && estado === 'pronto' && (
+          <>
+            {/* Mira na bola do campo */}
+            <div ref={alvoBola} aria-hidden className="pointer-events-none absolute z-10 h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80">
+              <span className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-sm border-2 border-yellow-400 bg-black" style={{ left: `${50 + impacto.x * 40}%`, top: `${50 - impacto.y * 40}%` }} />
+            </div>
+            <div className="absolute bottom-3 left-3 z-20 text-center">
+              <button type="button" aria-label="Escolher o ponto de impacto na bola" onPointerDown={escolher} onPointerMove={(e) => { if (e.buttons) escolher(e); }}
+                className="relative block h-24 w-24 touch-none rounded-full border-2 border-white bg-[radial-gradient(circle_at_35%_30%,#fff,#9ca3af_70%,#4b5563)] shadow-lg">
+                <span className="absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-black bg-yellow-400" style={{ left: `${50 + impacto.x * 40}%`, top: `${50 - impacto.y * 40}%` }} />
+              </button>
+              <span className="mt-1 block rounded bg-black/70 px-2 py-0.5 text-[10px] font-black uppercase">{impacto.y > .4 ? 'Folha seca' : impacto.x > .3 ? 'Colocada' : impacto.x < -.3 ? 'Trivela' : 'Ponto de impacto'}</span>
+            </div>
+            <div ref={barra} aria-hidden className="pointer-events-none absolute bottom-5 right-3 z-20 w-40 opacity-0 sm:w-56">
+              <span className="block text-right text-[10px] font-black uppercase tracking-widest drop-shadow-[0_2px_3px_#000]">Potência</span>
+              <div className="h-4 -skew-x-12 overflow-hidden border border-white/70 bg-black/70"><div ref={forca} className="h-full bg-gradient-to-r from-green-500 via-yellow-400 to-red-600" /></div>
+            </div>
+          </>
+        )}
 
         {/* Placar de transmissão */}
         <div className="pointer-events-none absolute left-3 top-3 z-20 overflow-hidden rounded-lg border border-white/15 bg-[#0D1117]/90">
@@ -129,7 +167,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
         <Link href="/tigre-fc" className="absolute right-3 top-3 z-20 rounded-lg border border-white/15 bg-[#0D1117]/90 px-3 py-2 text-xs font-black uppercase">Sair</Link>
 
         {aviso && <div role="status" className="pointer-events-none absolute inset-x-0 top-[22%] z-20 text-center drop-shadow-[0_4px_12px_rgba(0,0,0,.9)]"><div className="text-5xl font-black italic text-yellow-400 sm:text-7xl">{aviso.texto}</div><div className="mt-1 text-sm font-black uppercase tracking-widest">{aviso.sub}</div></div>}
-        {estado === 'pronto' && !placar.length && !aviso && <p className="pointer-events-none absolute inset-x-4 bottom-4 z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]">Arraste da bola até o gol. Curve o dedo para dar efeito{falta ? ', comece por baixo da bola para folha seca' : ''} e solte com o anel verde.</p>}
+        {estado === 'pronto' && !placar.length && !aviso && <p className={`pointer-events-none absolute inset-x-4 ${falta ? 'bottom-36' : 'bottom-4'} z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]`}>Arraste da bola até o gol. Curve o dedo para dar efeito{falta ? ', toque na bola do canto para trivela ou folha seca' : ''} e solte com o anel verde.</p>}
         {estado === 'carregando' && <p className="absolute inset-0 grid place-items-center text-sm font-black uppercase tracking-widest text-yellow-400">Entrando no Jorjão…</p>}
         {estado === 'erro' && <p className="absolute inset-0 grid place-items-center px-6 text-center text-sm font-bold">Seu aparelho não conseguiu abrir o estádio 3D.</p>}
 

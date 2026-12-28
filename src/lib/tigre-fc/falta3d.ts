@@ -1,5 +1,8 @@
 // Faltas no Jorjão: 5 posições, spray, barreira a 9,15 m que salta, colisão no corpo, goleiro no canto aberto e replay.
 import * as THREE from 'three';
+import { Line2 } from 'three/examples/jsm/lines/Line2.js';
+import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
+import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import type { Arena3D } from './arena3d';
 import { carregarGoleiro, type Goleiro } from './goleiro3d';
 import { Penalti, Z, MEIA, ALT, R, type Chute, type Fim } from './penalti3d';
@@ -12,7 +15,7 @@ type Quadro = { t: number; batida: { x: number; y: number; t: number }; dados: F
 
 export class Falta extends Penalti {
   private jogadores: Jogador[] = []; private n = 5; private lateral = new THREE.Vector3(1, 0, 0); private relogio = 0; private desviou = false;
-  private marcas = new THREE.Group(); private pontos: THREE.Points; private fita: Quadro[] = []; private nos: THREE.Object3D[] = [];
+  private marcas = new THREE.Group(); private guia: Line2; private fita: Quadro[] = []; private nos: THREE.Object3D[] = [];
   private rep: { t: number; fim: () => void } | null = null;
 
   static async criar(arena: Arena3D) {
@@ -24,9 +27,9 @@ export class Falta extends Penalti {
     this.jogadores = muro.map((g) => { g.raiz.scale.setScalar(ESCALA); arena.cena.add(g.raiz); return { g, x: 0, z: 0, atraso: 0, altura: 0, y: 0 }; });
     Object.assign(this.sol.shadow.camera, { left: -16, right: 16, top: 24, bottom: -24, far: 60 }); this.sol.shadow.camera.updateProjectionMatrix();
     const chao = new THREE.Mesh(new THREE.PlaneGeometry(34, 14), new THREE.ShadowMaterial({ opacity: .42 })); chao.rotation.x = -Math.PI / 2; chao.position.set(0, .04, Z + 23); chao.receiveShadow = true;
-    const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(30 * 3), 3));
-    this.pontos = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffffff, size: .14, transparent: true, opacity: .85, depthWrite: false })); this.pontos.frustumCulled = false; this.pontos.visible = false;
-    arena.cena.add(chao, this.marcas, this.pontos);
+    this.guia = new Line2(new LineGeometry(), new LineMaterial({ color: 0x7fe7ff, linewidth: 4, dashed: true, dashSize: .45, gapSize: .28, transparent: true, opacity: .95, depthWrite: false }));
+    this.guia.frustumCulled = false; this.guia.visible = false;
+    arena.cena.add(chao, this.marcas, this.guia);
     for (const o of [this.bola, gk.raiz, ...muro.map((g) => g.raiz)]) o.traverse((q) => this.nos.push(q));
     this.repor();
   }
@@ -87,12 +90,13 @@ export class Falta extends Penalti {
   protected pega() { return this.desviou ? Math.abs(this.bola.position.x - this.gk.raiz.position.x) < 1.2 && this.bola.position.y < 2.3 && Math.random() < .6 : this.defende; }
   protected semGol(): Fim { return this.desviou && this.bola.position.z > Z + 2 ? 'barreira' : super.semGol(); }
 
+  /** Linha tracejada com o arco inicial do chute (primeiros 45% da trajetória). */
   previa(c: Omit<Chute, 'q'> | null) {
-    this.pontos.visible = !!c && this.fase === 'parado'; if (!c || this.fase !== 'parado') return;
-    const tiro = this.lancar(c.x, c.y, c.curva, c.top ?? 0, c.kmh / 3.6), p = this.origem.clone(), v = tiro.v0.clone();
-    const at = this.pontos.geometry.attributes.position as THREE.BufferAttribute, passo = (tiro.dur * .35) / at.count / 4;
-    for (let i = 0; i < at.count; i++) { for (let k = 0; k < 4; k++) this.integrar(p, v, tiro.giro, passo); at.setXYZ(i, p.x, p.y, p.z); }
-    at.needsUpdate = true;
+    this.guia.visible = !!c && this.fase === 'parado'; if (!c || this.fase !== 'parado') return;
+    const tiro = this.lancar(c.x, c.y, c.curva, c.top ?? 0, c.kmh / 3.6), p = this.origem.clone(), v = tiro.v0.clone(), passo = (tiro.dur * .45) / 40 / 4;
+    const pos = p.toArray() as number[];
+    for (let i = 0; i < 40; i++) { for (let k = 0; k < 4; k++) this.integrar(p, v, tiro.giro, passo); pos.push(p.x, p.y, p.z); }
+    this.guia.geometry.dispose(); this.guia.geometry = new LineGeometry().setPositions(pos); this.guia.computeLineDistances();
   }
 
   replay(fim: () => void) { if (this.fita.length < 2) return fim(); this.rep = { t: this.fita[0].t, fim }; this.fogoT = 99; }
@@ -125,8 +129,9 @@ export class Falta extends Penalti {
     if (r.t > this.fita[this.fita.length - 1].t) { this.rep = null; r.fim(); }
   }
   protected enquadrar(t: number, real: number) {
-    const retrato = this.arena.cam.aspect < 1, o = this.origem, ux = o.x, uz = o.z - Z, m = Math.hypot(ux, uz), recuo = retrato ? 8 : 6.5;
+    // Câmera baixa, rente à grama, atrás da bola: barreira no meio e gol ao fundo
+    const retrato = this.arena.cam.aspect < 1, o = this.origem, ux = o.x, uz = o.z - Z, m = Math.hypot(ux, uz), recuo = 4.2;
     const f = this.tremor; this.tremor *= Math.exp(-real * 7);
-    this.arena.camera({ pos: [o.x + (ux / m) * recuo + Math.sin(t * 71) * f, (retrato ? 3.4 : 2.8) + Math.sin(t * 93) * f * .7, o.z + (uz / m) * recuo], olha: [o.x * .15, retrato ? -.8 : -.3, Z] });
+    this.arena.camera({ pos: [o.x + (ux / m) * recuo + Math.sin(t * 71) * f, (retrato ? 1.5 : 1.4) + Math.sin(t * 93) * f * .7, o.z + (uz / m) * recuo], olha: [o.x * .15, .2, Z] });
   }
 }

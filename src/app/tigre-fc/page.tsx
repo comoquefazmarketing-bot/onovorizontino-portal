@@ -85,6 +85,27 @@ export default function TigreFC2027Page() {
           </div>
         </section>
 
+        <section id="desafios" aria-labelledby="desafios-titulo" className="mx-auto max-w-7xl scroll-mt-4 px-6 py-8">
+          <h2 id="desafios-titulo" className="text-xl font-black uppercase italic tracking-tight">Arena Interativa · <span className="text-yellow-500">Desafios do Jorjão</span></h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {[
+              { href: '/tigre-fc/penaltis', icone: '⚽', nome: 'Pênaltis no Jorjão', info: '5 cobranças · +15 XP/gol' },
+              { href: '/tigre-fc/faltas', icone: '🎯', nome: 'Faltas com Barreira', info: 'Efeito Magnus · +20 XP/gol' },
+            ].map((d) => (
+              <Link key={d.href} href={d.href} className="group flex flex-col gap-4 rounded-2xl border-2 border-yellow-500 bg-black p-5 transition-colors hover:bg-[#0D1117]">
+                <span className="flex items-center gap-4">
+                  <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-yellow-500 text-3xl">{d.icone}</span>
+                  <span>
+                    <span className="block text-lg font-black uppercase italic leading-tight">{d.nome}</span>
+                    <span className="mt-1 block text-xs font-bold uppercase tracking-widest text-yellow-400">{d.info}</span>
+                  </span>
+                </span>
+                <span className="rounded-xl bg-yellow-500 py-3 text-center text-xs font-black uppercase tracking-widest text-black group-hover:bg-yellow-400">Jogar agora</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <div data-tutorial="jogador"><BarraJogador /></div>
         <ContagemJogo />
         <CardQuemE />
