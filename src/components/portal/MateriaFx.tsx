@@ -26,7 +26,7 @@ export default function MateriaFx() {
       const ini = performance.now();
       const dur = 900 + Math.min(alvo, 60) * 12;
       const passo = (t: number) => {
-        const p = Math.min(1, (t - ini) / dur);
+        const p = Math.min(1, Math.max(0, (t - ini) / dur));
         b.textContent = String(Math.round(alvo * (1 - Math.pow(1 - p, 3))));
         if (p < 1) requestAnimationFrame(passo);
       };
