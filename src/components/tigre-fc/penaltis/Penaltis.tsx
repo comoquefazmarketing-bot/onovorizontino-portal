@@ -89,8 +89,6 @@ export default function Penaltis() {
     const alvo = j.alvo((b.x / W) * 2 - 1, 1 - (b.y / H) * 2);
     let kmh = Math.round(Math.max(58, Math.min(125, 58 + vel * 32)));
     if (q === 'verde') kmh = Math.round(kmh * 1.08);
-    if (q === 'amarelo') { alvo.x += (Math.random() - .5) * .8; alvo.y = Math.max(.22, alvo.y + (Math.random() - .5) * .5); }
-    if (q === 'vermelho' && Math.random() < .75) { alvo.y = 3.6 + Math.random(); kmh = Math.min(135, kmh + 10); }
     const curva = Math.max(-2.6, Math.min(2.6, (desvio / corda) * 9));
     livre.current = false;
     ultimo.current = `${kmh} km/h${Math.abs(curva) > .6 ? ' · com efeito' : ''}${q === 'verde' ? ' · tempo perfeito' : ''}`;

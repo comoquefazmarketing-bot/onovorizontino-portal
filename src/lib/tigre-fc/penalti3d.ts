@@ -8,6 +8,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import type { Arena3D } from './arena3d';
 import { carregarGoleiro, type Goleiro } from './goleiro3d';
 
+const ARRASTO = .0133, MAGNUS = .0058, PASSO = .09, DISPERSAO: Record<'verde' | 'amarelo' | 'vermelho', number> = { verde: .18, amarelo: .55, vermelho: 1.3 };
 const Z = -52.5, MEIA = 4.6, ALT = 3, FUNDO = 2.6, R = .22, MARCA = Z + 11;
 export type Qualidade = 'verde' | 'amarelo' | 'vermelho';
 export type Chute = { x: number; y: number; curva: number; kmh: number; q: Qualidade };
@@ -24,7 +25,7 @@ function texturaBola() {
 export class Penalti {
   private bola: THREE.Mesh; private rastro: THREE.Mesh[] = []; private rede: THREE.LineSegments; private base: Float32Array; private gkX = 0;
   private fogos: THREE.Points; private vel = new THREE.Vector3(); private fase: 'parado' | 'voo' | 'solto' = 'parado';
-  private chute!: Chute; private t = 0; private dur = .6; private pulo = { x: 0, y: 1, espera: .2, vai: 0, olha: false };
+  private chute!: Chute; private t = 0; private dur = .6; private pulo = { x: 0, y: 1, espera: .1, olha: false }; private tempos = { relogio: 0, passo: 0, vai: 0, queda: 0 }; private giro = 0;
   private batida = { x: 0, y: 1, t: 99 }; private fim: Fim | null = null; private jaBateu = false; private fogoT = 99;
   private defende = false; private dificil = false; private lenta = 0; private jaLenta = false; private tremor = 0;
   private ajuste = new THREE.Vector3(); private composer: EffectComposer | null = null; private tela = '';
@@ -88,32 +89,50 @@ export class Penalti {
     this.repor();
   }
 
-  repor() { this.fase = 'parado'; this.fim = null; this.t = 0; this.mira = 0; this.jaBateu = false; this.defende = this.dificil = this.jaLenta = false; this.lenta = 0; this.ajuste.set(0, 0, 0); this.bola.position.set(0, R, MARCA); this.rastro.forEach((q) => (q.visible = false)); this.gkX = 0; }
+  repor() { this.fase = 'parado'; this.fim = null; this.t = 0; this.mira = 0; this.jaBateu = false; this.defende = this.dificil = this.jaLenta = false; this.tempos = { relogio: 0, passo: 0, vai: 0, queda: 0 }; this.lenta = 0; this.ajuste.set(0, 0, 0); this.bola.position.set(0, R, MARCA); this.rastro.forEach((q) => (q.visible = false)); this.gkX = 0; }
+
+  /** Um passo da bola: gravidade 9,81, arrasto do ar, Magnus (rotação × velocidade) e quique no gramado. */
+  private integrar(p: THREE.Vector3, v: THREE.Vector3, giro: number, h: number) {
+    const s = v.length(), ax = -ARRASTO * s * v.x + MAGNUS * giro * v.z, az = -ARRASTO * s * v.z - MAGNUS * giro * v.x;
+    v.x += ax * h; v.y += (-9.81 - ARRASTO * s * v.y) * h; v.z += az * h; p.addScaledVector(v, h);
+    if (p.y < R) { p.y = R; if (v.y < 0) v.y *= -.45; v.x *= .985; v.z *= .985; }
+  }
+  /** Acha a velocidade de saída que leva a bola ao ponto mirado; depois do pé, só a física manda. */
+  private lancar(x: number, y: number, curva: number, rapidez: number) {
+    const inicio = new THREE.Vector3(0, R, MARCA), mira = new THREE.Vector3(x, y, Z), v0 = new THREE.Vector3(), p = new THREE.Vector3(), v = new THREE.Vector3();
+    const tempo = 11 / rapidez, giro = Math.max(-75, Math.min(75, (8 * curva) / (tempo * tempo) / (MAGNUS * rapidez)));
+    let chega = 0;
+    for (let n = 0; n < 9; n++) {
+      v0.subVectors(mira, inicio).setLength(rapidez); p.copy(inicio); v.copy(v0); chega = 0;
+      while (p.z > Z && chega < 3) { this.integrar(p, v, giro, 1 / 240); chega += 1 / 240; }
+      if (n < 8) { mira.x += x - p.x; mira.y += y - p.y; }
+    }
+    return { v0, giro, dur: chega, x: p.x, y: p.y };
+  }
 
   chutar(c: Chute) {
     if (this.fase !== 'parado') return;
-    this.chute = c; this.fase = 'voo'; this.t = 0; this.dur = (11 / (c.kmh / 3.6)) * 1.5;
+    // Cone de dispersão: depende do tempo do toque e cresce com a potência
+    const forca = Math.max(0, Math.min(1, (c.kmh - 58) / 70)), raio = DISPERSAO[c.q] * (.7 + .3 * forca) * Math.sqrt(Math.random()), ang = Math.random() * Math.PI * 2;
+    const tiro = this.lancar(c.x + Math.cos(ang) * raio, Math.max(R, c.y + Math.sin(ang) * raio), c.curva, c.kmh / 3.6);
+    this.chute = { ...c, x: tiro.x, y: tiro.y }; this.vel.copy(tiro.v0); this.giro = tiro.giro; this.dur = tiro.dur; this.fase = 'voo'; this.t = 0;
+    const { x, y } = tiro;
     this.rastro.forEach((q) => (q.material as THREE.MeshBasicMaterial).color.setHex(c.q === 'verde' ? 0x00f0ff : 0xf5c400));
     // Goleiro paredão: chute fraco, no meio ou fora do verde é defendido 8 em cada 10
-    const noGol = Math.abs(c.x) < MEIA - R && c.y < ALT - R, angulo = Math.abs(c.x) > 3.2 && c.y > 2, ruim = c.q !== 'verde' || c.kmh < 80 || Math.abs(c.x) < 1.8;
+    const noGol = Math.abs(x) < MEIA - R && y < ALT - R, angulo = Math.abs(x) > 3.2 && y > 2, ruim = c.q !== 'verde' || c.kmh < 80 || Math.abs(x) < 1.8;
     this.defende = noGol && Math.random() < (ruim ? .8 : angulo ? .12 : .22 + this.nivel * .06);
-    this.dificil = this.defende ? !ruim || Math.abs(c.x) > 3 || c.kmh >= 90 : noGol && angulo;
+    this.dificil = this.defende ? !ruim || Math.abs(x) > 3 || c.kmh >= 90 : noGol && angulo;
     // Vai na bola se for defender; se não, chega curto ou cai para o outro lado
-    const fora = !noGol && (Math.abs(c.x) > MEIA + .5 || c.y > ALT + .4), curto = Math.abs(c.x) > 2 ? c.x - Math.sign(c.x) * 1.8 : -Math.sign(c.x || 1) * 2.4;
-    this.pulo = { x: this.defende ? c.x : curto, y: this.defende ? c.y : .5 + Math.random() * 1.6, espera: Math.max(.05, .16 - this.nivel * .02), vai: 0, olha: fora && Math.random() < .8 };
+    const fora = !noGol && (Math.abs(x) > MEIA + .5 || y > ALT + .4), curto = Math.abs(x) > 2 ? x - Math.sign(x) * 1.8 : -Math.sign(x || 1) * 2.4;
+    this.pulo = { x: this.defende ? x : curto, y: this.defende ? y : .5 + Math.random() * 1.6, espera: Math.max(.03, .1 - this.nivel * .015), olha: fora && Math.random() < .8 };
   }
 
-  private caminho(u: number, v: THREE.Vector3) {
-    const c = this.chute, sino = 4 * u * (1 - u), arco = .15 + Math.max(0, (90 - c.kmh) / 35);
-    return v.set(c.x * u + c.curva * sino, R + (c.y - R) * u + sino * arco, MARCA + (Z - MARCA) * u);
-  }
   private estufar(x: number, y: number) { this.batida = { x, y, t: 0 }; this.aoSom('rede'); }
   private terminar(f: Fim) { if (this.fim) return; this.fim = f; if (f === 'gol') this.fogoT = 0; this.aoFim(f); }
 
-  /** Chegada na linha do gol: trave, goleiro, rede ou fora. */
+  /** Chegada na linha do gol: trave, goleiro, rede ou fora. A velocidade já é a da física. */
   private chegar() {
-    const b = this.bola.position, antes = this.caminho(.96, new THREE.Vector3());
-    this.vel.subVectors(b, antes).divideScalar(.04 * this.dur); this.fase = 'solto'; this.t = 0;
+    const b = this.bola.position; this.fase = 'solto'; this.t = 0;
     const gk = this.gk.raiz.position;
     const poste = Math.abs(Math.abs(b.x) - MEIA) < R + .13 && b.y < ALT + R, travessao = Math.abs(b.y - ALT) < R + .13 && Math.abs(b.x) < MEIA + R;
     if (poste || travessao) {
@@ -130,14 +149,15 @@ export class Penalti {
     if (this.fase === 'voo' && this.dificil && !this.jaLenta && this.t / this.dur > .68) { this.jaLenta = true; this.lenta = .8; }
     const dt = this.lenta > 0 ? real * .35 : real; this.lenta -= real;
     if (this.fase === 'voo') {
-      this.t += dt; const u = Math.min(1, this.t / this.dur); this.caminho(u, b);
-      this.bola.rotation.x -= dt * 14; this.bola.rotation.y += dt * this.chute.curva * 6;
-      if (u >= 1) this.chegar();
+      for (let i = 0; i < 6 && this.fase === 'voo'; i++) {
+        const h = dt / 6; this.t += h; this.integrar(b, this.vel, this.giro, h);
+        if (b.z <= Z) this.chegar();
+      }
+      this.bola.rotation.x -= dt * 14; this.bola.rotation.y += dt * this.giro;
     } else if (this.fase === 'solto') {
       this.t += dt;
       for (let i = 0; i < 4; i++) {
-        const h = dt / 4, zAntes = b.z; this.vel.y -= 9.8 * h; b.addScaledVector(this.vel, h);
-        if (b.y < R) { b.y = R; this.vel.y *= -.45; this.vel.x *= .97; this.vel.z *= .97; }
+        const zAntes = b.z; this.integrar(b, this.vel, 0, dt / 4);
         const noGol = Math.abs(b.x) < MEIA && b.y < ALT;
         if (zAntes >= Z - R && b.z < Z - R && noGol && !this.fim) this.terminar('gol');
         if (this.fim === 'gol') {
@@ -150,24 +170,35 @@ export class Penalti {
     }
     for (let i = this.rastro.length - 1; i >= 0; i--) { const q = this.rastro[i]; if (this.fase === 'voo') { q.position.copy(i ? this.rastro[i - 1].position : b); q.visible = true; } else q.visible = false; }
 
-    // Goleiro: base flexionada gingando; no chute, salta conforme altura e distância
-    const voando = this.fase !== 'parado', p = this.pulo;
-    if (voando && !p.olha && (this.t > p.espera || this.fase === 'solto')) p.vai = Math.min(1, p.vai + dt / Math.max(.2, Math.min(.34, this.dur - p.espera)));
-    if (!voando) p.vai = Math.max(0, p.vai - dt * 3);
-    const v = 1 - Math.pow(1 - p.vai, 2.2), lado = Math.sign(p.x) || 1, longe = Math.min(1, Math.abs(p.x) / 2.6), baixo = p.y < 1;
-    const rot = v * longe * (baixo ? 1.45 : p.y > 2 ? .85 : 1.15), ginga = voando ? 0 : Math.sin(t * 2.6) * .35 + this.mira * .45;
-    k.raiz.position.z = Z + .35;
-    this.gkX = voando ? this.gkX : this.gkX + (ginga - this.gkX) * Math.min(1, dt * 5);
-    k.raiz.position.x = this.gkX * (1 - v) + (p.x - lado * 2 * Math.sin(rot)) * v;
-    k.raiz.position.y = v * Math.max(0, p.y - 2.3 * Math.cos(rot)) * longe;
-    k.raiz.rotation.z = -lado * rot;
-    const dobra = (1 - v) * (.55 + Math.sin(t * 5.2) * .06);
-    k.posar({ t, v, longe, lado, baixo, altura: p.y, dobra });
-    if (this.defende) {
-      // Garante a luva na bola no instante da defesa
-      if (this.fase === 'voo') { const u = Math.max(0, Math.min(1, (this.t / this.dur - .45) / .55)); this.ajuste.set(this.chute.x, this.chute.y, Z + .1).sub(k.maos(new THREE.Vector3())).multiplyScalar(u * u * (3 - 2 * u)); }
-      k.raiz.position.add(this.ajuste); k.raiz.position.y = Math.max(-.35, k.raiz.position.y);
+    // Goleiro em 3 fases: posição base; passo de impulsão e salto diagonal; queda amortecida no gramado
+    const voando = this.fase !== 'parado', p = this.pulo, g = this.tempos;
+    const lado = Math.sign(p.x) || 1, longe = Math.min(1, Math.abs(p.x) / 2.6), baixo = p.y < 1;
+    if (voando && !p.olha) {
+      g.relogio += dt;
+      const salto = Math.max(.16, Math.min(.32, this.dur - p.espera - PASSO));
+      g.passo = Math.max(0, Math.min(1, (g.relogio - p.espera) / PASSO));
+      g.vai = Math.max(0, Math.min(1, (g.relogio - p.espera - PASSO) / salto));
+      // Só cai depois que a bola já passou ou bateu nele
+      if (g.vai >= 1 && this.fase === 'solto') g.queda = Math.min(1, g.queda + dt / .5);
     }
+    const v = 1 - Math.pow(1 - g.vai, 2.2), q = g.queda, cai = q * q * (3 - 2 * q), passo = Math.sin(g.passo * Math.PI / 2);
+    const rot = v * longe * (baixo ? 1.45 : p.y > 2 ? .85 : 1.15), rotFim = rot + (1.52 * longe - rot) * cai;
+    const ginga = voando ? this.gkX : Math.sin(t * 2.6) * .35 + this.mira * .45;
+    this.gkX += (ginga - this.gkX) * Math.min(1, dt * 5);
+    const apoio = this.gkX + lado * .4 * passo * longe;
+    k.raiz.position.set(
+      apoio * (1 - v) + (p.x - lado * 2 * Math.sin(rot)) * v + lado * .35 * longe * cai,
+      v * Math.max(0, p.y - 2.3 * Math.cos(rot)) * longe * (1 - q * q), Z + .35);
+    k.raiz.rotation.set(0, 0, -lado * rotFim);
+    const dobra = (1 - v) * (.6 + Math.sin(t * 5.2) * .04 * (voando ? 0 : 1) + Math.sin(g.passo * Math.PI) * .3) + Math.sin(q * Math.PI) * .7;
+    k.posar({ t, v, longe, lado, baixo, altura: p.y, dobra, passo: Math.sin(g.passo * Math.PI) * (1 - v), queda: cai });
+    if (this.defende) {
+      // Garante a luva na bola no instante da defesa; o ajuste some conforme ele cai
+      if (this.fase === 'voo') { const u = Math.max(0, Math.min(1, (this.t / this.dur - .45) / .55)); this.ajuste.set(this.chute.x, this.chute.y, Z + .1).sub(k.maos(new THREE.Vector3())).multiplyScalar(u * u * (3 - 2 * u)); }
+      k.raiz.position.addScaledVector(this.ajuste, 1 - cai);
+    }
+    // Nada atravessa o gramado
+    const baixou = k.maisBaixo(); if (baixou < 0) k.raiz.position.y -= baixou;
 
     // Rede estufa onde a bola bateu e balança até parar
     this.batida.t += dt;

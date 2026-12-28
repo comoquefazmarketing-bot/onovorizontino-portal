@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 const ALTURA = 2.05;
 export type Pose = {
-  t: number; v: number; longe: number; lado: number; baixo: boolean; altura: number; dobra: number;
+  t: number; v: number; longe: number; lado: number; baixo: boolean; altura: number; dobra: number; passo: number; queda: number;
 };
 
 const MATERIAIS = () => [
@@ -17,6 +17,8 @@ const MATERIAIS = () => [
   new THREE.MeshPhysicalMaterial({ color: 0x111216, roughness: .28, clearcoat: 1, clearcoatRoughness: .2 }), // 5 chuteira
   new THREE.MeshStandardMaterial({ color: 0x1b120c, roughness: .9 }), // 6 cabelo
 ];
+/** Ossos que podem tocar o chão e a espessura de cada parte. */
+const APOIOS: [string, number][] = [['Head', .1], ['Spine1', .2], ['Hips', .18], ['LeftHand', .08], ['RightHand', .08], ['LeftForeArm', .08], ['RightForeArm', .08], ['LeftLeg', .1], ['RightLeg', .1], ['LeftToeBase', .03], ['RightToeBase', .03]];
 const parte = (osso: string) => /Hand/.test(osso) ? 3 : /Head|Neck|Eye/.test(osso) ? 2 : /Foot|Toe/.test(osso) ? 5 : /UpLeg|Hips/.test(osso) ? 1 : /Leg/.test(osso) ? 4 : 0;
 
 /** Reparte os triângulos em grupos de material conforme o osso que mais pesa em cada um. */
@@ -66,22 +68,32 @@ export async function carregarGoleiro() {
 
   return {
     raiz,
-    posar({ t, v, longe, lado, baixo, altura, dobra }: Pose) {
+    posar({ t, v, longe, lado, baixo, altura, dobra, passo, queda }: Pose) {
       for (const [o, r] of repouso) o.quaternion.copy(r);
       const pes = v * (1 - longe) * (baixo ? 1 : 0), ginga = Math.sin(t * 5.2) * .05 * (1 - v);
       corpo.position.y = -dobra * .24 - pes * .2;
-      apontar('Spine', 'Spine1', 0, 1, dobra * .55);
+      // Tronco inclinado à frente; na queda, gira junto com o quadril
+      corpo.rotation.y = -lado * queda * longe * .55;
+      apontar('Spine', 'Spine1', 0, 1, dobra * .7 + queda * .25);
       // Braços: prontos à frente; no salto, esticados acima da cabeça (ou na altura da bola, no meio)
       const meioY = Math.max(-.9, Math.min(1, (altura - 1.5) * 1.4)), frente = (1 - longe) * (1 - pes);
       for (const [nome, l] of [['Left', 1], ['Right', -1]] as const) {
         const sx = mix(l * mix(.14, .22, frente), l * .8, pes), sy = mix(mix(1, meioY, frente), -.55, pes), sz = mix(.08, .75, frente);
-        apontar(`${nome}Arm`, `${nome}ForeArm`, mix(l * .7, sx, v), mix(-.62 + ginga, sy, v), mix(.32, sz, v));
-        apontar(`${nome}ForeArm`, `${nome}Hand`, mix(l * .3, sx * .7, v), mix(.08, sy, v), mix(1, sz + .1, v));
-        const solta = l === lado ? 0 : v * longe;
-        apontar(`${nome}UpLeg`, `${nome}Leg`, l * (.2 + pes * .9 + solta * .15), -1, dobra * .75 + solta * .35);
-        apontar(`${nome}Leg`, `${nome}Foot`, l * (.02 + pes * .2), -1, -dobra * .85 - solta * .9);
+        const solta = l === lado ? 0 : v * longe, abre = l === lado ? passo * longe : 0, mole = queda * .35;
+        // Set position: cotovelos junto ao corpo e mãos à frente, na altura da cintura
+        apontar(`${nome}Arm`, `${nome}ForeArm`, mix(l * .45, sx, v) + l * mole, mix(-.85 + ginga, sy, v) - mole, mix(.22, sz, v) + mole);
+        apontar(`${nome}ForeArm`, `${nome}Hand`, mix(l * .12, sx * .7, v), mix(-.12, sy, v) - mole, mix(1, sz + .1, v) + mole);
+        apontar(`${nome}UpLeg`, `${nome}Leg`, l * (.22 + pes * .9 + solta * .15) + lado * abre * .65, -1, dobra * .85 + solta * .35 + queda * (l === lado ? .2 : .7));
+        apontar(`${nome}Leg`, `${nome}Foot`, l * (.03 + pes * .2) + lado * abre * .15, -1, -dobra * .95 - solta * .9 - queda * (l === lado ? .2 : .6));
       }
       raiz.updateMatrixWorld(true);
+    },
+    /** Altura do ponto mais baixo do corpo (negativa = dentro do gramado). */
+    maisBaixo() {
+      raiz.updateMatrixWorld(true);
+      let y = Infinity;
+      for (const [osso, folga] of APOIOS) if (ossos[osso]) y = Math.min(y, ossos[osso].getWorldPosition(a).y - folga);
+      return y;
     },
     /** Ponto entre as duas mãos, no mundo. */
     maos(alvo: THREE.Vector3) {
