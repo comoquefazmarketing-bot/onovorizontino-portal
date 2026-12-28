@@ -1,41 +1,18 @@
 // Pênalti no Jorjão: gol, rede, bola e goleiro somados à Arena3D (mesmo gramado, arquibancada e refletores).
 // Física própria e leve: curva de Magnus no voo, rebote em trave e luva, rede que estufa no ponto da batida.
 import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import type { Arena3D } from './arena3d';
+import { carregarGoleiro, type Goleiro } from './goleiro3d';
 
 const Z = -52.5, MEIA = 4.6, ALT = 3, FUNDO = 2.6, R = .22, MARCA = Z + 11;
 export type Qualidade = 'verde' | 'amarelo' | 'vermelho';
 export type Chute = { x: number; y: number; curva: number; kmh: number; q: Qualidade };
 export type Fim = 'gol' | 'defesa' | 'trave' | 'fora';
 export type Som = 'trave' | 'luva' | 'rede';
-
-const pbr = (cor: number) => new THREE.MeshLambertMaterial({ color: cor, emissive: cor, emissiveIntensity: .28 });
-function capsula(r: number, comp: number, m: THREE.Material, y = -comp / 2) { const q = new THREE.Mesh(new THREE.CapsuleGeometry(r, comp, 4, 12), m); q.position.y = y; return q; }
-const junta = (pai: THREE.Object3D, x: number, y: number, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); pai.add(g); return g; };
-function bola(r: number, m: THREE.Material, pai: THREE.Object3D, x = 0, y = 0, z = 0) { const q = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), m); q.position.set(x, y, z); pai.add(q); return q; }
-
-/** Goleiro articulado (~1,9 m): ombro, cotovelo, quadril e joelho em pivôs. */
-function goleiro() {
-  const camisa = pbr(0x00b37a), calcao = pbr(0x0b0d10), pele = pbr(0xb9825c), luva = pbr(0xf5f5f5), meia = pbr(0xf5c400);
-  const raiz = new THREE.Group(), corpo = junta(raiz, 0, 1.0);
-  const tronco = new THREE.Mesh(new THREE.LatheGeometry([[0, -.02], [.17, 0], [.18, .2], [.27, .5], [.2, .62], [.07, .68], [0, .68]].map(([x, y]) => new THREE.Vector2(x, y)), 18), camisa); tronco.scale.z = .62; corpo.add(tronco);
-  bola(.14, pele, corpo, 0, .86).scale.set(.95, 1.12, 1); bola(.147, calcao, corpo, 0, .9, -.02).scale.set(.98, .9, 1.02);
-  bola(.18, calcao, corpo).scale.set(1, .75, .7);
-  const braco = [-1, 1].map((l) => {
-    const ombro = junta(corpo, l * .27, .54); bola(.1, camisa, ombro); ombro.add(capsula(.07, .28, camisa));
-    const cotovelo = junta(ombro, 0, -.33); cotovelo.add(capsula(.058, .26, camisa));
-    const mao = junta(cotovelo, 0, -.33); bola(.1, luva, mao).scale.set(.9, 1.35, .55); bola(.045, luva, mao, -l * .09, .03).scale.set(1, 1.5, .8);
-    return { ombro, cotovelo, mao, l };
-  });
-  const perna = [-1, 1].map((l) => {
-    const quadril = junta(corpo, l * .13, -.04); quadril.add(capsula(.1, .3, calcao));
-    const joelho = junta(quadril, 0, -.46); joelho.add(capsula(.075, .32, meia));
-    bola(.09, luva, joelho, 0, -.47, .06).scale.set(.95, .7, 1.7);
-    return { quadril, joelho, l };
-  });
-  raiz.scale.setScalar(1.12);
-  return { raiz, corpo, braco, perna };
-}
 
 function texturaBola() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d')!;
@@ -45,20 +22,46 @@ function texturaBola() {
 }
 
 export class Penalti {
-  private gk = goleiro(); private bola: THREE.Mesh; private rastro: THREE.Mesh[] = []; private rede: THREE.LineSegments; private base: Float32Array;
+  private bola: THREE.Mesh; private rastro: THREE.Mesh[] = []; private rede: THREE.LineSegments; private base: Float32Array; private gkX = 0;
   private fogos: THREE.Points; private vel = new THREE.Vector3(); private fase: 'parado' | 'voo' | 'solto' = 'parado';
   private chute!: Chute; private t = 0; private dur = .6; private pulo = { x: 0, y: 1, espera: .2, vai: 0, olha: false };
   private batida = { x: 0, y: 1, t: 99 }; private fim: Fim | null = null; private jaBateu = false; private fogoT = 99;
+  private defende = false; private dificil = false; private lenta = 0; private jaLenta = false; private tremor = 0;
+  private ajuste = new THREE.Vector3(); private composer: EffectComposer | null = null; private tela = '';
   /** -1 a 1: lado que o batedor está mirando há tempo (o goleiro dá um passo). */
   mira = 0; nivel = 0;
   aoFim: (f: Fim) => void = () => {}; aoSom: (s: Som) => void = () => {};
 
-  constructor(private arena: Arena3D) {
+  static async criar(arena: Arena3D) { return new Penalti(arena, await carregarGoleiro()); }
+
+  /** Tom de cinema, sombras suaves e brilho nos refletores e LEDs (sem brilho em aparelho fraco). */
+  private cinema() {
+    const r = this.arena.render; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.3;
+    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+    if ((navigator.hardwareConcurrency ?? 4) <= 4) return;
+    const c = new EffectComposer(r, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
+    c.addPass(new RenderPass(this.arena.cena, this.arena.cam)); c.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), .38, .45, .92)); c.addPass(new OutputPass());
+    this.composer = c;
+    this.arena.pintar = () => {
+      const t = r.getSize(new THREE.Vector2()), dpr = r.getPixelRatio(), chave = `${t.x}x${t.y}@${dpr}`;
+      if (chave !== this.tela) { this.tela = chave; c.setPixelRatio(dpr); c.setSize(t.x, t.y); }
+      c.render();
+    };
+  }
+  destruir() { this.arena.pintar = null; this.composer?.passes.forEach((q) => q.dispose()); this.composer?.dispose(); }
+
+  private constructor(private arena: Arena3D, private gk: Goleiro) {
+    this.cinema();
     const cena = arena.cena;
     cena.children.filter((o) => (o as THREE.LineSegments).isLineSegments).forEach((o) => cena.remove(o));
-    cena.add(new THREE.HemisphereLight(0xffffff, 0x1d3a1d, 2.1)); const sol = new THREE.DirectionalLight(0xfff2cc, 1.4); sol.position.set(6, 12, -30); cena.add(sol);
+    cena.add(new THREE.HemisphereLight(0xdfeaff, 0x1d3a1d, 1.5));
+    const sol = new THREE.DirectionalLight(0xfff2d8, 2.2); sol.position.set(7, 14, Z + 16); sol.target.position.set(0, 0, Z + 4); sol.castShadow = true;
+    sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 4; sol.shadow.bias = -.0004; Object.assign(sol.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 40 }); cena.add(sol, sol.target);
+    // Luz de recorte: os refletores atrás do gol contornam o goleiro
+    for (const x of [-14, 14]) { const l = new THREE.DirectionalLight(0xbfdcff, 2.6); l.position.set(x, 9, Z - 10); l.target.position.set(0, 1, Z); cena.add(l, l.target); }
+    const chao = new THREE.Mesh(new THREE.PlaneGeometry(20, 18), new THREE.ShadowMaterial({ opacity: .42 })); chao.rotation.x = -Math.PI / 2; chao.position.set(0, .04, Z + 7); chao.receiveShadow = true; cena.add(chao);
     const branco = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x777777, roughness: .25, metalness: .35 });
-    const trave = (comp: number, x: number, y: number, deitada = false) => { const q = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, comp, 20), branco); q.position.set(x, y, Z); if (deitada) q.rotation.z = Math.PI / 2; cena.add(q); };
+    const trave = (comp: number, x: number, y: number, deitada = false) => { const q = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, comp, 20), branco); q.position.set(x, y, Z); q.castShadow = true; if (deitada) q.rotation.z = Math.PI / 2; cena.add(q); };
     trave(ALT, -MEIA, ALT / 2); trave(ALT, MEIA, ALT / 2); trave(MEIA * 2 + .26, 0, ALT, true);
     // Rede: fundo, teto e laterais em malha de linhas
     const p: number[] = [], passo = .24;
@@ -78,23 +81,26 @@ export class Penalti {
     const tl = new THREE.CanvasTexture(c); tl.colorSpace = THREE.SRGBColorSpace; tl.anisotropy = 8;
     const led = new THREE.Mesh(new THREE.PlaneGeometry(17, .8), new THREE.MeshBasicMaterial({ map: tl, fog: false })); led.position.set(0, .75, Z - 4.6); cena.add(led);
     this.gk.raiz.position.set(0, 0, Z + .35); cena.add(this.gk.raiz);
-    this.bola = new THREE.Mesh(new THREE.SphereGeometry(R, 28, 20), new THREE.MeshLambertMaterial({ map: texturaBola(), emissive: 0x333333 })); cena.add(this.bola);
+    this.bola = new THREE.Mesh(new THREE.SphereGeometry(R, 28, 20), new THREE.MeshLambertMaterial({ map: texturaBola(), emissive: 0x333333 })); this.bola.castShadow = true; cena.add(this.bola);
     for (let i = 0; i < 16; i++) { const q = new THREE.Mesh(new THREE.SphereGeometry(R * (1 - i / 18), 8, 6), new THREE.MeshBasicMaterial({ color: 0xf5c400, transparent: true, opacity: .4 * (1 - i / 16), blending: THREE.AdditiveBlending, depthWrite: false })); q.visible = false; this.rastro.push(q); cena.add(q); }
     const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(360 * 3), 3));
     this.fogos = new THREE.Points(fg, new THREE.PointsMaterial({ color: 0xffd21f, size: .22, transparent: true })); this.fogos.visible = false; this.fogos.frustumCulled = false; cena.add(this.fogos);
     this.repor();
   }
 
-  repor() { this.fase = 'parado'; this.fim = null; this.t = 0; this.mira = 0; this.jaBateu = false; this.bola.position.set(0, R, MARCA); this.rastro.forEach((q) => (q.visible = false)); this.gk.raiz.position.x = 0; }
+  repor() { this.fase = 'parado'; this.fim = null; this.t = 0; this.mira = 0; this.jaBateu = false; this.defende = this.dificil = this.jaLenta = false; this.lenta = 0; this.ajuste.set(0, 0, 0); this.bola.position.set(0, R, MARCA); this.rastro.forEach((q) => (q.visible = false)); this.gkX = 0; }
 
   chutar(c: Chute) {
     if (this.fase !== 'parado') return;
     this.chute = c; this.fase = 'voo'; this.t = 0; this.dur = (11 / (c.kmh / 3.6)) * 1.5;
     this.rastro.forEach((q) => (q.material as THREE.MeshBasicMaterial).color.setHex(c.q === 'verde' ? 0x00f0ff : 0xf5c400));
-    // IA: acerta o canto com mais frequência a cada gol; se errar, cai para o outro lado ou fica
-    const fora = Math.abs(c.x) > MEIA + .5 || c.y > ALT + .4, leu = Math.random() < .34 + this.nivel * .09 + (this.mira && Math.sign(c.x) === Math.sign(this.mira) ? .12 : 0);
-    const x = leu ? c.x + (Math.random() - .5) * .8 : (Math.random() < .3 ? 0 : -Math.sign(c.x || 1) * (1.6 + Math.random() * 2));
-    this.pulo = { x: Math.max(-4, Math.min(4, x)), y: leu ? Math.min(2.7, c.y) : .5 + Math.random() * 1.8, espera: Math.max(.05, .2 - this.nivel * .03), vai: 0, olha: fora && Math.random() < .8 };
+    // Goleiro paredão: chute fraco, no meio ou fora do verde é defendido 8 em cada 10
+    const noGol = Math.abs(c.x) < MEIA - R && c.y < ALT - R, angulo = Math.abs(c.x) > 3.2 && c.y > 2, ruim = c.q !== 'verde' || c.kmh < 80 || Math.abs(c.x) < 1.8;
+    this.defende = noGol && Math.random() < (ruim ? .8 : angulo ? .12 : .22 + this.nivel * .06);
+    this.dificil = this.defende ? !ruim || Math.abs(c.x) > 3 || c.kmh >= 90 : noGol && angulo;
+    // Vai na bola se for defender; se não, chega curto ou cai para o outro lado
+    const fora = !noGol && (Math.abs(c.x) > MEIA + .5 || c.y > ALT + .4), curto = Math.abs(c.x) > 2 ? c.x - Math.sign(c.x) * 1.8 : -Math.sign(c.x || 1) * 2.4;
+    this.pulo = { x: this.defende ? c.x : curto, y: this.defende ? c.y : .5 + Math.random() * 1.6, espera: Math.max(.05, .16 - this.nivel * .02), vai: 0, olha: fora && Math.random() < .8 };
   }
 
   private caminho(u: number, v: THREE.Vector3) {
@@ -108,19 +114,21 @@ export class Penalti {
   private chegar() {
     const b = this.bola.position, antes = this.caminho(.96, new THREE.Vector3());
     this.vel.subVectors(b, antes).divideScalar(.04 * this.dur); this.fase = 'solto'; this.t = 0;
-    const gk = this.gk.raiz.position, mao = new THREE.Vector3(), perto = this.gk.braco.some((a) => a.mao.getWorldPosition(mao).distanceTo(b) < .55)
-      || (() => { const l = new THREE.Line3(new THREE.Vector3(gk.x, gk.y + .2, b.z), this.gk.braco[0].mao.getWorldPosition(mao).clone().lerp(this.gk.braco[1].mao.getWorldPosition(new THREE.Vector3()), .5).setZ(b.z)); return l.closestPointToPoint(b, true, new THREE.Vector3()).distanceTo(b) < .5; })();
+    const gk = this.gk.raiz.position;
     const poste = Math.abs(Math.abs(b.x) - MEIA) < R + .13 && b.y < ALT + R, travessao = Math.abs(b.y - ALT) < R + .13 && Math.abs(b.x) < MEIA + R;
     if (poste || travessao) {
       const n = new THREE.Vector3(poste ? b.x - Math.sign(b.x) * MEIA : 0, poste ? 0 : b.y - ALT, .16).normalize();
-      this.vel.addScaledVector(n, -1.65 * this.vel.dot(n)).multiplyScalar(.62); b.addScaledVector(n, .1); this.jaBateu = true; this.aoSom('trave'); return;
+      this.vel.addScaledVector(n, -1.65 * this.vel.dot(n)).multiplyScalar(.62); b.addScaledVector(n, .1); this.jaBateu = true; this.tremor = .14; this.aoSom('trave'); return;
     }
-    const dentro = Math.abs(b.x) < MEIA && b.y < ALT;
-    if (perto && dentro) { this.vel.set((b.x - gk.x) * 3 + (Math.random() - .5) * 3, 2 + Math.random() * 3, Math.abs(this.vel.z) * .35); this.aoSom('luva'); this.terminar('defesa'); }
+    if (this.defende) {
+      this.tremor = .09; this.vel.set((b.x - gk.x) * 3 + (Math.random() - .5) * 3, 2 + Math.random() * 3, Math.abs(this.vel.z) * .35); this.aoSom('luva'); this.terminar('defesa'); }
   }
 
-  quadro(t: number, dt: number) {
+  quadro(t: number, real: number) {
     const b = this.bola.position, k = this.gk;
+    // Câmera lenta (0,35x por 0,8 s) na defesa difícil ou na bola no ângulo
+    if (this.fase === 'voo' && this.dificil && !this.jaLenta && this.t / this.dur > .68) { this.jaLenta = true; this.lenta = .8; }
+    const dt = this.lenta > 0 ? real * .35 : real; this.lenta -= real;
     if (this.fase === 'voo') {
       this.t += dt; const u = Math.min(1, this.t / this.dur); this.caminho(u, b);
       this.bola.rotation.x -= dt * 14; this.bola.rotation.y += dt * this.chute.curva * 6;
@@ -144,18 +152,22 @@ export class Penalti {
 
     // Goleiro: base flexionada gingando; no chute, salta conforme altura e distância
     const voando = this.fase !== 'parado', p = this.pulo;
-    if (voando && !p.olha) p.vai = Math.min(1, p.vai + Math.max(0, dt) / (.34 - this.nivel * .025) * (this.t > p.espera || this.fase === 'solto' ? 1 : 0));
+    if (voando && !p.olha && (this.t > p.espera || this.fase === 'solto')) p.vai = Math.min(1, p.vai + dt / Math.max(.2, Math.min(.34, this.dur - p.espera)));
     if (!voando) p.vai = Math.max(0, p.vai - dt * 3);
     const v = 1 - Math.pow(1 - p.vai, 2.2), lado = Math.sign(p.x) || 1, longe = Math.min(1, Math.abs(p.x) / 2.6), baixo = p.y < 1;
-    const rot = v * longe * (baixo ? 1.45 : p.y > 2 ? .85 : 1.15);
-    const ginga = voando ? 0 : Math.sin(t * 2.6) * .35 + this.mira * .45;
-    k.raiz.position.x = voando ? (p.vai ? (p.x - lado * 2.2 * Math.sin(rot)) * v : k.raiz.position.x) : k.raiz.position.x + (ginga - k.raiz.position.x) * Math.min(1, dt * 5);
-    k.raiz.position.y = v * Math.max(0, p.y - 2.3 * Math.cos(rot));
+    const rot = v * longe * (baixo ? 1.45 : p.y > 2 ? .85 : 1.15), ginga = voando ? 0 : Math.sin(t * 2.6) * .35 + this.mira * .45;
+    k.raiz.position.z = Z + .35;
+    this.gkX = voando ? this.gkX : this.gkX + (ginga - this.gkX) * Math.min(1, dt * 5);
+    k.raiz.position.x = this.gkX * (1 - v) + (p.x - lado * 2 * Math.sin(rot)) * v;
+    k.raiz.position.y = v * Math.max(0, p.y - 2.3 * Math.cos(rot)) * longe;
     k.raiz.rotation.z = -lado * rot;
-    const dobra = (1 - v) * (.55 + Math.sin(t * 5.2) * .06), pes = v * (1 - longe) * (baixo ? 1 : 0);
-    k.corpo.position.y = 1.0 - dobra * .16 - pes * .3; k.corpo.rotation.x = dobra * .4;
-    for (const a of k.braco) { a.ombro.rotation.z = a.l * ((1 - v) * .95 + v * (longe * 2.85 + (1 - longe) * (baixo ? .8 : 2.7))); a.cotovelo.rotation.z = a.l * (1 - v) * .5; a.cotovelo.rotation.x = -(1 - v) * .9; }
-    for (const q of k.perna) { q.quadril.rotation.x = -dobra * .9; q.quadril.rotation.z = q.l * (.18 + pes * .9 + (q.l === lado ? 0 : v * longe * .35)); q.joelho.rotation.x = dobra * 1.5 + v * longe * (q.l === lado ? .1 : .7); }
+    const dobra = (1 - v) * (.55 + Math.sin(t * 5.2) * .06);
+    k.posar({ t, v, longe, lado, baixo, altura: p.y, dobra });
+    if (this.defende) {
+      // Garante a luva na bola no instante da defesa
+      if (this.fase === 'voo') { const u = Math.max(0, Math.min(1, (this.t / this.dur - .45) / .55)); this.ajuste.set(this.chute.x, this.chute.y, Z + .1).sub(k.maos(new THREE.Vector3())).multiplyScalar(u * u * (3 - 2 * u)); }
+      k.raiz.position.add(this.ajuste); k.raiz.position.y = Math.max(-.35, k.raiz.position.y);
+    }
 
     // Rede estufa onde a bola bateu e balança até parar
     this.batida.t += dt;
@@ -177,7 +189,8 @@ export class Penalti {
     } else this.fogos.visible = false;
 
     const retrato = this.arena.cam.aspect < 1;
-    this.arena.camera({ pos: [Math.sin(t * .9) * .04, (retrato ? 2.7 : 2.1) + Math.sin(t * 1.7) * .025, MARCA + (retrato ? 8.2 : 6.4)], olha: [0, retrato ? .7 : 1.1, Z] });
+    const f = this.tremor; this.tremor *= Math.exp(-real * 7);
+    this.arena.camera({ pos: [Math.sin(t * .9) * .04 + Math.sin(t * 71) * f, (retrato ? 2.7 : 2.1) + Math.sin(t * 1.7) * .025 + Math.sin(t * 93) * f * .7, MARCA + (retrato ? 8.2 : 6.4)], olha: [0, retrato ? .7 : 1.1, Z] });
   }
 
   /** Ponto da tela (-1 a 1) levado ao plano do gol. */

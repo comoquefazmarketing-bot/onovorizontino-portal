@@ -436,6 +436,8 @@ export class Arena3D {
   private falhar = () => { if (this.falhou || !this.vivo) return; this.falhou = true; cancelAnimationFrame(this.raf); this.aoFalhar(); };
   aoQuadro: (t: number, dt: number) => void = () => {};
   tempo = 0;
+  /** Quem usa a cena pode desenhar por conta própria (pós-processamento). */
+  pintar: (() => void) | null = null;
 
   constructor(private canvas: HTMLCanvasElement) {
     const leve = (navigator.hardwareConcurrency ?? 4) <= 4;
@@ -563,7 +565,7 @@ export class Arena3D {
       const o = k - .42; const mat = c.onda.material as THREE.MeshBasicMaterial; if (o > 0 && o < .9) { c.onda.scale.setScalar(2 + saida(o / .9) * 13); mat.opacity = 1 - o / .9; } else mat.opacity = 0;
     }
     if (this.papel) { const p = this.papel.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { let y = p.getY(i) - dt * (5 + (i % 7)); if (y < 0) y = 55; p.setXYZ(i, p.getX(i) + Math.sin(t * 2 + i) * dt * 2.4, y, p.getZ(i)); } p.needsUpdate = true; }
-    this.render.render(this.cena, this.cam);
+    if (this.pintar) this.pintar(); else this.render.render(this.cena, this.cam);
   }
 
   iniciar() {

@@ -21,9 +21,11 @@ export default function Penaltis() {
   const [estado, setEstado] = useState<'carregando' | 'pronto' | 'erro'>('carregando');
   const [placar, setPlacar] = useState<Fim[]>([]);
   const [aviso, setAviso] = useState<{ texto: string; sub: string } | null>(null);
-  const [semLogin, setSemLogin] = useState(false);
+  const [xp, setXp] = useState(0);
+  const fila = useRef(Promise.resolve());
   const livre = useRef(true), feitos = useRef<Fim[]>([]), ultimo = useRef(''), espera = useRef<ReturnType<typeof setTimeout> | null>(null);
   useExposicao(caixa, 'arena_3d', estado === 'pronto');
+  const somarXp = (acao: 'penalti_gol' | 'penalti_bonus', ref?: string) => { fila.current = fila.current.then(() => ganharXp(acao, ref)).then((x) => setXp((t) => t + x)); };
 
   useEffect(() => {
     const el = caixa.current; if (!el) return;
@@ -34,7 +36,7 @@ export default function Penaltis() {
       try {
         const [{ Arena3D }, { Penalti }] = await Promise.all([import('@/lib/tigre-fc/arena3d'), import('@/lib/tigre-fc/penalti3d')]);
         if (!vivo) return;
-        el.prepend(canvas); const a = new Arena3D(canvas), p = new Penalti(a); jogo.current = p;
+        el.prepend(canvas); const a = new Arena3D(canvas), p = await Penalti.criar(a); if (!vivo) { a.destruir(); return; } jogo.current = p;
         a.aoFalhar = () => setEstado('erro'); a.luzes([1, 1, 1, 1]); a.mostrarTelao('PÊNALTI NO JORJÃO');
         a.aoQuadro = (t, dt) => {
           p.quadro(t, dt);
@@ -45,15 +47,17 @@ export default function Penaltis() {
         p.aoFim = (f) => {
           const n = feitos.current.length + 1; feitos.current = [...feitos.current, f]; setPlacar(feitos.current);
           setAviso({ texto: TEXTO[f], sub: ultimo.current }); a.mostrarTelao(TEXTO[f]);
-          if (f === 'gol') { p.nivel++; a.festa(1); som.gol(); ganharXp('penalti_gol', String(n)).then((x) => { if (!x) setSemLogin(true); }); }
+          if (f === 'gol') { p.nivel++; a.festa(1); som.gol(); somarXp('penalti_gol', String(n)); }
           else { a.festa(.3); som.quase(); }
+          // Bônus entra depois do último gol ser gravado
+          if (n === 5 && feitos.current.filter((x) => x === 'gol').length >= 4) somarXp('penalti_bonus');
           espera.current = setTimeout(() => {
             setAviso(null);
             if (n < 5) { p.repor(); a.festa(.35); livre.current = true; som.apito(); }
-          }, 2200);
+          }, 2700);
         };
         a.desenhar(0); a.iniciar(); setEstado('pronto');
-        limpar = () => { a.destruir(); canvas.remove(); };
+        limpar = () => { p.destruir(); a.destruir(); canvas.remove(); };
       } catch { canvas.remove(); setEstado('erro'); }
     })();
     return () => { vivo = false; if (espera.current) clearTimeout(espera.current); destrave(); limpar(); };
@@ -94,7 +98,7 @@ export default function Penaltis() {
   };
 
   const gols = placar.filter((f) => f === 'gol').length, acabou = placar.length === 5 && !aviso;
-  const denovo = () => { const j = jogo.current; if (!j) return; feitos.current = []; setPlacar([]); j.nivel = 0; j.repor(); livre.current = true; som.apito(); };
+  const denovo = () => { const j = jogo.current; if (!j) return; feitos.current = []; setPlacar([]); setXp(0); j.nivel = 0; j.repor(); livre.current = true; som.apito(); };
 
   return (
     <main className="bg-black text-white">
@@ -122,7 +126,7 @@ export default function Penaltis() {
             <div className="w-full max-w-sm rounded-2xl border border-yellow-500/50 bg-[#0D1117] p-6 text-center">
               <div className="text-5xl font-black italic text-yellow-400">{gols}/5</div>
               <p className="mt-2 font-black uppercase">{gols >= 3 ? 'Noite de artilheiro!' : 'O goleiro levou essa.'}</p>
-              {gols > 0 && <p className="mt-1 text-sm text-zinc-300">{semLogin ? <Link href="/tigre-fc/entrar" className="underline">Entre no Tigre FC para somar XP (até 125 por dia)</Link> : `+${gols * 25} XP no ranking`}</p>}
+              {gols > 0 && <p className="mt-1 text-sm text-zinc-300">{xp ? `+${xp} XP no ranking` : <Link href="/tigre-fc/entrar" className="underline">Entre no Tigre FC para somar XP (até 100 por dia)</Link>}</p>}
               {gols >= 3 && (
                 <div className="mt-4 rounded-xl border border-orange-500/60 bg-[#120805] p-4">
                   <div className="text-[11px] font-bold text-zinc-400">Publicidade</div>

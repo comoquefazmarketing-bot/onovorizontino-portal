@@ -5,7 +5,7 @@ export type Acao = 'primeiro_login' | 'login_diario' | 'voto_mercado' | 'time_so
   | 'escalou_rodada' | 'sequencia_5' | 'cravou_placar' | 'leitura_perfeita' | 'tigre_do_dia' | 'tigre_do_dia_rapido' | 'boato_palpite' | 'boato_acerto'
   | 'duelo_aceito' | 'duelo_vitoria' | 'convite_amigo' | 'convite_aceito' | 'app_instalado' | 'mandar_moral' | 'enquete' | 'nota_jogo'
   | 'primeiros_passos' | 'celular_cadastrado' | 'bomdia_email'
-  | 'penalti_gol' | 'convite_ativo' | 'convite_estreia' | 'seq_3' | 'seq_7' | 'seq_14' | 'seq_30';
+  | 'penalti_gol' | 'penalti_bonus' | 'convite_ativo' | 'convite_estreia' | 'seq_3' | 'seq_7' | 'seq_14' | 'seq_30';
 
 export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: string }> = {
   primeiro_login: { xp: 50, rotulo: 'Boas-vindas ao Tigre FC' },
@@ -35,7 +35,8 @@ export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: strin
   // Missões "Torcedor conectado": uma vez por conta (ref 'v1'), só o servidor concede.
   celular_cadastrado: { xp: 100, rotulo: 'Missão: celular cadastrado' },
   bomdia_email:   { xp: 100, rotulo: 'Missão: Bom dia, Tigre no e-mail' },
-  penalti_gol:    { xp: 25, limiteDia: 5, rotulo: 'Gol no Pênalti no Jorjão' },
+  penalti_gol:    { xp: 15, limiteDia: 5, rotulo: 'Gol no Pênalti no Jorjão' },
+  penalti_bonus:  { xp: 25, limiteDia: 1, rotulo: 'Bônus: 4 ou 5 gols no Pênalti' },
   convite_ativo:  { xp: 75, rotulo: 'Seu convidado começou a jogar' },
   convite_estreia: { xp: 25, rotulo: 'Estreia no Tigre FC (convite)' },
   // Sequência de dias com check-in: cada marco paga uma vez por sequência (ref = dia em que a sequência começou).
@@ -105,7 +106,7 @@ export const MISSOES_UNICAS: { acao: Acao; titulo: string; texto: string; icone:
 ];
 
 /** Ações que o navegador pode reportar (as outras só o servidor concede). */
-export const ACOES_CLIENTE: Acao[] = ['time_sonhos', 'leitura', 'app_instalado', 'penalti_gol'];
+export const ACOES_CLIENTE: Acao[] = ['time_sonhos', 'leitura', 'app_instalado', 'penalti_gol', 'penalti_bonus'];
 
 // ── Níveis ─────────────────────────────────────────────────────────────────
 /** XP acumulado necessário para chegar ao nível n (nível 1 = 0 XP). */

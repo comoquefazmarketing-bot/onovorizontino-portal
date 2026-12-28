@@ -49,6 +49,11 @@ export async function POST(req: NextRequest) {
     ref = body.ref!;
   }
   try {
+    if (acao === 'penalti_bonus') { // só com 4 gols gravados hoje
+      await garantirSchema();
+      const [g] = await sql(`SELECT count(*) AS n FROM tfc_xp_eventos WHERE usuario_id = $1 AND acao = 'penalti_gol' AND criado_em >= $2::timestamptz`, [s.uid, inicioDoDiaSP(diaSP())]);
+      if (Number(g?.n ?? 0) < 4) return NextResponse.json({ ok: true, ganho: 0 });
+    }
     const r = await darXp(s.uid, acao, ref);
     if (!r.ganho && acao === 'leitura') {
       const st = await situacaoLeitura(s.uid, ref).catch(() => null);

@@ -1,0 +1,93 @@
+// Goleiro humanoide (public/models/goalkeeper.glb: "Xbot" dos exemplos do three.js, esqueleto Mixamo).
+// O uniforme é pintado por osso com materiais PBR; as poses apontam cada osso para uma direção no espaço do goleiro.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+
+const ALTURA = 2.05;
+export type Pose = {
+  t: number; v: number; longe: number; lado: number; baixo: boolean; altura: number; dobra: number;
+};
+
+const MATERIAIS = () => [
+  new THREE.MeshPhysicalMaterial({ color: 0x00a870, roughness: .78, sheen: .6, sheenColor: new THREE.Color(0x7dffd0), sheenRoughness: .5 }), // 0 camisa
+  new THREE.MeshStandardMaterial({ color: 0x0c0e12, roughness: .85 }), // 1 calção
+  new THREE.MeshStandardMaterial({ color: 0xb57a55, roughness: .62 }), // 2 pele
+  new THREE.MeshPhysicalMaterial({ color: 0xf4f6f8, roughness: .5, clearcoat: .35, clearcoatRoughness: .55 }), // 3 luva de látex
+  new THREE.MeshStandardMaterial({ color: 0xf2bd00, roughness: .9 }), // 4 meia
+  new THREE.MeshPhysicalMaterial({ color: 0x111216, roughness: .28, clearcoat: 1, clearcoatRoughness: .2 }), // 5 chuteira
+  new THREE.MeshStandardMaterial({ color: 0x1b120c, roughness: .9 }), // 6 cabelo
+];
+const parte = (osso: string) => /Hand/.test(osso) ? 3 : /Head|Neck|Eye/.test(osso) ? 2 : /Foot|Toe/.test(osso) ? 5 : /UpLeg|Hips/.test(osso) ? 1 : /Leg/.test(osso) ? 4 : 0;
+
+/** Reparte os triângulos em grupos de material conforme o osso que mais pesa em cada um. */
+function vestir(m: THREE.SkinnedMesh, mats: THREE.Material[]) {
+  const g = m.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, n = g.attributes.position.count;
+  const por = new Array<number>(n), cabeca: [number, number][] = [], v = new THREE.Vector3();
+  let min = Infinity, max = -Infinity;
+  for (let i = 0; i < n; i++) {
+    let k = 0; for (let j = 1; j < 4; j++) if (sw.getComponent(i, j) > sw.getComponent(i, k)) k = j;
+    por[i] = parte(m.skeleton.bones[si.getComponent(i, k)].name);
+    if (por[i] === 2) { m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld); cabeca.push([i, v.y]); min = Math.min(min, v.y); max = Math.max(max, v.y); }
+  }
+  for (const [i, y] of cabeca) if (y > min + (max - min) * .72) por[i] = 6;
+  const idx = g.index!, grupos: number[][] = mats.map(() => []);
+  for (let i = 0; i < idx.count; i += 3) { const a = idx.getX(i); grupos[por[a]].push(a, idx.getX(i + 1), idx.getX(i + 2)); }
+  g.setIndex(grupos.flat()); g.clearGroups();
+  let ini = 0; grupos.forEach((l, k) => { g.addGroup(ini, l.length, k); ini += l.length; });
+  m.material = mats; m.castShadow = true; m.frustumCulled = false;
+}
+
+export async function carregarGoleiro() {
+  const gltf = await new GLTFLoader().loadAsync('/models/goalkeeper.glb');
+  const modelo = gltf.scene, raiz = new THREE.Group(), corpo = new THREE.Group();
+  corpo.add(modelo); raiz.add(corpo);
+  modelo.updateMatrixWorld(true);
+  const caixa = new THREE.Box3().setFromObject(modelo);
+  modelo.scale.multiplyScalar(ALTURA / (caixa.max.y - caixa.min.y)); modelo.updateMatrixWorld(true);
+  modelo.position.y -= new THREE.Box3().setFromObject(modelo).min.y;
+  raiz.updateMatrixWorld(true);
+  const mats = MATERIAIS(), ossos: Record<string, THREE.Bone> = {};
+  modelo.traverse((o) => {
+    if ((o as THREE.Bone).isBone) ossos[o.name.replace(/^mixamorig:?/, '')] = o as THREE.Bone;
+    if ((o as THREE.SkinnedMesh).isSkinnedMesh) vestir(o as THREE.SkinnedMesh, mats);
+  });
+  const repouso = Object.values(ossos).map((b) => [b, b.quaternion.clone()] as const);
+
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), q = new THREE.Quaternion(), qm = new THREE.Quaternion(), qp = new THREE.Quaternion(), qr = new THREE.Quaternion();
+  /** Gira o osso até o filho apontar para (x, y, z) no espaço do goleiro. */
+  const apontar = (osso: string, filho: string, x: number, y: number, z: number) => {
+    const o = ossos[osso], f = ossos[filho]; if (!o || !f) return;
+    o.updateWorldMatrix(true, true);
+    const atual = f.getWorldPosition(b).sub(o.getWorldPosition(a)).normalize();
+    q.setFromUnitVectors(atual, new THREE.Vector3(x, y, z).normalize().applyQuaternion(raiz.getWorldQuaternion(qr)));
+    o.quaternion.copy(o.parent!.getWorldQuaternion(qp).invert().multiply(q.multiply(o.getWorldQuaternion(qm))));
+  };
+  const mix = (x: number, y: number, k: number) => x + (y - x) * k;
+
+  return {
+    raiz,
+    posar({ t, v, longe, lado, baixo, altura, dobra }: Pose) {
+      for (const [o, r] of repouso) o.quaternion.copy(r);
+      const pes = v * (1 - longe) * (baixo ? 1 : 0), ginga = Math.sin(t * 5.2) * .05 * (1 - v);
+      corpo.position.y = -dobra * .24 - pes * .2;
+      apontar('Spine', 'Spine1', 0, 1, dobra * .55);
+      // Braços: prontos à frente; no salto, esticados acima da cabeça (ou na altura da bola, no meio)
+      const meioY = Math.max(-.9, Math.min(1, (altura - 1.5) * 1.4)), frente = (1 - longe) * (1 - pes);
+      for (const [nome, l] of [['Left', 1], ['Right', -1]] as const) {
+        const sx = mix(l * mix(.14, .22, frente), l * .8, pes), sy = mix(mix(1, meioY, frente), -.55, pes), sz = mix(.08, .75, frente);
+        apontar(`${nome}Arm`, `${nome}ForeArm`, mix(l * .7, sx, v), mix(-.62 + ginga, sy, v), mix(.32, sz, v));
+        apontar(`${nome}ForeArm`, `${nome}Hand`, mix(l * .3, sx * .7, v), mix(.08, sy, v), mix(1, sz + .1, v));
+        const solta = l === lado ? 0 : v * longe;
+        apontar(`${nome}UpLeg`, `${nome}Leg`, l * (.2 + pes * .9 + solta * .15), -1, dobra * .75 + solta * .35);
+        apontar(`${nome}Leg`, `${nome}Foot`, l * (.02 + pes * .2), -1, -dobra * .85 - solta * .9);
+      }
+      raiz.updateMatrixWorld(true);
+    },
+    /** Ponto entre as duas mãos, no mundo. */
+    maos(alvo: THREE.Vector3) {
+      ossos.LeftHand.getWorldPosition(a); ossos.RightHand.getWorldPosition(b);
+      return alvo.addVectors(a, b).multiplyScalar(.5);
+    },
+  };
+}
+export type Goleiro = Awaited<ReturnType<typeof carregarGoleiro>>;
