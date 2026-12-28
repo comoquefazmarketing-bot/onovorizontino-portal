@@ -23,6 +23,15 @@ export function segredoConfere(req: NextRequest, variaveis: string[], corpo?: st
   return recebidos.some((r) => segredos.some((s) => igual(r, s)));
 }
 
+/**
+ * Chamada do agendador da Vercel: ela manda o CRON_SECRET do projeto, qualquer que seja o tamanho. Sem a variável, ninguém passa.
+ * Só para rotas de cron com trava própria (idempotentes); as demais usam segredoConfere, que exige 16 caracteres.
+ */
+export function cronConfere(req: NextRequest): boolean {
+  const segredo = (process.env.CRON_SECRET ?? '').trim();
+  return Boolean(segredo) && igual((req.headers.get('authorization') ?? '').trim(), `Bearer ${segredo}`);
+}
+
 /** Identificador do cliente (hash do IP, nunca o IP em claro). */
 export function idCliente(req: NextRequest) {
   const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || req.headers.get('x-real-ip') || 'anon';

@@ -1,14 +1,17 @@
 // Cron da Vercel a cada 10 min: matéria nova ou alerta quente do Radar convoca a reunião extraordinária (máx. 1 a cada 4 h).
 // Entre 9h e 12h também recupera a diária, se a das 9h falhou. Exige CRON_SECRET (falha fechada).
 import { NextRequest, NextResponse } from 'next/server';
-import { segredoConfere } from '@/lib/seguranca';
+import { cronConfere } from '@/lib/seguranca';
 import { reuniaoDiaria, reuniaoQuente } from '@/lib/board-meeting';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 300;
 
 export async function GET(req: NextRequest) {
-  if (!segredoConfere(req, ['CRON_SECRET'])) return NextResponse.json({ ok: false }, { status: 401 });
+  if (!cronConfere(req)) {
+    console.warn(`[board] chamada recusada · CRON_SECRET ${process.env.CRON_SECRET ? 'não confere' : 'ausente'}`);
+    return NextResponse.json({ ok: false }, { status: 401 });
+  }
   try {
     const h = Number(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hourCycle: 'h23' }));
     const diaria = h >= 9 && h < 12 ? await reuniaoDiaria() : null;
