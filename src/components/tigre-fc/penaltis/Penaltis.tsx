@@ -91,7 +91,8 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
     let i = ps.length - 1; while (i > 0 && b.t - ps[i].t < 140) i--;
     const vel = Math.max(comp / H / Math.max(.12, (b.t - a.t) / 1000), Math.hypot(b.x - ps[i].x, b.y - ps[i].y) / H / Math.max(.05, (b.t - ps[i].t) / 1000));
     const alvo = j.alvo((b.x / W) * 2 - 1, 1 - (b.y / H) * 2);
-    const kmh = Math.round(Math.max(58, Math.min(125, 58 + vel * 32)));
+    const kmh = Math.round(Math.min(125, (falta ? 88 : 58) + vel * (falta ? 22 : 32)));
+    if (falta) alvo.y = Math.min(4.2, alvo.y);
     const top = falta ? Math.max(0, Math.min(1, (a.y - j.naTela().y * H) / 45)) : 0;
     return { ...alvo, curva: Math.max(-2.6, Math.min(2.6, (desvio / corda) * 9)), kmh, top };
   };

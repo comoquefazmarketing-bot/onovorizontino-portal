@@ -114,7 +114,7 @@ export class Penalti {
     for (let n = 0; n < 9; n++) {
       v0.subVectors(mira, inicio).setLength(rapidez); p.copy(inicio); v.copy(v0); chega = 0;
       while (p.z > Z && chega < 3) { this.integrar(p, v, w, 1 / 240); chega += 1 / 240; }
-      if (n < 8) { mira.x += x - p.x; mira.y = Math.min(14, mira.y + y - p.y); }
+      if (n < 8) { mira.x += x - p.x; mira.y = Math.min(inicio.y + Math.hypot(x - inicio.x, Z - inicio.z) * .5, mira.y + y - p.y); }
     }
     return { v0, giro: w, dur: chega, x: p.x, y: p.y };
   }
