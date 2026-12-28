@@ -10,6 +10,7 @@ import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d
 import { interpretar, interpretarPedido } from './comandos';
 import { proximaConversa } from './conversas';
 import SetorMarketing from './SetorMarketing';
+import SalaReuniao from './SalaReuniao';
 import { linkPermitido, type Relatorio } from '@/lib/escritorio-relatorios';
 
 type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string; setor?: string; acionadaEm?: string; execucao?: string };
@@ -51,6 +52,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   const naSala = useRef<Set<string>>(new Set());
   const [pausados, setPausados] = useState<Set<string>>(new Set());
   const [jogo, setJogo] = useState(false);
+  const [atasNovas, setAtasNovas] = useState(0);
   const palco = useRef<HTMLDivElement>(null);
   const cena = useRef<Cena | null>(null);
   const etiquetas = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -66,6 +68,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
       if (r.status === 403) { setAcesso('negado'); return; }
       const d = await r.json();
       if (d.ok) setLeitura(d);
+      fetch('/api/admin/board-meeting', { cache: 'no-store' }).then((x) => x.json()).then((x) => { if (x.ok) setAtasNovas(x.naoLidas); }).catch(() => undefined);
     } catch { avisar(false, 'Não consegui ler o status agora.'); } finally { setLendo(false); }
   }, []);
 
@@ -194,6 +197,8 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     }
   }, [status, porAgente, trabalhando, abertas.length, cenaPronta, tl, demo]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => { if (cenaPronta) cena.current?.ataNova?.(atasNovas > 0); }, [atasNovas, cenaPronta]);
+
   const abrir = (id: string) => { setSel(id); setTexto(''); cena.current?.focar(id); };
   const vista = (v: string) => { setSel(null); cena.current?.vista(v); };
 
@@ -314,6 +319,9 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           <button key={m.id} ref={(e) => { etiquetas.current[m.id] = e; }} type="button" onClick={() => abrir('marketing')}
             className="absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 bg-black px-1.5 py-0.5 text-left text-[10px] font-black leading-tight shadow-md transition-opacity sm:px-2 sm:text-[13px]" style={{ opacity: 0, borderColor: m.cor, color: m.cor }}>★ {m.nome}<span className="block text-[9px] text-white sm:text-[10px]">{m.cargo}</span></button>
         ))}
+        <button ref={(e) => { etiquetas.current.reuniao = e; }} type="button" onClick={() => abrir('reuniao')} style={{ opacity: 0 }}
+          className={`absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 px-2 py-1 text-[11px] font-black shadow-lg sm:text-[13px] ${atasNovas ? 'border-[#7cff3a] bg-black text-[#7cff3a] shadow-[0_0_18px_#7cff3a]' : 'border-black bg-white text-black'}`}>
+          {atasNovas > 0 && <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#7cff3a] motion-safe:animate-pulse" />}{atasNovas ? 'Nova Ata Disponível' : 'Sala de Reunião'}</button>
         <button ref={(e) => { etiquetas.current.chefe = e; }} type="button" onClick={() => abrir('chefe')} style={{ opacity: 0 }}
           className="absolute left-0 top-0 rounded-lg border-2 border-black bg-yellow-400 px-3 py-1 text-[13px] font-black text-black shadow-lg">♛ Sala do Felipe{baloes.chefe && <Balao texto={baloes.chefe} />}</button>
       </div>
@@ -344,6 +352,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           <Chip forte onClick={() => abrir('chefe')}>♛ Minha sala</Chip>
           <Chip forte={novosNaMesa > 0} onClick={() => abrir('chefe')}>📥 Minha mesa{novosNaMesa ? ` · ${novosNaMesa} novo${novosNaMesa > 1 ? 's' : ''}` : ''}</Chip>
           <Chip forte onClick={() => abrir('marketing')}>💰 Marketing & Patrocínios</Chip>
+          <Chip forte={atasNovas > 0} onClick={() => abrir('reuniao')}>{atasNovas ? `🟢 Nova Ata Disponível · ${atasNovas}` : 'Sala de Reunião'}</Chip>
           <Chip onClick={() => abrir('organograma')}>Organograma</Chip>
           <Chip onClick={() => abrir('telao')}>Telão</Chip>
           {SETORES.map((s) => <Chip key={s.id} onClick={() => vista(s.id)}><span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: s.cor }} />{s.nome}</Chip>)}
@@ -494,6 +503,9 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
 
       {/* Marketing & Patrocínios */}
       {sel === 'marketing' && <Painel fechar={() => vista('geral')} largo><SetorMarketing demo={demo} /></Painel>}
+
+      {sel === 'reuniao' && <Painel fechar={() => vista('geral')} largo><SalaReuniao demo={demo} aoMudar={setAtasNovas} aoAprovar={ler}
+        reunir={(sim) => { const ids = ['duda', 'automacao', 'sentinela']; cena.current?.mover(ids, sim ? 'reuniao' : 'mesa'); cena.current?.vista('reuniao'); }} /></Painel>}
 
       {/* Telão */}
       {sel === 'telao' && (

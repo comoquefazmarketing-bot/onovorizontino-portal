@@ -68,6 +68,12 @@ limites e cache.
 - Simulação com bots (admin): `simulacao.ts`; partidas/ligas com `simulacao = true` e usuários com `bot = true`
   ficam fora de XP, conquistas, rankings reais e da contagem regressiva.
 
+### Reunião Executiva (`src/lib/board-meeting.ts`)
+
+Quatro líderes (`src/data/board-lideres.ts`) deliberam com dados reais e gravam a ata em `board_meetings` (Neon). Crons: diária às 9h
+(`/api/cron/daily-board-meeting`) e pauta quente a cada 10 min (`/api/cron/hot-board-meeting`, máx. 1 reunião a cada 4 h), ambos com `CRON_SECRET`.
+5 chamadas de IA por reunião; sem IA não há ata. Tela: Sala de Reunião em `/admin/escritorio`.
+
 ### Rede de agentes (`src/lib/rede/`, `n8n/`)
 
 n8n no PC da redação orquestra; o site guarda eventos e auditoria (`rede_*` no Neon) e decide pelo Guardião. Rotas `/api/rede/*` exigem `REDE_SECRET`.

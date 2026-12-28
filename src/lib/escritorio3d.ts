@@ -22,6 +22,7 @@ export type Escritorio = {
   focar: (id: string | null) => void;
   vista: (v: Vista) => void;
   placar: (trabalhando: number, total: number, direcoes: number) => void;
+  /** Acende a luz da Sala de Reunião quando há ata não lida (só existe no 3D). */ ataNova?: (sim: boolean) => void;
 };
 type Opcoes = { aoTocar: (id: string) => void; posicao2d: (id: string, x: number, y: number, visivel: boolean) => void; vagas?: { setor: SetorId; titulo: string }[]; metricas?: () => Promise<MetricasPainel | null> };
 type MetricasPainel = { impressoes: number; cliques: number; horas: { impressoes: number }[] };
@@ -1119,6 +1120,14 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   for (const x of [-1.9, 1.9]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.72, 1.2), mat(PRETO)); p.position.set(REU.x + x, 0.37, REU.z); cena.add(p); }
   const tvReu = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.35), new THREE.MeshBasicMaterial({ map: texturaLetreiro('  PAUTA DO DIA ⚡', '#0b0b0c', '#f5c400', 1024, 576) })); tvReu.position.set(REU.x, 1.8, REU.z - 3.15); cena.add(tvReu);
 
+  // Reunião Executiva: a sala inteira abre as atas; a moldura de luz no teto pulsa quando há ata não lida
+  const alvoReu = new THREE.Mesh(new THREE.BoxGeometry(7.6, 3, 6.4), new THREE.MeshBasicMaterial({ visible: false })); alvoReu.position.set(REU.x, 1.5, REU.z); alvoReu.userData.id = 'reuniao'; cena.add(alvoReu); salasAlvo.push(alvoReu);
+  const ancoraReu = new THREE.Object3D(); ancoraReu.position.set(REU.x, 3.5, REU.z + 3.2); cena.add(ancoraReu);
+  const luzAtaMat = mat(0x7cff3a, { em: 2 }).clone(), luzAta = new THREE.Group(); luzAta.visible = false; cena.add(luzAta);
+  for (const [w, d, x, z] of [[7.8, 0.12, 0, 3.25], [7.8, 0.12, 0, -3.25], [0.12, 6.6, 3.85, 0], [0.12, 6.6, -3.85, 0]]) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, d), luzAtaMat); b.position.set(REU.x + x, 3.05, REU.z + z); b.userData.semSombra = true; luzAta.add(b);
+  }
+
   // aquário amarelo (reforma de 23/12): piso e parede do fundo da sala de reunião em amarelo, com luminárias pendentes
   { const pisoA = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 6.2), mat(AMARELO, { ri: 0.55 })); pisoA.rotation.x = -Math.PI / 2; pisoA.position.set(REU.x, 0.011, REU.z); pisoA.userData.soRecebe = true; cena.add(pisoA);
     const tapA = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 2.6), mat(0x2a2a2d, { ri: 1 })); tapA.rotation.x = -Math.PI / 2; tapA.position.set(REU.x, 0.013, REU.z); tapA.userData.soRecebe = true; cena.add(tapA);
@@ -1399,6 +1408,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       felipe.bracoD.rotation.x = visitas ? -1.0 + Math.cos(t * 1.7) * 0.3 : -1.2 + Math.cos(t * 12) * 0.1;
     }
     if (quadroN % 6 === 0) desenharTelao(t);
+    if (luzAta.visible) luzAtaMat.emissiveIntensity = 1.4 + Math.sin(t * 3) * 1.1;
     if (quadroN % 4 === 0) desenharJogo(t);
     // vida própria: de vez em quando alguém levanta para um café ou uma pausa na descompressão (seus comandos mandam mais)
     if (!modoJogo && t > proxAuto) {
@@ -1500,6 +1510,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       };
       for (const p of postos) projetar(p.id, p.ancora, 200);
       projetar('chefe', ancoraChefe, 200);
+      projetar('reuniao', ancoraReu, 200);
       // de longe os três crachás do mezanino se abrem para não ficar um sobre o outro
       const longe = camera.position.distanceTo(controles.target) > 45;
       equipeMkt.forEach((p, i) => projetar(p.ancora.userData.id, p.ancora, 200, longe && !celular ? (i - 1) * 62 : 0, longe && celular ? (i - 1) * 12 : 0));
@@ -1533,6 +1544,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     },
     vista: (v) => { voar(VISTAS[v] ?? VISTAS.geral); },
     placar: desenharPlacar,
+    ataNova: (sim) => { luzAta.visible = sim; },
     telao: (d) => { telaoDados = d; desenharTelao(relogio.elapsedTime); },
     mover: (ids, destino) => {
       for (const id of ids) { const p = postos.find((x) => x.id === id); if (p) { p.manual = destino !== 'mesa'; p.autoVolta = 0; } }
