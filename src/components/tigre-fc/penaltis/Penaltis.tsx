@@ -167,7 +167,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
         <Link href="/tigre-fc" className="absolute right-3 top-3 z-20 rounded-lg border border-white/15 bg-[#0D1117]/90 px-3 py-2 text-xs font-black uppercase">Sair</Link>
 
         {aviso && <div role="status" className="pointer-events-none absolute inset-x-0 top-[22%] z-20 text-center drop-shadow-[0_4px_12px_rgba(0,0,0,.9)]"><div className="text-5xl font-black italic text-yellow-400 sm:text-7xl">{aviso.texto}</div><div className="mt-1 text-sm font-black uppercase tracking-widest">{aviso.sub}</div></div>}
-        {estado === 'pronto' && !placar.length && !aviso && <p className={`pointer-events-none absolute inset-x-4 ${falta ? 'bottom-36' : 'bottom-4'} z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]`}>Arraste da bola até o gol. Curve o dedo para dar efeito{falta ? ', toque na bola do canto para trivela ou folha seca' : ''} e solte com o anel verde.</p>}
+        {estado === 'pronto' && !placar.length && !aviso && <p className={`pointer-events-none absolute inset-x-4 ${falta ? 'top-24' : 'bottom-4'} z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]`}>Arraste da bola até o gol. Curve o dedo para dar efeito{falta ? ', toque na bola do canto para trivela ou folha seca' : ''} e solte com o anel verde.</p>}
         {estado === 'carregando' && <p className="absolute inset-0 grid place-items-center text-sm font-black uppercase tracking-widest text-yellow-400">Entrando no Jorjão…</p>}
         {estado === 'erro' && <p className="absolute inset-0 grid place-items-center px-6 text-center text-sm font-bold">Seu aparelho não conseguiu abrir o estádio 3D.</p>}
 
