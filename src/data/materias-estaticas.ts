@@ -6939,6 +6939,24 @@ const ROMULO_TROCA_DANILO = `
 <p>Na nossa leitura, o Tigre faz bem em não entrar num leilão contra Botafogo e clubes do exterior. O mais importante é garantir que os 30% sejam respeitados em qualquer saída. Se o negócio com o Botafogo travar até 6 de janeiro, aí sim a preferência do empresário pelo Novorizontino pode voltar a pesar.</p>
 `;
 
+const COLETIVA_O_QUE_ESPERAR = `
+<p>O <strong>Jorjão</strong> abre a semana com a palavra do comando do futebol. Nesta <strong>segunda-feira (28), às 13h30</strong>, o técnico <strong>Enderson Moreira</strong> e o diretor executivo de futebol <strong>Edgard Montemor</strong> falam à imprensa na sala Walter de Biasi, em Novo Horizonte. A informação é da assessoria do <strong>FURIA Novorizontino</strong>, e o Portal O Novorizontino estará presente.</p>
+<p>A conversa acontece a 12 dias da estreia no Paulistão, marcada para sábado, 9 de janeiro, às 16h, contra o Corinthians, na Neo Química Arena.</p>
+<h2>O elenco que chega à coletiva</h2>
+<p>Até aqui, o <a href="/mercado">Placar do Mercado</a> registra como oficiais os meias Neto Moura e Eduardo, os atacantes Perotti e Carlos Eduardo, os zagueiros Kauan Alemão, Lucas Ribeiro e Jefferson Maciel e o lateral-esquerdo Marcelo Hermes.</p>
+<p>Em 18 de dezembro, Montemor projetou de 11 a 12 nomes, segundo o site oficial do clube. A tendência é que o dirigente seja perguntado sobre quais posições ainda serão reforçadas. Na <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">entrevista exclusiva ao portal</a>, ele avisou que o clube deveria trazer dois centroavantes.</p>
+<h2>Os temas que devem aparecer</h2>
+<ul>
+  <li><strong>Zaga:</strong> o presidente Genilson Rocha Santos disse que a ida de Patrick para o São Paulo "não tem mais volta". A dúvida é como o setor será recomposto.</li>
+  <li><strong>Rômulo:</strong> o Palmeiras incluiu o meia na proposta pelo volante Danilo, do Botafogo, segundo o ge. O <a href="/noticias/romulo-botafogo-palmeiras-danilo-proposta-furia-novorizontino-30-por-cento">negócio não está fechado</a>, e o Tigre tem 30% dos direitos, segundo o presidente.</li>
+  <li><strong>Preparação:</strong> quanto do time da estreia Enderson já consegue desenhar e como serão os dias até Itaquera.</li>
+  <li><strong>Série A:</strong> será a primeira vez do Tigre na elite do Brasileiro, e o planejamento para a competição deve entrar na pauta.</li>
+</ul>
+<h2>Análise do portal (opinião)</h2>
+<p>Na opinião do portal, a coletiva vale menos por um anúncio e mais pelo recado. Com a estreia tão perto, o torcedor quer saber se o elenco estará pronto a tempo e qual é a ambição realista para a primeira Série A. Respostas claras sobre a zaga e o ataque dariam essa medida.</p>
+<p>O portal vai acompanhar a coletiva e publicar o que Enderson e Montemor disserem.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
   {
     id: 'estatica-primeira-coletiva-portal-jorjao',
@@ -9333,6 +9351,24 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     criado_em: '2026-12-27T23:20:00-03:00',
     fonte_nome: 'ge, Vox Sports e Futebol Baiano',
     fonte_url: 'https://futebolbaiano.com.br/2026/12/botafogo-rejeita-propostas-por-danilo-e-mantem-pedida-de-25-milhoes-de-euros.html',
+  },
+  {
+    id: 'estatica-coletiva-enderson-montemor-hoje-13h30-jorjao-o-que-esperar',
+    titulo: 'Coletiva hoje no Jorjão: o que esperar de Enderson e Montemor',
+    slug: 'coletiva-enderson-montemor-hoje-13h30-jorjao-o-que-esperar',
+    categoria: 'Clube',
+    resumo_ia: 'Enderson Moreira e Edgard Montemor falam nesta segunda (28), às 13h30, no Jorjão. Reforços, zaga, Rômulo e preparação para a estreia devem estar em pauta.',
+    titulo_seo: 'Coletiva no Jorjão hoje, 13h30: o que esperar do Novorizontino',
+    descricao_seo: 'Enderson Moreira e Edgard Montemor falam nesta segunda (28), às 13h30. Veja os temas esperados a 12 dias da estreia contra o Corinthians.',
+    palavras_chave: ['coletiva Novorizontino', 'Enderson Moreira', 'Edgard Montemor', 'Jorjão', 'FURIA Novorizontino'],
+    conteudo: COLETIVA_O_QUE_ESPERAR.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes.webp',
+    capa_mobile: '/img/materias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes-mobile.webp',
+    credito_capa: 'Foto: Higor Basso/Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-28T00:12:00-03:00',
+    fonte_nome: 'Assessoria de imprensa e site oficial do FURIA Novorizontino; ge',
+    fonte_url: 'https://www.gremionovorizontino.com.br',
   },
 ];
 
