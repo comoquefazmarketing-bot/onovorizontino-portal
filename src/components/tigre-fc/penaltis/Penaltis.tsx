@@ -114,7 +114,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
   return (
     <main className="bg-black text-white">
       <div ref={caixa} onPointerDown={desce} onPointerMove={move} onPointerUp={solta} onPointerCancel={() => { pontos.current = []; traco.current?.setAttribute('points', ''); }}
-        className="relative h-[calc(100svh-64px)] min-h-[480px] w-full touch-none select-none overflow-hidden">
+        className="relative h-[calc(100svh-150px)] min-h-[440px] w-full touch-none select-none overflow-hidden">
         <svg className="pointer-events-none absolute inset-0 z-10 h-full w-full"><polyline ref={traco} fill="none" stroke="#F5C400" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" opacity=".85" /></svg>
         <div ref={anel} aria-hidden className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border-4" />
 

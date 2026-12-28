@@ -127,6 +127,6 @@ export class Falta extends Penalti {
   protected enquadrar(t: number, real: number) {
     const retrato = this.arena.cam.aspect < 1, o = this.origem, ux = o.x, uz = o.z - Z, m = Math.hypot(ux, uz), recuo = retrato ? 8 : 6.5;
     const f = this.tremor; this.tremor *= Math.exp(-real * 7);
-    this.arena.camera({ pos: [o.x + (ux / m) * recuo + Math.sin(t * 71) * f, (retrato ? 3.4 : 2.8) + Math.sin(t * 93) * f * .7, o.z + (uz / m) * recuo], olha: [o.x * .15, retrato ? .5 : 1, Z] });
+    this.arena.camera({ pos: [o.x + (ux / m) * recuo + Math.sin(t * 71) * f, (retrato ? 3.4 : 2.8) + Math.sin(t * 93) * f * .7, o.z + (uz / m) * recuo], olha: [o.x * .15, retrato ? -.8 : -.3, Z] });
   }
 }
