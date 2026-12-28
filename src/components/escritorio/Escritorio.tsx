@@ -4,7 +4,7 @@
 // uma vez ao abrir e quando o chefe toca em "Atualizar" (sem polling). Os comandos de voz só movem a equipe na cena.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, VAGAS, type AgenteEscritorio, MARKETING } from '@/data/escritorio';
+import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, VAGAS, type AgenteEscritorio, GAME_STUDIO, MARKETING } from '@/data/escritorio';
 import { HABILIDADES, MEMORIA } from '@/data/escritorio-memoria';
 import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d';
 import { interpretar, interpretarPedido } from './comandos';
@@ -202,11 +202,13 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
 
   useEffect(() => { if (cenaPronta) cena.current?.ataNova?.(atasNovas > 0); }, [atasNovas, cenaPronta]);
 
-  /** Crachá ou boneco do mezanino (mkt-…) abre o painel do setor já na conversa com aquela pessoa. */
+  /** Crachá ou boneco de um mezanino (mkt-… ou gs-…) abre o painel do setor já na conversa com aquela pessoa. */
   function abrir(id: string) {
     const setor = id === 'marketing' || id.startsWith('mkt-');
     if (setor) setMkt(id === 'marketing' ? 'setor' : id);
-    const alvo = setor ? 'marketing' : id;
+    const jogos = id === 'studio' || id.startsWith('gs-');
+    if (jogos) setGs(id);
+    const alvo = setor ? 'marketing' : jogos ? 'studio' : id;
     setSel(alvo); setTexto(''); cena.current?.focar(alvo);
   }
   const vista = (v: string) => { setSel(null); cena.current?.vista(v); };
@@ -324,7 +326,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
             {baloes[a.id] && <Balao texto={baloes[a.id]} id={a.id} />}
           </button>
         ))}
-        {MARKETING.map((m) => (
+        {[...MARKETING, ...GAME_STUDIO].map((m) => (
           <button key={m.id} ref={(e) => { etiquetas.current[m.id] = e; }} type="button" onClick={() => abrir(m.id)}
             className="absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 bg-black px-1.5 py-0.5 text-left text-[10px] font-black leading-tight shadow-md transition-opacity sm:px-2 sm:text-[13px]" style={{ opacity: 0, borderColor: m.cor, color: m.cor }}>★ {m.nome}<span className="block text-[9px] text-white sm:text-[10px]">{m.cargo}</span></button>
         ))}
@@ -358,7 +360,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
         <nav className="pointer-events-auto mt-3 flex gap-2 overflow-x-auto pb-1 text-[11px] font-black uppercase">
           <Chip forte onClick={() => abrir('reuniao')}>📢 Convocar Reunião Geral</Chip>
           <Chip forte onClick={() => abrir('marketing')}>💰 Marketing & Patrocínios</Chip>
-          <Chip forte onClick={() => { setGs('studio'); abrir('studio'); }}>🎮 Game Studio</Chip>
+          <Chip forte onClick={() => abrir('studio')}>🎮 Game Studio</Chip>
           <Chip onClick={() => vista('geral')}>Visão geral</Chip>
           <Chip onClick={() => { setSel(null); setJogo(false); setModo(modo === 'foto' ? '3d' : 'foto'); }}>{modo === 'foto' ? '🧊 Ver em 3D' : '📷 Ver foto realista'}</Chip>
           <Chip forte onClick={() => abrir('chefe')}>♛ Minha sala</Chip>

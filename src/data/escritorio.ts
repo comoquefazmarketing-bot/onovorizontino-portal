@@ -319,7 +319,7 @@ export const SETORES: Setor[] = [
   { id: 'apuracao', nome: 'Apuração e Revisão', missao: 'Varreduras do dia, mercado e revisão do que foi publicado', cor: '#34D399' },
 ];
 
-/** Game Studio (28/12): três especialistas que conversam no chat e entram no debate da Reunião Geral. Ainda sem bonecos na cena 3D. */
+/** Game Studio (28/12): três especialistas que conversam no chat e entram no debate da Reunião Geral. Bonecos em escritorio3d-studio.ts. */
 export const GAME_STUDIO = [
   { id: 'gs-design', nome: 'Kenji', cargo: 'Head de Game Design', cor: '#EF4444' },
   { id: 'gs-arte', nome: 'Chloe', cargo: 'Arte, Branding & 3D', cor: '#EC4899' },
