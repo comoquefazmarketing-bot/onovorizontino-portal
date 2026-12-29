@@ -7440,7 +7440,7 @@ const ELENCO_FICA_CHEGA_FALTA = `
     <tr><td><a href="/elenco/ronald-barcellos">Ronald Barcellos</a></td><td>Atacante</td><td>Renovou; prazo não divulgado</td></tr>
   </tbody>
 </table>
-<p>A novidade é <strong>Matheus Bianqui</strong>. O clube confirmou a renovação na segunda (28), segundo o oGol. O meia estava emprestado pelo Coritiba, que mantém um percentual dos direitos. Em 2026, fez 9 gols em 43 jogos pelo Tigre, segundo o Bem Paraná.</p>
+<p>A novidade é <strong>Matheus Bianqui</strong>. O clube confirmou na segunda (28) a renovação, em definitivo até dezembro de 2029. O meia estava emprestado pelo Coritiba, que mantém um percentual dos direitos. Em 2026, fez 9 gols em 43 jogos pelo Tigre, segundo o Bem Paraná.</p>
 
 <h3>Quem ainda não teve a situação anunciada</h3>
 <p>Nove jogadores seguem na lista do portal com contrato até o fim de 2026, sem anúncio de renovação ou de saída: <a href="/elenco/joao-scapin">João Scapin</a>, <a href="/elenco/lucas-ribeiro">Lucas Ribeiro (goleiro)</a>, <a href="/elenco/paulo-henrique">Paulo Henrique</a>, <a href="/elenco/arthur-barbosa">Arthur Barbosa</a>, <a href="/elenco/gabriel-bahia">Gabriel Bahia</a>, <a href="/elenco/miguel-contiero">Miguel Contiero</a>, <a href="/elenco/hector-bianchi">Hector</a>, <a href="/elenco/reidiney">Reidiney</a> e <a href="/elenco/jardiel">Jardiel</a>.</p>
