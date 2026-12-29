@@ -6,7 +6,7 @@ import { MessageCircle, UtensilsCrossed } from 'lucide-react';
 import { BONANI, situacaoBonani } from '@/data/bonani';
 import { enviarEvento, useExposicao } from './sponsor';
 
-export default function BannerBonani({ local, className = '' }: { local: 'home' | 'escalar'; className?: string }) {
+export default function BannerBonani({ local, className = '' }: { local: 'home' | 'escalar' | 'arena_3d'; className?: string }) {
   const ref = useRef<HTMLElement>(null);
   // A página é pré-gerada: começa como "fechado" e o relógio do navegador acerta logo em seguida
   const [s, setS] = useState({ aberto: false, abre: 'Abre às 18h' });
@@ -15,7 +15,7 @@ export default function BannerBonani({ local, className = '' }: { local: 'home' 
     ver(); const t = setInterval(ver, 30_000); return () => clearInterval(t);
   }, []);
   useExposicao(ref, local);
-  const faixa = local === 'home';
+  const faixa = local !== 'escalar';
   const botao = 'flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-3 text-sm font-black transition-transform active:scale-95';
   return (
     <aside ref={ref} aria-label={`Publicidade: ${BONANI.nome}`} data-aberto={s.aberto}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { enviarEvento, useExposicao } from '@/components/patrocinio/sponsor';
 import { BONANI } from '@/data/bonani';
+import BannerBonani from '@/components/patrocinio/BannerBonani';
 import { som, instalarDestrave } from '@/lib/tigre-fc/som';
 import { vibrar } from '@/lib/tigre-fc/vibrar';
 import { ganharXp } from '@/lib/tigre-fc/xp-cliente';
@@ -165,6 +166,11 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
           </div>
         </div>
         <Link href="/tigre-fc" className="absolute right-3 top-3 z-20 rounded-lg border border-white/15 bg-[#0D1117]/90 px-3 py-2 text-xs font-black uppercase">Sair</Link>
+        <a href={BONANI.whatsapp} target="_blank" rel="noopener sponsored" onClick={() => enviarEvento('click_whatsapp', 'arena_3d')} aria-label={`Publicidade: pedir na ${BONANI.nome} pelo WhatsApp`}
+          className="absolute right-3 top-14 z-20 flex items-center gap-2 rounded-lg border border-orange-500/60 bg-[#120805]/90 py-1 pl-2 pr-1 text-right text-[10px] font-black uppercase leading-tight text-zinc-300">
+          <span>Publicidade<br /><span className="text-yellow-400">Pedir esfiha</span></span>
+          <img src={BONANI.logo} alt="" width={40} height={40} className="h-10 w-10 object-contain" />
+        </a>
 
         {aviso && <div role="status" className="pointer-events-none absolute inset-x-0 top-[22%] z-20 text-center drop-shadow-[0_4px_12px_rgba(0,0,0,.9)]"><div className="text-5xl font-black italic text-yellow-400 sm:text-7xl">{aviso.texto}</div><div className="mt-1 text-sm font-black uppercase tracking-widest">{aviso.sub}</div></div>}
         {estado === 'pronto' && !placar.length && !aviso && <p className={`pointer-events-none absolute inset-x-4 ${falta ? 'top-24' : 'bottom-4'} z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]`}>Arraste da bola até o gol. Curve o dedo para dar efeito{falta ? ', toque na bola do canto para trivela ou folha seca' : ''} e solte com o anel verde.</p>}
@@ -177,7 +183,6 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
               <div className="text-5xl font-black italic text-yellow-400">{gols}/5</div>
               <p className="mt-2 font-black uppercase">{gols >= 3 ? 'Noite de artilheiro!' : 'O goleiro levou essa.'}</p>
               {gols > 0 && <p className="mt-1 text-sm text-zinc-300">{xp ? `+${xp} XP no ranking` : <Link href="/tigre-fc/entrar" className="underline">Entre no Tigre FC para somar XP (até 100 por dia)</Link>}</p>}
-              {gols >= 3 && (
                 <div className="mt-4 rounded-xl border border-orange-500/60 bg-[#120805] p-4">
                   <div className="text-[11px] font-bold text-zinc-400">Publicidade</div>
                   <p className="font-black">Comemore com a {BONANI.produto} na {BONANI.nome}</p>
