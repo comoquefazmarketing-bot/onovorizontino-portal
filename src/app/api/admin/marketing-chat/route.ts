@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
   const ids = [...MARKETING, ...GAME_STUDIO].map((m) => m.id);
   if (c.quem !== 'setor' && c.quem !== 'studio' && !ids.includes(String(c.quem))) return falha('Especialista desconhecido.', 400);
   const historico = (Array.isArray(c.mensagens) ? c.mensagens : []).slice(-12)
-    .map((m) => ({ de: ids.includes(String(m?.de)) ? String(m.de) : 'felipe', texto: String(m?.texto ?? '').trim().slice(0, 1500) })).filter((m) => m.texto);
+    .map((m) => ({ de: ids.includes(String(m?.de)) ? String(m.de) : 'felipe', texto: String(m?.texto ?? '').trim().slice(0, 6000) })).filter((m) => m.texto);
   if (historico.at(-1)?.de !== 'felipe') return falha('Escreva a mensagem.', 400);
   if (!(await dentroDoLimite(`mktchat:${s.uid}`, 40, 3600))) return falha('Muitas mensagens nesta hora. Tente mais tarde.', 429);
   try { const r = await conversar(String(c.quem), historico); return NextResponse.json(r, { status: r.ok ? 200 : 503, ...sem }); }

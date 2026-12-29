@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import { GAME_STUDIO, MARKETING } from '@/data/escritorio';
 import type { Mensagem } from '@/lib/marketing-chat';
 
+/** Mesmo teto do servidor (/api/admin/marketing-chat). */
+const MAX_TEXTO = 6000;
+
 const SETOR = { id: 'setor', nome: 'Os três', cargo: 'Marketing & Patrocínios', cor: '#111111' };
 const STUDIO = { id: 'studio', nome: 'Os três', cargo: 'Game Studio', cor: '#111111' };
 const TODOS = [...MARKETING, ...GAME_STUDIO];
@@ -65,9 +68,15 @@ export default function ChatMarketing({ demo, quem, trocar }: { demo: boolean; q
         {esperando === p.id && <p className="text-zinc-600 motion-safe:animate-pulse">{grupo ? 'Eles estão' : `${p.nome} está`} olhando os números…</p>}
       </div>
       {erro && <p role="alert" className="px-3 pb-2 text-sm font-bold text-red-700">{erro}</p>}
-      <form className="flex gap-2 border-t-2 border-black p-2" onSubmit={(e) => { e.preventDefault(); enviar(texto); }}>
-        <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={1000} aria-label={`Mensagem para ${p.nome}`} placeholder={studio ? 'Peça um jogo, uma cena ou um sistema' : 'Peça uma estratégia ou um número'} className="min-w-0 flex-1 rounded-xl border border-zinc-400 px-3 py-2 text-base" />
-        <button type="submit" disabled={!!esperando || !texto.trim()} className="min-h-11 rounded-xl bg-black px-4 text-sm font-black text-yellow-300 disabled:opacity-50">Enviar</button>
+      <form className="border-t-2 border-black p-2" onSubmit={(e) => { e.preventDefault(); enviar(texto); }}>
+        {/* Campo grande: briefings longos cabem inteiros. Enter quebra linha; Ctrl ou Cmd + Enter envia. */}
+        <textarea value={texto} onChange={(e) => setTexto(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); enviar(texto); } }}
+          maxLength={MAX_TEXTO} rows={6} aria-label={`Mensagem para ${p.nome}`} placeholder={studio ? 'Peça um jogo, uma cena ou um sistema' : 'Peça uma estratégia ou um número. Pode colar um briefing inteiro.'}
+          className="block max-h-[60vh] min-h-40 w-full resize-y rounded-xl border border-zinc-400 px-3 py-2 text-base leading-relaxed" />
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <span className="text-xs text-zinc-600">{texto.length.toLocaleString('pt-BR')} de {MAX_TEXTO.toLocaleString('pt-BR')} · Ctrl + Enter envia</span>
+          <button type="submit" disabled={!!esperando || !texto.trim()} className="min-h-11 rounded-xl bg-black px-4 text-sm font-black text-yellow-300 disabled:opacity-50">Enviar</button>
+        </div>
       </form>
     </section>
   );
