@@ -29,7 +29,6 @@ import { timeLd } from '@/lib/seo/organizacao';
 import ProximaMateria from '@/components/portal/ProximaMateria';
 import EscaleNoTigre from '@/components/portal/EscaleNoTigre';
 import { sugestoesDaMateria, inserirLeiaTambem, jogadorDaMateria, dividirNoMeio } from '@/lib/sugestoes-materia';
-import CardGRMateria, { ANCORA_GR } from '@/components/patrocinio/CardGRMateria';
 import TravessiaGR from '@/components/patrocinio/TravessiaGR';
 import { recorteJogador } from '@/data/recortes-jogadores';
 import dynamic from 'next/dynamic';
@@ -431,10 +430,9 @@ export default async function NoticiaSlugPage({ params }: Props) {
           <VideoYoutube id={post.video_youtube} titulo={post.titulo} aoVivo={Boolean(post.video_ao_vivo)} />
         )}
 
-        {/* Texto dividido no meio para o card da GR Imports (2º Patrocinador Oficial; espaço só dela) */}
+        {/* Texto dividido no meio: ao chegar ali, a scooter da GR Imports atravessa a tela (2º Patrocinador Oficial; espaço só dela) */}
         {corpo[0] && <div className={PROSA} dangerouslySetInnerHTML={{ __html: corpo[0] }} />}
-        <CardGRMateria pagina={post.slug} />
-        <TravessiaGR ancora={ANCORA_GR} pagina={post.slug} />
+        <TravessiaGR key={post.slug} pagina={post.slug} />
         {corpo[1] && <div className={PROSA} dangerouslySetInnerHTML={{ __html: corpo[1] }} />}
         <AnuncioAdSense espaco="materia" />
         {seo.enquete && <EnqueteMateria slug={post.slug} pergunta={seo.enquete.pergunta} opcoes={seo.enquete.opcoes} />}
