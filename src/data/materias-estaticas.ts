@@ -7479,7 +7479,226 @@ const ELENCO_FICA_CHEGA_FALTA = `
 <p class="m-credito">Fontes: <a href="https://www.gremionovorizontino.com.br/2026/12/28/furia-novorizontino-aposta-na-base-campea-e-qualifica-elenco-para-deixar-legado-em-2027/" target="_blank" rel="noopener">nota oficial do FURIA Novorizontino (28/12)</a>; <a href="https://youtu.be/GebXdo4S4Sk" target="_blank" rel="noopener">coletiva de Enderson Moreira e Edgard Montemor (28/12)</a>; site oficial do clube (16/12, 18/12 e 22/12); <a href="https://www.ogol.com.br/noticias/furia-novorizontino-confirma-renovacao-do-matheus-bianqui/1296347" target="_blank" rel="noopener">oGol</a> e <a href="https://www.bemparana.com.br/esportes/coritiba/matheus-bianqui-deixa-o-coritiba-e-acerta-com-o-campeao-da-serie-b/" target="_blank" rel="noopener">Bem Paraná</a> (Bianqui); ge (27/12); ESPN (28/12); rádio Energia 97 (22/12); TV Sim Brasil (27/12); entrevista exclusiva de Edgard Montemor ao portal. Situação conferida em 29/12/2026.</p>
 `;
 
+const ENDERSON_SETA_APONTADA = `
+<p class="m-credito">Brasileirão · falas de Enderson Moreira na coletiva de 28/12, publicadas pelo ge em 29/12 · Foto: Juan Rodrigues/FURIA Novorizontino</p>
+
+<p>O técnico <strong>Enderson Moreira</strong> admitiu que o <strong>FURIA Novorizontino</strong> vai começar a Série A de 2027 como um dos candidatos ao rebaixamento. A declaração foi dada na coletiva desta segunda-feira (28), no Jorjão, em Novo Horizonte, e ganhou destaque nesta terça (29) em reportagem do <a href="https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/12/29/enderson-fala-sobre-desafio-do-novorizontino-de-evitar-queda-na-serie-a-vamos-lutar-contra.ghtml" target="_blank" rel="noopener">ge</a>.</p>
+
+<blockquote class="m-citacao">Vamos iniciar uma temporada com uma seta apontada como uma das prováveis equipes que não vão permanecer na Série A. Vamos ter que lutar muito contra isso. Vai ser uma temporada muito mais desafiadora do que foi 2026.</blockquote>
+<p class="m-credito">Enderson Moreira, na coletiva de 28/12, segundo o ge.</p>
+
+<p>A frase da "seta apontada" e a explicação de por que o treinador passou seis anos longe da elite não apareceram nas matérias que o portal já publicou sobre a coletiva. Elas completam o retrato de um técnico que não tenta vender ilusão ao torcedor: o Tigre sabe que entra na Série A como azarão e quer transformar esse rótulo em trabalho.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/enderson-seta-apontada-coletiva-28-12-foto.webp" alt="Enderson Moreira fala na coletiva do FURIA Novorizontino, na sala de imprensa do Jorjão" loading="lazy">
+  <figcaption>Enderson Moreira na sala de imprensa do Jorjão, na coletiva desta segunda (28) · Foto: Juan Rodrigues/FURIA Novorizontino</figcaption>
+</figure>
+
+<div class="m-stats">
+  <div><b>6 anos</b><span>longe da Série A, desde o Fortaleza</span></div>
+  <div><b>60%</b><span>do elenco campeão foi mantido</span></div>
+  <div><b>7</b><span>reforços anunciados pelo clube</span></div>
+  <div><b>27/1</b><span>estreia na Série A, contra o Coritiba</span></div>
+</div>
+<p class="m-credito">Seis anos e 60%: Enderson Moreira, via ge. Reforços: levantamento do UOL (29/12). Data: site oficial do clube (22/12).</p>
+
+<h2>"Muito maior, muito mais difícil"</h2>
+<p>Foi a primeira entrevista coletiva do clube desde o título da Série B do Campeonato Brasileiro. E o tom do treinador foi de quem conhece o tamanho da conta. Para Enderson, 2027 vai exigir mais do que a temporada que terminou com a taça da Série B e com o vice-campeonato do Paulistão.</p>
+
+<blockquote class="m-citacao">Temos muita consciência de que o desafio que nos espera para a temporada de 2027 é muito maior, muito mais complicado, muito mais difícil. Mas estamos com muita esperança, trabalhando muito para que possamos conseguir surpreender também.</blockquote>
+<p class="m-credito">Enderson Moreira, segundo o ge.</p>
+
+<p>O verbo escolhido diz muito. "Surpreender" é palavra de quem sabe que não é favorito. Em 2026, ainda com o nome de Grêmio Novorizontino, o clube conquistou o acesso inédito à elite com o título da Série B. A aposta do técnico é repetir a lógica daquela campanha: organização primeiro, resultado como consequência.</p>
+
+<h2>Série A pesa mais que o Paulistão</h2>
+<p>Diferentemente de 2026, o Tigre vai ter de conciliar Paulistão e Brasileirão já nos primeiros meses do ano. O estadual começa em 9 de janeiro, um sábado, às 16h, contra o Corinthians, na Neo Química Arena. A Série A começa em 27 de janeiro, uma quarta-feira, contra o Coritiba, no Jorjão, segundo o site oficial do clube.</p>
+<p>Enderson valoriza o Paulistão, mas deixou claro onde está o peso maior da temporada:</p>
+
+<blockquote class="m-citacao">Se ganharmos o Campeonato Paulista, vai ser uma coisa marcante para nós, mas talvez não possa nos impulsionar como a manutenção numa Série A. A manutenção numa Série A oferece um recurso enorme. É uma diferença muito grande de quem disputa uma Série B para quem disputa uma Série A. Isso pode mudar o patamar de uma equipe.</blockquote>
+<p class="m-credito">Enderson Moreira, segundo o ge.</p>
+
+<p>Na mesma coletiva, como o portal contou em <a href="/noticias/furia-novorizontino-recados-enderson-montemor-coletiva-28-12">os 10 recados de Enderson e Montemor</a>, o treinador disse que o time vai entrar com força máxima nas três competições do primeiro semestre: Paulistão, Série A e Copa do Brasil. A frase sobre o "recurso enorme" explica a hierarquia por trás disso. Ficar na elite garante receitas de televisão, patrocínio e visibilidade que nenhum título estadual consegue igualar, e é isso que pode consolidar o clube de Novo Horizonte entre os grandes do país.</p>
+
+<h2>Seis anos longe da elite, por escolha</h2>
+<p>Enderson volta a dirigir um time na primeira divisão depois de seis anos. A última experiência foi no Fortaleza, em 2021, ainda pela edição de 2020 do Brasileirão, que terminou fora do calendário normal por causa da pandemia, como lembra o ge.</p>
+<p>O treinador contou que recusou projetos da Série A nesse período por causa da instabilidade dos clubes que o procuraram:</p>
+
+<blockquote class="m-citacao">Às vezes, entre um projeto de uma equipe organizada, que cumpre bem as suas obrigações, e pegar um projeto de Série A com o barco afundando, sempre preferia lugares mais estáveis, lugares em que pudéssemos conhecer mais as pessoas.</blockquote>
+
+<blockquote class="m-citacao">Muitas vezes, abrimos mão de alguns projetos de Série A porque a instabilidade é tão grande, porque é muito mais fácil trocar do que desenvolver. Sempre priorizamos o lugar onde pudéssemos desenvolver um bom trabalho com tranquilidade.</blockquote>
+<p class="m-credito">Enderson Moreira, segundo o ge.</p>
+
+<p>A frase "é muito mais fácil trocar do que desenvolver" conversa diretamente com o que o diretor executivo de futebol, Edgard Montemor, disse na mesma mesa. Perguntado sobre um plano B caso o time não encaixe na Série A, o dirigente afirmou que o clube não vai "mandar 10 embora e contratar outros 10". Técnico e diretoria falam a mesma língua: continuidade é método, não acaso.</p>
+
+<h2>O que ficou e o que saiu</h2>
+<p>O treinador citou a manutenção do elenco campeão como o principal trunfo da pré-temporada, mesmo com perdas importantes no setor ofensivo. Segundo o ge, deixaram o clube Robson, Rômulo e Nicolas Careca.</p>
+
+<blockquote class="m-citacao">Mantivemos aproximadamente 60% do elenco. Isso ajuda muito no trabalho, porque quem chega já tem alguns comportamentos definidos, já percebe que o grupo tem esse tipo de comportamento, e isso ajuda muito para que os outros possam se adaptar rapidamente.</blockquote>
+
+<blockquote class="m-citacao">Uma das coisas que sempre imaginei é que não perdêssemos o nosso nível de organização e competitividade que tivemos em 2026 e que pudéssemos agregar a esses comportamentos ainda mais qualidade técnica. Seremos eternamente agradecidos a esses atletas que saíram, mas, ao mesmo tempo, também não temos que ficar lamentando muito.</blockquote>
+<p class="m-credito">Enderson Moreira, segundo o ge.</p>
+
+<p>O portal detalhou essa parte da fala em <a href="/noticias/enderson-furia-novorizontino-manteve-60-elenco-preparacao-longa">Enderson: Tigre manteve 60% do elenco e aposta na preparação longa</a>. Os números do mercado ajudam a dimensionar a montagem:</p>
+<ul>
+  <li><strong>Reforços anunciados:</strong> sete, segundo levantamento do <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm" target="_blank" rel="noopener">UOL</a> publicado nesta terça. São os zagueiros Lucas Ribeiro e Jefferson Maciel, o lateral-esquerdo Marcelo Hermes, os meias Eduardo e Neto Moura e os atacantes Carlos Eduardo e Perotti.</li>
+  <li><strong>Saídas no ataque:</strong> Robson, Rômulo e Nicolas Careca, citados pelo ge.</li>
+  <li><strong>Peças em aberto:</strong> Montemor disse na coletiva que o clube está "satisfeito com a montagem" e que "faltam poucas peças". Ele também admitiu que a chegada de mais um zagueiro antes do Paulistão está em análise.</li>
+  <li><strong>Negociação em andamento:</strong> o clube confirmou conversas com o Corinthians por Gui Negão, por empréstimo. Segundo a ESPN, o Erzurumspor, da Turquia, e o Inter também estão na disputa. Não há acordo anunciado.</li>
+</ul>
+
+<h2>Kings League: decisão técnica</h2>
+<p>O ge também registrou a avaliação do treinador sobre Matheus Dedo e Leleti, jogadores da FURIA na Kings League que treinam com o elenco profissional na pré-temporada. Enderson elogiou o nível técnico da dupla, não descartou aproveitá-los e reforçou que a escolha vai seguir só o critério de campo:</p>
+
+<blockquote class="m-citacao">Não tenho nenhum tipo de preconceito com jogadores que são de várzea, do futsal, da Kings League, da base ou jogadores mais experientes. O critério que sempre utilizo é a questão técnica. O importante é a produtividade, aquilo que ele desenvolve. O futebol é extremamente democrático.</blockquote>
+<p class="m-credito">Enderson Moreira, segundo o ge.</p>
+
+<p>Para o torcedor, a mensagem é a mesma da frase sobre a "seta apontada": nada vai ser dado de presente. Quem quiser espaço, do reforço experiente ao jogador vindo da Kings League, vai ter de ganhar no treino.</p>
+
+<h2>Por que o Tigre aparece entre os cotados</h2>
+<p>A lista de "prováveis rebaixados" que Enderson citou costuma seguir critérios conhecidos: clubes recém-promovidos, com orçamento menor e menos tradição na elite. O FURIA Novorizontino reúne os três. É a primeira participação do clube na Série A, num campeonato em que vai dividir espaço com camisas de torcidas milionárias e folhas salariais muito maiores.</p>
+<p>Por outro lado, o clube chega com alguns pontos que costumam pesar a favor de quem sobe:</p>
+<ul>
+  <li><strong>Comissão técnica mantida:</strong> Enderson segue no comando depois do título.</li>
+  <li><strong>Diretoria mantida:</strong> Montemor também ficou, e lembrou na coletiva que a permanência dos dois foi uma escolha.</li>
+  <li><strong>Base do elenco preservada:</strong> cerca de 60% do grupo campeão continua.</li>
+  <li><strong>Parceria nova:</strong> a FURIA chegou como parceira e, segundo Montemor, pode ajudar a buscar patrocínio para pagar parte do salário de um reforço mais caro, sem que o clube faça "nenhuma loucura" no orçamento.</li>
+</ul>
+
+<h2>Análise: o rótulo pode virar combustível</h2>
+<p><em>Este trecho é opinião do Portal O Novorizontino.</em></p>
+<p>Enderson não escondeu o tamanho do problema, e isso é bom sinal. Um time recém-promovido, de cidade pequena e com folha menor que a dos rivais, entra mesmo na lista dos cotados à queda. Fingir o contrário só criaria uma cobrança que o elenco ainda não tem como pagar. Ao assumir o rótulo em público, o técnico tira a pressão de cima do grupo e coloca a meta no lugar certo: somar pontos, rodada a rodada.</p>
+<p>O discurso também casa com a trajetória que ele descreveu. O técnico preferiu esperar um projeto estável a pegar "o barco afundando". No Tigre, encontrou diretoria mantida, comissão renovada e base do elenco preservada. É o tipo de estrutura que costuma separar o promovido que cai do que fica.</p>
+<p>Há, claro, quem leia a frase de outro jeito. Um torcedor mais cético pode achar que falar em rebaixamento logo na primeira coletiva é baixar a expectativa cedo demais, num ano em que o clube ganhou visibilidade nacional com a parceria e o novo nome. Um rival pode usar a frase como provocação. As duas leituras existem, mas a do próprio treinador é clara: a "seta" é dos outros, a resposta vai ser dada em campo.</p>
+<p>O risco está no começo do ano. Paulistão e Série A vão andar juntos já em janeiro, o ataque perdeu nomes do título e as "poucas peças" que faltam ainda não chegaram. Se o rodízio funcionar e o Tigre somar pontos cedo no Brasileirão, a "seta apontada" vai mudar de alvo. Se o início for ruim, a frase vai voltar a ser lembrada. O mês de janeiro, com Corinthians, Capivariano, Red Bull Bragantino e, depois, o Coritiba, vai dar as primeiras respostas.</p>
+
+<h2>O que vem pela frente</h2>
+<ul>
+  <li><strong>9/1, sábado, 16h:</strong> Corinthians x FURIA Novorizontino, na Neo Química Arena, pela primeira rodada do Paulistão.</li>
+  <li><strong>12/1, terça, 19h:</strong> FURIA Novorizontino x Capivariano, no Jorjão.</li>
+  <li><strong>16/1, sábado, 17h:</strong> FURIA Novorizontino x Red Bull Bragantino, no Jorjão.</li>
+  <li><strong>27/1, quarta:</strong> FURIA Novorizontino x Coritiba, no Jorjão, na estreia da Série A.</li>
+</ul>
+<p>Datas e horários conforme o site oficial do clube. No <a href="/tigre-fc">Tigre FC</a>, o jogo do portal, o torcedor já pode escalar o seu time para a estreia em Itaquera.</p>
+
+<p class="m-credito">Fontes: <a href="https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/12/29/enderson-fala-sobre-desafio-do-novorizontino-de-evitar-queda-na-serie-a-vamos-lutar-contra.ghtml" target="_blank" rel="noopener">ge, "Enderson fala sobre desafio do Novorizontino de evitar queda na Série A" (29/12/2026)</a>; <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm" target="_blank" rel="noopener">UOL, levantamento de reforços dos promovidos (29/12/2026)</a>; coletiva de Enderson Moreira e Edgard Montemor no Jorjão (28/12/2026, <a href="https://youtu.be/GebXdo4S4Sk" target="_blank" rel="noopener">transmissão do FURIA Novorizontino</a>); <a href="https://www.gremionovorizontino.com.br/2026/12/22/duas-estreias-em-janeiro-furia-novorizontino-abre-o-paulistao-contra-o-corinthians-e-o-brasileirao-diante-do-coritiba/" target="_blank" rel="noopener">site oficial, tabela (22/12/2026)</a>; ESPN (28/12/2026). Imagem: Juan Rodrigues/FURIA Novorizontino; arte: Portal O Novorizontino.</p>
+`;
+
+const VILA_NOVA_REFORCOS_PROMOVIDOS = `
+<p class="m-credito">Mercado · levantamento do UOL (29/12) comparado ao do ge (27/12) · Recortes: fotos de divulgação do FURIA Novorizontino</p>
+
+<p>O <strong>Vila Nova</strong> passou o <strong>FURIA Novorizontino</strong> e é, agora, o promovido à Série A de 2027 com mais reforços anunciados. Levantamento do <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm" target="_blank" rel="noopener">UOL</a> publicado nesta terça-feira (29) coloca o clube goiano com <strong>oito contratações</strong> e o Tigre do Vale em segundo, com <strong>sete</strong>.</p>
+<p>Os quatro clubes que subiram da Série B de 2026 são FURIA Novorizontino, Vila Nova, Juventude e Fortaleza. Segundo o UOL, a conta leva em consideração apenas os reforços já anunciados oficialmente pelos clubes, sem negociações encaminhadas.</p>
+
+<div class="m-stats">
+  <div><b>8</b><span>reforços do Vila Nova</span></div>
+  <div><b>7</b><span>reforços do FURIA Novorizontino</span></div>
+  <div><b>2</b><span>reforços do Juventude</span></div>
+  <div><b>4/1</b><span>abertura oficial da janela</span></div>
+</div>
+<p class="m-credito">Números: levantamento do UOL (29/12/2026). Janela: UOL.</p>
+
+<h2>O que mudou em dois dias</h2>
+<p>No domingo (27), o portal publicou, com base no <a href="https://ge.globo.com/ce/futebol/brasileirao-serie-a/noticia/2026/12/27/raio-x-do-mercado-saiba-como-estao-as-contratacoes-dos-20-times-a-um-mes-do-inicio-da-serie-a.ghtml" target="_blank" rel="noopener">raio-x do mercado do ge</a>, que o Tigre liderava as contratações entre os 20 clubes da Série A, com sete anúncios. Naquele levantamento, o Vila Nova aparecia logo atrás, com seis contratações e um acerto encaminhado, o atacante Mailton. A matéria de 27/12 segue no ar como foi publicada: <a href="/noticias/furia-novorizontino-lidera-mercado-serie-a-2027-sete-reforcos">FURIA Novorizontino lidera o mercado da Série A 2027 com sete reforços</a>.</p>
+<p>A diferença entre os dois levantamentos está em dois nomes. Na lista do UOL, o Vila Nova soma o lateral-esquerdo <strong>Rafael Santos</strong> e o atacante <strong>Fabinho</strong>, que não estavam entre as seis contratações contadas pelo ge. Mailton, que o ge tratava como acerto encaminhado, não aparece na lista do UOL. O portal não encontrou, até a publicação desta matéria, o registro de quando cada um dos dois novos nomes foi anunciado pelo clube goiano, e por isso não é possível dizer se a mudança vem de anúncios feitos entre domingo e terça ou de critérios diferentes de contagem entre os dois veículos.</p>
+<p>Do lado do Tigre, a conta é a mesma nos dois levantamentos: sete contratações. O ge registrava ainda um acerto encaminhado, o lateral-direito Hereda, que não entra na lista do UOL por não ter sido anunciado oficialmente.</p>
+
+<h2>O placar dos promovidos</h2>
+<p>Esta é a lista completa do UOL, com as posições informadas pelo veículo:</p>
+<ul>
+  <li><strong>Vila Nova (8):</strong> Lucas Rodrigues (zagueiro), César Martins (zagueiro), Eduardo Ribeiro (lateral-direito), Rafael Santos (lateral-esquerdo), Lourenço (meia), Fabinho (atacante), André Luís (atacante) e Kaká (atacante).</li>
+  <li><strong>FURIA Novorizontino (7):</strong> Lucas Ribeiro (zagueiro), Jefferson Maciel (zagueiro), Marcelo Hermes (lateral-esquerdo), Eduardo (meia), Neto Moura (meia), Carlos Eduardo (atacante) e Perotti (atacante).</li>
+  <li><strong>Juventude (2):</strong> Thiaguinho (atacante) e Edenílson (volante).</li>
+  <li><strong>Fortaleza (1):</strong> a renovação do técnico Juan Pablo Vojvoda.</li>
+</ul>
+<p>Segundo o UOL, o Vila Nova voltou à elite depois de quatro décadas e tem como destaques o zagueiro César Martins, que já defendeu o Flamengo, e o atacante André Luís, que estava no Mirassol. O Juventude, ainda segundo o UOL, trouxe Thiaguinho, que estava no CRB, e Edenílson, ex-Botafogo. O ge contava, em 27/12, cinco jogadores encaminhados para o clube gaúcho, o que indica que o número do Juventude pode crescer rápido quando os contratos forem assinados.</p>
+<p>O caso do Fortaleza é o mais curioso. O clube cearense não anunciou nenhum jogador, mas garantiu a permanência do técnico argentino Vojvoda, que, de acordo com o UOL, comandou o time na reta final da Série B sem receber salários e renovou o contrato para a Série A de 2027.</p>
+
+<h2>Um ex-Tigre e um ex-Mirassol no Vila Nova</h2>
+<p>Dois nomes da lista do Vila Nova têm ligação direta com o Tigre e com a região. O zagueiro <strong>César Martins</strong> defendeu o Novorizontino de 2023 a 2025 e chegou a ser visto em Novo Horizonte na festa de Natal do clube, no dia 3 de dezembro, no mesmo dia em que foi anunciado pelo Vila Nova. O portal contou a história em <a href="/noticias/cesar-martins-visto-novo-horizonte-vila-nova">César Martins voltou? Ex-zagueiro do Tigre aparece na festa de Natal, mas está fechado com o Vila Nova</a>.</p>
+<p>O atacante <strong>André Luís</strong> vem do Mirassol, o mesmo clube que cedeu ao Tigre três dos sete reforços: Neto Moura, Eduardo e Carlos Eduardo. O rival regional, que disputou a Série A em 2026, virou uma espécie de vitrine para os promovidos de 2027.</p>
+
+<h2>Os sete do Tigre, setor por setor</h2>
+<p>No FURIA Novorizontino, o UOL aponta o meia <strong>Eduardo</strong>, ex-Botafogo e Mirassol, e o atacante <strong>Carlos Eduardo</strong>, ex-Palmeiras e Mirassol, como os nomes mais conhecidos. Por setor, a montagem fica assim:</p>
+<ul>
+  <li><strong>Zaga:</strong> Lucas Ribeiro e Jefferson Maciel.</li>
+  <li><strong>Lateral esquerda:</strong> Marcelo Hermes.</li>
+  <li><strong>Meio:</strong> Eduardo e Neto Moura. O UOL classifica Neto Moura como meia; o ge e o portal tratam o jogador como volante.</li>
+  <li><strong>Ataque:</strong> Carlos Eduardo e Perotti.</li>
+</ul>
+<p>O retrato completo do grupo, com quem fica, quem chegou e quem saiu, está em <a href="/noticias/elenco-furia-novorizontino-2027-quem-fica-quem-chega-o-que-falta">Elenco do FURIA Novorizontino 2027: quem fica, quem chega e o que falta</a>.</p>
+<p>O desenho mostra prioridade na defesa. O Tigre buscou dois zagueiros e um lateral num momento em que, segundo o diretor executivo de futebol Edgard Montemor na coletiva de 28/12, o setor tem quatro zagueiros à disposição de Enderson Moreira: Jefferson Maciel, Lucas Ribeiro, Eduardo Brock e Kauan Alemão. Gabriel Bahia se recupera de lesão. Montemor admitiu que a chegada de mais um zagueiro antes do Paulistão está em análise.</p>
+<p>A saída do zagueiro Patrick ajuda a explicar essa preocupação. O presidente Genilson Rocha Santos já tinha dito à rádio Energia 97 que a venda ao São Paulo "não tem mais volta", como o portal publicou em <a href="/noticias/patrick-sao-paulo-presidente-confirma-acerto-nao-tem-mais-volta-furia-novorizontino">Patrick no São Paulo: presidente confirma acerto</a>. Segundo o <a href="https://www.terra.com.br/esportes/sao-paulo/a-pedido-de-rafael-guanaes-sao-paulo-acerta-mais-uma-contratacao-para-2027,9d6bfc224b49dbd6d8b71c8f9b164f2drrbd0wwz.html" target="_blank" rel="noopener">Terra</a>, com informações da Gávea News, o clube paulista só deve anunciar os reforços depois da posse presidencial, em janeiro.</p>
+
+<h2>A janela nem abriu</h2>
+<p>Todo esse movimento acontece antes da abertura oficial da janela de transferências. Segundo o UOL, ela abre em 4 de janeiro e vai até 2 de março. A primeira rodada do Brasileirão está prevista para 27 de janeiro, uma quarta-feira, e o Tigre estreia contra o Coritiba, no Jorjão, de acordo com o site oficial do clube. Antes disso, os promovidos estreiam nos estaduais. O FURIA Novorizontino abre o Paulistão no sábado, 9 de janeiro, às 16h, contra o Corinthians, na Neo Química Arena.</p>
+<p>Na coletiva de 28/12, Montemor disse que o clube está "satisfeito com a montagem" e que "faltam poucas peças". O dirigente também confirmou conversas com o Corinthians pelo atacante Gui Negão, por empréstimo. Segundo a ESPN, o Erzurumspor, da Turquia, e o Inter também disputam o jogador. O negócio segue em negociação e, por isso, não entra em nenhuma das contas. No <a href="/mercado">Placar do Mercado</a> do portal, Gui Negão continua em "Em negociação".</p>
+<p>Se o Tigre anunciar Gui Negão ou o lateral Hereda, apontado pelo ge como acerto encaminhado, e o Vila Nova não anunciar mais ninguém, a contagem do UOL fica empatada. Se as duas chegadas forem oficializadas, o FURIA Novorizontino volta a liderar a lista dos promovidos.</p>
+
+<h2>Análise: quantidade não é o placar que importa</h2>
+<p><em>Este trecho é opinião do Portal O Novorizontino.</em></p>
+<p>Perder a liderança do ranking por um nome não muda nada em campo. O que pesa é onde os reforços chegam e quanto eles jogam. O Tigre foi atrás de dois zagueiros e de um lateral para repor a defesa campeã, trouxe experiência para o meio e buscou dois atacantes para o lugar de nomes que saíram, como Robson, Rômulo e Nicolas Careca.</p>
+<p>Há uma vantagem que nenhum levantamento mede: o FURIA Novorizontino manteve cerca de 60% do elenco campeão, segundo Enderson Moreira. O Vila Nova, com oito chegadas, precisa encaixar mais peças novas num calendário que vai juntar estadual e Série A já em janeiro. Do ponto de vista do entrosamento, o Tigre larga um passo à frente.</p>
+<p>Um torcedor mais impaciente pode ver a lista de outra forma. Para quem esperava um nome de peso para o ataque, sete reforços sem uma grande estrela parecem pouco para um clube que estreia na elite. Montemor deixou claro que o clube não vai fazer "nenhuma loucura" no orçamento, e que a FURIA pode ajudar com patrocínio para um jogador mais caro, se a peça certa aparecer. Essa espera tem custo: cada semana sem o reforço é uma semana a menos de pré-temporada para ele.</p>
+<p>O ponto de atenção é a idade e o desgaste. O meia Eduardo tem 37 anos, e o calendário de janeiro junta Paulistão e Série A. A distribuição dos minutos vai ser tão importante quanto a contratação em si. Se a peça que falta vier para o ataque, como Montemor indicou, o Tigre pode voltar ao topo da lista e, mais importante, chegar mais forte à estreia contra o Coritiba.</p>
+
+<h2>O que observar nas próximas semanas</h2>
+<ul>
+  <li><strong>A zaga:</strong> se o clube vai mesmo buscar mais um zagueiro antes da estreia em Itaquera, como Montemor admitiu que está em análise.</li>
+  <li><strong>O ataque:</strong> o desfecho da disputa por Gui Negão, que envolve o Corinthians, o Erzurumspor e o Inter, segundo a ESPN.</li>
+  <li><strong>Hereda:</strong> o anúncio oficial do lateral-direito que o ge dá como encaminhado.</li>
+  <li><strong>Os rivais de acesso:</strong> o Juventude, que tem cinco nomes encaminhados segundo o ge, pode subir rápido na lista quando os contratos forem assinados.</li>
+</ul>
+<p>O portal vai acompanhar cada anúncio. Toda informação nova vira matéria nova, e o Placar do Mercado é atualizado a cada chegada oficial.</p>
+
+<h2>Perguntas e respostas</h2>
+<p><strong>Quantos reforços o FURIA Novorizontino anunciou para 2027?</strong> Sete, segundo o levantamento do UOL de 29/12: Lucas Ribeiro, Jefferson Maciel, Marcelo Hermes, Eduardo, Neto Moura, Carlos Eduardo e Perotti.</p>
+<p><strong>Qual promovido anunciou mais reforços?</strong> O Vila Nova, com oito, segundo o UOL.</p>
+<p><strong>Quando abre a janela de transferências?</strong> Em 4 de janeiro, e vai até 2 de março, segundo o UOL.</p>
+
+<p class="m-credito">Fontes: <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm" target="_blank" rel="noopener">UOL, "Vojvoda, ex-Palmeiras e mais: os reforços dos times que subiram à Série A" (29/12/2026)</a>; <a href="https://ge.globo.com/ce/futebol/brasileirao-serie-a/noticia/2026/12/27/raio-x-do-mercado-saiba-como-estao-as-contratacoes-dos-20-times-a-um-mes-do-inicio-da-serie-a.ghtml" target="_blank" rel="noopener">ge, raio-x do mercado da Série A (27/12/2026)</a>; coletiva de Edgard Montemor e Enderson Moreira no Jorjão (28/12/2026, <a href="https://youtu.be/GebXdo4S4Sk" target="_blank" rel="noopener">transmissão do FURIA Novorizontino</a>); <a href="https://www.terra.com.br/esportes/sao-paulo/a-pedido-de-rafael-guanaes-sao-paulo-acerta-mais-uma-contratacao-para-2027,9d6bfc224b49dbd6d8b71c8f9b164f2drrbd0wwz.html" target="_blank" rel="noopener">Terra/Gávea News (28/12/2026)</a>; ESPN (28/12/2026); <a href="https://www.gremionovorizontino.com.br/2026/12/22/duas-estreias-em-janeiro-furia-novorizontino-abre-o-paulistao-contra-o-corinthians-e-o-brasileirao-diante-do-coritiba/" target="_blank" rel="noopener">site oficial, tabela (22/12/2026)</a>. Imagens: recortes de fotos de divulgação do FURIA Novorizontino; arte: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-vila-nova-reforcos-promovidos",
+    titulo: "Vila Nova passa FURIA Novorizontino e lidera reforços entre os promovidos",
+    slug: "vila-nova-furia-novorizontino-reforcos-promovidos-serie-a-2027",
+    categoria: "Mercado",
+    resumo_ia: "Levantamento do UOL publicado nesta terça (29) coloca o Vila Nova com oito contratações anunciadas e o Tigre em segundo, com sete. Juventude tem duas, e o Fortaleza só renovou com o técnico Vojvoda. Veja o que mudou desde o levantamento do ge de domingo, o ex-Tigre na lista goiana e a análise do portal.",
+    titulo_seo: "Vila Nova passa FURIA Novorizontino em reforços entre promovidos",
+    descricao_seo: "Levantamento do UOL mostra o Vila Nova com oito reforços e o FURIA Novorizontino com sete entre os promovidos à Série A 2027. Veja a lista.",
+    palavras_chave: ["FURIA Novorizontino", "reforços Novorizontino 2027", "Vila Nova", "Série A 2027", "mercado da bola", "promovidos Série A", "César Martins", "Juventude"],
+    faq: [{"pergunta": "Quantos reforços o FURIA Novorizontino anunciou para 2027?", "resposta": "Sete, segundo o levantamento do UOL de 29/12: Lucas Ribeiro, Jefferson Maciel, Marcelo Hermes, Eduardo, Neto Moura, Carlos Eduardo e Perotti."}, {"pergunta": "Qual promovido anunciou mais reforços?", "resposta": "O Vila Nova, com oito, segundo o UOL."}, {"pergunta": "Quando abre a janela de transferências?", "resposta": "Em 4 de janeiro, e vai até 2 de março, segundo o UOL."}],
+    enquete: {"pergunta": "Os sete reforços bastam para a Série A?", "opcoes": ["Bastam, o elenco é forte", "Falta um 9 de peso", "Falta mais um zagueiro"]},
+    conteudo: VILA_NOVA_REFORCOS_PROMOVIDOS.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/vila-nova-furia-novorizontino-reforcos-promovidos-serie-a-2027.webp",
+    capa_mobile: "/img/materias/vila-nova-furia-novorizontino-reforcos-promovidos-serie-a-2027-mobile.webp",
+    credito_capa: "Fotos: divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-29T20:30:00-03:00",
+    fonte_nome: "UOL (29/12); ge (27/12); coletiva de Edgard Montemor (28/12); Terra/Gávea News; ESPN",
+    fonte_url: "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm",
+  },
+  {
+    id: "estatica-enderson-seta-apontada-queda-serie-a",
+    titulo: "Enderson admite FURIA Novorizontino entre cotados à queda: \"vamos lutar\"",
+    slug: "enderson-furia-novorizontino-seta-apontada-queda-serie-a-2027",
+    categoria: "Brasileirão",
+    resumo_ia: "Seis anos depois do último trabalho na elite, o técnico disse na coletiva de 28/12, segundo o ge, que o Tigre começa a Série A 2027 \"com uma seta apontada\" para o rebaixamento, explicou por que recusou projetos de Série A nesse tempo e colocou a permanência acima de um título paulista.",
+    titulo_seo: "Enderson: FURIA Novorizontino começa Série A \"com seta apontada\"",
+    descricao_seo: "Técnico do FURIA Novorizontino admite que o Tigre é cotado à queda na Série A 2027 e explica por que ficou seis anos longe da elite.",
+    palavras_chave: ["Enderson Moreira", "FURIA Novorizontino", "Série A 2027", "rebaixamento", "Novorizontino Série A", "coletiva Novorizontino", "Tigre do Vale", "Enderson seta apontada"],
+    faq: [{"pergunta": "O que Enderson disse sobre o rebaixamento?", "resposta": "Que o FURIA Novorizontino vai iniciar 2027 \"com uma seta apontada como uma das prováveis equipes que não vão permanecer na Série A\" e que o time vai \"ter que lutar muito contra isso\", segundo o ge."}, {"pergunta": "Quando Enderson dirigiu um time na Série A pela última vez?", "resposta": "No Fortaleza, em 2021, ainda pela edição de 2020 do Brasileirão, segundo o ge."}, {"pergunta": "Quando o FURIA Novorizontino estreia na Série A 2027?", "resposta": "Em 27 de janeiro, contra o Coritiba, no Jorjão, segundo o site oficial do clube."}],
+    enquete: {"pergunta": "O Tigre vai escapar da \"seta apontada\" na Série A?", "opcoes": ["Fica fácil na elite", "Fica, mas sofrendo", "Vai ser muito difícil"]},
+    conteudo: ENDERSON_SETA_APONTADA.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/enderson-furia-novorizontino-seta-apontada-queda-serie-a-2027.webp",
+    capa_mobile: "/img/materias/enderson-furia-novorizontino-seta-apontada-queda-serie-a-2027-mobile.webp",
+    credito_capa: "Foto: divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-29T16:30:00-03:00",
+    fonte_nome: "ge (29/12); coletiva de Enderson Moreira no Jorjão (28/12); UOL (29/12); site oficial do FURIA Novorizontino",
+    fonte_url: "https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/12/29/enderson-fala-sobre-desafio-do-novorizontino-de-evitar-queda-na-serie-a-vamos-lutar-contra.ghtml",
+  },
   {
     id: "estatica-elenco-2027-quem-fica-chega-falta",
     titulo: "Elenco do FURIA Novorizontino 2027: quem fica, quem chega e o que falta",
