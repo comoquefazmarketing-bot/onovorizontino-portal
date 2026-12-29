@@ -1,7 +1,7 @@
 'use client';
 // Time dos Sonhos — campo 3D com jogadores arrastáveis, menu de escolha estilo EA FC,
 // auto-escalar, capitão, progresso animado e exportação da imagem para compartilhar.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Campo3D, { type SlotCampo } from './Campo3D';
 import SeletorFifa, { type Escolha } from './SeletorFifa';
 import PosterTime from './PosterTime';
@@ -39,7 +39,8 @@ function carregar(): Estado {
 
 const EntradaEmCampo = dynamic(() => import('../arena/EntradaEmCampo'), { ssr: false });
 
-export default function TimeDosSonhos() {
+/** `lateral`: atalhos do hub na coluna direita (no celular, depois das ações do time). */
+export default function TimeDosSonhos({ lateral }: { lateral?: ReactNode }) {
   const [entrada, setEntrada] = useState(false);
   const [estado, setEstado] = useState<Estado>(VAZIO);
   const [pronto, setPronto] = useState(false);
@@ -48,7 +49,7 @@ export default function TimeDosSonhos() {
   const [aviso, setAviso] = useState<string | null>(null);
   const capturaRef = useRef<HTMLDivElement>(null); // campo na tela
   const posterRef = useRef<HTMLDivElement>(null);  // arte 1080×1350 usada no compartilhar
-  const completoAntes = useRef(false);
+  const completoAntes = useRef<boolean | null>(null); // null: time salvo ainda não carregado
 
   useEffect(() => { setEstado(carregar()); setPronto(true); }, []);
   // Sem arquibancada de fundo na Home (dez/2026: cansava); a torcida só aparece na comemoração
@@ -86,7 +87,7 @@ export default function TimeDosSonhos() {
   useEffect(() => {
     if (!pronto) return;
     const completo = preenchidos === 11;
-    if (completo && !completoAntes.current) {
+    if (completo && completoAntes.current === false) { // time que já abriu completo não comemora de novo
       setTimeout(() => som.festa(), 900);
       import('canvas-confetti').then((m) => m.default({ particleCount: 140, spread: 75, origin: { y: 0.7 }, colors: ['#F5C400', '#ffffff', '#000000'] })).catch(() => {});
       setAviso('Time completo! Toque num jogador para escolher o capitão (ele ganha o card LENDA dourado) e compartilhe.');
@@ -201,7 +202,7 @@ export default function TimeDosSonhos() {
   const pct = (preenchidos / 11) * 100;
 
   return (
-    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
 
       <div className="min-w-0">
         {/* Status do mercado + formações */}
@@ -242,6 +243,8 @@ export default function TimeDosSonhos() {
         </div>
       </div>
 
+      <div className="flex min-w-0 flex-col gap-4">
+      {lateral && <div className="order-last grid gap-4 lg:order-first">{lateral}</div>}
       {/* Painel de ações */}
       <div className="space-y-4">
         <div className="tfc-vidro rounded-2xl p-4">
@@ -292,6 +295,7 @@ export default function TimeDosSonhos() {
 
         {aviso && <p className="rounded-xl border border-yellow-500/30 bg-yellow-500/5 p-3 text-sm text-yellow-400" role="status">{aviso}</p>}
         <p className="text-[11px] text-zinc-600">Seu time fica salvo neste aparelho automaticamente.</p>
+      </div>
       </div>
 
       {entrada && <EntradaEmCampo slots={slots} capitao={estado.capitao} nomeTime={estado.nomeTime} onFechar={() => setEntrada(false)} onCompartilhar={compartilhar} />}

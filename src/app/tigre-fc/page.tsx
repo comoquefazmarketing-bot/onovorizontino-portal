@@ -8,7 +8,6 @@ import EspacoPatrocinado from '@/components/patrocinio/EspacoPatrocinado';
 import BentoArena from '@/components/tigre-fc/arena/BentoArena';
 import ArenaHero from '@/components/tigre-fc/arena/ArenaHero';
 import CardFifa from '@/components/tigre-fc/pre-temporada/CardFifa';
-import TimeDosSonhos from '@/components/tigre-fc/pre-temporada/TimeDosSonhos';
 import MercadoTorcida from '@/components/tigre-fc/pre-temporada/MercadoTorcida';
 import Adversarios from '@/components/tigre-fc/pre-temporada/Adversarios';
 import BarraJogador from '@/components/tigre-fc/jogador/BarraJogador';
@@ -163,17 +162,8 @@ export default function TigreFC2027Page() {
           </div>
         </section>
 
-        {/* TIME DOS SONHOS */}
-        <section className="border-y border-white/10 bg-[#05050A]/60" id="time-dos-sonhos">
-          <div className="max-w-7xl mx-auto px-6 py-16">
-            <div className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em] mb-2">Time dos Sonhos</div>
-            <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter mb-8">Escale o Tigre da Série A</h2>
-            <TimeDosSonhos />
-          </div>
-        </section>
-
         {/* MERCADO DA TORCIDA */}
-        <section className="max-w-7xl mx-auto px-6 py-16" id="mercado">
+        <section className="max-w-7xl mx-auto border-t border-white/10 px-6 py-16" id="mercado">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
               <div className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em] mb-2">Mercado da Torcida</div>

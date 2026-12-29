@@ -226,7 +226,7 @@ export default function Campo3D({ slots, capitao, heroi, selecionado, onTocar, o
 
   return (
     <div ref={ref} className="relative aspect-[5/8] w-full select-none overflow-hidden rounded-2xl sm:aspect-[3/4]"
-      style={{ background: '#050805', touchAction: 'none' }}>
+      style={{ background: '#050805', touchAction: 'pan-y' /* rola a página pelo gramado; os cards seguem com 'none' */ }}>
 
       <div className="tfc-cena absolute inset-0" data-ao-vivo={aoVivo}>
       {/* A foto e o que se alinha a ela ficam numa caixa 4:5 (proporção da imagem); o campo mais alto só corta as laterais */}
