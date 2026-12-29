@@ -97,31 +97,31 @@
 .rolar { margin: 18px 0 0; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #71717a; animation: esq-pisca 2s infinite; }
 
 /* ---------- linha do tempo ---------- */
-.tlTrilho { position: relative; height: 150px; margin: 18px 4px 6px; }
+.tlTrilho { position: relative; height: 180px; margin: 18px 4px 6px; }
 .tlLado { position: absolute; left: 0; top: 0; }
 .tagCs, .tagFut { font-size: 9px; font-weight: 900; letter-spacing: .2em; padding: 3px 6px; border-radius: 4px; }
 .tagCs { background: #F5C400; color: #000; }
 .tagFut { background: #fff; color: #000; }
 .tlLinha {
-  position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(255, 255, 255, .12);
+  position: absolute; left: 0; right: 0; top: 46%; height: 2px; background: rgba(255, 255, 255, .12);
 }
 .tlLinha::after {
   content: ''; position: absolute; inset: 0; transform-origin: left; transform: scaleX(0);
   background: linear-gradient(90deg, rgba(245, 196, 0, .2), #F5C400); transition: transform 1.6s cubic-bezier(.2, .8, .2, 1) .2s;
 }
 .tl.on .tlLinha::after { transform: scaleX(1); }
-.tlMes { position: absolute; top: calc(50% + 8px); transform: translateX(-50%); font-size: 9px; font-weight: 800; color: #52525b; letter-spacing: .1em; }
+.tlMes { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 9px; font-weight: 800; color: #52525b; letter-spacing: .1em; }
 .tlPino {
   position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; padding: 0; border-radius: 50%;
   border: 2px solid #0a0a0a; cursor: pointer; transform: scale(0);
   transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); transition-delay: calc(var(--i) * 90ms + .4s);
 }
 .tl.on .tlPino { transform: scale(1); }
-.pinoCs { top: 30%; background: #F5C400; }
-.pinoFut { top: 70%; background: #fff; }
+.pinoCs { top: 26%; background: #F5C400; }
+.pinoFut { top: 66%; background: #fff; }
 .tlPino::before { content: ''; position: absolute; left: 50%; width: 1px; background: rgba(255, 255, 255, .2); }
-.pinoCs::before { top: 100%; height: 22px; }
-.pinoFut::before { bottom: 100%; height: 22px; }
+.pinoCs::before { top: 100%; height: 30px; }
+.pinoFut::before { bottom: 100%; height: 30px; }
 .tlPino.ativo { box-shadow: 0 0 0 4px rgba(245, 196, 0, .35), 0 0 18px #F5C400; transform: scale(1.35) !important; }
 .tlCartao {
   display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 14px; border-radius: 14px;
@@ -159,7 +159,7 @@
 .slideOn { opacity: 1; transform: none; }
 .carta {
   --rx: 0deg; --ry: 0deg;
-  display: block; width: 100%; aspect-ratio: 3 / 4.6; padding: 0; border: 0; background: none; cursor: pointer;
+  display: block; width: 100%; aspect-ratio: 3 / 4.3; padding: 0; border: 0; background: none; cursor: pointer;
   perspective: 1000px; text-align: left; font: inherit; color: inherit;
 }
 .cartaMiolo {
@@ -246,7 +246,7 @@
 .jogador { transition: transform 1s cubic-bezier(.4, 0, .2, 1); }
 .jOuro { fill: #F5C400; stroke: #000; stroke-width: .8; filter: drop-shadow(0 0 2px rgba(245, 196, 0, .9)); }
 .jCinza { fill: #e4e4e7; stroke: #000; stroke-width: .8; }
-.jNome { font-size: 3.6px; font-weight: 800; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #000; stroke-width: 1px; }
+.jNome { font-size: 3.1px; font-weight: 800; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #000; stroke-width: 1px; }
 .seta { stroke: #F5C400; stroke-width: .9; stroke-dasharray: 2 1.6; fill: none; opacity: 0; animation: esq-seta 1.1s ease forwards, esq-corre 1s linear infinite; }
 @keyframes esq-seta { to { opacity: .95; } }
 @keyframes esq-corre { to { stroke-dashoffset: -7.2; } }
@@ -267,17 +267,15 @@
 .gLinha i.tracejado { background: repeating-linear-gradient(90deg, #F5C400 0 6px, rgba(245, 196, 0, .25) 6px 10px); }
 .gLinha b { font-size: 12px; font-weight: 900; color: #F5C400; text-align: right; font-variant-numeric: tabular-nums; }
 .gLinha small { grid-column: 2 / 4; font-size: 10px; color: #71717a; margin-top: -1px; }
-.anos { display: grid; grid-template-columns: 96px 1fr 38px; gap: 8px; margin: -4px 0 8px; }
+.anos { display: flex; justify-content: space-between; margin: -4px 46px 8px 104px; }
 .anos span { font-size: 9px; color: #52525b; font-weight: 800; }
-.anos span:first-child { grid-column: 2; }
-.anos span:nth-child(n+2) { display: none; }
 
 @media (min-width: 768px) {
   .bloco { padding: 28px 28px 22px; }
   .intro { min-height: 560px; padding: 32px; }
   .duo { grid-template-columns: 1fr 1fr; }
   .slide { flex-basis: 300px; }
-  .tlTrilho { height: 170px; }
+  .tlTrilho { height: 200px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
