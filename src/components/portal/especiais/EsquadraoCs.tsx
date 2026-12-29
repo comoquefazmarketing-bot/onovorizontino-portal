@@ -166,7 +166,7 @@ const FUNCOES: Funcao[] = [
   },
   {
     id: 'lurker', funcao: 'LURKER', resumo: 'Aparece por onde ninguém olha',
-    tigre: { nome: 'Matheus Bianqui', pos: 'Meia', img: 'matheus-bianqui-tatico', tatico: true, fatos: ['43 jogos e 9 gols em 2026', 'Permanência até 2029 encaminhada (ge)'] },
+    tigre: { nome: 'Matheus Bianqui', pos: 'Meia', img: 'matheus-bianqui-tatico', tatico: true, fatos: ['43 jogos e 9 gols em 2026', 'Renovou até dez/2029 (oficial)'] },
     cs: { nick: 'KSCERATO', nome: 'Kaike Cerato', pais: 'BR', idade: 27, fatos: ['Na FURIA desde 2018, da base', 'Candidato a MVP do Major (HLTV)'] },
     elo: 'Sai do meio sem a bola e chega à área quando a defesa olha para o 9.',
   },
@@ -418,7 +418,7 @@ const TEMPO_FURIA = [
 ];
 const CONTRATOS = [
   { n: 'Léo Naldi', ate: 2029, x: 'renovou' },
-  { n: 'Matheus Bianqui', ate: 2029, x: 'encaminhado (ge)', tracejado: true },
+  { n: 'Matheus Bianqui', ate: 2029, x: 'renovado em 28/12' },
   { n: 'Perotti', ate: 2028, x: 'reforço' },
   { n: 'Juninho', ate: 2028, x: 'gol do título' },
   { n: 'Diego Galo', ate: 2028, x: '' },
@@ -454,7 +454,7 @@ function Graficos() {
               <small>{c.x}</small>
             </div>
           ))}
-          <p className={s.nota}>Fontes: FURIA Novorizontino, ge e levantamento de contratos do portal. Bianqui: permanência encaminhada, ainda sem anúncio do clube.</p>
+          <p className={s.nota}>Fontes: FURIA Novorizontino, ge, oGol e levantamento de contratos do portal. Bianqui: renovação oficializada pelo clube em 28/12/2026.</p>
         </div>
       </div>
     </div>
