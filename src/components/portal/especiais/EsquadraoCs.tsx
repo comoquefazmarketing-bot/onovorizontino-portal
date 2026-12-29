@@ -148,25 +148,25 @@ type Funcao = {
 const FUNCOES: Funcao[] = [
   {
     id: 'igl', funcao: 'IGL', resumo: 'O capitão que pensa a jogada',
-    tigre: { nome: 'Eduardo', pos: 'Meia · 37 anos', img: 'eduardo', fatos: ['Campeão da Libertadores e do Brasileirão em 2024', 'Artilheiro do Mirassol em 2026: 11 gols'] },
+    tigre: { nome: 'Eduardo', pos: 'Meia · 37 anos', img: 'eduardo-tatico', tatico: true, fatos: ['Campeão da Libertadores e do Brasileirão em 2024', 'Artilheiro do Mirassol em 2026: 11 gols'] },
     cs: { nick: 'FalleN', nome: 'Gabriel Toledo', pais: 'BR', idade: 35, fatos: ['"The Professor", IGL e rifler', '3.808 dias entre dois Majors: recorde'] },
     elo: 'O veterano que organiza. O "10 centralizado" que Enderson diz gostar.',
   },
   {
     id: 'awp', funcao: 'AWP', resumo: 'Um tiro, uma decisão',
-    tigre: { nome: 'Perotti', pos: 'Centroavante · 29 anos', img: 'perotti', fatos: ['15 gols na Série B 2026 pelo Sport', 'Contrato para 2027 e 2028'] },
+    tigre: { nome: 'Perotti', pos: 'Centroavante · 29 anos', img: 'perotti-tatico', tatico: true, fatos: ['15 gols na Série B 2026 pelo Sport', 'Contrato para 2027 e 2028'] },
     cs: { nick: 'molodoy', nome: 'Danil Golubenko', pais: 'KZ', idade: 21, fatos: ['Melhor jogador do Major', 'Final: 77 abates e rating 1,52'] },
     elo: 'O AWPer é o 9 do CS: o time trabalha para deixá-lo na posição do tiro.',
   },
   {
     id: 'entry', funcao: 'ENTRY', resumo: 'O primeiro a entrar',
-    tigre: { nome: 'Carlos Eduardo', pos: 'Atacante · 30 anos', img: 'carlos-eduardo', fatos: ['Joga pelos lados ou de referência', 'Campeão da Sul-Americana de 2021'] },
+    tigre: { nome: 'Carlos Eduardo', pos: 'Atacante · 30 anos', img: 'carlos-eduardo-tatico', tatico: true, fatos: ['Joga pelos lados ou de referência', 'Campeão da Sul-Americana de 2021'] },
     cs: { nick: 'YEKINDAR', nome: 'Mareks Gaļinskis', pais: 'LV', idade: 27, fatos: ['Entry da FURIA desde 2025', 'Chegou como substituto e ficou'] },
     elo: 'Abre o espaço, arrasta a marcação e deixa o caminho livre para quem finaliza.',
   },
   {
     id: 'lurker', funcao: 'LURKER', resumo: 'Aparece por onde ninguém olha',
-    tigre: { nome: 'Matheus Bianqui', pos: 'Meia', img: 'matheus-bianqui', fatos: ['43 jogos e 9 gols em 2026', 'Permanência até 2029 encaminhada (ge)'] },
+    tigre: { nome: 'Matheus Bianqui', pos: 'Meia', img: 'matheus-bianqui-tatico', tatico: true, fatos: ['43 jogos e 9 gols em 2026', 'Permanência até 2029 encaminhada (ge)'] },
     cs: { nick: 'KSCERATO', nome: 'Kaike Cerato', pais: 'BR', idade: 27, fatos: ['Na FURIA desde 2018, da base', 'Candidato a MVP do Major (HLTV)'] },
     elo: 'Sai do meio sem a bola e chega à área quando a defesa olha para o 9.',
   },
@@ -275,7 +275,7 @@ function Selecao() {
           </div>
         ))}
       </div>
-      <p className={s.nota}>Dados: Liquipedia, HLTV, Dust2, ge, Transfermarkt, MeuSport, Correio e clube. Pares de funções: análise do portal. Fotos: divulgação/FURIA Novorizontino. Jogadores de CS em ilustração do portal.</p>
+      <p className={s.nota}>Dados: Liquipedia, HLTV, Dust2, ge, Transfermarkt, MeuSport, Correio e clube. Pares de funções: análise do portal. Fotos: divulgação/FURIA Novorizontino. Cartas com roupa tática: montagem O Novorizontino com IA, em tom de humor. Jogadores de CS em ilustração do portal.</p>
     </div>
   );
 }
