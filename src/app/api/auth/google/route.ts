@@ -9,7 +9,16 @@ export const dynamic = 'force-dynamic';
 export async function GET(req: NextRequest) {
   const origem = origemDe(req);
   const volta = voltaSegura(req.nextUrl.searchParams.get('volta'));
-  if (!authConfigurado) return NextResponse.redirect(`${origem}/tigre-fc/entrar?erro=config`);
+  if (!authConfigurado) {
+    // Previews não têm as chaves do login: segue pelo site oficial em vez de travar no erro.
+    if (process.env.VERCEL_ENV === 'preview') {
+      const oficial = new URL('/api/auth/google', process.env.AUTH_URL_PRINCIPAL ?? 'https://www.onovorizontino.com.br');
+      oficial.searchParams.set('volta', volta);
+      if (req.nextUrl.searchParams.get('news') === '1') oficial.searchParams.set('news', '1');
+      return NextResponse.redirect(oficial);
+    }
+    return NextResponse.redirect(`${origem}/tigre-fc/entrar?erro=config`);
+  }
   if (!(await dentroDoLimite(`login:${idCliente(req)}`, 20, 600))) return NextResponse.redirect(`${origem}/tigre-fc/entrar?erro=muitas-tentativas`);
 
   const nonce = aleatorio();
