@@ -66,7 +66,7 @@ function Intro() {
       </div>
       <blockquote className={s.frase}>
         <span className={s.aspas}>“</span>Não conhecia, agora conheço.<span className={s.aspas}>”</span>
-        <cite>Enderson Moreira, ao Portal O Novorizontino · coletiva de 28/12, no Jorjão</cite>
+        <cite>Enderson Moreira, na coletiva de 28/12, no Jorjão · ele conheceu o CS pela própria FURIA</cite>
       </blockquote>
       <div className={s.placares}>
         <div><small>CS · Major de Singapura · 13/12</small><b>FURIA 3 × 1 NAVI</b></div>
@@ -91,7 +91,7 @@ const EVENTOS: Evento[] = [
   { d: '30.11', dia: 182, lado: 'cs', t: 'O Professor fica', x: 'FalleN desiste da aposentadoria e joga 2027.', fonte: 'HLTV e Dust2' },
   { d: '13.12', dia: 195, lado: 'cs', t: 'O primeiro Major', x: '3 a 1 na NAVI. molodoy é o melhor do torneio.', fonte: 'HLTV' },
   { d: '16.12', dia: 198, lado: 'fut', t: 'Reapresentação', x: 'O elenco de 2027 volta ao CT.', fonte: 'FURIA Novorizontino' },
-  { d: '28.12', dia: 210, lado: 'fut', t: '"Agora conheço"', x: 'Enderson responde ao portal na coletiva do Jorjão.', fonte: 'Coletiva de 28/12' },
+  { d: '28.12', dia: 210, lado: 'fut', t: '"Agora conheço"', x: 'Na coletiva, Enderson conta que conheceu o CS pela própria FURIA.', fonte: 'Coletiva de 28/12' },
 ];
 const TOTAL_DIAS = 213;
 const MESES = ['JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
