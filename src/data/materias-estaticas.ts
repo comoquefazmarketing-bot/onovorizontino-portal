@@ -7278,7 +7278,8 @@ const ESQUADRAO_CS_FURIA = `<p class="m-credito">Especial · análise do Portal 
 <div class="esq-slot" data-esq="cards"></div>
 
 <h2>O esquadrão do Tigre, função por função</h2>
-<figure class="m-foto"><img src="/img/materias/esquadrao-cs/esquadrao-completo-tatico.webp" alt="Montagem com IA: os 31 jogadores do elenco do FURIA Novorizontino e o técnico Enderson Moreira com roupas táticas" loading="lazy" width="1600" height="495" /><figcaption>Montagem com IA, em tom de humor: os 31 jogadores do elenco e Enderson Moreira, ao centro, em modo esquadrão. Os rostos foram ajustados a partir das fotos de divulgação do clube. Imagem: montagem O Novorizontino com IA · Fotos de referência: divulgação/FURIA Novorizontino</figcaption></figure>
+<div class="esq-slot" data-esq="elenco"></div>
+<figure class="m-foto esq-fallback"><a href="/img/materias/esquadrao-cs/esquadrao-completo-tatico.webp"><img src="/img/materias/esquadrao-cs/esquadrao-completo-tatico.webp" alt="Montagem com IA: os 31 jogadores do elenco do FURIA Novorizontino e o técnico Enderson Moreira com roupas táticas" loading="lazy" width="1600" height="900" /></a><figcaption>Montagem com IA, em tom de humor: os 31 jogadores do elenco e Enderson Moreira, ao centro, em modo esquadrão. Os rostos foram ajustados a partir das fotos de divulgação do clube. Toque na imagem para ampliar. Imagem: montagem O Novorizontino com IA · Fotos de referência: divulgação/FURIA Novorizontino</figcaption></figure>
 
 <div class="m-painel">
   <h3>Como ler as comparações</h3>
