@@ -39,6 +39,8 @@ export interface MateriaEstatica {
   /** Fotos originais do portal (feitas pela redação). Viram ImageObject no JSON-LD, com autoria
    *  e licença, e entram no sitemap de imagens, para o Google tratá-las como originais. */
   fotos_originais?: { src: string; alt: string; legenda: string }[];
+  /** Especial interativo: componente que encaixa gráficos e animações nos espaços .esq-slot do texto. */
+  especial?: 'esquadrao-cs';
   fonte_nome: string;
   fonte_url: string;
 }
@@ -7220,7 +7222,190 @@ const ENDERSON_60_ELENCO_COLETIVA = `
 <p class="m-credito">Fontes: coletiva de Enderson Moreira e Edgard Montemor no Jorjão, 28/12/2026 (<a href="https://youtu.be/GebXdo4S4Sk" target="_blank" rel="noopener">transmissão do FURIA Novorizontino</a> e <a href="https://www.instagram.com/reel/DhgKQxhBtkc/" target="_blank" rel="noopener">vídeo da Rádio Craque Neto</a>); <a href="https://www.gremionovorizontino.com.br/2026/12/28/furia-novorizontino-aposta-na-base-campea-e-qualifica-elenco-para-deixar-legado-em-2027/" target="_blank" rel="noopener">nota oficial do clube sobre a coletiva (28/12)</a>; <a href="https://www.gremionovorizontino.com.br/2026/12/22/duas-estreias-em-janeiro-furia-novorizontino-abre-o-paulistao-contra-o-corinthians-e-o-brasileirao-diante-do-coritiba/" target="_blank" rel="noopener">site oficial, tabela (22/12)</a>; levantamento do ge (27/12). Imagens: Juan Rodrigues/FURIA Novorizontino; arte: Portal O Novorizontino.</p>
 `;
 
+const ESQUADRAO_CS_FURIA = `
+<p class="m-credito">Especial · análise do Portal O Novorizontino · dados de Liquipedia, HLTV, Dust2, site oficial do FURIA Novorizontino, ge, Sofascore, Transfermarkt e coletiva de 28/12 · Fotos dos jogadores do Tigre: divulgação/FURIA Novorizontino · Arte e gráficos: Portal O Novorizontino</p>
+
+<div class="esq-slot" data-esq="intro"></div>
+
+<p>O técnico <strong>Enderson Moreira</strong> não conhecia o Counter-Strike da FURIA até esta segunda-feira (28). Perguntado pelo Portal O Novorizontino na coletiva do Jorjão, em Novo Horizonte, ele foi direto: <em>"Não conhecia, agora conheço."</em> Então o portal resolveu fazer as apresentações do jeito mais completo possível: montando o elenco do <strong>FURIA Novorizontino</strong> como se fosse um esquadrão de CS, função por função, com o time campeão do Major de Singapura como espelho.</p>
+
+<p>Não é uma brincadeira solta. As duas FURIAs terminam 2026 com taça na mão, com um núcleo que ficou junto por anos e com uma pergunta parecida para 2027: como continuar vencendo num nível ainda mais alto. Os fatos de cada lado vêm das fontes citadas ao longo do texto. As comparações entre os jogadores são <strong>análise do portal</strong>, uma leitura editorial e não uma informação do clube ou da FURIA.</p>
+
+<div class="m-stats">
+  <div><b>2</b><span>FURIAs campeãs em 2026</span></div>
+  <div><b>3x1</b><span>na final do Major, contra a NAVI</span></div>
+  <div><b>67</b><span>gols do Tigre na Série B</span></div>
+  <div><b>1</b><span>dia entre as taças de novembro</span></div>
+</div>
+<p class="m-credito">Major: HLTV (13/12). Gols: Sofascore. Datas das taças: Tudo Sobre Paulista (14/11) e Liquipedia (15/11).</p>
+
+<h2>Duas FURIAs, duas taças, um mesmo novembro</h2>
+
+<p>No dia <strong>13 de dezembro</strong>, a FURIA venceu a Natus Vincere por 3 a 1 na final do <strong>PGL Major Singapura 2026</strong> e ganhou o primeiro Major da história da organização, segundo a HLTV. O Major é o torneio mais importante do Counter-Strike, e o título veio depois de um vice no Major de Colônia, em junho, quando o time perdeu a final para a Falcons por 3 a 0, de acordo com a Liquipedia.</p>
+
+<p>Não foi um título isolado. Pela Liquipedia, a FURIA ganhou quatro torneios de primeira linha (S-Tier) no segundo semestre de 2026: o Thunderpick World Championship (18/10), o PGL Masters Bucareste (31/10), o BLAST Rivals Hong Kong (15/11) e o Major (13/12).</p>
+
+<p>O Tigre fez o seu caminho no mesmo calendário. Em 14 de novembro, Juninho saiu do banco e fez o gol do 1 a 0 sobre o Criciúma que deu ao clube o título da Série B. No dia seguinte, a FURIA levantava a taça em Hong Kong. Doze dias depois, em 26 de novembro, a parceria entre a FURIA e o clube de Novo Horizonte criou o nome que o time usa a partir de 2027.</p>
+
+<div class="esq-slot" data-esq="timeline"></div>
+
+<ol class="m-linha">
+  <li><time>21.06</time><div><b>O vice que doeu</b>FURIA perde a final do Major de Colônia para a Falcons, por 3 a 0 (Liquipedia).</div></li>
+  <li><time>14.11</time><div><b>Tigre campeão</b>1 a 0 sobre o Criciúma, gol de Juninho, e a taça da Série B fica em Novo Horizonte.</div></li>
+  <li><time>15.11</time><div><b>FURIA em Hong Kong</b>3 a 0 na Spirit na final do BLAST Rivals (Liquipedia).</div></li>
+  <li><time>26.11</time><div><b>Nasce o FURIA Novorizontino</b>A parceria muda o nome do clube a partir de 2027.</div></li>
+  <li><time>30.11</time><div><b>O Professor fica</b>FalleN desiste de se aposentar e anuncia que joga 2027 pela FURIA (HLTV e Dust2).</div></li>
+  <li><time>13.12</time><div><b>O primeiro Major</b>3 a 1 na NAVI em Singapura, com molodoy eleito o melhor jogador do torneio (HLTV).</div></li>
+  <li><time>28.12</time><div><b>"Não conhecia, agora conheço"</b>Enderson responde ao portal na coletiva do Jorjão.</div></li>
+</ol>
+
+<h2>Como funciona um esquadrão de CS</h2>
+
+<p>Para quem nunca viu uma partida: o Counter-Strike é jogado em equipes de cinco. Um time ataca e tenta plantar uma bomba numa de duas áreas do mapa. O outro defende essas áreas. Cada rodada dura menos de dois minutos, e quem morre fica de fora até a próxima. Vence o mapa quem chega a 13 rodadas. Por isso cada jogador tem uma função fixa, quase como as posições do futebol:</p>
+
+<ul>
+  <li><strong>IGL (in-game leader):</strong> o capitão dentro do jogo. Escolhe a estratégia de cada rodada e fala o que o time vai fazer.</li>
+  <li><strong>AWPer:</strong> o especialista do rifle de longa distância. Joga para um tiro só, que decide a rodada. Costuma ser a estrela do time.</li>
+  <li><strong>Entry:</strong> o primeiro a entrar na área defendida. Abre espaço para os outros, mesmo que isso custe a própria vida na rodada.</li>
+  <li><strong>Lurker:</strong> joga sozinho, longe do grupo, esperando o momento certo de aparecer pelas costas do adversário.</li>
+  <li><strong>Rifler:</strong> o jogador de sustentação. Faz um pouco de tudo, troca tiro, segura área e dá o equilíbrio do time.</li>
+  <li><strong>Coach:</strong> o técnico. Prepara o time, estuda os adversários e pode falar com os jogadores nas pausas.</li>
+</ul>
+
+<p class="m-credito">Funções de cada jogador da FURIA: Liquipedia (perfis conferidos em 28/12/2026).</p>
+
+<div class="esq-slot" data-esq="cards"></div>
+
+<h2>O esquadrão do Tigre, função por função</h2>
+
+<div class="m-painel">
+  <h3>Como ler as comparações</h3>
+  <p>Os números e as histórias de cada jogador têm fonte. O casamento de funções (quem do Tigre seria o IGL, o AWPer e assim por diante) é <strong>análise do portal</strong>. Não diz que um jogador é melhor ou pior que o outro, nem compara modalidades: aponta características parecidas dentro de cada jogo.</p>
+</div>
+
+<h3>Coach · sidde ↔ Enderson Moreira</h3>
+
+<p><strong>sidde</strong> (Sidnei Macedo, 29 anos) chegou à FURIA em janeiro de 2023 como auxiliar e foi promovido a técnico principal em julho de 2024, segundo a Liquipedia. Pegou um time em reconstrução e, dois anos depois, levou a organização ao primeiro Major.</p>
+
+<p><strong>Enderson Moreira</strong> é o espelho natural. Pelo título de 2026, virou o primeiro técnico tetracampeão da Série B, segundo o Correio, e renovou até o fim de 2027. Na coletiva, explicou a montagem do time em cima de uma espinha dorsal mantida (Jordi, Oyama, Bianqui e Sander) e disse que o grupo campeão continua com cerca de 60% dos jogadores.</p>
+
+<p><strong>O paralelo:</strong> os dois são técnicos de processo. Nenhum dos dois ganhou com um elenco montado do zero no ano do título. Ganharam com um núcleo que já se conhecia e com reforços pontuais.</p>
+
+<h3>IGL · FalleN ↔ Eduardo</h3>
+
+<p><strong>FalleN</strong> (Gabriel Toledo, 35 anos) é o IGL e rifler da FURIA, e o apelido na comunidade é "The Professor", segundo a Liquipedia. Ele tinha anunciado que se aposentaria no fim de 2026, mas mudou de ideia em 30 de novembro: "Meu coração falou mais alto, e quero continuar jogando com os meus companheiros aqui na FURIA", disse, segundo a Dust2. Duas semanas depois, ganhou o terceiro Major da carreira e bateu um recorde: foram <strong>3.808 dias</strong> entre o título de Colônia, em 2016, e o de Singapura, a maior espera da história entre dois Majors, segundo a HLTV. Na final, foi dele a dupla entrada que fechou o último mapa.</p>
+
+<div class="esq-slot" data-esq="contador"></div>
+
+<p><strong>Eduardo</strong>, de 37 anos, é o reforço mais experiente do elenco do Tigre. Chegou do Mirassol, onde foi artilheiro em 2026 com 11 gols em 44 jogos, e foi campeão da Libertadores e do Brasileirão pelo Botafogo em 2024. Pelo Transfermarkt, soma 621 jogos e 162 gols na carreira.</p>
+
+<p><strong>O paralelo:</strong> o veterano que não pensa em parar e que joga perto de quem decide. Em Singapura, FalleN não era o atirador principal, mas era a voz que organizava. No Tigre, Eduardo é o candidato natural à função que Enderson descreveu na coletiva: "Eu gosto do 10 centralizado, eu gosto do 9 ali. Eu não gosto de jogar com falso 9". Na leitura do portal, o camisa 10 é o IGL do futebol: o jogador que pensa a jogada antes dos outros.</p>
+
+<h3>AWPer · molodoy ↔ Perotti</h3>
+
+<p><strong>molodoy</strong> (Danil Golubenko, 21 anos, do Cazaquistão) é o AWPer da FURIA desde abril de 2025, segundo a Liquipedia. Foi eleito o melhor jogador do Major. Na final contra a NAVI, terminou com 77 abates, 97,8 de dano médio por rodada e rating de 1,52, liderando o servidor nas três estatísticas, segundo a Dust2. A HLTV registrou que ele assumiu a liderança das estatísticas do torneio depois do primeiro mapa da final.</p>
+
+<p><strong>Perotti</strong>, de 29 anos, é o centroavante que chegou do Sport. Fez 15 gols na Série B de 2026 e 18 na temporada, segundo o MeuSport, um deles contra o próprio Tigre, na Ilha do Retiro. Assinou para 2027 e 2028.</p>
+
+<p><strong>O paralelo:</strong> o AWPer é o 9 do Counter-Strike. Os dois jogam para um tiro só, vivem de posicionamento e paciência, e o time inteiro trabalha para deixá-los na posição certa. Também chegaram de fora para ocupar um lugar que já tinha dono: molodoy substituiu um titular em 2025, e Perotti chega para a vaga de Robson, artilheiro do título, que saiu.</p>
+
+<h3>Entry · YEKINDAR ↔ Carlos Eduardo</h3>
+
+<p><strong>YEKINDAR</strong> (Mareks Gaļinskis, 27 anos, da Letônia) é o entry da FURIA. Chegou em abril de 2025 como substituto temporário para o Major de Austin e foi contratado em definitivo em julho, segundo a Liquipedia. É o primeiro a entrar nas áreas defendidas, o que explica uma estatística que, no CS, não é defeito: costuma morrer mais vezes do que os companheiros.</p>
+
+<p><strong>Carlos Eduardo</strong>, de 30 anos, chegou do Mirassol para jogar pelos lados ou de referência. Fez 62 jogos pelo clube do interior, com 4 gols e 7 assistências, segundo a Gazeta Esportiva e o ogol, e foi campeão da Sul-Americana de 2021 pelo Athletico-PR. Enderson contou na coletiva que o conhece desde o começo da carreira.</p>
+
+<p><strong>O paralelo:</strong> o entry e o atacante de lado fazem um trabalho que nem sempre aparece no placar. Abrem o espaço, arrastam a marcação e deixam o caminho livre para quem finaliza. O perfil "competitivo, agressivo" que Edgard Montemor disse ao portal que o clube buscaria para 2027 é, na leitura do portal, o perfil de um entry.</p>
+
+<h3>Lurker · KSCERATO ↔ Matheus Bianqui</h3>
+
+<p><strong>KSCERATO</strong> (Kaike Cerato, 27 anos) é o lurker da FURIA e está na organização desde fevereiro de 2018, promovido da base, segundo a Liquipedia. Na final, ganhou um 1 contra 2 no único mapa que a FURIA perdeu e foi citado pela HLTV como um dos candidatos ao prêmio de melhor jogador.</p>
+
+<p><strong>Matheus Bianqui</strong> fez 43 jogos e 9 gols em 2026, a temporada mais artilheira da carreira, segundo o ge. Fez um dos gols da virada por 2 a 1 sobre o Fortaleza que garantiu o acesso. A permanência em definitivo, até 2029, está encaminhada, segundo o ge, mas ainda não foi anunciada pelo clube.</p>
+
+<p><strong>O paralelo:</strong> o lurker aparece onde ninguém está olhando. Bianqui faz isso no futebol: sai do meio-campo sem a bola e chega à área quando a defesa está ocupada com o centroavante. Nove gols de um meia em uma Série B são a assinatura de um lurker.</p>
+
+<h3>Rifler · yuurih ↔ Léo Naldi</h3>
+
+<p><strong>yuurih</strong> (Yuri Boian, 27 anos) é o jogador mais antigo da FURIA: está no time desde novembro de 2017. Na final, fechou o segundo mapa com três abates numa situação de 3 contra 4, segundo a HLTV. Em julho de 2024, ele e KSCERATO renovaram até meados de 2027, de acordo com a Liquipedia.</p>
+
+<p><strong>Léo Naldi</strong> foi comprado do Vitória e renovou até 2029. Fez 42 jogos na Série B, com 2 gols e 2 assistências, segundo o Boa Informação, e foi um dos três volantes da semifinal do Paulistão em que o Tigre eliminou o Corinthians.</p>
+
+<p><strong>O paralelo:</strong> o rifler é o jogador que nunca some. Não é o que mais aparece nos melhores momentos, mas é o que sustenta o time nas rodadas difíceis. É a função de Naldi no meio-campo do Tigre: proteger, cobrir, distribuir e estar sempre no lugar certo.</p>
+
+<h3>Bastidor · guerri ↔ Edgard Montemor</h3>
+
+<p>Todo esquadrão tem quem monte o elenco. Na FURIA, <strong>guerri</strong> (Nicholas Nogueira) foi jogador em 2017, virou técnico em 2018 e passou a chefe de esports em julho de 2024, segundo a Liquipedia. No Tigre, o diretor executivo de futebol <strong>Edgard Montemor</strong> definiu assim o trabalho das férias, na coletiva: "A gente está construindo o alicerce de uma casa, o alicerce de um prédio, e a gente não pode errar".</p>
+
+<div class="esq-slot" data-esq="mapa"></div>
+
+<h2>A tática: como o Tigre jogaria uma rodada</h2>
+
+<p>No CS, o jogo é decidido rodada a rodada, e quase tudo tem um equivalente no futebol de Enderson. O exercício abaixo é do portal, com o 4-2-3-1 com Eduardo de camisa 10 que o portal já tinha desenhado no <a href="/noticias/raio-x-elenco-furia-novorizontino-2027-esquadrao-enderson-moreira">raio-x do elenco</a>: Jordi; Madson, Lucas Ribeiro, Eduardo Brock e Sander; Neto Moura e Léo Naldi; Carlos Eduardo, Eduardo e Matheus Bianqui; Perotti.</p>
+
+<ul>
+  <li><strong>Rodada de pistola (o começo do jogo):</strong> no CS, a primeira rodada de cada metade vale ouro, porque o vencedor ganha dinheiro para as próximas. No futebol, são os primeiros minutos. Num Paulistão de só oito rodadas na primeira fase, o próprio Enderson chamou o torneio de "extremamente traiçoeiro".</li>
+  <li><strong>Gestão de economia:</strong> no CS, o time às vezes economiza numa rodada para comprar tudo na seguinte. No Tigre, a economia é física: Eduardo tem 37 anos, Sander tem 36, e o calendário de janeiro tem três jogos em oito dias logo depois da pré-temporada.</li>
+  <li><strong>Entrada no bomb site:</strong> a jogada ensaiada. Carlos Eduardo abre pelo lado, Perotti fixa os zagueiros e Bianqui chega de trás, como o lurker que aparece pelas costas.</li>
+  <li><strong>Defesa do lado CT:</strong> na final do Major, a FURIA fechou dois tempos na defesa por 9 a 3, segundo a HLTV. O Tigre de 2026 passou 14 jogos sem sofrer gol na Série B, segundo o Sofascore, com Jordi no gol.</li>
+  <li><strong>A virada (o "retake"):</strong> retomar uma área perdida é das jogadas mais difíceis do CS. Enderson citou na coletiva o jogo que, para ele, mudou a campanha do vice paulista de 2026: a virada por 4 a 3 sobre o Primavera, depois de estar perdendo por 3 a 1.</li>
+</ul>
+
+<h2>O núcleo que ficou junto</h2>
+
+<p>O detalhe que mais aproxima as duas FURIAs não está em nenhum jogador, mas no tempo. Segundo a HLTV, no dia do Major, KSCERATO completava 8 anos, 9 meses e 22 dias na organização, e yuurih, 9 anos, 1 mês e 5 dias. A FURIA trocou o resto do time várias vezes desde 2018, mas manteve a dupla. O título veio quando juntou esse núcleo a duas peças de fora (molodoy e YEKINDAR) e a um veterano (FalleN).</p>
+
+<p>O Tigre fez a mesma escolha para 2027. Saiu quase todo o ataque do título, mas ficaram o técnico, o goleiro e o meio-campo. Léo Naldi tem contrato até 2029. Diego Galo, Tavinho e Juninho, até 2028, segundo o levantamento de contratos do portal. "O Novorizontino escolheu estar com o Enderson aqui, comigo aqui", disse Montemor na coletiva.</p>
+
+<div class="esq-slot" data-esq="graficos"></div>
+
+<h2>Onde a comparação para</h2>
+
+<p>Toda analogia tem limite, e esta tem três.</p>
+
+<ul>
+  <li><strong>O tamanho do desafio:</strong> a FURIA chega a 2027 como campeã do mundo do seu jogo. O Tigre chega como estreante na Série A, com orçamento que Montemor descreveu como condizente com um time que acabou de subir. Em 2027, um vai defender o topo e o outro vai tentar se firmar nele.</li>
+  <li><strong>As peças que faltam:</strong> o esquadrão de CS está completo. O do Tigre ainda não. Enderson disse que gosta de um 10 e de um 9 de destaque, justamente as funções de Rômulo e Robson, que saíram. A diretoria admite que avalia mais um zagueiro, e Montemor confirmou que o clube conversa com o Corinthians por Gui Negão.</li>
+  <li><strong>O banco:</strong> no CS, são cinco jogadores e nenhuma substituição durante o mapa. No futebol, a temporada de 2027 vai ter Paulistão, Copa do Brasil e 38 rodadas de Série A. O Tigre vai precisar de um elenco inteiro, e não só de cinco titulares.</li>
+</ul>
+
+<p>E há o ponto de contato que já começou a acontecer. Dedo e Leleti, campeões da Kings League pelo FURIA FC, treinam com o elenco desde dezembro. Enderson disse que a decisão sobre eles vai ser "exclusivamente técnica".</p>
+
+<h2>Análise do portal (opinião)</h2>
+
+<p>A pergunta sobre o Counter-Strike na coletiva parecia uma curiosidade. Não é. A FURIA de Singapura mostrou um caminho que o FURIA Novorizontino já está trilhando: um núcleo mantido por anos, um técnico de processo, um veterano que organiza e reforços que chegam para uma função específica, e não para fazer volume.</p>
+
+<p>Na nossa leitura, se o Tigre tiver o seu molodoy, o 9 que decide com um toque, e o seu FalleN, o 10 que pensa antes dos outros, o esquadrão de Enderson tem a espinha dorsal pronta para a Série A. O que falta é exatamente o que a diretoria disse que falta: poucas peças. No CS, um time sem AWPer não vence Major. No futebol, um time sem centroavante não fica na elite.</p>
+
+<p>Agora o técnico conhece. A estreia é no sábado, 9 de janeiro, às 16h, contra o Corinthians, em Itaquera. E, como disse Enderson, o videogame está liberado na concentração: "A gente permite jogar, é distrair".</p>
+
+<p>Para escalar o seu esquadrão para a estreia, entre no <a href="/tigre-fc">Tigre FC</a>, o jogo do portal. Todas as falas da coletiva estão em <a href="/noticias/furia-novorizontino-recados-enderson-montemor-coletiva-28-12">os 10 recados de Enderson e Montemor</a>.</p>
+
+<p class="m-credito">Fontes: HLTV ("FURIA crowned PGL Major Singapore champions with 3-1 victory over NAVI", 13/12/2026; "FalleN to continue playing after 2026"); Dust2 (molodoy eleito MVP do Major; FalleN adia a aposentadoria); Liquipedia (elenco, funções, datas de chegada e conquistas da FURIA; perfis de FalleN, molodoy, YEKINDAR, KSCERATO, yuurih, sidde e guerri, conferidos em 28/12/2026); coletiva de Enderson Moreira e Edgard Montemor no Jorjão, 28/12/2026, transmissão da TV FURIA Novorizontino no YouTube; Edgard Montemor em entrevista exclusiva ao portal; Correio (recorde de Enderson); Sofascore (números da Série B 2026); Tudo Sobre Paulista (Criciúma 0 x 1 Novorizontino, 14/11/2026); ge (Bianqui; Gui Negão; contratos); Transfermarkt (Eduardo); MeuSport (Perotti); Gazeta Esportiva e ogol (Carlos Eduardo); Boa Informação (Léo Naldi); site oficial do FURIA Novorizontino (contratos e estreia). Comparações entre jogadores, formação e leitura tática: análise do Portal O Novorizontino. Fotos dos jogadores do Tigre: divulgação/FURIA Novorizontino. Os jogadores de CS aparecem em ilustração tipográfica do portal, sem foto. Arte e gráficos: Portal O Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-esquadrao-cs-furia-novorizontino",
+    titulo: "FURIA Novorizontino como esquadrão de CS: o Tigre função por função",
+    slug: "furia-novorizontino-esquadrao-cs-funcoes-paralelos-furia-campea-major",
+    categoria: "FURIA",
+    resumo_ia: "Enderson Moreira disse ao portal que não conhecia o Counter-Strike da FURIA. Então o portal apresenta: o elenco do Tigre montado como o time campeão do Major de Singapura, com IGL, AWPer, entry, lurker, rifler e coach, as táticas de uma rodada e os paralelos entre as duas FURIAs campeãs de 2026.",
+    titulo_seo: "FURIA Novorizontino como time de CS: o Tigre função por função",
+    descricao_seo: "Do Major ao Jorjão: o elenco do FURIA Novorizontino comparado ao time de CS da FURIA campeão em Singapura. Funções, táticas e paralelos, em especial interativo.",
+    palavras_chave: ["FURIA Novorizontino", "FURIA CS2", "FURIA campeã Major", "Counter-Strike FURIA", "Enderson Moreira", "FalleN", "molodoy", "elenco Novorizontino 2027", "Tigre do Vale"],
+    faq: [{"pergunta": "Quem é o time de CS da FURIA campeão do Major de 2026?", "resposta": "FalleN (IGL), molodoy (AWPer), YEKINDAR (entry), KSCERATO (lurker) e yuurih (rifler), com sidde como técnico, segundo a Liquipedia. A FURIA venceu a NAVI por 3 a 1 na final do PGL Major Singapura, em 13 de dezembro de 2026."}, {"pergunta": "Enderson Moreira conhecia o Counter-Strike da FURIA?", "resposta": "Não. Perguntado pelo Portal O Novorizontino na coletiva de 28/12, no Jorjão, ele respondeu: \"Não conhecia, agora conheço\"."}, {"pergunta": "Quem seria o AWPer do FURIA Novorizontino?", "resposta": "Na análise do portal, o centroavante Perotti, que fez 15 gols na Série B de 2026 pelo Sport. O AWPer é o jogador do tiro decisivo, papel parecido com o do camisa 9."}],
+    enquete: {"pergunta": "Quem é o molodoy do Tigre em 2027?", "opcoes": ["Perotti", "Eduardo", "Ainda vai chegar"]},
+    conteudo: ESQUADRAO_CS_FURIA.trim(),
+    especial: "esquadrao-cs",
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/furia-novorizontino-esquadrao-cs-funcoes-paralelos-furia-campea-major.webp",
+    capa_mobile: "/img/materias/furia-novorizontino-esquadrao-cs-funcoes-paralelos-furia-campea-major-mobile.webp",
+    credito_capa: "Fotos: divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-28T22:40:00-03:00",
+    fonte_nome: "HLTV; Liquipedia; Dust2; coletiva de Enderson Moreira e Edgard Montemor (28/12); FURIA Novorizontino; ge; Sofascore",
+    fonte_url: "https://www.hltv.org/news/46243/furia-crowned-pgl-major-singapore-champions-with-3-1-victory-over-navi",
+  },
   {
     id: "estatica-recados-coletiva-28-12-enderson-montemor",
     titulo: "FURIA Novorizontino: os 10 recados de Enderson e Montemor na coletiva",
