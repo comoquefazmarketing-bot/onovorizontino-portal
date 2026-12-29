@@ -7997,7 +7997,129 @@ const GUI_NEGAO_VENDA = `
 
 `;
 
+const CARAVANA_FURIA_ESTREIA_ITAQUERA = `
+<p class="m-credito">Torcida · campanha divulgada nos stories oficiais do FURIA Novorizontino e da Dezorganizada Furiosa (29/12) · página da Caravana FURIA no site Dia de FURIA, consultada às 20h26 de 29/12 · Arte de capa: Portal O Novorizontino sobre foto de Jorge Morales Piderit (Wikimedia Commons, CC0)</p>
+
+<p>O <strong>FURIA Novorizontino</strong> e a <strong>Dezorganizada Furiosa</strong>, a torcida da FURIA nos esports, começaram nesta terça-feira (29) a convocar a torcida para a <strong>Caravana FURIA</strong>, rumo à estreia no Paulistão contra o Corinthians, no <strong>sábado, 9 de janeiro, às 16h, na Neo Química Arena</strong>, em Itaquera. Por enquanto, o cadastro só registra interesse: não garante vaga, transporte nem ingresso.</p>
+
+<p>A convocação saiu com o mesmo texto e a mesma pergunta nos dois perfis verificados: "Bora para Itaquera?". O botão leva a uma página de cadastro com caravanas previstas de <strong>Novo Horizonte, Goiânia, Rio de Janeiro e São Paulo</strong>. É a primeira vez que o clube, a FURIA e uma torcida organizada aparecem juntos chamando o torcedor para a estrada num jogo oficial do Tigre.</p>
+
+<div class="m-stats">
+  <div><b>33</b><span>dizem que vão ao jogo</span></div>
+  <div><b>4</b><span>cidades com caravana prevista</span></div>
+  <div><b>6</b><span>estados pediram caravana</span></div>
+  <div><b>11</b><span>dias até a estreia</span></div>
+</div>
+<p class="m-credito">Números: página da Caravana FURIA (diadefuria.com.br), consultada às 20h26 de 29/12/2026. A página atualiza os números ao longo do dia.</p>
+
+<h2>Quem está por trás da caravana</h2>
+<p>A campanha tem três peças, e cada uma mostra uma parte da organização.</p>
+<ul>
+  <li><strong>O clube:</strong> o perfil oficial do FURIA Novorizontino no Instagram publicou o convite em story por volta das 19h desta terça. A arte traz os escudos da FURIA e do Novorizontino e fala na primeira pessoa: "Saída, valores e forma de ingresso serão informados quando confirmarmos".</li>
+  <li><strong>A torcida:</strong> a Dezorganizada Furiosa, que se apresenta no Instagram como "a maior torcida de esports do Brasil", publicou a mesma campanha pouco antes, por volta das 18h50, com o seu escudo entre os da FURIA e do Novorizontino e o botão "Registre aqui".</li>
+  <li><strong>A plataforma:</strong> o cadastro fica no site Dia de FURIA, que se apresenta como "FURIA Pelo Mundo 3.0". FURIA Pelo Mundo é o nome do projeto de comunidade da FURIA para reunir fãs fora das arenas, segundo reportagens do The Move e do O Povo. A página inicial do site credita as imagens ao "Acervo FURIA" e à Dezorganizada Furiosa e soma, segundo o próprio site, 15.879 pessoas em 81 grupos de torcedores.</li>
+</ul>
+<p>O que nenhuma das peças diz ainda: qual empresa vai fazer o transporte, quanto vai custar cada lugar no ônibus e de onde cada caravana vai sair. A página da caravana avisa que "a organização confirma transporte e saída deste jogo" e que a primeira Caravana FURIA "ainda vai sair". O portal publica uma nova matéria quando a organização divulgar esses detalhes.</p>
+
+<div class="m-painel">
+  <h3>Antes de se cadastrar, saiba</h3>
+  <p>Marcar "Quero ir" <b>não é reserva</b>. Segundo a página, o site não cobra nada e não pede pagamento. Quando as vagas abrirem, cada passageiro vai confirmar o lugar com <b>nome completo e CPF</b>, porque a lista do ônibus vai para a ANTT. O ingresso é separado e só vai ser vendido no canal oficial do clube.</p>
+</div>
+
+<h2>Como funciona o cadastro</h2>
+<p>A página explica o caminho em quatro passos. Primeiro, o torcedor toca em "Quero ir" na caravana da sua cidade e informa nome e WhatsApp, com a opção de deixar o e-mail para receber avisos. Depois, entra no grupo da cidade, onde a organização promete divulgar saída, horário e novidades.</p>
+<p>O terceiro passo só acontece quando as vagas abrirem: é a confirmação com nome completo e CPF de cada pessoa. O quarto é o convite: cada torcedor recebe um link para chamar os amigos, e quem chega por ele conta como convidado dele.</p>
+<p>Sobre os dados, a página promete que no site só aparecem a quantidade de pessoas e o primeiro nome. Nome completo, CPF e WhatsApp, segundo o texto, "ficam só com a organização da caravana".</p>
+
+<h2>De onde vem quem quer ir</h2>
+<p>Às 20h26 desta terça, 33 pessoas diziam que vão ao jogo, 12 delas já marcadas como presentes no estádio. Ainda ninguém aparecia nas caravanas, porque as vagas não abriram. O "radar" da página, que só mostra cidades com três ou mais interessados, põe Novo Horizonte na frente, mas mostra que a caravana não vai ser só da cidade:</p>
+
+<table class="m-tabela">
+  <thead><tr><th>Cidade</th><th>Querem ir</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td><b>Novo Horizonte (SP)</b></td><td><b>7</b></td></tr>
+    <tr><td>São José do Rio Preto (SP)</td><td>5</td></tr>
+    <tr><td>São Paulo (SP)</td><td>5</td></tr>
+    <tr><td>Serra (ES)</td><td>5</td></tr>
+  </tbody>
+</table>
+<p class="m-credito">Fonte: radar "Quero ir" da página da Caravana FURIA, 29/12/2026, 20h26. Só aparecem cidades com três ou mais pessoas.</p>
+
+<p>Por estado, São Paulo soma 26 interessados, o Espírito Santo 7 e o Mato Grosso do Sul 3. A página também deixa qualquer estado pedir a sua caravana: com 15 pedidos, "a equipe avalia se dá para organizar a viagem", e a saída depende de aprovação. Neste momento, Espírito Santo e São Paulo têm 7 de 15 pedidos cada, o Mato Grosso do Sul 3, e Alagoas, Paraná e Santa Catarina 1 cada.</p>
+
+<h2>A união das torcidas, agora no futebol</h2>
+<p>A caravana para Itaquera junta duas histórias que até novembro corriam separadas. De um lado, a <strong>Garra do Tigre</strong>, organizada que se apresenta como torcida oficial do Novorizontino desde 1985 e que já atravessou o estado atrás do time, como o portal contou no <a href="/noticias/torcida-organizada-novorizontino-guia-garra-do-tigre-furia">guia das torcidas do Tigre</a>. Do outro, a Dezorganizada, nascida em 2022 segundo o próprio escudo, conhecida pela bateria e, nas palavras do próprio perfil, por levar "festa e brasilidade ao mundo inteiro" atrás da FURIA.</p>
+<p>O primeiro encontro foi em 30 de novembro, quatro dias depois do anúncio da parceria. Uma caravana saiu do Jorjão rumo à Trident Arena, em São Paulo, para empurrar a FURIA FC na Kings Cup, e a bateria ficou com a Dezorganizada, como o portal mostrou em <a href="/noticias/caravana-novo-horizonte-kings-cup-furia">Capítulo 1: a torcida do Tigre pega a estrada</a>. Agora a estrada leva ao futebol de campo, com a camisa nova e o nome novo, num estádio de Série A.</p>
+<p>A mistura aparece até nos números da página. Os pedidos do Espírito Santo, de Alagoas, do Mato Grosso do Sul e do Sul do país mostram um torcedor que conheceu o clube pela FURIA e pode estar em qualquer lugar. Novo Horizonte na liderança do radar, com Rio Preto logo atrás, mostra a torcida da região que já fazia a viagem pelo Tigre.</p>
+
+<h2>Ingressos: o que é oficial até agora</h2>
+<p>A venda para a torcida do FURIA Novorizontino <strong>ainda não foi divulgada</strong>. A própria página da caravana diz que "o clube ainda não divulgou a venda" e que o link oficial vai aparecer lá quando sair. Na página do jogo no site oficial do clube, também não havia informação de venda até a noite desta terça.</p>
+<p>Do lado do Corinthians, a Ticket360 já vende o Camarote Fiel Torcedor, produto voltado ao sócio corintiano, como mostrou o Timão Web em 26 de dezembro. Até aquela data, o Corinthians não tinha divulgado o calendário de venda das arquibancadas nem informado o setor e a carga da torcida visitante.</p>
+<p>Um detalhe vale para quem vai planejar: na página do camarote, a Ticket360 avisa que o acesso à Neo Química Arena é feito por <strong>reconhecimento facial</strong>, com cadastro da biometria no sistema do Corinthians. As regras de entrada do visitante vão constar no anúncio oficial dos ingressos.</p>
+
+<h2>A estrada de Novo Horizonte a Itaquera</h2>
+<p>De Novo Horizonte à capital são cerca de <strong>400 km</strong>, com perto de cinco horas de carro sem paradas e oito praças de pedágio na rota mais rápida, segundo o Guia Transvias. Ônibus pagam pedágio por eixo, o que pesa no preço de uma caravana. A Arena fica na zona leste, do outro lado da cidade para quem chega pela Bandeirantes.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/neo-quimica-arena-vista-estacao-corinthians-itaquera-foto.webp" alt="Neo Química Arena vista da plataforma da estação Corinthians-Itaquera, na zona leste de São Paulo" loading="lazy">
+  <figcaption>A Arena vista da estação Corinthians-Itaquera · Foto: Juan Benjamin Samaniêgo/Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+</figure>
+
+<p>Para quem preferir ir por conta própria, o caminho de ônibus de linha passa pelo Terminal Tietê e pelo metrô até a estação Corinthians-Itaquera, como o portal detalhou no <a href="/noticias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar">guia de como chegar a Itaquera</a>. Na consulta do portal em 14 de dezembro, a viagem de ônibus de linha mais rápida levava cerca de 7h20, o que pode exigir pernoite na capital num jogo às 16h. É aí que a caravana faz diferença: ida e volta no mesmo dia, sem trocar de condução.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Já se sabe</h3>
+    <p>Data, horário e local do jogo; as quatro cidades com caravana prevista; que o cadastro é gratuito; que a confirmação vai pedir nome completo e CPF.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Ainda falta</h3>
+    <p>Empresa de transporte, preço, pontos e horários de saída, setor e venda de ingressos para o visitante, ponto de encontro em São Paulo.</p>
+  </div>
+</div>
+
+<h2>A agenda até a estreia</h2>
+<ol class="m-linha">
+  <li><time>29.12</time><div><b>Convocação</b>Clube e Dezorganizada divulgam a Caravana FURIA nos stories. Cadastro de interesse aberto.</div></li>
+  <li><time>A DEFINIR</time><div><b>Vagas e ingressos</b>A organização vai informar saída, valores e forma de ingresso quando confirmar. A venda do visitante depende do anúncio oficial.</div></li>
+  <li><time>09.01</time><div><b>Corinthians x FURIA Novorizontino</b>Sábado, 16h, Neo Química Arena, pela 1ª rodada do Paulistão 2027, com transmissão da TNT e do HBO Max, segundo o site do clube.</div></li>
+  <li><time>12.01</time><div><b>De volta ao Jorjão</b>FURIA Novorizontino x Capivariano, terça, 19h.</div></li>
+</ol>
+
+<h2>Análise: a caravana como teste da nova torcida</h2>
+<p>A estreia em Itaquera é o primeiro jogo oficial do novo nome, e a primeira grande oportunidade de a parceria aparecer na arquibancada. Uma caravana com bandeira da Garra, bateria da Dezorganizada e torcedor vindo de Rio Preto, de Goiânia e do Espírito Santo seria a imagem que o projeto promete desde novembro: uma torcida que soma, sem ninguém ser dono do Tigre.</p>
+<p>Há, porém, perguntas que só a organização pode responder. A primeira é o preço: uma viagem de 800 km ida e volta, com pedágio por eixo, não sai barata, e o valor vai decidir quantos torcedores da cidade sobem no ônibus. A segunda é o ingresso: sem setor definido para o visitante, ninguém consegue fechar a viagem com segurança. A terceira é o espaço da torcida de Novo Horizonte num projeto nacional, que tem tudo para lotar ônibus de outras capitais antes do da própria cidade.</p>
+<p>Para o portal, o caminho certo é o que a campanha começou: juntar clube, FURIA e organizadas no mesmo convite, com regras claras desde o primeiro dia. Se a primeira Caravana FURIA sair cheia de Novo Horizonte, o recado para 2027 vai ser simples: a torcida da cidade continua na frente da fila.</p>
+
+<p>E você, vai a Itaquera? Responda a enquete logo abaixo. Se você vai organizar uma excursão de outra cidade, fale com a redação: a gente divulga.</p>
+
+<div class="m-painel">
+  <h3>Sobre esta matéria</h3>
+  <p>Fontes: stories dos perfis oficiais do FURIA Novorizontino (@furianovorizontino) e da Dezorganizada Furiosa (@dez.organizada) no Instagram, de 29/12/2026; página da Caravana FURIA no site Dia de FURIA, consultada às 20h26 de 29/12; página inicial do Dia de FURIA; site oficial do FURIA Novorizontino; The Move e O Povo, sobre o projeto FURIA Pelo Mundo; Timão Web (26/12/2026) e Ticket360, sobre os ingressos do camarote; Guia Transvias, sobre a distância e os pedágios. Imagens: Jorge Morales Piderit (capa, CC0) e Juan Benjamin Samaniêgo (CC BY-SA 4.0), via Wikimedia Commons. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube, com a FURIA nem com a Dezorganizada.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-caravana-furia-estreia-itaquera",
+    titulo: "Caravana FURIA: clube e Dezorganizada convocam torcida para Itaquera",
+    slug: "caravana-furia-novorizontino-estreia-corinthians-itaquera-dezorganizada",
+    categoria: "Torcida",
+    resumo_ia: "O FURIA Novorizontino e a Dezorganizada Furiosa abriram nesta terça (29) o cadastro de interesse da Caravana FURIA para a estreia contra o Corinthians, em 9 de janeiro, com saídas previstas de Novo Horizonte, Goiânia, Rio e São Paulo. Vagas, preços e ingressos ainda vão ser anunciados.",
+    titulo_seo: "Caravana FURIA: torcida do Novorizontino rumo a Itaquera",
+    descricao_seo: "Clube e Dezorganizada abrem cadastro para a caravana da estreia contra o Corinthians, em 9/1. Veja como funciona, os números e o que falta saber.",
+    palavras_chave: ["Caravana FURIA", "caravana Novorizontino", "FURIA Novorizontino", "Dezorganizada Furiosa", "Corinthians x Novorizontino", "Paulistão 2027", "ingressos Corinthians x Novorizontino", "Itaquera", "torcida Novorizontino"],
+    faq: [{"pergunta": "Quem organiza a Caravana FURIA para a estreia em Itaquera?", "resposta": "A campanha foi divulgada em 29/12 pelos perfis oficiais do FURIA Novorizontino e da Dezorganizada Furiosa, com cadastro no site Dia de FURIA, ligado ao projeto de comunidade da FURIA. A empresa de transporte ainda não foi anunciada."}, {"pergunta": "Marcar \"Quero ir\" garante vaga no ônibus?", "resposta": "Não. O cadastro só registra interesse. A organização vai informar saída, valores e forma de ingresso quando confirmar, e a vaga vai ser confirmada com nome completo e CPF."}, {"pergunta": "De onde vão sair as caravanas?", "resposta": "A página prevê caravanas de Novo Horizonte, Goiânia, Rio de Janeiro e São Paulo. Outros estados podem pedir: com 15 pedidos, a equipe avalia a viagem."}, {"pergunta": "Os ingressos para a torcida do Novorizontino já estão à venda?", "resposta": "Não. Até 29/12, a venda para o visitante não tinha sido divulgada. O Corinthians vende apenas o Camarote Fiel Torcedor, voltado ao sócio corintiano."}],
+    enquete: {"pergunta": "Você vai de caravana para Itaquera?", "opcoes": ["Vou de caravana", "Vou por conta própria", "Vou ver no bar", "Desta vez não dá"]},
+    conteudo: CARAVANA_FURIA_ESTREIA_ITAQUERA.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/caravana-furia-novorizontino-estreia-corinthians-itaquera-dezorganizada.webp",
+    capa_mobile: "/img/materias/caravana-furia-novorizontino-estreia-corinthians-itaquera-dezorganizada-mobile.webp",
+    credito_capa: "Foto: Jorge Morales Piderit/Wikimedia Commons (CC0) · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-29T20:35:00-03:00",
+    fonte_nome: "Stories oficiais do FURIA Novorizontino e da Dezorganizada Furiosa (29/12); página da Caravana FURIA (Dia de FURIA)",
+    fonte_url: "https://diadefuria.com.br/caravana",
+  },
   {
     id: 'estatica-vinicius-oficial',
     titulo: "FURIA Novorizontino anuncia Vinícius, meia-atacante artilheiro do Náutico",
