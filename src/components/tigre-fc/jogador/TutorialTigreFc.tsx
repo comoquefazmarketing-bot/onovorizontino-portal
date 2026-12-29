@@ -30,7 +30,7 @@ const PASSOS: Passo[] = [
     dica: 'Ali também tem o Vem ou Não Vem?: crave se os boatos do mercado vão se confirmar e ganhe +25 XP por acerto.' },
   { alvo: '#adversarios', icone: '⚔️', titulo: 'Conheça os rivais',
     texto: 'Os adversários do Paulistão e da primeira Série A da história do clube, com quem é clássico e quem subiu junto.' },
-  { curto: true, alvo: [...NO_MENU('/tigre-fc/escalar'), 'a[aria-label^="Tigre FC: escalar"]'], icone: '🎯', titulo: 'Escalação da rodada',
+  { curto: true, alvo: [...NO_MENU('/tigre-fc/escalar'), 'a[aria-label^="Tigre FC: escalar"]', 'nav[aria-label="Tigre FC"] a[href="/tigre-fc#time-dos-sonhos"]'], icone: '🎯', titulo: 'Escalação da rodada',
     texto: 'Antes de cada jogo, escale os 11 que você acha que o técnico vai mandar a campo, escolha capitão e herói, monte o banco com 5 reservas e crave o placar. Trava no apito inicial.',
     dica: 'Reserva seu que entrar em campo também pontua. E acertar os 11 titulares vale +15.' },
   { alvo: NO_MENU('/tigre-fc/ranking'), icone: '🏆', titulo: 'Ranking da Torcida',
