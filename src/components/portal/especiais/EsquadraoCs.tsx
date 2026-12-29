@@ -172,7 +172,7 @@ const FUNCOES: Funcao[] = [
   },
   {
     id: 'rifler', funcao: 'RIFLER', resumo: 'O que nunca some',
-    tigre: { nome: 'Léo Naldi', pos: 'Volante', img: 'leo-naldi', fatos: ['Renovou até 2029', '42 jogos na Série B 2026'] },
+    tigre: { nome: 'Léo Naldi', pos: 'Volante', img: 'leo-naldi-tatico', tatico: true, fatos: ['Renovou até 2029', '42 jogos na Série B 2026'] },
     cs: { nick: 'yuurih', nome: 'Yuri Boian', pais: 'BR', idade: 27, fatos: ['O mais antigo da FURIA: desde 2017', 'Fechou o 2º mapa da final num 3 contra 4'] },
     elo: 'Protege, cobre, distribui. Não aparece nos melhores momentos, mas segura o time.',
   },
@@ -469,7 +469,44 @@ const PECAS: Record<string, () => ReactNode> = {
   contador: () => <Contador />,
   mapa: () => <Mapa />,
   graficos: () => <Graficos />,
+  elenco: () => <Elenco />,
 };
+
+function Elenco() {
+  const [aberto, setAberto] = useState(false);
+  const rolo = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!aberto) return;
+    const fechar = (e: KeyboardEvent) => { if (e.key === 'Escape') setAberto(false); };
+    const antes = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', fechar);
+    const r = rolo.current;
+    if (r) requestAnimationFrame(() => { r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2; });
+    return () => { document.body.style.overflow = antes; window.removeEventListener('keydown', fechar); };
+  }, [aberto]);
+  const alt = 'Montagem com IA: os 31 jogadores do elenco do FURIA Novorizontino e o técnico Enderson Moreira com roupas táticas';
+  return (
+    <figure className={s.elenco}>
+      <button type="button" className={s.elencoBotao} onClick={() => setAberto(true)} aria-label="Ampliar a imagem do elenco completo">
+        <img src={`${IMG}esquadrao-completo-tatico.webp`} alt={alt} width={1600} height={900} loading="lazy" />
+        <span className={s.seloIaCarta}>IA · HUMOR</span>
+        <span className={s.elencoAmpliar}>Toque para ampliar ⤢</span>
+      </button>
+      <figcaption className={s.nota}>Montagem com IA, em tom de humor: os 31 jogadores do elenco e Enderson Moreira, ao centro, em modo esquadrão. Os rostos foram ajustados a partir das fotos de divulgação do clube. Imagem: montagem O Novorizontino com IA · Fotos de referência: divulgação/FURIA Novorizontino</figcaption>
+      {aberto && createPortal(
+        <div className={s.zoom} role="dialog" aria-modal="true" aria-label="Elenco completo ampliado" onClick={() => setAberto(false)}>
+          <button type="button" className={s.zoomFechar} onClick={() => setAberto(false)} aria-label="Fechar">✕</button>
+          <div className={s.zoomRolo} ref={rolo} onClick={(e) => e.stopPropagation()}>
+            <img src={`${IMG}esquadrao-completo-tatico.webp`} alt={alt} />
+          </div>
+          <p className={s.zoomDica}>Arraste para os lados para ver todos · toque fora para fechar</p>
+        </div>,
+        document.body,
+      )}
+    </figure>
+  );
+}
 
 export default function EsquadraoCs() {
   const [alvos, setAlvos] = useState<{ id: string; el: HTMLElement }[]>([]);
