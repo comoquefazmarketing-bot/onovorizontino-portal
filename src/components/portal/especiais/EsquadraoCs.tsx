@@ -481,10 +481,10 @@ function Elenco() {
     const antes = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', fechar);
-    const r = rolo.current;
-    if (r) requestAnimationFrame(() => { r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2; });
+    requestAnimationFrame(centrar);
     return () => { document.body.style.overflow = antes; window.removeEventListener('keydown', fechar); };
   }, [aberto]);
+  function centrar() { const r = rolo.current; if (r) r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2; }
   const alt = 'Montagem com IA: os 31 jogadores do elenco do FURIA Novorizontino e o técnico Enderson Moreira com roupas táticas';
   return (
     <figure className={s.elenco}>
@@ -498,7 +498,7 @@ function Elenco() {
         <div className={s.zoom} role="dialog" aria-modal="true" aria-label="Elenco completo ampliado" onClick={() => setAberto(false)}>
           <button type="button" className={s.zoomFechar} onClick={() => setAberto(false)} aria-label="Fechar">✕</button>
           <div className={s.zoomRolo} ref={rolo} onClick={(e) => e.stopPropagation()}>
-            <img src={`${IMG}esquadrao-completo-tatico.webp`} alt={alt} />
+            <img src={`${IMG}esquadrao-completo-tatico.webp`} alt={alt} onLoad={centrar} />
           </div>
           <p className={s.zoomDica}>Arraste para os lados para ver todos · toque fora para fechar</p>
         </div>,
