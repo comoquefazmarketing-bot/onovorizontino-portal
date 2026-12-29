@@ -13,6 +13,7 @@ import PartidaEncontrada from '@/components/home/PartidaEncontrada';
 import ContagemJogo from '@/components/tigre-fc/ContagemJogo';
 import PlacarTorcida from '@/components/tigre-fc/jogador/PlacarTorcida';
 import BannerBonani from '@/components/patrocinio/BannerBonani';
+import TravessiaGR from '@/components/patrocinio/TravessiaGR';
 import PlacarMercado from '@/components/portal/PlacarMercado';
 
 // Revalida a cada 60 s: matérias agendadas entram na home sozinhas no horário marcado.
@@ -74,6 +75,8 @@ export default function Home() {
         <UltimasMaterias />
         <div className="mx-auto max-w-7xl px-4 pb-10"><ChamadaDesafio /></div>
         <PlacarMercado />
+        {/* Scooter da GR Imports, longe do banner da Bonani */}
+        <div className="mx-auto max-w-4xl px-4"><TravessiaGR local="home" /></div>
         {/* Primeiro explica o Tigre FC, depois mostra o ranking */}
         <TigreFCShowcase />
         <PlacarTorcida variante="home" />

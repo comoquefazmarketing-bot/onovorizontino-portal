@@ -4,7 +4,7 @@
 import { sql, sqlTransacao, type Linha } from '@/lib/db';
 
 export const GR_EVENTOS = ['impressao', 'clique_orcamento', 'clique_assistencia', 'clique_whatsapp', 'clique_catalogo', 'clique_rota'] as const;
-export const GR_LOCAIS = ['materia_card', 'materia_travessia'] as const;
+export const GR_LOCAIS = ['materia_card', 'materia_travessia', 'home'] as const;
 export type GrEvento = (typeof GR_EVENTOS)[number];
 export type GrLocal = (typeof GR_LOCAIS)[number];
 export const GR_MAX_SEGUNDOS = 600;
@@ -17,6 +17,12 @@ export function garantirGr() {
         evento text NOT NULL CHECK (evento IN ('impressao','clique_orcamento','clique_assistencia','clique_whatsapp','clique_catalogo','clique_rota')),
         local text NOT NULL CHECK (local IN ('materia_card','materia_travessia')),
         pagina text, segundos integer NOT NULL DEFAULT 0, carga uuid, criado_em timestamptz NOT NULL DEFAULT now())` },
+    // 29/12/2026: a scooter também entrou na home; a regra antiga só aceitava as matérias
+    { query: `DO $$ BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'gr_imports_eventos_local_v2' AND conrelid = 'gr_imports_eventos'::regclass) THEN
+          ALTER TABLE gr_imports_eventos DROP CONSTRAINT IF EXISTS gr_imports_eventos_local_check;
+          ALTER TABLE gr_imports_eventos ADD CONSTRAINT gr_imports_eventos_local_v2 CHECK (local IN ('materia_card','materia_travessia','home'));
+        END IF; END $$` },
     { query: `CREATE UNIQUE INDEX IF NOT EXISTS gr_imports_eventos_carga ON gr_imports_eventos (carga) WHERE carga IS NOT NULL` },
     { query: `CREATE INDEX IF NOT EXISTS gr_imports_eventos_periodo ON gr_imports_eventos (criado_em)` },
   ]).then(() => undefined).catch((e) => { pronto = null; throw e; }));
@@ -54,7 +60,7 @@ export async function metricasGr(dias: number): Promise<MetricasGr> {
   const zero = (): Soma => ({ impressoes: 0, segundos: 0, cliques: 0 });
   const m: MetricasGr = { dias, desde: inicio[0]?.desde ?? null, impressoes: 0, segundos: 0, cliques: 0,
     porTipo: { clique_orcamento: 0, clique_assistencia: 0, clique_whatsapp: 0, clique_catalogo: 0, clique_rota: 0 },
-    locais: { materia_card: zero(), materia_travessia: zero() },
+    locais: { materia_card: zero(), materia_travessia: zero(), home: zero() },
     horas: Array.from({ length: 24 }, () => ({ impressoes: 0, cliques: 0 })),
     materias: paginas.map((l: Linha) => ({ pagina: l.pagina!, impressoes: Number(l.imp), cliques: Number(l.cli) })) };
   grupos.forEach((l: Linha) => {

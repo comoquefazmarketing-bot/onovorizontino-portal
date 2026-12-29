@@ -1,15 +1,14 @@
 'use client';
-// GR Imports (peça única nas matérias): um espaço reservado no meio do texto, onde a scooter vem devagar desde a borda da
+// GR Imports (peça única nas matérias e na home): um espaço reservado no meio da página, onde a scooter vem devagar desde a borda da
 // tela puxando a faixa da marca (com botões discretos de WhatsApp e site) e estaciona. O espaço tem altura fixa (o texto não pula).
-// Com movimento reduzido, ela já aparece estacionada. Espaço só da GR: a Bonani não aparece nas matérias.
+// Com movimento reduzido, ela já aparece estacionada.
 import { useEffect, useRef, useState } from 'react';
 import { ExternalLink, MessageCircle } from 'lucide-react';
 import { GR } from '@/data/gr-imports';
+import type { GrLocal } from '@/lib/gr-imports';
 import { conviteAberto, enviarGr, useExposicaoGr } from './gr-rastreio';
 
-const LOCAL = 'materia_travessia'; // nome antigo mantido: é a chave das métricas no banco
-
-export default function TravessiaGR({ pagina }: { pagina: string }) {
+export default function TravessiaGR({ pagina = null, local: LOCAL = 'materia_travessia' }: { pagina?: string | null; local?: GrLocal }) {
   const [fase, setFase] = useState<'espera' | 'chegando' | 'parada'>('espera');
   const ref = useRef<HTMLElement>(null);
   useExposicaoGr(ref, LOCAL, pagina, fase !== 'espera');
@@ -18,7 +17,7 @@ export default function TravessiaGR({ pagina }: { pagina: string }) {
     const el = ref.current; if (!el) return;
     let espera: ReturnType<typeof setTimeout> | undefined;
     const largar = () => {
-      if (conviteAberto()) { espera = setTimeout(largar, 500); return; } // só entra quando dá para ver
+      if (conviteAberto() || document.querySelector('[role="dialog"][aria-modal="true"]')) { espera = setTimeout(largar, 500); return; } // só entra quando dá para ver
       setFase(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'parada' : 'chegando');
     };
     const io = new IntersectionObserver((es) => {
