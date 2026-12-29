@@ -1,7 +1,9 @@
-// Agenda de e-mails especiais do Bom dia, Tigre de dezembro de 2026 até o primeiro jogo em casa (12/01/2027).
+// Agenda de e-mails especiais do Bom dia, Tigre de dezembro de 2026 até a 3ª rodada do Paulistão (17/01/2027).
 // Cada evento entra como bloco de destaque (e assunto) no e-mail da manhã ou da noite daquele dia.
 // Só fatos confirmados: reapresentação em 16/12 (NSC Total), Copinha de 2 a 25/01 com a base no grupo 11 em Jaú (FPF),
 // estreia no Paulistão em 09/01, às 16h, contra o Corinthians, fora, e 12/01, às 19h, contra o Capivariano, em casa (tabela detalhada da FPF, 22/12).
+// Copinha do Tigre (tabela da FPF de 15/12): 04/01 21h Bahia, 07/01 19h XV de Jaú, 10/01 15h Ji-Paraná, no Zezinho Magalhães; 2ª fase 12 e 13/01.
+// 3ª rodada do Paulistão: 16/01, 17h, x Red Bull Bragantino, em casa (HBO Max). Textos de 04/01 a 17/01 aprovados pelo Felipe em 29/12.
 // Horários de jogo não entram enquanto não forem confirmados. Base: nunca nome de atleta (menores de idade).
 export type EventoNewsletter = {
   dia: string; // AAAA-MM-DD (Brasília)
@@ -73,7 +75,7 @@ export const AGENDA_NEWSLETTER: EventoNewsletter[] = [
     dia: '2027-01-01', momento: 'manha',
     assunto: '☀️ Feliz 2027! A agenda de janeiro do Tigre',
     titulo: 'Janeiro é mês de estreia',
-    texto: 'O ano começa com a Copinha a partir do dia 2, a estreia no Paulistão contra o Corinthians no dia 9, às 16h, e o primeiro jogo em casa, contra o Capivariano, no dia 12, às 19h. Confira a tabela completa da primeira fase.',
+    texto: 'O ano começa com a base do FURIA Novorizontino na Copinha: a estreia é na segunda-feira (4), às 21h, contra o Bahia, em Jaú. No sábado (9), às 16h, o time principal estreia no Paulistão contra o Corinthians, na Neo Química Arena, e na terça (12), às 19h, faz o primeiro jogo em casa, contra o Capivariano. Confira a tabela completa da primeira fase.',
     cta: { texto: 'Ver a tabela do Paulistão', link: '/tabela' },
   },
   {
@@ -91,11 +93,32 @@ export const AGENDA_NEWSLETTER: EventoNewsletter[] = [
     cta: { texto: 'Conhecer o elenco 2027', link: '/elenco' },
   },
   {
+    dia: '2027-01-04', momento: 'manha',
+    assunto: '☀️ Hoje a base do Tigre estreia na Copinha',
+    titulo: 'Copinha: Bahia x FURIA Novorizontino, às 21h',
+    texto: 'Começa hoje a campanha da base do FURIA Novorizontino na Copa São Paulo de Futebol Júnior. O primeiro jogo é contra o Bahia, às 21h, no Estádio Zezinho Magalhães, em Jaú, pelo grupo 11. O grupo ainda tem o XV de Jaú e o Ji-Paraná, e os dois primeiros seguem para a segunda fase.',
+    cta: { texto: 'Acompanhar a base', link: '/base' },
+  },
+  {
+    dia: '2027-01-05', momento: 'noite',
+    assunto: '🌙 Como foi a estreia da base na Copinha',
+    titulo: 'Copinha: o primeiro jogo do grupo 11',
+    texto: 'A base do FURIA Novorizontino estreou ontem à noite contra o Bahia, em Jaú. Veja no portal como foi o jogo e como ficou o grupo. O próximo compromisso é na quinta-feira (7), às 19h, contra o XV de Jaú, o dono da casa.',
+    cta: { texto: 'Ver a cobertura da base', link: '/base' },
+  },
+  {
     dia: '2027-01-06', momento: 'noite',
     assunto: '🌙 Faltam 3 dias: monte seu time no Tigre FC',
     titulo: 'A 1ª rodada do Tigre FC vem aí',
     texto: 'Sábado, às 16h, tem Corinthians x FURIA Novorizontino. Monte a sua escalação no Tigre FC, escolha o capitão e crave o placar para ganhar pontos extras.',
     cta: { texto: 'Montar meu time', link: '/tigre-fc' },
+  },
+  {
+    dia: '2027-01-07', momento: 'manha',
+    assunto: '☀️ Hoje tem Copinha: XV de Jaú x FURIA Novorizontino, às 19h',
+    titulo: 'Copinha: segunda rodada do grupo 11',
+    texto: 'A base do Tigre volta a campo hoje, às 19h, contra o XV de Jaú, no Estádio Zezinho Magalhães. Enquanto isso, o time principal faz os últimos treinos antes da estreia no Paulistão, no sábado, às 16h, contra o Corinthians.',
+    cta: { texto: 'Acompanhar a base', link: '/base' },
   },
   {
     dia: '2027-01-08', momento: 'noite',
@@ -119,6 +142,13 @@ export const AGENDA_NEWSLETTER: EventoNewsletter[] = [
     cta: { texto: 'Ver minha pontuação', link: '/tigre-fc' },
   },
   {
+    dia: '2027-01-10', momento: 'manha',
+    assunto: '☀️ Domingo de Copinha: último jogo do grupo, às 15h',
+    titulo: 'Copinha: FURIA Novorizontino x Ji-Paraná',
+    texto: 'A base do FURIA Novorizontino fecha a primeira fase da Copinha hoje, às 15h, contra o Ji-Paraná, de Rondônia, em Jaú. Os dois melhores do grupo 11 avançam, e a FPF marcou a segunda fase para 12 e 13 de janeiro. Depois da estreia do time principal ontem, é mais um dia de Tigre em campo.',
+    cta: { texto: 'Acompanhar a base', link: '/base' },
+  },
+  {
     dia: '2027-01-11', momento: 'noite',
     assunto: '🌙 Amanhã tem Tigre no Jorjão',
     titulo: 'Amanhã: FURIA Novorizontino x Capivariano',
@@ -131,6 +161,48 @@ export const AGENDA_NEWSLETTER: EventoNewsletter[] = [
     titulo: 'Hoje é dia de FURIA Novorizontino x Capivariano',
     texto: 'Primeiro jogo da temporada no Jorjão, às 19h. Acompanhe o lance a lance ao vivo no portal e confira sua escalação no Tigre FC.',
     cta: { texto: 'Acompanhar ao vivo', link: '/jogo/paulistao-2027-r2-capivariano' },
+  },
+  {
+    dia: '2027-01-12', momento: 'noite',
+    assunto: '🌙 Primeiro jogo em casa: o resumo da noite',
+    titulo: 'FURIA Novorizontino x Capivariano no Jorjão',
+    texto: 'O Tigre fez hoje o primeiro jogo da temporada no Jorge Ismael de Biasi, pela 2ª rodada do Paulistão. Veja no portal o que aconteceu e confira quantos pontos você fez no Tigre FC. No sábado (16) tem mais jogo em casa: Red Bull Bragantino, às 17h.',
+    cta: { texto: 'Ver minha pontuação', link: '/tigre-fc' },
+  },
+  {
+    dia: '2027-01-14', momento: 'noite',
+    assunto: '🌙 Sábado tem Red Bull Bragantino no Jorjão',
+    titulo: 'Faltam 2 dias para FURIA Novorizontino x Red Bull Bragantino',
+    texto: 'O terceiro jogo do Tigre no Paulistão é no sábado (16), às 17h, de novo em Novo Horizonte, com transmissão do HBO Max, segundo a tabela da FPF. É a segunda partida seguida em casa, antes de duas viagens: São Bernardo na quarta (20) e Botafogo-SP no sábado (23). Veja a ficha do jogo e se programe para ir ao estádio.',
+    cta: { texto: 'Ver a central do jogo', link: '/jogo/paulistao-2027-r3-red-bull-bragantino' },
+  },
+  {
+    dia: '2027-01-15', momento: 'noite',
+    assunto: '🌙 Amanhã tem Tigre: feche a escalação no Tigre FC',
+    titulo: 'A 3ª rodada do Tigre FC fecha amanhã',
+    texto: 'Amanhã, às 17h, o FURIA Novorizontino recebe o Red Bull Bragantino. Escolha os titulares e o capitão no Tigre FC e crave o placar antes de a bola rolar para somar pontos extras.',
+    cta: { texto: 'Montar meu time', link: '/tigre-fc' },
+  },
+  {
+    dia: '2027-01-16', momento: 'manha',
+    assunto: '☀️ Hoje tem FURIA Novorizontino x Red Bull Bragantino',
+    titulo: 'Dia de jogo no Jorjão, às 17h',
+    texto: 'O Tigre recebe hoje o Red Bull Bragantino pela 3ª rodada do Paulistão, às 17h, em Novo Horizonte, com transmissão do HBO Max. Acompanhe o lance a lance no portal e confira a sua escalação no Tigre FC antes do início.',
+    cta: { texto: 'Acompanhar ao vivo', link: '/jogo/paulistao-2027-r3-red-bull-bragantino' },
+  },
+  {
+    dia: '2027-01-16', momento: 'noite',
+    assunto: '🌙 Como foi FURIA Novorizontino x Red Bull Bragantino',
+    titulo: 'O resumo da 3ª rodada',
+    texto: 'Veja abaixo o que o portal publicou sobre o jogo deste sábado e confira a sua pontuação na 3ª rodada do Tigre FC. Na quarta-feira (20), às 19h, o Tigre visita o São Bernardo.',
+    cta: { texto: 'Ver minha pontuação', link: '/tigre-fc' },
+  },
+  {
+    dia: '2027-01-17', momento: 'noite',
+    assunto: '🌙 Três rodadas de Paulistão: onde está o Tigre',
+    titulo: 'Três jogos feitos, duas viagens pela frente',
+    texto: 'Com três rodadas disputadas, confira na tabela como o FURIA Novorizontino está no Paulistão e quem lidera o ranking do Tigre FC. A próxima semana tem duas partidas fora de casa: São Bernardo na quarta (20), às 19h, e Botafogo-SP no sábado (23), às 18h30.',
+    cta: { texto: 'Ver a tabela', link: '/tabela' },
   },
 ];
 
