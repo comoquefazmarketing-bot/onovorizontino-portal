@@ -34,6 +34,7 @@ export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez re
 
 export const MERCADO_2027: Movimento[] = [
   // ── Chegadas (mais recentes primeiro)
+  { nome: 'Vinícius', posicao: 'Meia-atacante', tipo: 'chegada', status: 'oficial', clube: 'Náutico', detalhe: '33 anos; artilheiro do Náutico em 2026; chega sem custo após rescisão na CNRD; contrato não divulgado', fonte: 'FURIA Novorizontino (Instagram oficial, 29/12)', materia: 'vinicius-oficial-furia-novorizontino-meia-atacante-artilheiro-nautico', data: '2026-12-29' },
   { nome: 'Neto Moura', posicao: 'Volante', tipo: 'chegada', status: 'oficial', clube: 'Mirassol', detalhe: '30 anos; recordista de jogos do Mirassol; contrato não divulgado', fonte: 'FURIA Novorizontino (Instagram oficial, 21/12)', materia: 'neto-moura-oficial-furia-novorizontino-volante-recordista-mirassol', data: '2026-12-21' },
   { nome: 'Eduardo', posicao: 'Meia', tipo: 'chegada', status: 'oficial', clube: 'Mirassol', detalhe: '37 anos; artilheiro do Mirassol em 2026; campeão da Libertadores 2024; contrato não divulgado', fonte: 'FURIA Novorizontino (anúncio oficial, 22/12)', materia: 'eduardo-oficial-furia-novorizontino-meia-campeao-libertadores-artilheiro-mirassol', data: '2026-12-22' },
   { nome: 'Perotti', posicao: 'Centroavante', tipo: 'chegada', status: 'oficial', clube: 'Sport', detalhe: '29 anos; pré-contrato para 2027 e 2028', fonte: 'FURIA Novorizontino (X e site oficial, 16/12)', materia: 'perotti-acerta-furia-novorizontino-atacante-sport', data: '2026-12-16' },
@@ -56,7 +57,6 @@ export const MERCADO_2027: Movimento[] = [
   { nome: 'Hereda', posicao: 'Lateral-direito', tipo: 'negociacao', status: 'negociacao', clube: 'CRB', detalhe: 'Contratação encaminhada, segundo a imprensa; sem anúncio do clube', fonte: 'ge, Placar e Lucas Rossafa', materia: 'hereda-acerta-com-furia-novorizontino-2027', data: '2026-12-15' },
   { nome: 'Yago Felipe', posicao: 'Meio-campista', tipo: 'negociacao', status: 'negociacao', clube: 'Chapecoense', detalhe: 'Encaminhado, segundo o ogol; livre no mercado e sem anúncio do clube', fonte: 'ogol', materia: 'yago-felipe-furia-novorizontino-2027', data: '2026-12-08' },
   { nome: 'David Braga', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Remo', detalhe: 'Conversas entre os clubes em andamento; contrato com o Remo até 2027', fonte: 'O Liberal', data: '2026-12-11' },
-  { nome: 'Vinícius', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Náutico', detalhe: 'Interesse confirmado pelo presidente; primeiro contato, nada fechado', fonte: 'Lance! (entrevista a Tharcys Michel)', materia: 'mercado-novorizontino-vinicius-nautico-carlos-eduardo-mirassol', data: '2026-12-10' },
 
   // ── Saídas (mais recentes primeiro)
   { nome: 'Rômulo', posicao: 'Meia-atacante', tipo: 'saida', status: 'diretoria', clube: 'Palmeiras', detalhe: 'Fim do empréstimo; volta ao Palmeiras, dono do contrato', fonte: 'Edgard Montemor, executivo, no site do clube (18/12)', materia: 'romulo-futuro-novorizontino-palmeiras-fluminense', data: '2026-12-18' },

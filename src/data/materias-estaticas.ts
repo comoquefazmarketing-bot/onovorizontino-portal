@@ -7658,6 +7658,180 @@ const VILA_NOVA_REFORCOS_PROMOVIDOS = `
 <p class="m-credito">Fontes: <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm" target="_blank" rel="noopener">UOL, "Vojvoda, ex-Palmeiras e mais: os reforços dos times que subiram à Série A" (29/12/2026)</a>; <a href="https://ge.globo.com/ce/futebol/brasileirao-serie-a/noticia/2026/12/27/raio-x-do-mercado-saiba-como-estao-as-contratacoes-dos-20-times-a-um-mes-do-inicio-da-serie-a.ghtml" target="_blank" rel="noopener">ge, raio-x do mercado da Série A (27/12/2026)</a>; coletiva de Edgard Montemor e Enderson Moreira no Jorjão (28/12/2026, <a href="https://youtu.be/GebXdo4S4Sk" target="_blank" rel="noopener">transmissão do FURIA Novorizontino</a>); <a href="https://www.terra.com.br/esportes/sao-paulo/a-pedido-de-rafael-guanaes-sao-paulo-acerta-mais-uma-contratacao-para-2027,9d6bfc224b49dbd6d8b71c8f9b164f2drrbd0wwz.html" target="_blank" rel="noopener">Terra/Gávea News (28/12/2026)</a>; ESPN (28/12/2026); <a href="https://www.gremionovorizontino.com.br/2026/12/22/duas-estreias-em-janeiro-furia-novorizontino-abre-o-paulistao-contra-o-corinthians-e-o-brasileirao-diante-do-coritiba/" target="_blank" rel="noopener">site oficial, tabela (22/12/2026)</a>. Imagens: recortes de fotos de divulgação do FURIA Novorizontino; arte: Portal O Novorizontino.</p>
 `;
 
+const VINICIUS_OFICIAL = `
+<p class="m-credito">Mercado · anúncio oficial do FURIA Novorizontino no Instagram (29/12) · apuração do ge (29/12 e 10/12) e do Lance! (10/12) · números do Transfermarkt e do Sofascore · Foto do jogador: card oficial/FURIA Novorizontino</p>
+
+<p>É oficial. O FURIA Novorizontino anunciou na noite desta terça-feira (29) a contratação do meia-atacante <strong>Vinícius</strong>, de 33 anos, artilheiro do Náutico na temporada de 2026. O anúncio saiu no perfil oficial do clube no Instagram, às 18h39, com o card de boas-vindas em amarelo e preto e a frase <em>"Vinícius é da FURIA Novorizontino!"</em>. Na legenda, o Tigre escreveu que o jogador "chega para reforçar o ataque em 2027" e o chamou de "guerreiro". Pouco depois, às 19h03, o clube publicou também um vídeo de boas-vindas.</p>
+
+<p>O desfecho fecha uma novela de quase três semanas. Em 10 de dezembro, o presidente da SAF, Genilson Rocha Santos, tinha confirmado o interesse e um primeiro contato, <a href="/noticias/mercado-novorizontino-vinicius-nautico-carlos-eduardo-mirassol">como o portal contou na época</a>. O negócio dependia da briga do jogador com o Náutico por salários atrasados. Nesta terça, a rescisão foi publicada no BID da CBF, e o caminho ficou livre.</p>
+
+<div class="m-stats">
+  <div><b>33</b><span>anos</span></div>
+  <div><b>12</b><span>gols em 2026</span></div>
+  <div><b>503</b><span>jogos na carreira</span></div>
+  <div><b>60</b><span>assistências na carreira</span></div>
+</div>
+
+<div class="m-painel">
+  <h3>Situação em 29/12</h3>
+  <p><b>Oficial.</b> Anunciado pelo FURIA Novorizontino no Instagram nesta terça-feira (29). <b>Duração do contrato:</b> o clube não informou. <b>Valores:</b> não divulgados. Segundo o ge, Vinícius chega <b>sem custo de transferência</b>, porque conseguiu na Justiça desportiva a rescisão com o Náutico. No Placar do Mercado do portal, ele passa de "em negociação" para <b>chegada oficial</b>.</p>
+</div>
+
+<h2>O que diz a ficha oficial</h2>
+<p>O card do clube traz o nome completo de registro, <strong>Vinícius Santos Silva de Oliveira</strong>, a posição de <strong>meia-atacante</strong>, a data de nascimento, <strong>3 de agosto de 1993</strong>, a cidade natal, <strong>São Paulo (SP)</strong>, e a altura, <strong>1,81 m</strong>. O Transfermarkt registra a mesma data e 1,80 m. O jogador é destro, segundo o Sofascore e o Transfermarkt. Ele completa 34 anos durante a temporada de 2027.</p>
+
+<figure class="m-foto">
+  <img src="/img/materias/vinicius-card-oficial-furia-novorizontino.webp" alt="Card oficial do FURIA Novorizontino dando as boas-vindas ao meia-atacante Vinícius" loading="lazy">
+  <figcaption>Card de boas-vindas publicado pelo clube em 29/12. Arte: FURIA Novorizontino/Divulgação</figcaption>
+</figure>
+
+<h2>Não confunda: sai um Vinícius, chega outro</h2>
+<p>Um esclarecimento antes de seguir, porque a dúvida vai aparecer nas redes. O elenco de 2026 tinha o atacante <strong>Vinícius Paiva</strong>, titular frequente pelo lado esquerdo do ataque e autor do cruzamento para o gol de Léo Naldi na virada sobre o Santos, nas quartas do Paulistão. Ele deixou o clube no fim da temporada, com a saída confirmada pela diretoria em 5 de dezembro. O reforço anunciado nesta terça é outro jogador.</p>
+<p>A coincidência tem um detalhe curioso: o novo Vinícius tem como posição principal, no Transfermarkt, justamente a <strong>ponta esquerda</strong>. Ou seja, o Tigre perdeu um Vinícius pela esquerda e trouxe outro que também gosta de jogar por ali.</p>
+
+<h2>Como o negócio destravou</h2>
+<p>A chegada dependia de uma disputa entre Vinícius e o Náutico. Segundo o ge, o clube pernambucano devia ao atacante entre <strong>R$ 1,2 milhão e R$ 1,6 milhão</strong>, entre salários, premiações e auxílio-moradia. Em 11 de dezembro, o jogador pediu a rescisão unilateral do contrato, que ia até o fim de 2027, na Câmara Nacional de Resolução de Disputas (CNRD) da CBF.</p>
+<p>As duas partes contaram versões diferentes. Em nota oficial, o Náutico disse que fez várias propostas e que a última oferecia uma entrada de 35% da dívida, com o resto parcelado, sem resposta do jogador. A assessoria de Vinícius respondeu, também em nota, que muitas das propostas divulgadas "nunca foram propostas" e que os débitos vinham "da Série C de 2025 até a temporada atual", incluindo premiações pelo acesso.</p>
+<p>A CNRD concedeu uma liminar, e a rescisão foi publicada no BID nesta terça-feira. Segundo o ge, a decisão é provisória: o mérito do processo ainda será julgado, e o Náutico tem 21 dias para apresentar defesa. A liminar, porém, deixa o jogador livre para assinar com outro clube desde já. Ao ge, o empresário Salomão Augusto, um dos representantes do atleta, disse que Vinícius sai "decepcionado" e que "nunca quis deixar o clube pela porta dos fundos".</p>
+<p>O caso lembra o do atacante Melk, que, segundo o ge, também obteve na CNRD a rescisão com o Ceará por pendências financeiras e está perto do Grêmio.</p>
+
+<h2>Quem é Vinícius</h2>
+<p>Paulistano, Vinícius chegou ao Palmeiras aos 12 anos e entrou para a história do clube cedo. Em março de 2010, aos 16, tornou-se o jogador mais jovem a atuar pelo time profissional do Palmeiras, marca que só foi superada por Endrick, em 2022, segundo a Wikipédia e o UOL. Em março de 2011, fez o primeiro gol como profissional, contra o Noroeste, em Bauru. Naquele mesmo ano, chegou a receber e recusar uma proposta da Udinese, da Itália.</p>
+<p>No Palmeiras, foi campeão da <strong>Copa do Brasil de 2012</strong> e da <strong>Série B de 2013</strong>, segundo o Transfermarkt. Na campanha da Série B, foram 23 jogos e cinco gols. Em 2013, também disputou sete jogos de Libertadores, com três assistências, e foi convocado para a Seleção Brasileira Sub-20, segundo a Wikipédia.</p>
+<p>Depois, a carreira virou uma estrada longa: Vitória, Capivariano, Ceará, Coritiba, Adanaspor (Turquia), Chapecoense, Criciúma, AE Larisa (Grécia), Náutico, Goiás e América-MG, antes da volta ao Náutico em 2025. São 13 clubes em três países, contando o Palmeiras e o Bahia, com quem teve vínculo sem entrar em campo antes de ser emprestado ao Goiás em 2022, segundo o Sofascore.</p>
+
+<ol class="m-linha">
+  <li><time>2010</time><div><b>Palmeiras</b>Estreia aos 16 anos, o mais jovem da história do clube até Endrick.</div></li>
+  <li><time>2012–13</time><div><b>Dois títulos no Verdão</b>Copa do Brasil 2012 e Série B 2013, segundo o Transfermarkt.</div></li>
+  <li><time>2014–16</time><div><b>Empréstimos</b>Vitória e Coritiba na Série A, Capivariano no Paulistão e Ceará na Série B.</div></li>
+  <li><time>2016–20</time><div><b>Exterior e Sul</b>Adanaspor, na Turquia, Chapecoense, Criciúma e AE Larisa, na Grécia.</div></li>
+  <li><time>2020–21</time><div><b>Primeira passagem pelo Náutico</b>Campeão pernambucano em 2021 e melhor ano da carreira, com 13 gols e 12 assistências.</div></li>
+  <li><time>2022–24</time><div><b>Goiás e América-MG</b>Dois anos de Série A pelo Goiás e empréstimo ao América em 2024.</div></li>
+  <li><time>2025</time><div><b>Volta ao Náutico</b>Acesso da Série C para a Série B, com Edgard Montemor como executivo, segundo o ge.</div></li>
+  <li><time>2026</time><div><b>Artilheiro do Timbu</b>12 gols e quatro assistências em 38 jogos.</div></li>
+  <li><time>29.12</time><div><b>FURIA Novorizontino</b>Anúncio oficial do Tigre.</div></li>
+</ol>
+
+<h2>Os números da carreira</h2>
+<p>Pelos dados do Transfermarkt, Vinícius soma <strong>503 jogos como profissional</strong>, com <strong>55 gols e 60 assistências</strong>. São 115 participações diretas em gols, e o dado que mais diz sobre o jogador está na conta: ele deu mais passes para gol do que marcou. Na carreira, a média é de um gol a cada 570 minutos, o que mostra que, por muito tempo, ele foi mais um jogador de construção do que um finalizador.</p>
+
+<div class="m-hud">
+  <div class="m-hud-top"><span>Náutico</span><span><b>118</b> jogos · 28 gols · 20 assist.</span></div>
+  <div class="m-barra"><i style="width: 100%"></i></div>
+  <div class="m-hud-top"><span>Goiás</span><span><b>101</b> jogos · 13 gols · 18 assist.</span></div>
+  <div class="m-barra"><i style="width: 86%"></i></div>
+  <div class="m-hud-top"><span>Palmeiras</span><span><b>99</b> jogos · 8 gols · 8 assist.</span></div>
+  <div class="m-barra"><i style="width: 84%"></i></div>
+  <div class="m-hud-top"><span>Criciúma</span><span><b>39</b> jogos · 1 gol · 4 assist.</span></div>
+  <div class="m-barra"><i style="width: 33%"></i></div>
+  <div class="m-hud-top"><span>Coritiba</span><span><b>37</b> jogos · 2 gols · 2 assist.</span></div>
+  <div class="m-barra"><i style="width: 31%"></i></div>
+  <div class="m-hud-top"><span>Adanaspor (Turquia)</span><span><b>24</b> jogos · 0 gol · 3 assist.</span></div>
+  <div class="m-barra"><i style="width: 20%"></i></div>
+  <div class="m-hud-top"><span>Outros seis clubes</span><span><b>85</b> jogos · 3 gols · 5 assist.</span></div>
+  <div class="m-barra"><i style="width: 72%"></i></div>
+  <div class="m-hud-leg"><span>Gráfico: jogos por clube na carreira</span><span>Fonte: Transfermarkt (29/12), soma do portal por temporada</span></div>
+</div>
+
+<p class="m-credito">Os totais são uma soma feita pelo portal a partir das temporadas listadas no Transfermarkt. "Outros seis clubes": Vitória, Chapecoense, AE Larisa, América-MG, Capivariano e Ceará. Os 118 jogos e 28 gols pelo Náutico batem com os números publicados pelo ge e pelo Lance!.</p>
+
+<h3>Onde ele jogou</h3>
+<table class="m-tabela">
+  <thead><tr><th>Competição</th><th>Jogos</th><th>Gols</th><th>Assist.</th></tr></thead>
+  <tbody>
+    <tr><td><b>Série B</b></td><td>153</td><td>24</td><td>23</td></tr>
+    <tr class="m-destaque"><td><b>Série A</b></td><td>122</td><td>4</td><td>13</td></tr>
+    <tr><td><b>Campeonato Paulista</b></td><td>48</td><td>3</td><td>0</td></tr>
+    <tr><td><b>Campeonato Goiano</b></td><td>35</td><td>9</td><td>8</td></tr>
+    <tr><td><b>Campeonato Pernambucano</b></td><td>21</td><td>8</td><td>3</td></tr>
+    <tr><td><b>Copa do Brasil</b></td><td>19</td><td>0</td><td>5</td></tr>
+    <tr><td><b>Série C</b></td><td>18</td><td>2</td><td>0</td></tr>
+    <tr><td><b>Süper Lig (Turquia)</b></td><td>16</td><td>0</td><td>3</td></tr>
+    <tr><td><b>Sul-Americana</b></td><td>8</td><td>1</td><td>1</td></tr>
+    <tr><td><b>Libertadores</b></td><td>7</td><td>0</td><td>3</td></tr>
+  </tbody>
+</table>
+<p class="m-credito">Fonte: Transfermarkt. A linha do Paulista soma a fase de grupos e a fase final. Soma do portal.</p>
+
+<p>A linha destacada é a que mais interessa ao Tigre, e merece ser lida com honestidade. Vinícius tem <strong>122 jogos de Série A</strong>, por Palmeiras, Vitória, Coritiba, Chapecoense e Goiás, mas só quatro gols na elite. As 13 assistências mostram que, no Brasileirão, ele foi mais um jogador de apoio do que de decisão. A melhor temporada na Série A foi a de 2022, pelo Goiás: 25 jogos, dois gols e quatro assistências.</p>
+
+<h2>A temporada de 2026 no Náutico</h2>
+<p>O ano que trouxe Vinícius ao Tigre foi o mais goleador da carreira dele em uma Série B. Pelos números do Transfermarkt, que batem com os 38 jogos, 12 gols e quatro assistências publicados pelo ge, a temporada ficou assim:</p>
+<table class="m-tabela">
+  <thead><tr><th>Competição</th><th>Jogos</th><th>Gols</th><th>Assist.</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td><b>Série B</b></td><td>28</td><td>9</td><td>3</td></tr>
+    <tr><td><b>Campeonato Pernambucano</b></td><td>10</td><td>3</td><td>1</td></tr>
+    <tr><td><b>Total</b></td><td><b>38</b></td><td><b>12</b></td><td><b>4</b></td></tr>
+  </tbody>
+</table>
+<p class="m-credito">Fonte: Transfermarkt (29/12) e ge (29/12).</p>
+<p>Foram 3.203 minutos em campo, cerca de 84 por partida, e um gol a cada 267 minutos. Para comparar: a média da carreira é de um gol a cada 570 minutos. Ou seja, aos 33 anos, Vinícius viveu a fase mais eficiente na frente do gol. No Sofascore, a nota média dele nos últimos 12 meses é <strong>7,3</strong>, com o pico em janeiro (7,9). Na reta final da Série B, a nota mais alta foi 8,4, no empate por 1 a 1 com o Fortaleza, em 2 de outubro.</p>
+<p>O torcedor do Tigre já o viu de perto. Em 8 de outubro, no 2 a 0 do Novorizontino sobre o Náutico, pela Série B, Vinícius jogou os 90 minutos, segundo o Sofascore. Foi uma das noites mais difíceis dele no ano, com nota 5,6, e uma das vitórias do Tigre na campanha do título.</p>
+<p>Só existe um ano melhor na carreira: 2021, na primeira passagem pelo Náutico. Naquela temporada, foram 44 jogos, 13 gols e 12 assistências, com o título pernambucano e 10 assistências só na Série B, segundo o Transfermarkt.</p>
+
+<h2>Estilo de jogo: o meia que aprendeu a fazer gol</h2>
+<p>As fontes não concordam sobre a posição, e isso já diz muito sobre o jogador. O FURIA Novorizontino o anuncia como meia-atacante. O Transfermarkt o classifica como ponta esquerda, com a ponta direita e a função de segundo atacante como alternativas. O Sofascore o lista como meio-campista.</p>
+<p>O próprio Vinícius se definiu em entrevista ao ge, em 2020, quando chegou ao Náutico pela primeira vez:</p>
+<blockquote class="m-citacao">Eu sou um meia-atacante que gosto de jogar, de buscar jogo, ajudo na marcação. Eu tinha uma deficiência nisso. Às vezes dava um passe muito bom e não acompanhava. Essa situação de chutar mais e entrar mais na área é um amadurecimento, mudança de característica. Eu sou um jogador de linha de frente, tenho que fazer gols também.</blockquote>
+<p>A frase de seis anos atrás ajuda a ler os números de agora. O jogador que tinha dificuldade de marcar gols, e que reconhecia isso, terminou 2026 como artilheiro isolado do time. O Sofascore aponta como pontos fortes o <strong>passe longo</strong>, a <strong>pressão alta</strong> e o perfil de <strong>armador</strong>, sem pontos fracos destacados. E a Wikipédia registra que, na primeira passagem pelo Náutico, ele virou titular mesmo sob críticas da torcida por causa da capacidade de recuperar a bola e ajudar na defesa.</p>
+<p>Em resumo, o retrato é de um jogador de lado de campo que gosta de vir para dentro, destro, que participa da marcação desde a frente, distribui o jogo e, na fase mais madura, passou a pisar na área.</p>
+
+<h2>Onde ele se encaixa no Tigre</h2>
+<p>Vinícius chega ao setor que mais perdeu jogadores na virada do ano. Saíram o meia-atacante Rômulo, que voltou ao Palmeiras, e atacantes como Robson, Nicolas Careca e o próprio Vinícius Paiva. Para o ataque, já tinham chegado Carlos Eduardo, ex-Mirassol, e o centroavante Pedro Perotti, ex-Sport. Na criação, o meia Eduardo, também ex-Mirassol.</p>
+<table class="m-tabela">
+  <thead><tr><th>Jogador</th><th>Função</th><th>Situação para 2027</th></tr></thead>
+  <tbody>
+    <tr><td><b>Eduardo</b></td><td>Meia</td><td>Reforço oficial, ex-Mirassol (22/12)</td></tr>
+    <tr><td><b>Matheus Bianqui</b></td><td>Meia</td><td>Renovou até 2029 (28/12)</td></tr>
+    <tr><td><b>Tavinho</b></td><td>Meia-atacante</td><td>Contrato até o fim de 2028</td></tr>
+    <tr><td><b>Carlos Eduardo</b></td><td>Atacante de lado</td><td>Reforço oficial, ex-Mirassol (14/12)</td></tr>
+    <tr><td><b>Ronald Barcellos</b></td><td>Atacante</td><td>Renovou; prazo não divulgado</td></tr>
+    <tr><td><b>Perotti</b></td><td>Centroavante</td><td>Reforço oficial, ex-Sport (16/12)</td></tr>
+    <tr class="m-destaque"><td><b>Vinícius</b></td><td>Meia-atacante / ponta</td><td>Reforço oficial, ex-Náutico (29/12)</td></tr>
+  </tbody>
+</table>
+<p>Na coletiva de 28 de dezembro, o técnico Enderson Moreira explicou o que espera desses setores. <a href="/noticias/furia-novorizontino-recados-enderson-montemor-coletiva-28-12">Nas palavras dele</a>: "Eu gosto do 10 centralizado, eu gosto do 9 ali. Eu não gosto de jogar com falso 9". Por essa lógica, Vinícius não chega para ser o 9, função de Perotti, e tem concorrência forte para ser o 10, com Eduardo e Bianqui.</p>
+<p>Por isso, o encaixe mais provável é pelos lados. Num 4-2-3-1, desenho comum para quem joga com um 10 e um 9 fixos, Vinícius pode jogar aberto pela esquerda, entrando em diagonal para usar o pé direito, que é a posição principal dele no Transfermarkt. Também serve como alternativa ao 10 quando Eduardo precisar ser poupado, o que deve acontecer bastante num ano de Paulistão e Série A para um meia de 37 anos.</p>
+
+<h2>Paralelos e comparações</h2>
+<p><strong>Com Rômulo.</strong> É impossível não comparar com o camisa 10 do acesso. Os dois têm o Palmeiras na trajetória e jogam como meia-atacante. Rômulo fez 12 gols e deu 10 assistências na campanha do título da Série B, segundo o ABC do ABC. Vinícius, na mesma Série B, pelo Náutico, fez nove gols e deu três assistências. Os números de Rômulo foram maiores, sobretudo nas assistências, e Vinícius chega como um veterano no melhor momento da maturidade. O reforço não substitui Rômulo sozinho, mas ocupa parte do espaço que ele deixou.</p>
+<p><strong>Com Carlos Eduardo.</strong> O atacante ex-Mirassol, anunciado em 14 de dezembro, tem um perfil parecido: no Mirassol, deu mais assistências (7) do que fez gols (4), como o portal registrou no anúncio dele. Vinícius também tem mais assistências do que gols na carreira. São dois jogadores de lado que servem os companheiros, o que combina com um centroavante de área como Perotti.</p>
+<p><strong>Com Perotti.</strong> Uma curiosidade pernambucana: Perotti vem do Sport, e Vinícius, do Náutico, os dois rivais do Clássico dos Clássicos, em Recife. Em 2026, Perotti fez 18 gols, 15 deles na Série B, segundo a Gazeta Esportiva. Somados, os dois reforços chegam com 30 gols na temporada passada.</p>
+<p><strong>Com Eduardo.</strong> O outro veterano da janela. Eduardo, de 37 anos, foi o artilheiro do Mirassol em 2026, com 11 gols em 44 jogos, segundo o clube. Vinícius, de 33, foi o artilheiro do Náutico, com 12 em 38. O Tigre, portanto, contratou os goleadores de dois clubes diferentes, um da Série A e um da Série B.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>O que joga a favor</h3>
+    <p><b>Momento:</b> artilheiro do Náutico em 2026, com um gol a cada 267 minutos. <b>Versatilidade:</b> joga pelas duas pontas, como meia ou segundo atacante. <b>Experiência:</b> 503 jogos, 122 de Série A e títulos da Copa do Brasil e da Série B. <b>Custo:</b> chega sem taxa de transferência, segundo o ge. <b>Confiança:</b> já trabalhou com Edgard Montemor no acesso do Náutico.</p>
+  </div>
+  <div class="m-painel">
+    <h3>O que pesa contra</h3>
+    <p><b>Elite:</b> só quatro gols em 122 jogos de Série A. <b>Idade:</b> faz 34 anos em agosto de 2027. <b>Oscilação:</b> em 2024, pelo América-MG, jogou 13 partidas e somou só 217 minutos. <b>Pendência:</b> o processo contra o Náutico na CNRD ainda terá o mérito julgado.</p>
+  </div>
+</div>
+
+<h2>O fator Montemor</h2>
+<p>Segundo o ge, no Novorizontino o atacante reencontra o executivo de futebol <strong>Edgard Montemor</strong>, com quem trabalhou na campanha do acesso do Náutico à Série B, em 2025. É um padrão desta janela. Na coletiva de 28 de dezembro, Enderson contou que conhece desde o começo da carreira dois reforços vindos do Mirassol, Neto Moura e Carlos Eduardo. Agora é o executivo quem traz um jogador que conhece por dentro.</p>
+<p>Para um clube que vai disputar a primeira Série A da história com um orçamento menor que o da maioria dos rivais, como o próprio Montemor reconhece, contratar quem já se conhece reduz o risco de errar. O jogador sabe o que vai encontrar, e a diretoria sabe o que está levando.</p>
+
+<h2>O oitavo reforço da janela</h2>
+<p>Pela contagem do portal, Vinícius é o <strong>oitavo reforço vindo de fora anunciado pelo FURIA Novorizontino</strong> para 2027. Antes dele chegaram o zagueiro Jefferson Maciel, ex-Avaí, o atacante Carlos Eduardo, ex-Mirassol, o zagueiro Lucas Ribeiro, ex-Goiás, o lateral-esquerdo Marcelo Hermes, ex-Criciúma, o centroavante Pedro Perotti, ex-Sport, o volante Neto Moura e o meia Eduardo, os dois ex-Mirassol. O zagueiro Kauan Alemão voltou de empréstimo do Athletico-PR. Pelo levantamento do UOL publicado nesta terça, o Tigre tinha sete reforços anunciados até então; com Vinícius, chega a oito.</p>
+<p>A média de idade dos oito reforços é de <strong>30 anos</strong>, pela conta do portal. É uma janela que privilegia experiência: além de Vinícius, Eduardo tem 37 anos, Marcelo Hermes, 31, e Carlos Eduardo e Neto Moura, 30.</p>
+<p>O mercado ainda não terminou. Em <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">entrevista exclusiva ao portal</a>, Montemor disse que o clube deveria trazer dois centroavantes. Vinícius não é um 9, então essa busca continua. E a negociação de maior repercussão, a do atacante Gui Negão, do Corinthians, <a href="/noticias/gui-negao-venda-erzurumspor-us-4-milhoes-uol-furia-novorizontino">ficou em segundo plano</a>: segundo o UOL, o Corinthians negocia a venda do jogador ao Erzurumspor, da Turquia.</p>
+
+<h2>Análise do portal (opinião)</h2>
+<p><em>Este trecho é opinião do portal.</em></p>
+<p>Na nossa leitura, é uma contratação inteligente pelo custo e pelo momento, mas que precisa ser lida pelo tamanho certo. O Tigre traz, sem pagar transferência, o artilheiro de um time de Série B que viveu o melhor ano da carreira como finalizador. E traz um jogador que conhece o executivo, que joga em mais de uma função e que ajuda a marcar desde a frente, uma qualidade que costuma valer muito para times que sobem de divisão e passam boa parte dos jogos sem a bola.</p>
+<p>O ponto de atenção é a Série A. Quatro gols em 122 jogos na elite é um número baixo, e não dá para esconder. A diferença é que o Vinícius de 2026 não é o mesmo de 2016: o próprio jogador contou, lá atrás, que precisava aprender a chutar mais e entrar mais na área, e os números mostram que ele aprendeu. A pergunta que só o campo vai responder é se essa versão mais goleadora se sustenta contra defesas de primeira divisão.</p>
+<p>Do jeito que o elenco está, a tendência é que Vinícius comece como opção forte, disputando a ponta esquerda e entrando como alternativa ao 10. Num calendário com Paulistão e Série A ao mesmo tempo, esse tipo de jogador, que resolve em mais de uma posição, costuma terminar o ano com muito mais minutos do que se imagina em janeiro.</p>
+
+<h2>O que vem agora</h2>
+<p>Vinícius se junta ao grupo que faz a pré-temporada em Novo Horizonte. A estreia oficial do Tigre em 2027 é no dia 9 de janeiro, às 16h, contra o Corinthians, na Neo Química Arena, pela primeira rodada do Paulistão. Até lá, faltam 11 dias. O portal acompanha a montagem do elenco no <a href="/mercado">Placar do Mercado</a> e na página do <a href="/elenco">elenco 2027</a>. Quando o clube divulgar a duração do contrato ou o número da camisa, o portal publica uma nova matéria.</p>
+
+<p class="m-credito">Fontes: FURIA Novorizontino (post de anúncio e card de boas-vindas no Instagram, 29/12, 18h39; vídeo de boas-vindas, 19h03), ge (29/12, sobre o acerto e a publicação da rescisão no BID; 11/12, sobre o pedido de rescisão e as notas do Náutico e do jogador; 10/12, sobre o interesse confirmado pelo presidente; 2020, entrevista do jogador), Lance! (10/12), UOL (29/12, levantamento de reforços e caso Gui Negão), Transfermarkt (números da carreira, temporada de 2026, posições e títulos, 29/12), Sofascore (notas, pontos fortes e jogos de 2026), Wikipédia (início no Palmeiras), Gazeta Esportiva (gols de Perotti) e ABC do ABC (números de Rômulo). Somas por clube e por competição, média de idade dos reforços e minutos por gol: cálculo do portal. Foto do jogador e card: FURIA Novorizontino/Divulgação.</p>
+`;
+
 const GUI_NEGAO_VENDA = `
 <p class="m-credito">Mercado · informações de UOL, Itatiaia, Meu Timão, Identidade Corinthiana, ge e Bolavip · Foto do jogador: reprodução</p>
 
@@ -7819,6 +7993,33 @@ const GUI_NEGAO_VENDA = `
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-vinicius-oficial',
+    titulo: "FURIA Novorizontino anuncia Vinícius, meia-atacante artilheiro do Náutico",
+    slug: 'vinicius-oficial-furia-novorizontino-meia-atacante-artilheiro-nautico',
+    categoria: 'Mercado',
+    resumo_ia: "O FURIA Novorizontino anunciou nesta terça-feira (29) o meia-atacante Vinícius, de 33 anos, artilheiro do Náutico em 2026 com 12 gols e quatro assistências em 38 jogos. Revelado pelo Palmeiras, ele chega sem custo de transferência depois de rescindir com o Timbu na CNRD. Veja a carreira, os números, o estilo de jogo, onde ele se encaixa e as comparações com Rômulo, Carlos Eduardo, Perotti e Eduardo.",
+    titulo_seo: "Vinícius no FURIA Novorizontino: ex-Náutico é anunciado",
+    descricao_seo: "Oficial: o FURIA Novorizontino anuncia Vinícius, artilheiro do Náutico em 2026. Carreira, números, estilo de jogo e onde ele se encaixa no Tigre.",
+    palavras_chave: ["Vinícius", "Vinícius Novorizontino", "Vinícius Náutico", "Vinícius meia-atacante", "Vinícius Santos Silva", "reforços Novorizontino 2027", "contratações Novorizontino", "mercado Novorizontino", "FURIA Novorizontino", "Edgard Montemor"],
+    faq: [
+      { pergunta: "Vinícius foi contratado pelo Novorizontino?", resposta: "Sim. O FURIA Novorizontino anunciou o meia-atacante no Instagram oficial em 29 de dezembro de 2026, para a temporada 2027." },
+      { pergunta: "Quantos gols Vinícius fez pelo Náutico em 2026?", resposta: "Foram 12 gols e quatro assistências em 38 jogos, segundo o ge: nove gols na Série B e três no Campeonato Pernambucano. Ele foi o artilheiro do Náutico na temporada." },
+      { pergunta: "Por que Vinícius saiu do Náutico?", resposta: "Segundo o ge, o clube devia ao jogador entre R$ 1,2 milhão e R$ 1,6 milhão. Ele pediu a rescisão na CNRD, obteve uma liminar, e a rescisão foi publicada no BID da CBF em 29/12. O mérito do processo ainda será julgado." },
+      { pergunta: "Vinícius é o mesmo Vinícius Paiva?", resposta: "Não. Vinícius Paiva jogou pelo Novorizontino em 2026 e deixou o clube no fim da temporada. O reforço anunciado em 29/12 é Vinícius Santos Silva de Oliveira, ex-Náutico, revelado pelo Palmeiras." },
+      { pergunta: "Qual é a duração do contrato de Vinícius?", resposta: "O clube não informou no anúncio. Segundo o ge, ele chega sem custo de transferência." },
+      { pergunta: "Em que posição Vinícius joga?", resposta: "O clube o anuncia como meia-atacante. O Transfermarkt registra a ponta esquerda como posição principal, com a ponta direita e o segundo atacante como alternativas." },
+    ],
+    enquete: { pergunta: "Qual vai ser o papel de Vinícius no Tigre em 2027?", opcoes: ["Titular pela ponta esquerda", "Reserva do Eduardo no 10", "Coringa para várias posições", "Opção para o segundo tempo"] },
+    conteudo: VINICIUS_OFICIAL.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/vinicius-oficial-furia-novorizontino-meia-atacante-artilheiro-nautico.webp',
+    capa_mobile: '/img/materias/vinicius-oficial-furia-novorizontino-meia-atacante-artilheiro-nautico-mobile.webp',
+    credito_capa: 'Foto do jogador: FURIA Novorizontino/Divulgação · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-29T19:16:00-03:00',
+    fonte_nome: 'FURIA Novorizontino (anúncio oficial no Instagram); ge; Lance!; Transfermarkt; Sofascore',
+    fonte_url: 'https://ge.globo.com/sp/tem-esporte/futebol/noticia/2026/12/29/novorizontino-encaminha-a-contratacao-do-atacante-vinicius-ex-nautico.ghtml',
+  },
   {
     id: 'estatica-gui-negao-venda-erzurumspor',
     titulo: "Gui Negão: Corinthians negocia venda ao Erzurumspor por US$ 4 milhões, diz UOL; FURIA Novorizontino fica em segundo plano",
