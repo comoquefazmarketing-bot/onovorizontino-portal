@@ -27,7 +27,7 @@ export interface Movimento {
   atletaId?: string;
 }
 
-export const MERCADO_ATUALIZADO_EM = '2026-12-23';
+export const MERCADO_ATUALIZADO_EM = '2026-12-29';
 
 /** Projeção da diretoria, mostrada enquanto não há chegadas anunciadas. */
 export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez reforços, alguns já com pré-contrato, segundo o assessor executivo Marcio Flores ao portal.', materia: 'exclusivo-marcio-flores-novorizontino-dez-reforcos-2027' };
@@ -44,6 +44,7 @@ export const MERCADO_2027: Movimento[] = [
   { nome: 'Jefferson Maciel', posicao: 'Zagueiro', tipo: 'chegada', status: 'oficial', clube: 'Avaí', detalhe: '23 anos, 1,92 m; contrato até 2028', fonte: 'FURIA Novorizontino', materia: 'jefferson-maciel-oficial-furia-novorizontino-zagueiro', data: '2026-12-14' },
 
   // ── Renovações (quem fica)
+  { nome: 'Matheus Bianqui', posicao: 'Meia', tipo: 'renovacao', status: 'oficial', detalhe: 'Fica em definitivo até dez/2029; o Coritiba mantém um percentual dos direitos', fonte: 'oGol (renovação confirmada pelo clube, 28/12) e Bem Paraná (22/12)', materia: 'elenco-furia-novorizontino-2027-quem-fica-quem-chega-o-que-falta', data: '2026-12-28' },
   { nome: 'Ronald Barcellos', posicao: 'Atacante', tipo: 'renovacao', status: 'oficial', detalhe: 'Renovou; duração não divulgada', fonte: 'FURIA Novorizontino (site oficial, 16/12)', data: '2026-12-16' },
   { nome: 'Léo Naldi', posicao: 'Volante', tipo: 'renovacao', status: 'oficial', detalhe: 'Comprado do Vitória; renovou até 2029', fonte: 'FURIA Novorizontino (redes oficiais, 14/12)', materia: 'leo-naldi-compra-definitiva-renova-ate-2029-novorizontino', data: '2026-12-14' },
   { nome: 'Sander', posicao: 'Lateral-esquerdo', tipo: 'renovacao', status: 'oficial', detalhe: 'Renovou até o fim de 2027', fonte: 'FURIA Novorizontino (Agenda do Poder, 15/12)', data: '2026-11-30' },

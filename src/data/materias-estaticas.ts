@@ -7388,7 +7388,118 @@ const ESQUADRAO_CS_FURIA = `<p class="m-credito">Especial · análise do Portal 
 <p class="m-credito">Fontes: HLTV ("FURIA crowned PGL Major Singapore champions with 3-1 victory over NAVI", 13/12/2026; "FalleN to continue playing after 2026"); Dust2 (molodoy eleito MVP do Major; FalleN adia a aposentadoria); Liquipedia (elenco, funções, datas de chegada e conquistas da FURIA; perfis de FalleN, molodoy, YEKINDAR, KSCERATO, yuurih, sidde e guerri, conferidos em 28/12/2026); coletiva de Enderson Moreira e Edgard Montemor no Jorjão, 28/12/2026, transmissão da TV FURIA Novorizontino no YouTube; Edgard Montemor em entrevista exclusiva ao portal; Correio (recorde de Enderson); Sofascore (números da Série B 2026); Tudo Sobre Paulista (Criciúma 0 x 1 Novorizontino, 14/11/2026); ge (Bianqui; Gui Negão; contratos); oGol, via OneFootball (renovação de Bianqui, 28/12/2026); Transfermarkt (Eduardo); MeuSport (Perotti); Gazeta Esportiva e ogol (Carlos Eduardo); Boa Informação (Léo Naldi); site oficial do FURIA Novorizontino (contratos e estreia). Comparações entre jogadores, formação e leitura tática: análise do Portal O Novorizontino. Imagens do esquadrão com roupas táticas, inclusive nas cartas: montagem O Novorizontino com IA, em tom de humor, com rostos ajustados a partir das fotos de divulgação do clube. Fotos dos jogadores do Tigre: divulgação/FURIA Novorizontino. Os jogadores de CS aparecem em ilustração tipográfica do portal, sem foto. Arte e gráficos: Portal O Novorizontino.</p>
 `;
 
+const ELENCO_FICA_CHEGA_FALTA = `
+<p class="m-credito">Elenco · nota oficial do FURIA Novorizontino e coletiva de 28/12 · contratos: base do portal e anúncios do clube · Fotos: Divulgação/FURIA Novorizontino</p>
+
+<p>O <strong>elenco do FURIA Novorizontino para 2027</strong> tem hoje, 29 de dezembro, <strong>sete reforços anunciados</strong> e 13 jogadores com permanência definida. Faltam 11 dias para a estreia no Paulistão, contra o Corinthians, e a diretoria diz que "faltam poucas peças".</p>
+<p>O portal separou o grupo em três listas: quem fica, quem chega e o que falta. Toque no nome de cada jogador para abrir a página dele, ou veja todos no <a href="/elenco">elenco completo de 2027</a>.</p>
+
+<div class="m-stats">
+  <div><b>7</b><span>reforços anunciados</span></div>
+  <div><b>13</b><span>com permanência definida</span></div>
+  <div><b>9</b><span>sem situação anunciada</span></div>
+  <div><b>15</b><span>saídas no Placar do Mercado</span></div>
+</div>
+<p class="m-credito">Reforços: nota oficial do clube (28/12). Demais números: levantamento do portal em 29/12. Dedo e Leleti, em avaliação, não entram nessas contas.</p>
+
+<h2>Quem chega: os sete reforços</h2>
+<p>A lista é a do próprio clube, publicada na segunda-feira (28). Três dos sete vieram do Mirassol.</p>
+<div class="m-cards">
+  <a class="m-card m-tier-lenda" href="/elenco/jefferson-maciel"><img src="/tigre-fc/atletas/jefferson-maciel.webp" alt="Jefferson Maciel" loading="lazy"><span class="m-card-pos">ZAG</span><span class="m-card-selo">Reforço</span><b>Jefferson Maciel</b><em>ex-Avaí</em></a>
+  <a class="m-card m-tier-lenda" href="/elenco/lucas-ribeiro-zagueiro"><img src="/tigre-fc/atletas/lucas-ribeiro-zagueiro.webp" alt="Lucas Ribeiro" loading="lazy"><span class="m-card-pos">ZAG</span><span class="m-card-selo">Reforço</span><b>Lucas Ribeiro</b><em>ex-Goiás</em></a>
+  <a class="m-card m-tier-lenda" href="/elenco/marcelo-hermes"><img src="/tigre-fc/atletas/marcelo-hermes.webp" alt="Marcelo Hermes" loading="lazy"><span class="m-card-pos">LAT</span><span class="m-card-selo">Reforço</span><b>Marcelo Hermes</b><em>ex-Criciúma</em></a>
+  <a class="m-card m-tier-lenda" href="/elenco/neto-moura"><img src="/tigre-fc/atletas/neto-moura.webp" alt="Neto Moura" loading="lazy"><span class="m-card-pos">VOL</span><span class="m-card-selo">Reforço</span><b>Neto Moura</b><em>ex-Mirassol</em></a>
+  <a class="m-card m-tier-lenda" href="/elenco/eduardo"><img src="/tigre-fc/atletas/eduardo.webp" alt="Eduardo" loading="lazy"><span class="m-card-pos">MEI</span><span class="m-card-selo">Reforço</span><b>Eduardo</b><em>ex-Mirassol</em></a>
+  <a class="m-card m-tier-lenda" href="/elenco/carlos-eduardo"><img src="/tigre-fc/atletas/carlos-eduardo.webp" alt="Carlos Eduardo" loading="lazy"><span class="m-card-pos">ATA</span><span class="m-card-selo">Reforço</span><b>Carlos Eduardo</b><em>ex-Mirassol</em></a>
+  <a class="m-card m-tier-lenda" href="/elenco/perotti"><img src="/tigre-fc/atletas/perotti.webp" alt="Perotti" loading="lazy"><span class="m-card-pos">ATA</span><span class="m-card-selo">Reforço</span><b>Perotti</b><em>ex-Sport</em></a>
+</div>
+<ul>
+  <li><strong>Defesa:</strong> Jefferson Maciel, de 23 anos, tem contrato até 2028. Lucas Ribeiro, de 27, e o lateral-esquerdo Marcelo Hermes, de 31, não tiveram o prazo divulgado.</li>
+  <li><strong>Meio-campo:</strong> Neto Moura, de 30 anos, é o recordista de jogos do Mirassol. Eduardo, de 37, foi o artilheiro do time em 2026.</li>
+  <li><strong>Ataque:</strong> Carlos Eduardo, de 30 anos, e o centroavante Perotti, de 29, que assinou por 2027 e 2028.</li>
+</ul>
+<p>O zagueiro Kauan Alemão também está de volta, depois do empréstimo ao Athletico-PR. Como já era do Tigre, o clube não o conta entre as contratações. No <a href="/mercado">Placar do Mercado</a>, que soma toda chegada ao grupo, ele aparece como a oitava.</p>
+
+<h2>Quem fica: 13 nomes definidos</h2>
+<p>Enderson Moreira disse na coletiva de segunda que o clube manteve <a href="/noticias/enderson-furia-novorizontino-manteve-60-elenco-preparacao-longa">cerca de 60% do elenco</a> campeão da Série B. Ele citou Jordi, Oyama, Bianqui e Sander como a espinha dorsal.</p>
+<table class="m-tabela">
+  <thead><tr><th>Jogador</th><th>Posição</th><th>Contrato</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/elenco/jordi">Jordi</a></td><td>Goleiro</td><td>Até o fim de 2027</td></tr>
+    <tr><td><a href="/elenco/cesar-augusto">César</a></td><td>Goleiro</td><td>Até o fim de 2027</td></tr>
+    <tr><td><a href="/elenco/madson">Madson</a></td><td>Lateral-direito</td><td>Renovou para 2027</td></tr>
+    <tr><td><a href="/elenco/sander">Sander</a></td><td>Lateral-esquerdo</td><td>Renovou até o fim de 2027</td></tr>
+    <tr><td><a href="/elenco/eduardo-brock">Eduardo Brock</a></td><td>Zagueiro</td><td>Até o fim de 2027</td></tr>
+    <tr><td><a href="/elenco/kauan-alemao">Kauan Alemão</a></td><td>Zagueiro</td><td>Voltou do Athletico-PR; prazo não divulgado</td></tr>
+    <tr><td><a href="/elenco/luis-oyama">Luís Oyama</a></td><td>Volante</td><td>Até o fim de 2027</td></tr>
+    <tr><td><a href="/elenco/juninho">Juninho</a></td><td>Volante</td><td>Até o fim de 2028</td></tr>
+    <tr><td><a href="/elenco/leo-naldi">Léo Naldi</a></td><td>Volante</td><td>Comprado do Vitória; até 2029</td></tr>
+    <tr><td><a href="/elenco/matheus-bianqui">Matheus Bianqui</a></td><td>Meia</td><td>Em definitivo; até dezembro de 2029</td></tr>
+    <tr><td><a href="/elenco/diego-galo">Diego Galo</a></td><td>Meia</td><td>Até o fim de 2028</td></tr>
+    <tr><td><a href="/elenco/tavinho">Tavinho</a></td><td>Meia-atacante</td><td>Até o fim de 2028</td></tr>
+    <tr><td><a href="/elenco/ronald-barcellos">Ronald Barcellos</a></td><td>Atacante</td><td>Renovou; prazo não divulgado</td></tr>
+  </tbody>
+</table>
+<p>A novidade é <strong>Matheus Bianqui</strong>. O clube confirmou a renovação na segunda (28), segundo o oGol. O meia estava emprestado pelo Coritiba, que mantém um percentual dos direitos. Em 2026, fez 9 gols em 43 jogos pelo Tigre, segundo o Bem Paraná.</p>
+
+<h3>Quem ainda não teve a situação anunciada</h3>
+<p>Nove jogadores seguem na lista do portal com contrato até o fim de 2026, sem anúncio de renovação ou de saída: <a href="/elenco/joao-scapin">João Scapin</a>, <a href="/elenco/lucas-ribeiro">Lucas Ribeiro (goleiro)</a>, <a href="/elenco/paulo-henrique">Paulo Henrique</a>, <a href="/elenco/arthur-barbosa">Arthur Barbosa</a>, <a href="/elenco/gabriel-bahia">Gabriel Bahia</a>, <a href="/elenco/miguel-contiero">Miguel Contiero</a>, <a href="/elenco/hector-bianchi">Hector</a>, <a href="/elenco/reidiney">Reidiney</a> e <a href="/elenco/jardiel">Jardiel</a>.</p>
+<p>Isso não quer dizer que vão sair. Gabriel Bahia, por exemplo, se recupera de lesão e não deve estar apto no começo do Paulistão, segundo o executivo Edgard Montemor.</p>
+
+<h3>Dedo e Leleti</h3>
+<p><a href="/elenco/dedo">Dedo</a> e <a href="/elenco/leleti">Leleti</a>, da FURIA na Kings League, treinam com o grupo. Enderson afirmou que a decisão sobre os dois será "exclusivamente técnica".</p>
+
+<h2>Quem saiu</h2>
+<p>As perdas mais pesadas são o meia-atacante <strong>Rômulo</strong>, que voltou ao Palmeiras, e o atacante <strong>Robson</strong>, que não renovou. O zagueiro <strong>Patrick</strong> está a caminho do São Paulo: o presidente Genilson Rocha Santos confirmou o acerto, mas ainda não há anúncio oficial.</p>
+<p>As outras 12 saídas estão, uma a uma, no <a href="/mercado">Placar do Mercado</a>.</p>
+
+<h2>O que falta no elenco do FURIA Novorizontino</h2>
+<ul>
+  <li><strong>Um zagueiro (em análise):</strong> Montemor conta com quatro disponíveis: Jefferson Maciel, Lucas Ribeiro, Eduardo Brock e Kauan Alemão. O clube discute trazer mais um antes do Paulistão, mas "não cravou ainda".</li>
+  <li><strong>Mais um centroavante:</strong> em <a href="/noticias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes">entrevista exclusiva ao portal</a>, o executivo disse que o clube deveria trazer dois para suprir a saída de Robson. Até agora chegou Perotti.</li>
+  <li><strong>Gui Negão (em negociação):</strong> Montemor <a href="/noticias/gui-negao-montemor-confirma-conversas-corinthians-furia-novorizontino">confirmou conversas com o Corinthians</a>, mas o atacante tem outras propostas, e o clube paulista resiste à saída, segundo a ESPN.</li>
+  <li><strong>Hereda (encaminhado):</strong> o lateral-direito, ex-CRB, tem acerto encaminhado, segundo o ge. O Tigre ainda não anunciou.</li>
+</ul>
+<p>Em 18 de dezembro, Montemor projetou de 11 a 12 reforços para a temporada. Pela lista oficial, com sete, ainda faltariam quatro ou cinco.</p>
+
+<h2>As datas que importam</h2>
+<ol class="m-linha">
+  <li><time>04.01</time><div><b>Abre a janela</b>O período de transferências vai até 2 de março, segundo a TV Sim Brasil.</div></li>
+  <li><time>09.01</time><div><b>Corinthians x FURIA Novorizontino</b>Estreia no Paulistão, às 16h, na Neo Química Arena.</div></li>
+  <li><time>12.01</time><div><b>FURIA Novorizontino x Capivariano</b>Primeiro jogo no Jorjão, às 19h.</div></li>
+  <li><time>27.01</time><div><b>FURIA Novorizontino x Coritiba</b>Estreia na Série A, no Jorjão.</div></li>
+</ol>
+
+<h2>Análise: a defesa tem número, o ataque ainda não</h2>
+<p><em>Este trecho é opinião do portal.</em></p>
+<p>O meio-campo é o setor mais resolvido: Oyama, Juninho, Léo Naldi e Bianqui ficaram, e chegaram Neto Moura e Eduardo. Na frente, a conta é mais curta. Saíram Robson e Rômulo, que decidiam jogos, e só Carlos Eduardo e Perotti foram anunciados para o ataque.</p>
+<p>Enderson disse que gosta de um 10 centralizado e de um 9 de área. Eduardo e Perotti são os candidatos naturais a essas funções, mas falta quem dispute a vaga com eles em um ano de Paulistão e Série A ao mesmo tempo.</p>
+<p>Já sabe quem você escalaria? Monte o time da estreia no <a href="/tigre-fc">Tigre FC</a>, o jogo do portal.</p>
+
+<p class="m-credito">Fontes: <a href="https://www.gremionovorizontino.com.br/2026/12/28/furia-novorizontino-aposta-na-base-campea-e-qualifica-elenco-para-deixar-legado-em-2027/" target="_blank" rel="noopener">nota oficial do FURIA Novorizontino (28/12)</a>; <a href="https://youtu.be/GebXdo4S4Sk" target="_blank" rel="noopener">coletiva de Enderson Moreira e Edgard Montemor (28/12)</a>; site oficial do clube (16/12, 18/12 e 22/12); <a href="https://www.ogol.com.br/noticias/furia-novorizontino-confirma-renovacao-do-matheus-bianqui/1296347" target="_blank" rel="noopener">oGol</a> e <a href="https://www.bemparana.com.br/esportes/coritiba/matheus-bianqui-deixa-o-coritiba-e-acerta-com-o-campeao-da-serie-b/" target="_blank" rel="noopener">Bem Paraná</a> (Bianqui); ge (27/12); ESPN (28/12); rádio Energia 97 (22/12); TV Sim Brasil (27/12); entrevista exclusiva de Edgard Montemor ao portal. Situação conferida em 29/12/2026.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-elenco-2027-quem-fica-chega-falta",
+    titulo: "Elenco do FURIA Novorizontino 2027: quem fica, quem chega e o que falta",
+    slug: "elenco-furia-novorizontino-2027-quem-fica-quem-chega-o-que-falta",
+    categoria: "Elenco",
+    resumo_ia: "Sete reforços anunciados, 13 jogadores com permanência definida e nove sem situação anunciada: o portal mostra como está o grupo de Enderson Moreira a 11 dias da estreia no Paulistão e quais posições a diretoria ainda procura.",
+    titulo_seo: "Elenco do Novorizontino 2027: quem fica, chega e o que falta",
+    descricao_seo: "Os 7 reforços do FURIA Novorizontino, os 13 jogadores que ficam, quem saiu e o que falta no elenco para o Paulistão e a Série A 2027.",
+    palavras_chave: ["elenco Novorizontino 2027", "jogadores do Novorizontino", "FURIA Novorizontino", "reforços Novorizontino 2027", "quem fica no Novorizontino", "Matheus Bianqui", "Enderson Moreira"],
+    faq: [{"pergunta": "Quem são os reforços do FURIA Novorizontino para 2027?", "resposta": "Sete, segundo o clube: os zagueiros Jefferson Maciel e Lucas Ribeiro, o lateral-esquerdo Marcelo Hermes, o volante Neto Moura, o meia Eduardo e os atacantes Carlos Eduardo e Perotti. O zagueiro Kauan Alemão voltou de empréstimo."}, {"pergunta": "Quem fica no Novorizontino em 2027?", "resposta": "Jordi, César, Madson, Sander, Eduardo Brock, Kauan Alemão, Luís Oyama, Juninho, Léo Naldi, Matheus Bianqui, Diego Galo, Tavinho e Ronald Barcellos têm permanência definida, segundo levantamento do portal em 29/12."}, {"pergunta": "O que falta no elenco do Novorizontino?", "resposta": "O clube analisa trazer mais um zagueiro antes do Paulistão e falou em contratar dois centroavantes, dos quais chegou Perotti. Também conversa com o Corinthians por Gui Negão, sem acordo anunciado."}],
+    enquete: {"pergunta": "O que mais falta no elenco do Tigre?", "opcoes": ["Um centroavante", "Um zagueiro", "Um camisa 10", "Não falta nada"]},
+    conteudo: ELENCO_FICA_CHEGA_FALTA.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/elenco-furia-novorizontino-2027-quem-fica-quem-chega-o-que-falta.webp",
+    capa_mobile: "/img/materias/elenco-furia-novorizontino-2027-quem-fica-quem-chega-o-que-falta-mobile.webp",
+    credito_capa: "Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-29T11:40:00-03:00",
+    fonte_nome: "FURIA Novorizontino (nota oficial, 28/12); coletiva de Enderson Moreira e Edgard Montemor; oGol; Bem Paraná; ge; ESPN",
+    fonte_url: "https://www.gremionovorizontino.com.br/2026/12/28/furia-novorizontino-aposta-na-base-campea-e-qualifica-elenco-para-deixar-legado-em-2027/",
+  },
   {
     id: "estatica-esquadrao-cs-furia-novorizontino",
     titulo: "FURIA Novorizontino como esquadrão de CS: o Tigre função por função",

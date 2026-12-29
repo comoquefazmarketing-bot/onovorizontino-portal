@@ -24,7 +24,7 @@ export interface Atleta2027 {
 }
 
 /** Data da última conferência do elenco (saídas e renovações). */
-export const ATUALIZADO_EM = '22/12/2026';
+export const ATUALIZADO_EM = '29/12/2026';
 /** Data da situação da Série A 2027 em SERIE_A_2027 (lista separada do elenco). */
 export const SERIE_A_ATUALIZADO_EM = '03/12/2026';
 
@@ -74,6 +74,7 @@ const F = '/tigre-fc/atletas';
 // falta o aval da Portuguesa); o clube ainda não anunciou. Eduardo (meia, ex-Mirassol) e Gui Negão seguem fora até anúncio oficial.
 // 22/12/2026: Eduardo (meia, ex-Mirassol), oficial no anúncio do clube de 22/12; contrato e número não divulgados; foto:
 // card "Bem-vindo à FURIA Novorizontino" do clube, recortado e com o fundo removido. Gui Negão segue fora até anúncio oficial.
+// 29/12/2026: Matheus Bianqui renovou em definitivo até dez/2029 (oGol, 28/12; Bem Paraná, 22/12).
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
   ({ id, nome, posicao, numero, status, contratoAte, ...extra, foto: extra.foto === undefined ? `${F}/${id}.webp` : (extra.foto || undefined) });
 
@@ -105,7 +106,7 @@ export const ELENCO_2027: Atleta2027[] = [
   // Meias
   a('diego-galo', 'Diego Galo', 'MEI', 19, 'contrato', '2028-12'),
   a('tavinho', 'Tavinho', 'MEI', 15, 'contrato', '2028-12', { detalhe: 'Meia-atacante' }),
-  a('matheus-bianqui', 'Matheus Bianqui', 'MEI', 17, 'definir', '2026-12'),
+  a('matheus-bianqui', 'Matheus Bianqui', 'MEI', 17, 'renovado', '2029-12', { detalhe: 'Meia · em definitivo, ex-Coritiba' }),
   a('hector-bianchi', 'Hector', 'MEI', 35, 'definir', '2026-12'),
   a('eduardo', 'Eduardo', 'MEI', undefined, 'reforco', '', { detalhe: 'Meia · ex-Mirassol' }),
   // Atacantes
