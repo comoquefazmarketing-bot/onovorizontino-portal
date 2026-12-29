@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { AgenteEscritorio, Acessorio, SetorId, Uniforme } from '@/data/escritorio';
-import { MARKETING, uniformeDe } from '@/data/escritorio';
+import { MARKETING, uniformeDe } from '@/data/escritorio-base';
 import { montarGameStudio } from './escritorio3d-studio';
 
 /** escala (25/12): agente que só espera a vez (rotina com horário, jogo marcado); conta como em campo. Amarelo (aguardando) fica só para o que espera o Felipe. */
@@ -25,7 +25,7 @@ export type Escritorio = {
   placar: (trabalhando: number, total: number, direcoes: number) => void;
   /** Acende a luz da Sala de Reunião quando há ata não lida (só existe no 3D). */ ataNova?: (sim: boolean) => void;
 };
-type Opcoes = { aoTocar: (id: string) => void; posicao2d: (id: string, x: number, y: number, visivel: boolean) => void; vagas?: { setor: SetorId; titulo: string }[]; metricas?: () => Promise<MetricasPainel | null> };
+type Opcoes = { aoTocar: (id: string) => void; posicao2d: (id: string, x: number, y: number, visivel: boolean) => void; vagas?: { setor: SetorId; titulo: string }[]; metricas?: () => Promise<MetricasPainel | null>; /** Modo visita (/escritorio): telas institucionais, sem número interno, e mais leve no celular. */ publico?: boolean };
 type MetricasPainel = { impressoes: number; cliques: number; horas: { impressoes: number }[] };
 
 const AMARELO = 0xf5c400, PRETO = 0x0b0b0c;
@@ -636,7 +636,8 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   const W = () => el.clientWidth || 360, H = () => el.clientHeight || 560;
   const celular = W() < 700;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const leve = !!op.publico && celular;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, leve ? 1.5 : 2));
   renderer.setSize(W(), H()); renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
@@ -658,7 +659,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   // luz do dia: céu, sol com sombra macia e o reflexo do ambiente nos materiais
   cena.add(new THREE.HemisphereLight(0xeaf3ff, 0xbfae95, 0.45));
   const sol = new THREE.DirectionalLight(0xffeed4, 3.9); sol.position.set(-26, 34, 12); sol.target.position.set(0, 0, -1); cena.add(sol, sol.target);
-  sol.castShadow = true; sol.shadow.mapSize.set(4096, 4096);
+  sol.castShadow = true; sol.shadow.mapSize.setScalar(leve ? 2048 : 4096);
   Object.assign(sol.shadow.camera, { left: -36, right: 36, top: 30, bottom: -30, near: 5, far: 110 }); sol.shadow.camera.updateProjectionMatrix();
   sol.shadow.bias = -0.0003; sol.shadow.normalBias = 0.025; sol.shadow.radius = 3;
 
@@ -768,6 +769,11 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   const desenharTelao = (t: number) => {
     const c = telaoTex.c, d = telaoDados;
     c.fillStyle = '#050506'; c.fillRect(0, 0, 1280, 640);
+    if (op.publico) {
+      c.fillStyle = '#f5c400'; c.fillRect(0, 0, 1280, 64); c.fillStyle = '#0b0b0c'; c.font = '900 38px Arial Black, Arial'; c.fillText('O NOVORIZONTINO · POR DENTRO DA REDAÇÃO', 28, 46);
+      ['NOTÍCIAS', 'TIGRE FC', 'MÍDIA'].forEach((x, i) => { c.fillStyle = '#fff'; c.font = '900 84px Arial Black, Arial'; c.fillText(x, 60, 210 + i * 130); c.fillStyle = '#f5c400'; c.fillRect(60, 232 + i * 130, 420 + Math.sin(t * 1.2 + i * 2) * 140, 10); });
+      telaoTex.tex.needsUpdate = true; return;
+    }
     c.fillStyle = '#f5c400'; c.fillRect(0, 0, 1280, 64);
     c.fillStyle = '#0b0b0c'; c.font = '900 38px Arial Black, Arial';
     c.fillText(placarJogo ? `AO VIVO · FURIA NOVORIZONTINO ${placarJogo.nov} x ${placarJogo.adv} ${placarJogo.adversario.toUpperCase()}`.slice(0, 52) : 'FOCO: BATER A META ATÉ A ESTREIA · 09/01', 28, 46);
@@ -1086,11 +1092,11 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     c.fillStyle = '#f5c400'; c.font = '900 34px Arial Black, Arial'; c.fillText('PLACAR DA EQUIPE', 32, 58);
     c.fillStyle = '#fff'; c.font = '900 120px Arial Black, Arial'; c.fillText(`${trab}/${total}`, 32, 190);
     c.fillStyle = '#22c55e'; c.font = '700 30px Arial'; c.fillText('trabalhando agora', 36, 240);
-    c.fillStyle = '#fde047'; c.font = '900 84px Arial Black, Arial'; c.fillText(String(dir), 560, 190);
-    c.font = '700 28px Arial'; c.fillText('direções', 540, 240); c.fillText('abertas', 552, 272);
+    if (!op.publico) { c.fillStyle = '#fde047'; c.font = '900 84px Arial Black, Arial'; c.fillText(String(dir), 560, 190);
+      c.font = '700 28px Arial'; c.fillText('direções', 540, 240); c.fillText('abertas', 552, 272); }
     placarTex.tex.needsUpdate = true;
   };
-  desenharPlacar(0, agentes.length, 0);
+  desenharPlacar(op.publico ? agentes.length : 0, agentes.length, 0);
   const sofaChefe = sofa(); sofaChefe.position.set(-3, 0, -2.6); salaChefe.add(sofaChefe);
   salaChefe.add(planta(3.8, -3, 1.1));
   // camisa emoldurada (número 1, preta e amarela)
@@ -1252,7 +1258,11 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     const px = canvasTex(1024, 512, () => null);
     const desenharPainel = (m: MetricasPainel | null) => {
       const c = px.c, num = (v?: number) => (v === undefined ? '—' : v.toLocaleString('pt-BR'));
-      c.fillStyle = '#0d0818'; c.fillRect(0, 0, 1024, 512); c.fillStyle = '#b6ff1a'; c.font = '900 40px Arial Black, Arial'; c.fillText('BONANI · 7 DIAS', 36, 62);
+      c.fillStyle = '#0d0818'; c.fillRect(0, 0, 1024, 512); c.fillStyle = '#b6ff1a'; c.font = '900 40px Arial Black, Arial'; c.fillText(op.publico ? 'INTELIGÊNCIA DE MÍDIA' : 'BONANI · 7 DIAS', 36, 62);
+      if (op.publico) { // só desenho: número de campanha é interno
+        ['EXPOSIÇÃO', 'CONVERSÃO', 'PARCERIAS'].forEach((x, i) => { c.fillStyle = i === 1 ? '#b6ff1a' : '#c9a6ff'; c.font = '900 38px Arial Black, Arial'; c.fillText(x, 36 + i * 335, 150, 300); c.fillRect(36 + i * 335, 172, 260, 8); });
+        c.strokeStyle = '#b6ff1a'; c.lineWidth = 10; c.beginPath(); c.moveTo(36, 440); c.bezierCurveTo(330, 420, 520, 260, 988, 250); c.stroke(); px.tex.needsUpdate = true; return;
+      }
       const ctr = m?.impressoes ? `${((m.cliques / m.impressoes) * 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%` : '—';
       [['IMPRESSÕES', num(m?.impressoes)], ['CLIQUES', num(m?.cliques)], ['CTR', ctr]].forEach(([r, v], i) => { c.fillStyle = '#c9a6ff'; c.font = '700 26px Arial'; c.fillText(r, 36 + i * 335, 124); c.fillStyle = '#fff'; c.font = '900 72px Arial Black, Arial'; c.fillText(v, 36 + i * 335, 200, 300); });
       const maior = Math.max(1, ...(m?.horas ?? []).map((h) => h.impressoes));
@@ -1508,7 +1518,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       const col = p.acc.getObjectByName('coluna'); if (col) col.scale.y = 0.6 + Math.abs(Math.sin(f * 0.8)) * 0.6;
       p.nota.rotation.z = 0.15 + Math.sin(f * 2) * 0.05;
     }
-    if (quadroN % 2 === 0) renderer.shadowMap.needsUpdate = true;
+    if (quadroN % (leve ? 6 : 2) === 0) renderer.shadowMap.needsUpdate = true;
     renderer.render(cena, camera);
     if (!celular || quadroN % 2 === 0) {
       const r = renderer.domElement.getBoundingClientRect();

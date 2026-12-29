@@ -40,11 +40,7 @@ export type AgenteEscritorio = {
   acao?: { id: AcaoRealId; rotulo: string; explica: string };
 };
 
-/** Uniforme do FURIA Novorizontino (ideia do Felipe, 23/12): camisa listrada preta e amarela para os homens
- *  e branca para as mulheres. Lista proposta, para o Felipe conferir. */
-export const UNIFORME_BRANCO = new Set(['duda', 'radar', 'vigia', 'sentinela', 'bomdia', 'canal', 'manha', 'brief', 'elenco', 'engajamento', 'tati', 'nati']);
-export type Uniforme = 'listrado' | 'branco';
-export const uniformeDe = (id: string): Uniforme => (UNIFORME_BRANCO.has(id) ? 'branco' : 'listrado');
+export { UNIFORME_BRANCO, uniformeDe, GAME_STUDIO, MARKETING, type Uniforme } from './escritorio-base';
 
 export const RETRATO_CLAUDE = '22/12/2026, 13h';
 
@@ -317,21 +313,6 @@ export const SETORES: Setor[] = [
   { id: 'operacoes', nome: 'Tigre FC', missao: 'O jogo do portal: rodadas, pontos, duelos, ranking e torcida', cor: '#22D3EE' },
   { id: 'conteudo', nome: 'Conteúdo e Audiência', missao: 'Matérias sob pedido, e-mail, X, Instagram e pauta do fim de semana', cor: '#C084FC' },
   { id: 'apuracao', nome: 'Apuração e Revisão', missao: 'Varreduras do dia, mercado e revisão do que foi publicado', cor: '#34D399' },
-];
-
-/** Game Studio (28/12): três especialistas que conversam no chat e entram no debate da Reunião Geral. Bonecos em escritorio3d-studio.ts. */
-export const GAME_STUDIO = [
-  { id: 'gs-design', nome: 'Kenji', cargo: 'Head de Game Design', cor: '#EF4444' },
-  { id: 'gs-arte', nome: 'Chloe', cargo: 'Arte, Branding & 3D', cor: '#EC4899' },
-  { id: 'gs-liveops', nome: 'Marcus', cargo: 'Sistemas & Live-Ops', cor: '#22D3EE' },
-];
-
-/** Mezanino de Marketing & Patrocínios (27/12): três especialistas que leem os números reais do patrocinador.
- *  Não entram na contagem da equipe; o toque em qualquer um abre o painel do setor. */
-export const MARKETING = [
-  { id: 'mkt-exposicao', nome: 'Maya', cargo: 'Exposição & EMV', cor: '#B829FF' },
-  { id: 'mkt-conversao', nome: 'Léo', cargo: 'Conversão & Pico', cor: '#22C55E' },
-  { id: 'mkt-contas', nome: 'Breno', cargo: 'Diretor de Contas', cor: '#F5C400' },
 ];
 
 /** Vagas abertas no organograma. Em 22/12 o Felipe aprovou Conferência da rodada (Rafa) e Engajamento (Júlia);

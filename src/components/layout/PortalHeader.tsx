@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { label: 'Tabela',    href: '/tabela' },
   { label: 'Tigre FC',  href: '/tigre-fc' },
   { label: 'Apoie',     href: '/apoie' },
+  { label: '🏢 Nosso Escritório', href: '/escritorio' },
 ] as const;
 
 function IconHome() {
@@ -93,7 +94,7 @@ export default function PortalHeader() {
   };
 
   const linkBase = `
-    flex h-11 items-center rounded-md px-3
+    flex h-11 items-center whitespace-nowrap rounded-md px-2 xl:px-3
     text-[11px] font-black uppercase tracking-widest
     transition-colors duration-150
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan
@@ -123,7 +124,7 @@ export default function PortalHeader() {
         </div>
 
         {/* DESKTOP NAV */}
-        <nav className="hidden items-center gap-0.5 md:flex" aria-label="Navegação principal">
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Navegação principal">
           <Link href="/"
             aria-label="Home"
             className={`${linkBase} gap-1.5 ${isActive('/') ? linkActive : linkIdle}`}>
@@ -139,7 +140,7 @@ export default function PortalHeader() {
         </nav>
 
         {/* MOBILE: HOME + HAMBURGER */}
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
           <Link href="/" aria-label="Home"
             className={`flex h-11 w-11 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan ${isActive('/') ? 'text-gold' : 'text-ink/60 hover:text-gold'}`}>
             <IconHome />
@@ -158,7 +159,7 @@ export default function PortalHeader() {
       {/* DRAWER MOBILE */}
       {mobileOpen && (
         <nav id="portal-mobile-menu" aria-label="Navegação móvel"
-          className="border-t border-gold/15 bg-bg/95 backdrop-blur md:hidden">
+          className="border-t border-gold/15 bg-bg/95 backdrop-blur lg:hidden">
           <ul className="mx-auto max-w-7xl divide-y divide-white/5 px-4 py-2">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>

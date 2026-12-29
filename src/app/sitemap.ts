@@ -65,6 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/desafio`,                      changeFrequency: 'weekly',  priority: 0.6 },
     { url: `${BASE}/apoie`,                        changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/anuncie`,                      changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${BASE}/escritorio`,                   changeFrequency: 'monthly', priority: 0.4 },
     { url: `${BASE}/tigre-fc/quem-e`,              changeFrequency: 'daily',   priority: 0.5 },
     { url: `${BASE}/tigre-fc/sobre`,               changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/base`,                         changeFrequency: 'weekly',  priority: 0.6 },

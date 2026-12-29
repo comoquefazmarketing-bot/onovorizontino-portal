@@ -1,7 +1,8 @@
 // Mezanino do Game Studio (28/12): laboratório holográfico suspenso sobre a parede esquerda, espelho do mezanino de Marketing.
 // Só entra 0,8 m sobre o andar (o resto se apoia num anexo ao lado do prédio): não cobre nenhuma mesa nem pessoa.
 import * as THREE from 'three';
-import { GAME_STUDIO, type AgenteEscritorio } from '@/data/escritorio';
+import type { AgenteEscritorio } from '@/data/escritorio';
+import { GAME_STUDIO } from '@/data/escritorio-base';
 
 type Posto = { grupo: THREE.Group; corpo: THREE.Group; cabeca: THREE.Group; bracoE: THREE.Mesh; bracoD: THREE.Mesh; olhos: THREE.Mesh[]; tela: THREE.Mesh; fase: number; alvoClique: THREE.Mesh; ancora: THREE.Object3D };
 /** Peças que a cena principal empresta. */
