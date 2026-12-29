@@ -11,6 +11,7 @@ const ABAS: { href: string; rotulo: string; ativo: (p: string) => boolean }[] = 
   { href: '/tigre-fc#desafios', rotulo: 'Jogar', ativo: () => false },
   { href: '/tigre-fc/penaltis', rotulo: 'Pênaltis', ativo: (p) => p.startsWith('/tigre-fc/penaltis') },
   { href: '/tigre-fc/faltas', rotulo: 'Faltas', ativo: (p) => p.startsWith('/tigre-fc/faltas') },
+  { href: '/tigre-fc/goleiro', rotulo: 'Goleiro', ativo: (p) => p.startsWith('/tigre-fc/goleiro') },
   { href: '/tigre-fc/ranking', rotulo: 'Ranking', ativo: (p) => p.startsWith('/tigre-fc/ranking') },
   { href: '/tigre-fc/ligas', rotulo: 'Ligas', ativo: (p) => p.startsWith('/tigre-fc/ligas') },
   { href: '/tigre-fc/quem-e', rotulo: 'Quem é?', ativo: (p) => p.startsWith('/tigre-fc/quem-e') },

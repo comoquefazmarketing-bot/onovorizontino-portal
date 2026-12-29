@@ -9,6 +9,7 @@ import { som, instalarDestrave } from '@/lib/tigre-fc/som';
 import { vibrar } from '@/lib/tigre-fc/vibrar';
 import { ganharXp } from '@/lib/tigre-fc/xp-cliente';
 import type { Penalti, Fim, Qualidade } from '@/lib/tigre-fc/penalti3d';
+import type { Defesa } from '@/lib/tigre-fc/defesa3d';
 
 const TEXTO: Record<Fim, string> = { gol: 'GOOOL!', defesa: 'DEFENDEU!', trave: 'NA TRAVE!', fora: 'PRA FORA!', barreira: 'NA BARREIRA!' };
 const COR: Record<Qualidade, string> = { verde: '#22c55e', amarelo: '#facc15', vermelho: '#ef4444' };
@@ -16,8 +17,16 @@ const COR: Record<Qualidade, string> = { verde: '#22c55e', amarelo: '#facc15', v
 const anelEm = (ms: number) => Math.abs(Math.sin((ms / 1500) * Math.PI));
 const qualidade = (a: number): Qualidade => (a < .3 ? 'verde' : a < .75 ? 'amarelo' : 'vermelho');
 
-export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'falta' }) {
-  const falta = modo === 'falta', titulo = falta ? 'Faltas no Jorjão' : 'Pênalti no Jorjão';
+export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'falta' | 'goleiro' }) {
+  const falta = modo === 'falta', goleiro = modo === 'goleiro', titulo = goleiro ? 'Goleiro no Jorjão' : falta ? 'Faltas no Jorjão' : 'Pênalti no Jorjão';
+  const certo: Fim = goleiro ? 'defesa' : 'gol';
+  const cobranca = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** No modo goleiro o jogo apita e, num instante sorteado, cobra. */
+  const cobrar = () => {
+    if (!goleiro) return;
+    if (cobranca.current) clearTimeout(cobranca.current);
+    cobranca.current = setTimeout(() => { som.encaixe(1.4); (jogo.current as Defesa | null)?.bater(); }, 1200 + Math.random() * 1300);
+  };
   const caixa = useRef<HTMLDivElement>(null), anel = useRef<HTMLDivElement>(null), traco = useRef<SVGPolylineElement>(null);
   const jogo = useRef<Penalti | null>(null), pontos = useRef<{ x: number; y: number; t: number }[]>([]);
   const [estado, setEstado] = useState<'carregando' | 'pronto' | 'erro'>('carregando');
@@ -39,7 +48,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
     toque.current = { x, y }; setImpacto(toque.current); guia();
   };
   useExposicao(caixa, 'arena_3d', estado === 'pronto');
-  const somarXp = (acao: 'penalti_gol' | 'penalti_bonus' | 'falta_gol', ref?: string) => { fila.current = fila.current.then(() => ganharXp(acao, ref)).then((x) => setXp((t) => t + x)); };
+  const somarXp = (acao: 'penalti_gol' | 'penalti_bonus' | 'falta_gol' | 'defesa_jorjao', ref?: string) => { fila.current = fila.current.then(() => ganharXp(acao, ref)).then((x) => setXp((t) => t + x)); };
 
   useEffect(() => {
     const el = caixa.current; if (!el) return;
@@ -48,44 +57,50 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
     (async () => {
       const canvas = document.createElement('canvas'); canvas.className = 'absolute inset-0 h-full w-full';
       try {
-        const [{ Arena3D }, { Penalti }, { Falta }] = await Promise.all([import('@/lib/tigre-fc/arena3d'), import('@/lib/tigre-fc/penalti3d'), import('@/lib/tigre-fc/falta3d')]);
+        const [{ Arena3D }, { Penalti }, { Falta }, { Defesa }] = await Promise.all([import('@/lib/tigre-fc/arena3d'), import('@/lib/tigre-fc/penalti3d'), import('@/lib/tigre-fc/falta3d'), import('@/lib/tigre-fc/defesa3d')]);
         if (!vivo) return;
-        el.prepend(canvas); const a = new Arena3D(canvas), p = falta ? await Falta.criar(a) : await Penalti.criar(a); if (!vivo) { a.destruir(); return; } jogo.current = p;
+        el.prepend(canvas); const a = new Arena3D(canvas), p = goleiro ? await Defesa.criar(a) : falta ? await Falta.criar(a) : await Penalti.criar(a); if (!vivo) { a.destruir(); return; } jogo.current = p;
         a.aoFalhar = () => setEstado('erro'); a.luzes([1, 1, 1, 1]); a.mostrarTelao(titulo.toUpperCase());
         a.aoQuadro = (t, dt) => {
           p.quadro(t, dt);
           const n = anel.current;
-          if (n) { const b = p.naTela(), v = anelEm(performance.now()), d = 46 + v * 74; Object.assign(n.style, { left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${d}px`, height: `${d}px`, borderColor: COR[qualidade(v)], opacity: livre.current ? '1' : '0' }); }
+          if (n) { const b = p.naTela(), v = anelEm(performance.now()), d = 46 + v * 74; Object.assign(n.style, { left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${d}px`, height: `${d}px`, borderColor: COR[qualidade(v)], opacity: livre.current && !goleiro ? '1' : '0' }); }
           const m = alvoBola.current;
           if (m) { const b = p.naTela(); Object.assign(m.style, { left: `${b.x * 100}%`, top: `${b.y * 100}%`, opacity: livre.current ? '1' : '0' }); }
         };
         p.aoSom = (s) => { vibrar(s === 'trave' ? [40, 30, 60] : 35); if (s === 'rede') som.rede(); else if (s === 'trave') som.cravar(); else som.encaixe(1.3); };
         p.aoFim = (f) => {
           const n = feitos.current.length + 1; feitos.current = [...feitos.current, f]; setPlacar(feitos.current);
-          setAviso({ texto: TEXTO[f], sub: ultimo.current }); a.mostrarTelao(TEXTO[f]);
-          if (f === 'gol') { p.nivel++; a.festa(1); som.gol(); somarXp(falta ? 'falta_gol' : 'penalti_gol', String(n)); }
+          const texto = goleiro ? (f === 'defesa' ? 'DEFESAÇA!' : f === 'gol' ? 'GOL DELES!' : TEXTO[f]) : TEXTO[f];
+          setAviso({ texto, sub: ultimo.current }); a.mostrarTelao(texto);
+          if (f === certo) { p.nivel++; a.festa(1); som.gol(); somarXp(goleiro ? 'defesa_jorjao' : falta ? 'falta_gol' : 'penalti_gol', String(n)); }
           else { a.festa(.3); som.quase(); }
           // Bônus dos pênaltis entra depois do último gol ser gravado
-          if (!falta && n === 5 && feitos.current.filter((x) => x === 'gol').length >= 4) somarXp('penalti_bonus');
+          if (modo === 'penalti' && n === 5 && feitos.current.filter((x) => x === 'gol').length >= 4) somarXp('penalti_bonus');
           const proxima = () => {
             if (!vivo) return;
             setAviso(null);
-            if (n < 5) { p.indice = n; p.repor(); a.festa(.35); livre.current = true; som.apito(); guia(); }
+            if (n < 5) { p.indice = n; p.repor(); a.festa(.35); livre.current = true; som.apito(); guia(); cobrar(); }
           };
           // Golaço de falta: replay em câmera lenta antes da próxima
           if (falta && f === 'gol') espera.current = setTimeout(() => { setAviso({ texto: 'REPLAY', sub: ultimo.current }); p.replay(proxima); }, 1500);
           else espera.current = setTimeout(proxima, 2700);
         };
-        a.desenhar(0); a.iniciar(); setEstado('pronto'); guia();
+        a.desenhar(0); a.iniciar(); setEstado('pronto'); guia(); cobrar();
         limpar = () => { p.destruir(); a.destruir(); canvas.remove(); };
       } catch { canvas.remove(); setEstado('erro'); }
     })();
-    return () => { vivo = false; if (espera.current) clearTimeout(espera.current); destrave(); limpar(); };
-  }, [falta, titulo]);
+    return () => { vivo = false; if (espera.current) clearTimeout(espera.current); if (cobranca.current) clearTimeout(cobranca.current); destrave(); limpar(); };
+  }, [modo]);
 
   const ponto = (e: React.PointerEvent) => { const r = caixa.current!.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }; };
   const desce = (e: React.PointerEvent) => {
     if (!livre.current || !jogo.current || (e.target as Element).closest('a,button')) return;
+    if (goleiro) {
+      const p = ponto(e), el = caixa.current!, j = jogo.current as Defesa, alvo = j.alvo((p.x / el.clientWidth) * 2 - 1, 1 - (p.y / el.clientHeight) * 2);
+      if (j.pular(alvo.x, alvo.y)) vibrar(30);
+      return;
+    }
     e.currentTarget.setPointerCapture(e.pointerId); pontos.current = [ponto(e)];
   };
   const move = (e: React.PointerEvent) => {
@@ -128,8 +143,8 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
     som.encaixe(1.4); vibrar(45); j.chutar({ ...tiro, kmh, q });
   };
 
-  const gols = placar.filter((f) => f === 'gol').length, acabou = placar.length === 5 && !aviso;
-  const denovo = () => { const j = jogo.current; if (!j) return; feitos.current = []; setPlacar([]); setXp(0); j.nivel = 0; j.indice = 0; j.repor(); livre.current = true; som.apito(); guia(); };
+  const gols = placar.filter((f) => f === certo).length, acabou = placar.length === 5 && !aviso;
+  const denovo = () => { const j = jogo.current; if (!j) return; feitos.current = []; setPlacar([]); setXp(0); j.nivel = 0; j.indice = 0; j.repor(); livre.current = true; som.apito(); guia(); cobrar(); };
 
   return (
     <main className="bg-black text-white">
@@ -162,7 +177,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
         <div className="pointer-events-none absolute left-3 top-3 z-20 overflow-hidden rounded-lg border border-white/15 bg-[#0D1117]/90">
           <div className="flex items-center gap-3 px-3 py-1.5 text-xs font-black uppercase italic"><span className="text-yellow-400">Tigre</span><span className="text-xl leading-none">{gols}</span><span className="text-zinc-500">{titulo}</span></div>
           <div className="flex gap-1.5 border-t border-white/10 px-3 py-1.5">
-            {Array.from({ length: 5 }, (_, i) => <span key={i} className={`h-3 w-3 rounded-full ${placar[i] ? (placar[i] === 'gol' ? 'bg-green-500' : 'bg-red-500') : 'border border-white/30'}`} />)}
+            {Array.from({ length: 5 }, (_, i) => <span key={i} className={`h-3 w-3 rounded-full ${placar[i] ? (placar[i] === certo ? 'bg-green-500' : 'bg-red-500') : 'border border-white/30'}`} />)}
           </div>
         </div>
         <Link href="/tigre-fc" className="absolute right-3 top-3 z-20 rounded-lg border border-white/15 bg-[#0D1117]/90 px-3 py-2 text-xs font-black uppercase">Sair</Link>
@@ -173,7 +188,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
         </a>
 
         {aviso && <div role="status" className="pointer-events-none absolute inset-x-0 top-[22%] z-20 text-center drop-shadow-[0_4px_12px_rgba(0,0,0,.9)]"><div className="text-5xl font-black italic text-yellow-400 sm:text-7xl">{aviso.texto}</div><div className="mt-1 text-sm font-black uppercase tracking-widest">{aviso.sub}</div></div>}
-        {estado === 'pronto' && !placar.length && !aviso && <p className={`pointer-events-none absolute inset-x-4 ${falta ? 'top-32' : 'bottom-4'} z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]`}>Arraste da bola até o gol. Curve o dedo para dar efeito{falta ? ', toque na bola do canto para trivela ou folha seca' : ''} e solte com o anel verde.</p>}
+        {estado === 'pronto' && !placar.length && !aviso && <p className={`pointer-events-none absolute inset-x-4 ${falta ? 'top-32' : 'bottom-4'} z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]`}>{goleiro ? 'Espere o chute e toque no lugar do gol para onde a bola vai: você voa nela.' : <>Arraste da bola até o gol. Curve o dedo para dar efeito{falta ? ', toque na bola do canto para trivela ou folha seca' : ''} e solte com o anel verde.</>}</p>}
         {estado === 'carregando' && <p className="absolute inset-0 grid place-items-center text-sm font-black uppercase tracking-widest text-yellow-400">Entrando no Jorjão…</p>}
         {estado === 'erro' && <p className="absolute inset-0 grid place-items-center px-6 text-center text-sm font-bold">Seu aparelho não conseguiu abrir o estádio 3D.</p>}
 
@@ -181,7 +196,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
           <div className="absolute inset-0 z-30 grid place-items-center bg-black/75 p-5">
             <div className="w-full max-w-sm rounded-2xl border border-yellow-500/50 bg-[#0D1117] p-6 text-center">
               <div className="text-5xl font-black italic text-yellow-400">{gols}/5</div>
-              <p className="mt-2 font-black uppercase">{gols >= 3 ? 'Noite de artilheiro!' : 'O goleiro levou essa.'}</p>
+              <p className="mt-2 font-black uppercase">{gols >= 3 ? (goleiro ? 'Paredão do Jorjão!' : 'Noite de artilheiro!') : goleiro ? 'Os batedores levaram essa.' : 'O goleiro levou essa.'}</p>
               {gols > 0 && <p className="mt-1 text-sm text-zinc-300">{xp ? `+${xp} XP no ranking` : <Link href="/tigre-fc/entrar" className="underline">Entre no Tigre FC para somar XP (até 100 por dia)</Link>}</p>}
                 <div className="mt-4 rounded-xl border border-orange-500/60 bg-[#120805] p-4">
                   <div className="text-[11px] font-bold text-zinc-400">Publicidade</div>
@@ -189,7 +204,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
                   <a href={BONANI.whatsapp} target="_blank" rel="noopener sponsored" onClick={() => enviarEvento('click_whatsapp', 'arena_3d')} className="mt-3 block rounded-xl bg-[#25D366] py-3 text-sm font-black text-black">Pedir no WhatsApp</a>
                   <a href={BONANI.cardapio} target="_blank" rel="noopener sponsored" onClick={() => enviarEvento('click_menu', 'arena_3d')} className="mt-2 block rounded-xl border border-yellow-400/70 py-3 text-sm font-black text-yellow-300">Ver cardápio</a>
                 </div>
-              <button type="button" onClick={denovo} className="btn-arcade mt-4 w-full rounded-xl py-4 text-sm font-black uppercase tracking-widest">Cobrar de novo</button>
+              <button type="button" onClick={denovo} className="btn-arcade mt-4 w-full rounded-xl py-4 text-sm font-black uppercase tracking-widest">{goleiro ? 'Defender de novo' : 'Cobrar de novo'}</button>
             </div>
           </div>
         )}

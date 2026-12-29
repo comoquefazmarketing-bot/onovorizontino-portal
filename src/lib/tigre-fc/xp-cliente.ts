@@ -1,7 +1,7 @@
 // Lado do navegador: reporta uma ação ao servidor e mostra o "+XP" estilo game quando houver ganho.
 'use client';
 
-export async function ganharXp(acao: 'time_sonhos' | 'leitura' | 'penalti_gol' | 'penalti_bonus' | 'falta_gol', ref?: string): Promise<number> {
+export async function ganharXp(acao: 'time_sonhos' | 'leitura' | 'penalti_gol' | 'penalti_bonus' | 'falta_gol' | 'defesa_jorjao', ref?: string): Promise<number> {
   try {
     const r = await fetch('/api/tigre-fc/xp', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ acao, ref }),

@@ -88,10 +88,11 @@ export default function TigreFC2027Page() {
 
         <section id="desafios" aria-labelledby="desafios-titulo" className="mx-auto max-w-7xl scroll-mt-4 px-6 py-8">
           <h2 id="desafios-titulo" className="text-xl font-black uppercase italic tracking-tight">Arena Interativa · <span className="text-yellow-500">Desafios do Jorjão</span></h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
             {[
               { href: '/tigre-fc/penaltis', icone: '⚽', nome: 'Pênaltis no Jorjão', info: '5 cobranças · +15 XP/gol' },
               { href: '/tigre-fc/faltas', icone: '🎯', nome: 'Faltas com Barreira', info: 'Efeito Magnus · +20 XP/gol' },
+              { href: '/tigre-fc/goleiro', icone: '🧤', nome: 'Goleiro no Jorjão', info: '5 defesas · +15 XP/defesa' },
             ].map((d) => (
               <Link key={d.href} href={d.href} className="group flex flex-col gap-4 rounded-2xl border-2 border-yellow-500 bg-black p-5 transition-colors hover:bg-[#0D1117]">
                 <span className="flex items-center gap-4">
