@@ -7584,29 +7584,33 @@ const ENDERSON_SETA_APONTADA = `
 `;
 
 const VILA_NOVA_REFORCOS_PROMOVIDOS = `
-<p class="m-credito">Mercado · levantamento do UOL (29/12) comparado ao do ge (27/12) · Recortes: fotos de divulgação do FURIA Novorizontino</p>
+<p class="m-credito">Mercado · levantamento do UOL (29/12), anúncio oficial do FURIA Novorizontino (29/12) e raio-x do ge (27/12) · Imagens: divulgação/FURIA Novorizontino</p>
 
-<p>O <strong>Vila Nova</strong> passou o <strong>FURIA Novorizontino</strong> e é, agora, o promovido à Série A de 2027 com mais reforços anunciados. Levantamento do <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm" target="_blank" rel="noopener">UOL</a> publicado nesta terça-feira (29) coloca o clube goiano com <strong>oito contratações</strong> e o Tigre do Vale em segundo, com <strong>sete</strong>.</p>
+<p>O <strong>FURIA Novorizontino</strong> e o <strong>Vila Nova</strong> terminam esta terça-feira (29) empatados como os promovidos à Série A de 2027 com mais reforços anunciados: <strong>oito para cada lado</strong>. De manhã, levantamento do <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm" target="_blank" rel="noopener">UOL</a> colocava o clube goiano à frente, com oito, e o Tigre do Vale em segundo, com sete. Horas depois, o FURIA Novorizontino anunciou o meia-atacante <strong>Vinícius</strong>, ex-Náutico, e igualou a conta.</p>
 <p>Os quatro clubes que subiram da Série B de 2026 são FURIA Novorizontino, Vila Nova, Juventude e Fortaleza. Segundo o UOL, a conta leva em consideração apenas os reforços já anunciados oficialmente pelos clubes, sem negociações encaminhadas.</p>
 
 <div class="m-stats">
+  <div><b>8</b><span>reforços do FURIA Novorizontino</span></div>
   <div><b>8</b><span>reforços do Vila Nova</span></div>
-  <div><b>7</b><span>reforços do FURIA Novorizontino</span></div>
   <div><b>2</b><span>reforços do Juventude</span></div>
   <div><b>4/1</b><span>abertura oficial da janela</span></div>
 </div>
-<p class="m-credito">Números: levantamento do UOL (29/12/2026). Janela: UOL.</p>
+<p class="m-credito">Números: levantamento do UOL (29/12/2026), mais o anúncio de Vinícius pelo FURIA Novorizontino na mesma data. Janela: UOL.</p>
+
+<h2>O oitavo reforço do Tigre</h2>
+<p>O anúncio de Vinícius saiu nas redes oficiais do clube nesta terça, segundo a <a href="https://www.band.com.br/esportes/futebol/brasileirao-serie-a/furia-novorizontino-contrata-mais-um-ex-palmeiras-e-chega-a-8-reforcos" target="_blank" rel="noopener">Band</a>, que também registrou o empate com o Vila Nova. O jogador de 33 anos foi revelado pelo Palmeiras e foi o artilheiro do Náutico em 2026. O portal contou a chegada, com números, carreira e o encaixe no time de Enderson Moreira, em <a href="/noticias/vinicius-oficial-furia-novorizontino-meia-atacante-artilheiro-nautico">FURIA Novorizontino anuncia Vinícius, meia-atacante artilheiro do Náutico</a>.</p>
+<p>Na coletiva de 28/12, o diretor executivo de futebol Edgard Montemor tinha dito que Vinícius "ajudaria", mas que ainda tinha pendências com o Náutico. Um dia depois, o reforço estava anunciado.</p>
 
 <h2>O que mudou em dois dias</h2>
 <p>No domingo (27), o portal publicou, com base no <a href="https://ge.globo.com/ce/futebol/brasileirao-serie-a/noticia/2026/12/27/raio-x-do-mercado-saiba-como-estao-as-contratacoes-dos-20-times-a-um-mes-do-inicio-da-serie-a.ghtml" target="_blank" rel="noopener">raio-x do mercado do ge</a>, que o Tigre liderava as contratações entre os 20 clubes da Série A, com sete anúncios. Naquele levantamento, o Vila Nova aparecia logo atrás, com seis contratações e um acerto encaminhado, o atacante Mailton. A matéria de 27/12 segue no ar como foi publicada: <a href="/noticias/furia-novorizontino-lidera-mercado-serie-a-2027-sete-reforcos">FURIA Novorizontino lidera o mercado da Série A 2027 com sete reforços</a>.</p>
 <p>A diferença entre os dois levantamentos está em dois nomes. Na lista do UOL, o Vila Nova soma o lateral-esquerdo <strong>Rafael Santos</strong> e o atacante <strong>Fabinho</strong>, que não estavam entre as seis contratações contadas pelo ge. Mailton, que o ge tratava como acerto encaminhado, não aparece na lista do UOL. O portal não encontrou, até a publicação desta matéria, o registro de quando cada um dos dois novos nomes foi anunciado pelo clube goiano, e por isso não é possível dizer se a mudança vem de anúncios feitos entre domingo e terça ou de critérios diferentes de contagem entre os dois veículos.</p>
-<p>Do lado do Tigre, a conta é a mesma nos dois levantamentos: sete contratações. O ge registrava ainda um acerto encaminhado, o lateral-direito Hereda, que não entra na lista do UOL por não ter sido anunciado oficialmente.</p>
+<p>Do lado do Tigre, os dois levantamentos contavam sete contratações até o anúncio de Vinícius. O ge registrava ainda um acerto encaminhado, o lateral-direito Hereda, que não entra em nenhuma das contas por não ter sido anunciado oficialmente.</p>
 
 <h2>O placar dos promovidos</h2>
-<p>Esta é a lista completa do UOL, com as posições informadas pelo veículo:</p>
+<p>Esta é a lista do UOL, com as posições informadas pelo veículo, atualizada com o anúncio de Vinícius:</p>
 <ul>
   <li><strong>Vila Nova (8):</strong> Lucas Rodrigues (zagueiro), César Martins (zagueiro), Eduardo Ribeiro (lateral-direito), Rafael Santos (lateral-esquerdo), Lourenço (meia), Fabinho (atacante), André Luís (atacante) e Kaká (atacante).</li>
-  <li><strong>FURIA Novorizontino (7):</strong> Lucas Ribeiro (zagueiro), Jefferson Maciel (zagueiro), Marcelo Hermes (lateral-esquerdo), Eduardo (meia), Neto Moura (meia), Carlos Eduardo (atacante) e Perotti (atacante).</li>
+  <li><strong>FURIA Novorizontino (8):</strong> Lucas Ribeiro (zagueiro), Jefferson Maciel (zagueiro), Marcelo Hermes (lateral-esquerdo), Eduardo (meia), Neto Moura (meia), Carlos Eduardo (atacante), Perotti (atacante) e Vinícius (meia-atacante, anunciado pelo clube em 29/12, depois do levantamento).</li>
   <li><strong>Juventude (2):</strong> Thiaguinho (atacante) e Edenílson (volante).</li>
   <li><strong>Fortaleza (1):</strong> a renovação do técnico Juan Pablo Vojvoda.</li>
 </ul>
@@ -7615,15 +7619,15 @@ const VILA_NOVA_REFORCOS_PROMOVIDOS = `
 
 <h2>Um ex-Tigre e um ex-Mirassol no Vila Nova</h2>
 <p>Dois nomes da lista do Vila Nova têm ligação direta com o Tigre e com a região. O zagueiro <strong>César Martins</strong> defendeu o Novorizontino de 2023 a 2025 e chegou a ser visto em Novo Horizonte na festa de Natal do clube, no dia 3 de dezembro, no mesmo dia em que foi anunciado pelo Vila Nova. O portal contou a história em <a href="/noticias/cesar-martins-visto-novo-horizonte-vila-nova">César Martins voltou? Ex-zagueiro do Tigre aparece na festa de Natal, mas está fechado com o Vila Nova</a>.</p>
-<p>O atacante <strong>André Luís</strong> vem do Mirassol, o mesmo clube que cedeu ao Tigre três dos sete reforços: Neto Moura, Eduardo e Carlos Eduardo. O rival regional, que disputou a Série A em 2026, virou uma espécie de vitrine para os promovidos de 2027.</p>
+<p>O atacante <strong>André Luís</strong> vem do Mirassol, o mesmo clube que cedeu ao Tigre três dos oito reforços: Neto Moura, Eduardo e Carlos Eduardo. O rival regional, que disputou a Série A em 2026, virou uma espécie de vitrine para os promovidos de 2027.</p>
 
-<h2>Os sete do Tigre, setor por setor</h2>
+<h2>Os oito do Tigre, setor por setor</h2>
 <p>No FURIA Novorizontino, o UOL aponta o meia <strong>Eduardo</strong>, ex-Botafogo e Mirassol, e o atacante <strong>Carlos Eduardo</strong>, ex-Palmeiras e Mirassol, como os nomes mais conhecidos. Por setor, a montagem fica assim:</p>
 <ul>
   <li><strong>Zaga:</strong> Lucas Ribeiro e Jefferson Maciel.</li>
   <li><strong>Lateral esquerda:</strong> Marcelo Hermes.</li>
   <li><strong>Meio:</strong> Eduardo e Neto Moura. O UOL classifica Neto Moura como meia; o ge e o portal tratam o jogador como volante.</li>
-  <li><strong>Ataque:</strong> Carlos Eduardo e Perotti.</li>
+  <li><strong>Ataque:</strong> Carlos Eduardo, Perotti e Vinícius, que chega como meia-atacante.</li>
 </ul>
 <p>O retrato completo do grupo, com quem fica, quem chegou e quem saiu, está em <a href="/noticias/elenco-furia-novorizontino-2027-quem-fica-quem-chega-o-que-falta">Elenco do FURIA Novorizontino 2027: quem fica, quem chega e o que falta</a>.</p>
 <p>O desenho mostra prioridade na defesa. O Tigre buscou dois zagueiros e um lateral num momento em que, segundo o diretor executivo de futebol Edgard Montemor na coletiva de 28/12, o setor tem quatro zagueiros à disposição de Enderson Moreira: Jefferson Maciel, Lucas Ribeiro, Eduardo Brock e Kauan Alemão. Gabriel Bahia se recupera de lesão. Montemor admitiu que a chegada de mais um zagueiro antes do Paulistão está em análise.</p>
@@ -7631,31 +7635,32 @@ const VILA_NOVA_REFORCOS_PROMOVIDOS = `
 
 <h2>A janela nem abriu</h2>
 <p>Todo esse movimento acontece antes da abertura oficial da janela de transferências. Segundo o UOL, ela abre em 4 de janeiro e vai até 2 de março. A primeira rodada do Brasileirão está prevista para 27 de janeiro, uma quarta-feira, e o Tigre estreia contra o Coritiba, no Jorjão, de acordo com o site oficial do clube. Antes disso, os promovidos estreiam nos estaduais. O FURIA Novorizontino abre o Paulistão no sábado, 9 de janeiro, às 16h, contra o Corinthians, na Neo Química Arena.</p>
-<p>Na coletiva de 28/12, Montemor disse que o clube está "satisfeito com a montagem" e que "faltam poucas peças". O dirigente também confirmou conversas com o Corinthians pelo atacante Gui Negão, por empréstimo. Segundo a ESPN, o Erzurumspor, da Turquia, e o Inter também disputam o jogador. O negócio segue em negociação e, por isso, não entra em nenhuma das contas. No <a href="/mercado">Placar do Mercado</a> do portal, Gui Negão continua em "Em negociação".</p>
-<p>Se o Tigre anunciar Gui Negão ou o lateral Hereda, apontado pelo ge como acerto encaminhado, e o Vila Nova não anunciar mais ninguém, a contagem do UOL fica empatada. Se as duas chegadas forem oficializadas, o FURIA Novorizontino volta a liderar a lista dos promovidos.</p>
+<p>Na coletiva de 28/12, Montemor disse que o clube está "satisfeito com a montagem" e que "faltam poucas peças". O dirigente também confirmou conversas com o Corinthians pelo atacante Gui Negão, por empréstimo. O cenário mudou nesta terça: segundo o <a href="https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/corinthians-muda-negocio-e-negocia-venda-de-gui-negao-por-r-22-milhoes.ghtm" target="_blank" rel="noopener">UOL</a>, o Corinthians passou a negociar a venda definitiva do jogador ao Erzurumspor, da Turquia, e, segundo o Lance!, as conversas com Novorizontino e Inter perderam força. Não há negócio fechado com ninguém, e Gui Negão não entra em nenhuma das contas. O portal detalhou a mudança em matéria própria nesta terça.</p>
+<p>Se o Tigre oficializar o lateral Hereda, apontado pelo ge como acerto encaminhado, e o Vila Nova não anunciar mais ninguém, o FURIA Novorizontino volta a liderar sozinho a lista dos promovidos. Do outro lado, o jornal O Popular informou que o Vila Nova negocia com o lateral-direito Ewerthon, que estava no Atlético-GO.</p>
 
 <h2>Análise: quantidade não é o placar que importa</h2>
 <p><em>Este trecho é opinião do Portal O Novorizontino.</em></p>
-<p>Perder a liderança do ranking por um nome não muda nada em campo. O que pesa é onde os reforços chegam e quanto eles jogam. O Tigre foi atrás de dois zagueiros e de um lateral para repor a defesa campeã, trouxe experiência para o meio e buscou dois atacantes para o lugar de nomes que saíram, como Robson, Rômulo e Nicolas Careca.</p>
+<p>Liderar ou dividir o ranking de anúncios não muda nada em campo. O que pesa é onde os reforços chegam e quanto eles jogam. O Tigre foi atrás de dois zagueiros e de um lateral para repor a defesa campeã, trouxe experiência para o meio e buscou três jogadores de frente para o lugar de nomes que saíram, como Robson, Rômulo e Nicolas Careca. Vinícius, artilheiro do Náutico, é a resposta mais direta à perda de gols.</p>
 <p>Há uma vantagem que nenhum levantamento mede: o FURIA Novorizontino manteve cerca de 60% do elenco campeão, segundo Enderson Moreira. O Vila Nova, com oito chegadas, precisa encaixar mais peças novas num calendário que vai juntar estadual e Série A já em janeiro. Do ponto de vista do entrosamento, o Tigre larga um passo à frente.</p>
-<p>Um torcedor mais impaciente pode ver a lista de outra forma. Para quem esperava um nome de peso para o ataque, sete reforços sem uma grande estrela parecem pouco para um clube que estreia na elite. Montemor deixou claro que o clube não vai fazer "nenhuma loucura" no orçamento, e que a FURIA pode ajudar com patrocínio para um jogador mais caro, se a peça certa aparecer. Essa espera tem custo: cada semana sem o reforço é uma semana a menos de pré-temporada para ele.</p>
-<p>O ponto de atenção é a idade e o desgaste. O meia Eduardo tem 37 anos, e o calendário de janeiro junta Paulistão e Série A. A distribuição dos minutos vai ser tão importante quanto a contratação em si. Se a peça que falta vier para o ataque, como Montemor indicou, o Tigre pode voltar ao topo da lista e, mais importante, chegar mais forte à estreia contra o Coritiba.</p>
+<p>Um torcedor mais impaciente pode ver a lista de outra forma. Para quem esperava um nome de peso para o ataque, oito reforços sem uma grande estrela parecem pouco para um clube que estreia na elite. Montemor deixou claro que o clube não vai fazer "nenhuma loucura" no orçamento, e que a FURIA pode ajudar com patrocínio para um jogador mais caro, se a peça certa aparecer. Essa espera tem custo: cada semana sem o reforço é uma semana a menos de pré-temporada para ele.</p>
+<p>O ponto de atenção é a idade e o desgaste. O meia Eduardo tem 37 anos, Vinícius tem 33, e o calendário de janeiro junta Paulistão e Série A. A distribuição dos minutos vai ser tão importante quanto a contratação em si. Com a disputa por Gui Negão esfriando, a próxima peça vai dizer se o Tigre volta ao topo da lista sozinho e, mais importante, se chega mais forte à estreia contra o Coritiba.</p>
 
 <h2>O que observar nas próximas semanas</h2>
 <ul>
   <li><strong>A zaga:</strong> se o clube vai mesmo buscar mais um zagueiro antes da estreia em Itaquera, como Montemor admitiu que está em análise.</li>
-  <li><strong>O ataque:</strong> o desfecho da disputa por Gui Negão, que envolve o Corinthians, o Erzurumspor e o Inter, segundo a ESPN.</li>
+  <li><strong>O ataque:</strong> o desfecho da venda de Gui Negão, que o Corinthians negocia com o Erzurumspor, segundo o UOL.</li>
   <li><strong>Hereda:</strong> o anúncio oficial do lateral-direito que o ge dá como encaminhado.</li>
   <li><strong>Os rivais de acesso:</strong> o Juventude, que tem cinco nomes encaminhados segundo o ge, pode subir rápido na lista quando os contratos forem assinados.</li>
 </ul>
 <p>O portal vai acompanhar cada anúncio. Toda informação nova vira matéria nova, e o Placar do Mercado é atualizado a cada chegada oficial.</p>
 
 <h2>Perguntas e respostas</h2>
-<p><strong>Quantos reforços o FURIA Novorizontino anunciou para 2027?</strong> Sete, segundo o levantamento do UOL de 29/12: Lucas Ribeiro, Jefferson Maciel, Marcelo Hermes, Eduardo, Neto Moura, Carlos Eduardo e Perotti.</p>
-<p><strong>Qual promovido anunciou mais reforços?</strong> O Vila Nova, com oito, segundo o UOL.</p>
+<p><strong>Quantos reforços o FURIA Novorizontino anunciou para 2027?</strong> Oito: os sete do levantamento do UOL de 29/12 (Lucas Ribeiro, Jefferson Maciel, Marcelo Hermes, Eduardo, Neto Moura, Carlos Eduardo e Perotti) e Vinícius, anunciado pelo clube no mesmo dia.</p>
+<p><strong>Qual promovido anunciou mais reforços?</strong> FURIA Novorizontino e Vila Nova estão empatados, com oito cada.</p>
 <p><strong>Quando abre a janela de transferências?</strong> Em 4 de janeiro, e vai até 2 de março, segundo o UOL.</p>
 
-<p class="m-credito">Fontes: <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm" target="_blank" rel="noopener">UOL, "Vojvoda, ex-Palmeiras e mais: os reforços dos times que subiram à Série A" (29/12/2026)</a>; <a href="https://ge.globo.com/ce/futebol/brasileirao-serie-a/noticia/2026/12/27/raio-x-do-mercado-saiba-como-estao-as-contratacoes-dos-20-times-a-um-mes-do-inicio-da-serie-a.ghtml" target="_blank" rel="noopener">ge, raio-x do mercado da Série A (27/12/2026)</a>; coletiva de Edgard Montemor e Enderson Moreira no Jorjão (28/12/2026, <a href="https://youtu.be/GebXdo4S4Sk" target="_blank" rel="noopener">transmissão do FURIA Novorizontino</a>); <a href="https://www.terra.com.br/esportes/sao-paulo/a-pedido-de-rafael-guanaes-sao-paulo-acerta-mais-uma-contratacao-para-2027,9d6bfc224b49dbd6d8b71c8f9b164f2drrbd0wwz.html" target="_blank" rel="noopener">Terra/Gávea News (28/12/2026)</a>; ESPN (28/12/2026); <a href="https://www.gremionovorizontino.com.br/2026/12/22/duas-estreias-em-janeiro-furia-novorizontino-abre-o-paulistao-contra-o-corinthians-e-o-brasileirao-diante-do-coritiba/" target="_blank" rel="noopener">site oficial, tabela (22/12/2026)</a>. Imagens: recortes de fotos de divulgação do FURIA Novorizontino; arte: Portal O Novorizontino.</p>
+<p class="m-credito">Fontes: <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm" target="_blank" rel="noopener">UOL, "Vojvoda, ex-Palmeiras e mais: os reforços dos times que subiram à Série A" (29/12/2026)</a>; <a href="https://ge.globo.com/ce/futebol/brasileirao-serie-a/noticia/2026/12/27/raio-x-do-mercado-saiba-como-estao-as-contratacoes-dos-20-times-a-um-mes-do-inicio-da-serie-a.ghtml" target="_blank" rel="noopener">ge, raio-x do mercado da Série A (27/12/2026)</a>; coletiva de Edgard Montemor e Enderson Moreira no Jorjão (28/12/2026, <a href="https://youtu.be/GebXdo4S4Sk" target="_blank" rel="noopener">transmissão do FURIA Novorizontino</a>); <a href="https://www.terra.com.br/esportes/sao-paulo/a-pedido-de-rafael-guanaes-sao-paulo-acerta-mais-uma-contratacao-para-2027,9d6bfc224b49dbd6d8b71c8f9b164f2drrbd0wwz.html" target="_blank" rel="noopener">Terra/Gávea News (28/12/2026)</a>; <a href="https://www.band.com.br/esportes/futebol/brasileirao-serie-a/furia-novorizontino-contrata-mais-um-ex-palmeiras-e-chega-a-8-reforcos" target="_blank" rel="noopener">Band (29/12/2026)</a>; <a href="https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/corinthians-muda-negocio-e-negocia-venda-de-gui-negao-por-r-22-milhoes.ghtm" target="_blank" rel="noopener">UOL, Gui Negão (29/12/2026)</a>; Lance! (29/12/2026); O Popular (29/12/2026); anúncio oficial de Vinícius pelo FURIA Novorizontino (29/12/2026); <a href="https://www.gremionovorizontino.com.br/2026/12/22/duas-estreias-em-janeiro-furia-novorizontino-abre-o-paulistao-contra-o-corinthians-e-o-brasileirao-diante-do-coritiba/" target="_blank" rel="noopener">site oficial, tabela (22/12/2026)</a>. Imagens: recortes de fotos de divulgação e card oficial de Vinícius do FURIA Novorizontino; arte: Portal O Novorizontino.</p>
+
 `;
 
 const VINICIUS_OFICIAL = `
@@ -8048,14 +8053,14 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
   },
   {
     id: "estatica-vila-nova-reforcos-promovidos",
-    titulo: "Vila Nova passa FURIA Novorizontino e lidera reforços entre os promovidos",
+    titulo: "FURIA Novorizontino anuncia Vinícius e empata com o Vila Nova em reforços",
     slug: "vila-nova-furia-novorizontino-reforcos-promovidos-serie-a-2027",
     categoria: "Mercado",
-    resumo_ia: "Levantamento do UOL publicado nesta terça (29) coloca o Vila Nova com oito contratações anunciadas e o Tigre em segundo, com sete. Juventude tem duas, e o Fortaleza só renovou com o técnico Vojvoda. Veja o que mudou desde o levantamento do ge de domingo, o ex-Tigre na lista goiana e a análise do portal.",
-    titulo_seo: "Vila Nova passa FURIA Novorizontino em reforços entre promovidos",
-    descricao_seo: "Levantamento do UOL mostra o Vila Nova com oito reforços e o FURIA Novorizontino com sete entre os promovidos à Série A 2027. Veja a lista.",
-    palavras_chave: ["FURIA Novorizontino", "reforços Novorizontino 2027", "Vila Nova", "Série A 2027", "mercado da bola", "promovidos Série A", "César Martins", "Juventude"],
-    faq: [{"pergunta": "Quantos reforços o FURIA Novorizontino anunciou para 2027?", "resposta": "Sete, segundo o levantamento do UOL de 29/12: Lucas Ribeiro, Jefferson Maciel, Marcelo Hermes, Eduardo, Neto Moura, Carlos Eduardo e Perotti."}, {"pergunta": "Qual promovido anunciou mais reforços?", "resposta": "O Vila Nova, com oito, segundo o UOL."}, {"pergunta": "Quando abre a janela de transferências?", "resposta": "Em 4 de janeiro, e vai até 2 de março, segundo o UOL."}],
+    resumo_ia: "De manhã, levantamento do UOL colocava o Vila Nova com oito contratações e o Tigre com sete entre os promovidos à Série A 2027. Horas depois, o FURIA Novorizontino anunciou o meia-atacante Vinícius e igualou a conta. Veja as listas, o que mudou desde o ge de domingo, a virada no caso Gui Negão e a análise do portal.",
+    titulo_seo: "FURIA Novorizontino empata com o Vila Nova em reforços",
+    descricao_seo: "Com Vinícius, o FURIA Novorizontino chega a oito reforços e iguala o Vila Nova entre os promovidos à Série A 2027. Veja as listas e a análise.",
+    palavras_chave: ["FURIA Novorizontino", "reforços Novorizontino 2027", "Vinícius Novorizontino", "Vila Nova", "Série A 2027", "mercado da bola", "promovidos Série A", "César Martins"],
+    faq: [{"pergunta": "Quantos reforços o FURIA Novorizontino anunciou para 2027?", "resposta": "Oito: Lucas Ribeiro, Jefferson Maciel, Marcelo Hermes, Eduardo, Neto Moura, Carlos Eduardo, Perotti e Vinícius, anunciado em 29/12."}, {"pergunta": "Qual promovido anunciou mais reforços?", "resposta": "FURIA Novorizontino e Vila Nova estão empatados, com oito cada, contando o levantamento do UOL de 29/12 e o anúncio de Vinícius no mesmo dia."}, {"pergunta": "Quando abre a janela de transferências?", "resposta": "Em 4 de janeiro, e vai até 2 de março, segundo o UOL."}],
     enquete: {"pergunta": "Os sete reforços bastam para a Série A?", "opcoes": ["Bastam, o elenco é forte", "Falta um 9 de peso", "Falta mais um zagueiro"]},
     conteudo: VILA_NOVA_REFORCOS_PROMOVIDOS.trim(),
     autor_ia: "Redação O Novorizontino",
@@ -8063,7 +8068,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     capa_mobile: "/img/materias/vila-nova-furia-novorizontino-reforcos-promovidos-serie-a-2027-mobile.webp",
     credito_capa: "Fotos: divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino",
     criado_em: "2027-12-31T23:59:00-03:00",
-    fonte_nome: "UOL (29/12); ge (27/12); coletiva de Edgard Montemor (28/12); Terra/Gávea News; ESPN",
+    fonte_nome: "UOL (29/12); anúncio oficial do FURIA Novorizontino; Band; ge (27/12); coletiva de Edgard Montemor (28/12); Lance!; O Popular; Terra/Gávea News",
     fonte_url: "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm",
   },
   {
