@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import BannerBonani from '@/components/patrocinio/BannerBonani';
 import EspacoPatrocinado from '@/components/patrocinio/EspacoPatrocinado';
+import BentoArena from '@/components/tigre-fc/arena/BentoArena';
 import ArenaHero from '@/components/tigre-fc/arena/ArenaHero';
 import CardFifa from '@/components/tigre-fc/pre-temporada/CardFifa';
 import TimeDosSonhos from '@/components/tigre-fc/pre-temporada/TimeDosSonhos';
@@ -62,56 +63,44 @@ export default function TigreFC2027Page() {
         {/* HERO */}
         <section className="relative overflow-hidden border-b border-white/10">
           <ArenaHero />
-          <div className="relative mx-auto flex min-h-[80svh] max-w-7xl flex-col justify-end px-6 pb-12 pt-[30svh]">
-            <div className="flex items-center gap-3 mb-6">
+          <div className="relative mx-auto flex min-h-[46svh] max-w-7xl flex-col justify-end px-4 pb-6 pt-[14svh] sm:px-6">
+            <div className="flex items-center gap-3 mb-4">
               <img src="/img/tigre-fc-logo-128.webp" alt="Tigre FC" className="w-12 h-12 object-contain" />
               <span className="tfc-sinal" aria-hidden />
               <span className="text-yellow-500 text-[10px] font-black uppercase tracking-[0.3em]">Pré-temporada 2027</span>
             </div>
-            <h1 className="font-black uppercase italic leading-[0.9] tracking-tighter" style={{ fontSize: 'clamp(2.2rem, 10vw, 6rem)' }}>
+            <h1 className="font-black uppercase italic leading-[0.9] tracking-tighter" style={{ fontSize: 'clamp(2rem, 7vw, 4.5rem)' }}>
               O Tigre é Série A.<br /><span className="text-yellow-500">Monte o time dos sonhos.</span>
             </h1>
-            <p className="text-zinc-300 text-lg max-w-2xl mt-6 leading-relaxed">
+            <p className="text-zinc-300 text-lg max-w-2xl mt-4 leading-relaxed">
               Escolha os 11, peça reforços e veja o seu time entrar em campo.
             </p>
-            <div className="flex flex-wrap gap-3 mt-8">
-              <Link href="/tigre-fc/penaltis" className="btn-arcade rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4">⚽ Cobrar Pênalti no Jorjão</Link>
-              <Link href="/tigre-fc/faltas" className="btn-arcade rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4">🧱 Bater Falta no Jorjão</Link>
-              <a href="#time-dos-sonhos" className="btn-arcade rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4">⚡ Montar meu time</a>
-              <a href="#mercado" className="border border-yellow-500/50 text-yellow-500 hover:bg-yellow-500/10 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🗳️ Pedir reforço</a>
-              <Link href="/tigre-fc/escalar" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">🎯 Escalar rodada</Link>
-              <Link href="/tigre-fc/ligas" className="border border-white/20 text-white hover:border-yellow-500 hover:text-yellow-500 rounded-xl font-black uppercase tracking-widest text-xs px-6 py-4 transition-colors">👥 Ligas</Link>
-              <BotaoComoJogar />
-            </div>
           </div>
         </section>
 
-        <section id="desafios" aria-labelledby="desafios-titulo" className="mx-auto max-w-7xl scroll-mt-4 px-6 py-8">
-          <h2 id="desafios-titulo" className="text-xl font-black uppercase italic tracking-tight">Arena Interativa · <span className="text-yellow-500">Desafios do Jorjão</span></h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-3">
-            {[
-              { href: '/tigre-fc/penaltis', icone: '⚽', nome: 'Pênaltis no Jorjão', info: '5 cobranças · +15 XP/gol' },
-              { href: '/tigre-fc/faltas', icone: '🎯', nome: 'Faltas com Barreira', info: 'Efeito Magnus · +20 XP/gol' },
-              { href: '/tigre-fc/goleiro', icone: '🧤', nome: 'Goleiro no Jorjão', info: '5 defesas · +15 XP/defesa' },
-            ].map((d) => (
-              <Link key={d.href} href={d.href} className="group flex flex-col gap-4 rounded-2xl border-2 border-yellow-500 bg-black p-5 transition-colors hover:bg-[#0D1117]">
-                <span className="flex items-center gap-4">
-                  <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-yellow-500 text-3xl">{d.icone}</span>
-                  <span>
-                    <span className="block text-lg font-black uppercase italic leading-tight">{d.nome}</span>
-                    <span className="mt-1 block text-xs font-bold uppercase tracking-widest text-yellow-400">{d.info}</span>
-                  </span>
-                </span>
-                <span className="rounded-xl bg-yellow-500 py-3 text-center text-xs font-black uppercase tracking-widest text-black group-hover:bg-yellow-400">Jogar agora</span>
-              </Link>
-            ))}
+        <section id="desafios" aria-labelledby="desafios-titulo" className="mx-auto max-w-7xl scroll-mt-4 px-4 py-6 sm:px-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="desafios-titulo" className="text-xl font-black uppercase italic tracking-tight">Arena <span className="text-yellow-500">Jorjão</span></h2>
+            <BotaoComoJogar className="!px-4 !py-2.5" />
+          </div>
+          <BentoArena />
+          <h3 className="mb-3 mt-6 text-base font-black uppercase italic">Desafios rápidos</h3>
+          <div className="grid gap-4 md:grid-cols-2">
+            <CardQuemE />
+            <Link href="/tigre-fc/vem-ou-nao-vem" className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-[#0D1117] p-4 transition-colors hover:border-yellow-500">
+              <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-white/10 text-3xl">📡</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-lg font-black uppercase italic leading-tight">Vem ou Não Vem?</span>
+                <span className="mt-0.5 block text-sm text-zinc-400">Crave os boatos do mercado</span>
+              </span>
+              <span aria-hidden className="text-2xl font-black text-zinc-500 group-hover:text-yellow-500">›</span>
+            </Link>
           </div>
           <BannerBonani local="arena_3d" className="mt-4" />
         </section>
 
-        <div data-tutorial="jogador"><BarraJogador /></div>
+        <BarraJogador />
         <ContagemJogo />
-        <CardQuemE />
         <PlacarTorcida variante="hub" />
         <TutorialTigreFc />
         <AbrirNoTopo />

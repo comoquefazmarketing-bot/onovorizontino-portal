@@ -1,6 +1,6 @@
 'use client';
 // Chamada do desafio diário (mostra se o torcedor já jogou hoje).
-// variante 'hub': faixa no topo do Tigre FC · 'materia': card no fim de cada matéria do portal, levando o leitor ao jogo.
+// variante 'hub': card compacto nos Desafios rápidos · 'materia': card no fim de cada matéria do portal, levando o leitor ao jogo.
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { registrarEvento } from '@/lib/analytics';
@@ -43,16 +43,15 @@ export default function CardQuemE({ variante = 'hub', origem }: { variante?: 'hu
 
   return (
     <Link href="/tigre-fc/quem-e" data-tutorial="quem-e"
-      className="group relative block overflow-hidden border-b border-white/10 bg-gradient-to-r from-yellow-500/20 via-black to-black">
-      <div className="mx-auto flex max-w-7xl items-center gap-5 px-6 py-5">
-        {foto('h-16 w-16')}
-        <span className="min-w-0 flex-1">
-          <span className="block text-[10px] font-black uppercase tracking-[0.35em] text-yellow-500">Desafio diário{estado ? ` · #${estado.numero}` : ''}</span>
-          <span className="block text-xl font-black uppercase italic leading-tight md:text-2xl">Quem é o Tigre?</span>
-          <span className="block text-sm text-zinc-400">{texto}</span>
+      className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-[#0D1117] p-4 transition-colors hover:border-yellow-500">
+      {foto('h-14 w-14')}
+      <span className="min-w-0 flex-1">
+        <span className="flex flex-wrap items-center gap-x-2 text-lg font-black uppercase italic leading-tight">Quem é o Tigre?
+          <span className="rounded bg-yellow-500/15 px-2 py-0.5 text-xs not-italic text-yellow-400">+30 XP</span>
         </span>
-        <span className="shrink-0 bg-yellow-500 px-4 py-3 text-[11px] font-black uppercase tracking-widest text-black transition-colors group-hover:bg-white">{jogou ? 'Ver' : 'Jogar'}</span>
-      </div>
+        <span className="mt-0.5 block text-sm text-zinc-400">{jogou ? texto : `Desafio do dia${estado ? ` · #${estado.numero}` : ''}`}</span>
+      </span>
+      <span aria-hidden className="text-2xl font-black text-zinc-500 group-hover:text-yellow-500">›</span>
     </Link>
   );
 }

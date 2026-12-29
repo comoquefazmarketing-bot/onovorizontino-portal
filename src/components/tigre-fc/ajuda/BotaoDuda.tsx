@@ -39,8 +39,8 @@ export default function BotaoDuda() {
   }, [telaDeJogo]);
 
   if (p.startsWith('/tigre-fc/ajuda') || p.startsWith('/tigre-fc/temporada-2026')) return null;
-  // No ranking há a barra fixa "sua posição" no rodapé: o botão sobe um pouco
-  const extra = p.startsWith('/tigre-fc/ranking') ? 72 : 0;
+  // No ranking ("sua posição") e no hub (HUD do jogador) há barra fixa no rodapé: o botão sobe um pouco
+  const extra = p === '/tigre-fc' || p.startsWith('/tigre-fc/ranking') ? 72 : 0;
   const recolhida = telaDeJogo || rolando;
 
   if (telaDeJogo) {

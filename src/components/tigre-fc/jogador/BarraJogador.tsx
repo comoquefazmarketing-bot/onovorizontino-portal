@@ -1,13 +1,22 @@
 'use client';
-// Faixa do jogador no topo do hub do Tigre FC: nível, XP, missões e o XP que ainda dá para pegar hoje,
+// HUD do jogador, fixo no rodapé do hub do Tigre FC (acima da barra do app no celular): nível, XP, missões e o XP que ainda dá para pegar hoje,
 // ou convite para entrar. Igual no celular e no PC.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import Avatar from './Avatar';
-import BotaoGoogle from './BotaoGoogle';
 import type { RespostaEu } from './tipos';
 import { useAoVoltar } from './useAoVoltar';
 import { lembrarMeuId } from '@/lib/origem';
+
+/** Barra fixa + espaço no fim da página para ela não cobrir o rodapé do site. */
+function Hud({ children }: { children: ReactNode }) {
+  return (
+    <div data-tutorial="jogador" className="tfc-carbono fixed inset-x-0 z-40 border-t border-white/15" style={{ bottom: 'var(--shell-bottom, 0px)' }}>
+      <style>{'.shell-conteudo { padding-bottom: calc(var(--shell-bottom) + 64px); }'}</style>
+      {children}
+    </div>
+  );
+}
 
 export default function BarraJogador() {
   const [eu, setEu] = useState<RespostaEu | null>(null);
@@ -21,27 +30,27 @@ export default function BarraJogador() {
   }, [versao]);
   useAoVoltar(() => setVersao((v) => v + 1));
 
-  if (!eu) return <div className="h-[76px] border-b border-white/10 bg-zinc-950" aria-hidden />;
+  if (!eu) return null;
 
   if (!eu.logado) {
     if (!eu.loginDisponivel) return null;
     return (
-      <div className="border-b border-yellow-500/30 bg-gradient-to-r from-yellow-500/15 via-black to-black">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-          <p className="text-sm text-zinc-200"><b className="font-black uppercase italic text-yellow-500">Ganhe XP desde já.</b> Entre e comece a subir de patente antes da estreia.</p>
-          <BotaoGoogle volta="/tigre-fc" texto="Entrar e jogar" className="!py-3" />
+      <Hud>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
+          <p className="text-sm leading-tight text-zinc-200"><b className="font-black uppercase italic text-yellow-500">Ganhe XP desde já.</b> <span className="hidden sm:inline">Entre e comece a subir de patente antes da estreia.</span></p>
+          <Link href="/tigre-fc/entrar?volta=/tigre-fc" className="flex min-h-11 shrink-0 items-center rounded-xl bg-yellow-500 px-5 text-xs font-black uppercase text-black hover:bg-yellow-400">Entrar e jogar</Link>
         </div>
-      </div>
+      </Hud>
     );
   }
 
   if (eu.erro) return null;
   const feitas = eu.semana.missoes.filter((m) => m.completa).length;
   return (
-    <div className="tfc-carbono border-b border-white/10">
-    <Link href="/tigre-fc/perfil" className="tfc-vidro block !border-0 transition-[filter] hover:brightness-125">
-      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6">
-        <Avatar src={eu.usuario.avatar} nome={eu.usuario.nome} raridade={eu.patente.raridade} tamanho={48} />
+    <Hud>
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 sm:px-6">
+      <Link href="/tigre-fc/perfil" className="flex min-w-0 flex-1 items-center gap-3 py-2 transition-[filter] hover:brightness-125 sm:gap-4">
+        <Avatar src={eu.usuario.avatar} nome={eu.usuario.nome} raridade={eu.patente.raridade} tamanho={40} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-x-2">
             <span className="max-w-full truncate text-sm font-black uppercase italic">{eu.usuario.nome}</span>
@@ -61,18 +70,12 @@ export default function BarraJogador() {
             <p className="text-sm font-black text-white">#{eu.ranking.posicao}</p>
           </div>
         )}
-      </div>
-    </Link>
-    {/* XP a resgatar hoje: sempre à vista enquanto sobrar (o aviso flutuante só sobe uma vez por dia) */}
-    {xpHoje > 0 && (
-      <Link href="/tigre-fc/perfil#xp-do-dia" className="block border-t border-yellow-500/30 bg-yellow-500/[.08] transition-colors hover:bg-yellow-500/15">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5 sm:px-6">
-          <span className="text-xl" aria-hidden>🎁</span>
-          <p className="min-w-0 flex-1 text-sm text-zinc-200">Tem <b className="font-black text-yellow-400">+{xpHoje.toLocaleString('pt-BR')} XP</b> para pegar hoje</p>
-          <span className="shrink-0 bg-yellow-500 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-black">Pegar</span>
-        </div>
       </Link>
-    )}
-    </div>
+      {xpHoje > 0 && (
+        <Link href="/tigre-fc/perfil#xp-do-dia" aria-label={`Pegar ${xpHoje} XP de hoje`}
+          className="flex min-h-10 shrink-0 items-center rounded-lg bg-yellow-500 px-3 text-xs font-black text-black hover:bg-yellow-400">+{xpHoje.toLocaleString('pt-BR')} XP</Link>
+      )}
+      </div>
+    </Hud>
   );
 }
