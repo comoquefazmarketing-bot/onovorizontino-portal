@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { GR } from '@/data/gr-imports';
-import { enviarGr, useExposicaoGr } from './gr-rastreio';
+import { conviteAberto, enviarGr, useExposicaoGr } from './gr-rastreio';
 
 const CHAVE = 'gr:travessia';
 const DURACAO = 24000; // devagar, para dar tempo de ler (pedido do Felipe, 29/12)
@@ -13,6 +13,7 @@ const DURACAO = 24000; // devagar, para dar tempo de ler (pedido do Felipe, 29/1
 export default function TravessiaGR({ pagina }: { pagina: string }) {
   const [fase, setFase] = useState<'espera' | 'passando' | 'fim'>('espera');
   const [parado, setParado] = useState(false);
+  const [coberto, setCoberto] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const ancora = useRef<HTMLDivElement>(null);
   useExposicaoGr(ref, 'materia_travessia', pagina, fase === 'passando');
@@ -22,22 +23,33 @@ export default function TravessiaGR({ pagina }: { pagina: string }) {
     try { visto = sessionStorage.getItem(chave) === '1'; } catch { /* sem storage: segue */ }
     const alvo = ancora.current;
     if (visto || !alvo) return;
-    const io = new IntersectionObserver((es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
-      io.disconnect();
+    let espera: ReturnType<typeof setTimeout> | undefined;
+    const largar = () => {
+      if (conviteAberto()) { espera = setTimeout(largar, 500); return; } // só passa quando dá para ver
       try { sessionStorage.setItem(chave, '1'); } catch { /* */ }
       setParado(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       setFase('passando');
+    };
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect(); largar();
     }, { rootMargin: '0px 0px -15% 0px' });
     io.observe(alvo);
-    return () => io.disconnect();
+    return () => { io.disconnect(); clearTimeout(espera); };
   }, [pagina]);
 
+  // Convite do Google abriu no meio do caminho: a scooter espera fechar
   useEffect(() => {
-    if (fase !== 'passando' || !parado) return; // andando, quem encerra é o fim da animação
+    if (fase !== 'passando') return;
+    const t = setInterval(() => setCoberto(conviteAberto()), 400);
+    return () => clearInterval(t);
+  }, [fase]);
+
+  useEffect(() => {
+    if (fase !== 'passando' || !parado || coberto) return; // andando, quem encerra é o fim da animação
     const t = setTimeout(() => setFase('fim'), 15000);
     return () => clearTimeout(t);
-  }, [fase, parado]);
+  }, [fase, parado, coberto]);
 
   return (
     <>
@@ -56,7 +68,7 @@ export default function TravessiaGR({ pagina }: { pagina: string }) {
         .gr-vento i { animation: gr-vento .5s linear infinite; }
         .gr-faixa { transform-origin: right center; animation: gr-pula .6s ease-in-out infinite reverse; }
       `}</style>
-      <div ref={ref} onAnimationEnd={(e) => { if (e.target === e.currentTarget && !parado) setFase('fim'); }} className={`${parado ? 'gr-trem-parado' : 'gr-trem'} pointer-events-auto flex w-max items-end`}>
+      <div ref={ref} onAnimationEnd={(e) => { if (e.target === e.currentTarget && !parado) setFase('fim'); }} className={`${parado ? 'gr-trem-parado' : 'gr-trem'} pointer-events-auto flex w-max items-end`} style={coberto ? { animationPlayState: 'paused' } : undefined}>
         {/* Faixa puxada pela scooter */}
         <a href={GR.orcamento('materia_travessia')} target="_blank" rel="noopener sponsored" onClick={() => enviarGr('clique_orcamento', 'materia_travessia', pagina)}
           aria-label={`Publicidade: ${GR.nome}. Pedir orçamento`}

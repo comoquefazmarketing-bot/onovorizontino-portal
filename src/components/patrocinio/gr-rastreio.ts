@@ -15,6 +15,9 @@ const sortear = () => {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 };
 
+/** Convite de newsletter do Google (GoogleRrm) aberto por cima da página. */
+export const conviteAberto = () => Boolean(document.querySelector('swg-popup-background'));
+
 export function useExposicaoGr(ref: RefObject<Element | null>, local: GrLocal, pagina: string | null, ligado = true) {
   useEffect(() => {
     const el = ref.current; if (!el || !ligado) return;
@@ -23,7 +26,7 @@ export function useExposicaoGr(ref: RefObject<Element | null>, local: GrLocal, p
     const soma = () => total + (desde === null ? 0 : performance.now() - desde);
     const mandar = () => { const s = Math.round(soma() / 1000); if (contou && s > enviado) { enviado = s; enviarGr('impressao', local, pagina, { segundos: s, carga }); } };
     const ajustar = () => {
-      const vendo = naTela && document.visibilityState === 'visible' && !document.querySelector('[role="dialog"][aria-modal="true"]');
+      const vendo = naTela && document.visibilityState === 'visible' && !conviteAberto() && !document.querySelector('[role="dialog"][aria-modal="true"]');
       if (vendo && desde === null) {
         desde = performance.now();
         if (!contou) espera = setTimeout(() => { contou = true; mandar(); }, 1000);
