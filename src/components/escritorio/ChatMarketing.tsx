@@ -2,6 +2,7 @@
 // Janela de conversa com o Marketing (Maya, Léo, Breno) ou o Game Studio (Kenji, Chloe, Marcus). As respostas leem os números reais no servidor.
 import { useEffect, useRef, useState } from 'react';
 import { GAME_STUDIO, MARKETING } from '@/data/escritorio';
+import { MARCAS, type MarcaId } from './marcas';
 import type { Mensagem } from '@/lib/marketing-chat';
 
 /** Mesmo teto do servidor (/api/admin/marketing-chat). */
@@ -9,7 +10,7 @@ const MAX_TEXTO = 6000;
 
 const SETOR = { id: 'setor', nome: 'Os três', cargo: 'Marketing & Patrocínios', cor: '#111111' };
 const STUDIO = { id: 'studio', nome: 'Os três', cargo: 'Game Studio', cor: '#111111' };
-/** Sugestões quando a conversa abre no painel da GR Imports. */
+/** Sugestões quando a conversa está no painel da GR Imports. */
 const SUGESTOES_GR: Record<string, string[]> = {
   'mkt-exposicao': ['Quanto vale a exposição da GR nesta semana?', 'O que rende mais para a GR: home ou matérias?'],
   'mkt-conversao': ['Como levar mais gente ao WhatsApp da GR?', 'Qual é o horário de pico da GR?'],
@@ -32,7 +33,7 @@ const SUGESTOES: Record<string, string[]> = {
 // Fica na memória da página: fechar o painel não apaga a conversa, recarregar apaga
 const conversas: Record<string, Mensagem[]> = {};
 
-export default function ChatMarketing({ demo, quem, trocar, gr = false }: { demo: boolean; quem: string; trocar: (id: string) => void; gr?: boolean }) {
+export default function ChatMarketing({ demo, quem, trocar, marca = 'bonani' }: { demo: boolean; quem: string; trocar: (id: string) => void; marca?: MarcaId }) {
   const [, redesenhar] = useState(0);
   const [texto, setTexto] = useState('');
   const [esperando, setEsperando] = useState('');
@@ -41,17 +42,19 @@ export default function ChatMarketing({ demo, quem, trocar, gr = false }: { demo
   const vivo = useRef(true);
   useEffect(() => { vivo.current = true; return () => { vivo.current = false; }; }, []);
   const studio = doStudio(quem), PESSOAS = studio ? [...GAME_STUDIO, STUDIO] : [...MARKETING, SETOR];
-  const p = PESSOAS.find((x) => x.id === quem) ?? PESSOAS[3], grupo = p.id === 'setor' || p.id === 'studio', msgs = conversas[p.id] ?? [];
-  useEffect(() => { caixa.current?.scrollTo({ top: caixa.current.scrollHeight }); }, [msgs.length, esperando, quem]);
+  const p = PESSOAS.find((x) => x.id === quem) ?? PESSOAS[3], grupo = p.id === 'setor' || p.id === 'studio';
+  // Cada marca tem a sua conversa: a da Bonani não se mistura com a da GR
+  const chave = studio ? p.id : `${marca}:${p.id}`, msgs = conversas[chave] ?? [];
+  useEffect(() => { caixa.current?.scrollTo({ top: caixa.current.scrollHeight }); }, [msgs.length, esperando, chave]);
 
   async function enviar(t: string) {
     const limpo = t.trim();
     if (!limpo || esperando) return;
     if (demo) { setErro('Na prévia não há conversa. No site, com o seu login, funciona.'); return; }
-    const id = p.id, antes = conversas[id] ?? [], lista = [...antes, { de: 'felipe', texto: limpo }];
+    const id = chave, antes = conversas[id] ?? [], lista = [...antes, { de: 'felipe', texto: limpo }];
     conversas[id] = lista; setTexto(''); setErro(''); setEsperando(id);
     try {
-      const d = await fetch('/api/admin/marketing-chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quem: id, mensagens: lista.slice(-12) }) }).then((r) => r.json());
+      const d = await fetch('/api/admin/marketing-chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quem: p.id, marca, mensagens: lista.slice(-12) }) }).then((r) => r.json());
       if (!d.ok) throw new Error(d.motivo ?? 'Não consegui responder agora.');
       conversas[id] = [...lista, ...d.respostas];
     } catch (e) {
@@ -67,12 +70,12 @@ export default function ChatMarketing({ demo, quem, trocar, gr = false }: { demo
         <button key={x.id} type="button" aria-pressed={x.id === p.id} onClick={() => { trocar(x.id); setErro(''); }} className={`min-h-11 rounded-lg px-1 text-xs font-black ${x.id === p.id ? 'bg-black text-white' : 'bg-white text-black hover:bg-zinc-100'}`}>
           <i aria-hidden className="mr-1 inline-block h-2.5 w-2.5 rounded-full border border-white" style={{ background: x.cor }} />{x.nome}</button>))}</div>
       <div ref={caixa} className="h-64 space-y-3 overflow-y-auto p-3 text-sm" aria-live="polite">
-        {!msgs.length && <><p className="text-zinc-600">{p.id === 'studio' ? 'Kenji, Chloe e Marcus respondem juntos' : p.id === 'setor' ? 'Maya, Léo e Breno respondem juntos' : `${p.nome}, ${p.cargo}, responde`} com os números reais {studio ? 'do Tigre FC e do portal' : gr ? 'da GR Imports' : 'da Bonani e da GR Imports'}.</p>
-          <div className="flex flex-wrap gap-2">{((gr && SUGESTOES_GR[p.id]) || SUGESTOES[p.id]).map((s) => <button key={s} type="button" disabled={!!esperando} onClick={() => enviar(s)} className="min-h-11 rounded-xl border-2 border-black px-3 py-2 text-left text-xs font-bold disabled:opacity-50">{s}</button>)}</div></>}
+        {!msgs.length && <><p className="text-zinc-600">{p.id === 'studio' ? 'Kenji, Chloe e Marcus respondem juntos' : p.id === 'setor' ? 'Maya, Léo e Breno respondem juntos' : `${p.nome}, ${p.cargo}, responde`} com os números reais {studio ? 'do Tigre FC e do portal' : `da ${MARCAS[marca].curto}`}.</p>
+          <div className="flex flex-wrap gap-2">{((marca === 'gr' && SUGESTOES_GR[p.id]) || SUGESTOES[p.id]).map((s) => <button key={s} type="button" disabled={!!esperando} onClick={() => enviar(s)} className="min-h-11 rounded-xl border-2 border-black px-3 py-2 text-left text-xs font-bold disabled:opacity-50">{s}</button>)}</div></>}
         {msgs.map((m, i) => { const a = TODOS.find((x) => x.id === m.de); return a
           ? <div key={i} className="mr-8 rounded-2xl rounded-tl-sm bg-zinc-100 p-3"><b className="flex items-center gap-1.5"><i aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: a.cor }} />{a.nome}</b><p className="mt-1 whitespace-pre-wrap">{m.texto}</p></div>
           : <p key={i} className="ml-8 whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-yellow-400 p-3 font-medium text-black">{m.texto}</p>; })}
-        {esperando === p.id && <p className="text-zinc-600 motion-safe:animate-pulse">{grupo ? 'Eles estão' : `${p.nome} está`} olhando os números…</p>}
+        {esperando === chave && <p className="text-zinc-600 motion-safe:animate-pulse">{grupo ? 'Eles estão' : `${p.nome} está`} olhando os números…</p>}
       </div>
       {erro && <p role="alert" className="px-3 pb-2 text-sm font-bold text-red-700">{erro}</p>}
       <form className="border-t-2 border-black p-2" onSubmit={(e) => { e.preventDefault(); enviar(texto); }}>

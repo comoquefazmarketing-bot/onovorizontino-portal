@@ -10,7 +10,7 @@ import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d
 import { interpretar, interpretarPedido } from './comandos';
 import { proximaConversa } from './conversas';
 import SetorMarketing from './SetorMarketing';
-import PainelGR from './PainelGR';
+import { MARCAS } from './marcas';
 import SalaReuniao from './SalaReuniao';
 import ChatMarketing from './ChatMarketing';
 import { linkPermitido, type Relatorio } from '@/lib/escritorio-relatorios';
@@ -177,7 +177,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           e.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`; e.style.opacity = vis ? '1' : '0'; e.style.pointerEvents = vis ? 'auto' : 'none';
         },
         vagas: VAGAS,
-        metricas: () => fetch('/api/sponsor-metrics?sponsor=bonani&days=7', { cache: 'no-store' }).then((r) => r.json()).then((d) => (d.ok ? d : null)),
+        metricas: () => Promise.all(Object.values(MARCAS).map((x) => fetch(x.url(7), { cache: 'no-store' }).then((r) => r.json()).then((d) => (d.ok ? x.ler(d) : null)).catch(() => null))),
       });
       if (!vivo) { c.destruir(); return; }
       cena.current = c; setCenaPronta(true);
@@ -521,8 +521,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
         <p className="text-xs font-black text-yellow-700">Jogos, arte e temporadas do Tigre FC</p><h2 className="mb-3 text-2xl font-black uppercase italic">Game Studio</h2>
         <ChatMarketing demo={demo} quem={gs} trocar={setGs} />
         <p className="mt-3 text-xs text-zinc-600">As respostas são propostas escritas por IA. Nada é criado nem publicado por aqui.</p></Painel>}
-      {sel === 'marketing' && <Painel fechar={() => vista('geral')} largo><SetorMarketing demo={demo} quem={mkt} trocar={setMkt} />
-        <div className="mt-10 border-t-4 border-black pt-6"><PainelGR demo={demo} /></div></Painel>}
+      {sel === 'marketing' && <Painel fechar={() => vista('geral')} largo><SetorMarketing demo={demo} quem={mkt} trocar={setMkt} /></Painel>}
 
       {sel === 'reuniao' && <Painel fechar={() => vista('geral')} largo><SalaReuniao demo={demo} aoMudar={setAtasNovas} aoAprovar={ler}
         reunir={(sim) => { const ids = ['duda', 'automacao', 'sentinela']; cena.current?.mover(ids, sim ? 'reuniao' : 'mesa'); cena.current?.vista('reuniao'); }} /></Painel>}

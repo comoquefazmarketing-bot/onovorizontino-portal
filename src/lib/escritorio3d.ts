@@ -25,7 +25,7 @@ export type Escritorio = {
   placar: (trabalhando: number, total: number, direcoes: number) => void;
   /** Acende a luz da Sala de Reunião quando há ata não lida (só existe no 3D). */ ataNova?: (sim: boolean) => void;
 };
-type Opcoes = { aoTocar: (id: string) => void; posicao2d: (id: string, x: number, y: number, visivel: boolean) => void; vagas?: { setor: SetorId; titulo: string }[]; metricas?: () => Promise<MetricasPainel | null>; /** Modo visita (/escritorio): telas institucionais, sem número interno, e mais leve no celular. */ publico?: boolean };
+type Opcoes = { aoTocar: (id: string) => void; posicao2d: (id: string, x: number, y: number, visivel: boolean) => void; vagas?: { setor: SetorId; titulo: string }[]; /** Uma leitura por patrocinador, na ordem Bonani e GR Imports. */ metricas?: () => Promise<(MetricasPainel | null)[]>; /** Modo visita (/escritorio): telas institucionais, sem número interno, e mais leve no celular. */ publico?: boolean };
 type MetricasPainel = { impressoes: number; cliques: number; horas: { impressoes: number }[] };
 
 const AMARELO = 0xf5c400, PRETO = 0x0b0b0c;
@@ -1256,20 +1256,25 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
 
     // painel de métricas: só número real da campanha; sem leitura, fica no traço
     const px = canvasTex(1024, 512, () => null);
-    const desenharPainel = (m: MetricasPainel | null) => {
+    const desenharPainel = (ms: (MetricasPainel | null)[]) => {
       const c = px.c, num = (v?: number) => (v === undefined ? '—' : v.toLocaleString('pt-BR'));
-      c.fillStyle = '#0d0818'; c.fillRect(0, 0, 1024, 512); c.fillStyle = '#b6ff1a'; c.font = '900 40px Arial Black, Arial'; c.fillText(op.publico ? 'INTELIGÊNCIA DE MÍDIA' : 'BONANI · 7 DIAS', 36, 62);
+      c.fillStyle = '#0d0818'; c.fillRect(0, 0, 1024, 512); c.fillStyle = '#b6ff1a'; c.font = '900 40px Arial Black, Arial'; if (op.publico) c.fillText('INTELIGÊNCIA DE MÍDIA', 36, 62);
       if (op.publico) { // só desenho: número de campanha é interno
         ['EXPOSIÇÃO', 'CONVERSÃO', 'PARCERIAS'].forEach((x, i) => { c.fillStyle = i === 1 ? '#b6ff1a' : '#c9a6ff'; c.font = '900 38px Arial Black, Arial'; c.fillText(x, 36 + i * 335, 150, 300); c.fillRect(36 + i * 335, 172, 260, 8); });
         c.strokeStyle = '#b6ff1a'; c.lineWidth = 10; c.beginPath(); c.moveTo(36, 440); c.bezierCurveTo(330, 420, 520, 260, 988, 250); c.stroke(); px.tex.needsUpdate = true; return;
       }
-      const ctr = m?.impressoes ? `${((m.cliques / m.impressoes) * 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%` : '—';
-      [['IMPRESSÕES', num(m?.impressoes)], ['CLIQUES', num(m?.cliques)], ['CTR', ctr]].forEach(([r, v], i) => { c.fillStyle = '#c9a6ff'; c.font = '700 26px Arial'; c.fillText(r, 36 + i * 335, 124); c.fillStyle = '#fff'; c.font = '900 72px Arial Black, Arial'; c.fillText(v, 36 + i * 335, 200, 300); });
-      const maior = Math.max(1, ...(m?.horas ?? []).map((h) => h.impressoes));
-      for (let h = 0; h < 24; h++) { const a = 6 + ((m?.horas[h]?.impressoes ?? 0) / maior) * 190; c.fillStyle = h >= 18 ? '#b6ff1a' : '#9d2bff'; c.fillRect(36 + h * 40, 450 - a, 28, a); }
-      c.fillStyle = '#c9a6ff'; c.font = '700 24px Arial'; ['0h', '6h', '12h', '18h'].forEach((t, i) => c.fillText(t, 36 + i * 240, 488)); px.tex.needsUpdate = true;
+      // Metade da parede para cada patrocinador, com o mesmo desenho
+      [['BONANI · 7 DIAS', '#f5c400'], ['GR IMPORTS · 7 DIAS', '#b07cff']].forEach(([nome, cor], k) => {
+        const m = ms[k], x0 = 30 + k * 512, ctr = m?.impressoes ? `${((m.cliques / m.impressoes) * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%` : '—';
+        c.fillStyle = cor; c.font = '900 36px Arial Black, Arial'; c.fillText(nome, x0, 62, 450);
+        [['IMPRESSÕES', num(m?.impressoes)], ['CLIQUES', num(m?.cliques)], ['CTR', ctr]].forEach(([r, v], i) => { c.fillStyle = '#c9a6ff'; c.font = '700 22px Arial'; c.fillText(r, x0 + i * 158, 120, 145); c.fillStyle = '#fff'; c.font = '900 54px Arial Black, Arial'; c.fillText(v, x0 + i * 158, 184, 145); });
+        const maior = Math.max(1, ...(m?.horas ?? []).map((h) => h.impressoes));
+        for (let h = 0; h < 24; h++) { const a = 6 + ((m?.horas[h]?.impressoes ?? 0) / maior) * 200; c.fillStyle = h >= 18 ? '#b6ff1a' : '#9d2bff'; c.fillRect(x0 + h * 19, 450 - a, 13, a); }
+        c.fillStyle = '#c9a6ff'; c.font = '700 22px Arial'; ['0h', '6h', '12h', '18h'].forEach((t, i) => c.fillText(t, x0 + i * 114, 486));
+      });
+      c.fillStyle = '#3a2a5c'; c.fillRect(510, 30, 3, 450); px.tex.needsUpdate = true;
     };
-    desenharPainel(null); op.metricas?.().then((m) => { if (m) desenharPainel(m); }).catch(() => undefined);
+    desenharPainel([]); op.metricas?.().then(desenharPainel).catch(() => undefined);
     bloco(4.3, 2.2, 0.06, MZ.x1 - 3.3, 1.4, MZ.z0 + 0.19, mat(0x050507, { ri: 0.3 }));
     const painel = new THREE.Mesh(new THREE.PlaneGeometry(4.1, 2.05), new THREE.MeshBasicMaterial({ map: px.tex, toneMapped: false })); painel.position.set(MZ.x1 - 3.3, 1.4, MZ.z0 + 0.225); g.add(painel);
 

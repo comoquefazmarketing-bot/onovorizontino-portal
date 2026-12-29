@@ -45,8 +45,6 @@ export type MetricasGr = {
   locais: Record<GrLocal, Soma>;
   horas: { impressoes: number; cliques: number }[];
   materias: { pagina: string; impressoes: number; cliques: number }[];
-  /** Um item por dia do período, desde a primeira medição. */
-  serie: { dia: string; impressoes: number; cliques: number }[];
   /** Mesmo número de dias logo antes. Nulo quando a medição ainda não cobria esse período inteiro. */
   anterior: Soma | null;
 };
@@ -54,25 +52,20 @@ export async function metricasGr(dias: number): Promise<MetricasGr> {
   await garantirGr();
   // Dias de calendário em Brasília, contando hoje
   const filtro = `criado_em >= ((now() AT TIME ZONE 'America/Sao_Paulo')::date - ($1::int - 1))::timestamp AT TIME ZONE 'America/Sao_Paulo'`;
-  const [grupos, inicio, paginas, porDia, antes] = await Promise.all([
+  const [grupos, inicio, paginas, antes] = await Promise.all([
     sql(`SELECT local, evento, extract(hour FROM criado_em AT TIME ZONE 'America/Sao_Paulo')::int AS hora, count(*)::int AS total, sum(segundos)::bigint AS seg
       FROM gr_imports_eventos WHERE ${filtro} GROUP BY 1, 2, 3`, [dias]),
     sql(`SELECT to_char(min(criado_em) AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD') AS desde FROM gr_imports_eventos`),
     sql(`SELECT pagina, count(*) FILTER (WHERE evento = 'impressao')::int AS imp, count(*) FILTER (WHERE evento <> 'impressao')::int AS cli
       FROM gr_imports_eventos WHERE ${filtro} AND pagina IS NOT NULL GROUP BY 1 ORDER BY 2 DESC LIMIT 10`, [dias]),
-    sql(`SELECT to_char(criado_em AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD') AS dia, count(*) FILTER (WHERE evento = 'impressao')::int AS imp, count(*) FILTER (WHERE evento <> 'impressao')::int AS cli
-      FROM gr_imports_eventos WHERE ${filtro} GROUP BY 1`, [dias]),
     sql(`SELECT count(*) FILTER (WHERE evento = 'impressao')::int AS imp, count(*) FILTER (WHERE evento <> 'impressao')::int AS cli, COALESCE(sum(segundos), 0)::bigint AS seg
       FROM gr_imports_eventos WHERE criado_em >= ((now() AT TIME ZONE 'America/Sao_Paulo')::date - (2 * $1::int - 1))::timestamp AT TIME ZONE 'America/Sao_Paulo'
         AND criado_em < ((now() AT TIME ZONE 'America/Sao_Paulo')::date - ($1::int - 1))::timestamp AT TIME ZONE 'America/Sao_Paulo'`, [dias]),
   ]);
   const zero = (): Soma => ({ impressoes: 0, segundos: 0, cliques: 0 });
   const desde = inicio[0]?.desde ?? null, dia = (atras: number) => new Date(Date.now() - atras * 864e5).toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
-  const dosDias = new Map(porDia.map((l: Linha) => [l.dia, l]));
-  const serie = Array.from({ length: dias }, (_, i) => dia(dias - 1 - i)).filter((d) => desde && d >= desde)
-    .map((d) => ({ dia: d, impressoes: Number(dosDias.get(d)?.imp ?? 0), cliques: Number(dosDias.get(d)?.cli ?? 0) }));
   const anterior = desde && desde <= dia(2 * dias - 1) ? { impressoes: Number(antes[0]?.imp ?? 0), cliques: Number(antes[0]?.cli ?? 0), segundos: Number(antes[0]?.seg ?? 0) } : null;
-  const m: MetricasGr = { dias, desde, serie, anterior, impressoes: 0, segundos: 0, cliques: 0,
+  const m: MetricasGr = { dias, desde, anterior, impressoes: 0, segundos: 0, cliques: 0,
     porTipo: { clique_orcamento: 0, clique_assistencia: 0, clique_whatsapp: 0, clique_catalogo: 0, clique_rota: 0 },
     locais: { materia_card: zero(), materia_travessia: zero(), home: zero() },
     horas: Array.from({ length: 24 }, () => ({ impressoes: 0, cliques: 0 })),
