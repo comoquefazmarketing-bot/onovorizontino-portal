@@ -9,6 +9,7 @@ import { perguntarJson } from '@/lib/tigre-fc/ia';
 import { diaSP } from '@/lib/tigre-fc/progresso';
 import { todasMaterias } from '@/lib/materias-auto';
 import { metricas, PATROCINADORES } from '@/lib/sponsor';
+import { metricasGr, resumirGr } from '@/lib/gr-imports';
 import { DIRETRIZ_GLOBAL, MODELO_ELITE, PERSONAS } from '@/lib/agents/elite-personas';
 import { garantirMetricas } from '@/lib/metricas';
 import { emailConfigurado, enviarEmail, esc, SITE } from '@/lib/email';
@@ -81,7 +82,7 @@ export async function aprovarIdeia(id: string, ideiaId: string): Promise<{ ok: b
 // ── Contexto real do dia ──────────────────────────────────────────────────
 export async function contexto(): Promise<{ dados: string[]; anteriores: string[] }> {
   const falhou = (o: string) => `${o}: não consegui ler agora (não cite números disso).`;
-  const [mats, patro, jogo, visitas, ant] = await Promise.all([
+  const [mats, patro, gr, jogo, visitas, ant] = await Promise.all([
     todasMaterias().then((ms) => {
       const novas = ms.filter((m) => { const t = Date.parse(m.criado_em); return t <= Date.now() && t > Date.now() - 864e5; }).slice(0, 15);
       return novas.length ? `Matérias das últimas 24 h (${novas.length}): ${novas.map((m) => `"${m.titulo}" [${m.categoria}]`).join('; ')}` : 'Matérias das últimas 24 h: nenhuma.';
@@ -90,6 +91,7 @@ export async function contexto(): Promise<{ dados: string[]; anteriores: string[
       const [h, s] = await Promise.all([metricas(p, 2), metricas(p, 7)]);
       return `Patrocinador ${p}: ontem e hoje, ${h.impressoes} impressões e ${h.cliques} cliques; em 7 dias ${s.impressoes} impressões, ${Math.round(s.segundos / 60)} min na tela, ${s.whatsapp} cliques no WhatsApp, ${s.cardapio} no cardápio e ${s.telefone} no telefone (Home ${s.locais.home.impressoes}, Escalação ${s.locais.escalar.impressoes}, Estádio 3D ${s.locais.arena_3d.impressoes} impressões).`;
     })).then((x) => x.join(' ')).catch(() => falhou('Patrocinadores')),
+    metricasGr(7).then((m) => `Patrocinador ${resumirGr(m)}`.replace(/\n/g, ' ')).catch(() => falhou('GR Imports')),
     sql(`SELECT (SELECT count(*) FROM tfc_usuarios WHERE NOT bot) AS total,
         (SELECT count(*) FROM tfc_usuarios WHERE NOT bot AND criado_em > now() - interval '24 hours') AS novos,
         (SELECT count(*) FROM tfc_usuarios WHERE NOT bot AND ultimo_acesso > now() - interval '24 hours') AS ativos,
@@ -102,7 +104,7 @@ export async function contexto(): Promise<{ dados: string[]; anteriores: string[
       .then(([l]) => `Portal ontem: ${l.un} visitantes e ${l.pv} páginas vistas.`).catch(() => falhou('Visitas')),
     sql(`SELECT approved_ideas FROM board_meetings ORDER BY created_at DESC LIMIT 6`).then((ls) => ls.flatMap((l) => lista<Ideia>(l.approved_ideas).map((i) => i.titulo))).catch(() => []),
   ]);
-  return { dados: [mats, patro, jogo, visitas], anteriores: ant };
+  return { dados: [mats, patro, gr, jogo, visitas], anteriores: ant };
 }
 
 // ── A reunião ─────────────────────────────────────────────────────────────

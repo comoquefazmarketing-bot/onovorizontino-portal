@@ -9,6 +9,13 @@ const MAX_TEXTO = 6000;
 
 const SETOR = { id: 'setor', nome: 'Os três', cargo: 'Marketing & Patrocínios', cor: '#111111' };
 const STUDIO = { id: 'studio', nome: 'Os três', cargo: 'Game Studio', cor: '#111111' };
+/** Sugestões quando a conversa abre no painel da GR Imports. */
+const SUGESTOES_GR: Record<string, string[]> = {
+  'mkt-exposicao': ['Quanto vale a exposição da GR nesta semana?', 'O que rende mais para a GR: home ou matérias?'],
+  'mkt-conversao': ['Como levar mais gente ao WhatsApp da GR?', 'Qual é o horário de pico da GR?'],
+  'mkt-contas': ['Escreva o relatório da semana para a GR', 'Que ativação oferecer à GR na estreia?'],
+  setor: ['Qual o plano da semana para a GR Imports?', 'O que melhorar na placa da GR?'],
+};
 const TODOS = [...MARKETING, ...GAME_STUDIO];
 /** Quem abre no Game Studio: os ids gs-… e "studio". */
 export const doStudio = (id: string) => id === 'studio' || id.startsWith('gs-');
@@ -20,12 +27,12 @@ const SUGESTOES: Record<string, string[]> = {
   'gs-arte': ['Como deixar a camisa virtual um objeto de desejo?', 'Dirija a cena de entrada no Jorjão'],
   'gs-liveops': ['Monte o passe de temporada do Tigre FC', 'Missão relâmpago para a estreia'],
   studio: ['Qual minigame lançar antes da estreia?', 'Um jogo para a Hora da Esfiha da Bonani'],
-  setor: ['Qual o plano comercial da semana?', 'Que parceiro buscar depois da Bonani?'],
+  setor: ['Qual o plano comercial da semana?', 'Compare a entrega da Bonani e da GR Imports'],
 };
 // Fica na memória da página: fechar o painel não apaga a conversa, recarregar apaga
 const conversas: Record<string, Mensagem[]> = {};
 
-export default function ChatMarketing({ demo, quem, trocar }: { demo: boolean; quem: string; trocar: (id: string) => void }) {
+export default function ChatMarketing({ demo, quem, trocar, gr = false }: { demo: boolean; quem: string; trocar: (id: string) => void; gr?: boolean }) {
   const [, redesenhar] = useState(0);
   const [texto, setTexto] = useState('');
   const [esperando, setEsperando] = useState('');
@@ -60,8 +67,8 @@ export default function ChatMarketing({ demo, quem, trocar }: { demo: boolean; q
         <button key={x.id} type="button" aria-pressed={x.id === p.id} onClick={() => { trocar(x.id); setErro(''); }} className={`min-h-11 rounded-lg px-1 text-xs font-black ${x.id === p.id ? 'bg-black text-white' : 'bg-white text-black hover:bg-zinc-100'}`}>
           <i aria-hidden className="mr-1 inline-block h-2.5 w-2.5 rounded-full border border-white" style={{ background: x.cor }} />{x.nome}</button>))}</div>
       <div ref={caixa} className="h-64 space-y-3 overflow-y-auto p-3 text-sm" aria-live="polite">
-        {!msgs.length && <><p className="text-zinc-600">{p.id === 'studio' ? 'Kenji, Chloe e Marcus respondem juntos' : p.id === 'setor' ? 'Maya, Léo e Breno respondem juntos' : `${p.nome}, ${p.cargo}, responde`} com os números reais {studio ? 'do Tigre FC e do portal' : 'da Bonani'}.</p>
-          <div className="flex flex-wrap gap-2">{SUGESTOES[p.id].map((s) => <button key={s} type="button" disabled={!!esperando} onClick={() => enviar(s)} className="min-h-11 rounded-xl border-2 border-black px-3 py-2 text-left text-xs font-bold disabled:opacity-50">{s}</button>)}</div></>}
+        {!msgs.length && <><p className="text-zinc-600">{p.id === 'studio' ? 'Kenji, Chloe e Marcus respondem juntos' : p.id === 'setor' ? 'Maya, Léo e Breno respondem juntos' : `${p.nome}, ${p.cargo}, responde`} com os números reais {studio ? 'do Tigre FC e do portal' : gr ? 'da GR Imports' : 'da Bonani e da GR Imports'}.</p>
+          <div className="flex flex-wrap gap-2">{((gr && SUGESTOES_GR[p.id]) || SUGESTOES[p.id]).map((s) => <button key={s} type="button" disabled={!!esperando} onClick={() => enviar(s)} className="min-h-11 rounded-xl border-2 border-black px-3 py-2 text-left text-xs font-bold disabled:opacity-50">{s}</button>)}</div></>}
         {msgs.map((m, i) => { const a = TODOS.find((x) => x.id === m.de); return a
           ? <div key={i} className="mr-8 rounded-2xl rounded-tl-sm bg-zinc-100 p-3"><b className="flex items-center gap-1.5"><i aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: a.cor }} />{a.nome}</b><p className="mt-1 whitespace-pre-wrap">{m.texto}</p></div>
           : <p key={i} className="ml-8 whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-yellow-400 p-3 font-medium text-black">{m.texto}</p>; })}

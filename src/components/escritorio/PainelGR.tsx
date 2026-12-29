@@ -1,5 +1,5 @@
 'use client';
-// Números da GR Imports no Escritório. Lê só /api/gr-imports/metricas (tabela gr_imports_eventos), nunca os dados da Bonani.
+// Números da GR Imports: resumo no Escritório e versão completa (`completo`) em /admin/gr-imports. Lê só /api/gr-imports/metricas (tabela gr_imports_eventos), nunca os dados da Bonani.
 import { useEffect, useState } from 'react';
 import type { GrLocal, MetricasGr } from '@/lib/gr-imports';
 
@@ -13,8 +13,10 @@ const diaBR = (atras: number) => new Date(Date.now() - atras * 864e5).toLocaleDa
 const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 // Mesma referência de mercado do painel da Bonani (SetorMarketing.tsx)
 const CPM = 20, CPC = 1;
+const PERIODOS: [number, string][] = [[1, 'Hoje'], [7, 'Semanal'], [30, 'Mensal'], [365, 'Anual']];
+const diaCurto = (d: string) => d.slice(5).split('-').reverse().join('/');
 
-export default function PainelGR({ demo }: { demo: boolean }) {
+export default function PainelGR({ demo, completo = false }: { demo: boolean; completo?: boolean }) {
   const [dias, setDias] = useState(7);
   const [m, setM] = useState<MetricasGr | null>(null);
   const [erro, setErro] = useState('');
@@ -32,17 +34,23 @@ export default function PainelGR({ demo }: { demo: boolean }) {
     <>
       <h2 className="text-2xl font-black uppercase italic">GR Imports</h2>
       <p className="text-xs text-zinc-600">2º Patrocinador Oficial · banco próprio (gr_imports_eventos), separado da Bonani</p>
-      <div className="mt-3 flex gap-2">{[[7, 'Semanal'], [30, 'Mensal']].map(([d, r]) => (
-        <button key={d} type="button" aria-pressed={dias === d} onClick={() => { setAviso(''); setDias(Number(d)); }} className={`rounded-full border-2 border-black px-4 py-2 text-xs font-black ${dias === d ? 'bg-violet-300' : 'bg-white'}`}>{r}</button>))}</div>
+      {!completo && <a href="/admin/gr-imports" className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-[#120b1f] px-4 text-sm font-black text-violet-300">Abrir o painel completo da GR</a>}
+      <div className="mt-3 flex flex-wrap gap-2">{PERIODOS.filter(([d]) => completo || d === 7 || d === 30).map(([d, r]) => (
+        <button key={d} type="button" aria-pressed={dias === d} onClick={() => { setAviso(''); setDias(d); }} className={`rounded-full border-2 border-black px-4 py-2 text-xs font-black ${dias === d ? 'bg-violet-300' : 'bg-white'}`}>{r}</button>))}</div>
     </>
   );
   if (demo) return <>{topo}<p className="mt-4 text-sm text-zinc-600">Na prévia os números ficam vazios. No site, com o seu login, aparecem os dados reais.</p></>;
-  if (erro) return <>{topo}<p role="alert" className="mt-4 text-sm font-bold text-red-700">{erro}</p></>;
+  if (erro) return <>{topo}<p role="alert" className="mt-4 text-sm font-bold text-red-700">{erro}</p>
+    {completo && erro === 'Só o admin.' && <a className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-black px-5 font-black text-white" href="/api/auth/google?volta=/admin/gr-imports">Entrar com Google</a>}</>;
   if (!m) return <>{topo}<p className="mt-4 text-sm text-zinc-600">Lendo os números…</p></>;
 
   const locais = Object.keys(LOCAL) as GrLocal[], tipos = Object.keys(CLIQUE) as (keyof typeof CLIQUE)[];
   const emv = (m.impressoes / 1000) * CPM + m.cliques * CPC, ctr = m.impressoes ? (m.cliques / m.impressoes) * 100 : 0;
-  const periodo = `${diaBR(dias - 1)} a ${diaBR(0)}`, tipo = dias === 7 ? 'Semanal' : 'Mensal';
+  const inicio = diaBR(dias - 1), medido = m.desde?.split('-').reverse().join('/');
+  // No anual, o período começa na primeira medição: não promete meses que não existiam
+  const periodo = dias === 1 ? diaBR(0) : `${dias === 365 && medido ? medido : inicio} a ${diaBR(0)}`, tipo = dias === 1 ? 'Diário' : PERIODOS.find(([d]) => d === dias)![1];
+  const contra = (agora: number, antes?: number) => !completo ? undefined : antes === undefined ? 'sem período anterior para comparar' : !antes ? 'antes: 0'
+    : `${agora >= antes ? '▲' : '▼'} ${Math.abs(((agora - antes) / antes) * 100).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}% · antes: ${num(antes)}`;
   const resumo = [`*Relatório ${tipo} · GR Imports*`, `Portal O Novorizontino · ${periodo}`, '',
     `👁️ Impressões: ${num(m.impressoes)}`, ...locais.map((l) => `   • ${LOCAL[l]}: ${num(m.locais[l].impressoes)}`), `⏱️ Tempo na tela: ${tempo(m.segundos)}`,
     ...tipos.map((t) => `👉 ${CLIQUE[t]}: ${num(m.porTipo[t])}`), `🎯 CTR: ${pct(ctr)}`, '',
@@ -74,13 +82,19 @@ ${m!.materias.length ? `<h2>Matérias que mais entregaram</h2><table><tr><th>Mat
       <p className="mt-2 text-xs text-zinc-600">{periodo}{m.desde ? ` · medindo desde ${m.desde.split('-').reverse().join('/')}` : ' · nenhuma exibição registrada ainda'}</p>
       <section className="mt-5 rounded-2xl border-2 border-black p-4">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <Dado n={num(m.impressoes)} r="impressões reais" /><Dado n={tempo(m.segundos)} r="tempo na tela" /><Dado n={num(m.cliques)} r="cliques" /><Dado n={pct(ctr)} r="CTR geral" />
+          <Dado n={num(m.impressoes)} r="impressões reais" x={contra(m.impressoes, m.anterior?.impressoes)} /><Dado n={tempo(m.segundos)} r="tempo na tela" /><Dado n={num(m.cliques)} r="cliques" x={contra(m.cliques, m.anterior?.cliques)} /><Dado n={pct(ctr)} r="CTR geral" />
         </div>
+        {completo && <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {m.serie.length > 1 && <><Barras titulo="Impressões por dia" cor="#7c3aed" itens={m.serie.map((s) => ({ r: diaCurto(s.dia), v: s.impressoes }))} />
+            <Barras titulo="Cliques por dia" cor="#7c3aed" itens={m.serie.map((s) => ({ r: diaCurto(s.dia), v: s.cliques }))} /></>}
+          <Barras titulo="Impressões por hora do dia" cor="#7c3aed" itens={m.horas.map((h, i) => ({ r: `${i}h`, v: h.impressoes }))} />
+          <Barras titulo="Cliques por hora do dia" cor="#7c3aed" itens={m.horas.map((h, i) => ({ r: `${i}h`, v: h.cliques }))} />
+        </div>}
         <table className="mt-4 w-full text-sm"><thead><tr className="text-left text-xs text-zinc-600"><th className="py-1">Local</th><th className="text-right">Impressões</th><th className="text-right">Tempo</th><th className="text-right">Cliques</th></tr></thead>
           <tbody>{locais.map((l) => <tr key={l} className="border-t border-zinc-200"><td className="py-1.5 font-bold">{LOCAL[l]}</td><td className="text-right tabular-nums">{num(m.locais[l].impressoes)}</td><td className="text-right tabular-nums">{tempo(m.locais[l].segundos)}</td><td className="text-right tabular-nums">{num(m.locais[l].cliques)}</td></tr>)}</tbody></table>
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">{tipos.map((t) => <Dado key={t} n={num(m.porTipo[t])} r={CLIQUE[t]} />)}</div>
         {m.materias.length > 0 && <><h3 className="mt-4 text-sm font-black">Matérias que mais entregaram</h3>
-          <ul className="mt-1 space-y-1 text-sm">{m.materias.map((x) => <li key={x.pagina} className="flex justify-between gap-2 border-t border-zinc-200 pt-1"><span className="truncate">{x.pagina}</span><span className="shrink-0 tabular-nums">{num(x.impressoes)} · {num(x.cliques)} cliques</span></li>)}</ul></>}
+          <ul className="mt-1 space-y-1 text-sm">{m.materias.map((x) => <li key={x.pagina} className="flex justify-between gap-2 border-t border-zinc-200 pt-1"><a href={`/noticias/${x.pagina}`} target="_blank" rel="noopener" className="truncate underline">{x.pagina}</a><span className="shrink-0 tabular-nums">{num(x.impressoes)} · {num(x.cliques)} cliques</span></li>)}</ul></>}
         <div className="mt-4 rounded-xl bg-[#120b1f] p-4 text-white"><p className="text-xs">Valor equivalente de mídia (estimativa)</p><p className="text-3xl font-black text-violet-300">{reais(emv)}</p>
           <p className="mt-1 text-xs text-zinc-300">CPM de {reais(CPM)} e CPC de {reais(CPC)}. É o que custaria em anúncio pago, não é venda.</p></div>
         <pre className="mt-4 max-h-56 overflow-y-auto whitespace-pre-wrap rounded-xl bg-zinc-100 p-3 font-sans text-sm">{resumo}</pre>
@@ -94,6 +108,26 @@ ${m!.materias.length ? `<h2>Matérias que mais entregaram</h2><table><tr><th>Mat
   );
 }
 
-function Dado({ n, r }: { n: string; r: string }) {
-  return <div className="rounded-xl bg-zinc-100 p-3"><p className="text-2xl font-black tabular-nums">{n}</p><p className="text-xs text-zinc-600">{r}</p></div>;
+/** Barras de uma série só. Passar o mouse, tocar ou usar as setas mostra o valor; sem seleção, mostra o maior. */
+function Barras({ titulo, cor, itens }: { titulo: string; cor: string; itens: { r: string; v: number }[] }) {
+  const [sel, setSel] = useState<number | null>(null);
+  const maior = Math.max(0, ...itens.map((i) => i.v)), topo = itens.findIndex((i) => i.v === maior), a = itens[sel ?? topo];
+  return (
+    <figure className="min-w-0">
+      <figcaption className="flex items-baseline justify-between gap-2 text-sm"><b>{titulo}</b><span className="shrink-0 text-xs tabular-nums text-zinc-600">{maior && a ? `${sel === null || !itens[sel] ? 'Pico: ' : ''}${a.r} · ${num(a.v)}` : 'nada no período'}</span></figcaption>
+      <div role="group" tabIndex={0} aria-label={`${titulo}. Use as setas para ler cada valor.`} onPointerLeave={() => setSel(null)} onBlur={() => setSel(null)}
+        onKeyDown={(e) => { const p = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (p) { e.preventDefault(); setSel((s) => Math.min(itens.length - 1, Math.max(0, (s ?? topo) + p))); } }}
+        className="mt-2 flex h-32 items-end border-b border-zinc-400">
+        {itens.map((i, n) => <span key={i.r} onPointerEnter={() => setSel(n)} onPointerDown={() => setSel(n)} className="flex h-full min-w-0 flex-1 items-end justify-center px-px">
+          <i className="block w-full max-w-6 rounded-t" style={{ background: cor, opacity: sel === null || sel === n ? 1 : .45, height: i.v ? `${Math.max(2, (i.v / maior) * 100)}%` : 0 }} /></span>)}
+      </div>
+      <div className="mt-1 flex justify-between text-xs text-zinc-600"><span>{itens[0]?.r}</span><span>{itens[itens.length - 1]?.r}</span></div>
+      <details className="mt-1 text-xs text-zinc-600"><summary className="cursor-pointer py-1">Ver em tabela</summary>
+        <table className="w-full max-w-60 tabular-nums"><tbody>{itens.map((i) => <tr key={i.r} className="border-t border-zinc-200"><th scope="row" className="py-0.5 text-left font-normal">{i.r}</th><td className="text-right">{num(i.v)}</td></tr>)}</tbody></table></details>
+    </figure>
+  );
+}
+
+function Dado({ n, r, x }: { n: string; r: string; x?: string }) {
+  return <div className="rounded-xl bg-zinc-100 p-3"><p className="text-2xl font-black tabular-nums">{n}</p><p className="text-xs text-zinc-600">{r}</p>{x && <p className="mt-1 text-xs text-zinc-600">{x}</p>}</div>;
 }

@@ -1,6 +1,8 @@
 // Conversa com o Marketing (Maya, Léo e Breno) e o Game Studio (Kenji, Chloe e Marcus). Cada resposta lê o banco na hora; os números nunca vêm da IA.
 import { perguntarJson } from '@/lib/tigre-fc/ia';
 import { metricas, type Local, type Metricas } from '@/lib/sponsor';
+import { metricasGr, resumirGr } from '@/lib/gr-imports';
+import { GR } from '@/data/gr-imports';
 import { MARKETING, GAME_STUDIO } from '@/data/escritorio';
 import { contexto } from '@/lib/board-meeting';
 import { DIRETRIZ_GLOBAL, MODELO_ELITE, PERSONAS, type PersonaId } from '@/lib/agents/elite-personas';
@@ -31,10 +33,15 @@ export async function conversar(quem: string, historico: Mensagem[]): Promise<{ 
   const jogos = GAME_STUDIO.some((m) => m.id === time[0].id);
   const dados = jogos
     ? `DADOS REAIS DO PORTAL E DO TIGRE FC\n${(await contexto()).dados.join('\n')}`
-    : await Promise.all([metricas('bonani', 7), metricas('bonani', 30)]).then(([s, m]) => `DADOS REAIS DA BONANI (medição${s.desde ? ` desde ${s.desde.split('-').reverse().join('/')}` : ' ainda sem exibições'})\n${resumir(s)}\n${resumir(m)}`);
+    : await Promise.all([metricas('bonani', 7), metricas('bonani', 30), metricasGr(7), metricasGr(30)]).then(([s, m, g7, g30]) => `DADOS REAIS DA BONANI (medição${s.desde ? ` desde ${s.desde.split('-').reverse().join('/')}` : ' ainda sem exibições'})\n${resumir(s)}\n${resumir(m)}
+
+DADOS REAIS DA GR IMPORTS (tabela própria; nunca some com a Bonani)
+${resumirGr(g7)}\n${resumirGr(g30)}
+Ficha da GR: 2º Patrocinador Oficial, fechado em 28/12/2026; motos e scooters elétricas, com oficina, em Novo Horizonte (${GR.endereco}); site ${GR.site}; Instagram ${GR.instagram}. Horário da loja ainda não confirmado: não cite horário.
+Onde aparece: placa com a scooter no meio das matérias e na home, com logo que leva ao site e botão "Orçamento" que abre o WhatsApp. Capa da home, Escalação, Estádio 3D e Pênaltis são espaços da Bonani: não ofereça à GR. Painel completo da GR: /admin/gr-imports.`);
   const nome = (id: string) => (id === 'felipe' ? 'Felipe' : TODOS.find((m) => m.id === id)?.nome ?? 'Equipe');
   const r = await perguntarJson<{ respostas?: { de?: string; texto?: string }[] }>(
-    `Você escreve as falas do time de ${jogos ? 'Game Studio' : 'Marketing & Patrocínios'} do Portal O Novorizontino (portal independente da torcida do FURIA Novorizontino) e do fantasy gratuito Tigre FC, em conversa com o Felipe, o chefe. O patrocinador atual é a Bonani Pizzas & Esfihas.
+    `Você escreve as falas do time de ${jogos ? 'Game Studio' : 'Marketing & Patrocínios'} do Portal O Novorizontino (portal independente da torcida do FURIA Novorizontino) e do fantasy gratuito Tigre FC, em conversa com o Felipe, o chefe. Os patrocinadores atuais são a Bonani Pizzas & Esfihas e a GR Imports (motos e scooters elétricas). Diga sempre de qual marca é cada número; se o pedido citar só uma, fale só dela.
 ${DIRETRIZ_GLOBAL}
 QUEM RESPONDE AGORA
 ${time.map((m) => `"${m.id}" = ${PERSONAS[PERSONA[m.id]]}`).join('\n')}
