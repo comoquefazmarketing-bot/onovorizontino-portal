@@ -40,10 +40,10 @@ export default function BuscaNoticia() {
         defaultValue={query}
         placeholder="Buscar notícias…"
         autoComplete="off"
-        className="h-9 w-48 rounded-full border border-white/10 bg-white/5 pl-9 pr-4
-          font-body text-[12px] text-ink placeholder:text-muted
+        className="h-11 w-full rounded-full md:h-9 border border-white/10 bg-white/5 pl-9 pr-4
+          font-body text-base md:text-[12px] text-ink placeholder:text-muted
           transition-all duration-200
-          focus:w-64 focus:border-gold/40 focus:bg-white/8 focus:outline-none focus:ring-1 focus:ring-gold/30
+          focus:border-gold/40 focus:bg-white/8 focus:outline-none focus:ring-1 focus:ring-gold/30
           md:w-56 md:focus:w-72"
       />
       {/* Ícone lupa */}

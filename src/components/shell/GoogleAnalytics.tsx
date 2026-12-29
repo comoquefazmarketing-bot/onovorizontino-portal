@@ -47,12 +47,12 @@ export default function GoogleAnalytics() {
       )}
       {(perguntaMedicao || perguntaPublicidade) && (
         <div role="dialog" aria-label="Aviso de cookies"
-          className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+84px)] z-[60] mx-auto max-w-xl rounded-2xl border border-white/10 bg-zinc-950/95 p-4 text-sm text-zinc-300 shadow-2xl backdrop-blur md:bottom-6">
+          className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+84px)] z-[60] mx-auto max-w-xl rounded-2xl border border-white/10 bg-zinc-950/95 p-3 text-xs text-zinc-300 md:p-4 md:text-sm shadow-2xl backdrop-blur md:bottom-6">
           <p>
             {texto}{' '}
             <Link href="/politica-de-privacidade" className="text-yellow-400 underline">Política de Privacidade</Link>
           </p>
-          <div className="mt-3 flex gap-2">
+          <div className="mt-2 flex gap-2 md:mt-3">
             <button type="button" onClick={() => decidir('sim')} className="min-h-11 flex-1 rounded-xl bg-yellow-400 px-4 font-bold text-black hover:bg-yellow-300">Aceitar</button>
             <button type="button" onClick={() => decidir('nao')} className="min-h-11 flex-1 rounded-xl border border-white/15 px-4 font-bold text-zinc-200 hover:bg-white/10">Recusar</button>
           </div>

@@ -314,6 +314,8 @@ html { scroll-padding-top: calc(var(--shell-top) + 12px); }
   margin: 36px 0; padding: 0 0 0 20px; border-left: 4px solid #F5C400; font-size: 2rem; line-height: 1.1;
   font-weight: 900; font-style: italic; text-transform: uppercase; color: #fff; quotes: none;
 }
+/* No celular a frase longa em caixa alta passava de uma tela inteira */
+@media (max-width: 639px) { .materia .m-citacao { margin: 28px 0; padding-left: 16px; font-size: 1.25rem; line-height: 1.3; font-weight: 800; text-transform: none; } }
 .materia .m-citacao::before, .materia .m-citacao::after { content: none; }
 .tfc-adv { animation: tfc-sobe .35s ease both; }
 

@@ -10,45 +10,45 @@ export default function Footer() {
         <div>
           <h3 className="text-yellow-500 font-black italic text-3xl uppercase leading-none">O Novorizontino</h3>
           <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-[0.3em] mt-2">A Voz do Tigre do Vale</p>
-          <p className="text-zinc-700 text-xs mt-4 leading-relaxed">
+          <p className="text-zinc-400 text-xs mt-4 leading-relaxed">
             Jornalismo digital independente dedicado ao FURIA Novorizontino (antigo Grêmio Novorizontino). Fundado em 2021.
             <br />CNPJ 43.945.464/0001-83
           </p>
-          <div className="flex flex-wrap justify-center md:justify-start gap-x-4 gap-y-2 mt-5">
-            <Link href="/novorizontino" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+          <div className="flex flex-wrap justify-center md:justify-start gap-x-4 gap-y-0 md:gap-y-2 mt-5">
+            <Link href="/novorizontino" className="inline-flex min-h-11 items-center text-zinc-400 hover:text-yellow-500 text-xs md:min-h-0 md:text-[9px] font-black uppercase tracking-widest transition-colors">
               Novorizontino
             </Link>
-            <Link href="/novo-horizonte" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+            <Link href="/novo-horizonte" className="inline-flex min-h-11 items-center text-zinc-400 hover:text-yellow-500 text-xs md:min-h-0 md:text-[9px] font-black uppercase tracking-widest transition-colors">
               Como chegar em Novo Horizonte
             </Link>
-            <Link href="/sobre" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+            <Link href="/sobre" className="inline-flex min-h-11 items-center text-zinc-400 hover:text-yellow-500 text-xs md:min-h-0 md:text-[9px] font-black uppercase tracking-widest transition-colors">
               Sobre
             </Link>
-            <Link href="/expediente-portal-o-novorizontino" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+            <Link href="/expediente-portal-o-novorizontino" className="inline-flex min-h-11 items-center text-zinc-400 hover:text-yellow-500 text-xs md:min-h-0 md:text-[9px] font-black uppercase tracking-widest transition-colors">
               Expediente
             </Link>
-            <Link href="/anuncie" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+            <Link href="/anuncie" className="inline-flex min-h-11 items-center text-zinc-400 hover:text-yellow-500 text-xs md:min-h-0 md:text-[9px] font-black uppercase tracking-widest transition-colors">
               Anuncie
             </Link>
-            <Link href="/politica-editorial" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+            <Link href="/politica-editorial" className="inline-flex min-h-11 items-center text-zinc-400 hover:text-yellow-500 text-xs md:min-h-0 md:text-[9px] font-black uppercase tracking-widest transition-colors">
               Política editorial
             </Link>
-            <Link href="/correcoes" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+            <Link href="/correcoes" className="inline-flex min-h-11 items-center text-zinc-400 hover:text-yellow-500 text-xs md:min-h-0 md:text-[9px] font-black uppercase tracking-widest transition-colors">
               Correções
             </Link>
-            <Link href="/assunto" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+            <Link href="/assunto" className="inline-flex min-h-11 items-center text-zinc-400 hover:text-yellow-500 text-xs md:min-h-0 md:text-[9px] font-black uppercase tracking-widest transition-colors">
               Assuntos
             </Link>
-            <Link href="/busca" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+            <Link href="/busca" className="inline-flex min-h-11 items-center text-zinc-400 hover:text-yellow-500 text-xs md:min-h-0 md:text-[9px] font-black uppercase tracking-widest transition-colors">
               Buscar
             </Link>
-            <Link href="/politica-de-privacidade" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+            <Link href="/politica-de-privacidade" className="inline-flex min-h-11 items-center text-zinc-400 hover:text-yellow-500 text-xs md:min-h-0 md:text-[9px] font-black uppercase tracking-widest transition-colors">
               Privacidade
             </Link>
-            <Link href="/termos-de-uso" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+            <Link href="/termos-de-uso" className="inline-flex min-h-11 items-center text-zinc-400 hover:text-yellow-500 text-xs md:min-h-0 md:text-[9px] font-black uppercase tracking-widest transition-colors">
               Termos de Uso
             </Link>
-            <Link href="/creditos-e-direitos-de-imagem" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest transition-colors">
+            <Link href="/creditos-e-direitos-de-imagem" className="inline-flex min-h-11 items-center text-zinc-400 hover:text-yellow-500 text-xs md:min-h-0 md:text-[9px] font-black uppercase tracking-widest transition-colors">
               Créditos e imagens
             </Link>
           </div>
@@ -64,7 +64,7 @@ export default function Footer() {
           >
             <span>WHATSAPP: (17) 98803-1679</span>
           </a>
-          <a href="mailto:comoquefazmarketing@gmail.com" className="text-zinc-600 hover:text-yellow-500 text-[9px] font-black uppercase tracking-widest mt-4 transition-colors">
+          <a href="mailto:comoquefazmarketing@gmail.com" className="inline-flex min-h-11 items-center text-zinc-400 hover:text-yellow-500 text-xs md:min-h-0 md:text-[9px] font-black uppercase tracking-widest mt-4 transition-colors">
             comoquefazmarketing@gmail.com
           </a>
         </div>

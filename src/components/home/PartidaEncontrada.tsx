@@ -70,7 +70,7 @@ export default function PartidaEncontrada({ gatilho, minimoMs = 15000 }: {
     setRestante(TEMPO_ACEITE);
     timer.current = setInterval(() => {
       setRestante((r) => {
-        if (r <= 1) { clearInterval(timer.current!); setFase('fila'); return 0; }
+        if (r <= 1) { clearInterval(timer.current!); recusar(); return 0; }
         return r - 1;
       });
     }, 1000);

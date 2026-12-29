@@ -119,7 +119,7 @@ export default function PortalHeader() {
             className="flex items-center gap-2 rounded transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
             <Image src="/assets/logos/LOGO - O NOVORIZONTINO.png"
               alt="Portal O Novorizontino" width={140} height={40}
-              className="h-9 w-auto sm:h-10" priority />
+              className="h-10 w-[84px] object-cover" priority />
           </Link>
         </div>
 

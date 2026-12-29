@@ -9,7 +9,8 @@ import BotaoGoogle from './jogador/BotaoGoogle';
 
 const ACAO = 'button, input, select, textarea, label, summary, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [contenteditable="true"], [data-arrastar], [data-interativo]';
 const LIVRE = '[data-livre], [data-portao], [data-shell-header], nav, body > footer, footer.bg-black, [role="dialog"], [aria-modal="true"]';
-const ROTAS_LIVRES = ['/tigre-fc/entrar', '/tigre-fc/sobre', '/tigre-fc/temporada-2026'];
+// Escalar é livre: a pessoa monta o time antes e o login só vem na hora de salvar (o servidor exige a conta).
+const ROTAS_LIVRES = ['/tigre-fc/escalar', '/tigre-fc/entrar', '/tigre-fc/sobre', '/tigre-fc/temporada-2026'];
 
 export default function PortaoLogin() {
   const pathname = usePathname() ?? '';

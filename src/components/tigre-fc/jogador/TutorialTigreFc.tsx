@@ -1,6 +1,6 @@
 'use client';
 // Tutorial de início estilo game: escurece a tela, acende um holofote em cada parte do Tigre FC
-// e explica item por item. Abre sozinho na 1ª visita; o botão "Como jogar" (evento tfc:tutorial) reabre.
+// e explica item por item. Abre sozinho na 1ª visita só no computador: no celular cobria o jogo inteiro na chegada; o botão "Como jogar" (evento tfc:tutorial) reabre.
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 
 /** `alvo`: seletores CSS em ordem de preferência; vale o primeiro que estiver visível nesta tela. */
@@ -85,7 +85,8 @@ export default function TutorialTigreFc() {
     let visto = false;
     try { visto = localStorage.getItem(CHAVE) === '1'; } catch { /* modo privado */ }
     const noApp = window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
-    const t = !visto && !noApp && !window.location.hash ? setTimeout(() => abrir(true), 1200) : undefined;
+    const celular = window.matchMedia('(max-width: 639px)').matches;
+    const t = !visto && !noApp && !celular && !window.location.hash ? setTimeout(() => abrir(true), 1200) : undefined;
     return () => { window.removeEventListener('tfc:tutorial', reabrir); clearTimeout(t); };
   }, [abrir]);
 
