@@ -51,10 +51,13 @@ function Intro() {
   const pronto = pct >= 100;
   return (
     <div ref={ref} className={`${s.intro} ${vis ? s.on : ''} ${pronto ? s.pronto : ''}`}>
+      <div className={s.introFoto} aria-hidden="true" style={{ backgroundImage: `url(${IMG}abertura-esquadrao-tatico.webp)` }} />
+      <div className={s.introVeu} aria-hidden="true" />
       <div className={s.chao} aria-hidden="true" />
       <div className={s.scan} aria-hidden="true" />
       <div className={s.introTopo}>
         <span className={s.ponto} /> ESQUADRÃO TIGRE · TEMPORADA 2027
+        <span className={s.seloIa}>MONTAGEM COM IA · HUMOR</span>
       </div>
       <div className={s.carregando} aria-hidden={pronto}>
         <span>CARREGANDO ESQUADRÃO</span>
@@ -70,6 +73,7 @@ function Intro() {
         <div><small>Futebol · Série B · 14/11</small><b>TIGRE CAMPEÃO</b></div>
       </div>
       <p className={s.rolar}>Role para montar o esquadrão ↓</p>
+      <p className={s.creditoIa}>Imagem: montagem O Novorizontino com IA</p>
     </div>
   );
 }
@@ -137,7 +141,7 @@ function Timeline() {
 /* ---------- 3. Seleção de funções (cards que viram) ---------- */
 type Funcao = {
   id: string; funcao: string; resumo: string;
-  tigre: { nome: string; pos: string; img: string; fatos: string[] };
+  tigre: { nome: string; pos: string; img: string; fatos: string[]; tatico?: boolean };
   cs: { nick: string; nome: string; pais: string; idade: number; fatos: string[] };
   elo: string;
 };
@@ -174,7 +178,7 @@ const FUNCOES: Funcao[] = [
   },
   {
     id: 'coach', funcao: 'COACH', resumo: 'O cérebro fora do jogo',
-    tigre: { nome: 'Enderson Moreira', pos: 'Técnico', img: 'enderson-moreira', fatos: ['Primeiro tetracampeão da Série B (Correio)', 'Contrato até o fim de 2027'] },
+    tigre: { nome: 'Enderson Moreira', pos: 'Técnico', img: 'enderson-tatico', tatico: true, fatos: ['Primeiro tetracampeão da Série B (Correio)', 'Contrato até o fim de 2027'] },
     cs: { nick: 'sidde', nome: 'Sidnei Macedo', pais: 'BR', idade: 29, fatos: ['Técnico principal desde julho de 2024', 'Levou a FURIA ao primeiro Major'] },
     elo: 'Técnicos de processo: ganharam com um núcleo que já se conhecia.',
   },
@@ -206,7 +210,8 @@ function CartaoFuncao({ f, ativo }: { f: Funcao; ativo: boolean }) {
         <span className={`${s.face} ${s.frente}`}>
           <span className={s.selo}>{f.funcao}</span>
           <span className={s.lado}>TIGRE</span>
-          <img src={`${IMG}${f.tigre.img}.webp`} alt={f.tigre.nome} loading="lazy" className={s.foto} />
+          <img src={`${IMG}${f.tigre.img}.webp`} alt={f.tigre.tatico ? `${f.tigre.nome} com roupa tática (montagem com IA)` : f.tigre.nome} loading="lazy" className={f.tigre.tatico ? s.fotoCheia : s.foto} />
+          {f.tigre.tatico && <span className={s.seloIaCarta}>IA · HUMOR</span>}
           <span className={s.cartaBase}>
             <b>{f.tigre.nome}</b>
             <small>{f.tigre.pos}</small>
@@ -475,6 +480,8 @@ export default function EsquadraoCs() {
     const tl = els.find((el) => el.dataset.esq === 'timeline');
     const prox = tl?.nextElementSibling as HTMLElement | null;
     if (prox && prox.tagName === 'OL' && prox.classList.contains('m-linha')) prox.hidden = true;
+    // A foto do esquadrão no texto é a versão sem JS; com a abertura na tela, ela sai para não repetir.
+    document.querySelectorAll<HTMLElement>('.materia .esq-fallback').forEach((el) => { el.hidden = true; });
     setAlvos(els.map((el) => ({ id: el.dataset.esq ?? '', el })).filter((a) => a.id in PECAS));
   }, []);
   return <>{alvos.map((a) => createPortal(PECAS[a.id](), a.el, a.id))}</>;

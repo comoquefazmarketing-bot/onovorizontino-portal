@@ -7223,9 +7223,11 @@ const ENDERSON_60_ELENCO_COLETIVA = `
 `;
 
 const ESQUADRAO_CS_FURIA = `
-<p class="m-credito">Especial · análise do Portal O Novorizontino · dados de Liquipedia, HLTV, Dust2, site oficial do FURIA Novorizontino, ge, Sofascore, Transfermarkt e coletiva de 28/12 · Fotos dos jogadores do Tigre: divulgação/FURIA Novorizontino · Arte e gráficos: Portal O Novorizontino</p>
+<p class="m-credito">Especial · análise do Portal O Novorizontino · dados de Liquipedia, HLTV, Dust2, site oficial do FURIA Novorizontino, ge, Sofascore, Transfermarkt e coletiva de 28/12 · Imagem do esquadrão: montagem O Novorizontino com IA, em tom de humor · Fotos dos jogadores do Tigre: divulgação/FURIA Novorizontino · Arte e gráficos: Portal O Novorizontino</p>
 
 <div class="esq-slot" data-esq="intro"></div>
+
+<figure class="m-foto esq-fallback"><img src="/img/materias/esquadrao-cs/abertura-esquadrao-tatico.webp" alt="Montagem com IA: o técnico Enderson Moreira, ao centro com a braçadeira de capitão, e jogadores do FURIA Novorizontino com roupas táticas" loading="lazy" /><figcaption>Montagem com IA, em tom de humor: Enderson Moreira, ao centro, e jogadores do elenco vestidos como um esquadrão tático. Imagem: montagem O Novorizontino com IA</figcaption></figure>
 
 <p>O técnico <strong>Enderson Moreira</strong> não conhecia o Counter-Strike da FURIA até esta segunda-feira (28). Perguntado pelo Portal O Novorizontino na coletiva do Jorjão, em Novo Horizonte, ele foi direto: <em>"Não conhecia, agora conheço."</em> Então o portal resolveu fazer as apresentações do jeito mais completo possível: montando o elenco do <strong>FURIA Novorizontino</strong> como se fosse um esquadrão de CS, função por função, com o time campeão do Major de Singapura como espelho.</p>
 
@@ -7381,7 +7383,7 @@ const ESQUADRAO_CS_FURIA = `
 
 <p>Para escalar o seu esquadrão para a estreia, entre no <a href="/tigre-fc">Tigre FC</a>, o jogo do portal. Todas as falas da coletiva estão em <a href="/noticias/furia-novorizontino-recados-enderson-montemor-coletiva-28-12">os 10 recados de Enderson e Montemor</a>.</p>
 
-<p class="m-credito">Fontes: HLTV ("FURIA crowned PGL Major Singapore champions with 3-1 victory over NAVI", 13/12/2026; "FalleN to continue playing after 2026"); Dust2 (molodoy eleito MVP do Major; FalleN adia a aposentadoria); Liquipedia (elenco, funções, datas de chegada e conquistas da FURIA; perfis de FalleN, molodoy, YEKINDAR, KSCERATO, yuurih, sidde e guerri, conferidos em 28/12/2026); coletiva de Enderson Moreira e Edgard Montemor no Jorjão, 28/12/2026, transmissão da TV FURIA Novorizontino no YouTube; Edgard Montemor em entrevista exclusiva ao portal; Correio (recorde de Enderson); Sofascore (números da Série B 2026); Tudo Sobre Paulista (Criciúma 0 x 1 Novorizontino, 14/11/2026); ge (Bianqui; Gui Negão; contratos); Transfermarkt (Eduardo); MeuSport (Perotti); Gazeta Esportiva e ogol (Carlos Eduardo); Boa Informação (Léo Naldi); site oficial do FURIA Novorizontino (contratos e estreia). Comparações entre jogadores, formação e leitura tática: análise do Portal O Novorizontino. Fotos dos jogadores do Tigre: divulgação/FURIA Novorizontino. Os jogadores de CS aparecem em ilustração tipográfica do portal, sem foto. Arte e gráficos: Portal O Novorizontino.</p>
+<p class="m-credito">Fontes: HLTV ("FURIA crowned PGL Major Singapore champions with 3-1 victory over NAVI", 13/12/2026; "FalleN to continue playing after 2026"); Dust2 (molodoy eleito MVP do Major; FalleN adia a aposentadoria); Liquipedia (elenco, funções, datas de chegada e conquistas da FURIA; perfis de FalleN, molodoy, YEKINDAR, KSCERATO, yuurih, sidde e guerri, conferidos em 28/12/2026); coletiva de Enderson Moreira e Edgard Montemor no Jorjão, 28/12/2026, transmissão da TV FURIA Novorizontino no YouTube; Edgard Montemor em entrevista exclusiva ao portal; Correio (recorde de Enderson); Sofascore (números da Série B 2026); Tudo Sobre Paulista (Criciúma 0 x 1 Novorizontino, 14/11/2026); ge (Bianqui; Gui Negão; contratos); Transfermarkt (Eduardo); MeuSport (Perotti); Gazeta Esportiva e ogol (Carlos Eduardo); Boa Informação (Léo Naldi); site oficial do FURIA Novorizontino (contratos e estreia). Comparações entre jogadores, formação e leitura tática: análise do Portal O Novorizontino. Imagem do esquadrão com roupas táticas: montagem O Novorizontino com IA, em tom de humor. Fotos dos jogadores do Tigre: divulgação/FURIA Novorizontino. Os jogadores de CS aparecem em ilustração tipográfica do portal, sem foto. Arte e gráficos: Portal O Novorizontino.</p>
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
@@ -7401,7 +7403,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: "Redação O Novorizontino",
     imagem_capa: "/img/materias/furia-novorizontino-esquadrao-cs-funcoes-paralelos-furia-campea-major.webp",
     capa_mobile: "/img/materias/furia-novorizontino-esquadrao-cs-funcoes-paralelos-furia-campea-major-mobile.webp",
-    credito_capa: "Fotos: divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    credito_capa: "Imagem: montagem O Novorizontino com IA, em tom de humor · Arte: Portal O Novorizontino",
     criado_em: "2026-12-28T22:40:00-03:00",
     fonte_nome: "HLTV; Liquipedia; Dust2; coletiva de Enderson Moreira e Edgard Montemor (28/12); FURIA Novorizontino; ge; Sofascore",
     fonte_url: "https://www.hltv.org/news/46243/furia-crowned-pgl-major-singapore-champions-with-3-1-victory-over-navi",
