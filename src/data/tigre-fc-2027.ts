@@ -75,6 +75,9 @@ const F = '/tigre-fc/atletas';
 // 22/12/2026: Eduardo (meia, ex-Mirassol), oficial no anúncio do clube de 22/12; contrato e número não divulgados; foto:
 // card "Bem-vindo à FURIA Novorizontino" do clube, recortado e com o fundo removido. Gui Negão segue fora até anúncio oficial.
 // 29/12/2026: Matheus Bianqui renovou em definitivo até dez/2029 (oGol, 28/12; Bem Paraná, 22/12).
+// 29/12/2026: Vinícius (meia-atacante, ex-Náutico), oficial no Instagram do clube em 29/12; contrato e número não divulgados;
+// posição principal ponta esquerda (Transfermarkt), por isso no setor de atacantes; foto: card "Bem-vindo à FURIA Novorizontino"
+// do clube, recortado e com o fundo removido (incluído a pedido do Felipe).
 const a = (id: string, nome: string, posicao: Posicao, numero: number | undefined, status: StatusAtleta, contratoAte: string, extra: Partial<Atleta2027> = {}): Atleta2027 =>
   ({ id, nome, posicao, numero, status, contratoAte, ...extra, foto: extra.foto === undefined ? `${F}/${id}.webp` : (extra.foto || undefined) });
 
@@ -112,6 +115,7 @@ export const ELENCO_2027: Atleta2027[] = [
   // Atacantes
   a('carlos-eduardo', 'Carlos Eduardo', 'ATA', undefined, 'reforco', '', { detalhe: 'Atacante · ex-Mirassol' }),
   a('perotti', 'Perotti', 'ATA', undefined, 'reforco', '2028-12', { detalhe: 'Centroavante · ex-Sport' }),
+  a('vinicius', 'Vinícius', 'ATA', undefined, 'reforco', '', { detalhe: 'Meia-atacante · ex-Náutico' }),
   a('leleti', 'Leleti', 'ATA', undefined, 'integrado', '', { detalhe: 'Atacante · FURIA na Kings League' }),
   a('reidiney', 'Reidiney', 'ATA', undefined, 'definir', '2026-12'),
   a('ronald-barcellos', 'Ronald Barcellos', 'ATA', 7, 'renovado', ''),
