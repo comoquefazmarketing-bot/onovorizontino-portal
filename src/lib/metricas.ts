@@ -3,6 +3,7 @@
 import { createHmac } from 'node:crypto';
 import type { NextRequest } from 'next/server';
 import { sql, sqlTransacao, garantirSchema } from '@/lib/db';
+import { emEconomia, gravarOuAdiar } from '@/lib/economia';
 
 let pronto: Promise<void> | null = null;
 export function garantirMetricas(): Promise<void> {
@@ -49,7 +50,7 @@ const agoraBR = () => {
 };
 
 export async function registrarVisita(req: NextRequest, caminho: string, referrer: string | null) {
-  await garantirMetricas();
+  if (!emEconomia()) await garantirMetricas(); // na economia as tabelas já existem: não acorda o banco
   const { dia, hora } = agoraBR();
   const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || req.headers.get('x-real-ip') || 'anon';
   const vis = createHmac('sha256', process.env.AUTH_SECRET ?? 'tfc-visitas').update(`${dia}|${ip}|${req.headers.get('user-agent') ?? ''}`).digest('base64url').slice(0, 22);
@@ -57,8 +58,8 @@ export async function registrarVisita(req: NextRequest, caminho: string, referre
     { query: `INSERT INTO tfc_visitas (dia, hora, secao, pageviews) VALUES ($1, $2, $3, 1)
               ON CONFLICT (dia, hora, secao) DO UPDATE SET pageviews = tfc_visitas.pageviews + 1`, params: [dia, hora, secaoDe(caminho)] },
     { query: `INSERT INTO tfc_visitas_unicos (dia, visitante) VALUES ($1, $2) ON CONFLICT DO NOTHING`, params: [dia, vis] },
-    { query: `INSERT INTO tfc_visitas_online (visitante, visto_em, caminho) VALUES ($1, now(), $2)
-              ON CONFLICT (visitante) DO UPDATE SET visto_em = now(), caminho = $2`, params: [vis, caminho] },
+    { query: `INSERT INTO tfc_visitas_online (visitante, visto_em, caminho) VALUES ($1, $3::timestamptz, $2)
+              ON CONFLICT (visitante) DO UPDATE SET visto_em = GREATEST(tfc_visitas_online.visto_em, $3::timestamptz), caminho = $2`, params: [vis, caminho, new Date().toISOString()] },
     { query: `INSERT INTO tfc_visitas_paginas (dia, caminho, pageviews) VALUES ($1, $2, 1)
               ON CONFLICT (dia, caminho) DO UPDATE SET pageviews = tfc_visitas_paginas.pageviews + 1`, params: [dia, caminho] },
   ];
@@ -71,7 +72,7 @@ export async function registrarVisita(req: NextRequest, caminho: string, referre
       ON CONFLICT (dia, origem, caminho) DO UPDATE SET entradas = tfc_visitas_entradas.entradas + 1`, params: [dia, o, caminho] });
   }
   if (Math.random() < 0.02) qs.push({ query: `DELETE FROM tfc_visitas_online WHERE visto_em < now() - interval '1 day'` });
-  await sqlTransacao(qs);
+  await gravarOuAdiar(qs);
 }
 
 const n = (v: string | null | undefined) => Number(v ?? 0);

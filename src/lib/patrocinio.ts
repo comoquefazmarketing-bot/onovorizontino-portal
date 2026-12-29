@@ -3,6 +3,7 @@
 import { createHmac } from 'node:crypto';
 import type { NextRequest } from 'next/server';
 import { sql, sqlTransacao, garantirSchema, type Linha } from '@/lib/db';
+import { emEconomia, gravarOuAdiar, lerGuardado } from '@/lib/economia';
 
 /** Espaços vendáveis. A chave vai no banco e nos relatórios; mude só o rótulo. */
 export const ESPACOS: Record<string, string> = {
@@ -61,9 +62,9 @@ function visitante(req: NextRequest, dia: string) {
 }
 
 export async function registrar(req: NextRequest, patrocinador: string, espaco: string, tipo: 'impressao' | 'clique') {
-  await garantirPatrocinio();
+  if (!emEconomia()) await garantirPatrocinio(); // na economia as tabelas já existem
   const dia = hoje();
-  await sqlTransacao([
+  await gravarOuAdiar([
     { query: `INSERT INTO tfc_patro_metricas (dia, patrocinador, espaco, tipo, total) VALUES ($1, $2, $3, $4, 1)
               ON CONFLICT (dia, patrocinador, espaco, tipo) DO UPDATE SET total = tfc_patro_metricas.total + 1`,
       params: [dia, patrocinador, espaco, tipo] },
@@ -73,11 +74,16 @@ export async function registrar(req: NextRequest, patrocinador: string, espaco: 
 }
 
 /** Patrocinador ativo de um espaço (ou null). */
-export async function patrocinadorDoEspaco(espaco: string): Promise<Patrocinador | null> {
+async function patrocinadorDoEspacoBanco(espaco: string): Promise<Patrocinador | null> {
   await garantirPatrocinio();
   const [l] = await sql(`SELECT p.* FROM tfc_patro_espacos e JOIN tfc_patrocinadores p ON p.id = e.patrocinador_id
                          WHERE e.espaco = $1 AND p.ativo`, [espaco]);
   return l ? paraPat(l) : null;
+}
+
+/** Patrocinador ativo de um espaço (ou null). Na economia, guardado por 30 min. */
+export function patrocinadorDoEspaco(espaco: string): Promise<Patrocinador | null> {
+  return lerGuardado(`patro:${espaco}`, () => patrocinadorDoEspacoBanco(espaco));
 }
 
 /** Link de destino de um clique: do cadastro, ou da liga patrocinada. Nunca vem da URL (evita redirecionamento aberto). */

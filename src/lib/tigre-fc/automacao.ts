@@ -3,6 +3,7 @@
 // pelo agendador do GitHub e pelo cron diário da Vercel. Tudo idempotente e protegido por trava no Redis.
 import { sql, garantirSchema } from '@/lib/db';
 import { kv, kvPipeline, kvDisponivel } from '@/lib/kv';
+import { emEconomia, descarregarFila } from '@/lib/economia';
 import { ELENCO_2027, FORMACOES } from '@/data/tigre-fc-2027';
 import { fontesAtivas, type Fonte, type JogoFonte } from './fontes';
 import { avisosDoRankingXp, salvarAvisos } from './social';
@@ -36,7 +37,7 @@ export async function naFaixa(chave: string): Promise<boolean> {
   if (!kvDisponivel) return true;
   const agora = Date.now();
   const h = Number(new Date(agora).toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hourCycle: 'h23' }));
-  const min = h < 7 ? 30 : 15;
+  const min = emEconomia() ? 60 : h < 7 ? 30 : 15; // modo economia até 01/01: 1 rodada por hora
   const faixa = Math.floor(agora / (min * MIN));
   try { return (await kv(['SET', `tfc:faixa:${chave}:${min}:${faixa}`, '1', 'NX', 'EX', min * 120])) === 'OK'; } catch { return true; }
 }
@@ -318,6 +319,8 @@ export async function rodarAutomacao(origem: string) {
   try {
     await garantirSchema();
     await carregarAliases();
+    // Contagens que esperaram no Redis durante o modo economia (banco já está ligado nesta rodada).
+    await descarregarFila().then((n) => { if (n) feito.push(`fila:${n}`); }).catch(() => null);
     if (kvDisponivel) await kvPipeline([['SET', 'tfc:auto:ultimo', new Date().toISOString()], ...(origem === 'http' ? [['SET', 'tfc:auto:ultimo-agendador', new Date().toISOString()]] : [])] as (string | number)[][]).catch(() => null);
     await travarPartidasIniciadas().catch(() => 0);
     const fontes = fontesAtivas();

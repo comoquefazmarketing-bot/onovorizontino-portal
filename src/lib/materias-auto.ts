@@ -1,6 +1,7 @@
 // Matérias geradas automaticamente pelo portal (por enquanto: o resultado de cada jogo do Tigre, no apito final).
 // Ficam no banco (Neon) e entram junto das matérias do código na página da matéria, na lista, nos sitemaps e no e-mail.
 import { sql, sqlTransacao, garantirSchema } from '@/lib/db';
+import { lerGuardado, esquecerGuardado, emEconomia } from '@/lib/economia';
 import { materiasPublicadas, type MateriaEstatica } from '@/data/materias-estaticas';
 
 let pronto: Promise<void> | null = null;
@@ -25,13 +26,17 @@ const paraMateria = (l: Linha): MateriaEstatica => ({
 
 export async function materiasAuto(limite = 60): Promise<MateriaEstatica[]> {
   try {
-    await garantir();
-    return (await sql(`SELECT slug, titulo, categoria, resumo, conteudo, imagem_capa, palavras, criado_em, fonte_nome, fonte_url FROM tfc_materias_auto ORDER BY criado_em DESC LIMIT ${Math.min(500, limite)}`)).map((l) => paraMateria(l as Linha));
+    return await lerGuardado(`mat-auto:${limite}`, async () => { await garantir(); return (await sql(`SELECT slug, titulo, categoria, resumo, conteudo, imagem_capa, palavras, criado_em, fonte_nome, fonte_url FROM tfc_materias_auto ORDER BY criado_em DESC LIMIT ${Math.min(500, limite)}`)).map((l) => paraMateria(l as Linha)); });
   } catch { return []; }
 }
 
 export async function materiaAuto(slug: string): Promise<MateriaEstatica | null> {
   try {
+    // Na economia, procura primeiro na lista guardada (não acorda o banco); senão, lê a matéria.
+    if (emEconomia()) {
+      const guardada = (await materiasAuto(200)).find((m) => m.slug === slug);
+      if (guardada) return guardada;
+    }
     await garantir();
     const [l] = await sql(`SELECT slug, titulo, categoria, resumo, conteudo, imagem_capa, palavras, criado_em, fonte_nome, fonte_url FROM tfc_materias_auto WHERE slug = $1`, [slug]);
     return l ? paraMateria(l as Linha) : null;
@@ -44,6 +49,7 @@ export async function salvarMateriaAuto(m: { slug: string; titulo: string; categ
   const r = await sql(`INSERT INTO tfc_materias_auto (slug, titulo, categoria, resumo, conteudo, imagem_capa, palavras, partida_id, fonte_nome, fonte_url)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) ON CONFLICT DO NOTHING RETURNING slug`,
     [m.slug, m.titulo, m.categoria, m.resumo, m.conteudo, m.imagem, m.palavras.join('|'), m.partidaId, m.fonteNome ?? null, m.fonteUrl ?? null]);
+  if (r.length) esquecerGuardado('mat-auto:');
   return r.length > 0;
 }
 
