@@ -118,3 +118,20 @@ export function inserirLeiaTambem(html: string, itens: Sugestao[], depoisDe = 3)
   if (corte < 0 || total < depoisDe + 2) return html;
   return html.slice(0, corte) + blocoLeiaTambem(itens) + html.slice(corte);
 }
+
+/** Divide a matéria no parágrafo do meio (fora de caixas) para o card da GR Imports. Matéria curta: tudo antes, nada depois. */
+export function dividirNoMeio(html: string, minimo = 6): [string, string] {
+  if (!html) return [html, ''];
+  const re = /<(\/?)([a-z][a-z0-9]*)\b[^>]*?(\/?)>/gi;
+  const fins: number[] = [];
+  let nivel = 0;
+  for (let t = re.exec(html); t; t = re.exec(html)) {
+    const fecha = t[1] === '/', tag = t[2].toLowerCase();
+    if (CAIXAS.has(tag) && !t[3]) nivel = Math.max(0, nivel + (fecha ? -1 : 1));
+    else if (tag === 'p' && fecha && nivel === 0) fins.push(re.lastIndex);
+  }
+  if (fins.length < minimo) return [html, ''];
+  // Depois do "Leia também" (3º parágrafo) e nunca antes do 4º
+  const corte = fins[Math.max(3, Math.floor(fins.length / 2) - 1)];
+  return [html.slice(0, corte), html.slice(corte)];
+}

@@ -28,7 +28,9 @@ import PartidaEncontrada from '@/components/home/PartidaEncontrada';
 import { timeLd } from '@/lib/seo/organizacao';
 import ProximaMateria from '@/components/portal/ProximaMateria';
 import EscaleNoTigre from '@/components/portal/EscaleNoTigre';
-import { sugestoesDaMateria, inserirLeiaTambem, jogadorDaMateria } from '@/lib/sugestoes-materia';
+import { sugestoesDaMateria, inserirLeiaTambem, jogadorDaMateria, dividirNoMeio } from '@/lib/sugestoes-materia';
+import CardGRMateria, { ANCORA_GR } from '@/components/patrocinio/CardGRMateria';
+import TravessiaGR from '@/components/patrocinio/TravessiaGR';
 import { recorteJogador } from '@/data/recortes-jogadores';
 import dynamic from 'next/dynamic';
 
@@ -297,6 +299,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
     ],
   };
 
+  const corpo = dividirNoMeio(inserirLeiaTambem(linkarElenco(desligarLinksAgendados(htmlSeguro(post.conteudo))), sug.leiaTambem));
   return (
     <article className="min-h-screen bg-[#050505] text-white selection:bg-yellow-500 selection:text-black">
       <GoogleRrm />
@@ -428,18 +431,11 @@ export default async function NoticiaSlugPage({ params }: Props) {
           <VideoYoutube id={post.video_youtube} titulo={post.titulo} aoVivo={Boolean(post.video_ao_vivo)} />
         )}
 
-        <div
-          className="materia prose prose-invert prose-lg max-w-none
-            prose-headings:font-black prose-headings:uppercase prose-headings:italic prose-headings:tracking-tighter
-            prose-h2:text-[#F5C400] prose-h2:text-2xl prose-h2:mt-10
-            prose-h3:text-white prose-h3:text-xl
-            prose-p:text-zinc-300 prose-p:leading-relaxed
-            prose-strong:text-white prose-strong:font-black
-            prose-a:text-[#F5C400] prose-a:no-underline hover:prose-a:underline
-            prose-blockquote:border-[#F5C400] prose-blockquote:text-zinc-300
-            prose-img:rounded-xl"
-          dangerouslySetInnerHTML={{ __html: inserirLeiaTambem(linkarElenco(desligarLinksAgendados(htmlSeguro(post.conteudo))), sug.leiaTambem) }}
-        />
+        {/* Texto dividido no meio para o card da GR Imports (2º Patrocinador Oficial; espaço só dela) */}
+        {corpo[0] && <div className={PROSA} dangerouslySetInnerHTML={{ __html: corpo[0] }} />}
+        <CardGRMateria pagina={post.slug} />
+        <TravessiaGR ancora={ANCORA_GR} pagina={post.slug} />
+        {corpo[1] && <div className={PROSA} dangerouslySetInnerHTML={{ __html: corpo[1] }} />}
         <AnuncioAdSense espaco="materia" />
         {seo.enquete && <EnqueteMateria slug={post.slug} pergunta={seo.enquete.pergunta} opcoes={seo.enquete.opcoes} />}
         <MateriaFx />
@@ -576,3 +572,13 @@ export default async function NoticiaSlugPage({ params }: Props) {
     </article>
   );
 }
+
+const PROSA = `materia prose prose-invert prose-lg max-w-none
+  prose-headings:font-black prose-headings:uppercase prose-headings:italic prose-headings:tracking-tighter
+  prose-h2:text-[#F5C400] prose-h2:text-2xl prose-h2:mt-10
+  prose-h3:text-white prose-h3:text-xl
+  prose-p:text-zinc-300 prose-p:leading-relaxed
+  prose-strong:text-white prose-strong:font-black
+  prose-a:text-[#F5C400] prose-a:no-underline hover:prose-a:underline
+  prose-blockquote:border-[#F5C400] prose-blockquote:text-zinc-300
+  prose-img:rounded-xl`;

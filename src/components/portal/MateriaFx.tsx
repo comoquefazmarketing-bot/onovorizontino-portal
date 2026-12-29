@@ -6,16 +6,17 @@ import { useEffect } from 'react';
 
 export default function MateriaFx() {
   useEffect(() => {
-    const raiz = document.querySelector<HTMLElement>('.materia');
-    if (!raiz) return;
+    // A matéria pode vir em duas partes (o card da GR Imports fica no meio)
+    const raizes = Array.from(document.querySelectorAll<HTMLElement>('.materia'));
+    if (!raizes.length) return;
     const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (calmo || !('IntersectionObserver' in window)) return;
 
-    raiz.classList.add('m-fx');
-    const alvos = Array.from(raiz.querySelectorAll<HTMLElement>(':scope > *, .m-cards > *, .m-stats > div, .m-linha > li, .m-chips > *'));
+    raizes.forEach((r) => r.classList.add('m-fx'));
+    const alvos = raizes.flatMap((r) => Array.from(r.querySelectorAll<HTMLElement>(':scope > *, .m-cards > *, .m-stats > div, .m-linha > li, .m-chips > *')));
     alvos.forEach((el) => {
       const irmaos = el.parentElement ? Array.from(el.parentElement.children) : [];
-      const i = el.parentElement === raiz ? 0 : irmaos.indexOf(el);
+      const i = el.parentElement && raizes.includes(el.parentElement) ? 0 : irmaos.indexOf(el);
       el.style.setProperty('--m-i', String(Math.min(i, 14)));
     });
 
@@ -45,7 +46,7 @@ export default function MateriaFx() {
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     alvos.forEach((el) => obs.observe(el));
 
-    const cards = Array.from(raiz.querySelectorAll<HTMLElement>('.m-card'));
+    const cards = raizes.flatMap((r) => Array.from(r.querySelectorAll<HTMLElement>('.m-card')));
     const mover = (ev: PointerEvent) => {
       const c = ev.currentTarget as HTMLElement;
       const r = c.getBoundingClientRect();
