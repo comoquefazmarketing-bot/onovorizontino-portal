@@ -30,6 +30,10 @@ import ProximaMateria from '@/components/portal/ProximaMateria';
 import EscaleNoTigre from '@/components/portal/EscaleNoTigre';
 import { sugestoesDaMateria, inserirLeiaTambem, jogadorDaMateria } from '@/lib/sugestoes-materia';
 import { recorteJogador } from '@/data/recortes-jogadores';
+import dynamic from 'next/dynamic';
+
+// Especiais interativos: o código só carrega na matéria que usa.
+const EsquadraoCs = dynamic(() => import('@/components/portal/especiais/EsquadraoCs'));
 
 const SITE_NAME = 'Portal O Novorizontino';
 const ORG_ID    = 'https://www.onovorizontino.com.br/#organization';
@@ -439,6 +443,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
         <AnuncioAdSense espaco="materia" />
         {seo.enquete && <EnqueteMateria slug={post.slug} pergunta={seo.enquete.pergunta} opcoes={seo.enquete.opcoes} />}
         <MateriaFx />
+        {'especial' in post && post.especial === 'esquadrao-cs' && <EsquadraoCs />}
         <LeituraXp slug={post.slug} />
 
         {/* Da matéria para o jogo: o jogador de quem a matéria fala, já escalado no Tigre FC */}
