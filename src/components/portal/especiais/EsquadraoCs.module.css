@@ -35,7 +35,7 @@
 /* ---------- abertura ---------- */
 .intro {
   position: relative; overflow: hidden; border-radius: 22px; min-height: 640px;
-  padding: 22px 18px 26px; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 22px 18px 22px; display: flex; flex-direction: column; justify-content: flex-end;
   background: radial-gradient(120% 70% at 50% 0%, rgba(245, 196, 0, .2), rgba(0, 0, 0, 0) 60%), #050505;
   border: 1px solid rgba(245, 196, 0, .3); color: #fff; isolation: isolate;
 }
@@ -58,7 +58,7 @@
   background-size: 100% 260%; animation: esq-scan 4s ease-in-out infinite;
 }
 @keyframes esq-scan { 0% { background-position: 0 100%; } 100% { background-position: 0 -60%; } }
-.introTopo { font-size: 10px; font-weight: 900; letter-spacing: .24em; color: #d4d4d8; display: flex; align-items: center; gap: 8px; }
+.introTopo { position: absolute; top: 18px; left: 18px; right: 18px; font-size: 10px; font-weight: 900; letter-spacing: .24em; color: #d4d4d8; display: flex; align-items: center; gap: 8px; }
 .ponto { width: 8px; height: 8px; border-radius: 50%; background: #F5C400; box-shadow: 0 0 12px #F5C400; animation: esq-pisca 1.2s infinite; }
 @keyframes esq-pisca { 50% { opacity: .25; } }
 .carregando {
@@ -291,7 +291,8 @@
 
 @media (min-width: 768px) {
   .bloco { padding: 28px 28px 22px; }
-  .intro { min-height: 560px; padding: 32px; }
+  .intro { min-height: 720px; padding: 32px; }
+  .introTopo { top: 28px; left: 32px; right: 32px; }
   .duo { grid-template-columns: 1fr 1fr; }
   .slide { flex-basis: 300px; }
   .tlTrilho { height: 200px; }
