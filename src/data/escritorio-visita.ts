@@ -44,7 +44,7 @@ export const EQUIPE_VISITA: Visitado[] = [
   { id: 'guinegao', setor: 'apuracao', nome: 'Gil', cargo: 'Olheiro', numero: 19, cor: '#F87171', acessorio: 'luneta', aparencia: 22, baloes: ['De olho nos anúncios oficiais...'] },
 ];
 
-/** Os seis especialistas dos dois mezaninos. */
+/** Os especialistas dos dois mezaninos e o CFO. */
 export const ESPECIALISTAS: { id: string; nome: string; cor: string; titulo: string; baloes: string[] }[] = [
   { id: 'gs-design', nome: 'Kenji', cor: '#EF4444', titulo: 'Game Design & Física WebGL', baloes: ['Simulando física de faltas no Tigre FC...', 'Calibrando o goleiro do Pênalti no Jorjão...'] },
   { id: 'gs-arte', nome: 'Chloe', cor: '#EC4899', titulo: 'Arte, Branding & 3D', baloes: ['Iluminando o Jorjão em 3D...', 'Refinando as cartas do Tigre FC...'] },
@@ -52,6 +52,7 @@ export const ESPECIALISTAS: { id: string; nome: string; cor: string; titulo: str
   { id: 'mkt-exposicao', nome: 'Maya', cor: '#B829FF', titulo: 'Exposição & Valor de Mídia', baloes: ['Calculando alcance de mídia...'] },
   { id: 'mkt-conversao', nome: 'Léo', cor: '#22C55E', titulo: 'Conversão & Horários de Pico', baloes: ['Estudando os horários de pico da torcida...'] },
   { id: 'mkt-contas', nome: 'Breno', cor: '#F5C400', titulo: 'Inteligência de Mídia & Métricas', baloes: ['Desenhando uma nova ativação para parceiros...'] },
+  { id: 'cfo', nome: 'Victor', cor: '#10B981', titulo: 'Diretoria Financeira', baloes: ['Planejando os próximos passos do projeto...'] },
 ];
 
 const apresenta = (prefixo: string) => ESPECIALISTAS.filter((e) => e.id.startsWith(prefixo)).map((e) => `${e.nome}: ${e.titulo}`).join(' · ');
@@ -63,4 +64,5 @@ export const PASSEIO: { id: string; nome: string; faz: string }[] = [
   ...SETORES_VISITA.filter((s) => s.id === 'redacao' || s.id === 'operacoes'),
   { id: 'marketing', nome: 'Marketing & Hype', faz: `Onde marcas, dados e torcida se encontram. ${apresenta('mkt-')}` },
   ...SETORES_VISITA.filter((s) => s.id === 'conteudo' || s.id === 'apuracao'),
+  { id: 'cfo', nome: 'Diretoria Financeira', faz: 'A sala onde cada plano é pesado antes de sair do papel.' },
 ];

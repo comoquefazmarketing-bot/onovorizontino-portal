@@ -82,7 +82,7 @@ export default function SalaReuniao({ demo, aoMudar, aoAprovar, reunir }: { demo
       <h2 className="text-2xl font-black uppercase italic">Reunião Geral</h2>
       <ul className="mt-3 grid grid-cols-2 gap-2 text-xs">{LIDERES.map((l) => <li key={l.id} className="flex items-center gap-2"><i aria-hidden className="h-3 w-3 shrink-0 rounded-full" style={{ background: l.cor }} /><span><b>{l.nome}</b><br />{l.cargo}</span></li>)}</ul>
 
-      <p className="mt-3 text-xs text-zinc-600">No debate também entram especialistas: {CONVIDADOS.map((c) => c.nome).join(', ')}.</p>
+      <p className="mt-3 text-xs text-zinc-600">No debate também entram especialistas: {CONVIDADOS.map((c) => c.nome).join(', ')}. Victor (CFO) valida o custo e o retorno antes da ata.</p>
 
       <form className="mt-4" onSubmit={(e) => { e.preventDefault(); if (!vivo) convocar(); }}>
         <label className="text-xs font-bold">Pauta (opcional)

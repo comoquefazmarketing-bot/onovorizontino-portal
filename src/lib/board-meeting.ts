@@ -1,6 +1,6 @@
 // Reunião Executiva Autônoma: os quatro líderes deliberam com os números reais do dia e a ata fica em board_meetings (Neon).
 // Gatilhos: diária (9h de Brasília), pauta quente (matéria nova ou alerta do Radar, no máximo 1 a cada 4 h) e manual.
-// Três rodadas: pitches, debate cruzado e ata final. São 6 chamadas de IA por reunião, dentro do teto diário de ia.ts. Sem IA não há reunião: nenhum diálogo pronto é inventado.
+// Três rodadas: pitches, debate cruzado e ata final. São 7 chamadas de IA por reunião, dentro do teto diário de ia.ts. Sem IA não há reunião: nenhum diálogo pronto é inventado.
 // Nada aqui publica nem posta: a ideia só vira tarefa quando o Felipe aprova no escritório.
 import { randomBytes } from 'node:crypto';
 import { sql, sqlTransacao, garantirSchema, type Linha } from '@/lib/db';
@@ -14,7 +14,7 @@ import { DIRETRIZ_GLOBAL, MODELO_ELITE, PERSONAS } from '@/lib/agents/elite-pers
 import { garantirMetricas } from '@/lib/metricas';
 import { emailConfigurado, enviarEmail, esc, SITE } from '@/lib/email';
 import { K_DIRECOES, acionar, avisoExecucao, type Direcao } from '@/lib/escritorio-fila';
-import { LIDERES, CONVIDADOS, MESA, GATILHOS, type Fala, type Gatilho, type Ideia, type LiderId, type Reuniao } from '@/data/board-lideres';
+import { LIDERES, CONVIDADOS, CFO_MESA, MESA, GATILHOS, type Fala, type Gatilho, type Ideia, type LiderId, type Reuniao } from '@/data/board-lideres';
 
 const EMAIL_ATA = 'comoquefazmarketing@gmail.com';
 const INTERVALO_QUENTE_H = 4;
@@ -161,11 +161,21 @@ Responda só JSON {"falas":[{"lider":"tech","texto":"..."}]}.`, `${base}\n\nPITC
     if (debate.length < 3) return await semIa(p.gatilho);
     for (const x of debate) { const fala: Fala = { lider: x.lider as LiderId, texto: limpo(x.texto, 600), rodada: 2 }; falas.push(fala); p.ao?.({ tipo: 'fala', fala }); }
 
+    // O CFO é voz obrigatória: sem o parecer dele não há ata
+    p.ao?.({ tipo: 'pensando', lider: CFO_MESA.id });
+    const cfo = await perguntarJson<{ fala?: string }>(`${REGRAS}
+Você é ${PERSONAS.victor}
+Valide o custo contra o retorno de cada proposta da mesa antes da aprovação: diga o que aprova, o que aprova com condição e o que veta, e a receita que paga cada uma. De 60 a 130 palavras. Responda só JSON {"fala":"..."}.`,
+    `${base}\n\nCONVERSA\n${ata()}`, { maxTokens: 1500, timeoutMs: 30000, temperatura: 0.5, modelo: MODELO_ELITE, exclusivo: true });
+    const parecer = limpo(cfo?.fala, 1200);
+    if (parecer.length < 20) return await semIa(p.gatilho);
+    const falaCfo: Fala = { lider: CFO_MESA.id, texto: parecer, rodada: 2 }; falas.push(falaCfo); p.ao?.({ tipo: 'fala', fala: falaCfo });
+
     p.ao?.({ tipo: 'rodada', n: 3 });
     const f = await perguntarJson<{ fechamento?: string; ideias?: { titulo?: string; descricao?: string; lider?: string; tipo?: string }[]; resumo?: string }>(`${REGRAS}
 Escreva a ata final da mesa. ${missao}
 1. "fechamento": a Duda encerra em até 50 palavras, dizendo o que a mesa aprovou e o que ficou de fora.
-2. "ideias": de 2 a 4 ideias aprovadas no debate, já com os ajustes pedidos. "titulo" até 70 caracteres; "descricao" em até 60 palavras, com o primeiro passo; "lider" responsável; "tipo": "produto", "minigame", "conteúdo" ou "comercial".
+2. "ideias": de 1 a 4 ideias aprovadas no debate e no parecer do Victor (CFO), já com os ajustes pedidos. O que ele vetou não entra; cada descrição diz o custo e a receita que o paga. "titulo" até 70 caracteres; "descricao" em até 60 palavras, com o primeiro passo; "lider" responsável; "tipo": "produto", "minigame", "conteúdo" ou "comercial".
 3. "resumo": a decisão em até 60 palavras.
 Mesa: ${nomes}.
 Responda só JSON {"fechamento":"...","ideias":[{"titulo":"...","descricao":"...","lider":"tech","tipo":"produto"}],"resumo":"..."}.`,

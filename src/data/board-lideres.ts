@@ -19,7 +19,9 @@ export const CONVIDADOS = [
   { id: 'maya', nome: 'Maya', cargo: 'Exposição e EMV', cor: '#D946EF', agente: null, setor: 'conteudo' as SetorId, foco: 'exposição e valor equivalente de mídia' },
   { id: 'leo', nome: 'Léo', cargo: 'Conversão e Pico', cor: '#22C55E', agente: null, setor: 'conteudo' as SetorId, foco: 'cliques e horários de pico' },
 ] as const;
-export const MESA = [...LIDERES, ...CONVIDADOS];
+/** Voz obrigatória: valida custo x retorno de cada proposta antes da ata. */
+export const CFO_MESA = { id: 'cfo', nome: 'Victor', cargo: 'CFO & ROI', cor: '#10B981', agente: null, setor: 'diretoria' as SetorId, foco: 'custo, retorno, payback e de onde vem a receita' } as const;
+export const MESA = [...LIDERES, ...CONVIDADOS, CFO_MESA];
 export type LiderId = (typeof MESA)[number]['id'];
 export type Gatilho = 'daily_auto' | 'hot_news' | 'manual';
 /** Rodadas: 1 pitches, 2 debate cruzado, 3 ata final. Atas antigas não têm rodada. */

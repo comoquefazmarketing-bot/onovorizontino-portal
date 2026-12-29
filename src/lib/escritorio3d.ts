@@ -7,6 +7,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import type { AgenteEscritorio, Acessorio, SetorId, Uniforme } from '@/data/escritorio';
 import { MARKETING, uniformeDe } from '@/data/escritorio-base';
 import { montarGameStudio } from './escritorio3d-studio';
+import { montarSalaCfo } from './escritorio3d-cfo';
 
 /** escala (25/12): agente que só espera a vez (rotina com horário, jogo marcado); conta como em campo. Amarelo (aguardando) fica só para o que espera o Felipe. */
 export type StatusAgente = 'trabalhando' | 'escala' | 'parado' | 'erro' | 'aguardando';
@@ -1304,6 +1305,8 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
 
   // ── Mezanino do Game Studio (28/12), na parede esquerda: escritorio3d-studio.ts ──
   const studio = montarGameStudio(cena, { mat, aco, canvasTex, montarPosto, G, fachada: fachadaTex, solo: SOLO, logo: logoTfc }); salasAlvo.push(studio.alvo);
+  const cfo = montarSalaCfo(cena, { mat, canvasTex, montarPosto, G, solo: SOLO });
+  salasAlvo.push(cfo.alvo);
 
   const raios: THREE.Mesh[] = [];
 
@@ -1363,6 +1366,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     entrada: { pos: new THREE.Vector3(-9, celular ? 9 : 6, celular ? 3 : 1.5), alvo: new THREE.Vector3(-11.2, celular ? 0.3 : 1.2, -13) },
     marketing: { pos: new THREE.Vector3(celular ? 12.8 : 18.3, celular ? 19 : 16, celular ? -2 : -4.5), alvo: new THREE.Vector3(celular ? 8.6 : 12.8, celular ? -1.5 : 3.6, celular ? -18 : -20.6) },
     studio: { pos: new THREE.Vector3(celular ? -9 : -10.5, celular ? 19 : 16, celular ? 2.5 : 1), alvo: new THREE.Vector3(celular ? -25 : -27.6, celular ? -1.5 : 3.6, celular ? -0.5 : -5) },
+    cfo: { pos: new THREE.Vector3(26.9, celular ? 12 : 7.5, celular ? 1 : -3), alvo: new THREE.Vector3(26.9, celular ? -1 : 0.9, -13) },
     frentechefe: { pos: new THREE.Vector3(16, celular ? 12 : 8, 1.5), alvo: new THREE.Vector3(17, 0.8, -9) },
   };
   for (const [id, c] of Object.entries(centrosSetor)) VISTAS[id] = { pos: new THREE.Vector3(c.x, celular ? 15 : 9.5, c.z + (celular ? 9 : 11)), alvo: new THREE.Vector3(c.x, celular ? -1 : 0.8, c.z - 2) };
@@ -1390,7 +1394,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
 
   // ── Toque ──
   const ray = new THREE.Raycaster(); const ponteiro = new THREE.Vector2();
-  const alvos = [...postos.map((p) => p.alvoClique), ...equipeMkt.map((p) => p.alvoClique), ...studio.equipe.map((p) => p.alvoClique), ...salasAlvo, alvoTelao, alvoOrg];
+  const alvos = [...postos.map((p) => p.alvoClique), ...equipeMkt.map((p) => p.alvoClique), ...studio.equipe.map((p) => p.alvoClique), cfo.posto.alvoClique, ...salasAlvo, alvoTelao, alvoOrg];
   let toqueIni: { x: number; y: number; t: number } | null = null;
   const onDown = (e: PointerEvent) => { toqueIni = { x: e.clientX, y: e.clientY, t: performance.now() }; };
   const onUp = (e: PointerEvent) => {
@@ -1452,6 +1456,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     bolaMesa.rotation.y += dt * 0.8; taca.rotation.y = Math.sin(t * 0.5) * 0.3;
     for (const r of raios) { const f = r.userData.f as number; r.rotation.y = t * (0.5 + (f % 3) * 0.2); r.position.y += Math.sin(t * 1.1 + f) * 0.002; }
     studio.animar(t);
+    cfo.animar(t);
     for (const p of equipeMkt) {
       const f = t + p.fase; p.bracoE.rotation.x = -1.2 + Math.sin(f * 14) * 0.12; p.bracoD.rotation.x = -1.2 + Math.cos(f * 13) * 0.12;
       p.cabeca.rotation.y = Math.sin(f * 0.6) * 0.35; p.olhos.forEach((o) => (o.scale.y = (f % 4.3) < 0.12 ? 0.1 : 1));
@@ -1535,6 +1540,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       for (const p of postos) projetar(p.id, p.ancora, 200);
       projetar('chefe', ancoraChefe, 200);
       projetar('reuniao', ancoraReu, 200);
+      projetar('cfo', cfo.posto.ancora, 200);
       // de longe os três crachás de cada mezanino se abrem para não ficar um sobre o outro
       const longe = camera.position.distanceTo(controles.target) > 45;
       equipeMkt.forEach((p, i) => projetar(p.ancora.userData.id, p.ancora, 200, longe && !celular ? (i - 1) * 62 : 0, longe && celular ? (i - 1) * 12 : 0));

@@ -40,7 +40,7 @@ export type AgenteEscritorio = {
   acao?: { id: AcaoRealId; rotulo: string; explica: string };
 };
 
-export { UNIFORME_BRANCO, uniformeDe, GAME_STUDIO, MARKETING, type Uniforme } from './escritorio-base';
+export { UNIFORME_BRANCO, uniformeDe, GAME_STUDIO, MARKETING, CFO, type Uniforme } from './escritorio-base';
 
 export const RETRATO_CLAUDE = '22/12/2026, 13h';
 

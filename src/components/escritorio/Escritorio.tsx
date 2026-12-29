@@ -4,7 +4,7 @@
 // uma vez ao abrir e quando o chefe toca em "Atualizar" (sem polling). Os comandos de voz só movem a equipe na cena.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, VAGAS, type AgenteEscritorio, GAME_STUDIO, MARKETING } from '@/data/escritorio';
+import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, VAGAS, type AgenteEscritorio, GAME_STUDIO, MARKETING, CFO } from '@/data/escritorio';
 import { HABILIDADES, MEMORIA } from '@/data/escritorio-memoria';
 import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d';
 import { interpretar, interpretarPedido } from './comandos';
@@ -331,6 +331,8 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           <button key={m.id} ref={(e) => { etiquetas.current[m.id] = e; }} type="button" onClick={() => abrir(m.id)}
             className="absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 bg-black px-1.5 py-0.5 text-left text-[10px] font-black leading-tight shadow-md transition-opacity sm:px-2 sm:text-[13px]" style={{ opacity: 0, borderColor: m.cor, color: m.cor }}>★ {m.nome}<span className="block text-[9px] text-white sm:text-[10px]">{m.cargo}</span></button>
         ))}
+        <button ref={(e) => { etiquetas.current.cfo = e; }} type="button" onClick={() => abrir('cfo')} style={{ opacity: 0 }}
+          className="absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 border-black bg-[#10B981] px-2 py-0.5 text-[10px] font-black text-black shadow-md transition-opacity sm:text-[13px]">★ {CFO.nome} ({CFO.cargo})</button>
         <button ref={(e) => { etiquetas.current.reuniao = e; }} type="button" onClick={() => abrir('reuniao')} style={{ opacity: 0 }}
           className={`absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 px-2 py-1 text-[11px] font-black shadow-lg sm:text-[13px] ${atasNovas ? 'border-[#7cff3a] bg-black text-[#7cff3a] shadow-[0_0_18px_#7cff3a]' : 'border-black bg-white text-black'}`}>
           {atasNovas > 0 && <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#7cff3a] motion-safe:animate-pulse" />}{atasNovas ? 'Nova Ata Disponível' : 'Sala de Reunião'}</button>
@@ -363,6 +365,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
           <Chip forte onClick={() => abrir('reuniao')}>📢 Convocar Reunião Geral</Chip>
           <Chip forte onClick={() => abrir('marketing')}>💰 Marketing & Patrocínios</Chip>
           <Chip forte onClick={() => abrir('studio')}>🎮 Game Studio</Chip>
+          <Chip forte onClick={() => abrir('cfo')}>💰 Financeiro & ROI</Chip>
           <Chip onClick={() => vista('geral')}>Visão geral</Chip>
           <Chip onClick={() => { setSel(null); setJogo(false); setModo(modo === 'foto' ? '3d' : 'foto'); }}>{modo === 'foto' ? '🧊 Ver em 3D' : '📷 Ver foto realista'}</Chip>
           <Chip forte onClick={() => abrir('chefe')}>♛ Minha sala</Chip>
@@ -521,6 +524,10 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
         <p className="text-xs font-black text-yellow-700">Jogos, arte e temporadas do Tigre FC</p><h2 className="mb-3 text-2xl font-black uppercase italic">Game Studio</h2>
         <ChatMarketing demo={demo} quem={gs} trocar={setGs} />
         <p className="mt-3 text-xs text-zinc-600">As respostas são propostas escritas por IA. Nada é criado nem publicado por aqui.</p></Painel>}
+      {sel === 'cfo' && <Painel fechar={() => vista('geral')} largo>
+        <p className="text-xs font-black text-emerald-700">Diretoria Financeira & ROI</p><h2 className="mb-3 text-2xl font-black uppercase italic">★ Victor · CFO</h2>
+        <ChatMarketing demo={demo} quem="cfo" trocar={() => undefined} />
+        <p className="mt-3 text-xs text-zinc-600">Análise escrita por IA. Nada é comprado, contratado nem publicado por aqui.</p></Painel>}
       {sel === 'marketing' && <Painel fechar={() => vista('geral')} largo><SetorMarketing demo={demo} quem={mkt} trocar={setMkt} /></Painel>}
 
       {sel === 'reuniao' && <Painel fechar={() => vista('geral')} largo><SalaReuniao demo={demo} aoMudar={setAtasNovas} aoAprovar={ler}

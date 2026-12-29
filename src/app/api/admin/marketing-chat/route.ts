@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import { dentroDoLimite } from '@/lib/seguranca';
-import { MARKETING, GAME_STUDIO } from '@/data/escritorio';
+import { MARKETING, GAME_STUDIO, CFO } from '@/data/escritorio';
 import { conversar } from '@/lib/marketing-chat';
 
 export const dynamic = 'force-dynamic';
@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
   const s = lerSessao(req);
   if (!s || !ehAdmin(s.email)) return falha('Só o admin.', 403);
   const c = (await req.json().catch(() => ({}))) as { quem?: string; marca?: string; mensagens?: { de?: unknown; texto?: unknown }[] };
-  const ids = [...MARKETING, ...GAME_STUDIO].map((m) => m.id);
+  const ids = [...MARKETING, ...GAME_STUDIO, CFO].map((m) => m.id);
   if (c.quem !== 'setor' && c.quem !== 'studio' && !ids.includes(String(c.quem))) return falha('Especialista desconhecido.', 400);
   const historico = (Array.isArray(c.mensagens) ? c.mensagens : []).slice(-12)
     .map((m) => ({ de: ids.includes(String(m?.de)) ? String(m.de) : 'felipe', texto: String(m?.texto ?? '').trim().slice(0, 6000) })).filter((m) => m.texto);

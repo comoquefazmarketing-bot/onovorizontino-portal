@@ -19,3 +19,6 @@ export const MARKETING = [
   { id: 'mkt-conversao', nome: 'Léo', cargo: 'Conversão & Pico', cor: '#22C55E' },
   { id: 'mkt-contas', nome: 'Breno', cargo: 'Diretor de Contas', cor: '#F5C400' },
 ];
+
+/** Diretoria Financeira (29/12): sala própria no canto superior direito (escritorio3d-cfo.ts). */
+export const CFO = { id: 'cfo', nome: 'Victor', cargo: 'CFO & ROI', cor: '#10B981' };
