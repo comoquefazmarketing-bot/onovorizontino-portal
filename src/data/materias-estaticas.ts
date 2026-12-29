@@ -7659,7 +7659,7 @@ const VILA_NOVA_REFORCOS_PROMOVIDOS = `
 `;
 
 const GUI_NEGAO_VENDA = `
-<p class="m-credito">Mercado · informações de UOL, Meu Timão, Identidade Corinthiana, ge, Bolavip e Itatiaia · Foto do jogador: reprodução</p>
+<p class="m-credito">Mercado · informações de UOL, Itatiaia, Meu Timão, Identidade Corinthiana, ge e Bolavip · Foto do jogador: reprodução</p>
 
 <p>O caso <strong>Gui Negão</strong> mudou de rumo mais uma vez, e agora o destino que aparece mais perto é a Turquia. Segundo o <strong>UOL</strong>, em reportagem de Fábio Lázaro publicada nesta terça-feira (29), às 14h04, o Corinthians negocia a <strong>venda</strong> do atacante de 19 anos ao <strong>Erzurumspor</strong> por <strong>US$ 4 milhões</strong>, cerca de <strong>R$ 22,7 milhões</strong> na cotação usada pelo site.</p>
 
@@ -7675,7 +7675,7 @@ const GUI_NEGAO_VENDA = `
 
 <div class="m-painel">
   <h3>Situação em 29/12, à noite</h3>
-  <p><b>O Corinthians negocia a venda de Gui Negão ao Erzurumspor, segundo o UOL.</b> O Meu Timão diz que os turcos preparam uma segunda proposta, e a Identidade Corinthiana fala em compra obrigatória já prevista nos termos. O negócio não está fechado. <b>Sem nota oficial</b> de Corinthians ou FURIA Novorizontino. O portal trata o caso como negociação em andamento.</p>
+  <p><b>O Corinthians negocia a venda de Gui Negão ao Erzurumspor, segundo o UOL.</b> O Meu Timão diz que os turcos preparam uma segunda proposta, e a Identidade Corinthiana fala em compra obrigatória já prevista nos termos. A Itatiaia, porém, diz que o Corinthians ainda não definiu o futuro do atacante e que o Tigre segue entre os três interessados. O negócio não está fechado. <b>Sem nota oficial</b> de Corinthians ou FURIA Novorizontino. O portal trata o caso como negociação em andamento.</p>
 </div>
 
 <h2>O que o UOL publicou</h2>
@@ -7695,12 +7695,18 @@ const GUI_NEGAO_VENDA = `
   <tbody>
     <tr class="m-destaque"><td>UOL (14h04)</td><td>Venda em definitivo</td><td>US$ 4 milhões (R$ 22,7 milhões)</td></tr>
     <tr><td>Meu Timão (14h57)</td><td>Segunda proposta: empréstimo com obrigação de compra</td><td>€ 3,5 milhões (R$ 21,14 milhões)</td></tr>
+    <tr><td>Itatiaia (14h28)</td><td>Sem definição; três clubes na disputa, incluindo o Tigre; propostas podem mudar</td><td>Não informado</td></tr>
     <tr><td>Identidade Corinthiana (15h05)</td><td>Empréstimo com compra obrigatória em julho de 2027; o Corinthians tenta antecipar a venda para esta janela</td><td>US$ 4 milhões (cerca de R$ 22 milhões)</td></tr>
   </tbody>
 </table>
 <p class="m-credito">Valores em real conforme a conversão de cada veículo. Nenhum dos clubes confirmou os números.</p>
-<p>As três versões têm um ponto em comum: o dinheiro deixa de ser uma opção e passa a ser garantido. Na proposta original, revelada pela Identidade Corinthiana e confirmada pelo ge em 23 de dezembro, o Erzurumspor pagaria cerca de US$ 100 mil pelo empréstimo, e a compra por 3,5 milhões de euros seria apenas uma opção. Os valores citados agora também são próximos entre si: 3,5 milhões de euros e 4 milhões de dólares ficam na faixa de R$ 21 milhões a R$ 23 milhões, nas conversões publicadas.</p>
+<p>As versões do UOL, do Meu Timão e da Identidade Corinthiana têm um ponto em comum: o dinheiro deixa de ser uma opção e passa a ser garantido. Na proposta original, revelada pela Identidade Corinthiana e confirmada pelo ge em 23 de dezembro, o Erzurumspor pagaria cerca de US$ 100 mil pelo empréstimo, e a compra por 3,5 milhões de euros seria apenas uma opção. Os valores citados agora também são próximos entre si: 3,5 milhões de euros e 4 milhões de dólares ficam na faixa de R$ 21 milhões a R$ 23 milhões, nas conversões publicadas.</p>
 <p>A diferença entre as versões está no momento do pagamento. Segundo a Identidade Corinthiana, a compra obrigatória já está prevista nos termos avançados para julho de 2027, e o Corinthians tenta transformar o acordo em venda definitiva agora, para receber o dinheiro antes. A janela internacional de transferências abre em 4 de janeiro, segundo o site.</p>
+
+<h2>A versão da Itatiaia: ainda sem definição</h2>
+<p>Nem todo mundo dá o negócio como encaminhado. Às 14h28, poucos minutos depois do UOL, a Itatiaia publicou, em texto de Iúri Medeiros, que o Corinthians "ainda não tem uma definição" sobre o futuro do atacante e que os clubes interessados pressionam por um desfecho.</p>
+<p>Segundo a rádio, os representantes de Gui Negão se reuniram com a diretoria corintiana na segunda-feira (28). O clube, que no início era favorável à saída, recuou por causa das poucas opções no ataque, enquanto o jogador quer sair para ter mais minutos. Para a Itatiaia, três equipes ainda disputam a contratação: <strong>Internacional, FURIA Novorizontino e Erzurumspor</strong>.</p>
+<p>A Itatiaia acrescenta dois pontos que vão pesar nos próximos dias. Os clubes e o estafe querem uma definição antes do Réveillon e não descartam mudar os moldes das propostas. E, se decidir negociar, o Corinthians vai buscar as condições mais vantajosas financeiramente. Na prática, isso favorece quem pode pagar mais, mas mantém o Tigre formalmente na disputa.</p>
 
 <h2>O que o FURIA Novorizontino disse</h2>
 <p>A notícia chega um dia depois de o clube falar publicamente sobre o atacante pela primeira vez. Na coletiva desta segunda-feira (28), no Jorjão, o executivo de futebol <strong>Edgard Montemor</strong> confirmou as conversas e reconheceu a concorrência, segundo o ge:</p>
@@ -7716,6 +7722,7 @@ const GUI_NEGAO_VENDA = `
   <p><b>25/12</b> Janikian diz ao Time do Povo que Gui Negão joga no Corinthians em 2027, segundo o Bolavip.</p>
   <p><b>28/12</b> Montemor confirma, na coletiva, que o Tigre conversa com o Corinthians, mas que a negociação "não é tão simples".</p>
   <p><b>29/12, 14h04</b> O UOL publica que o Corinthians negocia a venda ao Erzurumspor por US$ 4 milhões.</p>
+  <p><b>29/12, 14h28</b> A Itatiaia diz que o Corinthians ainda não definiu o futuro do atacante e que o Tigre segue entre os três interessados.</p>
   <p><b>29/12, 14h57</b> O Meu Timão diz que os turcos preparam uma segunda proposta, com obrigação de compra.</p>
   <p><b>4/1</b> Posse de Janikian e abertura da janela internacional.</p>
   <p><b>9/1, 16h</b> Corinthians x FURIA Novorizontino, na Neo Química Arena, pela estreia do Paulistão.</p>
@@ -7723,7 +7730,7 @@ const GUI_NEGAO_VENDA = `
 <p class="m-credito">Linha do tempo montada pelo portal com as datas publicadas por cada veículo.</p>
 
 <h2>O que muda para o FURIA Novorizontino</h2>
-<p>Se a venda se confirmar, o Tigre vai perder o nome que o próprio executivo descreveu como alguém que "agregaria" ao jeito de jogar de Enderson. A disputa deixou de ser entre ofertas de empréstimo. De um lado, o FURIA Novorizontino oferecia R$ 1 milhão por um ano, sem opção de compra. Do outro, segundo o UOL, o Erzurumspor vai pagar cerca de R$ 22,7 milhões pelo jogador. A diferença é de mais de 22 vezes, e nenhum clube brasileiro que procurava um empréstimo consegue competir com uma venda.</p>
+<p>Se a venda se confirmar, como apontam o UOL, o Meu Timão e a Identidade Corinthiana, o Tigre vai perder o nome que o próprio executivo descreveu como alguém que "agregaria" ao jeito de jogar de Enderson. A disputa deixou de ser entre ofertas de empréstimo. De um lado, o FURIA Novorizontino oferecia R$ 1 milhão por um ano, sem opção de compra. Do outro, segundo o UOL, o Erzurumspor vai pagar cerca de R$ 22,7 milhões pelo jogador. A diferença é de mais de 22 vezes, e nenhum clube brasileiro que procurava um empréstimo consegue competir com uma venda.</p>
 <p>O ataque é justamente o setor que mais mudou no elenco. Segundo o ge, o Tigre perdeu nomes importantes do setor ofensivo, como Robson, Rômulo e Nicolas Careca, e manteve cerca de 60% do grupo campeão da Série B. Ao ge, Enderson disse que o time vai começar 2027 "com uma seta apontada" como um dos prováveis rebaixados e que vai "lutar muito contra isso".</p>
 <p>O mercado do Tigre, porém, não parou. Também nesta terça, o ge informou que o FURIA Novorizontino encaminhou a contratação do atacante <strong>Vinícius</strong>, de 33 anos, artilheiro do Náutico em 2026, com 12 gols e quatro assistências em 38 jogos. Segundo o ge, ele chega sem custos. É um perfil diferente do de Gui Negão: experiente e pronto, em vez de jovem e em desenvolvimento.</p>
 
@@ -7773,11 +7780,12 @@ const GUI_NEGAO_VENDA = `
 </div>
 
 <h2>Os cenários daqui para frente</h2>
-<p>O portal vê três caminhos. São leituras com base no que foi publicado, e não informações de bastidor:</p>
+<p>O portal vê quatro caminhos. São leituras com base no que foi publicado, e não informações de bastidor:</p>
 <ol>
   <li><b>A venda sai nesta janela.</b> É o que o Corinthians busca, segundo o UOL e a Identidade Corinthiana. O anúncio pode vir antes da posse de Janikian ou logo depois, com a abertura da janela em 4 de janeiro.</li>
   <li><b>Empréstimo com compra obrigatória.</b> Se não der para antecipar, o atacante vai para a Turquia por empréstimo e a compra fica para julho de 2027, segundo a Identidade Corinthiana. Para o Tigre, o resultado é o mesmo.</li>
-  <li><b>Nova reviravolta.</b> A nova gestão pode rever o negócio depois da posse, como a fala de Janikian em 25/12 sugeria. Só nesse caso o FURIA Novorizontino voltaria a ter chance, e mesmo assim dependeria de o jogador aceitar.</li>
+  <li><b>O Tigre muda a proposta.</b> A Itatiaia diz que os interessados não descartam alterar os moldes das ofertas até o Réveillon. Para o FURIA Novorizontino competir, teria de oferecer algo perto de uma compra, o que nenhum relato indica até agora.</li>
+  <li><b>Nova reviravolta.</b> A nova gestão pode rever o negócio depois da posse, como a fala de Janikian em 25/12 sugeria. Nesse caso, o FURIA Novorizontino ganharia mais chance, e mesmo assim dependeria de o jogador aceitar.</li>
 </ol>
 
 <h2>Análise do portal</h2>
@@ -7790,6 +7798,7 @@ const GUI_NEGAO_VENDA = `
 <ul>
   <li>Nota oficial do Corinthians, do Erzurumspor ou do FURIA Novorizontino.</li>
   <li>O formato final: venda definitiva agora ou empréstimo com compra obrigatória em julho.</li>
+  <li>Se o FURIA Novorizontino vai mudar a proposta, como a Itatiaia diz que os interessados não descartam.</li>
   <li>O valor exato e a moeda: US$ 4 milhões (UOL e Identidade Corinthiana) ou 3,5 milhões de euros (Meu Timão).</li>
   <li>A posição da nova diretoria, que assume em 4 de janeiro, depois da fala de Janikian em 25/12.</li>
 </ul>
@@ -7801,6 +7810,7 @@ const GUI_NEGAO_VENDA = `
   <li>Identidade Corinthiana, Geovanna Thomaz, 29/12/2026, 15h05.</li>
   <li>ge, Gabriel Castro, 28/12/2026 (coletiva de Edgard Montemor) e 29/12/2026 (Enderson Moreira e Vinícius).</li>
   <li>Bolavip, Pedro Zanuzzi, 25/12/2026, 17h30, com fala de Sérgio Janikian ao Time do Povo.</li>
+  <li>Rádio Itatiaia, Iúri Medeiros, 29/12/2026, 14h28.</li>
   <li>Rádio Itatiaia, 21/12/2026 e 24/12/2026; ge, 21/12/2026 e 23/12/2026; Gazeta Esportiva, 23/12/2026.</li>
   <li>Simulação da vitrine: Portal O Novorizontino, com o valor publicado pelo UOL.</li>
 </ul>
@@ -7820,7 +7830,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     palavras_chave: ["Gui Negão", "Gui Negão Erzurumspor", "Gui Negão venda", "Gui Negão Turquia", "Gui Negão Novorizontino", "FURIA Novorizontino", "Edgard Montemor", "mercado Novorizontino"],
     faq: [
       { pergunta: "O Corinthians vai vender o Gui Negão?", resposta: "Segundo o UOL, em reportagem de 29/12, o Corinthians negocia a venda do atacante ao Erzurumspor, da Turquia, por US$ 4 milhões, cerca de R$ 22,7 milhões. Nenhum dos clubes publicou nota oficial." },
-      { pergunta: "O Gui Negão vai jogar no FURIA Novorizontino?", resposta: "Hoje, a tendência é que não. Segundo o UOL, o estafe do jogador priorizou o exterior, e o Tigre, que chegou a ficar mais perto de um acordo de empréstimo, ficou em segundo plano." },
+      { pergunta: "O Gui Negão vai jogar no FURIA Novorizontino?", resposta: "Hoje, a tendência é que não. Segundo o UOL, o estafe do jogador priorizou o exterior, e o Tigre ficou em segundo plano. A Itatiaia, porém, disse em 29/12 que o Corinthians ainda não definiu o futuro do atacante e que o Novorizontino segue entre os três interessados." },
       { pergunta: "O que o Novorizontino disse sobre Gui Negão?", resposta: "Na coletiva de 28/12, o executivo Edgard Montemor disse ao ge que o atacante agregaria ao elenco, que houve contato com o Corinthians e que, por haver outras propostas, a negociação não é simples." },
       { pergunta: "Por que o Corinthians mudou de ideia sobre Gui Negão?", resposta: "Segundo o UOL, o próprio jogador manifestou o desejo de sair para ter mais oportunidades, e a venda definitiva traz dinheiro para quitar dois transfer bans e pagar valores atrasados." },
       { pergunta: "Qual é o formato do negócio com o Erzurumspor?", resposta: "Há versões diferentes: o UOL fala em venda definitiva por US$ 4 milhões; a Identidade Corinthiana, em empréstimo com compra obrigatória de US$ 4 milhões em julho de 2027; o Meu Timão, em obrigação de compra de 3,5 milhões de euros." },
