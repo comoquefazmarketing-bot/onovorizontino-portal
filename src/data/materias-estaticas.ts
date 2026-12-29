@@ -7831,7 +7831,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: '/img/materias/gui-negao-venda-erzurumspor-us-4-milhoes-uol-furia-novorizontino.webp',
     capa_mobile: '/img/materias/gui-negao-venda-erzurumspor-us-4-milhoes-uol-furia-novorizontino-mobile.webp',
     credito_capa: 'Foto do jogador: reprodução · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino',
-    criado_em: '2026-12-29T18:20:00-03:00',
+    criado_em: '2026-12-29T18:00:00-03:00',
     fonte_nome: 'UOL; Meu Timão; Identidade Corinthiana; ge; Bolavip (Time do Povo); Rádio Itatiaia; Gazeta Esportiva',
     fonte_url: 'https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/corinthians-muda-negocio-e-negocia-venda-de-gui-negao-por-r-22-milhoes.ghtm',
   },
