@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import type { GrLocal, MetricasGr } from '@/lib/gr-imports';
 
-const LOCAL: Record<GrLocal, string> = { materia_card: 'Card no meio das matérias', materia_travessia: 'Scooter atravessando a tela' };
-const CLIQUE = { clique_orcamento: 'Orçamento', clique_assistencia: 'Assistência técnica', clique_whatsapp: 'WhatsApp', clique_catalogo: 'Catálogo', clique_rota: 'Rota até a loja' } as const;
+const LOCAL: Record<GrLocal, string> = { materia_card: 'Card no meio das matérias', materia_travessia: 'Scooter no meio das matérias' };
+const CLIQUE = { clique_orcamento: 'Orçamento', clique_assistencia: 'Assistência técnica', clique_whatsapp: 'WhatsApp', clique_catalogo: 'Site', clique_rota: 'Rota até a loja' } as const;
 const num = (v: number) => v.toLocaleString('pt-BR');
 const reais = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const pct = (v: number) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;

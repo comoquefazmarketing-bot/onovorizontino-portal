@@ -430,7 +430,7 @@ export default async function NoticiaSlugPage({ params }: Props) {
           <VideoYoutube id={post.video_youtube} titulo={post.titulo} aoVivo={Boolean(post.video_ao_vivo)} />
         )}
 
-        {/* Texto dividido no meio: ao chegar ali, a scooter da GR Imports atravessa a tela (2º Patrocinador Oficial; espaço só dela) */}
+        {/* Texto dividido no meio: nesse espaço a scooter da GR Imports entra e estaciona (2º Patrocinador Oficial; espaço só dela) */}
         {corpo[0] && <div className={PROSA} dangerouslySetInnerHTML={{ __html: corpo[0] }} />}
         <TravessiaGR key={post.slug} pagina={post.slug} />
         {corpo[1] && <div className={PROSA} dangerouslySetInnerHTML={{ __html: corpo[1] }} />}
