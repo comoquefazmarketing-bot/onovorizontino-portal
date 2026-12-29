@@ -32,7 +32,7 @@ function useContagem(alvo: number, ligado: boolean, dur = 1600) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setV(alvo); return; }
     let raf = 0; const ini = performance.now();
     const passo = (t: number) => {
-      const p = Math.min(1, (t - ini) / dur);
+      const p = Math.min(1, Math.max(0, (t - ini) / dur));
       setV(Math.round(alvo * (1 - Math.pow(1 - p, 3))));
       if (p < 1) raf = requestAnimationFrame(passo);
     };
@@ -101,7 +101,7 @@ function Timeline() {
       <p className={s.rotulo}>Gráfico · o 2026 das duas FURIAs</p>
       <div className={s.tlTrilho}>
         <div className={s.tlLado}><span className={s.tagCs}>CS</span></div>
-        <div className={s.tlLado} style={{ top: 'auto', bottom: 0 }}><span className={s.tagFut}>FUTEBOL</span></div>
+        <div className={s.tlLado} style={{ top: 'auto', bottom: 22 }}><span className={s.tagFut}>FUTEBOL</span></div>
         <div className={s.tlLinha} />
         {MESES.map((m, i) => (
           <span key={m} className={s.tlMes} style={{ left: `${(i / 7) * 100 + 7}%` }}>{m}</span>
@@ -391,8 +391,8 @@ function Mapa() {
           </g>
           {Object.entries(F.pos).map(([k, [x, y]]) => (
             <g key={k} className={s.jogador} style={{ transform: `translate(${x}px, ${y}px)` }}>
-              <circle r={DESTAQUE.has(k) ? 4.2 : 3.4} className={DESTAQUE.has(k) ? s.jOuro : s.jCinza} />
-              <text y={DESTAQUE.has(k) ? 8.6 : 7.6} className={s.jNome}>{NOMES[k]}</text>
+              <circle r={DESTAQUE.has(k) ? 3.4 : 2.7} className={DESTAQUE.has(k) ? s.jOuro : s.jCinza} />
+              <text y={DESTAQUE.has(k) ? 7.4 : 6.6} className={s.jNome}>{NOMES[k]}</text>
             </g>
           ))}
         </svg>
@@ -471,6 +471,10 @@ export default function EsquadraoCs() {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>('.materia .esq-slot[data-esq]'));
     els.forEach((el) => el.classList.add(s.slot, 'not-prose'));
+    // A lista da linha do tempo no texto é a versão sem JS; com o gráfico na tela, ela sai para não repetir.
+    const tl = els.find((el) => el.dataset.esq === 'timeline');
+    const prox = tl?.nextElementSibling as HTMLElement | null;
+    if (prox && prox.tagName === 'OL' && prox.classList.contains('m-linha')) prox.hidden = true;
     setAlvos(els.map((el) => ({ id: el.dataset.esq ?? '', el })).filter((a) => a.id in PECAS));
   }, []);
   return <>{alvos.map((a) => createPortal(PECAS[a.id](), a.el, a.id))}</>;
