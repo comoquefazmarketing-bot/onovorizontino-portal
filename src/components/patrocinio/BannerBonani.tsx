@@ -25,10 +25,10 @@ export default function BannerBonani({ local, className = '' }: { local: 'home' 
         <a href={BONANI.whatsapp} target="_blank" rel="noopener sponsored" onClick={() => enviarEvento('click_whatsapp', local)} aria-label={`${BONANI.produto}: pedir no WhatsApp`}
           className={`group relative block aspect-[960/424] shrink-0 overflow-hidden rounded-xl border border-yellow-500/40 ${faixa ? 'lg:w-72' : ''}`}>
           <img src={BONANI.foto} alt={`${BONANI.produto}, da ${BONANI.nome}`} width={960} height={424} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
-          <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+          <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent" />
           <span className="absolute bottom-2 left-3 right-3 leading-none">
-            <span className="block text-[10px] font-black uppercase tracking-[.2em] text-yellow-400">Lançamento</span>
-            <span className="mt-1 block text-base font-black italic text-white drop-shadow sm:text-lg">Esfiha <span className="text-yellow-400">Fúria</span> Novo Horizontino</span>
+            <span className="inline-block rounded bg-yellow-400 px-1.5 py-0.5 text-[10px] font-black uppercase tracking-[.2em] text-black">Lançamento</span>
+            <span className="mt-1.5 block text-base font-black italic leading-tight text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.9)] sm:text-lg">Esfiha <span className="text-yellow-400">Fúria</span> Novo Horizontino</span>
           </span>
         </a>
         <div className="flex min-w-0 flex-1 items-start gap-4">
