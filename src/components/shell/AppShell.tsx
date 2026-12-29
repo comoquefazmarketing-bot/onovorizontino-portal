@@ -9,11 +9,11 @@ import Sentinela from './Sentinela';
 import Footer from '@/components/layout/Footer';
 
 // Áreas internas que têm interface própria
-const SEM_SHELL = ['/admin', '/escritorio'];
+const SEM_SHELL = ['/admin'];
 // Telas do jogo (escalar, ranking, perfil...) seguem limpas, sem rodapé, para não atrapalhar a jogabilidade.
 // O rodapé (Sobre, Expediente, Privacidade, Termos e contato) aparece em todas as outras páginas, matérias incluídas:
 // o AdSense confere se o leitor acha essas páginas de qualquer tela do site.
-const SEM_RODAPE = ['/tigre-fc/', '/capa', '/escalacao', '/auth'];
+const SEM_RODAPE = ['/tigre-fc/', '/capa', '/escalacao', '/auth', '/escritorio'];
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? '/';

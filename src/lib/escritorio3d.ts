@@ -25,7 +25,7 @@ export type Escritorio = {
   placar: (trabalhando: number, total: number, direcoes: number) => void;
   /** Acende a luz da Sala de Reunião quando há ata não lida (só existe no 3D). */ ataNova?: (sim: boolean) => void;
 };
-type Opcoes = { aoTocar: (id: string) => void; posicao2d: (id: string, x: number, y: number, visivel: boolean) => void; vagas?: { setor: SetorId; titulo: string }[]; /** Uma leitura por patrocinador, na ordem Bonani e GR Imports. */ metricas?: () => Promise<(MetricasPainel | null)[]>; /** Modo visita (/escritorio): telas institucionais, sem número interno, e mais leve no celular. */ publico?: boolean };
+type Opcoes = { aoTocar: (id: string) => void; posicao2d: (id: string, x: number, y: number, visivel: boolean) => void; vagas?: { setor: SetorId; titulo: string }[]; /** Uma leitura por patrocinador, na ordem Bonani e GR Imports. */ metricas?: () => Promise<(MetricasPainel | null)[]>; /** Modo visita (/escritorio): só olhar (sem toque, arraste ou zoom, câmera automática), telas sem número interno e mais leve no celular. */ publico?: boolean };
 type MetricasPainel = { impressoes: number; cliques: number; horas: { impressoes: number }[] };
 
 const AMARELO = 0xf5c400, PRETO = 0x0b0b0c;
@@ -641,7 +641,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   renderer.setSize(W(), H()); renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
-  el.appendChild(renderer.domElement); renderer.domElement.style.touchAction = 'none';
+  el.appendChild(renderer.domElement); renderer.domElement.style.touchAction = op.publico ? 'auto' : 'none';
   FOLHAS = [[], [], []];
 
   const cena = new THREE.Scene();
@@ -653,6 +653,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   const FOV = celular ? 58 : 44;
   const camera = new THREE.PerspectiveCamera(FOV, W() / H(), 0.4, 1200); // perto demais (0,1) faz o piso listrar na visão geral
   const controles = new OrbitControls(camera, renderer.domElement);
+  if (op.publico) { controles.dispose(); controles.enabled = false; controles.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches; controles.autoRotateSpeed = 0.25; }
   controles.enableDamping = true; controles.dampingFactor = 0.08;
   controles.maxPolarAngle = Math.PI * 0.46; controles.minDistance = 4; controles.maxDistance = 190;
 
@@ -1405,8 +1406,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     const hit = (prefixo && hits.find((h) => String(h.object.userData.id).startsWith(prefixo))) || hits[0];
     if (hit) op.aoTocar(String(hit.object.userData.id));
   };
-  renderer.domElement.addEventListener('pointerdown', onDown);
-  renderer.domElement.addEventListener('pointerup', onUp);
+  if (!op.publico) { renderer.domElement.addEventListener('pointerdown', onDown); renderer.domElement.addEventListener('pointerup', onUp); }
 
   // ── Animação ──
   const relogio = new THREE.Clock(); let rodando = true; let quadroN = 0; let proxAuto = 6; let festaAte = 0; let modoJogo = false;
@@ -1415,14 +1415,14 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     if (!rodando) return;
     requestAnimationFrame(animar);
     if (document.hidden) return;
-    const dt = Math.min(relogio.getDelta(), 0.05), t = relogio.elapsedTime;
+    const real = relogio.getDelta(), dt = Math.min(real, 0.05), t = relogio.elapsedTime;
     if (voo) {
-      voo.t = Math.min(1, voo.t + dt / 1.4); const k = 1 - Math.pow(1 - voo.t, 3);
+      voo.t = Math.min(1, voo.t + (op.publico ? Math.min(real, 0.4) / 3.5 : dt / 1.4)); const k = 1 - Math.pow(1 - voo.t, 3);
       camera.position.lerpVectors(voo.de, voo.para, k); controles.target.lerpVectors(voo.alvoDe, voo.alvoPara, k);
       camera.fov = voo.fovDe + (voo.fovPara - voo.fovDe) * k; camera.updateProjectionMatrix();
       if (voo.t >= 1) voo = null;
     }
-    controles.update();
+    controles.update(op.publico ? dt : undefined);
     {
       const visitas = postos.filter((p) => p.destino === 'chefe' && p.modo === 'fora').length;
       felipe.cabeca.rotation.y = visitas ? Math.sin(t * 0.9) * 0.45 : Math.sin(t * 0.4) * 0.15;
