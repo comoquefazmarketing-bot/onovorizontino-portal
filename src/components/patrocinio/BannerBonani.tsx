@@ -1,5 +1,6 @@
 'use client';
 // Bonani Pizzas & Esfihas: chamada de pedido no horário de funcionamento e selo de parceira fora dele. Sempre rotulada.
+// Pedido da Bonani (28/12): sem telefone fixo e sem preço; primeiro mostra o produto, o contato é só o WhatsApp.
 import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, UtensilsCrossed } from 'lucide-react';
 import { BONANI, situacaoBonani } from '@/data/bonani';
@@ -15,13 +16,21 @@ export default function BannerBonani({ local, className = '' }: { local: 'home' 
   }, []);
   useExposicao(ref, local);
   const faixa = local === 'home';
-  const fone = <a href={BONANI.tel} onClick={() => enviarEvento('click_phone', local)} className="whitespace-nowrap font-black text-yellow-400 underline decoration-yellow-500/50 underline-offset-4">{BONANI.telefone}</a>;
   const botao = 'flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-3 text-sm font-black transition-transform active:scale-95';
   return (
     <aside ref={ref} aria-label={`Publicidade: ${BONANI.nome}`} data-aberto={s.aberto}
       className={`relative overflow-hidden rounded-2xl border bg-[#120805] p-5 text-white ${s.aberto ? 'border-orange-500 shadow-[0_0_30px_rgba(249,115,22,.4)]' : 'border-yellow-600/50'} ${className}`}>
       <div aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(50% 130% at 0% 50%, rgba(220,38,38,${s.aberto ? .5 : .22}), transparent), radial-gradient(40% 120% at 100% 0%, rgba(245,196,0,${s.aberto ? .24 : .12}), transparent)` }} />
       <div className={`relative flex flex-col gap-4 ${faixa ? 'lg:flex-row lg:items-center lg:gap-6' : ''}`}>
+        <a href={BONANI.whatsapp} target="_blank" rel="noopener sponsored" onClick={() => enviarEvento('click_whatsapp', local)} aria-label={`${BONANI.produto}: pedir no WhatsApp`}
+          className={`group relative block aspect-[960/424] shrink-0 overflow-hidden rounded-xl border border-yellow-500/40 ${faixa ? 'lg:w-72' : ''}`}>
+          <img src={BONANI.foto} alt={`${BONANI.produto}, da ${BONANI.nome}`} width={960} height={424} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
+          <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+          <span className="absolute bottom-2 left-3 right-3 leading-none">
+            <span className="block text-[10px] font-black uppercase tracking-[.2em] text-yellow-400">Lançamento</span>
+            <span className="mt-1 block text-base font-black italic text-white drop-shadow sm:text-lg">Esfiha <span className="text-yellow-400">Fúria</span> Novo Horizontino</span>
+          </span>
+        </a>
         <div className="flex min-w-0 flex-1 items-start gap-4">
           <img src={BONANI.logo} alt="" width={96} height={96} className="h-20 w-20 shrink-0 object-contain sm:h-24 sm:w-24" />
           <div className="min-w-0">
@@ -31,13 +40,13 @@ export default function BannerBonani({ local, className = '' }: { local: 'home' 
             </div>
             {s.aberto ? (
               <>
-                <p className="mt-1.5 text-lg font-black leading-tight sm:text-xl">🔥 Hora da Esfiha Aberta FURIA Novorizontino (R$ 14,00)!</p>
-                <p className="mt-1 text-sm text-zinc-200"><b>{BONANI.nome}</b> · A 4 min do Jorjão · Tel: {fone}</p>
+                <p className="mt-1.5 text-lg font-black leading-tight sm:text-xl">🔥 Hora da {BONANI.produto}!</p>
+                <p className="mt-1 text-sm text-zinc-200"><b>{BONANI.nome}</b> · A 4 min do Jorjão · Peça pelo WhatsApp</p>
               </>
             ) : (
               <>
                 <p className="mt-1.5 text-lg font-black leading-tight sm:text-xl">{BONANI.nome}</p>
-                <p className="mt-1 text-sm text-zinc-200">Parceira Oficial do Tigre FC · {s.abre} · Tel: {fone}</p>
+                <p className="mt-1 text-sm text-zinc-200">Parceira Oficial do Tigre FC · {s.abre} · Peça pelo WhatsApp</p>
               </>
             )}
           </div>

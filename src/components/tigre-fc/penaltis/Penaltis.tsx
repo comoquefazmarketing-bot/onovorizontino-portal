@@ -180,7 +180,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
               {gols >= 3 && (
                 <div className="mt-4 rounded-xl border border-orange-500/60 bg-[#120805] p-4">
                   <div className="text-[11px] font-bold text-zinc-400">Publicidade</div>
-                  <p className="font-black">Comemore com a Esfiha FURIA na {BONANI.nome}</p>
+                  <p className="font-black">Comemore com a {BONANI.produto} na {BONANI.nome}</p>
                   <a href={BONANI.whatsapp} target="_blank" rel="noopener sponsored" onClick={() => enviarEvento('click_whatsapp', 'arena_3d')} className="mt-3 block rounded-xl bg-[#25D366] py-3 text-sm font-black text-black">Pedir no WhatsApp</a>
                   <a href={BONANI.cardapio} target="_blank" rel="noopener sponsored" onClick={() => enviarEvento('click_menu', 'arena_3d')} className="mt-2 block rounded-xl border border-yellow-400/70 py-3 text-sm font-black text-yellow-300">Ver cardápio</a>
                 </div>
