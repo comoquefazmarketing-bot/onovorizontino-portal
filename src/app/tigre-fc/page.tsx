@@ -3,6 +3,7 @@
 import PlacarTorcida from '@/components/tigre-fc/jogador/PlacarTorcida';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import BannerBonani from '@/components/patrocinio/BannerBonani';
 import EspacoPatrocinado from '@/components/patrocinio/EspacoPatrocinado';
 import ArenaHero from '@/components/tigre-fc/arena/ArenaHero';
 import CardFifa from '@/components/tigre-fc/pre-temporada/CardFifa';
@@ -104,6 +105,7 @@ export default function TigreFC2027Page() {
               </Link>
             ))}
           </div>
+          <BannerBonani local="arena_3d" className="mt-4" />
         </section>
 
         <div data-tutorial="jogador"><BarraJogador /></div>

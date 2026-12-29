@@ -173,7 +173,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
         </a>
 
         {aviso && <div role="status" className="pointer-events-none absolute inset-x-0 top-[22%] z-20 text-center drop-shadow-[0_4px_12px_rgba(0,0,0,.9)]"><div className="text-5xl font-black italic text-yellow-400 sm:text-7xl">{aviso.texto}</div><div className="mt-1 text-sm font-black uppercase tracking-widest">{aviso.sub}</div></div>}
-        {estado === 'pronto' && !placar.length && !aviso && <p className={`pointer-events-none absolute inset-x-4 ${falta ? 'top-24' : 'bottom-4'} z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]`}>Arraste da bola até o gol. Curve o dedo para dar efeito{falta ? ', toque na bola do canto para trivela ou folha seca' : ''} e solte com o anel verde.</p>}
+        {estado === 'pronto' && !placar.length && !aviso && <p className={`pointer-events-none absolute inset-x-4 ${falta ? 'top-32' : 'bottom-4'} z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]`}>Arraste da bola até o gol. Curve o dedo para dar efeito{falta ? ', toque na bola do canto para trivela ou folha seca' : ''} e solte com o anel verde.</p>}
         {estado === 'carregando' && <p className="absolute inset-0 grid place-items-center text-sm font-black uppercase tracking-widest text-yellow-400">Entrando no Jorjão…</p>}
         {estado === 'erro' && <p className="absolute inset-0 grid place-items-center px-6 text-center text-sm font-bold">Seu aparelho não conseguiu abrir o estádio 3D.</p>}
 
@@ -185,16 +185,16 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
               {gols > 0 && <p className="mt-1 text-sm text-zinc-300">{xp ? `+${xp} XP no ranking` : <Link href="/tigre-fc/entrar" className="underline">Entre no Tigre FC para somar XP (até 100 por dia)</Link>}</p>}
                 <div className="mt-4 rounded-xl border border-orange-500/60 bg-[#120805] p-4">
                   <div className="text-[11px] font-bold text-zinc-400">Publicidade</div>
-                  <p className="font-black">Comemore com a {BONANI.produto} na {BONANI.nome}</p>
+                  <p className="font-black">{gols >= 3 ? 'Comemore com' : 'Console-se com'} a {BONANI.produto} na {BONANI.nome}</p>
                   <a href={BONANI.whatsapp} target="_blank" rel="noopener sponsored" onClick={() => enviarEvento('click_whatsapp', 'arena_3d')} className="mt-3 block rounded-xl bg-[#25D366] py-3 text-sm font-black text-black">Pedir no WhatsApp</a>
                   <a href={BONANI.cardapio} target="_blank" rel="noopener sponsored" onClick={() => enviarEvento('click_menu', 'arena_3d')} className="mt-2 block rounded-xl border border-yellow-400/70 py-3 text-sm font-black text-yellow-300">Ver cardápio</a>
                 </div>
-              )}
               <button type="button" onClick={denovo} className="btn-arcade mt-4 w-full rounded-xl py-4 text-sm font-black uppercase tracking-widest">Cobrar de novo</button>
             </div>
           </div>
         )}
       </div>
+      <BannerBonani local="arena_3d" className="mx-auto my-4 max-w-5xl" />
     </main>
   );
 }
