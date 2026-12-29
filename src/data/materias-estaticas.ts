@@ -7228,7 +7228,8 @@ const ESQUADRAO_CS_FURIA = `<p class="m-credito">Especial · análise do Portal 
 
 <figure class="m-foto esq-fallback"><img src="/img/materias/esquadrao-cs/abertura-esquadrao-tatico.webp" alt="Montagem com IA: o técnico Enderson Moreira, ao centro com a braçadeira de capitão, e jogadores do FURIA Novorizontino com roupas táticas" loading="lazy" /><figcaption>Montagem com IA, em tom de humor: Enderson Moreira, ao centro, e jogadores do elenco vestidos como um esquadrão tático. Imagem: montagem O Novorizontino com IA</figcaption></figure>
 
-<p>O técnico <strong>Enderson Moreira</strong> não conhecia o Counter-Strike da FURIA até esta segunda-feira (28). Perguntado pelo Portal O Novorizontino na coletiva do Jorjão, em Novo Horizonte, ele foi direto: <em>"Não conhecia, agora conheço."</em> Então o portal resolveu fazer as apresentações do jeito mais completo possível: montando o elenco do <strong>FURIA Novorizontino</strong> como se fosse um esquadrão de CS, função por função, com o time campeão do Major de Singapura como espelho.</p>
+<p>O técnico <strong>Enderson Moreira</strong> não conhecia o Counter-Strike antes da parceria. Perguntado pelo Portal O Novorizontino na coletiva desta segunda-feira (28), no Jorjão, ele respondeu: <em>"Não conhecia, agora conheço."</em> Quem fez a apresentação foi a própria FURIA. Enderson conheceu a organização por dentro e contou, na mesma resposta, que fez questão de acompanhar o time: <em>"Eu fiz questão de poder acompanhar e achei muito interessante."</em></p>
+<p>Na mesma resposta, ele descreveu o que encontrou do lado da FURIA: <em>"um outro lado também muito profissional"</em>. Contou que conversou com a equipe <em>"e viu assim a estrutura que eles têm de preparação, de treinamento, treinamento psicológico, (...) atividades na fisioterapia"</em>, e concluiu: <em>"É muito bacana a gente poder unir esses dois mundos."</em> A partir dessa ponte entre os dois mundos, o portal montou o elenco do <strong>FURIA Novorizontino</strong> como se fosse um esquadrão de CS, função por função, com o time campeão do Major de Singapura como espelho.</p>
 
 <p>Não é uma brincadeira solta. As duas FURIAs terminam 2026 com taça na mão, com um núcleo que ficou junto por anos e com uma pergunta parecida para 2027: como continuar vencendo num nível ainda mais alto. Os fatos de cada lado vêm das fontes citadas ao longo do texto. As comparações entre os jogadores são <strong>análise do portal</strong>, uma leitura editorial e não uma informação do clube ou da FURIA.</p>
 
@@ -7257,7 +7258,7 @@ const ESQUADRAO_CS_FURIA = `<p class="m-credito">Especial · análise do Portal 
   <li><time>26.11</time><div><b>Nasce o FURIA Novorizontino</b>A parceria muda o nome do clube a partir de 2027.</div></li>
   <li><time>30.11</time><div><b>O Professor fica</b>FalleN desiste de se aposentar e anuncia que joga 2027 pela FURIA (HLTV e Dust2).</div></li>
   <li><time>13.12</time><div><b>O primeiro Major</b>3 a 1 na NAVI em Singapura, com molodoy eleito o melhor jogador do torneio (HLTV).</div></li>
-  <li><time>28.12</time><div><b>"Não conhecia, agora conheço"</b>Enderson responde ao portal na coletiva do Jorjão.</div></li>
+  <li><time>28.12</time><div><b>"Não conhecia, agora conheço"</b>Na coletiva do Jorjão, Enderson conta que conheceu o CS pela própria FURIA.</div></li>
 </ol>
 
 <h2>Como funciona um esquadrão de CS</h2>
@@ -7380,7 +7381,7 @@ const ESQUADRAO_CS_FURIA = `<p class="m-credito">Especial · análise do Portal 
 
 <p>Na nossa leitura, se o Tigre tiver o seu molodoy, o 9 que decide com um toque, e o seu FalleN, o 10 que pensa antes dos outros, o esquadrão de Enderson tem a espinha dorsal pronta para a Série A. O que falta é exatamente o que a diretoria disse que falta: poucas peças. No CS, um time sem AWPer não vence Major. No futebol, um time sem centroavante não fica na elite.</p>
 
-<p>Agora o técnico conhece. A estreia é no sábado, 9 de janeiro, às 16h, contra o Corinthians, em Itaquera. E, como disse Enderson, o videogame está liberado na concentração: "A gente permite jogar, é distrair".</p>
+<p>O técnico já viu de perto o outro lado da FURIA, e gostou do que viu. A estreia é no sábado, 9 de janeiro, às 16h, contra o Corinthians, em Itaquera. E, como disse Enderson, o videogame está liberado na concentração: "A gente permite jogar, é distrair".</p>
 
 <p>Para escalar o seu esquadrão para a estreia, entre no <a href="/tigre-fc">Tigre FC</a>, o jogo do portal. Todas as falas da coletiva estão em <a href="/noticias/furia-novorizontino-recados-enderson-montemor-coletiva-28-12">os 10 recados de Enderson e Montemor</a>.</p>
 
@@ -7392,11 +7393,11 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     titulo: "FURIA Novorizontino como esquadrão de CS: o Tigre função por função",
     slug: "furia-novorizontino-esquadrao-cs-funcoes-paralelos-furia-campea-major",
     categoria: "FURIA",
-    resumo_ia: "Enderson Moreira disse ao portal que não conhecia o Counter-Strike da FURIA. Então o portal apresenta: o elenco do Tigre montado como o time campeão do Major de Singapura, com IGL, AWPer, entry, lurker, rifler e coach, as táticas de uma rodada e os paralelos entre as duas FURIAs campeãs de 2026.",
+    resumo_ia: "Enderson Moreira contou que conheceu o Counter-Strike pela própria FURIA, ao ver de perto a estrutura da organização. O portal leva essa ponte adiante: o elenco do Tigre montado como o time campeão do Major de Singapura, com IGL, AWPer, entry, lurker, rifler e coach, as táticas de uma rodada e os paralelos entre as duas FURIAs campeãs de 2026.",
     titulo_seo: "FURIA Novorizontino como time de CS: o Tigre função por função",
     descricao_seo: "Do Major ao Jorjão: o elenco do FURIA Novorizontino comparado ao time de CS da FURIA campeão em Singapura. Funções, táticas e paralelos, em especial interativo.",
     palavras_chave: ["FURIA Novorizontino", "FURIA CS2", "FURIA campeã Major", "Counter-Strike FURIA", "Enderson Moreira", "FalleN", "molodoy", "elenco Novorizontino 2027", "Tigre do Vale"],
-    faq: [{"pergunta": "Quem é o time de CS da FURIA campeão do Major de 2026?", "resposta": "FalleN (IGL), molodoy (AWPer), YEKINDAR (entry), KSCERATO (lurker) e yuurih (rifler), com sidde como técnico, segundo a Liquipedia. A FURIA venceu a NAVI por 3 a 1 na final do PGL Major Singapura, em 13 de dezembro de 2026."}, {"pergunta": "Enderson Moreira conhecia o Counter-Strike da FURIA?", "resposta": "Não. Perguntado pelo Portal O Novorizontino na coletiva de 28/12, no Jorjão, ele respondeu: \"Não conhecia, agora conheço\"."}, {"pergunta": "Quem seria o AWPer do FURIA Novorizontino?", "resposta": "Na análise do portal, o centroavante Perotti, que fez 15 gols na Série B de 2026 pelo Sport. O AWPer é o jogador do tiro decisivo, papel parecido com o do camisa 9."}],
+    faq: [{"pergunta": "Quem é o time de CS da FURIA campeão do Major de 2026?", "resposta": "FalleN (IGL), molodoy (AWPer), YEKINDAR (entry), KSCERATO (lurker) e yuurih (rifler), com sidde como técnico, segundo a Liquipedia. A FURIA venceu a NAVI por 3 a 1 na final do PGL Major Singapura, em 13 de dezembro de 2026."}, {"pergunta": "Enderson Moreira conhecia o Counter-Strike da FURIA?", "resposta": "Não conhecia antes da parceria. Perguntado pelo Portal O Novorizontino na coletiva de 28/12, no Jorjão, respondeu: \"Não conhecia, agora conheço\". Ele contou que conheceu o time pela própria FURIA, ao ver a estrutura de preparação, treinamento psicológico e fisioterapia da organização."}, {"pergunta": "Quem seria o AWPer do FURIA Novorizontino?", "resposta": "Na análise do portal, o centroavante Perotti, que fez 15 gols na Série B de 2026 pelo Sport. O AWPer é o jogador do tiro decisivo, papel parecido com o do camisa 9."}],
     enquete: {"pergunta": "Quem é o molodoy do Tigre em 2027?", "opcoes": ["Perotti", "Eduardo", "Ainda vai chegar"]},
     conteudo: ESQUADRAO_CS_FURIA.trim(),
     especial: "esquadrao-cs",
