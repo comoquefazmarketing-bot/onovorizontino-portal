@@ -57,6 +57,21 @@ function deMinha(m: Minha, tirarQuemSaiu = true): Estado {
   return { formacao: m.formacao, escolhas, reservas: completarBanco((m.reservas ?? []).filter(vale)), capitao: slotDe(m.capitaoId), heroi: slotDe(m.heroiId), nov: m.palpiteNov, adv: m.palpiteAdv };
 }
 
+/** Time montado sem login, levado no endereço de volta: no Instagram o login abre em outro navegador, que não vê o rascunho.
+    Cada jogador vai pelo número dele no elenco: o endereço de volta do login aceita só 200 caracteres (voltaSegura). */
+const num = (id: string | null | undefined) => { const i = ELENCO_2027.findIndex((a) => a.id === id); return i < 0 ? '' : String(i); };
+const timeNaUrl = (e: Estado) => [e.formacao, FORMACOES[e.formacao].map((s) => num(e.escolhas[s.id])).join('.'), e.reservas.filter(Boolean).map(num).join('.'),
+  num(e.capitao && e.escolhas[e.capitao]), num(e.heroi && e.escolhas[e.heroi]), e.nov, e.adv].join('~');
+function daUrl(): Estado | null {
+  const url = new URL(window.location.href), t = url.searchParams.get('time');
+  if (!t) return null;
+  const [formacao, atletas = '', reservas = '', cap = '', her = '', nov, adv] = t.split('~');
+  if (!Object.hasOwn(FORMACOES, formacao)) return null;
+  const id = (n: string) => (n ? ELENCO_2027[Number(n)]?.id ?? '' : '');
+  const gols = (v: string) => Math.min(15, Math.max(0, Math.trunc(Number(v)) || 0));
+  return deMinha({ formacao, atletas: atletas.split('.').map(id), reservas: reservas.split('.').map(id).filter(Boolean), capitaoId: id(cap), heroiId: id(her), palpiteNov: gols(nov), palpiteAdv: gols(adv), salvaEm: '' });
+}
+
 /** A escalação salva tem jogador que saiu do elenco? */
 const temQuemSaiu = (m: Minha) => [...m.atletas, ...(m.reservas ?? [])].some((id) => id && !ATLETA[id]);
 const AVISO_SAIU = 'Um jogador da sua escalação saiu do elenco do clube. Escolha outro para a vaga vazia e salve de novo.';
@@ -122,7 +137,9 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
           if (!d.partida.travada && temQuemSaiu(d.minha)) setAviso({ tipo: 'erro', texto: AVISO_SAIU });
         } else {
           let inicial: Estado = VAZIO;
-          try {
+          const trazido = daUrl();
+          if (trazido) inicial = trazido;
+          else try {
             const raw = localStorage.getItem(chaveRascunho(d.partida.id));
             if (raw) {
               const e = { ...VAZIO, ...JSON.parse(raw) } as Estado;
@@ -378,6 +395,12 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
       {(editavel || dados.minha) && (
         <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="min-w-0">
+            {editavel && preenchidos === 0 && (
+              <button type="button" onClick={() => autoEscalar()}
+                className="tfc-btn mb-3 w-full rounded-xl bg-yellow-500 py-4 text-xs font-black uppercase tracking-widest text-black lg:hidden">
+                ⚡ Time completo em 1 toque
+              </button>
+            )}
             {editavel && (
               <div className="no-scrollbar mb-3 flex gap-1.5 overflow-x-auto">
                 {Object.keys(FORMACOES).map((f) => (
@@ -459,10 +482,15 @@ export default function EscalacaoRodada({ partidaId, destaque }: { partidaId?: s
                   className="tfc-btn w-full rounded-xl border border-yellow-500/50 bg-yellow-500/10 py-4 text-xs font-black uppercase tracking-widest text-yellow-400 disabled:opacity-30">
                   ⚡ {preenchidos === 0 ? 'Escalação rápida (time completo em 1 toque)' : 'Completar com o elenco'}
                 </button>
-                <button type="button" onClick={salvar} disabled={!pronto || salvando || !dados.logado}
+                {pronto && dados.logado && !dados.minha && <p className="text-center text-xs text-zinc-300">Seu time está pronto. Falta só confirmar.</p>}
+                {pronto && !dados.logado ? (
+                  <div className="[&>span]:block"><BotaoGoogle volta={`/tigre-fc/escalar?${partidaId ? `partida=${encodeURIComponent(partidaId)}&` : ''}time=${encodeURIComponent(timeNaUrl(est))}`} texto="Entrar e salvar meu time" comEmail={false} className="w-full" /></div>
+                ) : (
+                <button type="button" onClick={salvar} disabled={!pronto || salvando}
                   className="tfc-btn w-full rounded-xl bg-yellow-500 py-4 text-sm font-black uppercase tracking-widest text-black shadow-[0_0_24px_rgba(245,196,0,.35)] disabled:opacity-40">
-                  {salvando ? 'Salvando…' : dados.minha ? 'Atualizar escalação' : 'Confirmar escalação'}
+                  {salvando ? 'Salvando…' : preenchidos < 11 ? `Faltam ${11 - preenchidos} para confirmar` : !est.capitao ? 'Escolha o capitão' : !est.heroi ? 'Escolha o herói' : dados.minha ? 'Atualizar escalação' : 'Confirmar escalação'}
                 </button>
+                )}
               </>
             )}
             {dados.minha && preenchidos === 11 && est.capitao && est.heroi && (

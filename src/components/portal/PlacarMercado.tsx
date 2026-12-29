@@ -19,7 +19,8 @@ function dataCurta(iso: string) {
   return `${d}/${m}`;
 }
 
-function Linha({ m }: { m: Movimento }) {
+function Linha({ m, soPc = false }: { m: Movimento; soPc?: boolean }) {
+  const some = soPc ? 'max-md:hidden' : '';
   const seta = m.tipo === 'saida' ? '→' : '←';
   const corpo = (
     <div className="flex items-start gap-3 py-3">
@@ -37,8 +38,8 @@ function Linha({ m }: { m: Movimento }) {
     </div>
   );
   return m.materia
-    ? <li><Link href={`/noticias/${m.materia}`} className="block rounded-lg px-2 transition-colors hover:bg-white/[.04]">{corpo}</Link></li>
-    : <li className="px-2">{corpo}</li>;
+    ? <li className={some}><Link href={`/noticias/${m.materia}`} className="block rounded-lg px-2 transition-colors hover:bg-white/[.04]">{corpo}</Link></li>
+    : <li className={`px-2 ${some}`}>{corpo}</li>;
 }
 
 export default function PlacarMercado({ variante = 'home' }: { variante?: 'home' | 'pagina' }) {
@@ -99,10 +100,10 @@ export default function PlacarMercado({ variante = 'home' }: { variante?: 'home'
             <h3 className="px-2 text-[11px] font-black uppercase tracking-[0.25em] text-emerald-300">Chegadas</h3>
             {chegadas.length ? (
               <>
-              <ul className="mt-1 divide-y divide-white/5">{chegadas.slice(0, limite).map((m) => <Linha key={m.nome} m={m} />)}</ul>
+              <ul className="mt-1 divide-y divide-white/5">{chegadas.slice(0, limite).map((m, i) => <Linha key={m.nome} m={m} soPc={variante === 'home' && i >= 3} />)}</ul>
               {chegadas.length > limite && (
                 <Link href="/mercado" className="mt-2 block px-2 py-2 text-xs font-black uppercase tracking-widest text-yellow-500 hover:text-white">
-                  + {chegadas.length - limite} chegadas · ver todas →
+                  Ver as {chegadas.length} chegadas →
                 </Link>
               )}
               </>
@@ -118,19 +119,19 @@ export default function PlacarMercado({ variante = 'home' }: { variante?: 'home'
           </div>
           <div className="rounded-2xl border border-yellow-500/25 bg-panel p-4">
             <h3 className="px-2 text-[11px] font-black uppercase tracking-[0.25em] text-yellow-400">Em negociação · em aberto</h3>
-            <ul className="mt-1 divide-y divide-white/5">{negociacoes.slice(0, limite).map((m) => <Linha key={m.nome} m={m} />)}</ul>
+            <ul className="mt-1 divide-y divide-white/5">{negociacoes.slice(0, limite).map((m, i) => <Linha key={m.nome} m={m} soPc={variante === 'home' && i >= 3} />)}</ul>
             {negociacoes.length > limite && (
               <Link href="/mercado" className="mt-2 block px-2 py-2 text-xs font-black uppercase tracking-widest text-yellow-500 hover:text-white">
-                + {negociacoes.length - limite} {negociacoes.length - limite === 1 ? 'caso' : 'casos'} · ver todos →
+                Ver os {negociacoes.length} casos →
               </Link>
             )}
           </div>
           <div className="rounded-2xl border border-red-400/20 bg-panel p-4">
             <h3 className="px-2 text-[11px] font-black uppercase tracking-[0.25em] text-red-300">Saídas</h3>
-            <ul className="mt-1 divide-y divide-white/5">{saidas.slice(0, limite).map((m) => <Linha key={m.nome} m={m} />)}</ul>
+            <ul className="mt-1 divide-y divide-white/5">{saidas.slice(0, limite).map((m, i) => <Linha key={m.nome} m={m} soPc={variante === 'home' && i >= 3} />)}</ul>
             {saidas.length > limite && (
               <Link href="/mercado" className="mt-2 block px-2 py-2 text-xs font-black uppercase tracking-widest text-yellow-500 hover:text-white">
-                + {saidas.length - limite} saídas · ver todas →
+                Ver as {saidas.length} saídas →
               </Link>
             )}
           </div>

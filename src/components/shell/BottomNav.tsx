@@ -57,7 +57,7 @@ export default function BottomNav() {
                   className="absolute -top-5 flex h-16 w-16 items-center justify-center rounded-full border-2 border-black bg-yellow-500 shadow-[0_0_24px_rgba(245,196,0,.55)] transition-transform active:scale-95">
                   <img src="/img/tigre-fc-logo-128.webp" alt="" className="h-11 w-11 object-contain" />
                 </Link>
-                <span className={`absolute bottom-1.5 text-[9px] font-black uppercase tracking-wider ${ativo ? 'text-yellow-500' : 'text-white/55'}`}>Tigre FC</span>
+                <span className={`absolute bottom-1.5 text-[11px] font-bold ${ativo ? 'text-yellow-500' : 'text-white/75'}`}>Tigre FC</span>
               </li>
             );
           }
@@ -67,7 +67,7 @@ export default function BottomNav() {
                 aria-current={ativo ? 'page' : undefined}
                 className="flex h-16 flex-col items-center justify-center gap-1 active:scale-95 transition-transform">
                 {it.icon(ativo)}
-                <span className={`text-[9px] font-black uppercase tracking-wider ${ativo ? 'text-yellow-500' : 'text-white/55'}`}>{it.label}</span>
+                <span className={`text-[11px] font-bold ${ativo ? 'text-yellow-500' : 'text-white/75'}`}>{it.label}</span>
               </Link>
             </li>
           );

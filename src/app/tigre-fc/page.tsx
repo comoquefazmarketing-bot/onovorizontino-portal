@@ -62,7 +62,7 @@ export default function TigreFC2027Page() {
         {/* HERO */}
         <section className="relative overflow-hidden border-b border-white/10">
           <ArenaHero />
-          <div className="relative mx-auto flex min-h-[46svh] max-w-7xl flex-col justify-end px-4 pb-6 pt-[14svh] sm:px-6">
+          <div className="relative mx-auto flex max-w-7xl flex-col justify-end px-4 pb-6 pt-8 sm:min-h-[46svh] sm:pt-[14svh] sm:px-6">
             <div className="flex items-center gap-3 mb-4">
               <img src="/img/tigre-fc-logo-128.webp" alt="Tigre FC" className="w-12 h-12 object-contain" />
               <span className="tfc-sinal" aria-hidden />
@@ -74,6 +74,9 @@ export default function TigreFC2027Page() {
             <p className="text-zinc-300 text-lg max-w-2xl mt-4 leading-relaxed">
               Escolha os 11, peça reforços e veja o seu time entrar em campo.
             </p>
+            <Link href="/tigre-fc/escalar" className="mt-5 flex min-h-12 items-center justify-center self-stretch rounded-xl bg-yellow-500 px-6 text-sm font-black uppercase tracking-widest text-black hover:bg-yellow-400 sm:self-start">
+              Escalar a próxima rodada
+            </Link>
           </div>
         </section>
 
@@ -125,7 +128,7 @@ export default function TigreFC2027Page() {
           </div>
 
           {/* Legenda: a cor é a posição; a situação do contrato vem no selo do card */}
-          <div className="mb-8 flex flex-wrap gap-2 text-[10px] font-black uppercase tracking-widest">
+          <div className="mb-8 hidden flex-wrap gap-2 text-[10px] font-black uppercase tracking-widest sm:flex">
             {[['Goleiro', '#FF9F0A'], ['Defesa', '#00F0FF'], ['Meio-campo', '#00FF66'], ['Ataque', '#B829FF']].map(([r, c]) => (
               <span key={r} className="rounded-full border px-3 py-1.5" style={{ color: c, borderColor: c, boxShadow: `0 0 12px ${c}66` }}>{r}</span>
             ))}
