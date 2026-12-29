@@ -239,7 +239,7 @@
 
 /* ---------- mapa tático ---------- */
 .campoWrap { margin-top: 14px; display: flex; justify-content: center; }
-.campo { width: 100%; max-width: 380px; height: auto; border-radius: 14px; border: 1px solid rgba(245, 196, 0, .25); }
+.campo { width: 100%; max-width: 300px; height: auto; border-radius: 14px; border: 1px solid rgba(245, 196, 0, .25); }
 .site { fill: rgba(245, 196, 0, .04); stroke: none; transition: fill .5s; }
 .siteOn { fill: rgba(245, 196, 0, .2); animation: esq-site 1.2s ease-in-out infinite; }
 @keyframes esq-site { 50% { fill: rgba(245, 196, 0, .08); } }
