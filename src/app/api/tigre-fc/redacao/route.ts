@@ -5,7 +5,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { rodarVigiaRedacao, simularVigia } from '@/lib/tigre-fc/vigia-redacao';
 import { avisarResponsavel } from '@/lib/tigre-fc/duda';
-import { registrar } from '@/lib/tigre-fc/automacao';
+import { registrar, naFaixa } from '@/lib/tigre-fc/automacao';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import { dbDisponivel } from '@/lib/db';
 import { dentroDoLimite, idCliente } from '@/lib/seguranca';
@@ -24,6 +24,7 @@ export async function GET(req: NextRequest) {
         { headers: { 'Cache-Control': 'private, no-store' } });
     } catch (e) { return NextResponse.json({ ok: false, motivo: String((e as Error).message).slice(0, 160) }, { status: 500 }); }
   }
+  if (!(await naFaixa('redacao'))) return NextResponse.json({ ok: true, motivo: 'faixa' });
   if (!(await dentroDoLimite(`redacao:${idCliente(req)}`, 12, 600))) return NextResponse.json({ ok: false, motivo: 'limite' }, { status: 429 });
   try { return NextResponse.json({ ok: true, ...(await rodarVigiaRedacao(avisarResponsavel)) }); }
   catch (e) {

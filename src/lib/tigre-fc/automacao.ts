@@ -27,6 +27,20 @@ export async function aCada(chave: string, seg: number): Promise<boolean> {
   try { return (await kv(['SET', `tfc:auto:t:${chave}`, '1', 'NX', 'EX', seg])) === 'OK'; } catch { return false; }
 }
 
+/**
+ * Junta as rodadas dos robôs numa faixa de horário (15 min de dia, 30 min de 0h às 7h), não importa quem chama
+ * (cron da Vercel, GitHub, cron-job.org ou visita). Assim o banco (Neon) fica parado entre uma faixa e outra e
+ * pode desligar sozinho, o que economiza as horas de computação do mês. Sem Redis, roda normalmente.
+ */
+export async function naFaixa(chave: string): Promise<boolean> {
+  if (!kvDisponivel) return true;
+  const agora = Date.now();
+  const h = Number(new Date(agora).toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hourCycle: 'h23' }));
+  const min = h < 7 ? 30 : 15;
+  const faixa = Math.floor(agora / (min * MIN));
+  try { return (await kv(['SET', `tfc:faixa:${chave}:${min}:${faixa}`, '1', 'NX', 'EX', min * 120])) === 'OK'; } catch { return true; }
+}
+
 // ── Elenco ↔ nomes da API ──────────────────────────────────────────────────
 type Ref = { nome: string; numero?: number | null };
 const INDICE = ELENCO_2027.map((a) => ({ id: a.id, numero: a.numero ?? null, nomes: [norm(a.nome), norm(a.id.replace(/-/g, ' '))] }));
@@ -292,6 +306,8 @@ async function lembreteXpDoDia() {
 
 export async function rodarAutomacao(origem: string) {
   if (rodandoAqui) return { ok: true, motivo: 'em-andamento' };
+  // Agendadores e visitas: 1 rodada por faixa de horário (economia do banco). Admin e cron diário rodam sempre.
+  if ((origem === 'http' || origem === 'trafego') && !(await naFaixa('auto'))) return { ok: true, motivo: 'faixa' };
   // Disparo por visita: no máximo 1× por minuto no site inteiro (o resto das visitas não custa nada).
   if (origem === 'trafego' && !(await aCada('trafego', 60))) return { ok: true, motivo: 'recente' };
   if (kvDisponivel) {

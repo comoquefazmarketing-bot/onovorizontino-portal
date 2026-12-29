@@ -8,23 +8,23 @@
     },
     {
       "path": "/api/tigre-fc/auto",
-      "schedule": "*/10 * * * *"
+      "schedule": "*/15 * * * *"
     },
     {
       "path": "/api/tigre-fc/redacao",
-      "schedule": "2-59/10 * * * *"
+      "schedule": "*/15 * * * *"
     },
     {
       "path": "/api/newsletter/programa",
-      "schedule": "4-59/10 * * * *"
+      "schedule": "*/15 * * * *"
     },
     {
       "path": "/api/social/x",
-      "schedule": "6-59/10 * * * *"
+      "schedule": "*/15 * * * *"
     },
     {
       "path": "/api/social/instagram",
-      "schedule": "8-59/10 * * * *"
+      "schedule": "*/15 * * * *"
     },
     {
       "path": "/api/cron/daily-board-meeting",
@@ -32,7 +32,7 @@
     },
     {
       "path": "/api/cron/hot-board-meeting",
-      "schedule": "9-59/10 * * * *"
+      "schedule": "*/15 * * * *"
     }
   ],
   "git": {
