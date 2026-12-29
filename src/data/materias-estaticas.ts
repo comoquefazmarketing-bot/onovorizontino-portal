@@ -8062,7 +8062,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: "/img/materias/vila-nova-furia-novorizontino-reforcos-promovidos-serie-a-2027.webp",
     capa_mobile: "/img/materias/vila-nova-furia-novorizontino-reforcos-promovidos-serie-a-2027-mobile.webp",
     credito_capa: "Fotos: divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino",
-    criado_em: "2026-12-29T20:30:00-03:00",
+    criado_em: "2027-12-31T23:59:00-03:00",
     fonte_nome: "UOL (29/12); ge (27/12); coletiva de Edgard Montemor (28/12); Terra/Gávea News; ESPN",
     fonte_url: "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm",
   },
