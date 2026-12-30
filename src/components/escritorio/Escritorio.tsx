@@ -339,7 +339,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
         <button ref={(e) => { etiquetas.current.cfo = e; }} type="button" onClick={() => abrir('cfo')} style={{ opacity: 0 }}
           className="absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 border-black bg-[#10B981] px-2 py-0.5 text-[10px] font-black text-black shadow-md transition-opacity sm:text-[13px]">★ {CFO.nome} ({CFO.cargo})</button>
         <button ref={(e) => { etiquetas.current.clara = e; }} type="button" onClick={() => abrir('clara')} style={{ opacity: 0 }}
-          className="absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 border-black bg-[#F5B800] px-2 py-0.5 text-[10px] font-black text-black shadow-md transition-opacity sm:text-[13px]">★ {CLARA.nome} ({CLARA.cargo})</button>
+          className="absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 border-black bg-[#F5B800] px-2 py-0.5 text-[10px] font-black text-black shadow-md transition-opacity sm:text-[13px]">★ {CLARA.nome} (Secretária Executiva)</button>
         <button ref={(e) => { etiquetas.current.reuniao = e; }} type="button" onClick={() => abrir('reuniao')} style={{ opacity: 0 }}
           className={`absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 px-2 py-1 text-[11px] font-black shadow-lg sm:text-[13px] ${atasNovas ? 'border-[#7cff3a] bg-black text-[#7cff3a] shadow-[0_0_18px_#7cff3a]' : 'border-black bg-white text-black'}`}>
           {atasNovas > 0 && <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#7cff3a] motion-safe:animate-pulse" />}{atasNovas ? 'Nova Ata Disponível' : 'Sala de Reunião'}</button>

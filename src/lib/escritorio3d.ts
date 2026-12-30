@@ -1197,6 +1197,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
 
   // ── Mezanino de Marketing & Patrocínios (27/12): 2º pavimento sobre a parede do fundo, entre a sala de reunião e a Sala do Felipe ──
   // Só entra 0,8 m sobre o andar (o resto se apoia num anexo atrás do prédio): não cobre nenhuma sala, mesa nem pessoa.
+  const VAO_CFO: [number, number] = [-17.95, -16.25]; // passarela para a Diretoria Financeira, no alto da escada
   const MZ = { x0: 2.4, x1: 13.7, z0: -23, z1: -15.2, y: 3.95 };
   const equipeMkt: Posto[] = [];
   {
@@ -1228,7 +1229,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       const n = Math.max(1, Math.round(comp / 1.9)); for (let k = 0; k <= n; k++) bloco(0.04, 1.04, 0.04, -comp / 2 + (k * comp) / n, 0.52, 0, aco(), gg);
     };
     const ESC = { x0: 12.12, x1: 13.2, z0: -10.3, z1: MZ.z1 }; // no corredor livre entre a Diretoria e a Sala do Felipe
-    guarda(MZ.x0, MZ.z1, ESC.x0, MZ.z1); guarda(ESC.x1, MZ.z1, MZ.x1, MZ.z1); guarda(MZ.x1, MZ.z0, MZ.x1, MZ.z1);
+    guarda(MZ.x0, MZ.z1, ESC.x0, MZ.z1); guarda(ESC.x1, MZ.z1, MZ.x1, MZ.z1); guarda(MZ.x1, MZ.z0, MZ.x1, VAO_CFO[0]); guarda(MZ.x1, VAO_CFO[1], MZ.x1, MZ.z1);
     led(larg, 0.06, 0.04, mx, -0.16, MZ.z1 + 0.02, limao); led(0.04, 0.06, prof, MZ.x1 + 0.02, -0.16, mz, roxo);
 
     // escada metálica: longarinas de aço, degraus vazados com fio de luz e guarda-corpo de vidro inclinado
@@ -1305,7 +1306,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
 
   // ── Mezanino do Game Studio (28/12), na parede esquerda: escritorio3d-studio.ts ──
   const studio = montarGameStudio(cena, { mat, aco, canvasTex, montarPosto, G, fachada: fachadaTex, solo: SOLO, logo: logoTfc }); salasAlvo.push(studio.alvo);
-  const cfo = montarSalaCfo(cena, { mat, canvasTex, montarPosto, G, solo: SOLO });
+  const cfo = montarSalaCfo(cena, { mat, canvasTex, montarPosto, G, solo: SOLO, fachada: fachadaTex, y: MZ.y, xMkt: MZ.x1, vao: VAO_CFO });
   salasAlvo.push(cfo.alvo);
 
   const raios: THREE.Mesh[] = [];
@@ -1366,8 +1367,8 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     entrada: { pos: new THREE.Vector3(-9, celular ? 9 : 6, celular ? 3 : 1.5), alvo: new THREE.Vector3(-11.2, celular ? 0.3 : 1.2, -13) },
     marketing: { pos: new THREE.Vector3(celular ? 12.8 : 18.3, celular ? 19 : 16, celular ? -2 : -4.5), alvo: new THREE.Vector3(celular ? 8.6 : 12.8, celular ? -1.5 : 3.6, celular ? -18 : -20.6) },
     studio: { pos: new THREE.Vector3(celular ? -9 : -10.5, celular ? 19 : 16, celular ? 2.5 : 1), alvo: new THREE.Vector3(celular ? -25 : -27.6, celular ? -1.5 : 3.6, celular ? -0.5 : -5) },
-    cfo: { pos: new THREE.Vector3(26.9, celular ? 14 : 9, celular ? 5 : 1), alvo: new THREE.Vector3(26.9, celular ? -1 : 0.9, -11.6) },
-    clara: { pos: new THREE.Vector3(celular ? 28.8 : 30.2, celular ? 6.5 : 4.4, celular ? 0 : -1.6), alvo: new THREE.Vector3(28.8, celular ? -0.8 : 1, -8.4) },
+    cfo: { pos: new THREE.Vector3(celular ? 19.5 : 23.5, celular ? 19 : 14, celular ? -2 : -6), alvo: new THREE.Vector3(celular ? 19 : 20.6, celular ? -1.5 : 4.4, celular ? -18 : -19.4) },
+    clara: { pos: new THREE.Vector3(celular ? 16.6 : 19.6, celular ? 13 : 9.6, celular ? -9 : -11.2), alvo: new THREE.Vector3(celular ? 16.4 : 17.4, celular ? 2.6 : 4.8, -19.8) },
     frentechefe: { pos: new THREE.Vector3(16, celular ? 12 : 8, 1.5), alvo: new THREE.Vector3(17, 0.8, -9) },
   };
   for (const [id, c] of Object.entries(centrosSetor)) VISTAS[id] = { pos: new THREE.Vector3(c.x, celular ? 15 : 9.5, c.z + (celular ? 9 : 11)), alvo: new THREE.Vector3(c.x, celular ? -1 : 0.8, c.z - 2) };
