@@ -62,7 +62,7 @@ export default function CadernoCaixa({ demo, editar }: { demo: boolean; editar: 
       {editar && <form className="mt-3 border-t border-zinc-200 pt-3 text-xs font-bold" onSubmit={(e) => { e.preventDefault(); if (!ocupado) registrar(); }}>
         <div className="grid grid-cols-2 gap-2">
           <label>Tipo<select value={tipo} onChange={(e) => { setTipo(e.target.value); chave.current = ''; }} className={campo}>{TIPOS.map(([v, r]) => <option key={v} value={v}>{r}</option>)}</select></label>
-          {noCaixa ? <label>Valor em reais<input value={valor} onChange={(e) => { setValor(e.target.value); chave.current = ''; }} inputMode="decimal" required placeholder="59,99" className={campo} /></label>
+          {noCaixa ? <label>Valor em reais<input value={valor} onChange={(e) => { setValor(e.target.value); chave.current = ''; }} inputMode="decimal" required placeholder="0,00" className={campo} /></label>
             : <label>Data (opcional)<input type="date" value={data} onChange={(e) => { setData(e.target.value); chave.current = ''; }} className={campo} /></label>}
         </div>
         <label className="mt-2 block">Descrição<input value={titulo} onChange={(e) => { setTitulo(e.target.value); chave.current = ''; }} required minLength={3} maxLength={200} placeholder="O que foi pago, recebido ou precisa ser feito" className={campo} /></label>

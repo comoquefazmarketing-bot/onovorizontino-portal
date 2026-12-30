@@ -6,6 +6,11 @@ export const SETORES_MEMORIA = ['redacao', 'marketing', 'hype', 'games', 'cfo'] 
 export type SetorMemoria = (typeof SETORES_MEMORIA)[number];
 
 let pronto: Promise<void> | null = null;
+/** Só avisa (sem valores) se o caixa aparecer sem os lançamentos iniciais, como num banco novo. */
+async function conferirIniciais(): Promise<void> {
+  const [l] = await sql(`SELECT count(*) AS n FROM cfo_ledger WHERE origem = 'inicial'`);
+  if (!Number(l?.n ?? 0)) console.warn('[caixa] sem os lançamentos iniciais: registre pelo painel da Clara');
+}
 export function garantirAprendizado(): Promise<void> {
   return (pronto ??= sqlTransacao([
     { query: `CREATE TABLE IF NOT EXISTS agent_learning_memory (
@@ -25,14 +30,7 @@ export function garantirAprendizado(): Promise<void> {
         valor numeric(12,2) NOT NULL CHECK (valor > 0),
         origem text NOT NULL, chave text UNIQUE NOT NULL,
         criado_em timestamptz NOT NULL DEFAULT now())` },
-    { query: `INSERT INTO cfo_ledger (tipo, descricao, valor, origem, chave) VALUES
-        ('aporte', 'Aporte inicial', 1000.00, 'inicial', 'inicial:aporte'),
-        ('gasto', 'VPS do n8n na Hostinger', 59.99, 'inicial', 'inicial:vps-n8n'),
-        ('gasto', '2 camisas polo da equipe', 190.00, 'inicial', 'inicial:camisas-polo'),
-        ('gasto', 'Microfone Boya Omic-D', 290.99, 'inicial', 'inicial:boya-omic-d'),
-        ('gasto', 'Canopla personalizada', 36.00, 'inicial', 'inicial:canopla'),
-        ('gasto', 'Crachá de imprensa', 29.90, 'inicial', 'inicial:cracha')
-      ON CONFLICT (chave) DO NOTHING` },
+    // Os lançamentos iniciais já estão no banco. O repositório é público: nenhum valor do caixa entra no código
     // Agenda da Clara: vencimentos e compras a fazer. Sem data = "a confirmar"
     { query: `CREATE TABLE IF NOT EXISTS cfo_agenda (
         id bigserial PRIMARY KEY,
@@ -41,8 +39,7 @@ export function garantirAprendizado(): Promise<void> {
         data date, feito boolean NOT NULL DEFAULT false,
         chave text UNIQUE NOT NULL, criado_em timestamptz NOT NULL DEFAULT now())` },
     { query: `INSERT INTO cfo_agenda (tipo, titulo, chave) VALUES ('vencimento', 'Renovação da VPS do n8n na Hostinger', 'inicial:renovacao-vps') ON CONFLICT (chave) DO NOTHING` },
-
-  ]).then(() => undefined).catch((e) => { pronto = null; throw e; }));
+  ]).then(() => conferirIniciais()).catch((e) => { pronto = null; throw e; }));
 }
 
 const reais = (v: string | null | undefined) => Number(v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/\s/g, ' ');
