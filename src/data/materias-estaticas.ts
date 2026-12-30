@@ -8209,7 +8209,7 @@ const MECZYKI_POLONIA_REPORTAGEM = `
 `;
 
 const GALINHAS_NOVO_HORIZONTE = `
-<p class="m-credito">Checagem · dados do IBGE consultados em 30/12/2026 · Foto de capa: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino</p>
+<p class="m-credito">Checagem · dados do IBGE consultados em 30/12/2026 · Capa: montagem do Portal O Novorizontino sobre foto de Divulgação/FURIA Novorizontino</p>
 
 <p>A terra do <strong>FURIA Novorizontino</strong> tem <strong>mais galinhas do que gente</strong>? A frase rodou o mundo em dezembro, primeiro num vídeo em inglês do The Sweeper e depois na <a href="/noticias/furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino">reportagem do site polonês Meczyki.pl que ouviu este portal</a>. O portal foi ao IBGE conferir, e a resposta é: sim, se "galinha" valer para todas as aves de criação.</p>
 
@@ -8257,7 +8257,7 @@ const GALINHAS_NOVO_HORIZONTE = `
 
 <div class="m-painel">
   <h3>Sobre esta matéria</h3>
-  <p>Fontes: IBGE, Pesquisa da Pecuária Municipal (tabela 3939, anos de 2023 a 2025) e estimativa da população de 2026; ge (9/11/2026); g1 (30/9/2026); The Sweeper, no X (3/12/2026); Meczyki.pl (página datada de 25/12/2026). As aves são de dezembro de 2025 e a população é a estimativa de 2026, a mais recente. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA.</p>
+  <p>Fontes: IBGE, Pesquisa da Pecuária Municipal (tabela 3939, anos de 2023 a 2025) e estimativa da população de 2026; ge (9/11/2026); g1 (30/9/2026); The Sweeper, no X (3/12/2026); Meczyki.pl (página datada de 25/12/2026). As aves são de dezembro de 2025 e a população é a estimativa de 2026, a mais recente. A capa é uma montagem: as galinhas são de fotos de <a href="https://www.flickr.com/photos/26279436@N02/9674074940/" target="_blank" rel="noopener">Matt Davis</a>, <a href="https://www.flickr.com/photos/nick-od/3892345045" target="_blank" rel="noopener">nickodoherty</a> e <a href="https://www.flickr.com/photos/danpappo/15025067126" target="_blank" rel="noopener">Dan Pappo</a>, no Flickr (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>), recortadas pelo portal. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA.</p>
 </div>
 `;
 
@@ -8277,7 +8277,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     autor_ia: "Redação O Novorizontino",
     imagem_capa: "/img/materias/novo-horizonte-mais-galinhas-que-gente-ibge-furia-novorizontino.webp",
     capa_mobile: "/img/materias/novo-horizonte-mais-galinhas-que-gente-ibge-furia-novorizontino-mobile.webp",
-    credito_capa: "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    credito_capa: "Montagem: Portal O Novorizontino · Foto: Divulgação/FURIA Novorizontino · Galinhas: Matt Davis, nickodoherty e Dan Pappo/Flickr (CC BY 2.0)",
     criado_em: "2026-12-30T12:30:00-03:00",
     fonte_nome: "IBGE, Pesquisa da Pecuária Municipal 2025 e estimativa da população 2026",
     fonte_url: "https://cidades.ibge.gov.br/brasil/sp/novo-horizonte/pesquisa/18/16459",
