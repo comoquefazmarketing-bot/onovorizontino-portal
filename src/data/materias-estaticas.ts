@@ -8100,7 +8100,7 @@ const CARAVANA_FURIA_ESTREIA_ITAQUERA = `
 `;
 
 const MECZYKI_POLONIA_REPORTAGEM = `
-<p class="m-credito">Torcida · reportagem "Szokujący beniaminek w mocnej lidze! Takiego klubu jeszcze tam nie było", de Piotrek Przyborowski, no Meczyki.pl (Polônia), página datada de 25/12/2026 · traduções do polonês feitas pelo Portal O Novorizontino · Arte de capa: Portal O Novorizontino sobre foto de arquivo pessoal de Felipe Makarios</p>
+<p class="m-credito">Torcida · reportagem "Szokujący beniaminek w mocnej lidze! Takiego klubu jeszcze tam nie było", de Piotrek Przyborowski, no Meczyki.pl (Polônia), página datada de 25/12/2026 · traduções do polonês feitas pelo Portal O Novorizontino · Arte de capa: Portal O Novorizontino, com fotos de reprodução/Meczyki.pl e arquivo pessoal de Felipe Makarios</p>
 
 <p>O <strong>FURIA Novorizontino</strong> virou assunto na <strong>Polônia</strong>. O <a href="https://www.meczyki.pl/newsy/plus/szokujacy-beniaminek-w-mocnej-lidze-takiego-klubu-jeszcze-tam-nie-bylo/321222" target="_blank" rel="noopener">Meczyki.pl</a>, site esportivo polonês, publicou uma reportagem longa sobre o Tigre do Vale, assinada pelo jornalista <strong>Piotrek Przyborowski</strong>. A página do site é datada de 25 de dezembro, e o texto chegou ao portal nesta terça-feira (29). Para contar a história, ouviu três pessoas no Brasil e na Polônia, entre elas <strong>Felipe Makarios</strong>, fundador do Portal O Novorizontino.</p>
 
@@ -8306,11 +8306,11 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     enquete: {"pergunta": "O FURIA Novorizontino pode virar o clube brasileiro \"da moda\" lá fora?", "opcoes": ["Já virou", "Vai virar com a Série A", "Só se fizer boa campanha", "Acho que não"]},
     conteudo: MECZYKI_POLONIA_REPORTAGEM.trim(),
     autor_ia: "Redação O Novorizontino",
-    imagem_capa: "/img/materias/furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino.webp",
-    capa_mobile: "/img/materias/furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino-mobile.webp",
-    credito_capa: "Foto: arquivo pessoal/Felipe Makarios · Arte: Portal O Novorizontino",
+    imagem_capa: "/img/materias/furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino-noticiario.webp",
+    capa_mobile: "/img/materias/furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino-noticiario-mobile.webp",
+    credito_capa: "Fotos: reprodução/Meczyki.pl e arquivo pessoal/Felipe Makarios · Arte: Portal O Novorizontino",
     criado_em: "2026-12-30T01:42:00-03:00",
-    atualizado_em: "2026-12-30T13:30:00-03:00",
+    atualizado_em: "2026-12-30T16:29:00-03:00",
     fonte_nome: "Meczyki.pl, reportagem de Piotrek Przyborowski, traduzida do polonês pelo portal",
     fonte_url: "https://www.meczyki.pl/newsy/plus/szokujacy-beniaminek-w-mocnej-lidze-takiego-klubu-jeszcze-tam-nie-bylo/321222",
   },
