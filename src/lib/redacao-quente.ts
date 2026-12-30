@@ -3,6 +3,7 @@
 // Freio próprio: uma pausa da rede (tudo ou Redação) feita DEPOIS de ligar para a publicação; a pausa antiga segura só X, e-mail e o resto.
 // Caminho: regras puras (quente-regras.ts) → lê as matérias completas → IA confere o fato → IA escreve → travas do texto → IA revisa.
 // Qualquer dúvida vira rascunho. X e newsletter esperam 30 min (materias-auto.ts), para dar tempo de tirar do ar.
+import { dossie, dossieTexto } from '@/lib/rede/memoria-fatos';
 import { createHash } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { sql, garantirSchema } from '@/lib/db';
@@ -166,7 +167,10 @@ async function escrever(a: Avaliacao, fim: number): Promise<Escrita> {
   if (linha(c.contradicao, 200)) return nao(`as fontes discordam: ${linha(c.contradicao, 200)}`);
 
   const usado = mesmas.map((f) => `${f.nome}\nManchete: ${f.titulo}\n${f.texto || '(só a manchete)'}`).join('\n\n');
-  const antes = await contexto(a.lider.titulo);
+  // Memória de Fatos: só o que é oficial ou confirmado por 2+ fontes sérias entra aqui, porque esta matéria pode sair sem revisão humana
+  const dos = await dossie(a.lider.titulo, (Array.isArray(c.fatos) ? c.fatos : []).join(' ')).catch(() => null);
+  const memoria = dos ? dossieTexto({ ...dos, fatos: dos.fatos.filter((f) => f.status === 'oficial' || f.status.startsWith('confirmado')) }) : '';
+  const antes = [await contexto(a.lider.titulo), memoria].filter(Boolean).join('\n\n');
   const entrada = `ANÚNCIO OFICIAL DO CLUBE: ${c.oficial === true ? 'sim, segundo as fontes' : 'não há nas fontes'}\n\nFATOS CONFERIDOS\n${(Array.isArray(c.fatos) ? c.fatos : []).slice(0, 25).map((f) => `- ${linha(f, 300)}`).join('\n')}\n\nFONTES\n${usado}${antes ? `\n\nJÁ PUBLICADO PELO PORTAL (contexto)\n${antes}` : ''}`;
   const base = `${usado}\n${antes}`, nomes = mesmas.map((f) => f.nome);
   let m = arrumar(await ia<Materia>(ESCREVER, entrada, 9000, 80_000, 0.75));

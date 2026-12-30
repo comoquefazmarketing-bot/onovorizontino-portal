@@ -28,23 +28,28 @@ export const FONTE_SERIA = /(\bge\b|globo|sportv|lance|gazeta esportiva|espn|uol
 
 export const ehSeria = (fonte: string) => FONTE_OFICIAL.test(fonte) || FONTE_SERIA.test(fonte);
 
-export function medirTermometro(e: EntradaTermometro): Leitura {
+/** Pesos do cálculo. Padrão = os de 23/12/2026; o aprendizado semanal só muda a natureza, com o ok do Felipe (termometro-pesos.ts). */
+export type PesosTermometro = { fonte: { oficial: number; seria: number; secundaria: number }; natureza: Record<string, number> };
+const PADRAO: PesosTermometro = { fonte: { oficial: 45, seria: 30, secundaria: 12 }, natureza: { oficial: 25, jogo: 18, mercado: 15, bastidores: 12, outro: 5, base: 5, boato: 0 } };
+
+export function medirTermometro(e: EntradaTermometro, pesos: PesosTermometro = PADRAO): Leitura {
   const motivos: string[] = [];
   const travas: string[] = [];
   let nota = 0;
 
   // 1. Credibilidade da fonte (até 45)
-  if (e.oficial || FONTE_OFICIAL.test(e.fonte)) { nota += 45; motivos.push('fonte oficial +45'); }
-  else if (FONTE_SERIA.test(e.fonte)) { nota += 30; motivos.push('imprensa de primeira linha +30'); }
-  else { nota += 12; motivos.push('fonte secundária +12'); }
+  const pf = pesos.fonte;
+  if (e.oficial || FONTE_OFICIAL.test(e.fonte)) { nota += pf.oficial; motivos.push(`fonte oficial +${pf.oficial}`); }
+  else if (FONTE_SERIA.test(e.fonte)) { nota += pf.seria; motivos.push(`imprensa de primeira linha +${pf.seria}`); }
+  else { nota += pf.secundaria; motivos.push(`fonte secundária +${pf.secundaria}`); }
 
   // 2. Confirmação cruzada (até 20)
   const conf = Math.min(2, e.confirmacoes);
   if (conf) { nota += conf * 10; motivos.push(`confirmada por mais ${e.confirmacoes} fonte(s) +${conf * 10}`); }
 
   // 3. Natureza do fato (até 25)
-  const natureza: Record<string, number> = { oficial: 25, jogo: 18, mercado: 15, bastidores: 12, outro: 5, base: 5, boato: 0 };
-  const pn = e.furo ? 0 : natureza[e.categoria] ?? 5;
+  const natureza = pesos.natureza;
+  const pn = e.furo || e.categoria === 'boato' ? 0 : natureza[e.categoria] ?? 5;
   nota += pn; motivos.push(`${e.furo ? 'furo/especulação' : e.categoria} +${pn}`);
 
   // 4. Interesse da torcida (até 10)

@@ -8,6 +8,8 @@ import { sql, garantirSchema } from '@/lib/db';
 import { perguntarJson, iaDisponivel } from './ia';
 import { medirTermometro, mesmaNoticia, ehSeria, type Faixa } from '@/lib/termometro';
 import { todasMaterias } from '@/lib/materias-auto';
+import { gravarFato } from '@/lib/rede/memoria-fatos';
+import { pesosAtivos } from '@/lib/termometro-pesos';
 
 export const CATEGORIAS_RADAR = ['oficial', 'mercado', 'jogo', 'bastidores', 'boato', 'base', 'outro'] as const;
 export type CategoriaRadar = typeof CATEGORIAS_RADAR[number];
@@ -149,6 +151,7 @@ export async function varrerRadar(): Promise<{ lidos: number; novos: NovoRadar[]
   const publicadas = (await todasMaterias().catch(() => [])).filter((m) => Date.parse(m.criado_em) >= limite48).map((m) => m.titulo);
 
   const novos: NovoRadar[] = [];
+  const pesos = await pesosAtivos(); // aprendidos com a audiência, só depois do ok do Felipe
   for (const [n, i] of novosBrutos.entries()) {
     const base = classificarSemIa(i);
     const c = porIa?.get(n + 1);
@@ -166,12 +169,18 @@ export async function varrerRadar(): Promise<{ lidos: number; novos: NovoRadar[]
       titulo: i.titulo, fonte: i.fonte, oficial: i.oficial, categoria, prioridade, furo, relevante,
       confirmacoes: fontesOutras.size, confirmacoesSerias: [...fontesOutras].filter(ehSeria).length,
       jaCoberto: publicadas.some((t) => mesmaNoticia(t, i.titulo)),
-    });
+    }, pesos);
     await sql(
       `INSERT INTO tfc_radar (id, titulo, link, fonte, oficial, publicado_em, categoria, prioridade, furo, relevante, resumo, por_ia, termometro, faixa, motivos, descricao)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) ON CONFLICT (id) DO NOTHING`,
       [i.id, i.titulo, i.link, i.fonte, i.oficial, i.publicadoEm?.toISOString() ?? null, categoria, prioridade, furo, relevante, resumo || null, Boolean(c),
         termo.nota, termo.faixa, JSON.stringify({ motivos: termo.motivos, travas: termo.travas }), i.descricao || null]);
+    // Memória de Fatos: cada notícia do clube vira registro com fonte e grau de confirmação (base nunca entra). Falha aqui não para o Radar
+    if (relevante && categoria !== 'base') await gravarFato({
+      texto: resumo ? `${i.titulo}. ${resumo}` : i.titulo, fonte: i.fonte, link: i.link, em: i.publicadoEm?.toISOString() ?? null, origem: 'radar',
+      status: i.oficial ? 'oficial' : furo || categoria === 'boato' ? 'especulacao' : 'noticiado',
+      serias: [...fontesOutras].filter(ehSeria).length + (ehSeria(i.fonte) ? 1 : 0),
+    }).catch((e) => console.warn(`[memoria] radar: ${String((e as Error)?.message ?? e).slice(0, 120)}`));
     if (relevante) novos.push({ id: i.id, titulo: i.titulo, fonte: i.fonte, link: i.link, categoria, prioridade, furo, resumo,
       oficial: i.oficial, descricao: i.descricao ?? '', nota: termo.nota, faixa: termo.faixa, travas: termo.travas });
   }

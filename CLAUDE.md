@@ -86,6 +86,7 @@ Como cada especialista pensa: `src/lib/agents/elite-personas.ts`, fonte única d
 n8n no PC da redação orquestra; o site guarda eventos e auditoria (`rede_*` no Neon) e decide pelo Guardião. Rotas `/api/rede/*` exigem `REDE_SECRET`.
 Memória da equipe (`agent_learning_memory`) e livro-caixa do CFO (`cfo_ledger`): `src/lib/agents/aprendizado.ts`; quem grava é o n8n da Hostinger (`n8n/nuvem`).
 **Toda saída nova** (post, e-mail, push, publicação) precisa checar `pausado(setor)` de `src/lib/rede/pausa.ts` antes de enviar. Ver docs/REDE-AGENTES.md.
+Memória de Fatos (Fase 3, `src/lib/rede/memoria-fatos.ts`, tabela `rede_fatos`, só em produção): Radar grava, Igor recebe dossiê em `/api/redacao/pautas`, Vera revisa toda publicada; pesos do Termômetro aprendem com a audiência só com o ok do Felipe (`src/lib/termometro-pesos.ts`).
 
 ### Cérebro dos agentes do escritório (`src/lib/agents/cerebro.ts`)
 

@@ -126,3 +126,19 @@ Três workflows na nuvem, com Gemini, separados dos da rede no PC. Os arquivos f
 - **Victor e Clara:** a sala da Diretoria Financeira em `/admin/escritorio` mostra o saldo do `cfo_ledger`. No painel da Clara, o Felipe registra gasto, receita, vencimento e compra (`/api/admin/caderno`, tabela `cfo_agenda`). A Clara nunca grava pela conversa. A visita pública não recebe valor nenhum.
 - **Cliques:** os da Bonani estão em `sponsor_events`; os da GR Imports, em `gr_imports_eventos`.
 - **Credencial:** `ID_DA_CREDENCIAL` nos arquivos é a credencial Postgres do n8n, com o usuário limitado de `n8n/nuvem/permissoes.sql`.
+
+## Fase 3 · Memória e boost (30/12/2026)
+
+Tudo na nuvem (Vercel + Neon), sem depender do PC. Os agentes continuam os mesmos; cada um ganhou um reforço.
+**Só roda em produção** (o preview usa o mesmo banco): no preview, nada é gravado e as leituras voltam vazias. `MEMORIA_FATOS=off` desliga.
+
+| Peça | Onde | O que faz |
+|---|---|---|
+| Memória de Fatos | `src/lib/rede/memoria-fatos.ts`, tabela `rede_fatos` | Cada fato com texto, citados (elenco, técnico e Placar do Mercado), fontes, grau (oficial, confirmado, noticiado, especulação, desmentido) e data. Notícia igual de outra fonte junta e sobe o grau; desmentido sempre vence. Base, telefone e e-mail nunca entram. Apaga com 120 dias |
+| Rita · Radar | `radar.ts` | Grava cada notícia relevante na memória, com a fonte |
+| Igor · dossiê | `/api/redacao/pautas` | Cada pauta vem com o dossiê dos citados (fatos com fonte e grau) e as regras editoriais |
+| Varreduras e rotinas | `GET /api/redacao/memoria?desde=` ou `?tema=` | Leitura pública do que mudou ou do dossiê de um assunto. Gravação pela rede: `POST /api/rede/fatos` (REDE_SECRET) |
+| Redação Quente | `redacao-quente.ts` | Usa só os fatos oficiais ou confirmados da memória como contexto |
+| Vera · revisão | `vigia-redacao.ts` | Revisa **toda** matéria publicada (automáticas, Igor e redação), até 10 min depois. Regras novas: 1.500 palavras, telefone, e-mail, print de WhatsApp, base, sem fonte, crédito da capa, especulação sem fonte, negociação escrita como fato. A IA recebe a memória e aponta dado que a contradiz. Nunca muda a matéria: só alerta |
+| Teo · Termômetro | `termometro-pesos.ts`, tabela `rede_pesos` | Toda segunda propõe ajuste dos pesos por categoria (visitas da semana de cada matéria que saiu do Radar e o que o Felipe aprovou ou recusou). Passo máximo de 5 pontos, teto 30; base e boato fixos; travas nunca mudam. **Só vale depois do ok do Felipe** em `/admin/tigre-fc`, bloco Pesos do Termômetro |
+| Cérebro dos agentes | `leituras.ts` | Radar, Termômetro, Vera, Igor, varreduras e Duda veem o resumo da memória na leitura da área |

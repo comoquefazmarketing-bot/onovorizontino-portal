@@ -12,6 +12,7 @@ import { garantirGr } from '@/lib/gr-imports';
 import { garantirAprendizado, lerCaderno, resumoAgenda, resumoLivroCaixa } from '@/lib/agents/aprendizado';
 import { FINANCEIRO, quemE } from '@/data/agentes-fichas';
 import { lerItensMesa, lerRelatoriosMesa, lerRondasMesa } from '@/lib/escritorio-relatorios';
+import { resumoMemoria } from '@/lib/rede/memoria-fatos';
 
 export type Leitura = { valor: number | null; fatos: string[] };
 
@@ -316,9 +317,17 @@ export const LEITURAS: Record<string, () => Promise<Leitura>> = {
 };
 
 /** Lê a área do agente. Banco fora do ar ou tabela ausente vira "sem medição", nunca um número. */
+/** Fase 3: quem apura, checa ou escreve enxerga a Memória de Fatos comum (só contagens). */
+const LEEM_MEMORIA = new Set(['radar', 'termometro', 'vigia', 'redator', 'igor', 'manha', 'tarde', 'noite', 'elenco', 'guinegao', 'duda']);
+async function memoriaDaRede(id: string): Promise<string[]> {
+  if (!LEEM_MEMORIA.has(id)) return [];
+  const m = await resumoMemoria().catch(() => null);
+  return m ? [`Memória de Fatos da rede (30 dias): ${m.total} fatos, ${m.ontem} novos ontem, ${m.confirmados} oficiais ou confirmados, ${m.especulacoes} especulações, ${m.desmentidos} desmentidos.`] : [];
+}
+
 export async function lerArea(id: string): Promise<Leitura> {
   const f = LEITURAS[id];
   if (!f) return { valor: null, fatos: ['Área ainda sem leitura.'] };
-  try { const [r, e] = await Promise.all([f(), entregas(id).catch(() => [])]); return { ...r, fatos: [...r.fatos, ...e] }; }
+  try { const [r, e, m] = await Promise.all([f(), entregas(id).catch(() => []), memoriaDaRede(id)]); return { ...r, fatos: [...r.fatos, ...e, ...m] }; }
   catch (e) { console.warn(`[cerebro] leitura ${id}: ${String((e as Error)?.message ?? e).slice(0, 160)}`); return { valor: null, fatos: ['Não consegui ler os dados da sua área agora: não cite números.'] }; }
 }
