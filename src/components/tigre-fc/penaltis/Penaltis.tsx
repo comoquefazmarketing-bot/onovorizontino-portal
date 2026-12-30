@@ -8,6 +8,7 @@ import BannerBonani from '@/components/patrocinio/BannerBonani';
 import { som, instalarDestrave } from '@/lib/tigre-fc/som';
 import { vibrar } from '@/lib/tigre-fc/vibrar';
 import { ganharXp } from '@/lib/tigre-fc/xp-cliente';
+import { criarMedidor, guardarRecorde, lerRecorde } from './medidor';
 import type { Penalti, Fim, Qualidade } from '@/lib/tigre-fc/penalti3d';
 import type { Defesa } from '@/lib/tigre-fc/defesa3d';
 
@@ -17,6 +18,15 @@ const COR: Record<Qualidade, string> = { verde: '#22c55e', amarelo: '#facc15', v
 const anelEm = (ms: number) => Math.abs(Math.sin((ms / 1500) * Math.PI));
 const qualidade = (a: number): Qualidade => (a < .3 ? 'verde' : a < .75 ? 'amarelo' : 'vermelho');
 
+/** O que falta para o recorde de acertos seguidos, dito no fim da partida. */
+export function fraseDoRecorde(m: { atual: number; recorde: number; melhor: number; novo: boolean }, goleiro: boolean) {
+  const um = goleiro ? 'defesa' : 'gol', varios = goleiro ? 'defesas' : 'gols', q = (n: number) => `${n} ${n === 1 ? um : varios}`, s = (n: number) => (n === 1 ? '' : goleiro ? ' seguidas' : ' seguidos');
+  if (m.novo) return `Novo recorde: ${q(m.recorde)}${s(m.recorde)}!${m.atual === m.recorde ? ' A sequência continua na próxima.' : ''}`;
+  if (m.atual > 0) return `Você está com ${q(m.atual)}${s(m.atual)}. ${m.atual === m.recorde ? 'Mais 1 e o recorde é novo.' : `Faltam ${m.recorde - m.atual + 1} para o recorde novo.`}`;
+  const falta = m.recorde - m.melhor;
+  return falta <= 0 ? `Igualou seu recorde: ${q(m.recorde)}${s(m.recorde)}.` : falta === 1 ? `Faltou 1 para igualar seu recorde de ${q(m.recorde)}${s(m.recorde)}.` : `Seu recorde: ${q(m.recorde)}${s(m.recorde)}.`;
+}
+
 export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'falta' | 'goleiro' }) {
   const falta = modo === 'falta', goleiro = modo === 'goleiro', titulo = goleiro ? 'Goleiro no Jorjão' : falta ? 'Faltas no Jorjão' : 'Pênalti no Jorjão';
   const certo: Fim = goleiro ? 'defesa' : 'gol';
@@ -25,15 +35,21 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
   const cobrar = () => {
     if (!goleiro) return;
     if (cobranca.current) clearTimeout(cobranca.current);
-    cobranca.current = setTimeout(() => { som.encaixe(1.4); (jogo.current as Defesa | null)?.bater(); }, 1200 + Math.random() * 1300);
+    cobranca.current = setTimeout(() => { const d = jogo.current as Defesa | null; if (!d) return; som.chute(.45 + d.indice * .12); d.bater(); }, 1200 + Math.random() * 1300);
   };
+  /** A partida conta no primeiro gesto de quem joga (no Goleiro a bola sai sozinha). */
+  const contada = useRef(false);
+  const contarInicio = () => { const m = medidor.current; if (m && !contada.current) { contada.current = true; m.n.iniciadas++; m.enviar(); } };
   const caixa = useRef<HTMLDivElement>(null), anel = useRef<HTMLDivElement>(null), traco = useRef<SVGPolylineElement>(null);
   const jogo = useRef<Penalti | null>(null), pontos = useRef<{ x: number; y: number; t: number }[]>([]);
   const [estado, setEstado] = useState<'carregando' | 'pronto' | 'erro'>('carregando');
   const [placar, setPlacar] = useState<Fim[]>([]);
   const [aviso, setAviso] = useState<{ texto: string; sub: string } | null>(null);
   const [xp, setXp] = useState(0);
-  const fila = useRef(Promise.resolve());
+  // Acertos seguidos: passam de uma partida para a outra; o recorde fica no aparelho
+  const seguidos = useRef(0), melhorDaPartida = useRef(0), medidor = useRef<ReturnType<typeof criarMedidor> | null>(null);
+  const [marca, setMarca] = useState({ atual: 0, recorde: 0, melhor: 0, novo: false });
+  const fila = useRef(Promise.resolve()), fimDeJogo = useRef(false);
   const livre = useRef(true), feitos = useRef<Fim[]>([]), ultimo = useRef(''), espera = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Faltas: ponto de impacto na bola (x = lado, y = altura, de -1 a 1)
   const [impacto, setImpacto] = useState({ x: 0, y: 0 });
@@ -62,7 +78,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
         el.prepend(canvas); const a = new Arena3D(canvas), p = goleiro ? await Defesa.criar(a) : falta ? await Falta.criar(a) : await Penalti.criar(a); if (!vivo) { a.destruir(); return; } jogo.current = p;
         a.aoFalhar = () => setEstado('erro'); a.luzes([1, 1, 1, 1]); a.mostrarTelao(titulo.toUpperCase());
         a.aoQuadro = (t, dt) => {
-          p.quadro(t, dt);
+          p.quadro(t, dt); medidor.current?.quadro(() => !fimDeJogo.current && p.placaLegivel(el.clientHeight));
           const n = anel.current;
           if (n) { const b = p.naTela(), v = anelEm(performance.now()), d = 46 + v * 74; Object.assign(n.style, { left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${d}px`, height: `${d}px`, borderColor: COR[qualidade(v)], opacity: livre.current && !goleiro ? '1' : '0' }); }
           const m = alvoBola.current;
@@ -73,21 +89,28 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
           const n = feitos.current.length + 1; feitos.current = [...feitos.current, f]; setPlacar(feitos.current);
           const texto = goleiro ? (f === 'defesa' ? 'DEFESAÇA!' : f === 'gol' ? 'GOL DELES!' : TEXTO[f]) : TEXTO[f];
           setAviso({ texto, sub: ultimo.current }); a.mostrarTelao(texto);
+          if (n === 1) melhorDaPartida.current = 0;
+          seguidos.current = f === certo ? seguidos.current + 1 : 0; melhorDaPartida.current = Math.max(melhorDaPartida.current, seguidos.current);
+          const atual = seguidos.current, melhor = melhorDaPartida.current;
+          setMarca((v) => { const novo = atual > v.recorde; return { atual, recorde: Math.max(v.recorde, atual), melhor, novo: (n > 1 && v.novo) || novo }; });
+          if (seguidos.current > lerRecorde(modo)) guardarRecorde(modo, seguidos.current);
+          const md = medidor.current;
+          if (md) { if (f === certo) md.n.acertos++; md.n.melhor = Math.max(md.n.melhor, seguidos.current); if (n === 5 && contada.current) { md.n.terminadas++; md.enviar(); } }
           if (f === certo) { p.nivel++; a.festa(1); som.gol(); somarXp(goleiro ? 'defesa_jorjao' : falta ? 'falta_gol' : 'penalti_gol', String(n)); }
           else { a.festa(.3); som.quase(); }
           // Bônus dos pênaltis entra depois do último gol ser gravado
           if (modo === 'penalti' && n === 5 && feitos.current.filter((x) => x === 'gol').length >= 4) somarXp('penalti_bonus');
           const proxima = () => {
             if (!vivo) return;
-            setAviso(null);
+            setAviso(null); fimDeJogo.current = n === 5;
             if (n < 5) { p.indice = n; p.repor(); a.festa(.35); livre.current = true; som.apito(); guia(); cobrar(); }
           };
           // Golaço de falta: replay em câmera lenta antes da próxima
           if (falta && f === 'gol') espera.current = setTimeout(() => { setAviso({ texto: 'REPLAY', sub: ultimo.current }); p.replay(proxima); }, 1500);
           else espera.current = setTimeout(proxima, 2700);
         };
-        a.desenhar(0); a.iniciar(); setEstado('pronto'); guia(); cobrar();
-        limpar = () => { p.destruir(); a.destruir(); canvas.remove(); };
+        a.desenhar(0); medidor.current = criarMedidor(modo, el); setMarca((v) => ({ ...v, recorde: lerRecorde(modo) })); a.iniciar(); setEstado('pronto'); guia(); cobrar();
+        limpar = () => { medidor.current?.fechar(); medidor.current = null; p.destruir(); a.destruir(); canvas.remove(); };
       } catch { canvas.remove(); setEstado('erro'); }
     })();
     return () => { vivo = false; if (espera.current) clearTimeout(espera.current); if (cobranca.current) clearTimeout(cobranca.current); destrave(); limpar(); };
@@ -98,7 +121,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
     if (!livre.current || !jogo.current || (e.target as Element).closest('a,button')) return;
     if (goleiro) {
       const p = ponto(e), el = caixa.current!, j = jogo.current as Defesa, alvo = j.alvo((p.x / el.clientWidth) * 2 - 1, 1 - (p.y / el.clientHeight) * 2);
-      if (j.pular(alvo.x, alvo.y)) vibrar(30);
+      if (j.pular(alvo.x, alvo.y)) { contarInicio(); vibrar(30); }
       return;
     }
     e.currentTarget.setPointerCapture(e.pointerId); pontos.current = [ponto(e)];
@@ -140,16 +163,16 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
     const kmh = q === 'verde' ? Math.round(tiro.kmh * 1.08) : tiro.kmh;
     livre.current = false;
     ultimo.current = `${kmh} km/h${tiro.top > .4 ? ' · folha seca' : Math.abs(tiro.curva) > .6 ? ' · com efeito' : ''}${q === 'verde' ? ' · tempo perfeito' : ''}`;
-    som.encaixe(1.4); vibrar(45); j.chutar({ ...tiro, kmh, q });
+    contarInicio(); som.chute((kmh - 58) / 72); vibrar(kmh > 100 ? 60 : 35); j.chutar({ ...tiro, kmh, q });
   };
 
   const gols = placar.filter((f) => f === certo).length, acabou = placar.length === 5 && !aviso;
-  const denovo = () => { const j = jogo.current; if (!j) return; feitos.current = []; setPlacar([]); setXp(0); j.nivel = 0; j.indice = 0; j.repor(); livre.current = true; som.apito(); guia(); cobrar(); };
+  const denovo = () => { const j = jogo.current; if (!j) return; feitos.current = []; fimDeJogo.current = contada.current = false; setPlacar([]); setXp(0); j.nivel = 0; j.indice = 0; j.repor(); livre.current = true; som.apito(); guia(); cobrar(); };
 
   return (
     <main className="bg-black text-white">
       <div ref={caixa} onPointerDown={desce} onPointerMove={move} onPointerUp={solta} onPointerCancel={() => { pontos.current = []; traco.current?.setAttribute('points', ''); if (barra.current) barra.current.style.opacity = '0'; }}
-        className="relative h-[calc(100svh-150px)] min-h-[440px] w-full touch-none select-none overflow-hidden">
+        className="relative h-[calc(100svh-166px-var(--shell-bottom,0px))] min-h-[400px] md:h-[calc(100svh-150px)] md:min-h-[440px] w-full touch-none select-none overflow-hidden">
         <svg className="pointer-events-none absolute inset-0 z-10 h-full w-full"><polyline ref={traco} fill="none" stroke="#F5C400" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" opacity=".85" /></svg>
         <div ref={anel} aria-hidden className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border-4" />
 
@@ -166,45 +189,49 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
               </button>
               <span className="mt-1 block rounded bg-black/70 px-2 py-0.5 text-[10px] font-black uppercase">{impacto.y > .4 ? 'Folha seca' : impacto.x > .3 ? 'Colocada' : impacto.x < -.3 ? 'Trivela' : 'Ponto de impacto'}</span>
             </div>
-            <div ref={barra} aria-hidden className="pointer-events-none absolute bottom-5 right-3 z-20 w-40 opacity-0 sm:w-56">
+            <div ref={barra} aria-hidden className="pointer-events-none absolute bottom-28 right-3 z-20 w-40 md:bottom-5 opacity-0 sm:w-56">
               <span className="block text-right text-[10px] font-black uppercase tracking-widest drop-shadow-[0_2px_3px_#000]">Potência</span>
               <div className="h-4 -skew-x-12 overflow-hidden border border-white/70 bg-black/70"><div ref={forca} className="h-full bg-gradient-to-r from-green-500 via-yellow-400 to-red-600" /></div>
             </div>
           </>
         )}
 
-        {/* Placar de transmissão */}
+        {/* Placar de transmissão. O resultado do lance fica no gramado, para não cobrir a placa nem o gol */}
         <div className="pointer-events-none absolute left-3 top-3 z-20 overflow-hidden rounded-lg border border-white/15 bg-[#0D1117]/90">
           <div className="flex items-center gap-3 px-3 py-1.5 text-xs font-black uppercase italic"><span className="text-yellow-400">Tigre</span><span className="text-xl leading-none">{gols}</span><span className="text-zinc-500">{titulo}</span></div>
           <div className="flex gap-1.5 border-t border-white/10 px-3 py-1.5">
             {Array.from({ length: 5 }, (_, i) => <span key={i} className={`h-3 w-3 rounded-full ${placar[i] ? (placar[i] === certo ? 'bg-green-500' : 'bg-red-500') : 'border border-white/30'}`} />)}
+            {marca.recorde > 0 && <span className="ml-2 text-[11px] font-bold leading-3 text-zinc-200">Seguidos {marca.atual} · recorde {marca.recorde}</span>}
           </div>
         </div>
         <Link href="/tigre-fc" className="absolute right-3 top-3 z-20 rounded-lg border border-white/15 bg-[#0D1117]/90 px-3 py-2 text-xs font-black uppercase">Sair</Link>
         <a href={BONANI.whatsapp} target="_blank" rel="noopener sponsored" onClick={() => enviarEvento('click_whatsapp', 'arena_3d')} aria-label={`Publicidade: pedir na ${BONANI.nome} pelo WhatsApp`}
-          className="absolute right-3 top-14 z-20 flex items-center gap-2 rounded-lg border border-orange-500/60 bg-[#120805]/90 py-1 pl-2 pr-1 text-right text-[10px] font-black uppercase leading-tight text-zinc-300">
+          className="absolute right-3 top-[84px] z-20 md:top-14 flex items-center gap-2 rounded-lg border border-orange-500/60 bg-[#120805]/90 py-1 pl-2 pr-1 text-right text-[10px] font-black uppercase leading-tight text-zinc-300">
           <span>Publicidade<br /><span className="text-yellow-400">Pedir esfiha</span></span>
           <img src={BONANI.logo} alt="" width={40} height={40} className="h-10 w-10 object-contain" />
         </a>
 
-        {aviso && <div role="status" className="pointer-events-none absolute inset-x-0 top-[22%] z-20 text-center drop-shadow-[0_4px_12px_rgba(0,0,0,.9)]"><div className="text-5xl font-black italic text-yellow-400 sm:text-7xl">{aviso.texto}</div><div className="mt-1 text-sm font-black uppercase tracking-widest">{aviso.sub}</div></div>}
-        {estado === 'pronto' && !placar.length && !aviso && <p className={`pointer-events-none absolute inset-x-4 ${falta ? 'top-32' : 'bottom-4'} z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]`}>{goleiro ? 'Espere o chute e toque no lugar do gol para onde a bola vai: você voa nela.' : <>Arraste da bola até o gol. Curve o dedo para dar efeito{falta ? ', toque na bola do canto para trivela ou folha seca' : ''} e solte com o anel verde.</>}</p>}
+        {aviso && <div role="status" className="pointer-events-none absolute inset-x-0 top-[64%] z-20 text-center drop-shadow-[0_4px_12px_rgba(0,0,0,.9)]"><div className="text-5xl font-black italic text-yellow-400 sm:text-7xl">{aviso.texto}</div><div className="mt-1 text-sm font-black uppercase tracking-widest">{aviso.sub}</div></div>}
+        {estado === 'pronto' && !placar.length && !aviso && <p className={`pointer-events-none absolute inset-x-4 ${falta ? 'top-36' : 'bottom-4'} z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]`}>{goleiro ? 'Espere o chute e toque no lugar do gol para onde a bola vai: você voa nela.' : <>Arraste da bola até o gol. Curve o dedo para dar efeito{falta ? ', toque na bola do canto para trivela ou folha seca' : ''} e solte com o anel verde.</>}</p>}
         {estado === 'carregando' && <p className="absolute inset-0 grid place-items-center text-sm font-black uppercase tracking-widest text-yellow-400">Entrando no Jorjão…</p>}
         {estado === 'erro' && <p className="absolute inset-0 grid place-items-center px-6 text-center text-sm font-bold">Seu aparelho não conseguiu abrir o estádio 3D.</p>}
 
         {acabou && (
-          <div className="absolute inset-0 z-30 grid place-items-center bg-black/75 p-5">
-            <div className="w-full max-w-sm rounded-2xl border border-yellow-500/50 bg-[#0D1117] p-6 text-center">
+          <div className="absolute inset-0 z-30 grid place-items-center overflow-y-auto bg-black/75 p-3 sm:p-5">
+            <div className="w-full max-w-sm rounded-2xl border border-yellow-500/50 bg-[#0D1117] p-4 text-center sm:p-6">
               <div className="text-5xl font-black italic text-yellow-400">{gols}/5</div>
               <p className="mt-2 font-black uppercase">{gols >= 3 ? (goleiro ? 'Paredão do Jorjão!' : 'Noite de artilheiro!') : goleiro ? 'Os batedores levaram essa.' : 'O goleiro levou essa.'}</p>
+              {marca.recorde > 0 && <p className="mt-2 rounded-lg bg-yellow-400/10 px-3 py-2 text-sm font-bold text-yellow-300">{fraseDoRecorde(marca, goleiro)}</p>}
               {gols > 0 && <p className="mt-1 text-sm text-zinc-300">{xp ? `+${xp} XP no ranking` : <Link href="/tigre-fc/entrar" className="underline">Entre no Tigre FC para somar XP (até 100 por dia)</Link>}</p>}
-                <div className="mt-4 rounded-xl border border-orange-500/60 bg-[#120805] p-4">
+                <div className="mt-3 rounded-xl border border-orange-500/60 bg-[#120805] p-3 sm:p-4">
                   <div className="text-[11px] font-bold text-zinc-400">Publicidade</div>
                   <p className="font-black">{gols >= 3 ? 'Comemore com' : 'Console-se com'} a {BONANI.produto} na {BONANI.nome}</p>
-                  <a href={BONANI.whatsapp} target="_blank" rel="noopener sponsored" onClick={() => enviarEvento('click_whatsapp', 'arena_3d')} className="mt-3 block rounded-xl bg-[#25D366] py-3 text-sm font-black text-black">Pedir no WhatsApp</a>
-                  <a href={BONANI.cardapio} target="_blank" rel="noopener sponsored" onClick={() => enviarEvento('click_menu', 'arena_3d')} className="mt-2 block rounded-xl border border-yellow-400/70 py-3 text-sm font-black text-yellow-300">Ver cardápio</a>
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                  <a href={BONANI.whatsapp} target="_blank" rel="noopener sponsored" onClick={() => enviarEvento('click_whatsapp', 'arena_3d')} className="grid min-h-12 place-items-center rounded-xl bg-[#25D366] px-1 text-sm font-black text-black">Pedir no WhatsApp</a>
+                  <a href={BONANI.cardapio} target="_blank" rel="noopener sponsored" onClick={() => enviarEvento('click_menu', 'arena_3d')} className="grid min-h-12 place-items-center rounded-xl border border-yellow-400/70 px-1 text-sm font-black text-yellow-300">Ver cardápio</a>
+                  </div>
                 </div>
-              <button type="button" onClick={denovo} className="btn-arcade mt-4 w-full rounded-xl py-4 text-sm font-black uppercase tracking-widest">{goleiro ? 'Defender de novo' : 'Cobrar de novo'}</button>
+              <button type="button" onClick={denovo} className="btn-arcade mt-3 w-full rounded-xl py-4 text-sm font-black uppercase tracking-widest">{goleiro ? 'Defender de novo' : 'Cobrar de novo'}</button>
             </div>
           </div>
         )}

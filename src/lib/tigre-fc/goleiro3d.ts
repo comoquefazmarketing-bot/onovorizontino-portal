@@ -1,4 +1,5 @@
-// Goleiro humanoide (public/models/goalkeeper.glb: "Xbot" dos exemplos do three.js, esqueleto Mixamo).
+// Goleiro humanoide (public/models/goalkeeper.glb: "Xbot" dos exemplos do three.js, esqueleto Mixamo;
+// sem as animações e em 8 bits para baixar rápido, o original está no histórico do git).
 // O uniforme é pintado por osso com materiais PBR; as poses apontam cada osso para uma direção no espaço do goleiro.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';

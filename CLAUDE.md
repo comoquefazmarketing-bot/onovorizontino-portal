@@ -68,6 +68,8 @@ limites e cache.
 - Convite 2.0 (`creditarConvite` + `ativarConvite` em jogador.ts): 25 XP na entrada e 75 quando o amigo joga; 30/mês. Sequência com
   uma folga por semana (`calcularSequencia` em progresso.ts) e marcos seq_3/7/14/30 pagos em `premiarSequencia`.
 - Quadro de pedidos do Felipe: `src/lib/quadro.ts` (cron `/api/cron/quadro`): a Duda responde, entrega documento, executa ação interna ou pergunta; nunca publica, envia, gasta ou apaga.
+- Minijogos do Jorjão (Pênaltis, Faltas, Goleiro): motor em `penalti3d.ts`, `falta3d.ts` e `defesa3d.ts`; tela única `penaltis/Penaltis.tsx`; recorde de acertos seguidos no
+  aparelho e medição por abertura (partidas, placa legível, FPS) em `minijogo.ts` + `/api/tigre-fc/minijogo`, vista no admin. A GR Imports não entra nos jogos sem o ok do Felipe.
 - Simulação com bots (admin): `simulacao.ts`; partidas/ligas com `simulacao = true` e usuários com `bot = true`
   ficam fora de XP, conquistas, rankings reais e da contagem regressiva.
 

@@ -7,6 +7,7 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import type { Arena3D } from './arena3d';
 import { carregarGoleiro, type Goleiro } from './goleiro3d';
+import { BONANI } from '@/data/bonani';
 
 const ARRASTO = .0133, MAGNUS = .0058, PASSO = .09, DISPERSAO: Record<'verde' | 'amarelo' | 'vermelho', number> = { verde: .18, amarelo: .55, vermelho: 1.3 };
 export const Z = -52.5, MEIA = 4.6, ALT = 3, R = .22;
@@ -37,6 +38,7 @@ export class Penalti {
   protected sol!: THREE.DirectionalLight; protected dtJogo = 0;
   /** -1 a 1: lado que o batedor está mirando há tempo (o goleiro dá um passo). */
   mira = 0; nivel = 0;
+  private placa!: THREE.Mesh; private placaT = 99;
   aoFim: (f: Fim) => void = () => {}; aoSom: (s: Som) => void = () => {};
 
   static async criar(arena: Arena3D) { return new Penalti(arena, await carregarGoleiro()); }
@@ -87,12 +89,48 @@ export class Penalti {
     ([['BONANI PIZZAS & ESFIHAS', '#c8140c', '#ffe14a'], ['O NOVORIZONTINO', '#0a0a0a', '#ffd21f']] as const).forEach(([txt, f, cor], i) => { x.fillStyle = f; x.fillRect(i * 1024, 0, 1024, 96); x.fillStyle = cor; x.fillText(txt, i * 1024 + 512, 52, 960); });
     const tl = new THREE.CanvasTexture(c); tl.colorSpace = THREE.SRGBColorSpace; tl.anisotropy = 8;
     const led = new THREE.Mesh(new THREE.PlaneGeometry(17, .8), new THREE.MeshBasicMaterial({ map: tl, fog: false })); led.position.set(0, .75, Z - 4.6); cena.add(led);
+    this.erguerPlaca();
     this.gk.raiz.position.set(0, 0, Z + .35); cena.add(this.gk.raiz);
     this.bola = new THREE.Mesh(new THREE.SphereGeometry(R, 28, 20), new THREE.MeshLambertMaterial({ map: texturaBola(), emissive: 0x333333 })); this.bola.castShadow = true; cena.add(this.bola);
     for (let i = 0; i < 16; i++) { const q = new THREE.Mesh(new THREE.SphereGeometry(R * (1 - i / 18), 8, 6), new THREE.MeshBasicMaterial({ color: 0xf5c400, transparent: true, opacity: .4 * (1 - i / 16), blending: THREE.AdditiveBlending, depthWrite: false })); q.visible = false; this.rastro.push(q); cena.add(q); }
     const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(360 * 3), 3));
     this.fogos = new THREE.Points(fg, new THREE.PointsMaterial({ color: 0xffd21f, size: .22, transparent: true })); this.fogos.visible = false; this.fogos.frustumCulled = false; cena.add(this.fogos);
     this.repor();
+  }
+
+  /** Placa alta da Bonani acima do travessão, onde rede e goleiro não cobrem. Duas faixas no desenho: normal e destaque. */
+  private erguerPlaca() {
+    const c = document.createElement('canvas'); c.width = 1536; c.height = 384; const x = c.getContext('2d')!, t = new THREE.CanvasTexture(c);
+    const pintar = (logo?: HTMLImageElement) => {
+      [['#c8140c', '#ffe14a'], ['#ffe14a', '#c8140c']].forEach(([f, cor], i) => {
+        const y = i * 192; x.fillStyle = f; x.fillRect(0, y, 1536, 192); x.strokeStyle = cor; x.lineWidth = 10; x.strokeRect(5, y + 5, 1526, 182);
+        if (logo) { x.fillStyle = '#fff'; x.beginPath(); x.arc(104, y + 96, 78, 0, 7); x.fill(); const k = 140 / Math.max(logo.width, logo.height); x.drawImage(logo, 104 - logo.width * k / 2, y + 96 - logo.height * k / 2, logo.width * k, logo.height * k); }
+        x.fillStyle = cor; x.font = 'italic 900 104px Inter, Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('BONANI PIZZAS & ESFIHAS', logo ? 850 : 768, y + 100, logo ? 1290 : 1440);
+      });
+      t.needsUpdate = true;
+    };
+    pintar(); const img = new Image(); img.onload = () => pintar(img); img.src = BONANI.logo;
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.repeat.y = .5; t.offset.y = .5;
+    this.placa = new THREE.Mesh(new THREE.PlaneGeometry(12, 1.5), new THREE.MeshBasicMaterial({ map: t, fog: false })); this.placa.position.set(0, ALT + 1.4, Z - 4.7);
+    const pe = new THREE.MeshBasicMaterial({ color: 0x15161b });
+    for (const px of [-5, 5]) { const q = new THREE.Mesh(new THREE.BoxGeometry(.18, ALT + .7, .18), pe); q.position.set(px, (ALT + .7) / 2, Z - 4.8); this.arena.cena.add(q); }
+    this.arena.cena.add(this.placa);
+  }
+  /** Depois do lance a placa troca de cor por 2,4 s, devagar (menos de duas trocas por segundo). */
+  private acenderPlaca(dt: number) {
+    this.placaT += dt; const viva = this.placaT < 2.4 && !this.parado;
+    (this.placa.material as THREE.MeshBasicMaterial).map!.offset.y = viva && Math.floor(this.placaT / .6) % 2 === 0 ? 0 : .5;
+  }
+  private parado = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /** A placa inteira está no quadro e as letras têm tamanho de leitura? `altura` = altura do jogo na tela, em px. */
+  placaLegivel(altura: number) {
+    const p = this.placa.position, v = new THREE.Vector3(); let alto = -2, baixo = 2;
+    for (const [dx, dy] of [[-6, -.75], [6, -.75], [-6, .75], [6, .75]]) {
+      v.set(p.x + dx, p.y + dy, p.z).project(this.arena.cam);
+      if (v.z > 1 || Math.abs(v.x) > 1 || Math.abs(v.y) > 1) return false;
+      alto = Math.max(alto, v.y); baixo = Math.min(baixo, v.y);
+    }
+    return ((alto - baixo) / 2) * altura >= 22;
   }
 
   repor() { this.fase = 'parado'; this.fim = null; this.t = 0; this.mira = 0; this.jaBateu = false; this.defende = this.dificil = this.jaLenta = false; this.tempos = { relogio: 0, passo: 0, vai: 0, queda: 0 }; this.lenta = 0; this.ajuste.set(0, 0, 0); this.bola.position.copy(this.origem); this.rastro.forEach((q) => (q.visible = false)); this.gkX = this.posto; }
@@ -146,7 +184,7 @@ export class Penalti {
   protected semGol(): Fim { return this.jaBateu ? 'trave' : 'fora'; }
 
   protected estufar(x: number, y: number) { this.batida = { x, y, t: 0 }; this.aoSom('rede'); }
-  protected terminar(f: Fim) { if (this.fim) return; this.fim = f; if (f === 'gol') this.fogoT = 0; this.aoFim(f); }
+  protected terminar(f: Fim) { if (this.fim) return; this.fim = f; this.placaT = 0; if (f === 'gol') this.fogoT = 0; this.aoFim(f); }
 
   /** Chegada na linha do gol: trave, goleiro, rede ou fora. A velocidade já é a da física. */
   private chegar() {
@@ -221,7 +259,7 @@ export class Penalti {
 
     this.batida.t += dt; this.moverRede();
     // Fogos amarelos e pretos no gol
-    this.soltarFogos(dt);
+    this.soltarFogos(dt); this.acenderPlaca(real);
     this.enquadrar(t, real);
   }
 

@@ -89,7 +89,7 @@ export function acordar() {
   } catch { return null; }
 }
 
-type Toque = { vol?: number; taxa?: number; pan?: number; em?: number };
+type Toque = { /** Volume final, já dentro do teto dos impactos. */ ganho?: number; vol?: number; taxa?: number; pan?: number; em?: number };
 /** Gravações longas: um disparo novo tira o anterior, para não empilhar torcida sobre torcida. */
 const LONGOS: Arquivo[] = ['gol', 'quase', 'rugido', 'tigre'];
 const tocando: Partial<Record<Arquivo, { s: AudioBufferSourceNode; g: GainNode }>> = {};
@@ -100,7 +100,7 @@ function tocar(nome: Arquivo, o: Toque = {}) {
     // Primeira vez em conexão lenta: melhor calar do que tocar fora de hora
     if (!b || !mix || !somLigado() || performance.now() - pedido > 1500) return;
     const t = c.currentTime + (o.em ?? 0), s = c.createBufferSource(), g = c.createGain();
-    s.buffer = b; s.playbackRate.value = o.taxa ?? 1; g.gain.value = nome === 'apito' || nome === 'apitoFinal' ? VOLUME_APITO : ['encaixe', 'rede', 'cravar'].includes(nome) ? VOLUME_IMPACTO : Math.min(VOLUME_IMPACTO, (o.vol ?? 1) * .65); s.connect(g);
+    s.buffer = b; s.playbackRate.value = o.taxa ?? 1; g.gain.value = o.ganho !== undefined ? Math.min(VOLUME_IMPACTO, o.ganho) : nome === 'apito' || nome === 'apitoFinal' ? VOLUME_APITO : ['encaixe', 'rede', 'cravar'].includes(nome) ? VOLUME_IMPACTO : Math.min(VOLUME_IMPACTO, (o.vol ?? 1) * .65); s.connect(g);
     if (o.pan && typeof c.createStereoPanner === 'function') { const p = c.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, o.pan)); g.connect(p); p.connect(mix.efeitos); }
     else g.connect(mix.efeitos);
     if (LONGOS.includes(nome)) {
@@ -130,6 +130,12 @@ export const som = {
   deslize: efeito('deslize', 90, (pan: number = 0) => tocar('whoosh', { vol: .35, taxa: 1.25, pan: pan * .6 })),
   /** Encaixar jogador no campo. forca 0–1,5. */
   encaixe: efeito('encaixe', 40, (forca: number = 1, pan: number = 0) => tocar('encaixe', { vol: .7 * Math.min(1.4, Math.max(.3, forca)), taxa: leve(), pan: pan * .5 })),
+  /** Chute na bola: fraco sai seco e agudo; forte sai grave, cheio e com pancada. forca 0–1. */
+  chute: efeito('chute', 80, (forca: number = .6) => {
+    const f = Math.max(0, Math.min(1, forca));
+    tocar('encaixe', { ganho: .16 + .19 * f, taxa: (1.3 - .5 * f) * leve(.03) });
+    if (f > .35) tocar('boom', { ganho: (f - .35) * .5, taxa: 1.5 - .4 * f });
+  }),
   /** Contagem: cada passo sobe um pouco. */
   conta: efeito('conta', 45, (passo: number = 0) => tocar('clique', { vol: .6, taxa: 1 + Math.min(12, Math.max(0, passo)) * .06 })),
 
