@@ -82,6 +82,12 @@ n8n no PC da redação orquestra; o site guarda eventos e auditoria (`rede_*` no
 Memória da equipe (`agent_learning_memory`) e livro-caixa do CFO (`cfo_ledger`): `src/lib/agents/aprendizado.ts`; quem grava é o n8n da Hostinger (`n8n/nuvem`).
 **Toda saída nova** (post, e-mail, push, publicação) precisa checar `pausado(setor)` de `src/lib/rede/pausa.ts` antes de enviar. Ver docs/REDE-AGENTES.md.
 
+### Cérebro dos agentes do escritório (`src/lib/agents/cerebro.ts`)
+
+Cada agente com ficha em `src/data/agentes-fichas.ts` tem dados próprios (`src/lib/agents/leituras.ts`), memória, conversa, iniciativas, meta e nível
+(Treino, Titular, Elite, Hard). Tabelas `agente_*` no Neon. Autoavaliação às 5h em `/api/cron/avaliacao-agentes` (8h completa quem faltou); painel em `/api/admin/agente`.
+O número vem do banco, nunca da IA; nível não dá autonomia; iniciativa só vira tarefa com o ok do Felipe. No ar: Redação e Tigre FC. Desenho em docs/superpowers/specs/.
+
 ### Sistema de agentes de IA (`src/lib/agents/`)
 
 Seis agentes nomeados exportados de `src/lib/agents/index.ts` como `Equipe`:

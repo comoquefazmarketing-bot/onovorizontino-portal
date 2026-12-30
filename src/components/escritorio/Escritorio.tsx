@@ -15,6 +15,8 @@ import SalaReuniao from './SalaReuniao';
 import ChatMarketing from './ChatMarketing';
 import Protecao from './Protecao';
 import CadernoCaixa from './CadernoCaixa';
+import CerebroAgente, { IniciativasEquipe } from './CerebroAgente';
+import { FICHAS } from '@/data/agentes-fichas';
 import { linkPermitido, type Relatorio } from '@/lib/escritorio-relatorios';
 
 type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string; setor?: string; acionadaEm?: string; execucao?: string };
@@ -434,6 +436,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
             <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${pausados.has(agente.id) ? 'bg-sky-400' : PONTO[status[agente.id].status]}`} />
             <span><b>{pausados.has(agente.id) ? 'Em pausa na tela.' : `${ROTULO[status[agente.id].status]}.`}</b> {status[agente.id].texto}{status[agente.id].link ? <> · <a href={status[agente.id].link} target="_blank" rel="noopener noreferrer" className="font-bold text-yellow-700 underline">Ver a entrega</a></> : null}{agente.ala === 'claude' ? <span className="text-zinc-400"> (retrato de {RETRATO_CLAUDE})</span> : null}</span>
           </p>
+          {FICHAS[agente.id] && <Protecao key={agente.id}><CerebroAgente id={agente.id} nome={agente.nome} demo={demo} /></Protecao>}
           <Bloco t="Equipe">{agente.supervisor ? `Supervisiona: ${AGENTES.filter((a) => a.setor === agente.setor && !a.supervisor).map((a) => a.nome).join(', ') || 'ninguém ainda'}` : `Supervisor: ${supervisorDe(agente.setor)?.nome ?? '—'}`}</Bloco>
           {agente.supervisor && VAGAS.some((v) => v.setor === agente.setor) && (
             <Bloco t="Vagas abertas (propostas, ainda não existem)"><ul className="space-y-1">{VAGAS.filter((v) => v.setor === agente.setor).map((v) => <li key={v.titulo}><b>{v.titulo}:</b> {v.funcao}</li>)}</ul></Bloco>
@@ -484,6 +487,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
             <div><p className="text-[10px] font-black uppercase tracking-[.2em] text-yellow-600">Presidência</p><h2 className="text-2xl font-black uppercase italic leading-tight">{CHEFE.nome}</h2><p className="text-sm text-zinc-500">{CHEFE.cargo}</p></div>
           </div>
           <MesaRelatorios lista={relatoriosMesa} exemplo={demo} vistaEm={mesaVista} />
+          <Protecao><IniciativasEquipe demo={demo} /></Protecao>
           <p className="mt-4 rounded-xl bg-black p-3 text-xs font-bold text-yellow-300">{FOCO}</p>
           <div className="mt-3 grid grid-cols-3 gap-2 text-center">
             <Num n={`${trabalhando}/${AGENTES.length}`} r="em campo" />

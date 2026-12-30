@@ -26,7 +26,7 @@ export const HABILIDADES: Record<string, string[]> = {
   duda: ['Triagem: separa pergunta, tarefa e decisão do chefe', 'Revisão de matéria: data, nome, número, fonte e crédito', 'Suporte ao torcedor pelas regras oficiais do jogo'],
   radar: ['Leitura de Google Notícias, Bing e site do clube', 'Filtro do Grêmio gaúcho e de notícia repetida', 'Alerta de furo com o link da fonte'],
   termometro: ['Nota de pertinência de 0 a 100', 'Trava para especulação, base e assunto repetido em 48 h'],
-  redator: ['Estrutura de nota com lead, contexto e fonte'],
+  redator: ['Crítica de pauta: o que falta ouvir e o que já foi dito', 'Ângulo original para notícia que ninguém aproveitou'],
   vigia: ['Comparação do elenco oficial com o do portal', 'Revisão por regras fixas e boletins do dia'],
   sentinela: ['Erro de script, imagem quebrada e layout vazando no celular', 'Checagem das páginas principais e do login'],
   narrador: ['Lance a lance pela fonte do jogo', 'Matéria de resultado no apito final'],

@@ -33,6 +33,10 @@
     {
       "path": "/api/cron/hot-board-meeting",
       "schedule": "*/15 * * * *"
+    },
+    {
+      "path": "/api/cron/avaliacao-agentes",
+      "schedule": "0 8,11 * * *"
     }
   ],
   "git": {

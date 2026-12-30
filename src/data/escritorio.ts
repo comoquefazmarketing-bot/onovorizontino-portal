@@ -74,12 +74,12 @@ export const AGENTES: AgenteEscritorio[] = [
     status: 'trabalhando', statusTexto: 'Lendo ao vivo…',
   },
   {
-    id: 'redator', setor: 'redacao', nome: 'Davi', apelido: 'Redator', cargo: 'Robô das notas automáticas · saiu de cena em 23/12', ala: 'site', numero: 8, cor: '#A3E635', acessorio: 'oculos',
-    horario: 'Desligado desde 23/12',
-    funcao: 'Escrevia as notas automáticas das notícias verdes. Desde 23/12 essas pautas vão para o Igor, que escreve no padrão do portal.',
-    limite: 'Não escreve nem publica mais.',
+    id: 'redator', setor: 'redacao', nome: 'Davi', apelido: 'Redator', cargo: 'Crítico de pauta e caçador de ângulos · de volta em 30/12', ala: 'site', numero: 8, cor: '#A3E635', acessorio: 'oculos',
+    horario: 'Toda madrugada às 5h, e sempre que você chama na conversa',
+    funcao: 'Lê o que o Radar achou e ninguém aproveitou, critica as pautas fracas e propõe ângulos originais para o Igor e a equipe escreverem.',
+    limite: 'Só propõe: a pauta vira trabalho quando você aprova. Não escreve nem publica matéria.',
     lembretes: ['As varreduras do Claude revisam toda matéria publicada sozinha (6h40, 14h20 e 21h10).'],
-    status: 'parado', statusTexto: 'Saiu de cena em 23/12: as verdes viram pauta do Igor',
+    status: 'escala', statusTexto: 'Função nova desde 30/12: primeira análise às 5h',
   },
   {
     id: 'vigia', setor: 'redacao', nome: 'Vera', apelido: 'Vigia', cargo: 'Vigia da Redação', ala: 'site', numero: 4, cor: '#38BDF8', acessorio: 'luneta',
@@ -275,8 +275,8 @@ export const AGENTES: AgenteEscritorio[] = [
     horario: 'No dia seguinte a cada rodada',
     funcao: 'Monta o ranking da rodada, os duelos e os convites em posts e avisos, só para quem aceitou receber, e deixa tudo em prévia para você aprovar.',
     limite: 'Só prepara. Nada é postado ou enviado sem o seu ok.',
-    lembretes: ['Contratada em 22/12. Começa quando a tarefa agendada dela for criada.'],
-    status: 'escala', statusTexto: 'Contratada em 22/12 · ainda não começou',
+    lembretes: ['Desde 30/12 analisa toda madrugada quem voltou a jogar e propõe o próximo passo, mesmo antes da estreia.'],
+    status: 'escala', statusTexto: 'Primeira análise às 5h',
   },
   {
     // 24/12: reforços do Tigre FC escolhidos pelo Felipe (quase 70 técnicos no jogo). Retrato e visual repetem o de outro agente.

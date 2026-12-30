@@ -21,6 +21,7 @@ import { sql } from '@/lib/db';
 import { garantirMetricas, META_ESTREIA } from '@/lib/metricas';
 import { todasMaterias } from '@/lib/materias-auto';
 import { lerItensMesa, lerRelatoriosMesa, lerRondasMesa } from '@/lib/escritorio-relatorios';
+import { ultimasAnalises } from '@/lib/agents/cerebro';
 import { K_DIRECOES, lerDirecoes, aplicarRetornos, triar, acionar, avisoExecucao, anunciar, type Direcao } from '@/lib/escritorio-fila';
 
 // Telão da entrada: visitas de hoje e dos últimos 7 dias (métricas próprias do portal) e as matérias de hoje.
@@ -136,9 +137,6 @@ export async function GET(req: NextRequest) {
   st.zeca = !insta?.configurado ? desligado : insta.ronda?.erro ? st.nati
     : { status: 'trabalhando', texto: `${insta.numeros?.directs ?? 0} convite(s) para o Tigre FC em 7 dias` };
 
-  // Davi (robô das notas automáticas) saiu de cena em 23/12: quem escreve as verdes é o Igor
-  st.redator = { status: 'parado', texto: 'Saiu de cena em 23/12: as notícias verdes agora viram pauta do Igor' };
-
   // Entrega real de cada agente: o último relatório gravado na mesa (rotinas e tarefas do Claude), com hora e link.
   // Sem relatório, o agente do Claude aparece na escala (esperando a vez), sem atividade inventada.
   // Amarelo (aguardando) só quando a entrega espera o ok do Felipe.
@@ -167,6 +165,12 @@ export async function GET(req: NextRequest) {
         ? { status: 'trabalhando', texto: 'Coordena a equipe e leva cada entrega para a sua mesa' }
         : { status: 'escala', texto: `Na escala · ${a.horario}${ronda ? ` · última ronda ${haQuanto(ronda.em)}` : ''}`.slice(0, 200) };
     }
+  }
+
+  // Análise da madrugada (cérebro dos agentes): conta como trabalho de quem não tem rotina ao vivo nem entrega recente
+  const analises = await ultimasAnalises().catch(() => new Map<string, { em: string; achado: string }>());
+  for (const [id, a] of analises) {
+    if (!st[id] || st[id].status === 'escala') st[id] = { ...st[id], status: 'trabalhando', texto: `Analisou os dados ${haQuanto(a.em) ?? ''}: ${a.achado}`.slice(0, 200), em: a.em };
   }
 
   return NextResponse.json({
