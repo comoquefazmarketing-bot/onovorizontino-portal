@@ -1,5 +1,7 @@
 # Redação Quente (30/12/2026)
 
+> **Mudança no mesmo dia (Felipe):** nada é publicado sozinho. Modos: desligada e rascunhos; portal, X e e-mail dependem da aprovação dele. TNT Sports entrou na lista, e quando o Radar traz só um portal o sistema procura a confirmação nos outros.
+
 **Por quê:** o Felipe quer que a Redação publique sozinha a notícia muito quente confirmada por grandes portais.
 
 **Regras aprovadas:** interesse 4+; 2 grandes portais diferentes (ge, ESPN, UOL, Lance!, Gazeta Esportiva, CNN, Band, Placar, Folha, Estadão; ge e G1 contam como um); fato consumado; assunto não coberto em 48 h; nunca boato, base ou assunto delicado; até 2 por dia, das 6h às 23h; 1.500 palavras ou mais, texto lúcido e criativo; segunda leitura da IA; na dúvida, rascunho; "Tirar do ar"; X e newsletter esperam 30 min; respeita a pausa da rede.

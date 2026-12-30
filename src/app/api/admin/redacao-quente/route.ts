@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
   const c = (await req.json().catch(() => ({}))) as { acao?: string; id?: string; modo?: string };
   try {
     if (c.acao === 'modo') {
-      if (c.modo !== 'ligada' && c.modo !== 'ensaio' && c.modo !== 'desligada') return NextResponse.json({ ok: false }, { status: 400 });
+      if (c.modo !== 'rascunhos' && c.modo !== 'desligada') return NextResponse.json({ ok: false }, { status: 400 });
       await mudarModoQuente(c.modo);
       return NextResponse.json({ ok: true });
     }

@@ -1,7 +1,9 @@
-// Redação Quente: publica sozinha a notícia muito quente confirmada por grandes portais (decisão do Felipe, 30/12/2026).
-// Três modos, no Redis: "ensaio" (padrão: escreve e mostra ao Felipe, não publica), "ligada" e "desligada".
+// Redação Quente: escreve a notícia muito quente confirmada por grandes portais (decisão do Felipe, 30/12/2026).
+// NADA sai sem o toque do Felipe: o texto vira rascunho no painel do Radar, e só publicarQuente() põe no ar.
+// Dois modos, no Redis: "rascunhos" (padrão) e "desligada".
 // Caminho: regras puras (quente-regras.ts) → lê as matérias completas → IA confere o fato → IA escreve → travas do texto → IA revisa.
 // Qualquer dúvida vira rascunho. X e newsletter esperam 30 min (materias-auto.ts), para dar tempo de tirar do ar.
+import { createHash } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { sql, garantirSchema } from '@/lib/db';
 import { kv, kvDisponivel } from '@/lib/kv';
@@ -11,15 +13,15 @@ import { retirarMateriaAuto, salvarMateriaAuto, todasMaterias } from '@/lib/mate
 import { pausado } from '@/lib/rede/pausa';
 import { lerFeed } from '@/lib/tigre-fc/radar';
 import { avisarResponsavel } from '@/lib/tigre-fc/duda';
-import { mesmaNoticia } from '@/lib/termometro';
-import { LIMITES_QUENTE as L, avaliarQuentes, conferirTexto, dominioDoPortal, ehDelicado, grandePortal, type Avaliacao, type ItemQuente, type Materia } from '@/lib/quente-regras';
+import { mesmaNoticia, palavrasChave } from '@/lib/termometro';
+import { LIMITES_QUENTE as L, PORTAIS_BUSCA, avaliarQuentes, conferirTexto, dominioDoPortal, faltaSoPortal, grandePortal, type Avaliacao, type ItemQuente, type Materia } from '@/lib/quente-regras';
 
-export type ModoQuente = 'desligada' | 'ensaio' | 'ligada';
+export type ModoQuente = 'desligada' | 'rascunhos';
 const K_MODO = 'redacao:quente:modo';
-/** Sem Redis ou com erro, nunca fica "ligada". */
+/** Sem Redis ou com erro, fica desligada. */
 export async function modoQuente(): Promise<ModoQuente> {
   if (!kvDisponivel) return 'desligada';
-  try { const v = await kv(['GET', K_MODO]); return v === 'ligada' || v === 'desligada' ? v : 'ensaio'; } catch { return 'desligada'; }
+  try { const v = await kv(['GET', K_MODO]); return v === 'desligada' ? v : 'rascunhos'; } catch { return 'desligada'; }
 }
 export const mudarModoQuente = (m: ModoQuente) => kv(['SET', K_MODO, m]);
 
@@ -63,6 +65,19 @@ async function acharEndereco(i: ItemQuente, portal: string): Promise<string | nu
   const dominio = dominioDoPortal(portal);
   const xml = await baixar(`https://www.bing.com/news/search?q=${encodeURIComponent(`site:${dominio} ${i.titulo}`)}&format=rss`);
   return lerFeed(xml, portal).find((x) => direto(x.link) && grandePortal(new URL(x.link).hostname) === portal && mesmaNoticia(x.titulo, i.titulo))?.link ?? null;
+}
+/** O Radar só trouxe um portal: procura a mesma notícia, recente, nos outros (sem IA, sem custo). */
+async function buscarConfirmacao(a: Avaliacao): Promise<ItemQuente[]> {
+  const achados = await Promise.all(PORTAIS_BUSCA.filter((p) => !a.portais.includes(p)).map(async (p) => {
+    const xml = await baixar(`https://www.bing.com/news/search?q=${encodeURIComponent(`site:${dominioDoPortal(p)} ${a.lider.titulo}`)}&format=rss`);
+    const serve = (l: ReturnType<typeof lerFeed>, doPortal: (x: (typeof l)[number]) => boolean) => l.filter((x) => x.publicadoEm && Date.now() - x.publicadoEm.getTime() < 48 * 3600e3 && doPortal(x) && mesmaNoticia(x.titulo, a.lider.titulo));
+    let bons = serve(lerFeed(xml, p), (x) => direto(x.link) && grandePortal(new URL(x.link).hostname) === p);
+    // O Bing não cobre a TNT Sports: o Google Notícias confirma pela manchete, sem dar o endereço da matéria
+    if (!bons.length) bons = serve(lerFeed(await baixar(`https://news.google.com/rss/search?q=${encodeURIComponent(`site:${dominioDoPortal(p)} ${[...palavrasChave(a.lider.titulo)].slice(0, 5).join(' ')}`)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`), ''), (x) => grandePortal(x.fonte) === p);
+    return bons
+      .slice(0, 1).map((x): ItemQuente => ({ ...a.lider, id: createHash('sha1').update(x.link).digest('hex').slice(0, 20), titulo: x.titulo, fonte: p, link: x.link, oficial: false, resumo: '', descricao: x.descricao, quando: x.publicadoEm!.toISOString() }));
+  }));
+  return achados.flat();
 }
 export type Fonte = { nome: string; titulo: string; link: string; texto: string; grande: boolean };
 async function lerFontes(a: Avaliacao): Promise<Fonte[]> {
@@ -122,7 +137,9 @@ async function escrever(a: Avaliacao, fim: number): Promise<Escrita> {
     const t = Math.min(max, Math.floor((fim - Date.now()) / 2));
     return t < 12_000 ? Promise.resolve(null) : perguntarJson<T>(s, u, { maxTokens, timeoutMs: t, temperatura, modelo: MODELO_ELITE });
   };
-  const fontes = await lerFontes(a);
+  let fontes = await lerFontes(a);
+  // O texto do ge ou da Band nem sempre abre: procura a mesma notícia nos outros portais
+  if (fontes.filter((f) => f.texto.length >= 600).length < 2) fontes = [...fontes, ...(await lerFontes({ ...a, itens: await buscarConfirmacao(a) }))].sort((x, y) => y.texto.length - x.texto.length).slice(0, 6);
   const nao = (motivo: string, materia: Materia | null = null, falhou = false): Escrita => ({ ok: false, motivo, materia, fontes, falhou });
   const lidas = fontes.filter((f) => f.texto.length >= 600);
   if (lidas.length < 2 || !lidas.some((f) => f.grande)) return nao(`só consegui ler ${lidas.length} matéria(s) completa(s); preciso de 2`, null, true);
@@ -163,7 +180,7 @@ const slugify = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''
 const CATEGORIA: Record<string, string> = { oficial: 'Clube', mercado: 'Mercado', jogo: 'Jogo', bastidores: 'Clube', outro: 'Clube' };
 const renovar = (slug: string) => { for (const p of [`/noticias/${slug}`, '/noticias', '/', '/sitemap.xml']) try { revalidatePath(p); } catch { /* fora de uma requisição */ } };
 
-async function colocarNoAr(id: string, sozinha: boolean): Promise<{ ok: boolean; motivo?: string; slug?: string }> {
+async function colocarNoAr(id: string): Promise<{ ok: boolean; motivo?: string; slug?: string }> {
   const [x] = await sql(`SELECT titulo, categoria, materia, fontes, itens, situacao FROM tfc_quente WHERE id = $1`, [id]);
   const m = lerJson<Materia>(x?.materia), fontes = lerJson<Omit<Fonte, 'texto'>[]>(x?.fontes) ?? [];
   if (!x || !m || !fontes.length || !['ensaio', 'rascunho'].includes(x.situacao!)) return { ok: false, motivo: 'Não há texto pronto para publicar.' };
@@ -175,17 +192,17 @@ async function colocarNoAr(id: string, sozinha: boolean): Promise<{ ok: boolean;
     palavras: m.palavras, partidaId: `quente:${id}`, fonteNome: fontes[0].nome, fonteUrl: fontes[0].link, segurarMin: L.esperaMin });
   if (!novo) return { ok: false, motivo: 'Essa matéria já foi publicada antes.' };
   const itens = lerJson<string[]>(x.itens) ?? [id];
-  await sql(`UPDATE tfc_quente SET situacao = 'publicada', sozinha = $3, slug = $2, motivo = NULL, atualizado_em = now() WHERE id = $1`, [id, slug, sozinha]);
+  await sql(`UPDATE tfc_quente SET situacao = 'publicada', slug = $2, motivo = NULL, atualizado_em = now() WHERE id = $1`, [id, slug]);
   // Sai da fila de pautas do Igor
   await sql(`UPDATE tfc_radar SET publicado_slug = $1, status = 'visto' WHERE id = ANY($2::text[])`, [slug, `{${itens.filter((i) => /^[0-9a-f]+$/.test(i)).join(',')}}`]).catch((e) => console.warn('[quente] radar', String(e?.message).slice(0, 120)));
   renovar(slug);
   return { ok: true, slug };
 }
-/** Clique do Felipe no texto do ensaio ou do rascunho. */
+/** Aprovação do Felipe: único caminho para uma matéria daqui ir ao ar. */
 export async function publicarQuente(id: string) {
   await garantir();
   if (await pausado('redacao')) return { ok: false, motivo: 'A Redação está pausada.' };
-  return colocarNoAr(id, false);
+  return colocarNoAr(id);
 }
 /** Some do site na hora. Post no X ou e-mail que já saiu não volta. */
 export async function tirarDoAr(id: string): Promise<{ ok: boolean; motivo?: string }> {
@@ -212,13 +229,16 @@ export async function rodarQuente(tempoMs = 270_000): Promise<{ feito: string }>
   try {
     await garantir();
     const [[n], jaVistas, publicadas, itens] = await Promise.all([
-      sql(`SELECT count(*) FILTER (WHERE sozinha AND slug IS NOT NULL) AS pub, COALESCE(sum(tentativas), 0) AS tent FROM tfc_quente WHERE ${HOJE}`),
+      sql(`SELECT count(*) FILTER (WHERE situacao IN ('ensaio','publicada','retirada')) AS prontos, COALESCE(sum(tentativas), 0) AS tent FROM tfc_quente WHERE ${HOJE}`),
       sql(`SELECT id, titulo, situacao, tentativas, atualizado_em < now() - interval '20 minutes' AS velha FROM tfc_quente WHERE criado_em > now() - interval '72 hours'`),
       publicadasRecentes(), itensDoRadar(24)]);
     if (Number(n.tent) >= L.tentativasDia) return { feito: 'limite de tentativas do dia' };
-    if (modo === 'ligada' && Number(n.pub) >= L.porDia) return { feito: `limite de ${L.porDia} por dia` };
+    if (Number(n.prontos) >= L.porDia) return { feito: `limite de ${L.porDia} por dia` };
     let id = '', a: Avaliacao | undefined;
-    for (const x of avaliarQuentes(itens, publicadas).filter((y) => y.apta)) {
+    // Um portal só no Radar: no máximo 2 notícias por rodada ganham busca nos outros portais
+    const primeira = avaliarQuentes(itens, publicadas), nova = (y: Avaliacao) => !jaVistas.some((v) => y.itens.some((i) => i.id === v.id || mesmaNoticia(i.titulo, v.titulo!)));
+    const extras = primeira.some((y) => y.apta && nova(y)) ? [] : (await Promise.all(primeira.filter(faltaSoPortal).filter(nova).slice(0, 2).map(buscarConfirmacao))).flat();
+    for (const x of (extras.length ? avaliarQuentes([...itens, ...extras], publicadas) : primeira).filter((y) => y.apta)) {
       const antes = jaVistas.find((v) => x.itens.some((i) => i.id === v.id || mesmaNoticia(i.titulo, v.titulo!)));
       if (antes && !(['falhou', 'escrevendo'].includes(antes.situacao!) && Number(antes.tentativas) < 3 && verdade(antes.velha))) continue;
       a = x; id = antes?.id ?? x.lider.id; break;
@@ -235,15 +255,8 @@ export async function rodarQuente(tempoMs = 270_000): Promise<{ feito: string }>
       if (!r.falhou) await avisarResponsavel(`quente:${id}`, `✋ Não publiquei sozinho: ${a.lider.titulo}. ${r.motivo}`);
       return { feito: `${situacao}: ${r.motivo}` };
     }
-    // Confere de novo na hora de publicar: a escrita leva minutos e o Felipe pode ter desligado ou pausado
-    if ((await modoQuente()) === 'ligada' && !(await pausado('redacao')) && !ehDelicado(r.materia!.titulo)) {
-      const p = await colocarNoAr(id, true);
-      await avisarResponsavel(`quente:${id}`, p.ok ? `🔥 Publiquei sozinho: ${r.materia!.titulo} (${a.portais.join(', ')}). X e e-mail esperam ${L.esperaMin} min: dá para tirar do ar no Radar.` : `✋ Texto pronto, mas não publiquei: ${p.motivo}`,
-        p.ok ? `🔥 Publiquei sozinho: ${r.materia!.titulo}\nConfirmada por: ${a.portais.join(', ')}\nhttps://www.onovorizontino.com.br/noticias/${p.slug}\nX e e-mail esperam ${L.esperaMin} min. Para tirar do ar: painel do Radar.` : undefined);
-      return { feito: p.ok ? `publicada: ${p.slug}` : `não publicada: ${p.motivo}` };
-    }
-    await avisarResponsavel(`quente:${id}`, `🧪 Ensaio: eu teria publicado "${r.materia!.titulo}" (${a.portais.join(', ')}). O texto está no Radar para você ler.`);
-    return { feito: `ensaio: ${r.materia!.titulo}` };
+    await avisarResponsavel(`quente:${id}`, `📝 Rascunho pronto para você aprovar: ${r.materia!.titulo} (${a.portais.join(', ')}). Está no painel do Radar.`);
+    return { feito: `rascunho pronto: ${r.materia!.titulo}` };
   } finally { await kv(['DEL', 'redacao:quente:trava']).catch(() => null); }
 }
 

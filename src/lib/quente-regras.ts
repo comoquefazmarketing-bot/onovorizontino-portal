@@ -12,6 +12,7 @@ const GRANDES: { nome: string; nomes: string[]; dominios: string[] }[] = [
   { nome: 'ESPN', nomes: ['espn', 'espn brasil', 'espn.com.br'], dominios: ['espn.com.br'] },
   { nome: 'UOL', nomes: ['uol', 'uol esporte', 'bol'], dominios: ['uol.com.br'] },
   { nome: 'Lance!', nomes: ['lance!', 'lance'], dominios: ['lance.com.br'] },
+  { nome: 'TNT Sports', nomes: ['tnt sports', 'tnt sports brasil'], dominios: ['tntsports.com.br'] },
   { nome: 'Gazeta Esportiva', nomes: ['gazeta esportiva'], dominios: ['gazetaesportiva.com'] },
   { nome: 'CNN Brasil', nomes: ['cnn brasil', 'cnn'], dominios: ['cnnbrasil.com.br'] },
   { nome: 'Band', nomes: ['band', 'band esporte', 'band.com.br'], dominios: ['band.com.br', 'band.uol.com.br'] },
@@ -20,6 +21,8 @@ const GRANDES: { nome: string; nomes: string[]; dominios: string[] }[] = [
   { nome: 'Estadão', nomes: ['estadao', 'o estado de s. paulo'], dominios: ['estadao.com.br'] },
 ];
 const DOMINIO_DO: Record<string, string> = Object.fromEntries(GRANDES.map((g) => [g.nome, g.dominios[0]]));
+/** Onde procurar a segunda confirmação quando o Radar só trouxe um portal. */
+export const PORTAIS_BUSCA = ['UOL', 'ESPN', 'Gazeta Esportiva', 'Lance!', 'TNT Sports', 'ge', 'Placar'] as const;
 export const dominioDoPortal = (nome: string) => DOMINIO_DO[nome];
 
 /** Nome do grande portal, ou null. Aceita o nome do veículo ou o domínio. */
@@ -69,6 +72,9 @@ export function avaliarQuentes(itens: ItemQuente[], titulosPublicados: string[])
   }
   return saida.sort((a, b) => Number(b.apta) - Number(a.apta) || b.portais.length - a.portais.length || b.nota - a.nota);
 }
+
+/** Só falta o segundo portal (a nota sobe junto com a confirmação): vale procurar nos outros. */
+export const faltaSoPortal = (a: Avaliacao) => a.portais.length === 1 && a.motivos.every((m) => m.startsWith('só ') || m.startsWith('nota '));
 
 // ── Travas do texto ──
 export type Materia = { titulo: string; resumo: string; secoes: { intertitulo: string; paragrafos: string[] }[]; palavras: string[] };

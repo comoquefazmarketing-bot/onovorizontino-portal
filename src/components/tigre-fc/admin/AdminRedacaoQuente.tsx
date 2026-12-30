@@ -1,14 +1,13 @@
 'use client';
-// Redação Quente: liga, põe em ensaio ou desliga a publicação automática; lê os textos, publica com um toque e tira do ar.
+// Redação Quente: rascunhos de notícia confirmada. O Felipe lê, aprova (só assim vai ao ar) e pode tirar do ar.
 import { useCallback, useEffect, useState } from 'react';
 import type { ModoQuente, PainelQuente } from '@/lib/redacao-quente';
 
 const MODOS: { id: ModoQuente; nome: string; diz: string }[] = [
   { id: 'desligada', nome: 'Desligada', diz: 'Não escreve nem publica.' },
-  { id: 'ensaio', nome: 'Ensaio', diz: 'Escreve e mostra aqui. Nada vai ao ar sem o seu toque.' },
-  { id: 'ligada', nome: 'Ligada', diz: 'Publica sozinha o que passar em todas as regras.' },
+  { id: 'rascunhos', nome: 'Rascunhos', diz: 'Escreve e espera você aqui. Nada vai para o portal, X ou e-mail sem a sua aprovação.' },
 ];
-const SITUACAO: Record<string, string> = { escrevendo: 'Escrevendo', falhou: 'Tenta de novo', ensaio: 'Pronta no ensaio', rascunho: 'Segurada para você', publicada: 'No ar', retirada: 'Fora do ar' };
+const SITUACAO: Record<string, string> = { escrevendo: 'Escrevendo', falhou: 'Tenta de novo', ensaio: 'Esperando sua aprovação', rascunho: 'Segurada para você', publicada: 'No ar', retirada: 'Fora do ar' };
 const botao = 'min-h-11 rounded-lg px-4 text-sm font-bold disabled:opacity-50';
 
 export default function AdminRedacaoQuente({ avisar }: { avisar: (ok: boolean, t: string) => void }) {
@@ -41,8 +40,8 @@ export default function AdminRedacaoQuente({ avisar }: { avisar: (ok: boolean, t
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Modo da Redação Quente">
           {MODOS.map((m) => (
             <button key={m.id} type="button" disabled={ocupado} aria-pressed={d.modo === m.id}
-              onClick={() => (d.modo === m.id ? undefined : m.id === 'ligada' ? doisToques('ligar', { acao: 'modo', modo: 'ligada' }, 'Redação Quente ligada.') : acao({ acao: 'modo', modo: m.id }, `Redação Quente: ${m.nome.toLowerCase()}.`))}
-              className={`${botao} ${d.modo === m.id ? 'bg-orange-300 text-black' : 'border border-white/25 text-white'}`}>{m.id === 'ligada' && confirmar === 'ligar' ? 'Toque para confirmar' : m.nome}</button>
+              onClick={() => (d.modo === m.id ? undefined : acao({ acao: 'modo', modo: m.id }, `Redação Quente: ${m.nome.toLowerCase()}.`))}
+              className={`${botao} ${d.modo === m.id ? 'bg-orange-300 text-black' : 'border border-white/25 text-white'}`}>{m.nome}</button>
           ))}
         </div>
         <p className="mt-2 text-sm text-zinc-300">{MODOS.find((m) => m.id === d.modo)?.diz}</p>
@@ -66,7 +65,7 @@ export default function AdminRedacaoQuente({ avisar }: { avisar: (ok: boolean, t
               <div className="mt-2 flex flex-wrap gap-2">
                 {t.situacao === 'publicada' && t.slug && <a href={`/noticias/${t.slug}`} target="_blank" rel="noopener noreferrer" className={`${botao} inline-flex items-center border border-white/25 text-white`}>Ver no site</a>}
                 {t.situacao === 'publicada' && <button type="button" disabled={ocupado} onClick={() => doisToques(`tirar:${t.id}`, { acao: 'tirar', id: t.id }, 'Matéria fora do ar.')} className={`${botao} bg-red-600 text-white`}>{confirmar === `tirar:${t.id}` ? 'Confirmar: tirar do ar' : 'Tirar do ar'}</button>}
-                {t.materia && (t.situacao === 'ensaio' || t.situacao === 'rascunho') && <button type="button" disabled={ocupado} onClick={() => doisToques(`pub:${t.id}`, { acao: 'publicar', id: t.id }, 'Matéria no ar. X e e-mail esperam 30 min.')} className={`${botao} bg-green-500 text-black`}>{confirmar === `pub:${t.id}` ? 'Confirmar: publicar' : 'Publicar'}</button>}
+                {t.materia && (t.situacao === 'ensaio' || t.situacao === 'rascunho') && <button type="button" disabled={ocupado} onClick={() => doisToques(`pub:${t.id}`, { acao: 'publicar', id: t.id }, 'Matéria no ar. X e e-mail esperam 30 min.')} className={`${botao} bg-green-500 text-black`}>{confirmar === `pub:${t.id}` ? 'Confirmar: portal agora, X e e-mail em 30 min' : 'Aprovar e publicar'}</button>}
               </div>
             </li>
           ))}

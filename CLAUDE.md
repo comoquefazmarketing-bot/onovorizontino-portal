@@ -60,7 +60,7 @@ limites e cache.
 - Radar da Redação: `radar.ts` (Google Notícias + site do clube a cada ~10 min, dentro da rotina da Duda; classifica com a IA,
   avisa furos e notícias quentes ao admin, gera rascunho de nota que cita a fonte; nunca publica sozinho; tabela `tfc_radar`).
   Redação Quente: `src/lib/redacao-quente.ts` + `src/lib/quente-regras.ts` (cron a cada 15 min, tabela `tfc_quente`): fato consumado, interesse 4+, 2+ grandes portais, 1.500 palavras;
-  modos desligada/ensaio/ligada no painel do Radar (padrão: ensaio, não publica). X e newsletter esperam 30 min; "Tirar do ar" no mesmo painel.
+  modos desligada/rascunhos no painel do Radar; nunca publica sozinha, só com a aprovação do Felipe. X e newsletter esperam 30 min; "Tirar do ar" no mesmo painel.
   Sentinela: `sentinela.ts` + `components/shell/Sentinela.tsx` (layout vazando, erros, imagens e páginas fora do ar viram alertas da Duda).
 - Torcedor conectado: `src/lib/contatos.ts` (tabela `tfc_contatos`: celular com aceite separado para SMS e WhatsApp, 18+,
   versão do texto aceito; número só no servidor, telas recebem mascarado). Missões únicas `celular_cadastrado` e `bomdia_email`
