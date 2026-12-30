@@ -8493,7 +8493,108 @@ const QUEM_FICA_CAMPEOES = `<p class="m-credito">Elenco · Números da temporada
 </div>
 `;
 
+const GALINHAS_CONTEXTO_REPORTER_POLONES = `
+<p class="m-credito">Torcida · trechos da reportagem "Szokujący beniaminek w mocnej lidze! Takiego klubu jeszcze tam nie było", de Piotrek Przyborowski, no Meczyki.pl (Polônia), página datada de 25/12/2026 · tradução do polonês: Portal O Novorizontino · Arte de capa: Portal O Novorizontino sobre foto de Divulgação/FURIA Novorizontino e captura do Meczyki.pl</p>
+
+<p>Uma frase sobre galinhas fez parte de Novo Horizonte torcer o nariz para a imprensa da <strong>Polônia</strong>. Na reportagem que o site <a href="https://www.meczyki.pl/newsy/plus/szokujacy-beniaminek-w-mocnej-lidze-takiego-klubu-jeszcze-tam-nie-bylo/321222" target="_blank" rel="noopener">Meczyki.pl</a> publicou sobre o <strong>FURIA Novorizontino</strong>, o jornalista <strong>Piotrek Przyborowski</strong> abre o texto dizendo que a cidade tem duas vezes mais galinhas do que gente. A frase circulou, virou piada e, para alguns moradores, pegou mal.</p>
+
+<p>Mas o que o repórter quis dizer? O portal traduziu do polonês, palavra por palavra, o trecho inteiro em que a frase aparece. Lida até o fim, a comparação tem um objetivo claro: mostrar aos leitores europeus que Novo Horizonte é pequena, e que mesmo assim o time da cidade ficou grande.</p>
+
+<div class="m-stats">
+  <div><b>2x</b><span>mais aves que gente, diz a frase</span></div>
+  <div><b>39.548</b><span>moradores (IBGE, 2026)</span></div>
+  <div><b>7</b><span>acessos em 14 anos, conta o site</span></div>
+  <div><b>43</b><span>anos sem uma cidade tão pequena na Série A</span></div>
+</div>
+<p class="m-credito">Fontes: Meczyki.pl (25/12/2026); IBGE, estimativa da população 2026; ge (9/11/2026).</p>
+
+<h2>O trecho completo, traduzido</h2>
+<p>A frase das galinhas não aparece sozinha. Ela é a primeira de um parágrafo de abertura, em negrito, que resume a reportagem inteira. Este é o parágrafo, na tradução do portal:</p>
+
+<div class="m-painel">
+  <p>"Na cidade deles há duas vezes mais galinhas do que gente. Faltam, em compensação, rede hoteleira e aeroporto. Isso não impediu, porém, que o Novorizontino virasse o símbolo de Novo Horizonte. O recém-promovido à Série A brasileira se prepara para a estreia na elite e mostra aos gigantes de lá o quanto valem a constância e o trabalho duro."</p>
+  <p class="m-credito">Piotrek Przyborowski, no Meczyki.pl (tradução do Portal O Novorizontino)</p>
+</div>
+
+<p>O parágrafo segue uma receita conhecida do jornalismo: começa com um detalhe curioso para prender o leitor, mostra o tamanho do desafio e termina com a virada. Primeiro vêm as galinhas, a falta de hotéis e a falta de aeroporto. Depois vem o "porém": nada disso impediu o clube de virar símbolo da cidade. E o fecho é um elogio. Segundo o texto, o Tigre chega à Série A ensinando aos gigantes o valor da constância e do trabalho duro.</p>
+
+<p>O parágrafo seguinte vai na mesma linha. Também na tradução do portal:</p>
+
+<div class="m-painel">
+  <p>"Novo Horizonte é uma cidade pequena, de cerca de 40 mil habitantes, no estado de São Paulo. Foi fundada no fim do século 19, por isso não pode se gabar de muitos monumentos ou atrações turísticas. É conhecida pelo rio Tietê, que passa ali perto e às margens do qual o turismo náutico cresce com força, mas o verdadeiro símbolo da cidade é o futebol."</p>
+  <p class="m-credito">Piotrek Przyborowski, no Meczyki.pl (tradução do Portal O Novorizontino)</p>
+</div>
+
+<p>De novo, o desenho é o mesmo: a cidade é pequena e jovem, mas tem o Tietê e, acima de tudo, tem um time. Em nenhum ponto o texto trata Novo Horizonte com desprezo. A pequenez da cidade é o pano de fundo que faz o feito do clube parecer ainda maior.</p>
+
+<h2>De onde veio a galinha</h2>
+<p>O dado das galinhas não foi inventado na Polônia. Ele nasceu no Brasil e atravessou o oceano em três etapas.</p>
+
+<ul class="m-linha">
+  <li><time>09.11</time><div><b>ge</b>Dois dias depois do acesso, o <a href="https://ge.globo.com/sp/tem-esporte/futebol/times/novorizontino/noticia/2026/11/09/metade-do-maracana-conheca-novo-horizonte-a-menor-cidade-da-serie-a-no-seculo.ghtml" target="_blank" rel="noopener">ge publica um perfil de Novo Horizonte</a> como a menor cidade a receber a Série A em 43 anos. No texto, cita cerca de 91 mil galinhas e frangos de corte, mais que o dobro do número de moradores.</div></li>
+  <li><time>03.12</time><div><b>The Sweeper</b>O perfil em inglês de histórias do futebol transforma o dado em vídeo no X e cita a Globo e o Google Earth entre as fontes.</div></li>
+  <li><time>25.12</time><div><b>Meczyki.pl</b>Przyborowski abre a reportagem com a frase e incorpora o vídeo do The Sweeper ao texto.</div></li>
+</ul>
+<p class="m-credito">Fontes: ge (9/11/2026); The Sweeper, no X (3/12/2026); Meczyki.pl (página datada de 25/12/2026).</p>
+
+<p>Ou seja: o repórter polonês usou uma curiosidade que a própria imprensa brasileira tinha publicado e que já rodava o mundo em inglês. Ele não foi a campo contar galinhas; repetiu um dado que estava na rede para ilustrar o tamanho da cidade.</p>
+
+<p>E o dado tem base. A Pesquisa da Pecuária Municipal do IBGE registra 91 mil galináceos em Novo Horizonte, para 39.548 moradores na estimativa de 2026. Mas a conta tem um detalhe que muda a leitura da frase. O portal explica tudo na <a href="/noticias/novo-horizonte-mais-galinhas-que-gente-ibge-furia-novorizontino">checagem completa com os números do IBGE</a>.</p>
+
+<h2>O que a reportagem diz do Tigre</h2>
+<p>Quem parou na galinha perdeu o principal. A reportagem do Meczyki.pl é, do começo ao fim, uma apresentação admirada do FURIA Novorizontino aos leitores poloneses. O próprio título já diz isso: "Um recém-promovido chocante numa liga forte! Nunca houve um clube assim por lá".</p>
+
+<p>Ao longo do texto, o site conta:</p>
+<ul>
+  <li><strong>A origem:</strong> o antigo Grêmio Esportivo Novorizontino, que chegou à final do Paulistão de 1990 e fechou as portas no fim daquela década.</li>
+  <li><strong>A volta:</strong> a família de Biasi refundou o clube em 2010 para reconectar a cidade ao futebol.</li>
+  <li><strong>A subida:</strong> sete acessos em 14 anos, as duas vezes em que o time bateu na trave na Série B e o título de 2026.</li>
+  <li><strong>A FURIA:</strong> a parceria que mudou o nome do clube e que o site descreve como um dos projetos mais incomuns do futebol brasileiro.</li>
+</ul>
+
+<p>No fim do segundo parágrafo, o repórter escreve que o clube chega à elite "mostrando aos rivais mais ricos e mais conhecidos o quanto vale, no esporte, ter uma ideia própria". É o mesmo espírito do fecho sobre constância e trabalho duro.</p>
+
+<p>A reportagem também deu voz à cidade. Felipe Makarios, fundador deste portal, foi um dos três entrevistados. A primeira fala dele, na tradução do portal, começa assim: "Em Novo Horizonte, o clube é literalmente tudo! É uma cidade pequena, de cerca de 40 mil habitantes, para a qual o Novorizontino é o maior motivo de orgulho". As duas falas estão na <a href="/noticias/furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino">matéria completa sobre a reportagem polonesa</a>.</p>
+
+<h2>Por que a frase incomodou</h2>
+<p>No Instagram do portal, a publicação sobre as galinhas dividiu opiniões. Parte dos seguidores achou graça; outra parte viu na frase mais uma piada com o tamanho da cidade, um assunto sensível para quem cresceu ouvindo que Novo Horizonte é pequena demais para o futebol grande.</p>
+
+<p>O incômodo é compreensível. Uma frase solta, sem o restante do parágrafo, pode soar como deboche. Mas o texto original não termina na galinha. Termina no orgulho.</p>
+
+<h2>Análise do portal: a galinha mede a cidade, não o clube</h2>
+<p>O repórter quis dizer que Novo Horizonte é tão pequena que tem mais galinha do que gente. E que, mesmo assim, o time ficou grande. É exatamente esse contraste que faz a história do Tigre chamar atenção fora do Brasil. Um clube de cidade grande na Série A não vira reportagem na Polônia. Um clube de uma cidade de 40 mil habitantes, sem aeroporto e com mais galinhas do que moradores, vira.</p>
+
+<p>Para Novo Horizonte, a melhor resposta talvez seja a que o próprio texto dá: a cidade pode ser pequena no mapa, mas o futebol dela é tratado como exemplo lá fora. Foram necessárias 40 mil pessoas, uma família apaixonada por futebol e 14 anos de trabalho para que um site da Europa escrevesse que "nunca houve um clube assim" na Série A.</p>
+
+<p>Fica o recado de sempre: antes de julgar pela chamada, vale ler a matéria. A Série A começa para o Tigre em 2027. Antes, a estreia no Paulistão é contra o Corinthians, em 9 de janeiro, às 16h, em Itaquera.</p>
+
+<div class="m-painel">
+  <p><strong>Sobre esta matéria</strong></p>
+  <p>Fontes: Meczyki.pl, reportagem de Piotrek Przyborowski (página datada de 25/12/2026), com trechos traduzidos do polonês pelo Portal O Novorizontino; ge, "Metade do Maracanã: conheça Novo Horizonte, a menor cidade da Série A" (9/11/2026); The Sweeper, no X (3/12/2026); IBGE, Pesquisa da Pecuária Municipal e estimativa da população de 2026. A capa usa foto de Divulgação/FURIA Novorizontino e uma captura do texto do Meczyki.pl. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA. O fundador do portal é um dos entrevistados da reportagem polonesa.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-galinhas-contexto-reporter-polones",
+    titulo: "Mais galinha que gente? O que o repórter polonês quis dizer sobre Novo Horizonte",
+    slug: "galinhas-novo-horizonte-o-que-o-reporter-polones-quis-dizer-furia-novorizontino",
+    categoria: "Torcida",
+    resumo_ia: "O portal traduziu do polonês o parágrafo do Meczyki.pl que diz que Novo Horizonte tem duas vezes mais galinhas do que gente. Lida inteira, a frase serve para mostrar o tamanho da cidade e abre um elogio: mesmo pequena, ela tem no FURIA Novorizontino um clube que, segundo o texto, mostra aos gigantes o valor da constância e do trabalho duro.",
+    titulo_seo: "Galinhas de Novo Horizonte: o que o repórter polonês quis dizer",
+    descricao_seo: "A frase das galinhas do Meczyki.pl, traduzida por inteiro: de onde veio o dado, o que o texto diz do FURIA Novorizontino e por que vale ler antes de julgar.",
+    palavras_chave: ["galinhas Novo Horizonte", "FURIA Novorizontino", "Meczyki.pl", "repórter polonês", "Piotrek Przyborowski", "Novo Horizonte", "mais galinha que gente", "Novorizontino Polônia", "The Sweeper", "Série A 2027"],
+    faq: [{"pergunta": "O que o repórter polonês escreveu sobre as galinhas de Novo Horizonte?", "resposta": "Na tradução do portal: \"Na cidade deles há duas vezes mais galinhas do que gente. Faltam, em compensação, rede hoteleira e aeroporto. Isso não impediu, porém, que o Novorizontino virasse o símbolo de Novo Horizonte.\" O parágrafo termina dizendo que o clube mostra aos gigantes o quanto valem a constância e o trabalho duro."}, {"pergunta": "De onde veio o dado das galinhas?", "resposta": "Do Brasil. O ge citou cerca de 91 mil galinhas e frangos de corte num perfil da cidade em 9/11/2026; o perfil The Sweeper transformou o dado em vídeo no X em 3/12; e o Meczyki.pl abriu a reportagem com ele em 25/12."}, {"pergunta": "A reportagem polonesa criticou Novo Horizonte?", "resposta": "Não. O texto usa a pequenez da cidade como contraste para destacar o feito do clube, chamado no título de \"recém-promovido chocante\", e diz que nunca houve um clube assim na Série A."}],
+    enquete: {"pergunta": "Você leu a frase das galinhas como zoação ou como elogio?", "opcoes": ["Zoação", "Elogio", "Os dois", "Achei engraçado e pronto"]},
+    conteudo: GALINHAS_CONTEXTO_REPORTER_POLONES.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/galinhas-novo-horizonte-o-que-o-reporter-polones-quis-dizer-furia-novorizontino.webp",
+    capa_mobile: "/img/materias/galinhas-novo-horizonte-o-que-o-reporter-polones-quis-dizer-furia-novorizontino-mobile.webp",
+    credito_capa: "Foto: Divulgação/FURIA Novorizontino · Captura: Meczyki.pl · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-31T12:00:00-03:00",
+    fonte_nome: "Meczyki.pl, reportagem de Piotrek Przyborowski, traduzida do polonês pelo portal",
+    fonte_url: "https://www.meczyki.pl/newsy/plus/szokujacy-beniaminek-w-mocnej-lidze-takiego-klubu-jeszcze-tam-nie-bylo/321222",
+  },
   {
     id: 'estatica-quem-fica-campeoes-2027',
     titulo: 'FURIA Novorizontino: quem fica do time campeão e como foi o ano de cada um',
