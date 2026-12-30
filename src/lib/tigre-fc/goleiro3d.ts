@@ -1,8 +1,10 @@
 // Goleiro humanoide (public/models/goalkeeper.glb: "Xbot" dos exemplos do three.js, esqueleto Mixamo;
-// sem as animações e em 8 bits para baixar rápido, o original está no histórico do git).
+// sem as animações e comprimido com meshopt (281 KB, mesma forma; decodificador leve do three, sem wasm externo),
+// o original está no histórico do git).
 // O uniforme é pintado por osso com materiais PBR; as poses apontam cada osso para uma direção no espaço do goleiro.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { clone as clonar } from 'three/examples/jsm/utils/SkeletonUtils.js';
 
 const ALTURA = 2.05;
@@ -44,7 +46,7 @@ function vestir(m: THREE.SkinnedMesh, mats: THREE.Material[]) {
 let arquivo: ReturnType<GLTFLoader['loadAsync']> | null = null;
 export type Cores = { camisa: number; calcao: number; meia: number; luva: number };
 export async function carregarGoleiro(cores?: Cores) {
-  arquivo ??= new GLTFLoader().loadAsync('/models/goalkeeper.glb').catch((e) => { arquivo = null; throw e; });
+  arquivo ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/models/goalkeeper.glb').catch((e) => { arquivo = null; throw e; });
   const gltf = await arquivo, modelo = clonar(gltf.scene), raiz = new THREE.Group(), corpo = new THREE.Group();
   corpo.add(modelo); raiz.add(corpo);
   modelo.updateMatrixWorld(true);
