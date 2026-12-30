@@ -4,7 +4,7 @@
 // uma vez ao abrir e quando o chefe toca em "Atualizar" (sem polling). Os comandos de voz só movem a equipe na cena.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, VAGAS, type AgenteEscritorio, GAME_STUDIO, MARKETING, CFO } from '@/data/escritorio';
+import { AGENTES, CHEFE, METAS, RETRATO_CLAUDE, SETORES, VAGAS, type AgenteEscritorio, GAME_STUDIO, MARKETING, CFO, CLARA } from '@/data/escritorio';
 import { HABILIDADES, MEMORIA } from '@/data/escritorio-memoria';
 import type { Escritorio as Cena, StatusAgente, Telao } from '@/lib/escritorio3d';
 import { interpretar, interpretarPedido } from './comandos';
@@ -13,6 +13,8 @@ import SetorMarketing from './SetorMarketing';
 import { MARCAS } from './marcas';
 import SalaReuniao from './SalaReuniao';
 import ChatMarketing from './ChatMarketing';
+import Protecao from './Protecao';
+import CadernoCaixa from './CadernoCaixa';
 import { linkPermitido, type Relatorio } from '@/lib/escritorio-relatorios';
 
 type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string; setor?: string; acionadaEm?: string; execucao?: string };
@@ -57,6 +59,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
   const [atasNovas, setAtasNovas] = useState(0);
   const [mkt, setMkt] = useState('setor');
   const [gs, setGs] = useState('studio');
+  const [fin, setFin] = useState('cfo');
   const palco = useRef<HTMLDivElement>(null);
   const cena = useRef<Cena | null>(null);
   const etiquetas = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -72,7 +75,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
       if (r.status === 403) { setAcesso('negado'); return; }
       const d = await r.json();
       if (d.ok) setLeitura(d);
-      fetch('/api/admin/board-meeting', { cache: 'no-store' }).then((x) => x.json()).then((x) => { if (x.ok) setAtasNovas(x.naoLidas); }).catch(() => undefined);
+      fetch('/api/admin/board-meeting', { cache: 'no-store' }).then((x) => x.json()).then((x) => { if (x?.ok) setAtasNovas(Number(x.naoLidas) || 0); }).catch(() => undefined);
     } catch { avisar(false, 'Não consegui ler o status agora.'); } finally { setLendo(false); }
   }, []);
 
@@ -209,8 +212,10 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     if (setor) setMkt(id === 'marketing' ? 'setor' : id);
     const jogos = id === 'studio' || id.startsWith('gs-');
     if (jogos) setGs(id);
+    const financas = id === CFO.id || id === CLARA.id;
+    if (financas) setFin(id);
     const alvo = setor ? 'marketing' : jogos ? 'studio' : id;
-    setSel(alvo); setTexto(''); cena.current?.focar(alvo);
+    setSel(financas ? 'cfo' : alvo); setTexto(''); cena.current?.focar(alvo);
   }
   const vista = (v: string) => { setSel(null); cena.current?.vista(v); };
 
@@ -333,6 +338,8 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
         ))}
         <button ref={(e) => { etiquetas.current.cfo = e; }} type="button" onClick={() => abrir('cfo')} style={{ opacity: 0 }}
           className="absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 border-black bg-[#10B981] px-2 py-0.5 text-[10px] font-black text-black shadow-md transition-opacity sm:text-[13px]">★ {CFO.nome} ({CFO.cargo})</button>
+        <button ref={(e) => { etiquetas.current.clara = e; }} type="button" onClick={() => abrir('clara')} style={{ opacity: 0 }}
+          className="absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 border-black bg-[#F5B800] px-2 py-0.5 text-[10px] font-black text-black shadow-md transition-opacity sm:text-[13px]">★ {CLARA.nome} ({CLARA.cargo})</button>
         <button ref={(e) => { etiquetas.current.reuniao = e; }} type="button" onClick={() => abrir('reuniao')} style={{ opacity: 0 }}
           className={`absolute left-0 top-0 whitespace-nowrap rounded-lg border-2 px-2 py-1 text-[11px] font-black shadow-lg sm:text-[13px] ${atasNovas ? 'border-[#7cff3a] bg-black text-[#7cff3a] shadow-[0_0_18px_#7cff3a]' : 'border-black bg-white text-black'}`}>
           {atasNovas > 0 && <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#7cff3a] motion-safe:animate-pulse" />}{atasNovas ? 'Nova Ata Disponível' : 'Sala de Reunião'}</button>
@@ -525,13 +532,14 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
         <ChatMarketing demo={demo} quem={gs} trocar={setGs} />
         <p className="mt-3 text-xs text-zinc-600">As respostas são propostas escritas por IA. Nada é criado nem publicado por aqui.</p></Painel>}
       {sel === 'cfo' && <Painel fechar={() => vista('geral')} largo>
-        <p className="text-xs font-black text-emerald-700">Diretoria Financeira & ROI</p><h2 className="mb-3 text-2xl font-black uppercase italic">★ Victor · CFO</h2>
-        <ChatMarketing demo={demo} quem="cfo" trocar={() => undefined} />
+        <p className="text-xs font-black text-emerald-700">Diretoria Financeira & ROI</p><h2 className="mb-3 text-2xl font-black uppercase italic">★ {fin === CLARA.id ? 'Clara · Notas & Prazos' : 'Victor · CFO'}</h2>
+        <Protecao><CadernoCaixa demo={demo} editar={fin === CLARA.id} /></Protecao>
+        <ChatMarketing demo={demo} quem={fin} trocar={(id) => abrir(id)} />
         <p className="mt-3 text-xs text-zinc-600">Análise escrita por IA. Nada é comprado, contratado nem publicado por aqui.</p></Painel>}
       {sel === 'marketing' && <Painel fechar={() => vista('geral')} largo><SetorMarketing demo={demo} quem={mkt} trocar={setMkt} /></Painel>}
 
-      {sel === 'reuniao' && <Painel fechar={() => vista('geral')} largo><SalaReuniao demo={demo} aoMudar={setAtasNovas} aoAprovar={ler}
-        reunir={(sim) => { const ids = ['duda', 'automacao', 'sentinela']; cena.current?.mover(ids, sim ? 'reuniao' : 'mesa'); cena.current?.vista('reuniao'); }} /></Painel>}
+      {sel === 'reuniao' && <Painel fechar={() => vista('geral')} largo><Protecao><SalaReuniao demo={demo} aoMudar={setAtasNovas} aoAprovar={ler}
+        reunir={(sim) => { const ids = ['duda', 'automacao', 'sentinela']; cena.current?.mover(ids, sim ? 'reuniao' : 'mesa'); cena.current?.vista('reuniao'); }} /></Protecao></Painel>}
 
       {/* Telão */}
       {sel === 'telao' && (

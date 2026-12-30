@@ -1366,7 +1366,8 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     entrada: { pos: new THREE.Vector3(-9, celular ? 9 : 6, celular ? 3 : 1.5), alvo: new THREE.Vector3(-11.2, celular ? 0.3 : 1.2, -13) },
     marketing: { pos: new THREE.Vector3(celular ? 12.8 : 18.3, celular ? 19 : 16, celular ? -2 : -4.5), alvo: new THREE.Vector3(celular ? 8.6 : 12.8, celular ? -1.5 : 3.6, celular ? -18 : -20.6) },
     studio: { pos: new THREE.Vector3(celular ? -9 : -10.5, celular ? 19 : 16, celular ? 2.5 : 1), alvo: new THREE.Vector3(celular ? -25 : -27.6, celular ? -1.5 : 3.6, celular ? -0.5 : -5) },
-    cfo: { pos: new THREE.Vector3(26.9, celular ? 12 : 7.5, celular ? 1 : -3), alvo: new THREE.Vector3(26.9, celular ? -1 : 0.9, -13) },
+    cfo: { pos: new THREE.Vector3(26.9, celular ? 14 : 9, celular ? 5 : 1), alvo: new THREE.Vector3(26.9, celular ? -1 : 0.9, -11.6) },
+    clara: { pos: new THREE.Vector3(celular ? 28.8 : 30.2, celular ? 6.5 : 4.4, celular ? 0 : -1.6), alvo: new THREE.Vector3(28.8, celular ? -0.8 : 1, -8.4) },
     frentechefe: { pos: new THREE.Vector3(16, celular ? 12 : 8, 1.5), alvo: new THREE.Vector3(17, 0.8, -9) },
   };
   for (const [id, c] of Object.entries(centrosSetor)) VISTAS[id] = { pos: new THREE.Vector3(c.x, celular ? 15 : 9.5, c.z + (celular ? 9 : 11)), alvo: new THREE.Vector3(c.x, celular ? -1 : 0.8, c.z - 2) };
@@ -1394,7 +1395,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
 
   // ── Toque ──
   const ray = new THREE.Raycaster(); const ponteiro = new THREE.Vector2();
-  const alvos = [...postos.map((p) => p.alvoClique), ...equipeMkt.map((p) => p.alvoClique), ...studio.equipe.map((p) => p.alvoClique), cfo.posto.alvoClique, ...salasAlvo, alvoTelao, alvoOrg];
+  const alvos = [...postos.map((p) => p.alvoClique), ...equipeMkt.map((p) => p.alvoClique), ...studio.equipe.map((p) => p.alvoClique), cfo.posto.alvoClique, cfo.clara.alvoClique, ...salasAlvo, alvoTelao, alvoOrg];
   let toqueIni: { x: number; y: number; t: number } | null = null;
   const onDown = (e: PointerEvent) => { toqueIni = { x: e.clientX, y: e.clientY, t: performance.now() }; };
   const onUp = (e: PointerEvent) => {
@@ -1541,6 +1542,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       projetar('chefe', ancoraChefe, 200);
       projetar('reuniao', ancoraReu, 200);
       projetar('cfo', cfo.posto.ancora, 200);
+      projetar('clara', cfo.clara.ancora, 200, 0, camera.position.distanceTo(controles.target) > 45 ? 26 : 0);
       // de longe os três crachás de cada mezanino se abrem para não ficar um sobre o outro
       const longe = camera.position.distanceTo(controles.target) > 45;
       equipeMkt.forEach((p, i) => projetar(p.ancora.userData.id, p.ancora, 200, longe && !celular ? (i - 1) * 62 : 0, longe && celular ? (i - 1) * 12 : 0));

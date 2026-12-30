@@ -53,6 +53,7 @@ export const ESPECIALISTAS: { id: string; nome: string; cor: string; titulo: str
   { id: 'mkt-conversao', nome: 'Léo', cor: '#22C55E', titulo: 'Conversão & Horários de Pico', baloes: ['Estudando os horários de pico da torcida...'] },
   { id: 'mkt-contas', nome: 'Breno', cor: '#F5C400', titulo: 'Inteligência de Mídia & Métricas', baloes: ['Desenhando uma nova ativação para parceiros...'] },
   { id: 'cfo', nome: 'Victor', cor: '#10B981', titulo: 'Diretoria Financeira', baloes: ['Planejando os próximos passos do projeto...'] },
+  { id: 'clara', nome: 'Clara', cor: '#F5B800', titulo: 'Secretária Executiva', baloes: ['Organizando a agenda da diretoria...', 'Arquivando os documentos do dia...'] },
 ];
 
 const apresenta = (prefixo: string) => ESPECIALISTAS.filter((e) => e.id.startsWith(prefixo)).map((e) => `${e.nome}: ${e.titulo}`).join(' · ');
@@ -64,5 +65,5 @@ export const PASSEIO: { id: string; nome: string; faz: string }[] = [
   ...SETORES_VISITA.filter((s) => s.id === 'redacao' || s.id === 'operacoes'),
   { id: 'marketing', nome: 'Marketing & Hype', faz: `Onde marcas, dados e torcida se encontram. ${apresenta('mkt-')}` },
   ...SETORES_VISITA.filter((s) => s.id === 'conteudo' || s.id === 'apuracao'),
-  { id: 'cfo', nome: 'Diretoria Financeira', faz: 'A sala onde cada plano é pesado antes de sair do papel.' },
+  { id: 'cfo', nome: 'Diretoria Financeira', faz: 'A sala onde cada plano é pesado antes de sair do papel. Victor dirige as finanças e Clara cuida da agenda e dos documentos.' },
 ];

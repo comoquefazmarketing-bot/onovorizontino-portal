@@ -22,3 +22,5 @@ export const MARKETING = [
 
 /** Diretoria Financeira (29/12): sala própria no canto superior direito (escritorio3d-cfo.ts). */
 export const CFO = { id: 'cfo', nome: 'Victor', cargo: 'CFO & ROI', cor: '#10B981' };
+/** Secretária Executiva (30/12): trabalha na antessala do CFO e cuida de notas, prazos, compras e lançamentos. */
+export const CLARA = { id: 'clara', nome: 'Clara', cargo: 'Secretária Executiva & Notas', cor: '#F5B800' };

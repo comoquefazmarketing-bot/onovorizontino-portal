@@ -3,8 +3,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CONVIDADOS, GATILHOS, LIDERES, MESA, RODADAS, type Fala, type LiderId, type Reuniao } from '@/data/board-lideres';
 
-const lider = (id: LiderId) => MESA.find((l) => l.id === id)!;
-const quando = (iso: string) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+/** Quem não está na mesa (nome novo com a página antiga aberta, ata velha) aparece como "Equipe" em vez de derrubar a tela. */
+const lider = (id: unknown): { nome: string; cargo: string; cor: string } => MESA.find((l) => l.id === id) ?? { nome: 'Equipe', cargo: '', cor: '#71717A' };
+const texto = (v: unknown) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '');
+const itens = <T,>(v: unknown) => (Array.isArray(v) ? v.filter((x) => x !== null && x !== undefined) : []) as T[];
+const falaSegura = (f: Partial<Fala>): Fala => ({ lider: f.lider as LiderId, texto: texto(f.texto), rodada: f.rodada });
+/** Toda ata passa por aqui antes de ir para a tela: campo que faltar vira vazio. */
+const ataSegura = (r: Partial<Reuniao>): Reuniao => ({
+  id: texto(r.id), gatilho: r.gatilho as Reuniao['gatilho'], tema: texto(r.tema) || 'Reunião sem título', resumo: texto(r.resumo), lida: !!r.lida, em: texto(r.em),
+  falas: itens<Partial<Fala>>(r.falas).map(falaSegura), dados: itens<unknown>(r.dados).map(texto).filter(Boolean),
+  ideias: itens<Partial<Reuniao['ideias'][number]>>(r.ideias).map((i, n) => ({ ...i, id: texto(i.id) || `i${n + 1}`, titulo: texto(i.titulo), descricao: texto(i.descricao), tipo: texto(i.tipo), lider: i.lider as LiderId })),
+});
+const atasSeguras = (v: unknown) => itens<Partial<Reuniao>>(v).map(ataSegura).filter((r) => r.id);
+const quando = (iso: string) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? 'sem data' : d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }); };
 type AoVivo = { falas: Fala[]; estado: string };
 
 export default function SalaReuniao({ demo, aoMudar, aoAprovar, reunir }: { demo: boolean; aoMudar: (naoLidas: number) => void; aoAprovar: () => void; reunir: (sim: boolean) => void }) {
@@ -23,7 +34,7 @@ export default function SalaReuniao({ demo, aoMudar, aoAprovar, reunir }: { demo
     try {
       const d = await fetch('/api/admin/board-meeting', { cache: 'no-store' }).then((r) => r.json());
       if (!montado.current) return;
-      if (d.ok) { setAtas(d.reunioes); setNaoLidas(d.naoLidas); mudar.current(d.naoLidas); } else { setAtas((a) => a ?? []); setAviso({ ok: false, t: d.motivo ?? 'Não consegui ler as atas.' }); }
+      if (d.ok) { const n = Number(d.naoLidas) || 0; setAtas(atasSeguras(d.reunioes)); setNaoLidas(n); mudar.current(n); } else { setAtas((a) => a ?? []); setAviso({ ok: false, t: d.motivo ?? 'Não consegui ler as atas.' }); }
     } catch { if (montado.current) { setAtas((a) => a ?? []); setAviso({ ok: false, t: 'Não consegui ler as atas agora.' }); } }
   }, []);
   useEffect(() => { montado.current = true; if (demo) setAtas([]); else ler(); return () => { montado.current = false; }; }, [demo, ler]);
@@ -53,13 +64,14 @@ export default function SalaReuniao({ demo, aoMudar, aoAprovar, reunir }: { demo
         const partes = resto.split('\n\n'); resto = partes.pop() ?? '';
         for (const p of partes) {
           if (!p.startsWith('data: ')) continue;
-          const e = JSON.parse(p.slice(6));
+          let e; try { e = JSON.parse(p.slice(6)); } catch { continue; }
+          if (!e) continue;
           if (!montado.current) continue;
           if (e.tipo === 'pensando') setVivo((v) => v && { ...v, estado: `${lider(e.lider).nome} está com a palavra…` });
-          else if (e.tipo === 'rodada') setVivo((v) => v && { ...v, estado: ['Os pitches vão começar…', 'Os líderes estão debatendo…', 'A mesa está escrevendo a ata final…'][e.n - 1] });
-          else if (e.tipo === 'fala') setVivo((v) => v && { ...v, falas: [...v.falas, e.fala] });
-          else if (e.tipo === 'erro') { acabou = true; setAviso({ ok: false, t: e.motivo }); }
-          else if (e.tipo === 'fim') { acabou = true; setAtas((l) => [e.reuniao, ...(l ?? [])]); setAberta(e.reuniao.id); setTema(''); }
+          else if (e.tipo === 'rodada') setVivo((v) => v && { ...v, estado: ['Os pitches vão começar…', 'Os líderes estão debatendo…', 'A mesa está escrevendo a ata final…'][e.n - 1] ?? v.estado });
+          else if (e.tipo === 'fala' && e.fala) setVivo((v) => v && { ...v, falas: [...v.falas, falaSegura(e.fala)] });
+          else if (e.tipo === 'erro') { acabou = true; setAviso({ ok: false, t: texto(e.motivo) || 'A reunião parou. Tente de novo.' }); }
+          else if (e.tipo === 'fim' && e.reuniao) { acabou = true; const nova = ataSegura(e.reuniao); setAtas((l) => [nova, ...(l ?? [])]); setAberta(nova.id); setTema(''); }
         }
       }
       if (!acabou) throw new Error('A transmissão caiu. Se a reunião terminar, a ata aparece aqui.');
@@ -98,7 +110,7 @@ export default function SalaReuniao({ demo, aoMudar, aoAprovar, reunir }: { demo
         <ul className="mt-2 space-y-2">{atas.map((r) => (
           <li key={r.id} className={`rounded-2xl border-2 ${r.lida ? 'border-zinc-300' : 'border-green-600 bg-green-50'}`}>
             <button type="button" aria-expanded={aberta === r.id} onClick={() => abrir(r)} className="w-full p-3 text-left">
-              <span className="text-xs text-zinc-600">{!r.lida && <b className="text-green-800">Nova · </b>}{GATILHOS[r.gatilho]} · {quando(r.em)}</span>
+              <span className="text-xs text-zinc-600">{!r.lida && <b className="text-green-800">Nova · </b>}{GATILHOS[r.gatilho] ?? 'Reunião'} · {quando(r.em)}</span>
               <span className="block font-black leading-snug">{r.tema}</span>
             </button>
             {aberta === r.id && (
@@ -111,7 +123,7 @@ export default function SalaReuniao({ demo, aoMudar, aoAprovar, reunir }: { demo
                       : <button type="button" disabled={!!aprovando} onClick={() => aprovar(r, i.id)} className="mt-2 min-h-11 w-full rounded-xl border-2 border-black bg-yellow-400 px-3 py-2 text-xs font-black text-black disabled:opacity-60">{aprovando === r.id + i.id ? 'Aprovando…' : 'Marcar Ideia como Aprovada para Execução'}</button>}
                   </li>))}</ul>
                 <h4 className="mt-4 text-sm font-black">Diálogo completo</h4><Dialogo falas={r.falas} />
-                <details className="mt-4 text-xs text-zinc-600"><summary className="cursor-pointer font-bold">Dados reais usados na reunião</summary><ul className="mt-2 list-disc space-y-1 pl-4">{r.dados.map((d) => <li key={d}>{d}</li>)}</ul></details>
+                <details className="mt-4 text-xs text-zinc-600"><summary className="cursor-pointer font-bold">Dados reais usados na reunião</summary><ul className="mt-2 list-disc space-y-1 pl-4">{r.dados.map((d, i) => <li key={i}>{d}</li>)}</ul></details>
               </div>
             )}
           </li>))}</ul>
@@ -123,5 +135,5 @@ export default function SalaReuniao({ demo, aoMudar, aoAprovar, reunir }: { demo
 
 function Dialogo({ falas }: { falas: Fala[] }) {
   return <ol className="mt-2 space-y-3">{falas.map((f, i) => { const l = lider(f.lider); return (
-    <li key={i} className="flex flex-wrap gap-2 text-sm">{f.rodada && f.rodada !== falas[i - 1]?.rodada && <h5 className="mt-2 w-full rounded-lg bg-black px-3 py-1.5 text-xs font-black text-yellow-300">Rodada {f.rodada} · {RODADAS[f.rodada - 1]}</h5>}<i aria-hidden className="mt-1.5 h-3 w-3 shrink-0 rounded-full" style={{ background: l.cor }} /><p className="min-w-0 flex-1"><b>{l.nome}</b> <span className="text-xs text-zinc-600">{l.cargo}</span><br />{f.texto}</p></li>); })}</ol>;
+    <li key={i} className="flex flex-wrap gap-2 text-sm">{f.rodada && f.rodada !== falas[i - 1]?.rodada && <h5 className="mt-2 w-full rounded-lg bg-black px-3 py-1.5 text-xs font-black text-yellow-300">Rodada {f.rodada} · {RODADAS[f.rodada - 1] ?? ''}</h5>}<i aria-hidden className="mt-1.5 h-3 w-3 shrink-0 rounded-full" style={{ background: l.cor }} /><p className="min-w-0 flex-1"><b>{l.nome}</b> <span className="text-xs text-zinc-600">{l.cargo}</span><br />{f.texto}</p></li>); })}</ol>;
 }

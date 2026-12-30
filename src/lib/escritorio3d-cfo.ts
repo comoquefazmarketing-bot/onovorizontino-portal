@@ -2,7 +2,7 @@
 // Vai também para a vitrine pública: o painel da parede é só desenho, sem nenhum número.
 import * as THREE from 'three';
 import type { AgenteEscritorio } from '@/data/escritorio';
-import { CFO } from '@/data/escritorio-base';
+import { CFO, CLARA } from '@/data/escritorio-base';
 
 type Posto = { grupo: THREE.Group; corpo: THREE.Group; cabeca: THREE.Group; bracoE: THREE.Mesh; bracoD: THREE.Mesh; olhos: THREE.Mesh[]; tela: THREE.Mesh; fase: number; alvoClique: THREE.Mesh; ancora: THREE.Object3D };
 type Kit = {
@@ -58,9 +58,40 @@ export function montarSalaCfo(cena: THREE.Object3D, k: Kit) {
   p.ancora.userData.id = 'cfo'; p.alvoClique.userData.id = 'cfo'; g.add(p.grupo);
 
   const alvo = new THREE.Mesh(new THREE.BoxGeometry(L, AP, P), new THREE.MeshBasicMaterial({ visible: false })); alvo.position.y = AP / 2; alvo.userData.id = 'cfo'; g.add(alvo);
+
+  // Antessala da Clara (30/12): mesa de apoio na frente da porta, com arquivo, bandeja de notas e quadro de prazos (só desenho, sem números)
+  const PA = 4, zA = P / 2 + PA / 2;
+  bloco(L, 0.3, PA, 0, -0.16, zA, grafite);
+  bloco(L - 0.6, -k.solo, PA - 0.6, 0, k.solo / 2 - 0.3, zA, mat(0x1f2a2a, { ri: 0.3, me: 0.4 }));
+  bloco(L - 1.6, 0.012, PA - 1, 0, 0.006, zA, mat(0x0f3d2e, { ri: 0.9 }));
+  bloco(1.3, 0.014, PA, 0, 0.01, zA, mat(0x3a2f0c, { ri: 0.9 }));
+  for (const s of [-1, 1]) {
+    const v = new THREE.Mesh(new THREE.PlaneGeometry(PA, 1.1), fume); v.position.set((s * L) / 2, 0.55, zA); v.rotation.y = Math.PI / 2; g.add(v);
+    bloco(0.05, 0.05, PA, (s * L) / 2, 1.1, zA, ouro); bloco(0.07, 1.1, 0.07, (s * L) / 2, 0.55, P / 2 + PA, ouro);
+  }
+  const c = k.montarPosto({ id: 'clara', nome: CLARA.nome, cargo: CLARA.cargo, cor: CLARA.cor, numero: 101, acessorio: 'fone', status: 'trabalhando' } as AgenteEscritorio, 4, 'branco');
+  c.grupo.position.set(1.95, 0, P / 2 + 2.5);
+  for (const o of c.grupo.children as THREE.Mesh[]) if (o.geometry === G.tampo) o.material = grafite;
+  bloco(2.3, 0.05, 0.03, 0, 0.68, 0.07, verde, c.grupo);
+  bloco(0.42, 0.03, 0.32, 0.72, 0.81, -0.15, ouro, c.grupo); // bandeja de notas
+  for (let i = 0; i < 4; i++) { const n = bloco(0.3, 0.008, 0.22, 0.72 + (i % 2) * 0.02, 0.835 + i * 0.01, -0.15, mat(i % 2 ? 0xf4f4f5 : 0xfef3c7, { ri: 0.9 }), c.grupo); n.rotation.y = (i - 1.5) * 0.12; }
+  c.ancora.userData.id = 'clara'; c.alvoClique.userData.id = 'clara'; g.add(c.grupo);
+  // arquivo com pastas e quadro de prazos do outro lado da passagem
+  bloco(1.7, 0.9, 0.45, -2.35, 0.45, P / 2 + 0.6, grafite); bloco(1.7, 0.03, 0.47, -2.35, 0.91, P / 2 + 0.6, ouro);
+  for (let i = 0; i < 7; i++) bloco(0.14, 0.34, 0.28, -2.95 + i * 0.2, 1.09, P / 2 + 0.6, i % 3 === 0 ? ouro : i % 3 === 1 ? verde : mat(0xe5e7eb, { ri: 0.7 }));
+  const quadro = canvasTex(640, 400, (q) => {
+    q.fillStyle = '#06110d'; q.fillRect(0, 0, 640, 400); q.strokeStyle = OURO; q.lineWidth = 6; q.strokeRect(8, 8, 624, 384);
+    q.fillStyle = OURO; q.font = '900 44px Arial Black, Arial'; q.fillText('NOTAS & PRAZOS', 36, 74, 560);
+    for (let i = 0; i < 4; i++) { q.strokeStyle = VERDE; q.lineWidth = 5; q.strokeRect(40, 112 + i * 66, 36, 36); if (i < 3) { q.beginPath(); q.moveTo(47, 130 + i * 66); q.lineTo(56, 140 + i * 66); q.lineTo(72, 116 + i * 66); q.stroke(); } q.fillStyle = i < 3 ? '#0b7a58' : '#d4d4d8'; q.fillRect(100, 122 + i * 66, 460 - i * 60, 16); }
+  });
+  const lousa = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.94), new THREE.MeshBasicMaterial({ map: quadro.tex, toneMapped: false })); lousa.position.set(-2.35, 1.85, P / 2 + 0.08); g.add(lousa);
+
   const animar = (t: number) => {
     p.bracoE.rotation.x = -1.2 + Math.sin(t * 11) * 0.08; p.bracoD.rotation.x = -1.2 + Math.cos(t * 10) * 0.08;
     p.cabeca.rotation.y = Math.sin(t * 0.5) * 0.3; p.olhos.forEach((o) => (o.scale.y = (t % 4.3) < 0.12 ? 0.1 : 1));
+    c.bracoE.rotation.x = -1.2 + Math.sin(t * 13) * 0.1; c.bracoD.rotation.x = -1.2 + Math.cos(t * 12) * 0.1;
+    c.cabeca.rotation.y = Math.sin(t * 0.6 + 1) * 0.3; c.olhos.forEach((o) => (o.scale.y = ((t + 2) % 4.7) < 0.12 ? 0.1 : 1));
   };
-  return { posto: p, alvo, animar };
+  return { posto: p, clara: c, alvo, animar };
+
 }

@@ -36,7 +36,7 @@ function garantirBoard() {
 }
 
 const limpo = (t: unknown, max: number) => String(t ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
-const lista = <T,>(t: string | null): T[] => { try { const v = JSON.parse(t ?? '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
+const lista = <T,>(t: string | null): T[] => { try { const v = JSON.parse(t ?? '[]'); return Array.isArray(v) ? v.filter((x) => x !== null && x !== undefined) : []; } catch { return []; } };
 const paraReuniao = (l: Linha): Reuniao => ({
   id: l.id!, gatilho: l.trigger_type as Gatilho, tema: l.topic!, falas: lista<Fala>(l.transcript), ideias: lista<Ideia>(l.approved_ideas),
   resumo: l.summary ?? '', dados: lista<string>(l.context), lida: l.is_read === 't' || l.is_read === 'true', em: new Date(l.created_at!).toISOString(),
@@ -70,7 +70,7 @@ export async function aprovarIdeia(id: string, ideiaId: string): Promise<{ ok: b
     WHERE id = $1::uuid AND EXISTS (SELECT 1 FROM jsonb_array_elements(approved_ideas) e WHERE e->>'id' = $2 AND NOT (e ? 'execucao')) RETURNING *`,
   [id, ideiaId, JSON.stringify({ execucao: true, execucaoEm: agora, direcao: direcaoId })]);
   if (!l) return { ok: false, motivo: 'Ideia não encontrada ou já aprovada.' };
-  const r = paraReuniao(l), ideia = r.ideias.find((i) => i.id === ideiaId)!, lider = MESA.find((x) => x.id === ideia.lider)!;
+  const r = paraReuniao(l), ideia = r.ideias.find((i) => i.id === ideiaId)!, lider = MESA.find((x) => x.id === ideia.lider) ?? LIDERES[0];
   let d: Direcao = { id: direcaoId, agente: lider.agente ?? 'equipe', setor: lider.setor, em: agora, feita: false, estado: 'recebida', triada: true, por: lider.nome,
     texto: limpo(`Ideia aprovada na reunião: ${ideia.titulo}`, 500), resposta: limpo(ideia.descricao, 600) };
   try { await kv(['HSET', K_DIRECOES, d.id, JSON.stringify(d)]); }
@@ -81,7 +81,7 @@ export async function aprovarIdeia(id: string, ideiaId: string): Promise<{ ok: b
   }
   d = await acionar(d);
   // A memória é um extra: se falhar, a aprovação e a tarefa continuam valendo
-  await guardarDecisao(SETOR_MEMORIA[ideia.lider], limpo(`${ideia.titulo}: ${ideia.descricao}`, 600), `reuniao:${id}:${ideiaId}`).catch(() => undefined);
+  await guardarDecisao(SETOR_MEMORIA[ideia.lider] ?? 'redacao', limpo(`${ideia.titulo}: ${ideia.descricao}`, 600), `reuniao:${id}:${ideiaId}`).catch(() => undefined);
   return { ok: true, texto: `Aprovada e no quadro de ${lider.nome}.${avisoExecucao(d)}` };
 }
 
@@ -211,7 +211,7 @@ async function semIa(g: Gatilho): Promise<Resultado> {
 
 async function mandarAta(r: Reuniao) {
   if (!emailConfigurado()) return;
-  const nome = (id: LiderId) => MESA.find((l) => l.id === id)!.nome;
+  const nome = (id: LiderId) => MESA.find((l) => l.id === id)?.nome ?? 'Equipe';
   await enviarEmail(EMAIL_ATA, `Ata da reunião (${GATILHOS[r.gatilho]}): ${r.tema}`.slice(0, 150),
     `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;background:#0b0b0b;color:#eee;padding:26px">
     <p style="color:#F5C400;font-size:12px;margin:0 0 10px">REUNIÃO EXECUTIVA · ${esc(GATILHOS[r.gatilho].toUpperCase())}</p>
