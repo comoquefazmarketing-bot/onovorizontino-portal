@@ -8174,7 +8174,7 @@ const MECZYKI_POLONIA_REPORTAGEM = `
     <p>O site polonês fala em cerca de R$ 160 milhões investidos pela família de Biasi na última década. O Estadão registrou R$ 145 milhões injetados pelos donos até o balanço de 2025, valor que já cresceu desde então. Sobre 2024, o Meczyki.pl diz que faltou uma vitória a mais para o acesso. O ge registra o quinto lugar em 2023 e em 2024, a um ponto da zona de acesso nas duas temporadas.</p>
   </div>
 </div>
-<p class="m-credito">O número de galinhas citado pelo vídeo do The Sweeper, que aponta Globo e Google Earth como fontes, não foi conferido de forma independente pelo portal.</p>
+<p>E as galinhas? O portal foi ao IBGE: são 91 mil aves para 39.548 moradores, mas só 4.300 são galinhas. <a href="/noticias/novo-horizonte-mais-galinhas-que-gente-ibge-furia-novorizontino">Veja a checagem completa</a>.</p>
 
 <h2>O Tigre na vitrine lá fora</h2>
 <p>A reportagem polonesa não é um caso isolado. O próprio Meczyki.pl incorporou ao texto um vídeo do <strong>The Sweeper</strong>, perfil em inglês de histórias do futebol mundial, publicado no X em 3 de dezembro com a frase "os novatos da Série A, Novorizontino, são de uma cidade com mais que o dobro de galinhas do que de pessoas". Na versão incorporada pelo site polonês, o post passava de mil curtidas.</p>
@@ -8208,7 +8208,80 @@ const MECZYKI_POLONIA_REPORTAGEM = `
 </div>
 `;
 
+const GALINHAS_NOVO_HORIZONTE = `
+<p class="m-credito">Checagem · dados do IBGE consultados em 30/12/2026 · Foto de capa: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino</p>
+
+<p>A terra do <strong>FURIA Novorizontino</strong> tem <strong>mais galinhas do que gente</strong>? A frase rodou o mundo em dezembro, primeiro num vídeo em inglês do The Sweeper e depois na <a href="/noticias/furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino">reportagem do site polonês Meczyki.pl que ouviu este portal</a>. O portal foi ao IBGE conferir, e a resposta é: sim, se "galinha" valer para todas as aves de criação.</p>
+
+<div class="m-stats">
+  <div><b>91 mil</b><span>galináceos em 2025</span></div>
+  <div><b>39.548</b><span>moradores em 2026</span></div>
+  <div><b>2,3</b><span>aves por morador</span></div>
+  <div><b>7,5</b><span>é a média do Brasil</span></div>
+</div>
+<p class="m-credito">Fontes: IBGE, Pesquisa da Pecuária Municipal 2025 e estimativa da população 2026; média nacional calculada pelo g1. Conta por morador: Portal O Novorizontino.</p>
+
+<h2>De onde saiu a história</h2>
+<p>Em 9 de novembro, dois dias depois do acesso, o ge publicou um perfil de Novo Horizonte como a menor cidade a receber jogos da Série A em 43 anos. No meio do texto estava o dado: cerca de 91 mil galinhas e frangos de corte, mais que o dobro do número de moradores.</p>
+<p>Em 3 de dezembro, o <strong>The Sweeper</strong>, perfil em inglês de histórias do futebol, transformou o número em vídeo no X e citou a Globo entre as fontes. No fim do mês, o <strong>Meczyki.pl</strong> abriu com ele a reportagem sobre o Tigre.</p>
+
+<h2>O que diz o IBGE</h2>
+<p>A conta fecha. A Pesquisa da Pecuária Municipal registra 91.000 galináceos em Novo Horizonte em 31 de dezembro de 2025. A cidade tem 39.548 moradores na estimativa de 2026. São 2,3 aves para cada pessoa.</p>
+<table class="m-tabela">
+  <thead><tr><th>Novo Horizonte</th><th>2023</th><th>2024</th><th>2025</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td><b>Galináceos (total)</b></td><td>12.500</td><td>90.000</td><td><b>91.000</b></td></tr>
+    <tr><td>Só galinhas</td><td>4.150</td><td>4.200</td><td>4.300</td></tr>
+    <tr><td>Bovinos</td><td>21.450</td><td>24.900</td><td>24.700</td></tr>
+  </tbody>
+</table>
+<p class="m-credito">Fonte: IBGE, Pesquisa da Pecuária Municipal, tabela 3939.</p>
+
+<h2>O detalhe que o vídeo não conta</h2>
+<ul>
+  <li><strong>Galinha, mesmo, são 4.300.</strong> O IBGE conta à parte as galinhas. As outras 86,7 mil aves entram no total de galináceos, que inclui frangos de corte, galos e pintos. Ao pé da letra, há mais gente do que galinha na cidade.</li>
+  <li><strong>O número é recente.</strong> Em 2023 eram 12.500 galináceos, menos de um terço da população. O total saltou para 90 mil em 2024. A tabela do IBGE não explica o motivo.</li>
+  <li><strong>Não é recorde nenhum.</strong> O Brasil tem 7,5 aves por habitante, segundo o g1. Novo Horizonte fica abaixo de um terço da média. Santa Maria de Jetibá (ES), com cerca de 41 mil moradores, tem 18,4 milhões de galináceos.</li>
+</ul>
+
+<h2>Se fosse no Jorjão</h2>
+<p>O estádio comporta 16 mil pessoas, segundo o clube. Com uma ave por lugar, as 91 mil encheriam o Jorjão mais de cinco vezes. A população inteira da cidade encheria duas vezes e meia.</p>
+<figure class="m-foto">
+  <img src="/img/materias/jorjao-drone-foto.webp" alt="Vista aérea do estádio Jorge Ismael de Biasi, com o gramado e as arquibancadas em preto e amarelo" loading="lazy">
+  <figcaption>O Jorjão e a cidade ao fundo · Foto: Divulgação/FURIA Novorizontino</figcaption>
+</figure>
+
+<h2>Análise do portal: por que a brincadeira ajuda o Tigre</h2>
+<p>A curiosidade é o que fez muita gente de fora parar para ler. Quem chegou pela galinha encontrou o resto: um clube fundado em 2010, com sete acessos em 14 anos, campeão da Série B e agora ligado à FURIA.</p>
+<p>A estreia no Paulistão é contra o Corinthians, em 9 de janeiro, às 16h, em Itaquera. Para entender o que os europeus escreveram sobre o Tigre, leia a <a href="/noticias/furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino">matéria completa com as falas traduzidas do polonês</a>.</p>
+
+<div class="m-painel">
+  <h3>Sobre esta matéria</h3>
+  <p>Fontes: IBGE, Pesquisa da Pecuária Municipal (tabela 3939, anos de 2023 a 2025) e estimativa da população de 2026; ge (9/11/2026); g1 (30/9/2026); The Sweeper, no X (3/12/2026); Meczyki.pl (página datada de 25/12/2026). As aves são de dezembro de 2025 e a população é a estimativa de 2026, a mais recente. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-galinhas-novo-horizonte-ibge",
+    titulo: "Terra do FURIA Novorizontino tem mais galinhas que gente? IBGE responde",
+    slug: "novo-horizonte-mais-galinhas-que-gente-ibge-furia-novorizontino",
+    categoria: "Torcida",
+    resumo_ia: "A frase que rodou o mundo sobre Novo Horizonte foi conferida no IBGE: são 91 mil galináceos para 39.548 moradores, 2,3 aves por pessoa. Mas só 4.300 são galinhas, e a cidade fica bem abaixo da média do Brasil.",
+    titulo_seo: "Novo Horizonte tem mais galinhas que gente? O que diz o IBGE",
+    descricao_seo: "A terra do FURIA Novorizontino tem 91 mil aves para 39,5 mil moradores, segundo o IBGE. Veja de onde saiu a história e o detalhe que o vídeo não conta.",
+    palavras_chave: ["Novo Horizonte", "FURIA Novorizontino", "mais galinhas que gente", "Novo Horizonte IBGE", "população de Novo Horizonte", "The Sweeper Novorizontino", "Meczyki.pl", "menor cidade da Série A"],
+    faq: [{"pergunta": "Novo Horizonte tem mais galinhas do que gente?", "resposta": "Contando todos os galináceos, sim: 91 mil aves em 2025 para 39.548 moradores em 2026, segundo o IBGE. Contando só as galinhas, não: são 4.300."}, {"pergunta": "Quantos habitantes tem Novo Horizonte (SP)?", "resposta": "39.548, na estimativa do IBGE para 2026."}, {"pergunta": "De onde saiu a história das galinhas de Novo Horizonte?", "resposta": "O dado apareceu no ge em 9 de novembro de 2026, virou vídeo do The Sweeper em 3 de dezembro e abriu a reportagem do site polonês Meczyki.pl."}],
+    enquete: {"pergunta": "Que apelido combina mais com o Jorjão na Série A?", "opcoes": ["Toca do Tigre", "Galinheiro (só para os visitantes)", "Fortaleza do Vale", "Jorjão e pronto"]},
+    conteudo: GALINHAS_NOVO_HORIZONTE.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/novo-horizonte-mais-galinhas-que-gente-ibge-furia-novorizontino.webp",
+    capa_mobile: "/img/materias/novo-horizonte-mais-galinhas-que-gente-ibge-furia-novorizontino-mobile.webp",
+    credito_capa: "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-30T12:30:00-03:00",
+    fonte_nome: "IBGE, Pesquisa da Pecuária Municipal 2025 e estimativa da população 2026",
+    fonte_url: "https://cidades.ibge.gov.br/brasil/sp/novo-horizonte/pesquisa/18/16459",
+  },
   {
     id: "estatica-meczyki-polonia-reportagem",
     titulo: "De Novo Horizonte para a Europa: imprensa da Polônia ouve Felipe Makarios e o UOL sobre o FURIA Novorizontino",
