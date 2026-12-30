@@ -1367,7 +1367,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     entrada: { pos: new THREE.Vector3(-9, celular ? 9 : 6, celular ? 3 : 1.5), alvo: new THREE.Vector3(-11.2, celular ? 0.3 : 1.2, -13) },
     marketing: { pos: new THREE.Vector3(celular ? 12.8 : 18.3, celular ? 19 : 16, celular ? -2 : -4.5), alvo: new THREE.Vector3(celular ? 8.6 : 12.8, celular ? -1.5 : 3.6, celular ? -18 : -20.6) },
     studio: { pos: new THREE.Vector3(celular ? -9 : -10.5, celular ? 19 : 16, celular ? 2.5 : 1), alvo: new THREE.Vector3(celular ? -25 : -27.6, celular ? -1.5 : 3.6, celular ? -0.5 : -5) },
-    cfo: { pos: new THREE.Vector3(celular ? 19.5 : 24.7, celular ? 19 : 14, celular ? -2 : -6), alvo: new THREE.Vector3(celular ? 19 : 21.8, celular ? -1.5 : 4.4, celular ? -18 : -19.4) },
+    cfo: { pos: new THREE.Vector3(celular ? 19.5 : 27.6, celular ? 19 : 15.5, celular ? -2 : -4.5), alvo: new THREE.Vector3(celular ? 19 : 24.2, celular ? -1.5 : 4.4, celular ? -18 : -19.4) },
     clara: { pos: new THREE.Vector3(celular ? 16.6 : 19.6, celular ? 13 : 9.6, celular ? -9 : -11.2), alvo: new THREE.Vector3(celular ? 16.4 : 17.4, celular ? 2.6 : 4.8, -19.8) },
     frentechefe: { pos: new THREE.Vector3(16, celular ? 12 : 8, 1.5), alvo: new THREE.Vector3(17, 0.8, -9) },
   };
@@ -1542,9 +1542,9 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
       for (const p of postos) projetar(p.id, p.ancora, 200);
       projetar('chefe', ancoraChefe, 200);
       projetar('reuniao', ancoraReu, 200);
-            // de longe os três crachás de cada mezanino se abrem para não ficar um sobre o outro
+      // de longe os três crachás de cada mezanino se abrem para não ficar um sobre o outro
       const longe = camera.position.distanceTo(controles.target) > 45;
-      projetar('clara', cfo.clara.ancora, 200); projetar('cfo', cfo.posto.ancora, 200, 0, longe ? 28 : 0);
+      projetar('clara', cfo.clara.ancora, 200, longe && celular ? -46 : 0); projetar('cfo', cfo.posto.ancora, 200, longe && celular ? -52 : 0, longe ? 28 : 0);
       equipeMkt.forEach((p, i) => projetar(p.ancora.userData.id, p.ancora, 200, longe && !celular ? (i - 1) * 62 : 0, longe && celular ? (i - 1) * 12 : 0));
       studio.equipe.forEach((p, i) => projetar(p.ancora.userData.id, p.ancora, 200, longe ? (celular ? 34 : (i - 1) * 68) : 0, longe && celular ? (1 - i) * 22 : 0));
     }
