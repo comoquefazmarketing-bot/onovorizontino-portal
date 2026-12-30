@@ -8099,7 +8099,136 @@ const CARAVANA_FURIA_ESTREIA_ITAQUERA = `
 </div>
 `;
 
+const MECZYKI_POLONIA_REPORTAGEM = `
+<p class="m-credito">Torcida · reportagem "Szokujący beniaminek w mocnej lidze! Takiego klubu jeszcze tam nie było", de Piotrek Przyborowski, no Meczyki.pl (Polônia), página datada de 25/12/2026 · traduções do polonês feitas pelo Portal O Novorizontino · Arte de capa: Portal O Novorizontino sobre foto de arquivo pessoal de Felipe Makarios</p>
+
+<p>O <strong>FURIA Novorizontino</strong> virou assunto na <strong>Polônia</strong>. O <a href="https://www.meczyki.pl/newsy/plus/szokujacy-beniaminek-w-mocnej-lidze-takiego-klubu-jeszcze-tam-nie-bylo/321222" target="_blank" rel="noopener">Meczyki.pl</a>, site esportivo polonês, publicou uma reportagem longa sobre o Tigre do Vale, assinada pelo jornalista <strong>Piotrek Przyborowski</strong>. A página do site é datada de 25 de dezembro, e o texto chegou ao portal nesta terça-feira (29). Para contar a história, ouviu três pessoas no Brasil e na Polônia, entre elas <strong>Felipe Makarios</strong>, fundador do Portal O Novorizontino.</p>
+
+<p>O título, em tradução do portal, diz muito sobre o olhar de fora: "Um recém-promovido chocante numa liga forte! Nunca houve um clube assim por lá". O texto saiu na seção Meczyki Plus e explica aos leitores poloneses como uma cidade de cerca de 40 mil habitantes, sem aeroporto e com poucos hotéis, chegou à Série A do Brasileirão em 2027.</p>
+
+<p>Por transparência: esta matéria fala de uma reportagem que cita o próprio portal. O Portal O Novorizontino é independente, não tem vínculo oficial com o clube nem com a FURIA, e reproduz abaixo as falas do seu fundador da forma como saíram publicadas na Polônia.</p>
+
+<div class="m-stats">
+  <div><b>3</b><span>vozes ouvidas pelo site polonês</span></div>
+  <div><b>2</b><span>falas do fundador do portal</span></div>
+  <div><b>40 mil</b><span>habitantes em Novo Horizonte</span></div>
+  <div><b>30</b><span>anos sem Brasil x Polônia</span></div>
+</div>
+<p class="m-credito">Fontes: Meczyki.pl; CBF, ge e Agência Brasil (29/12/2026), sobre o amistoso de 26 de março de 2027.</p>
+
+<h2>Por que a Polônia está olhando para Novo Horizonte</h2>
+<p>A reportagem não caiu do céu. Ela mostra que existe na Polônia um público que acompanha o futebol brasileiro de perto, a ponto de se interessar por um clube do interior paulista que nunca tinha jogado a elite.</p>
+<p>Um dos entrevistados do texto é polonês: <strong>Wojciech Peciakowski</strong>, fundador do perfil <strong>Brazylijski Futbol</strong> ("Futebol Brasileiro", em polonês) no X. É ele quem explica aos leitores do Meczyki.pl por que o Novorizontino deu certo, citando nomes como o presidente Genilson e o técnico Enderson Moreira com uma intimidade que impressiona quem está do lado de cá.</p>
+<p>O interesse ganha mais um capítulo justo nesta semana. Nesta terça-feira (29), a CBF anunciou que a seleção brasileira de Carlo Ancelotti vai enfrentar a <strong>Polônia</strong> em um amistoso no dia <strong>26 de março de 2027</strong>, às 16h45 (de Brasília), na Inglaterra, segundo o ge e a Agência Brasil. Vai ser o primeiro duelo entre os dois países em 30 anos: o último foi em 26 de fevereiro de 1997, quando o Brasil venceu por 4 a 2 no Serra Dourada, em Goiânia. Na Copa de 1974, os poloneses ganharam a disputa do terceiro lugar por 1 a 0, gol de Grzegorz Lato, como lembrou o Terra.</p>
+<p>No meio desse vaivém entre os dois países, o FURIA Novorizontino apareceu para os poloneses como a história mais curiosa da nova Série A: um clube de cidade pequena, bancado por uma família da região e agora ligado a uma das organizações de esports mais conhecidas do mundo.</p>
+
+<h2>O que a reportagem conta</h2>
+<p>O texto de Przyborowski começa por uma imagem que fez sucesso nas redes estrangeiras: a de que em Novo Horizonte há mais galinhas do que gente. Depois, passa por quatro capítulos da história do Tigre.</p>
+<ul>
+  <li><strong>As origens:</strong> o antigo Grêmio Esportivo Novorizontino, dos anos 1970, que chegou à final do Paulistão de 1990 e fechou as portas cerca de nove anos depois, afundado em dívidas, segundo o site polonês.</li>
+  <li><strong>A volta:</strong> em 2010, a família de Biasi, que fez fortuna com a cana-de-açúcar e também atua na pecuária e em rodeios, decidiu reconectar a cidade ao futebol e fundou o Grêmio Novorizontino.</li>
+  <li><strong>A subida:</strong> o Meczyki.pl conta sete acessos em 14 anos, as duas vezes em que o time bateu na trave na Série B (2023 e 2024) e o título de 2026, com dois pontos de vantagem sobre o Juventude.</li>
+  <li><strong>A FURIA:</strong> a parceria que mudou o nome do clube, os papéis de cada lado e a pergunta que intriga os europeus: será que o caso vai seguir o caminho do Red Bull Bragantino?</li>
+</ul>
+<p>O site também lembra os desafios práticos de subir de divisão numa cidade pequena: Novo Horizonte não tem aeroporto, o mais próximo fica a cerca de uma hora e meia de ônibus, e só um dos poucos hotéis da cidade consegue receber um elenco inteiro, o que costuma mandar os visitantes para Catanduva. Segundo o texto, a família de Biasi planeja um hotel novo perto do estádio. Para o torcedor que vem de fora, o portal mantém o <a href="/noticias/onde-se-hospedar-novo-horizonte-jogo-jorjao-catanduva-rio-preto">guia de onde se hospedar para ver o Tigre no Jorjão</a>.</p>
+
+<h2>A voz da torcida, em polonês</h2>
+<p>As duas falas de Felipe Makarios abrem e fecham o lado torcedor da reportagem. O Meczyki.pl apresenta o entrevistado como "założyciel kibicowskiego Portal O Novorizontino", ou seja, fundador do portal de torcedores O Novorizontino. Abaixo, a versão em português feita pelo portal a partir do texto publicado em polonês.</p>
+
+<blockquote>
+  <p>"Em Novo Horizonte, o clube é literalmente tudo! É uma cidade pequena, de cerca de 40 mil habitantes, para a qual o Novorizontino é o maior motivo de orgulho, parte da identidade e o lugar de encontro dos fins de semana. Praticamente a cidade inteira veste camisa amarela e preta. É graças ao clube que Novo Horizonte aparece no mapa do Brasil. Poder receber gigantes como Flamengo, Palmeiras e Corinthians no nosso estádio é a realização de um sonho. Não é só motivo de orgulho para a comunidade local, mas também uma chance de desenvolvimento para a economia da cidade."</p>
+  <cite>Felipe Makarios, fundador do Portal O Novorizontino, ao Meczyki.pl (tradução do portal)</cite>
+</blockquote>
+
+<p>A segunda fala é a que encerra a reportagem. Nela, o fundador do portal resume como a torcida recebeu a chegada da FURIA e o que espera da primeira temporada na elite.</p>
+
+<blockquote>
+  <p>"Os torcedores enxergam a parceria com a FURIA como uma ótima oportunidade de desenvolver a marca e atrair jogadores e torcedores mais jovens. O principal medo dos torcedores tradicionais era perder a identidade histórica do clube, as cores ou o escudo. A diretoria, porém, garantiu que as raízes do clube e a sua sede local vão continuar intactas, por isso o otimismo é bem maior que os temores. Temos um orçamento menor que o dos gigantes, por isso, depois do acesso à Série A, o essencial para nós vai ser um scouting inteligente, intensidade de jogo e fazer do nosso estádio uma verdadeira fortaleza. A meta para 2027? Queremos permanecer na elite e, quem sabe, brigar por uma vaga na Copa Sul-Americana."</p>
+  <cite>Felipe Makarios ao Meczyki.pl (tradução do portal)</cite>
+</blockquote>
+
+<h2>As outras vozes da reportagem</h2>
+<p>O jornalista <strong>Renan Liskai</strong>, do UOL, é quem conta aos poloneses a história da família de Biasi. Na tradução do portal:</p>
+<blockquote>
+  <p>"A família de Biasi é uma das mais importantes da história de Novo Horizonte. Foi Jorge Ismael de Biasi quem esteve por trás da profissionalização do extinto Grêmio Esportivo Novorizontino. Quando ele se afastou da gestão, o clube faliu. O filho dele, que aliás tem o mesmo nome, quis reconectar a cidade ao futebol. Recentemente, numa conversa com jornalistas, admitiu que sentia arrepios ao ver o estádio abandonado. Olhar aquilo doía. Foi então que ele fundou o Grêmio Novorizontino. Embora o nome, as cores e toda a identidade sejam muito parecidos com os do original, do ponto de vista jurídico é um clube completamente diferente."</p>
+  <cite>Renan Liskai, do UOL, ao Meczyki.pl (tradução do portal)</cite>
+</blockquote>
+<p>Liskai também avalia a parceria com a FURIA. Para ele, é um negócio "vantajoso para os dois lados": o Novorizontino ganha acesso a um público grande e muito jovem, e a FURIA consolida a marca no esporte mais importante do país, depois de já ter um time na Kings League. Mas o jornalista vê risco nos dois lados, "considerando como é difícil para os recém-promovidos se manterem na elite", e deixa uma pergunta no ar: se o clube vai manter o sentimento de pertencimento à cidade. "Isso só saberemos com o tempo", diz.</p>
+
+<p>Já o polonês Wojciech Peciakowski explica o modelo de gestão. Segundo ele, a chave é "estabilidade, estratégia de longo prazo e planejamento tranquilo". Ele cita a promessa do presidente Genilson, depois do acesso, de não gastar o dinheiro da TV com nomes famosos, o uso de plataformas de scouting como o iScout e a continuidade de Enderson Moreira, "especialista em acessos à Série A". Peciakowski ainda vai além e faz uma leitura do futebol brasileiro como um todo:</p>
+<blockquote>
+  <p>"Muitas vezes, os maiores clubes são justamente os mais mal geridos. Têm dívidas, falta disciplina financeira, queimam dinheiro e, ainda por cima, vivem guerrinhas de dirigentes por dentro. Do outro lado, temos clubes bem mais de nicho, mas geridos com cabeça e com coerência, como Novorizontino, Mirassol ou Barra FC. Paradoxalmente, a presença desses times menores e mais saudáveis na Série A pode fazer bem ao Brasil."</p>
+  <cite>Wojciech Peciakowski, fundador do perfil Brazylijski Futbol, ao Meczyki.pl (tradução do portal)</cite>
+</blockquote>
+<p>A comparação tem um pano de fundo concreto: Botafogo e Internacional caíram para a Série B no Brasileirão de 2026, segundo a Band, e não vão estar na elite em 2027, justamente o ano da estreia do Tigre.</p>
+
+<h2>O portal conferiu</h2>
+<p>O Portal O Novorizontino conferiu os principais dados da reportagem polonesa com fontes brasileiras. Não encontrou erro de fato. Encontrou, sim, um ponto contado de forma diferente e alguns números que ganham contexto.</p>
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Confere</h3>
+    <p>Título da Série B com 73 pontos, dois a mais que o Juventude (ge e CBF). Parceria com a FURIA de quatro anos iniciais, segundo o COO Gustavo Chamati ao The Esports Radar, com opção de compra da SAF (ESPN e Estadão). Neymar como embaixador da FURIA, e não sócio, como afirmou André Akkari. Enderson Moreira com quatro títulos de Série B, recorde da competição (ge e Futebol Interior). Catanduva a cerca de 52 km.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Contexto</h3>
+    <p>O site polonês fala em cerca de R$ 160 milhões investidos pela família de Biasi na última década. O Estadão registrou R$ 145 milhões injetados pelos donos até o balanço de 2025, valor que já cresceu desde então. Sobre 2024, o Meczyki.pl diz que faltou uma vitória a mais para o acesso. O ge registra o quinto lugar em 2023 e em 2024, a um ponto da zona de acesso nas duas temporadas.</p>
+  </div>
+</div>
+<p class="m-credito">O número de galinhas citado pelo vídeo do The Sweeper, que aponta Globo e Google Earth como fontes, não foi conferido de forma independente pelo portal.</p>
+
+<h2>O Tigre na vitrine lá fora</h2>
+<p>A reportagem polonesa não é um caso isolado. O próprio Meczyki.pl incorporou ao texto um vídeo do <strong>The Sweeper</strong>, perfil em inglês de histórias do futebol mundial, publicado no X em 3 de dezembro com a frase "os novatos da Série A, Novorizontino, são de uma cidade com mais que o dobro de galinhas do que de pessoas". Na versão incorporada pelo site polonês, o post passava de mil curtidas.</p>
+<p>O texto também reproduz dois posts oficiais do clube: o do acesso, na vitória de virada por 2 a 1 sobre o Fortaleza no Jorjão, em 7 de novembro, com gols de Matheus Bianqui e Luís Oyama, e o da apresentação do novo uniforme do Paulistão, em dezembro.</p>
+<ol class="m-linha">
+  <li><time>07.11</time><div><b>O acesso</b>Vitória sobre o Fortaleza garante o Tigre na Série A de 2027.</div></li>
+  <li><time>14.11</time><div><b>O título</b>1 a 0 no Criciúma, gol de Juninho, e taça inédita da Série B.</div></li>
+  <li><time>26.11</time><div><b>A FURIA</b>Parceria anunciada; o clube passa a se chamar FURIA Novorizontino.</div></li>
+  <li><time>03.12</time><div><b>The Sweeper</b>Vídeo das galinhas roda o futebol mundial em inglês.</div></li>
+  <li><time>DEZ.</time><div><b>Meczyki.pl</b>Reportagem especial na Polônia ouve o Portal O Novorizontino.</div></li>
+  <li><time>09.01</time><div><b>A estreia</b>Corinthians x FURIA Novorizontino, 16h, em Itaquera, pelo Paulistão.</div></li>
+</ol>
+<p>A curiosidade internacional também aparece nos números do portal. Em dezembro, a cobertura do Tigre foi lida em 23 países, como o portal mostrou na matéria <a href="/noticias/portal-o-novorizontino-23-paises-tigre-pelo-mundo">O Tigre pelo mundo</a>.</p>
+
+<h2>Análise do portal: o que isso significa</h2>
+<p>Ser citado num site esportivo da Polônia não muda a tabela do Paulistão, mas diz muito sobre o tamanho que o projeto ganhou em poucas semanas. Até novembro, o Novorizontino era um clube de Série B conhecido no Brasil por bater na trave. Hoje, é estudado lá fora como um modelo: gestão estável, futebol do interior e uma marca de esports que fala com o mundo todo.</p>
+<p>Esse olhar de fora é um ativo para todos que vivem do Tigre. Para o clube e para a FURIA, abre portas com patrocinadores que querem falar com um público jovem e internacional. Para a cidade, é a confirmação do que a torcida sempre disse: Novo Horizonte agora aparece no mapa. E para a imprensa local e independente, é um sinal de que contar bem a história do clube, todos os dias, faz com que ela chegue mais longe.</p>
+<p>A reportagem polonesa também levanta perguntas que a torcida conhece bem: o medo de perder escudo e cores, o risco da primeira temporada na elite e a dúvida sobre o futuro da SAF. Os europeus olham para o Red Bull Bragantino como referência. Por aqui, a diretoria e a FURIA garantem que as raízes ficam em Novo Horizonte. A Série A de 2027 vai mostrar quem tem razão.</p>
+<p>Enquanto isso, a Polônia vai ter mais motivos para olhar para o Brasil: em março, os poloneses enfrentam a seleção. Se algum torcedor polonês chegar até aqui por causa do Meczyki.pl, fica o convite: <em>witamy w Novo Horizonte</em>, bem-vindo a Novo Horizonte.</p>
+
+<p>E você, acha que o FURIA Novorizontino pode virar o clube brasileiro "da moda" lá fora? Responda a enquete logo abaixo.</p>
+
+<div class="m-painel">
+  <h3>Anuncie no portal da cidade</h3>
+  <p>O Portal O Novorizontino é feito em Novo Horizonte, para a torcida do Tigre, e agora também é lido lá fora. Se você tem um comércio na cidade e quer a sua marca junto da cobertura do FURIA Novorizontino na Série A, veja as opções na página <a href="/anuncie">Anuncie</a>.</p>
+</div>
+
+<div class="m-painel">
+  <h3>Sobre esta matéria</h3>
+  <p>Fontes: reportagem de Piotrek Przyborowski no Meczyki.pl (página datada de 25/12/2026), lida na íntegra e traduzida do polonês pelo Portal O Novorizontino; vídeo do The Sweeper no X (3/12/2026); posts oficiais do FURIA Novorizontino no X (novembro e dezembro de 2026); ge (retrospectiva de 24/12 e anúncio do amistoso de 29/12); CBF; Agência Brasil e Terra (29/12/2026); Band, sobre o Brasileirão de 2026; ESPN e Estadão, sobre a opção de compra; The Esports Radar, via Press The Game, sobre o prazo de quatro anos; Futebol Interior, sobre Enderson Moreira. Imagem de capa: foto de arquivo pessoal de Felipe Makarios, com arte do portal. O portal não usou a foto de agência publicada pelo Meczyki.pl. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-meczyki-polonia-reportagem",
+    titulo: "De Novo Horizonte para a Europa: imprensa da Polônia ouve Felipe Makarios e o UOL sobre o FURIA Novorizontino",
+    slug: "furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino",
+    categoria: "Torcida",
+    resumo_ia: "O site esportivo polonês Meczyki.pl publicou uma reportagem sobre o FURIA Novorizontino, assinada por Piotrek Przyborowski, que ouve Renan Liskai (UOL), o polonês Wojciech Peciakowski e Felipe Makarios, fundador do Portal O Novorizontino. O portal traduziu as falas e conferiu os dados.",
+    titulo_seo: "FURIA Novorizontino: imprensa da Polônia ouve o portal e o UOL",
+    descricao_seo: "Site polonês conta a história do Tigre, da família de Biasi à FURIA, e ouve o Portal O Novorizontino. Leia as falas traduzidas e o que o portal conferiu.",
+    palavras_chave: ["FURIA Novorizontino", "Meczyki.pl", "Novorizontino Polônia", "imprensa internacional Novorizontino", "Portal O Novorizontino", "Felipe Makarios", "Brasil x Polônia", "Novo Horizonte", "família de Biasi", "The Sweeper Novorizontino"],
+    faq: [{"pergunta": "O que o Meczyki.pl publicou sobre o FURIA Novorizontino?", "resposta": "Uma reportagem de Piotrek Przyborowski, em página datada de 25/12/2026, que conta a história do clube desde o antigo Grêmio Esportivo Novorizontino, o papel da família de Biasi, o título da Série B de 2026 e a parceria com a FURIA."}, {"pergunta": "Quem foi ouvido pela reportagem polonesa?", "resposta": "O jornalista Renan Liskai, do UOL; o polonês Wojciech Peciakowski, fundador do perfil Brazylijski Futbol no X; e Felipe Makarios, fundador do Portal O Novorizontino."}, {"pergunta": "A reportagem tem algum erro?", "resposta": "O portal conferiu os principais dados com fontes brasileiras e não encontrou erro de fato. O único ponto contado de outro jeito é a Série B de 2024: o site polonês fala em uma vitória a menos, e o ge registra o quinto lugar a um ponto da zona de acesso."}, {"pergunta": "Quando o Brasil enfrenta a Polônia?", "resposta": "Em 26 de março de 2027, às 16h45 (de Brasília), num amistoso na Inglaterra, segundo a CBF. É o primeiro jogo entre as seleções desde 1997."}],
+    enquete: {"pergunta": "O FURIA Novorizontino pode virar o clube brasileiro \"da moda\" lá fora?", "opcoes": ["Já virou", "Vai virar com a Série A", "Só se fizer boa campanha", "Acho que não"]},
+    conteudo: MECZYKI_POLONIA_REPORTAGEM.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino.webp",
+    capa_mobile: "/img/materias/furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino-mobile.webp",
+    credito_capa: "Foto: arquivo pessoal/Felipe Makarios · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-30T01:42:00-03:00",
+    fonte_nome: "Meczyki.pl, reportagem de Piotrek Przyborowski, traduzida do polonês pelo portal",
+    fonte_url: "https://www.meczyki.pl/newsy/plus/szokujacy-beniaminek-w-mocnej-lidze-takiego-klubu-jeszcze-tam-nie-bylo/321222",
+  },
   {
     id: "estatica-caravana-furia-estreia-itaquera",
     titulo: "Caravana FURIA: clube e Dezorganizada convocam torcida para Itaquera",
