@@ -86,7 +86,7 @@ export async function publicarVerdes(itens: NovoRadar[], manual = false): Promis
   const h = horaSP();
   if (!manual && (h < 6 || h >= 23)) return { publicado: false, motivo: 'fora do horário (6h às 23h)' };
   await garantirSchema();
-  const [linha] = await sql(`SELECT count(*)::int AS n FROM tfc_radar WHERE publicado_slug IS NOT NULL AND encontrado_em > now() - interval '24 hours'`);
+  const [linha] = await sql(`SELECT count(DISTINCT publicado_slug)::int AS n FROM tfc_radar WHERE publicado_slug IS NOT NULL AND encontrado_em > now() - interval '24 hours'`);
   const n = Number(linha?.n ?? 0);
   if (Number(n) >= LIMITE_DIA) return { publicado: false, motivo: `limite de ${LIMITE_DIA} por dia atingido` };
 

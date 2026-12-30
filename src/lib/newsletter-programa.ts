@@ -7,7 +7,7 @@
 import { sql } from '@/lib/db';
 import { kv, kvDisponivel } from '@/lib/kv';
 import type { MateriaEstatica } from '@/data/materias-estaticas';
-import { todasMaterias } from '@/lib/materias-auto';
+import { liberadaParaEnvio, todasMaterias } from '@/lib/materias-auto';
 import { eventoDo } from '@/data/agenda-newsletter';
 import { diaSP } from '@/lib/tigre-fc/progresso';
 import { pausado } from '@/lib/rede/pausa';
@@ -20,7 +20,7 @@ const horaSP = () => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Americ
 /** Matérias publicadas nas últimas 36 h que ainda não foram por e-mail. */
 async function materiasPendentes(): Promise<MateriaEstatica[]> {
   const agora = Date.now();
-  const recentes = (await todasMaterias()).filter((m) => agora - new Date(m.criado_em).getTime() < 36 * 3600e3)
+  const recentes = (await todasMaterias()).filter((m) => liberadaParaEnvio(m) && agora - new Date(m.criado_em).getTime() < 36 * 3600e3)
     .sort((a, b) => b.criado_em.localeCompare(a.criado_em));
   if (!recentes.length) return [];
   const ja = new Set((await sql(`SELECT slug FROM tfc_news_materias WHERE slug = ANY($1::text[])`, [`{${recentes.map((m) => `"${m.slug}"`).join(',')}}`])).map((l) => l.slug!));

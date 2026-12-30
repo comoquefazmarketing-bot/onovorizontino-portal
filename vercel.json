@@ -37,6 +37,10 @@
     {
       "path": "/api/cron/avaliacao-agentes",
       "schedule": "0 8,11 * * *"
+    },
+    {
+      "path": "/api/cron/redacao-quente",
+      "schedule": "*/15 * * * *"
     }
   ],
   "git": {

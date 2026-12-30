@@ -10,7 +10,7 @@
 import crypto from 'node:crypto';
 import { kv, kvPipeline, kvDisponivel } from '@/lib/kv';
 import { pausado } from '@/lib/rede/pausa';
-import { todasMaterias } from '@/lib/materias-auto';
+import { liberadaParaEnvio, todasMaterias } from '@/lib/materias-auto';
 import type { MateriaEstatica } from '@/data/materias-estaticas';
 import { registrar } from '@/lib/tigre-fc/automacao';
 import { iaDisponivel, perguntarJson } from '@/lib/tigre-fc/ia';
@@ -235,7 +235,7 @@ export async function rodarX(): Promise<string | null> {
       if (m && !(await kv(['SISMEMBER', 'x:estreia', slug]))) estreia.push(m);
     }
     const novas = materias
-      .filter((m) => agora - new Date(m.criado_em).getTime() < JANELA_MS)
+      .filter((m) => liberadaParaEnvio(m) && agora - new Date(m.criado_em).getTime() < JANELA_MS)
       .sort((a, b) => a.criado_em.localeCompare(b.criado_em));
     for (const m of [...estreia, ...novas]) {
       const daEstreia = estreia.includes(m);

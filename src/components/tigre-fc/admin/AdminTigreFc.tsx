@@ -11,6 +11,7 @@ import AdminSimulacao from './AdminSimulacao';
 import AdminEscudos from './AdminEscudos';
 import AdminDuda from './AdminDuda';
 import AdminRadar from './AdminRadar';
+import AdminRedacaoQuente from './AdminRedacaoQuente';
 import AdminPatrocinio from './AdminPatrocinio';
 import AdminFunil from './AdminFunil';
 import AdminInstagram from './AdminInstagram';
@@ -65,6 +66,7 @@ export default function AdminTigreFc() {
 
       {/* Dia a dia: alertas, Radar e jogos */}
       <AdminDuda avisar={avisar} />
+      <div className="mt-6"><AdminRedacaoQuente avisar={avisar} /></div>
       <div className="mt-6"><AdminRadar avisar={avisar} /></div>
       <div className="mt-6"><Gaveta titulo="💬 Instagram: comentários e direct"><AdminInstagram avisar={avisar} /></Gaveta></div>
 
