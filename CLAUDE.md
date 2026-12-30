@@ -79,6 +79,7 @@ Como cada especialista pensa: `src/lib/agents/elite-personas.ts`, fonte única d
 ### Rede de agentes (`src/lib/rede/`, `n8n/`)
 
 n8n no PC da redação orquestra; o site guarda eventos e auditoria (`rede_*` no Neon) e decide pelo Guardião. Rotas `/api/rede/*` exigem `REDE_SECRET`.
+Memória da equipe (`agent_learning_memory`) e livro-caixa do CFO (`cfo_ledger`): `src/lib/agents/aprendizado.ts`; quem grava é o n8n da Hostinger (`n8n/nuvem`).
 **Toda saída nova** (post, e-mail, push, publicação) precisa checar `pausado(setor)` de `src/lib/rede/pausa.ts` antes de enviar. Ver docs/REDE-AGENTES.md.
 
 ### Sistema de agentes de IA (`src/lib/agents/`)

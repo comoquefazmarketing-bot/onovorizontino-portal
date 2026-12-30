@@ -108,3 +108,18 @@ para não haver dois rodando. `N8N_ENCRYPTION_KEY` tem de ser a mesma.
 ## Workflows antigos
 
 `n8n/legado` guarda os da temporada 2026, que chamavam rotas hoje desligadas. Não importar.
+
+## Aprendizado contínuo (n8n na Hostinger)
+
+Três workflows na nuvem, com Gemini, separados dos da rede no PC. Os arquivos ficam em `n8n/nuvem` (fora de `n8n/workflows`, que o `preparar.ps1` importa).
+
+| Workflow | Arquivo | O que faz |
+|---|---|---|
+| CFO Victor | `cfo-victor.json` | Lê o saldo em `cfo_ledger` antes de responder e grava compra feita ou receita recebida. Exige login no n8n |
+| Radar 24h | `redacao-radar.json` | De hora em hora, escreve até 2 rascunhos na fila do Radar com os padrões aprendidos. **Nunca publica** |
+| Loop de Machine Learning Aplicado | `motor-noturno.json` | À 1h30, lê as métricas de ontem e grava 3 padrões em `agent_learning_memory` |
+
+- **Tabelas:** `src/lib/agents/aprendizado.ts` cria as duas e lança o saldo inicial. O saldo é sempre a soma dos lançamentos; erro se corrige com estorno.
+- **Quem lê:** o chat do escritório e a Reunião Geral. Ideia aprovada na reunião também entra na memória, como decisão.
+- **Cliques:** os da Bonani estão em `sponsor_events`; os da GR Imports, em `gr_imports_eventos`.
+- **Credencial:** `ID_DA_CREDENCIAL` nos arquivos é a credencial Postgres do n8n, com o usuário limitado de `n8n/nuvem/permissoes.sql`.
