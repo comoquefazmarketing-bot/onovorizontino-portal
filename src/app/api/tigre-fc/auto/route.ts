@@ -11,7 +11,7 @@ import { dentroDoLimite, idCliente } from '@/lib/seguranca';
 import { cicloDirecoes } from '@/lib/escritorio-fila';
 
 export const dynamic = 'force-dynamic';
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 export async function GET(req: NextRequest) {
   if (req.nextUrl.searchParams.get('testar') === 'espn') {
