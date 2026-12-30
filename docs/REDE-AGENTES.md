@@ -121,5 +121,6 @@ Três workflows na nuvem, com Gemini, separados dos da rede no PC. Os arquivos f
 
 - **Tabelas:** `src/lib/agents/aprendizado.ts` cria as duas e lança o saldo inicial. O saldo é sempre a soma dos lançamentos; erro se corrige com estorno.
 - **Quem lê:** o chat do escritório e a Reunião Geral. Ideia aprovada na reunião também entra na memória, como decisão.
+- **Victor e Clara:** a sala da Diretoria Financeira em `/admin/escritorio` mostra o saldo do `cfo_ledger`. No painel da Clara, o Felipe registra gasto, receita, vencimento e compra (`/api/admin/caderno`, tabela `cfo_agenda`). A Clara nunca grava pela conversa. A visita pública não recebe valor nenhum.
 - **Cliques:** os da Bonani estão em `sponsor_events`; os da GR Imports, em `gr_imports_eventos`.
 - **Credencial:** `ID_DA_CREDENCIAL` nos arquivos é a credencial Postgres do n8n, com o usuário limitado de `n8n/nuvem/permissoes.sql`.
