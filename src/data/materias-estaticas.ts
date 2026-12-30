@@ -8122,6 +8122,10 @@ const MECZYKI_POLONIA_REPORTAGEM = `
 <p>O interesse ganha mais um capítulo justo nesta semana. Nesta terça-feira (29), a CBF anunciou que a seleção brasileira de Carlo Ancelotti vai enfrentar a <strong>Polônia</strong> em um amistoso no dia <strong>26 de março de 2027</strong>, às 16h45 (de Brasília), na Inglaterra, segundo o ge e a Agência Brasil. Vai ser o primeiro duelo entre os dois países em 30 anos: o último foi em 26 de fevereiro de 1997, quando o Brasil venceu por 4 a 2 no Serra Dourada, em Goiânia. Na Copa de 1974, os poloneses ganharam a disputa do terceiro lugar por 1 a 0, gol de Grzegorz Lato, como lembrou o Terra.</p>
 <p>No meio desse vaivém entre os dois países, o FURIA Novorizontino apareceu para os poloneses como a história mais curiosa da nova Série A: um clube de cidade pequena, bancado por uma família da região e agora ligado a uma das organizações de esports mais conhecidas do mundo.</p>
 
+<h2>Quem é o repórter polonês</h2>
+<p><strong>Piotrek Przyborowski</strong> escreve para o Meczyki.pl desde agosto de 2020, segundo o seu perfil profissional no LinkedIn. Ali, conta que já fez mais de 350 reportagens especiais para a seção Meczyki Plus, a mesma em que saiu a do Tigre, e que ficou em sexto lugar na Europa entre os jovens repórteres de texto no prêmio da AIPS, a associação internacional da imprensa esportiva, em 2023.</p>
+<p>A apresentação dele no site ajuda a entender o interesse por Novo Horizonte: "acredita que nada ensina tão bem geografia, história e línguas estrangeiras quanto o futebol", na tradução do portal. Ele estudou na Universidade de York e na City, em Londres. Clube pequeno que surpreende é tema frequente na sua <a href="https://www.meczyki.pl/autor/piotrek-przyborowski/413" target="_blank" rel="noopener">página de autor</a>.</p>
+
 <h2>O que a reportagem conta</h2>
 <p>O texto de Przyborowski começa por uma imagem que fez sucesso nas redes estrangeiras: a de que em Novo Horizonte há mais galinhas do que gente. Depois, passa por quatro capítulos da história do Tigre.</p>
 <ul>
@@ -8204,14 +8208,21 @@ const MECZYKI_POLONIA_REPORTAGEM = `
 
 <div class="m-painel">
   <h3>Sobre esta matéria</h3>
-  <p>Fontes: reportagem de Piotrek Przyborowski no Meczyki.pl (página datada de 25/12/2026), lida na íntegra e traduzida do polonês pelo Portal O Novorizontino; vídeo do The Sweeper no X (3/12/2026); posts oficiais do FURIA Novorizontino no X (novembro e dezembro de 2026); ge (retrospectiva de 24/12 e anúncio do amistoso de 29/12); CBF; Agência Brasil e Terra (29/12/2026); Band, sobre o Brasileirão de 2026; ESPN e Estadão, sobre a opção de compra; The Esports Radar, via Press The Game, sobre o prazo de quatro anos; Futebol Interior, sobre Enderson Moreira. Imagem de capa: foto de arquivo pessoal de Felipe Makarios, com arte do portal. O portal não usou a foto de agência publicada pelo Meczyki.pl. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA.</p>
+  <p>Fontes: reportagem de Piotrek Przyborowski no Meczyki.pl (página datada de 25/12/2026), lida na íntegra e traduzida do polonês pelo Portal O Novorizontino; vídeo do The Sweeper no X (3/12/2026); página de autor de Piotrek Przyborowski no Meczyki.pl e o perfil profissional dele no LinkedIn (consultados em 30/12/2026); posts oficiais do FURIA Novorizontino no X (novembro e dezembro de 2026); ge (retrospectiva de 24/12 e anúncio do amistoso de 29/12); CBF; Agência Brasil e Terra (29/12/2026); Band, sobre o Brasileirão de 2026; ESPN e Estadão, sobre a opção de compra; The Esports Radar, via Press The Game, sobre o prazo de quatro anos; Futebol Interior, sobre Enderson Moreira. Imagem de capa: foto de arquivo pessoal de Felipe Makarios, com arte do portal. O portal não usou a foto de agência publicada pelo Meczyki.pl. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA.</p>
 </div>
 `;
 
 const GALINHAS_NOVO_HORIZONTE = `
 <p class="m-credito">Checagem · dados do IBGE consultados em 30/12/2026 · Capa: montagem do Portal O Novorizontino sobre foto de Divulgação/FURIA Novorizontino</p>
 
-<p>A terra do <strong>FURIA Novorizontino</strong> tem <strong>mais galinhas do que gente</strong>? A frase rodou o mundo em dezembro, primeiro num vídeo em inglês do The Sweeper e depois na <a href="/noticias/furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino">reportagem do site polonês Meczyki.pl que ouviu este portal</a>. O portal foi ao IBGE conferir, e a resposta é: sim, se "galinha" valer para todas as aves de criação.</p>
+<p>O repórter polonês <strong>Piotrek Przyborowski</strong> escolheu as galinhas para apresentar a terra do <strong>FURIA Novorizontino</strong> à Europa. A frase abre a <a href="/noticias/furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino">reportagem do Meczyki.pl que ouviu este portal</a>:</p>
+
+<blockquote>
+  <p>"Na cidade deles, há duas vezes mais galinhas do que gente. Faltam, em compensação, rede hoteleira e aeroporto. Isso não impediu, porém, que o Novorizontino virasse o símbolo de Novo Horizonte."</p>
+  <cite>Piotrek Przyborowski, no Meczyki.pl (tradução do portal)</cite>
+</blockquote>
+
+<p>Será que ele tem razão? O portal foi ao IBGE conferir. A resposta é sim, se "galinha" valer para todas as aves de criação.</p>
 
 <div class="m-stats">
   <div><b>91 mil</b><span>galináceos em 2025</span></div>
@@ -8223,7 +8234,7 @@ const GALINHAS_NOVO_HORIZONTE = `
 
 <h2>De onde saiu a história</h2>
 <p>Em 9 de novembro, dois dias depois do acesso, o ge publicou um perfil de Novo Horizonte como a menor cidade a receber jogos da Série A em 43 anos. No meio do texto estava o dado: cerca de 91 mil galinhas e frangos de corte, mais que o dobro do número de moradores.</p>
-<p>Em 3 de dezembro, o <strong>The Sweeper</strong>, perfil em inglês de histórias do futebol, transformou o número em vídeo no X e citou a Globo entre as fontes. No fim do mês, o <strong>Meczyki.pl</strong> abriu com ele a reportagem sobre o Tigre.</p>
+<p>Em 3 de dezembro, o <strong>The Sweeper</strong>, perfil em inglês de histórias do futebol, transformou o número em vídeo no X e citou a Globo entre as fontes. No dia 25, Przyborowski abriu com ele a reportagem sobre o Tigre no <strong>Meczyki.pl</strong>.</p>
 
 <h2>O que diz o IBGE</h2>
 <p>A conta fecha. A Pesquisa da Pecuária Municipal registra 91.000 galináceos em Novo Horizonte em 31 de dezembro de 2025. A cidade tem 39.548 moradores na estimativa de 2026. São 2,3 aves para cada pessoa.</p>
@@ -8237,7 +8248,7 @@ const GALINHAS_NOVO_HORIZONTE = `
 </table>
 <p class="m-credito">Fonte: IBGE, Pesquisa da Pecuária Municipal, tabela 3939.</p>
 
-<h2>O detalhe que o vídeo não conta</h2>
+<h2>O detalhe que ficou de fora</h2>
 <ul>
   <li><strong>Galinha, mesmo, são 4.300.</strong> O IBGE conta à parte as galinhas. As outras 86,7 mil aves entram no total de galináceos, que inclui frangos de corte, galos e pintos. Ao pé da letra, há mais gente do que galinha na cidade.</li>
   <li><strong>O número é recente.</strong> Em 2023 eram 12.500 galináceos, menos de um terço da população. O total saltou para 90 mil em 2024. A tabela do IBGE não explica o motivo.</li>
@@ -8264,12 +8275,12 @@ const GALINHAS_NOVO_HORIZONTE = `
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
   {
     id: "estatica-galinhas-novo-horizonte-ibge",
-    titulo: "Terra do FURIA Novorizontino tem mais galinhas que gente? IBGE responde",
+    titulo: "Polonês diz que terra do FURIA Novorizontino tem mais galinhas que gente",
     slug: "novo-horizonte-mais-galinhas-que-gente-ibge-furia-novorizontino",
     categoria: "Torcida",
-    resumo_ia: "A frase que rodou o mundo sobre Novo Horizonte foi conferida no IBGE: são 91 mil galináceos para 39.548 moradores, 2,3 aves por pessoa. Mas só 4.300 são galinhas, e a cidade fica bem abaixo da média do Brasil.",
+    resumo_ia: "O repórter Piotrek Przyborowski, do Meczyki.pl, escreveu que Novo Horizonte tem o dobro de galinhas em relação a moradores. O portal conferiu no IBGE: são 91 mil galináceos para 39.548 moradores, 2,3 aves por pessoa. Mas só 4.300 são galinhas, e a cidade fica bem abaixo da média do Brasil.",
     titulo_seo: "Novo Horizonte tem mais galinhas que gente? O que diz o IBGE",
-    descricao_seo: "A terra do FURIA Novorizontino tem 91 mil aves para 39,5 mil moradores, segundo o IBGE. Veja de onde saiu a história e o detalhe que o vídeo não conta.",
+    descricao_seo: "A terra do FURIA Novorizontino tem 91 mil aves para 39,5 mil moradores, segundo o IBGE. Veja o que o repórter polonês escreveu e o detalhe que ficou de fora.",
     palavras_chave: ["Novo Horizonte", "FURIA Novorizontino", "mais galinhas que gente", "Novo Horizonte IBGE", "população de Novo Horizonte", "The Sweeper Novorizontino", "Meczyki.pl", "menor cidade da Série A"],
     faq: [{"pergunta": "Novo Horizonte tem mais galinhas do que gente?", "resposta": "Contando todos os galináceos, sim: 91 mil aves em 2025 para 39.548 moradores em 2026, segundo o IBGE. Contando só as galinhas, não: são 4.300."}, {"pergunta": "Quantos habitantes tem Novo Horizonte (SP)?", "resposta": "39.548, na estimativa do IBGE para 2026."}, {"pergunta": "De onde saiu a história das galinhas de Novo Horizonte?", "resposta": "O dado apareceu no ge em 9 de novembro de 2026, virou vídeo do The Sweeper em 3 de dezembro e abriu a reportagem do site polonês Meczyki.pl."}],
     enquete: {"pergunta": "Que apelido combina mais com o Jorjão na Série A?", "opcoes": ["Toca do Tigre", "Galinheiro (só para os visitantes)", "Fortaleza do Vale", "Jorjão e pronto"]},
@@ -8278,7 +8289,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: "/img/materias/novo-horizonte-mais-galinhas-que-gente-ibge-furia-novorizontino.webp",
     capa_mobile: "/img/materias/novo-horizonte-mais-galinhas-que-gente-ibge-furia-novorizontino-mobile.webp",
     credito_capa: "Montagem: Portal O Novorizontino · Foto: Divulgação/FURIA Novorizontino · Galinhas: Matt Davis, nickodoherty e Dan Pappo/Flickr (CC BY 2.0)",
-    criado_em: "2026-12-30T12:30:00-03:00",
+    criado_em: "2026-12-31T08:00:00-03:00",
     fonte_nome: "IBGE, Pesquisa da Pecuária Municipal 2025 e estimativa da população 2026",
     fonte_url: "https://cidades.ibge.gov.br/brasil/sp/novo-horizonte/pesquisa/18/16459",
   },
@@ -8299,6 +8310,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     capa_mobile: "/img/materias/furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino-mobile.webp",
     credito_capa: "Foto: arquivo pessoal/Felipe Makarios · Arte: Portal O Novorizontino",
     criado_em: "2026-12-30T01:42:00-03:00",
+    atualizado_em: "2026-12-30T13:30:00-03:00",
     fonte_nome: "Meczyki.pl, reportagem de Piotrek Przyborowski, traduzida do polonês pelo portal",
     fonte_url: "https://www.meczyki.pl/newsy/plus/szokujacy-beniaminek-w-mocnej-lidze-takiego-klubu-jeszcze-tam-nie-bylo/321222",
   },
