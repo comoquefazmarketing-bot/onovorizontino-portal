@@ -1367,7 +1367,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     entrada: { pos: new THREE.Vector3(-9, celular ? 9 : 6, celular ? 3 : 1.5), alvo: new THREE.Vector3(-11.2, celular ? 0.3 : 1.2, -13) },
     marketing: { pos: new THREE.Vector3(celular ? 12.8 : 18.3, celular ? 19 : 16, celular ? -2 : -4.5), alvo: new THREE.Vector3(celular ? 8.6 : 12.8, celular ? -1.5 : 3.6, celular ? -18 : -20.6) },
     studio: { pos: new THREE.Vector3(celular ? -9 : -10.5, celular ? 19 : 16, celular ? 2.5 : 1), alvo: new THREE.Vector3(celular ? -25 : -27.6, celular ? -1.5 : 3.6, celular ? -0.5 : -5) },
-    cfo: { pos: new THREE.Vector3(celular ? 19.5 : 27.6, celular ? 19 : 15.5, celular ? -2 : -4.5), alvo: new THREE.Vector3(celular ? 19 : 24.2, celular ? -1.5 : 4.4, celular ? -18 : -19.4) },
+    cfo: { pos: new THREE.Vector3(celular ? 19.5 : op.publico ? 21.8 : 27.6, celular ? 19 : 15.5, celular ? -2 : -4.5), alvo: new THREE.Vector3(celular ? 19 : op.publico ? 18.4 : 24.2, celular ? -1.5 : 4.4, celular ? -18 : -19.4) },
     clara: { pos: new THREE.Vector3(celular ? 16.6 : 19.6, celular ? 13 : 9.6, celular ? -9 : -11.2), alvo: new THREE.Vector3(celular ? 16.4 : 17.4, celular ? 2.6 : 4.8, -19.8) },
     frentechefe: { pos: new THREE.Vector3(16, celular ? 12 : 8, 1.5), alvo: new THREE.Vector3(17, 0.8, -9) },
   };
