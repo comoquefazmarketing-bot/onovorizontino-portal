@@ -5,8 +5,10 @@ const chave = (m: ModoMini) => `tfc:recorde:${m}`;
 export const lerRecorde = (m: ModoMini) => { try { return Math.max(0, Math.floor(Number(localStorage.getItem(chave(m))) || 0)); } catch { return 0; } };
 export const guardarRecorde = (m: ModoMini, n: number) => { try { localStorage.setItem(chave(m), String(n)); } catch { /* navegação privada: vale até fechar */ } };
 
+export const novoId = (): string => crypto.randomUUID?.() ?? '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (Number(c) ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (Number(c) / 4)))).toString(16));
+
 export function criarMedidor(modo: ModoMini, el: Element) {
-  const carga = crypto.randomUUID?.() ?? '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (Number(c) ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (Number(c) / 4)))).toString(16));
+  const carga = novoId();
   const n = { iniciadas: 0, terminadas: 0, acertos: 0, melhor: 0 };
   let tela = 0, placa = 0, quadros = 0, tempo = 0, ultimo = 0, vista = true, antes = '';
   const io = new IntersectionObserver((e) => { vista = e[e.length - 1].intersectionRatio >= .5; }, { threshold: [0, .5, 1] }); io.observe(el);

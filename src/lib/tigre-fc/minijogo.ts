@@ -16,7 +16,7 @@ const garantir = () => (pronto ??= sqlTransacao([
 
 const COLUNAS = ['iniciadas', 'terminadas', 'acertos', 'melhor', 'tela', 'placa'] as const;
 const TETO: Record<(typeof COLUNAS)[number], number> = { iniciadas: 200, terminadas: 200, acertos: 1000, melhor: 1000, tela: 1800, placa: 1800 };
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** Confere e limita o que veio do navegador; null se não servir. */
 export function lerSessaoMini(b: Record<string, unknown>): SessaoMini | null {
   if (!UUID.test(String(b.carga ?? '')) || !MODOS_MINI.includes(b.modo as ModoMini)) return null;

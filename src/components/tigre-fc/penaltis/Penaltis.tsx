@@ -7,8 +7,9 @@ import { BONANI } from '@/data/bonani';
 import BannerBonani from '@/components/patrocinio/BannerBonani';
 import { som, instalarDestrave } from '@/lib/tigre-fc/som';
 import { vibrar } from '@/lib/tigre-fc/vibrar';
-import { ganharXp } from '@/lib/tigre-fc/xp-cliente';
-import { criarMedidor, guardarRecorde, lerRecorde } from './medidor';
+import { ganharXp, mostrarXp } from '@/lib/tigre-fc/xp-cliente';
+import { PAGINA_MODO, desafioDoDia, type Desafio, type Lance } from '@/lib/tigre-fc/desafio';
+import { criarMedidor, guardarRecorde, lerRecorde, novoId } from './medidor';
 import type { Penalti, Fim, Qualidade } from '@/lib/tigre-fc/penalti3d';
 import type { Defesa } from '@/lib/tigre-fc/defesa3d';
 
@@ -51,6 +52,25 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
   const [marca, setMarca] = useState({ atual: 0, recorde: 0, melhor: 0, novo: false });
   const fila = useRef(Promise.resolve()), fimDeJogo = useRef(false);
   const livre = useRef(true), feitos = useRef<Fim[]>([]), ultimo = useRef(''), espera = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Desafio do dia (o mesmo para todos) e posição no ranking da semana, que chega do servidor no fim da partida
+  const lances = useRef<Lance[]>([]), tiroAtual = useRef<Omit<Lance, 'f'>>({}), partida = useRef(0);
+  const [desafio, setDesafio] = useState<Desafio | null>(null), [cumprido, setCumprido] = useState(false);
+  const [semana, setSemana] = useState<{ posicao: number; pontos: number } | 'entrar' | null>(null);
+  useEffect(() => setDesafio(desafioDoDia()), []);
+  /** Entra na fila depois do XP dos lances; quem não está logado recebe o convite para entrar. */
+  const enviarPartida = () => {
+    const corpo = JSON.stringify({ id: novoId(), modo, lances: lances.current }), vez = partida.current;
+    fila.current = fila.current.then(async () => {
+      try {
+        const r = await fetch('/api/tigre-fc/minijogo/partida', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: corpo });
+        const d = r.ok ? await r.json() : null;
+        if (d?.ganho) mostrarXp(d.ganho);
+        if (vez !== partida.current) return; // já começou outra
+        if (r.status === 401) setSemana('entrar'); else if (d?.eu) setSemana(d.eu);
+        if (d?.ganho) setXp((t) => t + d.ganho);
+      } catch { /* sem rede: a partida só não entra no ranking */ }
+    });
+  };
   // Faltas: ponto de impacto na bola (x = lado, y = altura, de -1 a 1)
   const [impacto, setImpacto] = useState({ x: 0, y: 0 });
   const toque = useRef({ x: 0, y: 0 }), alvoBola = useRef<HTMLDivElement>(null), barra = useRef<HTMLDivElement>(null), forca = useRef<HTMLDivElement>(null);
@@ -88,7 +108,9 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
         p.aoFim = (f) => {
           const n = feitos.current.length + 1; feitos.current = [...feitos.current, f]; setPlacar(feitos.current);
           const texto = goleiro ? (f === 'defesa' ? 'DEFESAÇA!' : f === 'gol' ? 'GOL DELES!' : TEXTO[f]) : TEXTO[f];
-          setAviso({ texto, sub: ultimo.current }); a.mostrarTelao(texto);
+          const d = desafioDoDia(), antes = d.modo === modo && d.cumpriu(lances.current); lances.current = [...lances.current, { ...tiroAtual.current, f }];
+          const cumpriuAgora = !antes && d.modo === modo && d.cumpriu(lances.current); if (cumpriuAgora) setCumprido(true);
+          setAviso({ texto, sub: cumpriuAgora ? 'Desafio do dia cumprido!' : ultimo.current }); a.mostrarTelao(texto);
           if (n === 1) melhorDaPartida.current = 0;
           seguidos.current = f === certo ? seguidos.current + 1 : 0; melhorDaPartida.current = Math.max(melhorDaPartida.current, seguidos.current);
           const atual = seguidos.current, melhor = melhorDaPartida.current;
@@ -100,6 +122,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
           else { a.festa(.3); som.quase(); }
           // Bônus dos pênaltis entra depois do último gol ser gravado
           if (modo === 'penalti' && n === 5 && feitos.current.filter((x) => x === 'gol').length >= 4) somarXp('penalti_bonus');
+          if (n === 5 && contada.current) enviarPartida();
           const proxima = () => {
             if (!vivo) return;
             setAviso(null); fimDeJogo.current = n === 5;
@@ -163,11 +186,12 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
     const kmh = q === 'verde' ? Math.round(tiro.kmh * 1.08) : tiro.kmh;
     livre.current = false;
     ultimo.current = `${kmh} km/h${tiro.top > .4 ? ' · folha seca' : Math.abs(tiro.curva) > .6 ? ' · com efeito' : ''}${q === 'verde' ? ' · tempo perfeito' : ''}`;
+    tiroAtual.current = { verde: q === 'verde', kmh, seca: tiro.top > .4, efeito: Math.abs(tiro.curva) > .6 };
     contarInicio(); som.chute((kmh - 58) / 72); vibrar(kmh > 100 ? 60 : 35); j.chutar({ ...tiro, kmh, q });
   };
 
   const gols = placar.filter((f) => f === certo).length, acabou = placar.length === 5 && !aviso;
-  const denovo = () => { const j = jogo.current; if (!j) return; feitos.current = []; fimDeJogo.current = contada.current = false; setPlacar([]); setXp(0); j.nivel = 0; j.indice = 0; j.repor(); livre.current = true; som.apito(); guia(); cobrar(); };
+  const denovo = () => { const j = jogo.current; if (!j) return; feitos.current = []; fimDeJogo.current = contada.current = false; setPlacar([]); setXp(0); lances.current = []; partida.current++; setCumprido(false); setSemana(null); j.nivel = 0; j.indice = 0; j.repor(); livre.current = true; som.apito(); guia(); cobrar(); };
 
   return (
     <main className="bg-black text-white">
@@ -212,7 +236,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
         </a>
 
         {aviso && <div role="status" className="pointer-events-none absolute inset-x-0 top-[64%] z-20 text-center drop-shadow-[0_4px_12px_rgba(0,0,0,.9)]"><div className="text-5xl font-black italic text-yellow-400 sm:text-7xl">{aviso.texto}</div><div className="mt-1 text-sm font-black uppercase tracking-widest">{aviso.sub}</div></div>}
-        {estado === 'pronto' && !placar.length && !aviso && <p className={`pointer-events-none absolute inset-x-4 ${falta ? 'top-36' : 'bottom-4'} z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]`}>{goleiro ? 'Espere o chute e toque no lugar do gol para onde a bola vai: você voa nela.' : <>Arraste da bola até o gol. Curve o dedo para dar efeito{falta ? ', toque na bola do canto para trivela ou folha seca' : ''} e solte com o anel verde.</>}</p>}
+        {estado === 'pronto' && !placar.length && !aviso && <div className={`pointer-events-none absolute inset-x-4 ${falta ? 'top-36' : 'bottom-4'} z-20 text-center text-xs font-bold text-white drop-shadow-[0_2px_4px_#000]`}>{desafio?.modo === modo && <p className="mb-1 text-sm font-black text-yellow-400">Desafio do dia: {desafio.texto}</p>}<p>{goleiro ? 'Espere o chute e toque no lugar do gol para onde a bola vai: você voa nela.' : <>Arraste da bola até o gol. Curve o dedo para dar efeito{falta ? ', toque na bola do canto para trivela ou folha seca' : ''} e solte com o anel verde.</>}</p></div>}
         {estado === 'carregando' && <p className="absolute inset-0 grid place-items-center text-sm font-black uppercase tracking-widest text-yellow-400">Entrando no Jorjão…</p>}
         {estado === 'erro' && <p className="absolute inset-0 grid place-items-center px-6 text-center text-sm font-bold">Seu aparelho não conseguiu abrir o estádio 3D.</p>}
 
@@ -222,6 +246,10 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
               <div className="text-5xl font-black italic text-yellow-400">{gols}/5</div>
               <p className="mt-2 font-black uppercase">{gols >= 3 ? (goleiro ? 'Paredão do Jorjão!' : 'Noite de artilheiro!') : goleiro ? 'Os batedores levaram essa.' : 'O goleiro levou essa.'}</p>
               {marca.recorde > 0 && <p className="mt-2 rounded-lg bg-yellow-400/10 px-3 py-2 text-sm font-bold text-yellow-300">{fraseDoRecorde(marca, goleiro)}</p>}
+              {desafio && (desafio.modo !== modo
+                ? <Link href={PAGINA_MODO[desafio.modo].link} className="mt-2 block text-sm font-bold underline">Desafio do dia: {desafio.texto}</Link>
+                : <p className={`mt-2 text-sm font-bold ${cumprido ? 'text-green-400' : 'text-zinc-200'}`}>{cumprido ? 'Desafio do dia cumprido!' : `Desafio do dia: ${desafio.texto}`}</p>)}
+              <Link href={semana === 'entrar' ? '/tigre-fc/entrar' : `/tigre-fc/minijogos?modo=${modo}`} className="mt-1 block text-sm font-bold text-yellow-300 underline">{semana === 'entrar' ? 'Entre para valer no ranking e no desafio' : semana ? `Ranking da semana: ${semana.posicao}º, com ${semana.pontos} pontos` : 'Ver o ranking da semana'}</Link>
               {gols > 0 && <p className="mt-1 text-sm text-zinc-300">{xp ? `+${xp} XP no ranking` : <Link href="/tigre-fc/entrar" className="underline">Entre no Tigre FC para somar XP (até 100 por dia)</Link>}</p>}
                 <div className="mt-3 rounded-xl border border-orange-500/60 bg-[#120805] p-3 sm:p-4">
                   <div className="text-[11px] font-bold text-zinc-400">Publicidade</div>

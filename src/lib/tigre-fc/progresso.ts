@@ -5,7 +5,7 @@ export type Acao = 'primeiro_login' | 'login_diario' | 'voto_mercado' | 'time_so
   | 'escalou_rodada' | 'sequencia_5' | 'cravou_placar' | 'leitura_perfeita' | 'tigre_do_dia' | 'tigre_do_dia_rapido' | 'boato_palpite' | 'boato_acerto'
   | 'duelo_aceito' | 'duelo_vitoria' | 'convite_amigo' | 'convite_aceito' | 'app_instalado' | 'mandar_moral' | 'enquete' | 'nota_jogo'
   | 'primeiros_passos' | 'celular_cadastrado' | 'bomdia_email'
-  | 'penalti_gol' | 'penalti_bonus' | 'falta_gol' | 'defesa_jorjao' | 'convite_ativo' | 'convite_estreia' | 'seq_3' | 'seq_7' | 'seq_14' | 'seq_30';
+  | 'penalti_gol' | 'penalti_bonus' | 'falta_gol' | 'defesa_jorjao' | 'desafio_dia' | 'convite_ativo' | 'convite_estreia' | 'seq_3' | 'seq_7' | 'seq_14' | 'seq_30';
 
 export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: string }> = {
   primeiro_login: { xp: 50, rotulo: 'Boas-vindas ao Tigre FC' },
@@ -39,6 +39,7 @@ export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: strin
   falta_gol:      { xp: 20, limiteDia: 5, rotulo: 'Gol no Faltas no Jorjão' },
   defesa_jorjao:  { xp: 15, limiteDia: 5, rotulo: 'Defesa no Goleiro no Jorjão' },
   penalti_bonus:  { xp: 25, limiteDia: 1, rotulo: 'Bônus: 4 ou 5 gols no Pênalti' },
+  desafio_dia:    { xp: 40, limiteDia: 1, rotulo: 'Desafio do dia no Jorjão' },
   convite_ativo:  { xp: 75, rotulo: 'Seu convidado começou a jogar' },
   convite_estreia: { xp: 25, rotulo: 'Estreia no Tigre FC (convite)' },
   // Sequência de dias com check-in: cada marco paga uma vez por sequência (ref = dia em que a sequência começou).
@@ -52,6 +53,7 @@ export const ACOES: Record<Acao, { xp: number; limiteDia?: number; rotulo: strin
 export const XP_DO_DIA: { acao: Acao; titulo: string; link: string; cta: string; bonus?: Acao }[] = [
   { acao: 'login_diario',  titulo: 'Check-in do dia',               link: '/tigre-fc/perfil',          cta: 'Feito ao entrar' },
   { acao: 'tigre_do_dia',  titulo: 'Acerte o Quem é o Tigre?',      link: '/tigre-fc/quem-e',          cta: 'Jogar', bonus: 'tigre_do_dia_rapido' },
+  { acao: 'desafio_dia',   titulo: 'Desafio do dia no Jorjão',      link: '/tigre-fc/minijogos',       cta: 'Jogar' },
   { acao: 'voto_mercado',  titulo: 'Vote no Mercado da Torcida',    link: '/tigre-fc#mercado',         cta: 'Votar' },
   { acao: 'boato_palpite', titulo: 'Palpite no Vem ou Não Vem?',    link: '/tigre-fc/vem-ou-nao-vem',  cta: 'Palpitar' },
   { acao: 'leitura',       titulo: 'Leia matérias até o fim',       link: '/noticias',                 cta: 'Ler' },

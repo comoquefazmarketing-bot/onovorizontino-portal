@@ -13,8 +13,8 @@ const ABAS: Aba[] = [
     { href: '/tigre-fc#time-dos-sonhos', rotulo: 'Time dos sonhos' }, { href: '/tigre-fc/escalar', rotulo: 'Escalar rodada' }] },
   { href: '/tigre-fc#mercado', rotulo: 'Mercado', telas: ['/tigre-fc/vem-ou-nao-vem'], sub: [
     { href: '/tigre-fc#mercado', rotulo: 'Pedir reforços' }, { href: '/tigre-fc/vem-ou-nao-vem', rotulo: 'Vem ou não vem?' }] },
-  { href: '/tigre-fc/ranking', rotulo: 'Ranking & Ligas', telas: ['/tigre-fc/ranking', '/tigre-fc/ligas', '/tigre-fc/perfil', '/tigre-fc/jogador', '/tigre-fc/duelo'], sub: [
-    { href: '/tigre-fc/ranking', rotulo: 'Ranking' }, { href: '/tigre-fc/ligas', rotulo: 'Ligas' }, { href: '/tigre-fc/perfil', rotulo: 'Perfil' }] },
+  { href: '/tigre-fc/ranking', rotulo: 'Ranking & Ligas', telas: ['/tigre-fc/ranking', '/tigre-fc/minijogos', '/tigre-fc/ligas', '/tigre-fc/perfil', '/tigre-fc/jogador', '/tigre-fc/duelo'], sub: [
+    { href: '/tigre-fc/ranking', rotulo: 'Ranking' }, { href: '/tigre-fc/minijogos', rotulo: 'Minijogos' }, { href: '/tigre-fc/ligas', rotulo: 'Ligas' }, { href: '/tigre-fc/perfil', rotulo: 'Perfil' }] },
 ];
 const BOTAO_LR = 'hidden h-7 shrink-0 items-center rounded-md border border-white/25 px-2 text-[10px] font-black text-zinc-300 transition-colors hover:border-yellow-500 hover:text-yellow-500 md:flex';
 

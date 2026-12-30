@@ -272,7 +272,7 @@ export async function minhaPosicaoXp(id: string) {
 }
 
 /** No ranking público mostra só primeiro nome + inicial (LGPD). */
-function primeiroNome(n: string) {
+export function primeiroNome(n: string) {
   const p = n.trim().split(/\s+/);
   return p.length > 1 ? `${p[0]} ${p[p.length - 1][0]}.` : p[0];
 }
