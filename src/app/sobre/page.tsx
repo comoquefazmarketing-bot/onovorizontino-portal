@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import SeloImprensa from '@/components/portal/SeloImprensa';
 
 export const metadata: Metadata = {
   title: 'Sobre o Portal | Portal O Novorizontino',
@@ -112,6 +113,11 @@ export default function SobrePage() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* Destaque na imprensa internacional */}
+        <section style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
+          <SeloImprensa />
         </section>
 
         {/* Nossa história */}

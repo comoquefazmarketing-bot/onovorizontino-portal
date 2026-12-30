@@ -18,6 +18,7 @@ export const MEMORIA: Fato[] = [
   { tema: 'jogo', em: '23/12/2026', texto: 'Tigre FC: diversão em primeiro lugar; tudo fácil, prático e rápido, sem barreira de entrada. Cara de game, não de site. Sem aposta, sem prêmio em dinheiro. Não usar a palavra "viciado".' },
   { tema: 'audiencia', em: '23/12/2026', texto: 'Meta da semana da estreia: 750 visitantes e 4.000 páginas vistas. Em 23/12 a semana já tinha 762 visitantes e 2.528 páginas: o que falta agora é página por visita, não visitante.' },
   { tema: 'audiencia', em: '23/12/2026', texto: 'No Instagram, o que mais alcançou até aqui foi bastidor com mistério (2.652 contas) e projeção do Jorjão (2.641). Anúncio de reforço sozinho alcançou de 158 a 658.' },
+  { tema: 'marca', em: '30/12/2026', texto: 'Argumento comercial (Breno e Victor): em dezembro de 2026, o Meczyki.pl, site esportivo da Polônia, ouviu o Portal O Novorizontino ao lado do UOL numa reportagem sobre o FURIA Novorizontino. Para o comércio de Novo Horizonte: "Sua marca no portal da cidade que a imprensa da Europa procurou para entender o Tigre." Não dizer "fonte oficial" nem "maior portal da Polônia": o portal é independente e foi ouvido como voz da torcida. Selo nas páginas Sobre e Anuncie.' },
 ];
 
 /** Habilidades de cada um: o que ele domina e o padrão que precisa cumprir. */

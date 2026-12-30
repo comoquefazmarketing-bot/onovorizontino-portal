@@ -3,6 +3,7 @@
 // não interfere na cobertura; conteúdo patrocinado é sempre identificado (ver /politica-editorial).
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import SeloImprensa from '@/components/portal/SeloImprensa';
 
 export const metadata: Metadata = {
   title: 'Anuncie no Portal O Novorizontino | Mídia kit e cotas de patrocínio',
@@ -17,7 +18,7 @@ const MOTIVOS: [string, string][] = [
   ['A primeira Série A', 'Em 2027, o Tigre estreia na elite do futebol brasileiro. A torcida nunca acompanhou tanto o clube, e a região inteira está de olho.'],
   ['Torcida de Novo Horizonte e região', 'O portal fala com o torcedor da cidade e das cidades vizinhas, o público que compra no comércio local.'],
   ['Atenção todos os dias, não só no jogo', 'Mercado, bastidores, e-mail toda manhã e um jogo que o torcedor abre a cada rodada: a marca aparece o ano inteiro.'],
-  ['Jornalismo com credibilidade', `Cobertura feita por jornalista com registro profissional, com política editorial pública. Marca ao lado de notícia checada.`],
+  ['Jornalismo com credibilidade', `Cobertura feita por jornalista com registro profissional, com política editorial pública e ouvida até pela imprensa internacional, ao lado do UOL. Marca ao lado de notícia checada.`],
 ];
 
 const COTAS: { nome: string; destaque?: boolean; texto: string; itens: string[] }[] = [
@@ -53,6 +54,10 @@ export default function Page() {
             <a href="#cotas" className="border border-[#F5C400]/50 px-6 py-4 text-xs font-black uppercase tracking-widest text-[#F5C400] transition hover:bg-[#F5C400]/10">Ver as cotas</a>
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 pt-14">
+        <SeloImprensa />
       </section>
 
       <section className="mx-auto max-w-5xl px-4 pt-14">
