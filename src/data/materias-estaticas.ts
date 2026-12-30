@@ -7586,7 +7586,7 @@ const ENDERSON_SETA_APONTADA = `
 const VILA_NOVA_REFORCOS_PROMOVIDOS = `
 <p class="m-credito">Mercado · levantamento do UOL (29/12), anúncio oficial do FURIA Novorizontino (29/12) e raio-x do ge (27/12) · Imagens: divulgação/FURIA Novorizontino</p>
 
-<p>O <strong>FURIA Novorizontino</strong> e o <strong>Vila Nova</strong> terminam esta terça-feira (29) empatados como os promovidos à Série A de 2027 com mais reforços anunciados: <strong>oito para cada lado</strong>. De manhã, levantamento do <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm" target="_blank" rel="noopener">UOL</a> colocava o clube goiano à frente, com oito, e o Tigre do Vale em segundo, com sete. Horas depois, o FURIA Novorizontino anunciou o meia-atacante <strong>Vinícius</strong>, ex-Náutico, e igualou a conta.</p>
+<p>O <strong>FURIA Novorizontino</strong> e o <strong>Vila Nova</strong> terminaram a terça-feira (29) empatados como os promovidos à Série A de 2027 com mais reforços anunciados: <strong>oito para cada lado</strong>. De manhã, levantamento do <a href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm" target="_blank" rel="noopener">UOL</a> colocava o clube goiano à frente, com oito, e o Tigre do Vale em segundo, com sete. Horas depois, o FURIA Novorizontino anunciou o meia-atacante <strong>Vinícius</strong>, ex-Náutico, e igualou a conta.</p>
 <p>Os quatro clubes que subiram da Série B de 2026 são FURIA Novorizontino, Vila Nova, Juventude e Fortaleza. Segundo o UOL, a conta leva em consideração apenas os reforços já anunciados oficialmente pelos clubes, sem negociações encaminhadas.</p>
 
 <div class="m-stats">
@@ -8403,7 +8403,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: "/img/materias/vila-nova-furia-novorizontino-reforcos-promovidos-serie-a-2027.webp",
     capa_mobile: "/img/materias/vila-nova-furia-novorizontino-reforcos-promovidos-serie-a-2027-mobile.webp",
     credito_capa: "Fotos: divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino",
-    criado_em: "2027-12-31T23:59:00-03:00",
+    criado_em: "2026-12-30T19:30:00-03:00",
     fonte_nome: "UOL (29/12); anúncio oficial do FURIA Novorizontino; Band; ge (27/12); coletiva de Edgard Montemor (28/12); Lance!; O Popular; Terra/Gávea News",
     fonte_url: "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/reforcos-times-promovidos-serie-a.ghtm",
   },
