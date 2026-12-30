@@ -28,3 +28,7 @@
 - 29 agentes, 8 lotes por noite, dois por vez.
 - Quem trabalha pelas rotinas do Claude também lê a própria última ronda e entrega. De Nina e Pedro vão só título genérico e hora: o resumo pode citar agenda e e-mails.
 - Comentário do Instagram entra só como contagem. Nati e Zeca analisam mesmo com o envio desligado.
+
+## Etapa 3 (30/12): os 8 especialistas
+- Marketing, Game Studio e Financeiro: 37 agentes no total, 11 lotes por noite. O chat de cada setor continua o mesmo e passa a levar memória, iniciativas e o fim da conversa anterior.
+- Financeiro isolado: IA só no Gemini, sem reserva; análise e títulos não chegam aos outros agentes; tarefa aprovada vai ao quadro sem valores em dinheiro.

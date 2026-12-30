@@ -86,7 +86,7 @@ Memória da equipe (`agent_learning_memory`) e livro-caixa do CFO (`cfo_ledger`)
 
 Cada agente com ficha em `src/data/agentes-fichas.ts` tem dados próprios (`src/lib/agents/leituras.ts`), memória, conversa, iniciativas, meta e nível
 (Treino, Titular, Elite, Hard). Tabelas `agente_*` no Neon. Autoavaliação às 5h em `/api/cron/avaliacao-agentes` (8h completa quem faltou); painel em `/api/admin/agente`.
-O número vem do banco, nunca da IA; nível não dá autonomia; iniciativa só vira tarefa com o ok do Felipe. No ar: os 29 do organograma (faltam os 8 especialistas de Marketing, Game Studio e Financeiro). Desenho em docs/superpowers/specs/.
+O número vem do banco, nunca da IA; nível não dá autonomia; iniciativa só vira tarefa com o ok do Felipe. No ar: os 29 do organograma e os 8 especialistas (Marketing, Game Studio e Financeiro, que conversam pelo chat do setor, `marketing-chat.ts`). Dado do Financeiro só vai ao Gemini e não chega aos outros agentes nem, em valores, ao quadro de tarefas. Desenho em docs/superpowers/specs/.
 
 ### Sistema de agentes de IA (`src/lib/agents/`)
 

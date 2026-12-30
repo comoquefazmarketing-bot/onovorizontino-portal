@@ -48,7 +48,7 @@ async function textoGemini(sistema: string, usuario: string, maxTokens: number, 
       cache: 'no-store',
     });
     if (r.status === 404) continue; // modelo aposentado: tenta o próximo da lista
-    if (!r.ok) return null;          // 429 (limite grátis), 403 etc.: cai na resposta pronta
+    if (!r.ok) { console.warn(`[ia] gemini ${r.status}`); return null; } // 429 (limite grátis), 403 etc.: cai na resposta pronta
     const d = (await r.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
     return (d.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? '').join('');
   }
@@ -111,7 +111,9 @@ export async function perguntarJson<T>(sistema: string, usuario: string, o: { ma
   if (!texto && GATEWAY && !o.exclusivo) {
     try { texto = await textoGateway(sistema, usuario, max, tempo, temp); } catch { texto = null; }
   }
-  return texto ? extrairJson<T>(texto) : null;
+  const json = texto ? extrairJson<T>(texto) : null;
+  if (texto && !json) console.warn(`[ia] resposta fora do formato (${texto.length} letras)`); // só o tamanho: o texto pode ter dado interno
+  return json;
 }
 
 /** Pega o primeiro objeto JSON do texto (o modelo às vezes embrulha em ```json). */

@@ -40,6 +40,7 @@ export default function ChatMarketing({ demo, quem, trocar, marca = 'bonani' }: 
   const [texto, setTexto] = useState('');
   const [esperando, setEsperando] = useState('');
   const [erro, setErro] = useState('');
+  const [guardou, setGuardou] = useState('');
   const caixa = useRef<HTMLDivElement>(null);
   const vivo = useRef(true);
   useEffect(() => { vivo.current = true; return () => { vivo.current = false; }; }, []);
@@ -54,11 +55,12 @@ export default function ChatMarketing({ demo, quem, trocar, marca = 'bonani' }: 
     if (!limpo || esperando) return;
     if (demo) { setErro('Na prévia não há conversa. No site, com o seu login, funciona.'); return; }
     const id = chave, antes = conversas[id] ?? [], lista = [...antes, { de: 'felipe', texto: limpo }];
-    conversas[id] = lista; setTexto(''); setErro(''); setEsperando(id);
+    conversas[id] = lista; setTexto(''); setErro(''); setGuardou(''); setEsperando(id);
     try {
       const d = await fetch('/api/admin/marketing-chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quem: p.id, marca, mensagens: lista.slice(-12) }) }).then((r) => r.json());
       if (!d.ok) throw new Error(d.motivo ?? 'Não consegui responder agora.');
       conversas[id] = [...lista, ...(Array.isArray(d.respostas) ? d.respostas : [])];
+      if (vivo.current && d.guardou) setGuardou(`${p.nome} guardou na memória: ${d.guardou}`);
     } catch (e) {
       conversas[id] = antes; // devolve o texto ao campo para tentar de novo
       if (vivo.current) { setTexto((x) => x || limpo); setErro(e instanceof SyntaxError || e instanceof TypeError ? 'Não consegui falar com o servidor. Tente de novo.' : (e as Error).message); }
@@ -69,7 +71,7 @@ export default function ChatMarketing({ demo, quem, trocar, marca = 'bonani' }: 
   return (
     <section className="rounded-2xl border-2 border-black" aria-label={`Conversa com ${p.nome}`}>
       <div className="grid grid-cols-4 gap-1 border-b-2 border-black p-1.5">{PESSOAS.map((x) => (
-        <button key={x.id} type="button" aria-pressed={x.id === p.id} onClick={() => { trocar(x.id); setErro(''); }} className={`min-h-11 rounded-lg px-1 text-xs font-black ${x.id === p.id ? 'bg-black text-white' : 'bg-white text-black hover:bg-zinc-100'}`}>
+        <button key={x.id} type="button" aria-pressed={x.id === p.id} onClick={() => { trocar(x.id); setErro(''); setGuardou(''); }} className={`min-h-11 rounded-lg px-1 text-xs font-black ${x.id === p.id ? 'bg-black text-white' : 'bg-white text-black hover:bg-zinc-100'}`}>
           <i aria-hidden className="mr-1 inline-block h-2.5 w-2.5 rounded-full border border-white" style={{ background: x.cor }} />{x.nome}</button>))}</div>
       <div ref={caixa} className="h-64 space-y-3 overflow-y-auto p-3 text-sm" aria-live="polite">
         {!msgs.length && <><p className="text-zinc-600">{p.id === 'studio' ? 'Kenji, Chloe e Marcus respondem juntos' : p.id === 'setor' ? 'Maya, Léo e Breno respondem juntos' : `${p.nome}, ${p.cargo}, responde`} com os números reais {studio || financeiro ? 'do Tigre FC e do portal' : `da ${MARCAS[marca].curto}`}.</p>
@@ -79,6 +81,7 @@ export default function ChatMarketing({ demo, quem, trocar, marca = 'bonani' }: 
           : <p key={i} className="ml-8 whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-yellow-400 p-3 font-medium text-black">{m.texto}</p>; })}
         {esperando === chave && <p className="text-zinc-600 motion-safe:animate-pulse">{grupo ? 'Eles estão' : `${p.nome} está`} olhando os números…</p>}
       </div>
+      {guardou && <p role="status" className="px-3 pb-2 text-sm font-bold text-green-800">{guardou}</p>}
       {erro && <p role="alert" className="px-3 pb-2 text-sm font-bold text-red-700">{erro}</p>}
       <form className="border-t-2 border-black p-2" onSubmit={(e) => { e.preventDefault(); enviar(texto); }}>
         {/* Campo grande: briefings longos cabem inteiros. Enter quebra linha; Ctrl ou Cmd + Enter envia. */}

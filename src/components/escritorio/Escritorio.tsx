@@ -16,7 +16,7 @@ import ChatMarketing from './ChatMarketing';
 import Protecao from './Protecao';
 import CadernoCaixa from './CadernoCaixa';
 import CerebroAgente, { IniciativasEquipe } from './CerebroAgente';
-import { FICHAS } from '@/data/agentes-fichas';
+import { FICHAS, quemE } from '@/data/agentes-fichas';
 import { linkPermitido, type Relatorio } from '@/lib/escritorio-relatorios';
 
 type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string; setor?: string; acionadaEm?: string; execucao?: string };
@@ -534,11 +534,13 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
       {sel === 'studio' && <Painel fechar={() => vista('geral')} largo>
         <p className="text-xs font-black text-yellow-700">Jogos, arte e temporadas do Tigre FC</p><h2 className="mb-3 text-2xl font-black uppercase italic">Game Studio</h2>
         <ChatMarketing demo={demo} quem={gs} trocar={setGs} />
+        {gs !== 'studio' && quemE(gs) && <Protecao key={gs}><CerebroAgente id={gs} nome={quemE(gs)!.nome} demo={demo} semConversa /></Protecao>}
         <p className="mt-3 text-xs text-zinc-600">As respostas são propostas escritas por IA. Nada é criado nem publicado por aqui.</p></Painel>}
       {sel === 'cfo' && <Painel fechar={() => vista('geral')} largo>
         <p className="text-xs font-black text-emerald-700">Diretoria Financeira & ROI</p><h2 className="mb-3 text-2xl font-black uppercase italic">★ {fin === CLARA.id ? 'Clara · Notas & Prazos' : 'Victor · CFO'}</h2>
         <Protecao><CadernoCaixa demo={demo} editar={fin === CLARA.id} /></Protecao>
         <ChatMarketing demo={demo} quem={fin} trocar={(id) => abrir(id)} />
+        {quemE(fin) && <Protecao key={fin}><CerebroAgente id={fin} nome={quemE(fin)!.nome} demo={demo} semConversa /></Protecao>}
         <p className="mt-3 text-xs text-zinc-600">Análise escrita por IA. Nada é comprado, contratado nem publicado por aqui.</p></Painel>}
       {sel === 'marketing' && <Painel fechar={() => vista('geral')} largo><SetorMarketing demo={demo} quem={mkt} trocar={setMkt} /></Painel>}
 

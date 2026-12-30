@@ -1,8 +1,7 @@
 'use client';
 // Painel do cérebro de um agente: nível, meta, última análise, iniciativas, conversa e memória. Lido só quando o painel abre.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { FICHAS, NIVEIS, type Iniciativa, type PainelCerebro } from '@/data/agentes-fichas';
-import { AGENTES } from '@/data/escritorio';
+import { FICHAS, NIVEIS, quemE, type Iniciativa, type PainelCerebro } from '@/data/agentes-fichas';
 
 type Resposta = { ok?: boolean; motivo?: string; texto?: string; resposta?: string; guardou?: string | null; painel?: PainelCerebro; iniciativas?: Iniciativa[] };
 async function pedir(corpo?: Record<string, unknown>, id?: string): Promise<Resposta> {
@@ -32,7 +31,7 @@ function CartaoIniciativa({ i, comNome, aoDecidir }: { i: Iniciativa; comNome?: 
   return (
     <li className="rounded-xl border border-zinc-300 bg-white p-3 text-sm">
       <p className="flex flex-wrap items-center gap-2 text-xs"><span className={`rounded-full px-2 py-0.5 font-black ${TIPO[i.tipo].cor}`}>{TIPO[i.tipo].t}</span>
-        {comNome && <b>{AGENTES.find((a) => a.id === i.agente)?.nome}</b>}<span className="text-zinc-600">{i.dia}</span></p>
+        {comNome && <b>{quemE(i.agente)?.nome}</b>}<span className="text-zinc-600">{i.dia}</span></p>
       <p className="mt-2 font-black [overflow-wrap:anywhere]">{i.titulo}</p>
       <p className="mt-1 [overflow-wrap:anywhere]">{i.texto}</p>
       <p className="mt-1 text-xs text-zinc-600 [overflow-wrap:anywhere]"><b>Base:</b> {i.evidencia}</p>
@@ -66,7 +65,8 @@ export function IniciativasEquipe({ demo }: { demo: boolean }) {
   );
 }
 
-export default function CerebroAgente({ id, nome, demo }: { id: string; nome: string; demo: boolean }) {
+/** semConversa: para quem já tem o chat do setor na mesma tela (Marketing, Game Studio e Financeiro). */
+export default function CerebroAgente({ id, nome, demo, semConversa }: { id: string; nome: string; demo: boolean; semConversa?: boolean }) {
   const [p, setP] = useState<PainelCerebro | null>(null);
   const [aviso, setAviso] = useState<{ ok: boolean; t: string } | null>(null);
   const [avisoIni, setAvisoIni] = useState<{ ok: boolean; t: string } | null>(null);
@@ -136,7 +136,7 @@ export default function CerebroAgente({ id, nome, demo }: { id: string; nome: st
         <Aviso a={avisoIni} />
       </section>}
 
-      <section className={caixa} aria-label={`Conversa com ${nome}`}>
+      {!semConversa && <section className={caixa} aria-label={`Conversa com ${nome}`}>
         <h3 className={titulo}>Conversar com {nome}</h3>
         <div ref={rolagem} className="mt-2 max-h-72 space-y-2 overflow-y-auto text-sm" aria-live="polite">
           {!p?.conversa.length && !esperando && <p className="text-zinc-600">{nome} responde com os dados da própria área, lembra das conversas e aprende quando você corrige.</p>}
@@ -148,7 +148,7 @@ export default function CerebroAgente({ id, nome, demo }: { id: string; nome: st
           <button type="submit" disabled={!!esperando || texto.trim().length < 2} className={`${botao} mt-2 bg-black text-yellow-300`}>Enviar</button>
         </form>
         <Aviso a={erroChat} />
-      </section>
+      </section>}
 
       {p && <details className="mt-4 rounded-2xl border border-zinc-300 bg-zinc-50 p-3 text-sm">
         <summary className="cursor-pointer py-1 font-black">Memória de {nome} · {p.memoria.length}</summary>

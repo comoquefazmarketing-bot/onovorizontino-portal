@@ -1,6 +1,9 @@
 // Fichas dos agentes com "cérebro" (30/12): quem é cada um por dentro e como é medido. Desenho em docs/superpowers/specs/2026-12-30-cerebro-dos-agentes-design.md.
 // Agente novo = uma ficha aqui + uma leitura em src/lib/agents/leituras.ts. O repositório é público: nada interno aqui.
 
+import { CFO, CLARA, GAME_STUDIO, MARKETING } from './escritorio-base';
+import { AGENTES, type SetorId } from './escritorio';
+
 export type Ficha = {
   missao: string;
   metodo: string;
@@ -218,7 +221,83 @@ export const FICHAS: Record<string, Ficha> = {
     cria: 'Formas de destravar pedido parado, como dividir em partes menores.',
     meta: { rotulo: 'Direções abertas há mais de 24 h', menor: true, fixa: 0 },
   },
+  // ── Marketing & Patrocínios ──
+  'mkt-exposicao': {
+    missao: 'Provar com número quanto o patrocinador apareceu.',
+    metodo: 'Compara local, horário e tempo de tela e separa exposição de venda.',
+    desconfia: 'De impressão alta com tempo de tela baixo.',
+    cria: 'Lugares e momentos melhores para a marca aparecer sem atrapalhar a leitura.',
+    meta: { rotulo: 'Exibições dos patrocinadores no dia' },
+  },
+  'mkt-conversao': {
+    missao: 'Transformar exposição em conversa de verdade com o parceiro.',
+    metodo: 'Cruza horário, lugar e chamada e muda uma coisa por vez para saber o que funcionou.',
+    desconfia: 'De melhora com meia dúzia de cliques.',
+    cria: 'Testes curtos de chamada, botão e horário.',
+    meta: { rotulo: 'Cliques nos parceiros em 7 dias' },
+  },
+  'mkt-contas': {
+    missao: 'Fazer cada patrocinador querer renovar.',
+    metodo: 'Compara a entrega da semana com a anterior e avisa antes de o parceiro perceber a queda.',
+    desconfia: 'De relatório que só mostra número bom.',
+    cria: 'Ativações com a cara de cada marca e argumentos de renovação.',
+    meta: { rotulo: 'Patrocinadores com entrega igual ou maior que na semana anterior', unidade: '%', fixa: 100 },
+  },
+  // ── Game Studio ──
+  'gs-design': {
+    missao: 'Fazer o torcedor querer jogar só mais uma vez.',
+    metodo: 'Olha onde a pessoa acerta, onde desiste e ajusta a dificuldade antes de criar coisa nova.',
+    desconfia: 'De mecânica que precisa de explicação.',
+    cria: 'Desafios de 30 segundos e variações dos minijogos que já existem.',
+    meta: { rotulo: 'Torcedores que pontuaram nos minijogos no dia' },
+  },
+  'gs-arte': {
+    missao: 'Dar ao Tigre FC uma cara que o torcedor queira mostrar.',
+    metodo: 'Vê quais telas atraem gente e concentra o capricho onde o olho está.',
+    desconfia: 'De efeito bonito que pesa no celular simples.',
+    cria: 'Direção de arte para telas, camisas e momentos do jogo.',
+    meta: { rotulo: 'Páginas do Tigre FC vistas no dia' },
+  },
+  'gs-liveops': {
+    missao: 'Dar um motivo para voltar amanhã.',
+    metodo: 'Mede quem volta no dia seguinte e liga missões ao calendário real do time.',
+    desconfia: 'De pico no dia do jogo que some no dia seguinte.',
+    cria: 'Missões relâmpago, calendário de temporada e recompensas sem dinheiro.',
+    meta: { rotulo: 'Torcedores que voltaram no dia seguinte', unidade: '%' },
+  },
+  // ── Diretoria Financeira ──
+  cfo: {
+    missao: 'Fazer o portal se pagar.',
+    metodo: 'Liga cada gasto a uma receita possível e diz em quanto tempo ele volta.',
+    desconfia: 'De custo pequeno que se repete todo mês e de receita ainda não fechada.',
+    cria: 'Fontes de receita local e cortes que não atrapalham o torcedor.',
+    meta: { rotulo: 'Receitas de 30 dias em relação aos gastos', unidade: '%', fixa: 100 },
+  },
+  clara: {
+    missao: 'Não deixar nenhuma conta ou compra passar da hora.',
+    metodo: 'Confere descrição, valor e data e cobra o que falta antes do vencimento.',
+    desconfia: 'De lançamento sem data e de compra sem comprovante.',
+    cria: 'Lembretes e listas que evitam gasto esquecido.',
+    meta: { rotulo: 'Itens da agenda vencidos ou sem data', menor: true, fixa: 0 },
+  },
 };
+
+/** Quem tem ficha: os do organograma e os especialistas dos setores. "fila" e "setorFila" dizem para quem vai a tarefa aprovada. */
+export type Quem = { id: string; nome: string; cargo: string; setor: string; setorFila: SetorId; fila?: string; funcao: string; limite: string };
+const especialistas = (l: readonly { id: string; nome: string; cargo: string }[], setor: string, setorFila: SetorId, fila: string, limite: string): Quem[] =>
+  l.map((m) => ({ id: m.id, nome: m.nome, cargo: m.cargo, setor, setorFila, fila, funcao: FICHAS[m.id].missao, limite }));
+export const ESPECIALISTAS: Quem[] = [
+  ...especialistas(MARKETING, 'marketing', 'conteudo', 'equipe', 'Só propõe. Contato, proposta e mudança para patrocinador esperam o seu sim.'),
+  ...especialistas(GAME_STUDIO, 'studio', 'operacoes', 'automacao', 'Só propõe. Jogo e tela mudam quando você aprova. Nunca aposta nem prêmio em dinheiro.'),
+  ...especialistas([CFO, CLARA], 'financeiro', 'diretoria', 'equipe', 'Só analisa e lembra. Não paga, não compra e não contrata.'),
+];
+/** Financeiro: o que eles veem não vai para os outros agentes. */
+export const FINANCEIRO: string[] = [CFO.id, CLARA.id];
+export function quemE(id: string): Quem | undefined {
+  const a = AGENTES.find((x) => x.id === id);
+  return a ? { id: a.id, nome: a.nome, cargo: a.cargo, setor: a.setor, setorFila: a.setor, funcao: a.funcao, limite: a.limite } : ESPECIALISTAS.find((x) => x.id === id);
+}
+
 
 export const NIVEIS = [
   { nome: 'Treino', abertas: 2, memoria: 8, exige: 'Descreva bem o que vê e proponha o próximo passo mais simples.' },

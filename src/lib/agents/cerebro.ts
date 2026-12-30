@@ -4,17 +4,23 @@ import { randomBytes } from 'node:crypto';
 import { sql, sqlTransacao, garantirSchema } from '@/lib/db';
 import { kv, kvDisponivel } from '@/lib/kv';
 import { perguntarJson } from '@/lib/tigre-fc/ia';
-import { AGENTES } from '@/data/escritorio';
 import { HABILIDADES, memoriaTexto } from '@/data/escritorio-memoria';
-import { FICHAS, NIVEIS, type Iniciativa, type PainelCerebro } from '@/data/agentes-fichas';
+import { FICHAS, FINANCEIRO, NIVEIS, quemE, type Iniciativa, type PainelCerebro } from '@/data/agentes-fichas';
 import { K_DIRECOES, acionar, avisoExecucao, type Direcao } from '@/lib/escritorio-fila';
+import { MODELO_ELITE, PERSONAS, type PersonaId } from '@/lib/agents/elite-personas';
 import { lerArea, type Leitura } from '@/lib/agents/leituras';
 
 const limpo = (t: unknown, max: number) => String(t ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 const sim = (v: string | null | undefined) => v === 't' || v === 'true';
 const num = (v: string | null | undefined) => (v === null || v === undefined ? null : Number(v));
-const agente = (id: string) => AGENTES.find((a) => a.id === id)!;
-export const temCerebro = (id: unknown): id is string => typeof id === 'string' && Object.hasOwn(FICHAS, id) && AGENTES.some((a) => a.id === id);
+const agente = (id: string) => quemE(id)!;
+/** Persona de cada especialista (elite-personas.ts). */
+export const PERSONA: Record<string, PersonaId> = { 'mkt-exposicao': 'maya', 'mkt-conversao': 'leo', 'mkt-contas': 'breno', 'gs-design': 'kenji', 'gs-arte': 'chloe', 'gs-liveops': 'marcus', cfo: 'victor', clara: 'clara' };
+/** Financeiro fala só com o Gemini, sem reserva em outro provedor (a mesma regra do chat deles). */
+const opcoesIa = (id: string) => (FINANCEIRO.includes(id) ? { modelo: MODELO_ELITE, exclusivo: true } : {});
+/** Valor em dinheiro não sai da sala do Financeiro: o quadro de tarefas é lido por outros agentes e pelo registro. */
+export const semValores = (t: string) => t.replace(/R\$\s*[\d.,]*\d(\s*(mil|milh[õo]es|milh[ãa]o))?|\b\d[\d.,]*\s*(mil\s+)?(reais|real)\b/gi, '[valor no caderno]');
+export const temCerebro = (id: unknown): id is string => typeof id === 'string' && Object.hasOwn(FICHAS, id) && !!quemE(id);
 /** Ontem em São Paulo: o dia que a madrugada avalia. */
 const ontem = () => new Date(Date.now() - 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
 
@@ -79,7 +85,7 @@ export async function ajustarMeta(id: string, meta: number | null) {
 function retrato(id: string, nivel: number) {
   const a = agente(id), f = FICHAS[id];
   return `"${id}" = ${a.nome}, ${a.cargo}. Nível ${NIVEIS[nivel].nome}: ${NIVEIS[nivel].exige}
-  Missão: ${f.missao} Método: ${f.metodo} Desconfia: ${f.desconfia} Cria: ${f.cria} Habilidades: ${(HABILIDADES[id] ?? []).join('; ') || a.funcao}. Medido por: ${f.meta.rotulo}${f.meta.menor ? ' (quanto menos, melhor)' : ''}. Limite: ${a.limite}`;
+  Missão: ${f.missao} Método: ${f.metodo} Desconfia: ${f.desconfia} Cria: ${f.cria} Habilidades: ${(HABILIDADES[id] ?? []).join('; ') || a.funcao}. Medido por: ${f.meta.rotulo}${f.meta.menor ? ' (quanto menos, melhor)' : ''}. Limite: ${a.limite}${PERSONA[id] ? `\n  Persona: ${PERSONAS[PERSONA[id]]}` : ''}`;
 }
 const REGRAS = `COMO PENSAR
 - Olhe o dado, procure a causa, duvide da primeira explicação e só então conclua. Diga o que é fato e o que é hipótese.
@@ -96,7 +102,7 @@ type Analise = { id?: string; achado?: string; funcionou?: string; falhou?: stri
 const LOTE = 5;
 
 /** Mede todo mundo e pede a análise em lotes. Pode rodar de novo no mesmo dia: só completa quem ficou sem análise. */
-export async function avaliarEquipe(): Promise<{ dia: string; medidos: number; analisados: number; iniciativas: number; faltaram: string[] }> {
+export async function avaliarEquipe(pausaMs = 25_000): Promise<{ dia: string; medidos: number; analisados: number; iniciativas: number; faltaram: string[] }> {
   await garantirCerebro();
   const dia = ontem(), ids = Object.keys(FICHAS).filter(temCerebro);
   const [feitos, estados, historico, abertas, decididas, memorias] = await sqlTransacao([
@@ -133,7 +139,7 @@ export async function avaliarEquipe(): Promise<{ dia: string; medidos: number; a
     for (let i = 0; i < g.length; i += LOTE) lotes.push(g.slice(i, i + LOTE));
   }
   let analisados = 0, novas = 0;
-  const faltaram: string[] = [];
+  let faltaram: string[] = [];
   const inicio = Date.now();
   const analisar = async (lote: string[]) => {
     if (Date.now() - inicio > 170_000) { faltaram.push(...lote); return; } // a chamada das 8h completa
@@ -156,7 +162,7 @@ Responda só JSON {"analises":[{"id":"...","achado":"...","funcionou":"...","fal
 MEMÓRIA: ${dele(memorias).slice(0, NIVEIS[f.nivel].memoria).map((m) => `[${m.tipo}] ${m.texto}`).join(' | ') || 'vazia'}
 INICIATIVAS ABERTAS: ${dele(abertas).map((x) => x.titulo).join('; ') || 'nenhuma'}. DECIDIDAS PELO FELIPE: ${dele(decididas).slice(0, 6).map((x) => `${x.titulo} (${x.status}${x.retorno ? `: ${x.retorno}` : ''})`).join('; ') || 'nenhuma'}. VAGA ${vaga}.`;
       }).join('\n\n')}`,
-      { maxTokens: 4500, timeoutMs: 60000, temperatura: 0.7 });
+      { maxTokens: 4500, timeoutMs: 60000, temperatura: 0.7, ...opcoesIa(lote[0]) });
     for (const id of lote) {
       const a = (Array.isArray(r?.analises) ? r.analises : []).find((x) => x?.id === id), achado = limpo(a?.achado, 500);
       if (!a || !achado) { faltaram.push(id); continue; }
@@ -175,13 +181,22 @@ INICIATIVAS ABERTAS: ${dele(abertas).map((x) => x.titulo).join('; ') || 'nenhuma
     }
   };
   // Dois lotes por vez: cabe no tempo da rota sem estourar o limite por minuto da IA. Um lote que falha não derruba os outros
-  const fila = [...lotes];
-  await Promise.all([0, 1].map(async () => {
+  const rodar = (fila: string[][]) => Promise.all([0, 1].map(async () => {
     for (let lote = fila.shift(); lote; lote = fila.shift()) {
       const atual = lote;
       await analisar(atual).catch((e) => { console.warn(`[cerebro] lote: ${String((e as Error)?.message ?? e).slice(0, 160)}`); faltaram.push(...atual); });
     }
   }));
+  await rodar([...lotes]);
+  // Segunda tentativa na mesma madrugada, em grupos menores: serve para limite por minuto e para resposta cortada
+  if (faltaram.length && Date.now() - inicio < 120_000) {
+    const de = faltaram; faltaram = [];
+    console.warn(`[cerebro] segunda tentativa: ${de.join(', ')}`);
+    await new Promise((r) => setTimeout(r, pausaMs));
+    const menores: string[][] = [];
+    for (const l of lotes) { const g = l.filter((id) => de.includes(id)); for (let i = 0; i < g.length; i += 2) menores.push(g.slice(i, i + 2)); }
+    await rodar(menores);
+  }
   return { dia, medidos: pendentes.length, analisados, iniciativas: novas, faltaram };
 }
 const vagaDe = (id: string, nivel: number, abertas: { agente?: string | null }[]) => Math.max(0, NIVEIS[nivel].abertas - abertas.filter((x) => x.agente === id).length);
@@ -204,7 +219,7 @@ QUEM VOCÊ É
 ${retrato(id, nivel)}
 ${REGRAS}
 RESPONDA ao que ele disse, direto, em até 130 palavras, com opinião própria. Pedido de execução: explique como faria e diga que ele pode salvar no quadro de direções.
-"guardar": só quando o Felipe ensinou, corrigiu ou disse uma preferência que vale para o futuro: {"tipo":"correcao"|"preferencia","texto":"a regra em uma frase"}. Senão, null. Nunca guarde senha, telefone, e-mail ou dado de torcedor.
+${REGRA_GUARDAR}
 Responda só JSON {"resposta":"...","guardar":null}.`,
     `HOJE: ${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })}
 DADOS DA SUA ÁREA: ${area.fatos.join(' ')}
@@ -216,17 +231,40 @@ O QUE OS COLEGAS VIRAM: ${colegas.filter((c) => agente(c.agente!)?.setor === a.s
 
 CONVERSA
 ${hist.map((h) => `${h.de === 'felipe' ? 'Felipe' : a.nome}: ${h.texto}`).join('\n')}
-Felipe: ${texto}`, { maxTokens: 1200, timeoutMs: 25000, temperatura: 0.7 });
+Felipe: ${texto}`, { maxTokens: 1200, timeoutMs: 25000, temperatura: 0.7, ...opcoesIa(id) });
   const resposta = String(r?.resposta ?? '').replace(/[ \t]+/g, ' ').trim().slice(0, 2000);
   if (!resposta) return { ok: false, motivo: 'A IA não respondeu agora. Tente de novo em instantes.' };
+  return { ok: true, resposta, guardou: await registrarConversa(id, texto, resposta, r?.guardar) };
+}
+
+export type Guardar = { tipo?: string; texto?: string } | null | undefined;
+/** Regra do "guardar", igual nos dois chats. */
+export const REGRA_GUARDAR = `"guardar": só quando o Felipe ensinou, corrigiu ou disse uma preferência que vale para o futuro: {"tipo":"correcao"|"preferencia","texto":"a regra em uma frase"}. Senão, null. Nunca guarde senha, telefone, e-mail ou dado de torcedor.`;
+/** Grava a conversa e, se o Felipe ensinou algo, a lembrança. Devolve o que guardou. */
+export async function registrarConversa(id: string, texto: string, resposta: string, g: Guardar): Promise<string | null> {
+  await garantirCerebro();
   await sqlTransacao([
-    { query: `INSERT INTO agente_conversa (agente, de, texto) VALUES ($1, 'felipe', $2)`, params: [id, texto] },
+    { query: `INSERT INTO agente_conversa (agente, de, texto) VALUES ($1, 'felipe', $2)`, params: [id, texto.slice(0, 2000)] },
     { query: `INSERT INTO agente_conversa (agente, de, texto) VALUES ($1, 'agente', $2)`, params: [id, resposta] },
   ]);
-  const regra = limpo(r?.guardar?.texto, 300), tipo = r?.guardar?.tipo;
-  const vale = regra.length > 8 && (tipo === 'correcao' || tipo === 'preferencia');
-  if (vale) await guardar(id, tipo, regra, `conversa:${id}:${randomBytes(6).toString('hex')}`);
-  return { ok: true, resposta, guardou: vale ? regra : null };
+  const regra = limpo(g?.texto, 300), tipo = g?.tipo;
+  if (regra.length <= 8 || (tipo !== 'correcao' && tipo !== 'preferencia')) return null;
+  await guardar(id, tipo, regra, `conversa:${id}:${randomBytes(6).toString('hex')}`);
+  return regra;
+}
+
+/** O que um especialista leva para o chat do setor dele: memória, iniciativas, última análise e o fim da conversa anterior. */
+export async function bagagem(id: string, comConversa: boolean): Promise<string> {
+  await garantirCerebro();
+  const [mem, ini, [av], conv] = await sqlTransacao([
+    { query: Q_MEMORIA, params: [id, 12] },
+    { query: `SELECT titulo, status, retorno FROM agente_iniciativas WHERE agente = $1 ORDER BY criado_em DESC LIMIT 5`, params: [id] },
+    { query: `SELECT achado FROM agente_dia WHERE agente = $1 AND achado IS NOT NULL ORDER BY dia DESC LIMIT 1`, params: [id] },
+    { query: `SELECT de, texto FROM (SELECT id, de, texto FROM agente_conversa WHERE agente = $1 ORDER BY id DESC LIMIT 8) x ORDER BY id`, params: [id] },
+  ]);
+  const nome = agente(id).nome;
+  return `${nome}: memória: ${mem.map((m) => `[${m.tipo}, ${m.dia}] ${m.texto}`).join(' | ') || 'vazia'}. Iniciativas: ${ini.map((x) => `${x.titulo} (${x.status}${x.retorno ? `: ${x.retorno}` : ''})`).join('; ') || 'nenhuma'}. Última análise: ${av?.achado ?? 'ainda não fez'}.${
+    comConversa && conv.length ? `\nFim da conversa anterior:\n${conv.map((c) => `${c.de === 'felipe' ? 'Felipe' : nome}: ${(c.texto ?? '').slice(0, 500)}`).join('\n')}` : ''}`;
 }
 
 // ── Iniciativas ───────────────────────────────────────────────────────────
@@ -252,8 +290,9 @@ export async function decidirIniciativa(id: string, decisao: 'aprovar' | 'recusa
     await guardar(quem.id, decisao === 'recusar' ? 'correcao' : 'decisao', decisao === 'recusar' ? `O Felipe recusou "${i.titulo}".${retorno ? ` Motivo: ${retorno}` : ''}` : `Perguntei "${i.titulo}". O Felipe respondeu: ${retorno}`, chave);
     return { ok: true, texto: `${quem.nome} anotou e vai levar em conta.` };
   }
-  let d: Direcao = { id: randomBytes(6).toString('hex'), agente: quem.id, setor: quem.setor, em: new Date().toISOString(), feita: false, estado: 'recebida', triada: true, por: quem.nome,
-    texto: limpo(`Iniciativa aprovada: ${i.titulo}${retorno ? `. Observação do Felipe: ${retorno}` : ''}`, 500), resposta: limpo(`${i.texto} Base: ${i.evidencia}`, 600) };
+  const caixa = FINANCEIRO.includes(quem.id), publico = (t: string) => (caixa ? semValores(t) : t);
+  let d: Direcao = { id: randomBytes(6).toString('hex'), agente: quem.fila ?? quem.id, setor: quem.setorFila, em: new Date().toISOString(), feita: false, estado: 'recebida', triada: true, por: quem.nome,
+    texto: limpo(publico(`Iniciativa aprovada: ${i.titulo}${retorno ? `. Observação do Felipe: ${retorno}` : ''}`), 500), resposta: limpo(caixa ? `${publico(i.texto!)} Os números ficam com ${quem.nome}, na sala do Financeiro.` : `${i.texto} Base: ${i.evidencia}`, 600) };
   try { await kv(['HSET', K_DIRECOES, d.id, JSON.stringify(d)]); }
   catch {
     await sql(`UPDATE agente_iniciativas SET status = 'aberta', retorno = NULL, decidido_em = NULL WHERE id = $1::bigint`, [id]);

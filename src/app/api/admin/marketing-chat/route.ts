@@ -1,4 +1,4 @@
-// Chat do Felipe com o Marketing e o Game Studio (só admin). POST { quem: 'mkt-…' | 'gs-…' | 'setor' | 'studio', mensagens: [{ de, texto }] }. Não grava nem envia nada.
+// Chat do Felipe com o Marketing e o Game Studio (só admin). POST { quem: 'mkt-…' | 'gs-…' | 'setor' | 'studio', mensagens: [{ de, texto }] }. A conversa com um só fica na memória dele; nada é enviado.
 import { NextRequest, NextResponse } from 'next/server';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import { dentroDoLimite } from '@/lib/seguranca';

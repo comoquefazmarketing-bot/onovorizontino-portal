@@ -3,6 +3,9 @@
 import { useEffect, useState } from 'react';
 import { MARCAS, type MarcaId, type Numeros } from './marcas';
 import ChatMarketing from './ChatMarketing';
+import CerebroAgente from './CerebroAgente';
+import Protecao from './Protecao';
+import { quemE } from '@/data/agentes-fichas';
 
 const num = (v: number) => v.toLocaleString('pt-BR');
 const reais = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -37,6 +40,7 @@ export default function SetorMarketing({ demo, quem, trocar }: { demo: boolean; 
         <button key={id} type="button" aria-pressed={id === marca} onClick={() => verMarca(id)} className={`min-h-12 rounded-xl px-2 text-sm font-black ${id === marca ? `${MARCAS[id].ativo} text-black` : 'bg-white text-black hover:bg-zinc-100'}`}>{MARCAS[id].curto}</button>))}</div>
       <h2 className="mt-3 text-2xl font-black uppercase italic">{M.nome}</h2>
       <div className="mt-3"><ChatMarketing demo={demo} quem={quem} trocar={trocar} marca={marca} /></div>
+      {quem !== 'setor' && quemE(quem) && <Protecao key={quem}><CerebroAgente id={quem} nome={quemE(quem)!.nome} demo={demo} semConversa /></Protecao>}
       <h3 className="mt-6 font-black">Números da campanha · {M.curto}</h3>
       <div className="mt-3 flex gap-2">{[[7, 'Semanal'], [30, 'Mensal']].map(([d, r]) => (
         <button key={d} type="button" aria-pressed={dias === d} onClick={() => { setAviso(''); setDias(Number(d)); }} className={`rounded-full border-2 border-black px-4 py-2 text-xs font-black ${dias === d ? M.ativo : 'bg-white'}`}>{r}</button>))}</div>

@@ -7,6 +7,10 @@ import { AGENTES } from '@/data/escritorio';
 import { META_ESTREIA } from '@/lib/metricas';
 import { K_DIRECOES, lerDirecoes } from '@/lib/escritorio-fila';
 import { garantirIg } from '@/lib/social/instagram';
+import { garantirSponsor } from '@/lib/sponsor';
+import { garantirGr } from '@/lib/gr-imports';
+import { garantirAprendizado, lerCaderno, resumoAgenda, resumoLivroCaixa } from '@/lib/agents/aprendizado';
+import { FINANCEIRO, quemE } from '@/data/agentes-fichas';
 import { lerItensMesa, lerRelatoriosMesa, lerRondasMesa } from '@/lib/escritorio-relatorios';
 
 export type Leitura = { valor: number | null; fatos: string[] };
@@ -55,6 +59,15 @@ async function entregas(id: string): Promise<string[]> {
   const so = PRIVADOS.has(id);
   return [ronda ? `Sua última ronda: ${hora(ronda.em)}${ronda.resumo && !so ? `, ${ronda.resumo}` : ''}.` : '', rel ? `Sua última entrega: ${hora(rel.em)}, ${so ? 'resumo entregue' : `"${rel.titulo}". ${rel.resumo.slice(0, 400)}`}` : ''].filter(Boolean);
 }
+
+/** Exposição e toques dos dois patrocinadores, um ao lado do outro. */
+const PARCEIROS = `(SELECT 'Bonani' AS marca, created_at AS em, event_type = 'impression' AS imp, visible_seconds AS seg, placement AS local FROM sponsor_events WHERE sponsor = 'bonani'
+  UNION ALL SELECT 'GR Imports', criado_em, evento = 'impressao', segundos, local FROM gr_imports_eventos) p`;
+const parceiros = async (campos: string, resto = '') => { await Promise.all([garantirSponsor(), garantirGr()]); return sql(`SELECT ${campos} FROM ${PARCEIROS} ${resto}`); };
+const SEMANA_P = `WHERE ${diaDe('em')} > ${ONTEM} - 7 AND ${diaDe('em')} <= ${ONTEM}`;
+const MINIJOGO = `x.acao IN ('penalti_gol','penalti_bonus','falta_gol','defesa_jorjao')`;
+const NOTA_JOGO: Record<string, string> = { penalti_gol: 'gol de pênalti', penalti_bonus: 'bônus do pênalti', falta_gol: 'gol de falta', defesa_jorjao: 'defesa no gol' };
+const FORA_FINANCEIRO = FINANCEIRO.map((id) => `'${id}'`).join(',');
 
 export const LEITURAS: Record<string, () => Promise<Leitura>> = {
   async duda() {
@@ -229,14 +242,14 @@ export const LEITURAS: Record<string, () => Promise<Leitura>> = {
 
   // ── Diretoria ──
   async assessor() {
-    const [r, l, d] = await Promise.all([semana(), sql(`SELECT DISTINCT ON (agente) agente, achado, bateu FROM agente_dia WHERE achado IS NOT NULL AND dia > now() - interval '3 days' ORDER BY agente, dia DESC`), direcoes()]);
+    const [r, l, d] = await Promise.all([semana(), sql(`SELECT DISTINCT ON (agente) agente, achado, bateu FROM agente_dia WHERE achado IS NOT NULL AND agente NOT IN (${FORA_FINANCEIRO}) AND dia > now() - interval '3 days' ORDER BY agente, dia DESC`), direcoes()]);
     const dias = Math.max(0, Math.ceil((Date.parse(`${META_ESTREIA.inicio}T00:00:00-03:00`) - Date.now()) / 864e5));
     return { valor: Number(r.pv) ? pct(r.pv, String(META_ESTREIA.paginas)) : null, fatos: [`Em 7 dias: ${r.pv ?? 0} páginas vistas e ${r.un} visitantes. Meta da semana da estreia: ${META_ESTREIA.paginas} e ${META_ESTREIA.visitantes}. Faltam ${dias} dias para ela começar.`,
-      `Direções abertas: ${d.length}.`, `Quem não bateu a própria meta: ${l.filter((x) => x.bateu === 'f' || x.bateu === 'false').map((x) => `${AGENTES.find((a) => a.id === x.agente)?.nome}: ${(x.achado ?? '').slice(0, 140)}`).join('; ') || 'ninguém, ou ainda sem análise'}.`] };
+      `Direções abertas: ${d.length}.`, `Quem não bateu a própria meta: ${l.filter((x) => x.bateu === 'f' || x.bateu === 'false').map((x) => `${quemE(x.agente!)?.nome}: ${(x.achado ?? '').slice(0, 140)}`).join('; ') || 'ninguém, ou ainda sem análise'}.`] };
   },
   async brief() {
     const velho = (em: string) => Date.now() - Date.parse(em) > 48 * 36e5;
-    const [itens, ini, dir] = await Promise.all([mesa(), sql(`SELECT titulo, criado_em < now() - interval '48 hours' AS velha FROM agente_iniciativas WHERE status = 'aberta' ORDER BY criado_em LIMIT 60`), direcoes()]);
+    const [itens, ini, dir] = await Promise.all([mesa(), sql(`SELECT CASE WHEN agente IN (${FORA_FINANCEIRO}) THEN 'assunto do Financeiro' ELSE titulo END AS titulo, criado_em < now() - interval '48 hours' AS velha FROM agente_iniciativas WHERE status = 'aberta' ORDER BY criado_em LIMIT 60`), direcoes()]);
     const rel = (await lerRelatoriosMesa(AGENTES, itens)).filter((r) => r.precisaVoce), pede = dir.filter((d) => d.estado === 'precisa_voce');
     const velhas = rel.filter((r) => velho(r.em)).length + pede.filter((d) => velho(d.atualizadaEm ?? d.em)).length + ini.filter((i) => i.velha === 't' || i.velha === 'true').length;
     return { valor: Object.keys(itens).length ? velhas : null, fatos: [`Esperam o Felipe: ${rel.length} entrega(s), ${pede.length} direção(ões) e ${ini.length} iniciativa(s); ${velhas} há mais de 48 h.`,
@@ -246,6 +259,60 @@ export const LEITURAS: Record<string, () => Promise<Leitura>> = {
     const d = await direcoes(), velhas = d.filter((x) => Date.now() - Date.parse(x.em) > 24 * 36e5);
     return { valor: velhas.length, fatos: [`Direções abertas: ${d.length}, ${velhas.length} há mais de 24 h.`, `Mais antigas: ${[...velhas].reverse().slice(0, 6).map((x) => `"${x.texto.slice(0, 120)}" (${x.estado ?? 'recebida'}, desde ${hora(x.em)})`).join('; ') || 'nenhuma'}.`] };
   },
+
+  // ── Marketing & Patrocínios ──
+  async 'mkt-exposicao'() {
+    const [d, l] = await Promise.all([parceiros(`marca, count(*) FILTER (WHERE imp) AS n, COALESCE(sum(seg) FILTER (WHERE imp), 0) AS seg`, `WHERE ${diaDe('em')} = ${ONTEM} GROUP BY marca ORDER BY marca`),
+      parceiros(`marca, local, count(*) FILTER (WHERE imp) AS n, round(COALESCE(avg(seg) FILTER (WHERE imp), 0), 1) AS media`, `${SEMANA_P} GROUP BY marca, local ORDER BY 3 DESC LIMIT 8`)]);
+    return { valor: d.reduce((s, x) => s + Number(x.n), 0), fatos: [`Ontem: ${lista(d, (x) => `${x.marca}, ${x.n} exibições e ${Math.round(Number(x.seg) / 60)} min na tela`)}.`,
+      `Por lugar em 7 dias: ${lista(l, (x) => `${x.marca} em ${x.local}: ${x.n} exibições, média de ${x.media} s`)}.`] };
+  },
+  async 'mkt-conversao'() {
+    const [d, h] = await Promise.all([parceiros(`marca, count(*) FILTER (WHERE imp) AS n, count(*) FILTER (WHERE NOT imp) AS cli`, `${SEMANA_P} GROUP BY marca ORDER BY marca`),
+      parceiros(`extract(hour FROM em AT TIME ZONE 'America/Sao_Paulo')::int AS h, count(*) FILTER (WHERE imp) AS n, count(*) FILTER (WHERE NOT imp) AS cli`, `${SEMANA_P} GROUP BY 1 ORDER BY 3 DESC, 2 DESC LIMIT 5`)]);
+    return { valor: d.reduce((s, x) => s + Number(x.cli), 0), fatos: [`Em 7 dias: ${lista(d, (x) => `${x.marca}, ${x.cli} cliques em ${x.n} exibições`)}.`, `Horários mais fortes: ${lista(h, (x) => `${x.h}h (${x.cli} cliques, ${x.n} exibições)`)}.`, 'Venda fechada pelo parceiro não é medida.'] };
+  },
+  async 'mkt-contas'() {
+    const l = await parceiros(`marca, count(*) FILTER (WHERE imp AND ${diaDe('em')} > ${ONTEM} - 7 AND ${diaDe('em')} <= ${ONTEM}) AS agora,
+      count(*) FILTER (WHERE imp AND ${diaDe('em')} > ${ONTEM} - 14 AND ${diaDe('em')} <= ${ONTEM} - 7) AS antes, min(${diaDe('em')}) <= ${ONTEM} - 13 AS completo`, 'GROUP BY marca ORDER BY marca');
+    // Só compara quem já tem as duas semanas inteiras medidas
+    const da = l.filter((x) => x.completo === 't' || x.completo === 'true');
+    return { valor: da.length ? pct(String(da.filter((x) => Number(x.agora) > 0 && Number(x.agora) >= Number(x.antes)).length), String(da.length)) : null,
+      fatos: [`Exibições, 7 dias e 7 dias antes: ${lista(l, (x) => `${x.marca}, ${x.agora} e ${da.includes(x) ? x.antes : 'ainda sem semana anterior completa'}`)}.`, await proximoJogo()] };
+  },
+
+  // ── Game Studio ──
+  async 'gs-design'() {
+    const [v, l] = await Promise.all([um(ativosOntem(`AND ${MINIJOGO}`)), sql(`SELECT x.acao, count(DISTINCT u.id) AS gente, count(*) AS vezes FROM tfc_xp_eventos x JOIN tfc_usuarios u ON u.id = x.usuario_id
+      WHERE ${GENTE} AND ${MINIJOGO} AND ${diaDe('x.criado_em')} > ${ONTEM} - 7 GROUP BY x.acao ORDER BY 2 DESC`)]);
+    return { valor: n(v.v), fatos: [`Pontuaram nos minijogos ontem: ${v.v} torcedor(es).`, `Em 7 dias: ${lista(l, (x) => `${NOTA_JOGO[x.acao ?? ''] ?? x.acao}, ${x.vezes} vezes por ${x.gente} torcedor(es)`)}.`, 'Quem jogou e não pontuou, ou jogou sem entrar na conta, não aparece aqui.'] };
+  },
+  async 'gs-arte'() {
+    const [v, l] = await Promise.all([um(`SELECT sum(pageviews) AS v FROM tfc_visitas_paginas WHERE dia = ${ONTEM} AND caminho LIKE '/tigre-fc%'`),
+      sql(`SELECT caminho, sum(pageviews) AS n FROM tfc_visitas_paginas WHERE dia > ${ONTEM} - 7 AND dia <= ${ONTEM} AND caminho LIKE '/tigre-fc%' GROUP BY caminho ORDER BY 2 DESC LIMIT 10`)]);
+    return { valor: n(v.v), fatos: [`Páginas do Tigre FC vistas ontem: ${v.v ?? 'sem registro'}.`, `Telas mais vistas em 7 dias: ${lista(l, (x) => `${x.caminho} (${x.n})`)}.`] };
+  },
+  async 'gs-liveops'() {
+    const dia = (d: string) => `SELECT DISTINCT u.id FROM tfc_xp_eventos x JOIN tfc_usuarios u ON u.id = x.usuario_id WHERE ${GENTE} AND ${diaDe('x.criado_em')} = ${d}`;
+    const [r, l, p] = await Promise.all([um(`WITH a AS (${dia(`${ONTEM} - 1`)}), b AS (${dia(ONTEM)}) SELECT (SELECT count(*) FROM a) AS antes, (SELECT count(*) FROM b) AS ontem, (SELECT count(*) FROM a JOIN b USING (id)) AS voltaram`),
+      sql(`SELECT to_char(${diaDe('x.criado_em')}, 'DD/MM') AS d, count(DISTINCT u.id) AS n FROM tfc_xp_eventos x JOIN tfc_usuarios u ON u.id = x.usuario_id WHERE ${GENTE} AND ${diaDe('x.criado_em')} > ${ONTEM} - 7 AND ${diaDe('x.criado_em')} <= ${ONTEM}
+        GROUP BY ${diaDe('x.criado_em')} ORDER BY ${diaDe('x.criado_em')}`), proximoJogo()]);
+    return { valor: pct(r.voltaram, r.antes), fatos: [`Jogaram anteontem: ${r.antes}; desses, ${r.voltaram} voltaram ontem. Total de ontem: ${r.ontem}.`, `Ativos por dia: ${lista(l, (x) => `${x.d}: ${x.n}`)}.`, p] };
+  },
+
+  // ── Diretoria Financeira (não sai daqui para os outros agentes) ──
+  async cfo() {
+    await garantirAprendizado();
+    const [r, caixa, agenda] = await Promise.all([um(`SELECT COALESCE(sum(valor) FILTER (WHERE tipo = 'receita'), 0) AS receita, COALESCE(sum(valor) FILTER (WHERE tipo = 'gasto'), 0) AS gasto FROM cfo_ledger WHERE criado_em > now() - interval '30 days'`), resumoLivroCaixa(), resumoAgenda()]);
+    return { valor: pct(r.receita, r.gasto), fatos: [caixa, agenda] };
+  },
+  async clara() {
+    const [c, agenda] = await Promise.all([lerCaderno(), resumoAgenda()]);
+    const hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }), abertos = c.agenda.filter((a) => !a.feito);
+    const semData = abertos.filter((a) => !a.data).length, vencidos = abertos.filter((a) => a.data && a.data < hoje).length;
+    return { valor: semData + vencidos, fatos: [`Agenda aberta: ${abertos.length} item(ns), ${vencidos} vencido(s) e ${semData} sem data.`, agenda, `Lançamentos recentes: ${c.lancamentos.slice(0, 6).map((l) => `${l.dia} ${l.tipo}, ${l.descricao}`).join('; ') || 'nenhum'}.`] };
+  },
+
 };
 
 /** Lê a área do agente. Banco fora do ar ou tabela ausente vira "sem medição", nunca um número. */
