@@ -8272,7 +8272,254 @@ const GALINHAS_NOVO_HORIZONTE = `
 </div>
 `;
 
+const QUEM_FICA_CAMPEOES = `<p class="m-credito">Elenco · Números da temporada 2026 do Transfermarkt (todas as competições: Série B, Paulistão, Copa do Brasil e Copa Sul-Sudeste); contratos do site oficial do FURIA Novorizontino, do ogol, do ge e do Transfermarkt; coletiva de 28/12; relatos da FPF, da Orb Sports, da Agência Futebol Interior e do 365Scores · Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino</p>
+
+<p>O <strong>FURIA Novorizontino</strong> vai estrear na Série A, em 2027, com uma boa parte do time que ganhou a Série B. Dos jogadores que levantaram a taça em Criciúma, em 14 de novembro, <strong>12 têm a permanência confirmada</strong> pelo clube ou contrato em vigor para a próxima temporada, e outros <strong>dois aparecem com contrato até 2027 ou 2028 no Transfermarkt</strong>. O último a ser confirmado foi o meia <strong>Matheus Bianqui</strong>, que renovou em definitivo até dezembro de 2029, segundo o ogol. O portal conferiu a situação de cada um e conta como foi o 2026 de todos eles, com jogos, gols, assistências e os momentos que a torcida não esquece.</p>
+
+<p>Na coletiva da segunda-feira (28), no Jorjão, o técnico <strong>Enderson Moreira</strong> disse que o clube manteve cerca de 60% do elenco campeão e citou <strong>Jordi, Oyama, Bianqui e Sander</strong> como a espinha dorsal do time. Os quatro estão nesta lista, com o ano de cada um contado em detalhe.</p>
+
+<p>A conta mais simples mostra o tamanho da continuidade: dos 11 titulares da partida do título, <strong>sete têm contrato confirmado para 2027</strong>, e Reidiney aparece com vínculo até outubro de 2027 no Transfermarkt. Saíram três: Carlinhos, Rômulo e Robson. O outro lado é o ataque. Os 14 jogadores que seguem com vínculo somaram 36 gols em 2026. Só Robson e Rômulo, que não ficam, fizeram 43.</p>
+
+<div class="m-stats">
+  <div><b>12</b><span>com permanência confirmada pelo clube ou contrato em vigor</span></div>
+  <div><b>+2</b><span>com contrato registrado no Transfermarkt</span></div>
+  <div><b>60%</b><span>do elenco campeão mantido, segundo Enderson Moreira</span></div>
+  <div><b>8</b><span>dos 11 titulares da final podem seguir em 2027</span></div>
+</div>
+
+<div class="m-painel m-painel-nota">
+  <h3>Como ler esta matéria</h3>
+  <p>Os números de cada jogador são da temporada 2026 inteira, segundo o Transfermarkt, que soma Série B, Paulistão, Copa do Brasil e a Copa Sul-Sudeste, disputada por uma equipe alternativa. Quando o dado é só da Série B ou só do Paulistão, o texto avisa. A situação contratual segue a classificação do Placar do Mercado: <strong>oficial</strong> é o que o clube anunciou, <strong>encaminhado</strong> é o que a imprensa apurou sem anúncio. Os trechos de análise estão identificados como opinião do portal.</p>
+</div>
+
+<h2>Quem fica: o grupo do título que segue em 2027</h2>
+<p>Os cards dourados têm contrato até o fim de 2028 ou mais. Os verdes renovaram nesta janela. Os demais já tinham vínculo até o fim de 2027.</p>
+
+<div class="m-cards">
+  <div class="m-card m-tier-lenda"><img src="/tigre-fc/atletas/leo-naldi.webp" alt="Léo Naldi"><span class="m-card-pos">VOL</span><span class="m-card-selo">Até 2029</span><b>Léo Naldi</b><em>Comprado do Vitória</em></div>
+  <div class="m-card m-tier-lenda"><img src="/tigre-fc/atletas/matheus-bianqui.webp" alt="Matheus Bianqui"><span class="m-card-pos">MEI</span><span class="m-card-selo">Até 2029</span><b>Matheus Bianqui</b><em>Renovou em definitivo</em></div>
+  <div class="m-card m-tier-lenda"><img src="/tigre-fc/atletas/juninho.webp" alt="Juninho"><span class="m-card-pos">VOL</span><span class="m-card-selo">Até 2028</span><b>Juninho</b><em>Gol do título</em></div>
+  <div class="m-card m-tier-lenda"><img src="/tigre-fc/atletas/diego-galo.webp" alt="Diego Galo"><span class="m-card-pos">MEI</span><span class="m-card-selo">Até 2028</span><b>Diego Galo</b><em>Titular na final</em></div>
+  <div class="m-card m-tier-lenda"><img src="/tigre-fc/atletas/tavinho.webp" alt="Tavinho"><span class="m-card-pos">MEI</span><span class="m-card-selo">Até 2028</span><b>Tavinho</b><em>Meia-atacante</em></div>
+  <div class="m-card m-tier-renovou"><img src="/tigre-fc/atletas/madson.webp" alt="Madson"><span class="m-card-pos">LAT</span><span class="m-card-selo">Renovou</span><b>Madson</b><em>Até dez/2027</em></div>
+  <div class="m-card m-tier-renovou"><img src="/tigre-fc/atletas/sander.webp" alt="Sander"><span class="m-card-pos">LAT</span><span class="m-card-selo">Renovou</span><b>Sander</b><em>Até dez/2027</em></div>
+  <div class="m-card m-tier-renovou"><img src="/tigre-fc/atletas/ronald-barcellos.webp" alt="Ronald Barcellos"><span class="m-card-pos">ATA</span><span class="m-card-selo">Renovou</span><b>Ronald Barcellos</b><em>Prazo não divulgado</em></div>
+  <div class="m-card"><img src="/tigre-fc/atletas/jordi.webp" alt="Jordi"><span class="m-card-pos">GOL</span><span class="m-card-selo">Até 2027</span><b>Jordi</b><em>Goleiro da campanha</em></div>
+  <div class="m-card"><img src="/tigre-fc/atletas/cesar-augusto.webp" alt="César"><span class="m-card-pos">GOL</span><span class="m-card-selo">Até 2027</span><b>César</b><em>Goleiro</em></div>
+  <div class="m-card"><img src="/tigre-fc/atletas/eduardo-brock.webp" alt="Eduardo Brock"><span class="m-card-pos">ZAG</span><span class="m-card-selo">Até 2027</span><b>Eduardo Brock</b><em>Zagueiro</em></div>
+  <div class="m-card"><img src="/tigre-fc/atletas/luis-oyama.webp" alt="Luís Oyama"><span class="m-card-pos">VOL</span><span class="m-card-selo">Até 2027</span><b>Luís Oyama</b><em>Gol do acesso</em></div>
+</div>
+
+<p>Além deles, o Transfermarkt registra contrato até outubro de 2027 para o atacante <strong>Reidiney</strong> e até dezembro de 2028 para o volante <strong>Miguel Contiero</strong>. O clube não divulgou esses vínculos, mas os dois continuam na página oficial do elenco. O zagueiro <strong>Kauan Alemão</strong>, que começou 2026 no Tigre e foi emprestado ao Athletico-PR, voltou e integra o grupo, segundo o clube.</p>
+
+<h2>Os números do ano de quem fica</h2>
+
+<table class="m-tabela">
+  <thead><tr><th>Jogador</th><th>Jogos</th><th>Gols</th><th>Assist.</th><th>Minutos</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td><b>Juninho</b></td><td><b>51</b></td><td><b>9</b></td><td>7</td><td>1.729</td></tr>
+    <tr><td>Luís Oyama</td><td>49</td><td>4</td><td>3</td><td><b>3.911</b></td></tr>
+    <tr><td>Jordi</td><td>43</td><td>0</td><td>1</td><td>3.765</td></tr>
+    <tr><td>Matheus Bianqui</td><td>43</td><td>9</td><td>0</td><td>2.504</td></tr>
+    <tr><td>Léo Naldi</td><td>42</td><td>2</td><td>2</td><td>3.032</td></tr>
+    <tr><td>Tavinho</td><td>32</td><td>2</td><td>2</td><td>1.386</td></tr>
+    <tr><td>Diego Galo</td><td>27</td><td>4</td><td>3</td><td>1.260</td></tr>
+    <tr><td>Reidiney</td><td>27</td><td>1</td><td>4</td><td>1.962</td></tr>
+    <tr><td>Eduardo Brock</td><td>21</td><td>2</td><td>1</td><td>1.586</td></tr>
+    <tr><td>Ronald Barcellos</td><td>17</td><td>1</td><td>2</td><td>538</td></tr>
+    <tr><td>Madson</td><td>16</td><td>1</td><td>3</td><td>1.394</td></tr>
+    <tr><td>Sander</td><td>16</td><td>1</td><td>1</td><td>1.311</td></tr>
+    <tr><td>César</td><td>13</td><td>0</td><td>0</td><td>1.095</td></tr>
+    <tr><td>Miguel Contiero</td><td>8</td><td>0</td><td>0</td><td>600</td></tr>
+  </tbody>
+</table>
+<p><em>Temporada 2026, todas as competições, segundo o Transfermarkt.</em></p>
+
+<p>Dois dados chamam a atenção. <strong>Juninho foi o jogador que mais entrou em campo pelo Tigre em 2026</strong>, com 51 partidas, mais do que Rômulo (50) e Robson (49). E <strong>Luís Oyama foi o terceiro que mais jogou em minutos</strong> no elenco inteiro, só atrás de Robson e Rômulo. Entre os que ficam, ninguém passou mais tempo em campo.</p>
+
+<h2>No gol: a segurança que não precisou de mercado</h2>
+
+<h3>Jordi, o goleiro da campanha</h3>
+<ul>
+  <li><strong>2026:</strong> 43 jogos e 3.765 minutos. Foram 12 no Paulistão e 30 na Série B.</li>
+  <li><strong>Série B:</strong> 23 gols sofridos e 11 jogos sem ser vazado, segundo o Transfermarkt.</li>
+  <li><strong>Contrato:</strong> até o fim de 2027.</li>
+</ul>
+<p>Jordi jogou todas as 12 partidas da campanha do vice-campeonato paulista, do 4 a 0 sobre o Palmeiras à final contra o mesmo rival. Naquela goleada de 20 de janeiro, no Jorjão, fez defesas importantes nos momentos em que o Palmeiras pressionou, segundo o relato da Orb Sports. Na Série B, foi o titular da maior parte da campanha e estava em campo em Criciúma, no jogo do título.</p>
+<p>O executivo Edgard Montemor já tinha dito ao portal que o clube buscava reforços em todas as posições, "menos goleiro, num primeiro momento". O ano de Jordi explica a frase.</p>
+
+<h3>César, o reserva que segurou a parte dele</h3>
+<ul>
+  <li><strong>2026:</strong> 13 jogos e 1.095 minutos, dez deles na Série B.</li>
+  <li><strong>Contrato:</strong> até o fim de 2027.</li>
+</ul>
+<p>César foi relacionado em 54 jogos do Tigre no ano, segundo o Transfermarkt, e entrou quando foi chamado, principalmente na Série B. Para um elenco que vai disputar Paulistão, Copa do Brasil e Série A, um segundo goleiro com rodagem é uma peça que não aparece na foto, mas pesa no calendário.</p>
+
+<h2>Nas laterais: dois veteranos que chegaram no meio do caminho</h2>
+
+<h3>Madson, o reforço de agosto que virou titular</h3>
+<ul>
+  <li><strong>2026:</strong> 16 jogos, todos pela Série B, com 1 gol e 3 assistências.</li>
+  <li><strong>Pontos por jogo com ele em campo:</strong> 2,44, a melhor média entre os que ficam, segundo o Transfermarkt.</li>
+  <li><strong>Situação:</strong> renovou para 2027, segundo o clube.</li>
+</ul>
+<p>Madson chegou do Sport em agosto, já com o segundo turno andando, segundo o Transfermarkt. Assumiu a lateral direita e não saiu mais: foi titular em todos os 16 jogos que disputou e começou a partida do título, em Criciúma. O número de pontos por jogo diz muito sobre o momento em que ele entrou. Foi a fase em que o Tigre engatou as vitórias que o levaram ao G-6, à vice-liderança e à taça.</p>
+
+<h3>Sander, a resposta à saída de Mayk</h3>
+<ul>
+  <li><strong>2026:</strong> 16 jogos pela Série B, com 1 gol e 1 assistência.</li>
+  <li><strong>Idade:</strong> 36 anos, o mais velho entre os que ficam.</li>
+  <li><strong>Situação:</strong> renovou até o fim de 2027, segundo o clube.</li>
+</ul>
+<p>Sander foi anunciado em 26 de março, segundo o ge, para repor Mayk, o lateral-esquerdo da seleção do Paulistão, vendido ao Remo. Chegou sem jogar desde o fim de 2025 e foi apresentado em 3 de abril, no site do clube. Foi titular em 15 dos 16 jogos que fez na Série B, inclusive na final contra o Criciúma. Em 23 de novembro, ele e Madson foram os primeiros jogadores do elenco a ter a renovação confirmada para 2027.</p>
+
+<h2>Na zaga: Brock, o que ficou da dupla da taça</h2>
+
+<h3>Eduardo Brock</h3>
+<ul>
+  <li><strong>2026:</strong> 21 jogos, com 2 gols e 1 assistência. Foram 11 na Série B e 7 no Paulistão.</li>
+  <li><strong>Contrato:</strong> até o fim de 2027.</li>
+</ul>
+<p>Brock não foi titular o ano inteiro, mas estava em campo quando o título se decidiu: fez dupla com Carlinhos na vitória sobre o Criciúma. Um dos gols dele no ano saiu na goleada de 5 a 1 sobre a Ponte Preta, em 12 de outubro, no jogo que deu a vice-liderança ao Tigre, segundo a Agência Futebol Interior. Com as saídas de Carlinhos e Patrick, é o zagueiro do grupo campeão que vai fazer a ponte com os reforços Jefferson Maciel e Lucas Ribeiro.</p>
+
+<h2>No meio-campo: a espinha dorsal do título</h2>
+
+<h3>Luís Oyama, o gol do acesso</h3>
+<ul>
+  <li><strong>2026:</strong> 49 jogos, 4 gols e 3 assistências, com 3.911 minutos. Na Série B, 34 jogos, 31 deles como titular, e os 4 gols.</li>
+  <li><strong>Contrato:</strong> até o fim de 2027, renovado em dezembro de 2025, segundo o ge.</li>
+</ul>
+<p>Se houvesse um prêmio de regularidade no elenco, seria dele. Oyama jogou as 12 partidas do Paulistão e 34 das 38 rodadas da Série B, quase sempre desde o início. E guardou o gol mais importante da história recente do clube: em 7 de novembro, no Jorjão, com o Fortaleza na frente, Matheus Bianqui empatou e Oyama fez o gol da virada por 2 a 1 que garantiu a primeira Série A do Tigre.</p>
+
+<h3>Juninho, o 12º jogador que decidiu o campeonato</h3>
+<ul>
+  <li><strong>2026:</strong> 51 jogos, 9 gols e 7 assistências. Entrou saindo do banco em 43 deles, segundo o Transfermarkt.</li>
+  <li><strong>Série B:</strong> 36 jogos, 6 gols e 5 assistências.</li>
+  <li><strong>Contrato:</strong> até o fim de 2028.</li>
+</ul>
+<p>Nenhum jogador do Tigre entrou em campo tantas vezes em 2026. A maioria foi saindo do banco, e é justamente aí que está a história dele. Na última rodada, em 14 de novembro, Juninho entrou no lugar de Rômulo e marcou, aos 23 minutos do segundo tempo, o gol do 1 a 0 sobre o Criciúma que confirmou o título. Também deixou o dele na goleada sobre a Ponte Preta e fez 2 gols no Paulistão. Com contrato até 2028, é um dos jogadores com o vínculo mais longo do grupo.</p>
+
+<h3>Léo Naldi, o volante que o clube decidiu comprar</h3>
+<ul>
+  <li><strong>2026:</strong> 42 jogos, 2 gols e 2 assistências. Foram 11 no Paulistão e 29 na Série B.</li>
+  <li><strong>Situação:</strong> comprado do Vitória, renovou até 2029, segundo o clube.</li>
+</ul>
+<p>O momento de Naldi em 2026 aconteceu no Paulistão. Nas quartas de final, em 22 de fevereiro, no Jorjão, o Santos tinha empatado, e ele cabeceou o cruzamento de Vinícius Paiva no último lance para colocar o Tigre na semifinal. No 4 a 0 sobre o Palmeiras, foi dele o cruzamento para o gol de Hélio Borges, segundo a Orb Sports. O clube tratou o volante como prioridade: comprou os direitos e fez dele o jogador com o contrato mais longo entre os campeões.</p>
+
+<h3>Matheus Bianqui, o homem dos gols grandes</h3>
+<ul>
+  <li><strong>2026:</strong> 43 jogos e 9 gols, a temporada mais artilheira da carreira dele, segundo o ge. Na Série B, 30 jogos e 7 gols.</li>
+  <li><strong>Situação:</strong> renovou em definitivo até dezembro de 2029, segundo o ogol. Estava emprestado pelo Coritiba.</li>
+</ul>
+<p>Bianqui marcou nos jogos grandes do ano. Fez o gol do empate na final do Paulistão, contra o Palmeiras, no Jorjão. Marcou na vitória sobre o Operário-PR que devolveu a liderança da Série B ao Tigre, em 1º de novembro. E empatou o jogo contra o Fortaleza antes da virada de Oyama, na noite do acesso. Com a renovação, o trio da semifinal do Paulistão contra o Corinthians, com Naldi, Oyama e Bianqui, chega inteiro à Série A.</p>
+
+<h3>Diego Galo, o jovem titular na final</h3>
+<ul>
+  <li><strong>2026:</strong> 27 jogos, 4 gols e 3 assistências. Na Série B, 18 jogos, 1 gol e 2 assistências.</li>
+  <li><strong>Idade:</strong> 21 anos.</li>
+  <li><strong>Contrato:</strong> até o fim de 2028.</li>
+</ul>
+<p>Diego Galo foi um dos três titulares do ataque na partida do título, partindo do lado para dentro, ao lado de Reidiney e Robson. Fez gol no Paulistão e 2 na Copa Sul-Sudeste. É um dos nomes do grupo campeão que o clube amarrou por mais tempo, com vínculo até 2028.</p>
+
+<h3>Tavinho, o meia das alternativas</h3>
+<ul>
+  <li><strong>2026:</strong> 32 jogos, 2 gols e 2 assistências. Foram 10 no Paulistão, com 1 assistência, e 19 na Série B, com os 2 gols.</li>
+  <li><strong>Idade:</strong> 22 anos.</li>
+  <li><strong>Contrato:</strong> até o fim de 2028.</li>
+</ul>
+<p>Tavinho foi peça de rodízio de Enderson Moreira ao longo do ano: jogou dez partidas do Paulistão, sete como titular, e entrou saindo do banco em 12 dos 19 jogos da Série B. Com 22 anos e contrato até 2028, faz parte do grupo jovem que o clube preservou para a Série A.</p>
+
+<h3>Miguel Contiero, o volante da equipe alternativa</h3>
+<ul>
+  <li><strong>2026:</strong> 8 jogos e 600 minutos, todos na Copa Sul-Sudeste.</li>
+  <li><strong>Idade:</strong> 21 anos.</li>
+  <li><strong>Contrato:</strong> até o fim de 2028, segundo o Transfermarkt. O clube não divulgou.</li>
+</ul>
+<p>Contiero não entrou em campo pela Série B, mas jogou oito partidas da Copa Sul-Sudeste, sete como titular, e continua na página oficial do elenco. Num ano com três competições, é o tipo de jogador que pode ganhar minutos no Paulistão.</p>
+
+<h2>No ataque: o que sobrou da frente campeã</h2>
+
+<h3>Reidiney, o titular da final</h3>
+<ul>
+  <li><strong>2026:</strong> 27 jogos, 1 gol e 4 assistências. Na Série B, 24 jogos e 1.692 minutos.</li>
+  <li><strong>Idade:</strong> 20 anos.</li>
+  <li><strong>Contrato:</strong> até outubro de 2027, segundo o Transfermarkt. O clube não divulgou.</li>
+</ul>
+<p>Reidiney foi titular na partida do título, aberto pela direita. O gol dele no ano saiu num jogo que virou o campeonato: em 26 de julho, contra o Londrina, fora de casa, o Tigre vinha de três derrotas seguidas e venceu por 4 a 1, com gols de Rômulo, Robson, Reidiney e Carlão, segundo o perfil oficial do clube. A partir dali, foram 13 vitórias em 19 jogos. As 4 assistências mostram a função que ele cumpriu ao lado dos artilheiros.</p>
+
+<h3>Ronald Barcellos, o renovado do ataque</h3>
+<ul>
+  <li><strong>2026:</strong> 17 jogos, 1 gol e 2 assistências. Na Série B, 11 jogos, 10 deles saindo do banco.</li>
+  <li><strong>Situação:</strong> renovou, segundo o clube. A duração do contrato não foi divulgada.</li>
+</ul>
+<p>Ronald foi opção de segundo tempo na Série B e entrou na partida do título no lugar de Reidiney. O gol dele foi um dos cinco da goleada sobre a Ponte Preta, em 12 de outubro, segundo a Agência Futebol Interior. É, até aqui, o único atacante do grupo campeão com a renovação anunciada pelo clube.</p>
+
+<h2>A volta: Kauan Alemão</h2>
+<p>O zagueiro de 19 anos começou 2026 no Tigre, com 13 jogos pelo clube, seis deles na Série B e um gol na Copa Sul-Sudeste, segundo o Transfermarkt. Depois foi emprestado ao Athletico-PR, onde fez dez jogos na campanha do vice-campeonato da Copa Paraná e um no Brasileirão, segundo o site do FURIA Novorizontino. Voltou do empréstimo e já integra o elenco de 2027.</p>
+
+<h2>Situação a definir</h2>
+<p>Outros jogadores do grupo campeão ainda não tiveram o futuro anunciado. O clube não comunicou renovação nem saída deles.</p>
+<ul>
+  <li><strong>Gabriel Bahia (zagueiro, 28 anos):</strong> 23 jogos no ano, 18 na Série B. Era titular até se lesionar na reta final, segundo o 365Scores. Está emprestado pelo Volta Redonda até o fim de dezembro. Ao 365Scores, em 11/12, disse que não sabe se fica: "Se for para acontecer de ficar aqui, eu vou ficar com amor e carinho". Na coletiva de 28/12, Edgard Montemor disse que ele se recupera de lesão e não vai estar apto no começo do Paulistão.</li>
+  <li><strong>João Scapin (goleiro, 22 anos):</strong> 5 jogos, todos na Copa Sul-Sudeste. Continua na página oficial do elenco.</li>
+  <li><strong>Hector (meia, 21 anos):</strong> 8 jogos e 2 gols, todos na Copa Sul-Sudeste. Continua na página oficial do elenco.</li>
+  <li><strong>Lucas Ribeiro (goleiro), Paulo Henrique (goleiro), Arthur Barbosa (lateral) e Jardiel (atacante):</strong> somaram 10 jogos no ano, a maioria na Copa Sul-Sudeste. Os quatro não aparecem mais na página oficial do elenco, e o clube não falou sobre a situação deles.</li>
+</ul>
+
+<h2>Quem saiu do grupo campeão</h2>
+<p>O Placar do Mercado do portal registra 15 saídas do elenco principal desde o título: Robson, Rômulo, Patrick, Carlinhos, Iván Alvariño, Maykon Jesus, Nicolas Careca, Carlão, Hélio Borges, Vinícius Paiva, Titi Ortiz, Jhilmar Lora, Diego Mathias, Marlon e Renato Palm, que se aposentou. A ida de Patrick ao São Paulo foi confirmada pelo presidente, mas ainda falta assinar. A lista completa, com fonte e status de cada um, está no <a href="/mercado">Placar do Mercado</a>.</p>
+
+<h2>Análise do portal (opinião)</h2>
+<p>O FURIA Novorizontino manteve o que dá forma a um time. Fica o técnico, Enderson Moreira, renovado até o fim de 2027. Fica o goleiro, as duas laterais titulares, o zagueiro que estava em campo na final e o meio-campo inteiro, com Oyama, Naldi, Bianqui e Juninho. É uma escolha consciente. Na coletiva de 28/12, Enderson explicou o que queria preservar: "Uma das coisas que eu sempre imaginei é que a gente não perdesse o nosso nível de organização e competitividade que tivemos em 2026", disse, segundo o site do clube.</p>
+<p>Na nossa leitura, essa continuidade é o maior trunfo do Tigre para a largada de 2027. O Paulistão começa em 9 de janeiro, contra o Corinthians, em Itaquera, e um time que já se conhece leva vantagem numa primeira fase de oito jogos. O exemplo mais próximo vem do vizinho: o Mirassol subiu e terminou a Série A de 2025 em quarto lugar mantendo uma base e reforçando o elenco com jogadores de rodagem.</p>
+<p>O contraponto precisa ser dito com a mesma clareza. Os gols foram embora. Os 14 jogadores que seguem com contrato fizeram 36 gols em 2026, menos do que a dupla Robson e Rômulo, com 43. Juninho e Bianqui, os mais artilheiros de quem fica, com 9 gols cada, são meio-campistas. A responsabilidade de fazer gols vai cair nos reforços, como o centroavante Perotti, o meia Eduardo e o meia-atacante <a href="/noticias/vinicius-oficial-furia-novorizontino-meia-atacante-artilheiro-nautico">Vinícius</a>, anunciado em 29 de dezembro depois de ser o artilheiro do Náutico em 2026, com 12 gols, e nos nomes que o clube ainda negocia.</p>
+<p>Há também a idade. Sander tem 36 anos, Brock tem 35 e Madson, 34. Os três foram titulares na final e vão precisar de minutos controlados num ano com Paulistão, Copa do Brasil e 38 rodadas de Série A. A boa notícia é que o grupo tem jovens com contrato longo, como Diego Galo, Tavinho, Contiero e Reidiney, e o retorno de Kauan Alemão. O desafio de Enderson vai ser misturar quem já ganhou com quem chega, sem perder a identidade que levou o Tigre do sexto lugar, em julho, à taça, em novembro.</p>
+
+<h2>O que vem pela frente</h2>
+<ol class="m-linha">
+  <li><time>JAN</time><div><b>As pendências</b>A definição de Gabriel Bahia, João Scapin e Hector, e os reforços que faltam: um zagueiro em análise e mais um centroavante, segundo Montemor.</div></li>
+  <li><time>09.01</time><div><b>A estreia</b>Corinthians x FURIA Novorizontino, às 16h, em Itaquera, pela primeira rodada do Paulistão.</div></li>
+  <li><time>12.01</time><div><b>Primeiro jogo em casa</b>FURIA Novorizontino x Capivariano, às 19h, no Jorjão.</div></li>
+  <li><time>27/28.01</time><div><b>A primeira Série A</b>FURIA Novorizontino x Coritiba, no Jorjão, pela tabela básica da CBF.</div></li>
+</ol>
+
+<p>Para relembrar as campanhas, leia a <a href="/noticias/retrospectiva-2026-parte-1-paulistao-novorizontino-final-selecao-desmontada">retrospectiva do Paulistão</a> e a <a href="/noticias/retrospectiva-2026-parte-2-serie-b-novorizontino-jogos-que-decidiram-titulo">retrospectiva da Série B jogo a jogo</a>. Quem chega e o que falta estão na matéria <a href="/noticias/elenco-furia-novorizontino-2027-quem-fica-quem-chega-o-que-falta">elenco 2027: quem fica, quem chega e o que falta</a>, e o que Enderson disse na coletiva está em <a href="/noticias/enderson-furia-novorizontino-manteve-60-elenco-preparacao-longa">Enderson e os 60% do elenco mantidos</a>. E para escalar os campeões que ficaram, entre no <a href="/tigre-fc">Tigre FC</a>.</p>
+
+<p class="m-credito">Fontes: Transfermarkt (estatísticas da temporada 2026 por competição e contratos, consultados em 27/12/2026); site oficial do FURIA Novorizontino (página do elenco e reapresentação de 16/12/2026; apresentação de Sander, 03/04/2026); ge (renovação de Luís Oyama, 11/12/2025; Sander, 26/03/2026; Matheus Bianqui, 9 gols em 2026); ogol (renovação de Matheus Bianqui, dezembro de 2026); site oficial do clube e coletiva de Enderson Moreira e Edgard Montemor (28/12/2026); 365Scores (entrevista de Gabriel Bahia, 11/12/2026); Orb Sports (Novorizontino 4 x 0 Palmeiras, 20/01/2026); Agência Futebol Interior (Novorizontino 5 x 1 Ponte Preta, 12/10/2026); perfil oficial do clube (Londrina 1 x 4 Novorizontino, 26/07/2026); FPF (Paulistão 2026); Edgard Montemor, em entrevista exclusiva ao portal; Placar do Mercado do Portal O Novorizontino. Análise: Portal O Novorizontino. Fotos: Divulgação/FURIA Novorizontino. Arte: Portal O Novorizontino.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA. Os números de estatísticas podem variar entre fontes; o portal usou o Transfermarkt como base única para comparar todos os jogadores.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: 'estatica-quem-fica-campeoes-2027',
+    titulo: 'FURIA Novorizontino: quem fica do time campeão e como foi o ano de cada um',
+    slug: 'quem-fica-elenco-campeao-serie-b-furia-novorizontino-2027-ano-de-cada-um',
+    categoria: 'Elenco',
+    resumo_ia: 'Doze campeões da Série B têm a permanência confirmada para 2027, com Matheus Bianqui renovado até 2029, e mais dois aparecem com contrato no Transfermarkt. Veja jogos, gols, assistências e os momentos de 2026 de cada um, de Jordi a Juninho, e quem ainda está indefinido.',
+    titulo_seo: 'Quem fica no FURIA Novorizontino em 2027: o ano de cada campeão',
+    descricao_seo: 'Quem do elenco campeão da Série B segue no FURIA Novorizontino em 2027: contrato, jogos, gols e assistências de 2026 de cada jogador, e quem está indefinido.',
+    palavras_chave: ['elenco FURIA Novorizontino 2027', 'quem fica Novorizontino', 'Novorizontino campeão Série B 2026', 'Juninho Novorizontino', 'Luís Oyama', 'Jordi Novorizontino', 'Matheus Bianqui', 'Léo Naldi', 'renovações Novorizontino 2027', 'Novorizontino Série A 2027'],
+    faq: [
+      { pergunta: 'Quem do elenco campeão da Série B segue no FURIA Novorizontino em 2027?', resposta: 'Têm a permanência confirmada pelo clube ou contrato em vigor Jordi, César, Madson, Sander, Eduardo Brock, Luís Oyama, Juninho, Léo Naldi, Matheus Bianqui, Diego Galo, Tavinho e Ronald Barcellos. O Transfermarkt registra contrato também para Reidiney e Miguel Contiero.' },
+      { pergunta: 'Quem mais jogou pelo Novorizontino em 2026?', resposta: 'Juninho, com 51 jogos na temporada, segundo o Transfermarkt. Em minutos, o primeiro entre os que ficam é Luís Oyama, com 3.911.' },
+      { pergunta: 'O Matheus Bianqui vai ficar no FURIA Novorizontino?', resposta: 'Sim. O clube oficializou a renovação em definitivo até dezembro de 2029, segundo o ogol. Ele estava emprestado pelo Coritiba e fez 9 gols em 43 jogos em 2026.' },
+      { pergunta: 'Quem ainda não tem a situação definida para 2027?', resposta: 'Gabriel Bahia, emprestado pelo Volta Redonda até dezembro e em recuperação de lesão, João Scapin e Hector, que seguem na página oficial do elenco, e Lucas Ribeiro (goleiro), Paulo Henrique, Arthur Barbosa e Jardiel, que não aparecem mais nela. O clube não comunicou renovação nem saída deles.' },
+    ],
+    enquete: { pergunta: 'Quem foi o melhor do ano entre os campeões que ficaram?', opcoes: ['Juninho', 'Luís Oyama', 'Jordi', 'Léo Naldi', 'Matheus Bianqui'] },
+    conteudo: QUEM_FICA_CAMPEOES.trim(),
+    autor_ia: 'Redação O Novorizontino',
+    imagem_capa: '/img/materias/quem-fica-elenco-campeao-serie-b-furia-novorizontino-2027-ano-de-cada-um.webp',
+    capa_mobile: '/img/materias/quem-fica-elenco-campeao-serie-b-furia-novorizontino-2027-ano-de-cada-um-mobile.webp',
+    credito_capa: 'Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino',
+    criado_em: '2026-12-30T22:00:00-03:00',
+    fonte_nome: 'Transfermarkt; site oficial do FURIA Novorizontino; coletiva de 28/12; ogol; ge; 365Scores; Orb Sports; Agência Futebol Interior; FPF',
+    fonte_url: 'https://www.transfermarkt.com.br/gremio-novorizontino/leistungsdaten/verein/37474/reldata/%262025/plus/1',
+  },
+
   {
     id: "estatica-galinhas-novo-horizonte-ibge",
     titulo: "Polonês diz que terra do FURIA Novorizontino tem mais galinhas que gente",
