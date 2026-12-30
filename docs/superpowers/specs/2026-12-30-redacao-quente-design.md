@@ -1,6 +1,8 @@
 # Redação Quente (30/12/2026)
 
-> **Mudança no mesmo dia (Felipe):** nada é publicado sozinho. Modos: desligada e rascunhos; portal, X e e-mail dependem da aprovação dele. TNT Sports entrou na lista, e quando o Radar traz só um portal o sistema procura a confirmação nos outros.
+> **Decisão final (30/12, 8h15):** o Felipe pediu de volta a publicação sozinha. Modos: desligada, rascunhos e sozinha (padrão), com freio próprio.
+>
+> **Antes disso (Felipe):** nada é publicado sozinho. Modos: desligada e rascunhos; portal, X e e-mail dependem da aprovação dele. TNT Sports entrou na lista, e quando o Radar traz só um portal o sistema procura a confirmação nos outros.
 
 **Por quê:** o Felipe quer que a Redação publique sozinha a notícia muito quente confirmada por grandes portais.
 

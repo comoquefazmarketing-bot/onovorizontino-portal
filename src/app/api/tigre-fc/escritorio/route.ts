@@ -1,7 +1,7 @@
 // Escritório dos agentes (só admin). GET: status ao vivo dos robôs do site + direções salvas.
 // POST { acao: 'direcao', agente, texto } | { acao: 'concluir' | 'apagar', id } | { acao: 'radar-varrer' | 'duda-resumo' }.
 // Lido só quando a página abre ou o chefe toca em "Atualizar" (sem polling). Nada aqui publica ou envia para fora.
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
 import { randomBytes } from 'node:crypto';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';
 import { painelDuda, montarResumo, avisarResponsavel } from '@/lib/tigre-fc/duda';
@@ -18,6 +18,7 @@ import { kv, kvPipeline, kvDisponivel } from '@/lib/kv';
 import { dentroDoLimite } from '@/lib/seguranca';
 import { AGENTES } from '@/data/escritorio';
 import { sql } from '@/lib/db';
+import { cuidarDoQuadro } from '@/lib/quadro';
 import { garantirMetricas, META_ESTREIA } from '@/lib/metricas';
 import { todasMaterias } from '@/lib/materias-auto';
 import { lerItensMesa, lerRelatoriosMesa, lerRondasMesa } from '@/lib/escritorio-relatorios';
@@ -203,6 +204,7 @@ export async function POST(req: NextRequest) {
       // Triagem na hora: pergunta sai respondida; tarefa ganha o plano e segue para o Claude.
       const triada = await acionar(await triar(d));
       anunciar([triada]);
+      if (!triada.feita && !triada.acionadaEm) after(() => cuidarDoQuadro([triada.id]).catch((e) => console.warn('[quadro]', String((e as Error).message).slice(0, 160))));
       return NextResponse.json({ ok: true, direcao: triada, texto: triada.resposta ? `${triada.por}: ${triada.resposta}${avisoExecucao(triada)}` : `Anotada no quadro.${avisoExecucao(triada)}` });
     }
     if (c.acao === 'concluir' || c.acao === 'apagar') {

@@ -42,7 +42,7 @@ Na fase 1 não existe código que execute N3 ou N4 pela rede.
 matéria de anúncio oficial pelo Igor, matéria de resultado no apito final, newsletter, push e resposta automática do suporte.
 O Termômetro não publica sozinho desde 23/12/2026.
 
-**Redação Quente (30/12/2026):** escreve rascunhos de notícia confirmada por 2 grandes portais e segue a N3: só publica com a aprovação do Felipe no painel do Radar. Regras em `src/lib/quente-regras.ts`; respeita a pausa do setor `redacao`.
+**Exceção à N3, Redação Quente (30/12/2026, pedido do Felipe):** publica sozinha notícia consumada confirmada por 2 grandes portais. Regras em `src/lib/quente-regras.ts`. Freio próprio: uma pausa da rede feita antes de ligar não a segura; uma pausa nova segura.
 
 ## Pausar
 

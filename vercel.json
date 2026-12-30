@@ -41,6 +41,10 @@
     {
       "path": "/api/cron/redacao-quente",
       "schedule": "*/15 * * * *"
+    },
+    {
+      "path": "/api/cron/quadro",
+      "schedule": "*/15 * * * *"
     }
   ],
   "git": {

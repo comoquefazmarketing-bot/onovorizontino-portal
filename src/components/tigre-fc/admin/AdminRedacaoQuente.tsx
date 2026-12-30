@@ -1,11 +1,12 @@
 'use client';
-// Redação Quente: rascunhos de notícia confirmada. O Felipe lê, aprova (só assim vai ao ar) e pode tirar do ar.
+// Redação Quente: rascunhos de notícia confirmada. Publica sozinha ou espera o toque do Felipe, e ele pode tirar do ar.
 import { useCallback, useEffect, useState } from 'react';
 import type { ModoQuente, PainelQuente } from '@/lib/redacao-quente';
 
 const MODOS: { id: ModoQuente; nome: string; diz: string }[] = [
   { id: 'desligada', nome: 'Desligada', diz: 'Não escreve nem publica.' },
   { id: 'rascunhos', nome: 'Rascunhos', diz: 'Escreve e espera você aqui. Nada vai para o portal, X ou e-mail sem a sua aprovação.' },
+  { id: 'sozinha', nome: 'Publica sozinha', diz: 'Publica o que passar em todas as regras e avisa você. X e e-mail esperam 30 min.' },
 ];
 const SITUACAO: Record<string, string> = { escrevendo: 'Escrevendo', falhou: 'Tenta de novo', ensaio: 'Esperando sua aprovação', rascunho: 'Segurada para você', publicada: 'No ar', retirada: 'Fora do ar' };
 const botao = 'min-h-11 rounded-lg px-4 text-sm font-bold disabled:opacity-50';
@@ -40,11 +41,13 @@ export default function AdminRedacaoQuente({ avisar }: { avisar: (ok: boolean, t
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Modo da Redação Quente">
           {MODOS.map((m) => (
             <button key={m.id} type="button" disabled={ocupado} aria-pressed={d.modo === m.id}
-              onClick={() => (d.modo === m.id ? undefined : acao({ acao: 'modo', modo: m.id }, `Redação Quente: ${m.nome.toLowerCase()}.`))}
-              className={`${botao} ${d.modo === m.id ? 'bg-orange-300 text-black' : 'border border-white/25 text-white'}`}>{m.nome}</button>
+              onClick={() => (d.modo === m.id && !d.freada ? undefined : m.id === 'sozinha' ? doisToques('ligar', { acao: 'modo', modo: 'sozinha' }, 'Redação Quente publica sozinha.') : acao({ acao: 'modo', modo: m.id }, `Redação Quente: ${m.nome.toLowerCase()}.`))}
+              className={`${botao} ${d.modo === m.id ? 'bg-orange-300 text-black' : 'border border-white/25 text-white'}`}>{m.id === 'sozinha' && confirmar === 'ligar' ? 'Toque para confirmar' : m.nome}</button>
           ))}
         </div>
         <p className="mt-2 text-sm text-zinc-300">{MODOS.find((m) => m.id === d.modo)?.diz}</p>
+
+        {d.freada && <p role="status" className="mt-2 text-sm font-bold text-amber-200">Parada pela pausa da rede. Para voltar, toque no modo que você quer.</p>}
 
         <h3 className="mt-5 text-sm font-black text-white">Textos</h3>
         {!d.textos.length && <p className="mt-1 text-sm text-zinc-400">Nenhum texto ainda. O primeiro aparece quando uma notícia passar nas regras.</p>}

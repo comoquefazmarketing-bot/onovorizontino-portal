@@ -19,7 +19,7 @@ import CerebroAgente, { IniciativasEquipe } from './CerebroAgente';
 import { FICHAS, quemE } from '@/data/agentes-fichas';
 import { linkPermitido, type Relatorio } from '@/lib/escritorio-relatorios';
 
-type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string; setor?: string; acionadaEm?: string; execucao?: string };
+type Direcao = { id: string; agente: string; texto: string; em: string; feita: boolean; estado?: 'recebida' | 'fazendo' | 'feita' | 'precisa_voce'; resposta?: string; por?: string; atualizadaEm?: string; setor?: string; acionadaEm?: string; execucao?: string; entrega?: string };
 type StatusVivo = { status: StatusAgente; texto: string; numero?: string; link?: string; em?: string };
 type Pauta = { titulo: string; fonte: string; categoria: string; furo: boolean; termometro: number | null };
 type Leitura = { versao?: string; lidoEm: string; status: Record<string, StatusVivo>; direcoes: Direcao[]; redis: boolean; telao: Omit<Telao, 'previa'> | null; pautas?: Pauta[]; relatorios?: Relatorio[] };
@@ -661,6 +661,7 @@ function ListaDirecoes({ lista, marcar, ocupado, comNome }: { lista: Direcao[]; 
             return <span className={`mb-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-black uppercase no-underline ${E.cor}`} style={{ textDecoration: 'none' }}>{E.t}</span>; })()}
           <div className={`[overflow-wrap:anywhere] ${d.feita ? 'text-zinc-400' : ''}`}>{comNome && <b className="mr-1">{nome(d.agente)}:</b>}{d.texto}</div>
           {d.resposta && <p className="mt-2 rounded-lg bg-white p-2 text-xs text-zinc-700 [overflow-wrap:anywhere]" style={{ textDecoration: 'none' }}><b>{d.por ?? 'Equipe'}:</b> {d.resposta}</p>}
+          {d.entrega && <details className="mt-2 rounded-lg bg-white text-zinc-800"><summary className="min-h-11 cursor-pointer px-3 py-3 text-sm font-bold">Ler o documento</summary><div className="max-w-prose whitespace-pre-line px-3 pb-3 text-sm leading-relaxed [overflow-wrap:anywhere]">{d.entrega}</div></details>}
           <div className="mt-2 flex items-center gap-3 text-[10px] font-black uppercase text-zinc-500">
             <span>{fmt(d.em)}</span>
             {(() => { const sup = supervisorDe(d.setor ?? AGENTES.find((x) => x.id === d.agente)?.setor ?? 'redacao'); return sup && !d.feita ? <span className="rounded-full bg-black px-2 py-0.5 text-yellow-300">★ Com {sup.nome}</span> : null; })()}

@@ -1,5 +1,5 @@
 // Cron da Vercel, a cada 15 min: notícia muito quente confirmada por grandes portais. Exige CRON_SECRET (falha fechada).
-// Só escreve o rascunho: quem publica é o Felipe, no painel do Radar.
+// Publica sozinha ou deixa rascunho, conforme o modo que o Felipe escolheu no painel do Radar.
 import { NextRequest, NextResponse } from 'next/server';
 import { cronConfere } from '@/lib/seguranca';
 import { naFaixa } from '@/lib/tigre-fc/automacao';
