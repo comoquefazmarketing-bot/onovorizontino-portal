@@ -21,5 +21,10 @@
 ## Limites
 - Nível dá mais memória e mais espaço para propor, **nunca** mais autonomia. Publicar, enviar, gastar e apagar seguem as regras da rede.
 - Sem dado, aparece "sem medição". Nota nunca é inventada; o número vem do banco, nunca da IA.
-- Avaliação às 5h, em lotes de 5 agentes (3 chamadas de IA por noite). Às 8h, repete só quem ficou sem análise.
+- Avaliação às 5h, em lotes de 5 agentes (4 chamadas de IA por noite). Às 8h, repete só quem ficou sem análise.
 - Nada aparece no `/escritorio` público.
+
+## Etapa 2 (30/12): Conteúdo, Apuração e Diretoria
+- 29 agentes, 8 lotes por noite, dois por vez.
+- Quem trabalha pelas rotinas do Claude também lê a própria última ronda e entrega. De Nina e Pedro vão só título genérico e hora: o resumo pode citar agenda e e-mails.
+- Comentário do Instagram entra só como contagem. Nati e Zeca analisam mesmo com o envio desligado.

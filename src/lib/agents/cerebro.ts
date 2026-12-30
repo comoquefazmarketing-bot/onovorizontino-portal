@@ -135,8 +135,8 @@ export async function avaliarEquipe(): Promise<{ dia: string; medidos: number; a
   let analisados = 0, novas = 0;
   const faltaram: string[] = [];
   const inicio = Date.now();
-  for (const lote of lotes) {
-    if (Date.now() - inicio > 170_000) { faltaram.push(...lote); continue; } // a chamada das 8h completa
+  const analisar = async (lote: string[]) => {
+    if (Date.now() - inicio > 170_000) { faltaram.push(...lote); return; } // a chamada das 8h completa
     const r = await perguntarJson<{ analises?: Analise[] }>(
       `Você conduz a autoavaliação da madrugada de agentes de IA do Portal O Novorizontino, portal independente da torcida, e do fantasy Tigre FC. Escreva por cada um, com a voz e o olhar próprios dele; dois agentes nunca dizem a mesma coisa.
 ${REGRAS}
@@ -173,7 +173,15 @@ INICIATIVAS ABERTAS: ${dele(abertas).map((x) => x.titulo).join('; ') || 'nenhuma
       await sqlTransacao(qs);
       analisados++;
     }
-  }
+  };
+  // Dois lotes por vez: cabe no tempo da rota sem estourar o limite por minuto da IA. Um lote que falha não derruba os outros
+  const fila = [...lotes];
+  await Promise.all([0, 1].map(async () => {
+    for (let lote = fila.shift(); lote; lote = fila.shift()) {
+      const atual = lote;
+      await analisar(atual).catch((e) => { console.warn(`[cerebro] lote: ${String((e as Error)?.message ?? e).slice(0, 160)}`); faltaram.push(...atual); });
+    }
+  }));
   return { dia, medidos: pendentes.length, analisados, iniciativas: novas, faltaram };
 }
 const vagaDe = (id: string, nivel: number, abertas: { agente?: string | null }[]) => Math.max(0, NIVEIS[nivel].abertas - abertas.filter((x) => x.agente === id).length);

@@ -2,6 +2,12 @@
 // Nada aqui leva nome, e-mail ou texto de torcedor para a IA: só contagens. Manchete do Radar é dado público de fora.
 import { sql, type Linha } from '@/lib/db';
 import { todasMaterias } from '@/lib/materias-auto';
+import { kv } from '@/lib/kv';
+import { AGENTES } from '@/data/escritorio';
+import { META_ESTREIA } from '@/lib/metricas';
+import { K_DIRECOES, lerDirecoes } from '@/lib/escritorio-fila';
+import { garantirIg } from '@/lib/social/instagram';
+import { lerItensMesa, lerRelatoriosMesa, lerRondasMesa } from '@/lib/escritorio-relatorios';
 
 export type Leitura = { valor: number | null; fatos: string[] };
 
@@ -28,6 +34,27 @@ const proximoJogo = async () => {
 const ativosOntem = (extra = '') => `SELECT count(DISTINCT u.id) AS v FROM tfc_xp_eventos x JOIN tfc_usuarios u ON u.id = x.usuario_id WHERE ${GENTE} AND ${diaDe('x.criado_em')} = ${ONTEM} ${extra}`;
 const pautas = (faixas: string) => sql(`SELECT titulo, fonte, termometro, faixa FROM tfc_radar WHERE relevante AND categoria <> 'base' AND status <> 'descartado' AND publicado_slug IS NULL
   AND faixa IN (${faixas}) AND COALESCE(publicado_em, encontrado_em) > now() - interval '4 days' ORDER BY termometro DESC NULLS LAST LIMIT 10`);
+
+const semana = () => um(`SELECT (SELECT sum(pageviews) FROM tfc_visitas WHERE dia > ${ONTEM} - 7 AND dia <= ${ONTEM}) AS pv, (SELECT count(DISTINCT visitante) FROM tfc_visitas_unicos WHERE dia > ${ONTEM} - 7 AND dia <= ${ONTEM}) AS un`);
+/** Instagram: só contagens; o texto dos comentários não vai para a IA daqui. Ofensa fica fora da conta. */
+const comentarios = () => garantirIg().then(() => um(`SELECT count(*) AS total, count(*) FILTER (WHERE resposta_status = 'enviada') AS respondidos, count(*) FILTER (WHERE resposta_status = 'aguarda') AS esperam,
+  count(*) FILTER (WHERE direct_status = 'enviado') AS convites FROM ig_comentarios WHERE comentado_em > now() - interval '7 days' AND COALESCE(tipo, '') <> 'ofensa'`));
+/** Redis fora do ar estoura aqui e vira "sem medição", em vez de "nenhuma direção". */
+const direcoes = async () => (await kv(['HLEN', K_DIRECOES]), await lerDirecoes()).filter((d) => !d.feita);
+const hora = (iso: string) => new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+/** Mesa do Felipe (Edge Config), lida uma vez por minuto: na madrugada, vários agentes olham a mesma. */
+let guardada: { em: number; itens: Promise<Record<string, unknown>> } | null = null;
+const mesa = () => { if (!guardada || Date.now() - guardada.em > 60_000) guardada = { em: Date.now(), itens: lerItensMesa() }; return guardada.itens; };
+/** O resumo da manhã e os check-ins podem citar agenda e e-mails do Felipe: para a IA vão só título e hora. */
+const PRIVADOS = new Set(['brief', 'checkins']);
+/** Última ronda e última entrega de quem trabalha pelas rotinas do Claude. */
+async function entregas(id: string): Promise<string[]> {
+  if (AGENTES.find((a) => a.id === id)?.ala !== 'claude') return [];
+  const itens = await mesa(), ronda = (await lerRondasMesa(AGENTES, itens)).get(id), rel = (await lerRelatoriosMesa(AGENTES, itens)).find((r) => r.agente === id);
+  const so = PRIVADOS.has(id);
+  return [ronda ? `Sua última ronda: ${hora(ronda.em)}${ronda.resumo && !so ? `, ${ronda.resumo}` : ''}.` : '', rel ? `Sua última entrega: ${hora(rel.em)}, ${so ? 'resumo entregue' : `"${rel.titulo}". ${rel.resumo.slice(0, 400)}`}` : ''].filter(Boolean);
+}
 
 export const LEITURAS: Record<string, () => Promise<Leitura>> = {
   async duda() {
@@ -135,12 +162,96 @@ export const LEITURAS: Record<string, () => Promise<Leitura>> = {
     return { valor: n(v.v), fatos: [p, v.v === null || v.v === undefined ? 'Ainda não houve leitura de matéria "Quem escalar" ontem.' : `Leituras das dicas ontem: ${v.v}.`,
       `Números recentes dos atletas: ${lista(l, (x) => `${x.atleta_id}: ${x.jogos} jogo(s), ${x.gols} gol(s), ${x.assist} assistência(s)`)}.`] };
   },
+  // ── Conteúdo e Audiência ──
+  async canal() {
+    const m = await recentes(3), dia = (d: string) => new Date(d).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }), ontem = dia(new Date(Date.now() - 864e5).toISOString());
+    const temas = new Map<string, number>(); for (const x of await recentes(7)) temas.set(x.categoria, (temas.get(x.categoria) ?? 0) + 1);
+    return { valor: m.filter((x) => dia(x.criado_em) === ontem).length, fatos: [`Matérias em 3 dias: ${m.slice(0, 10).map((x) => `"${x.titulo}" (${x.categoria})`).join('; ') || 'nenhuma'}.`,
+      `Assuntos em 7 dias: ${[...temas].sort((a, b) => b[1] - a[1]).map(([t, q]) => `${t} (${q})`).join('; ') || 'nenhum'}.`] };
+  },
+  async bomdia() {
+    const [r, l] = await Promise.all([
+      um(`SELECT (SELECT count(*) FROM tfc_newsletter WHERE ativo) AS ativos, (SELECT count(*) FROM tfc_newsletter WHERE ativo AND criado_em > now() - interval '7 days') AS novos,
+        (SELECT count(*) FROM tfc_news_campanhas WHERE dia = ${ONTEM}) AS campanhas, (SELECT count(DISTINCT e.email) FROM tfc_news_envios e JOIN tfc_newsletter n ON n.email = e.email AND n.ativo WHERE ${diaDe('e.enviado_em')} = ${ONTEM}) AS receberam`),
+      sql(`SELECT c.tipo, c.assunto, to_char(c.dia, 'DD/MM') AS d, (SELECT count(*) FROM tfc_news_envios e WHERE e.campanha = c.id) AS n FROM tfc_news_campanhas c ORDER BY c.criado_em DESC LIMIT 6`)]);
+    return { valor: Number(r.campanhas) ? pct(r.receberam, r.ativos) : null, fatos: [`Inscritos ativos: ${r.ativos}, ${r.novos} novos em 7 dias. Ontem: ${r.campanhas} campanha(s) e ${r.receberam} pessoa(s) alcançada(s).`,
+      `Últimos envios: ${lista(l, (x) => `${x.d} ${x.tipo}: "${x.assunto ?? 'sem assunto'}" (${x.n} envios)`)}.`, 'Abertura e clique do e-mail não são medidos.'] };
+  },
+  async x() {
+    const [v, l] = await Promise.all([um(`SELECT COALESCE(sum(entradas) FILTER (WHERE origem = 'x'), 0) AS x, count(*) AS n, sum(entradas) AS total FROM tfc_visitas_origem WHERE dia = ${ONTEM}`),
+      sql(`SELECT caminho, sum(entradas) AS n FROM tfc_visitas_entradas WHERE origem = 'x' AND dia > ${ONTEM} - 7 GROUP BY caminho ORDER BY 2 DESC LIMIT 6`)]);
+    return { valor: Number(v.n) ? n(v.x) : null, fatos: [Number(v.n) ? `Ontem o X trouxe ${v.x} de ${v.total} entradas no portal.` : 'Ontem não há registro de origem das visitas.', `Páginas em que o X mais trouxe gente em 7 dias: ${lista(l, (x) => `${x.caminho} (${x.n})`)}.`] };
+  },
+  async nati() {
+    const r = await comentarios(), l = await sql(`SELECT COALESCE(tipo, 'sem tipo') AS tipo, count(*) AS n FROM ig_comentarios WHERE comentado_em > now() - interval '7 days' GROUP BY 1 ORDER BY 2 DESC`);
+    return { valor: pct(r.respondidos, r.total), fatos: [`Comentários em 7 dias: ${r.total}, ${r.respondidos} respondidos e ${r.esperam} esperando o ok do Felipe.`, `Por tipo: ${lista(l, (x) => `${x.tipo} (${x.n})`)}.`] };
+  },
+  async zeca() {
+    const r = await comentarios(), c = await um(`SELECT count(*) AS n FROM ig_convidados`);
+    return { valor: pct(r.convites, r.total), fatos: [`Comentários em 7 dias: ${r.total}; ${r.convites} viraram convite. Pessoas convidadas até hoje: ${c.n}.`, 'Quantos convidados entraram no jogo ainda não é medido.'] };
+  },
+  async fimdesemana() {
+    // Domingo mais recente já encerrado
+    const DOM = `(${ONTEM} - EXTRACT(dow FROM ${ONTEM})::int)`;
+    const [r, l] = await Promise.all([um(`SELECT sum(pageviews) FILTER (WHERE dia >= ${DOM} - 1) AS este, sum(pageviews) FILTER (WHERE dia BETWEEN ${DOM} - 8 AND ${DOM} - 7) AS antes FROM tfc_visitas WHERE dia BETWEEN ${DOM} - 8 AND ${DOM}`),
+      sql(`SELECT caminho, sum(pageviews) AS n FROM tfc_visitas_paginas WHERE dia BETWEEN ${DOM} - 1 AND ${DOM} AND caminho LIKE '/noticias/%' GROUP BY caminho ORDER BY 2 DESC LIMIT 6`)]);
+    return { valor: r.este ? pct(r.este, r.antes) : null, fatos: [`Páginas vistas no último sábado e domingo: ${r.este ?? 'sem registro'}; no fim de semana anterior: ${r.antes ?? 'sem registro'}.`, `Mais lidas no fim de semana: ${lista(l, (x) => `${x.caminho} (${x.n})`)}.`] };
+  },
+  async elenco() {
+    const [r, o, e] = await Promise.all([semana(), sql(`SELECT origem, sum(entradas) AS n FROM tfc_visitas_origem WHERE dia > ${ONTEM} - 7 GROUP BY origem ORDER BY 2 DESC LIMIT 8`),
+      sql(`SELECT caminho, sum(entradas) AS n FROM tfc_visitas_entradas WHERE dia > ${ONTEM} - 7 GROUP BY caminho ORDER BY 2 DESC LIMIT 8`)]);
+    return { valor: Number(r.un) ? pct(r.un, String(META_ESTREIA.visitantes)) : null, fatos: [`Em 7 dias: ${r.un} visitantes. Meta da semana da estreia: ${META_ESTREIA.visitantes}.`, `De onde vieram: ${lista(o, (x) => `${x.origem} (${x.n})`)}.`, `Por onde entraram: ${lista(e, (x) => `${x.caminho} (${x.n})`)}.`] };
+  },
+
+  // ── Apuração e Revisão ──
+  async noite() {
+    const [r, l, m] = await Promise.all([um(`SELECT count(*) AS total, count(resolvido_em) AS ok FROM tfc_alertas WHERE criado_em > now() - interval '7 days' AND chave NOT LIKE 'convites:%'`),
+      sql(`SELECT nivel, texto FROM tfc_alertas WHERE resolvido_em IS NULL AND chave NOT LIKE 'convites:%' ORDER BY criado_em LIMIT 6`), recentes(1)]);
+    return { valor: pct(r.ok, r.total), fatos: [`Alertas em 7 dias: ${r.total}, ${r.ok} resolvidos.`, `Ainda abertos: ${lista(l, (x) => `[${x.nivel}] ${x.texto}`)}.`, `Matérias das últimas 24 h: ${m.map((x) => `"${x.titulo}"`).join('; ') || 'nenhuma'}.`] };
+  },
+  async manha() {
+    const filtro = `relevante AND categoria <> 'base' AND status = 'novo' AND publicado_slug IS NULL AND encontrado_em > now() - interval '7 days'`;
+    const [r, l] = await Promise.all([um(`SELECT count(*) AS total, count(*) FILTER (WHERE encontrado_em < now() - interval '24 hours') AS velhas FROM tfc_radar WHERE ${filtro}`),
+      sql(`SELECT titulo, fonte, termometro FROM tfc_radar WHERE ${filtro} ORDER BY termometro DESC NULLS LAST LIMIT 8`)]);
+    return { valor: n(r.velhas), fatos: [`Notícias relevantes sem decisão em 7 dias: ${r.total}, ${r.velhas} há mais de 24 h.`, `As de maior nota: ${lista(l, (x) => `"${x.titulo}" (${x.fonte}, nota ${x.termometro ?? 'sem nota'})`)}.`] };
+  },
+  async tarde() {
+    const [r, l, m] = await Promise.all([um(`SELECT count(*) AS total, count(resolvido_em) AS ok FROM tfc_boatos WHERE prazo < now()`),
+      sql(`SELECT jogador, clube, fonte_nome, to_char(prazo AT TIME ZONE 'America/Sao_Paulo', 'DD/MM') AS ate FROM tfc_boatos WHERE status = 'aberto' ORDER BY prazo NULLS LAST LIMIT 8`),
+      sql(`SELECT titulo, fonte FROM tfc_radar WHERE relevante AND categoria = 'mercado' AND status <> 'descartado' ORDER BY encontrado_em DESC LIMIT 8`)]);
+    return { valor: pct(r.ok, r.total), fatos: [`Boatos com prazo vencido: ${r.total}, ${r.ok} resolvidos.`, `Abertos: ${lista(l, (x) => `${x.jogador} (${x.clube}, fonte ${x.fonte_nome}, prazo ${x.ate ?? 'sem data'})`)}.`, `Mercado no Radar: ${lista(m, (x) => `"${x.titulo}" (${x.fonte})`)}.`] };
+  },
+  async guinegao() {
+    const [itens, l] = await Promise.all([mesa(), sql(`SELECT titulo, fonte, oficial FROM tfc_radar WHERE titulo ILIKE '%gui neg%' AND status <> 'descartado' ORDER BY encontrado_em DESC LIMIT 8`)]);
+    const r = (await lerRondasMesa(AGENTES, itens)).get('guinegao');
+    return { valor: r ? Math.max(0, Math.round((Date.now() - Date.parse(r.em)) / 36e5)) : null, fatos: [r ? `Última ronda: ${hora(r.em)}.` : 'Sem registro de ronda.', `O que o Radar achou do caso: ${lista(l, (x) => `"${x.titulo}" (${x.fonte}${x.oficial === 't' || x.oficial === 'true' ? ', oficial' : ''})`)}.`] };
+  },
+
+  // ── Diretoria ──
+  async assessor() {
+    const [r, l, d] = await Promise.all([semana(), sql(`SELECT DISTINCT ON (agente) agente, achado, bateu FROM agente_dia WHERE achado IS NOT NULL AND dia > now() - interval '3 days' ORDER BY agente, dia DESC`), direcoes()]);
+    const dias = Math.max(0, Math.ceil((Date.parse(`${META_ESTREIA.inicio}T00:00:00-03:00`) - Date.now()) / 864e5));
+    return { valor: Number(r.pv) ? pct(r.pv, String(META_ESTREIA.paginas)) : null, fatos: [`Em 7 dias: ${r.pv ?? 0} páginas vistas e ${r.un} visitantes. Meta da semana da estreia: ${META_ESTREIA.paginas} e ${META_ESTREIA.visitantes}. Faltam ${dias} dias para ela começar.`,
+      `Direções abertas: ${d.length}.`, `Quem não bateu a própria meta: ${l.filter((x) => x.bateu === 'f' || x.bateu === 'false').map((x) => `${AGENTES.find((a) => a.id === x.agente)?.nome}: ${(x.achado ?? '').slice(0, 140)}`).join('; ') || 'ninguém, ou ainda sem análise'}.`] };
+  },
+  async brief() {
+    const velho = (em: string) => Date.now() - Date.parse(em) > 48 * 36e5;
+    const [itens, ini, dir] = await Promise.all([mesa(), sql(`SELECT titulo, criado_em < now() - interval '48 hours' AS velha FROM agente_iniciativas WHERE status = 'aberta' ORDER BY criado_em LIMIT 60`), direcoes()]);
+    const rel = (await lerRelatoriosMesa(AGENTES, itens)).filter((r) => r.precisaVoce), pede = dir.filter((d) => d.estado === 'precisa_voce');
+    const velhas = rel.filter((r) => velho(r.em)).length + pede.filter((d) => velho(d.atualizadaEm ?? d.em)).length + ini.filter((i) => i.velha === 't' || i.velha === 'true').length;
+    return { valor: Object.keys(itens).length ? velhas : null, fatos: [`Esperam o Felipe: ${rel.length} entrega(s), ${pede.length} direção(ões) e ${ini.length} iniciativa(s); ${velhas} há mais de 48 h.`,
+      `Entregas: ${rel.slice(0, 6).filter((r) => !PRIVADOS.has(r.agente)).map((r) => r.titulo).join('; ') || 'nenhuma'}.`, `Iniciativas mais antigas: ${lista(ini.slice(0, 6), (x) => x.titulo ?? '')}.`] };
+  },
+  async checkins() {
+    const d = await direcoes(), velhas = d.filter((x) => Date.now() - Date.parse(x.em) > 24 * 36e5);
+    return { valor: velhas.length, fatos: [`Direções abertas: ${d.length}, ${velhas.length} há mais de 24 h.`, `Mais antigas: ${[...velhas].reverse().slice(0, 6).map((x) => `"${x.texto.slice(0, 120)}" (${x.estado ?? 'recebida'}, desde ${hora(x.em)})`).join('; ') || 'nenhuma'}.`] };
+  },
 };
 
 /** Lê a área do agente. Banco fora do ar ou tabela ausente vira "sem medição", nunca um número. */
 export async function lerArea(id: string): Promise<Leitura> {
   const f = LEITURAS[id];
   if (!f) return { valor: null, fatos: ['Área ainda sem leitura.'] };
-  try { return await f(); }
+  try { const [r, e] = await Promise.all([f(), entregas(id).catch(() => [])]); return { ...r, fatos: [...r.fatos, ...e] }; }
   catch (e) { console.warn(`[cerebro] leitura ${id}: ${String((e as Error)?.message ?? e).slice(0, 160)}`); return { valor: null, fatos: ['Não consegui ler os dados da sua área agora: não cite números.'] }; }
 }

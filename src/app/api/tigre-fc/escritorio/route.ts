@@ -171,6 +171,8 @@ export async function GET(req: NextRequest) {
   const analises = await ultimasAnalises().catch(() => new Map<string, { em: string; achado: string }>());
   for (const [id, a] of analises) {
     if (!st[id] || st[id].status === 'escala') st[id] = { ...st[id], status: 'trabalhando', texto: `Analisou os dados ${haQuanto(a.em) ?? ''}: ${a.achado}`.slice(0, 200), em: a.em };
+    // Instagram desligado: o envio espera o Felipe, mas a análise do agente continua
+    else if ((id === 'nati' || id === 'zeca') && st[id].status === 'parado') st[id] = { ...st[id], status: 'trabalhando', texto: `Envio no Instagram desligado até você liberar · analisou os dados ${haQuanto(a.em) ?? ''}: ${a.achado}`.slice(0, 220), em: a.em };
   }
 
   return NextResponse.json({

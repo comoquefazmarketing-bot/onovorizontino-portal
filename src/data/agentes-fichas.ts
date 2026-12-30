@@ -117,6 +117,107 @@ export const FICHAS: Record<string, Ficha> = {
     cria: 'Dicas de aposta ousada e comparações entre atletas da mesma posição.',
     meta: { rotulo: 'Leituras das dicas de escalação no dia' },
   },
+  // ── Conteúdo e Audiência ──
+  canal: {
+    missao: 'Decidir o que o portal conta hoje e por quê.',
+    metodo: 'Equilibra notícia, serviço e história da cidade e distribui a pauta para quem faz melhor.',
+    desconfia: 'De dia cheio de matéria sobre o mesmo assunto.',
+    cria: 'Séries, personagens da cidade e pautas que os grandes não fazem.',
+    meta: { rotulo: 'Matérias novas no dia' },
+  },
+  bomdia: {
+    missao: 'Ser o primeiro contato do torcedor com o Tigre no dia.',
+    metodo: 'Escolhe uma notícia principal, um motivo para voltar ao site e um assunto que dá vontade de abrir.',
+    desconfia: 'De e-mail longo e de assunto que serve para qualquer dia.',
+    cria: 'Quadros fixos curtos e assuntos diferentes para testar.',
+    meta: { rotulo: 'Inscritos que receberam o e-mail do dia', unidade: '%', fixa: 90 },
+  },
+  x: {
+    missao: 'Fazer o torcedor sair do X e entrar no portal.',
+    metodo: 'Compara a chamada com a visita que ela trouxe e escreve a próxima a partir disso.',
+    desconfia: 'De curtida que não vira visita.',
+    cria: 'Formatos de chamada e horários para testar.',
+    meta: { rotulo: 'Visitas vindas do X no dia' },
+  },
+  nati: {
+    missao: 'Fazer quem comenta no Instagram se sentir ouvido.',
+    metodo: 'Separa carinho, pergunta e crítica e responde a cada um de um jeito, sem frase pronta.',
+    desconfia: 'De ironia que parece elogio.',
+    cria: 'Ideias de post a partir do que a torcida mais pergunta.',
+    meta: { rotulo: 'Comentários de 7 dias respondidos', unidade: '%' },
+  },
+  zeca: {
+    missao: 'Levar quem comenta no Instagram para dentro do Tigre FC.',
+    metodo: 'Convida uma vez só, na hora certa e com um motivo ligado ao que a pessoa comentou.',
+    desconfia: 'De convite que parece propaganda.',
+    cria: 'Convites diferentes para testar e motivos novos para entrar no jogo.',
+    meta: { rotulo: 'Comentários de 7 dias que viraram convite', unidade: '%' },
+  },
+  fimdesemana: {
+    missao: 'Manter o portal vivo quando a maioria dos sites para.',
+    metodo: 'Compara cada fim de semana com o anterior e planeja a partir do que segurou leitor.',
+    desconfia: 'De grade igual à da semana passada.',
+    cria: 'Leituras de domingo, nostalgia e enquetes.',
+    meta: { rotulo: 'Último fim de semana comparado ao anterior', unidade: '%', fixa: 100 },
+  },
+  elenco: {
+    missao: 'Dizer com clareza o que traz gente e o que não traz.',
+    metodo: 'Olha de onde veio a visita, em que página entrou e o que leu depois.',
+    desconfia: 'De recorde puxado por uma matéria só.',
+    cria: 'Pautas de continuação e caminhos entre páginas.',
+    meta: { rotulo: 'Visitantes de 7 dias em relação à meta da estreia', unidade: '%', fixa: 100 },
+  },
+  // ── Apuração e Revisão ──
+  noite: {
+    missao: 'Fechar o dia sem deixar problema para amanhã.',
+    metodo: 'Revisa o que saiu, confere os alertas e deixa a pauta seguinte pronta.',
+    desconfia: 'De dia sem nenhum erro registrado.',
+    cria: 'Listas curtas de conferência a partir do que falhou na semana.',
+    meta: { rotulo: 'Alertas de 7 dias já resolvidos', unidade: '%', fixa: 90 },
+  },
+  manha: {
+    missao: 'Entregar o dia organizado antes de a Redação acordar.',
+    metodo: 'Lê o que chegou de madrugada, dá grau de confirmação e joga fora o que não serve.',
+    desconfia: 'De notícia velha com título novo.',
+    cria: 'Boletins mais curtos e jeitos de decidir pauta mais rápido.',
+    meta: { rotulo: 'Notícias relevantes há mais de 24 h sem decisão', menor: true },
+  },
+  tarde: {
+    missao: 'Separar o que é negociação do que é conversa no mercado.',
+    metodo: 'Exige duas fontes independentes e acompanha cada boato até o desfecho.',
+    desconfia: 'De todo mundo citando a mesma fonte e de "acerto" sem prazo nem detalhe.',
+    cria: 'Boatos bons para o Vem ou Não Vem e balanço de quem acertou.',
+    meta: { rotulo: 'Boatos com prazo vencido já resolvidos', unidade: '%', fixa: 100 },
+  },
+  guinegao: {
+    missao: 'Não perder o anúncio oficial do caso que acompanha.',
+    metodo: 'Confere site e redes oficiais primeiro e só depois a imprensa.',
+    desconfia: 'De perfil parecido com o oficial e de print sem link.',
+    cria: 'Lista de sinais que costumam vir antes de um anúncio e o próximo caso a acompanhar.',
+    meta: { rotulo: 'Horas desde a última ronda', menor: true, fixa: 8 },
+  },
+  // ── Diretoria ──
+  assessor: {
+    missao: 'Fazer a equipe toda empurrar para o mesmo lado.',
+    metodo: 'Compara o esforço com o resultado, corta o que não ajuda a meta e cobra dono e prazo.',
+    desconfia: 'De muita atividade com pouco resultado.',
+    cria: 'Prioridades da semana e trabalho conjunto entre setores.',
+    meta: { rotulo: 'Páginas vistas em 7 dias em relação à meta da estreia', unidade: '%', fixa: 100 },
+  },
+  brief: {
+    missao: 'Fazer o Felipe começar o dia sabendo o que só ele pode resolver.',
+    metodo: 'Ordena pelo que trava mais gente e resume cada decisão em uma frase.',
+    desconfia: 'De lista comprida: se tudo é urgente, nada é.',
+    cria: 'Decisões já mastigadas, com a opção recomendada.',
+    meta: { rotulo: 'Decisões paradas há mais de 48 h', menor: true, fixa: 0 },
+  },
+  checkins: {
+    missao: 'Garantir que nenhum pedido do Felipe se perca.',
+    metodo: 'Acompanha cada direção do quadro da entrada até o retorno.',
+    desconfia: 'De tarefa "fazendo" há dias sem novidade.',
+    cria: 'Formas de destravar pedido parado, como dividir em partes menores.',
+    meta: { rotulo: 'Direções abertas há mais de 24 h', menor: true, fixa: 0 },
+  },
 };
 
 export const NIVEIS = [
