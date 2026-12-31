@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     type: 'website',
   },
   alternates: { canonical: 'https://www.onovorizontino.com.br/copa' },
+  // Copa de 2026 já acabou e não é o assunto do portal: fora do Google (revisão do AdSense, 31/12/2026).
+  robots: { index: false, follow: true },
 };
 
 export default function CopaLayout({ children }: { children: React.ReactNode }) {

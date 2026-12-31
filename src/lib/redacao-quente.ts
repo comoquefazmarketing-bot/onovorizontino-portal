@@ -12,6 +12,7 @@ import { perguntarJson, iaDisponivel } from '@/lib/tigre-fc/ia';
 import { MODELO_ELITE } from '@/lib/agents/elite-personas';
 import { retirarMateriaAuto, salvarMateriaAuto, todasMaterias } from '@/lib/materias-auto';
 import { pausasAtivas } from '@/lib/rede/pausa';
+import { PAUSA_ADSENSE } from '@/lib/pausa-adsense';
 import { lerFeed } from '@/lib/tigre-fc/radar';
 import { avisarResponsavel } from '@/lib/tigre-fc/duda';
 import { mesmaNoticia, palavrasChave } from '@/lib/termometro';
@@ -22,7 +23,11 @@ const K_MODO = 'redacao:quente:modo';
 /** Sem Redis ou com erro, fica desligada. */
 export async function modoQuente(): Promise<ModoQuente> {
   if (!kvDisponivel) return 'desligada';
-  try { const v = await kv(['GET', K_MODO]); return v === 'desligada' || v === 'rascunhos' ? v : 'sozinha'; } catch { return 'desligada'; }
+  try {
+    const v = await kv(['GET', K_MODO]);
+    if (v === 'desligada' || v === 'rascunhos') return v;
+    return PAUSA_ADSENSE ? 'rascunhos' : 'sozinha'; // pausa do AdSense: nada sai sozinho (src/lib/pausa-adsense.ts)
+  } catch { return 'desligada'; }
 }
 export const mudarModoQuente = (m: ModoQuente) => kvPipeline([['SET', K_MODO, m], ['SET', K_DESDE, new Date().toISOString()]]);
 const K_DESDE = 'redacao:quente:desde', LIGADA_EM = '2026-12-30T11:12:00.000Z'; // o pedido do Felipe

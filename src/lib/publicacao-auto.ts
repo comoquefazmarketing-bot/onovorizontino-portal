@@ -8,6 +8,7 @@ import { sql, garantirSchema } from '@/lib/db';
 import { perguntarJson, iaDisponivel } from '@/lib/tigre-fc/ia';
 import { salvarMateriaAuto, todasMaterias } from '@/lib/materias-auto';
 import { pausado } from '@/lib/rede/pausa';
+import { PAUSA_ADSENSE } from '@/lib/pausa-adsense';
 import type { NovoRadar } from '@/lib/tigre-fc/radar';
 
 export const autoPublicacaoLigada = () => (process.env.TERMOMETRO_AUTOPUBLICAR ?? 'on').trim().toLowerCase() !== 'off';
@@ -82,6 +83,7 @@ export async function publicarVerdes(itens: NovoRadar[], manual = false): Promis
   if (!verdes.length) return { publicado: false, motivo: 'nenhum item verde' };
   if (await pausado('redacao')) return { publicado: false, motivo: 'rede pausada' };
   if (!autoPublicacaoLigada()) return { publicado: false, motivo: 'publicação automática desligada' };
+  if (!manual && PAUSA_ADSENSE) return { publicado: false, motivo: 'pausa até a aprovação do AdSense' };
   if (!iaDisponivel) return { publicado: false, motivo: 'sem IA para escrever' };
   const h = horaSP();
   if (!manual && (h < 6 || h >= 23)) return { publicado: false, motivo: 'fora do horário (6h às 23h)' };

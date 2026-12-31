@@ -185,3 +185,7 @@ NEXT_PUBLIC_ADSENSE_SLOT_MATERIA / _SLOT_MATERIA_FIM / _SLOT_LISTA  # IDs dos bl
 ### Domínios de imagem do Next.js
 
 Hosts de imagem remota permitidos em `next.config.ts`: `placehold.co`, `whoglnpvqjbaczgnebbn.supabase.co`, `www.gremionovorizontino.com.br`. Adicione novos hosts aqui antes de usar `<Image>` com URLs externas.
+
+### Assinatura das matérias (pedido do Felipe, 31/12/2026)
+
+Matéria nova que o Felipe revisou e aprovou sai com `autor_ia: 'Felipe Makarios'`. "Redação O Novorizontino" fica só para o que é publicado de forma automática (lance a lance, resultado, notas automáticas). Nunca troque a assinatura de matéria já publicada. Enquanto `PAUSA_ADSENSE` (src/lib/pausa-adsense.ts) estiver ligada, nenhuma nota sai sozinha.
