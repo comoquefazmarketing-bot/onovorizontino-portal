@@ -8591,7 +8591,7 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     imagem_capa: "/img/materias/galinhas-novo-horizonte-o-que-o-reporter-polones-quis-dizer-furia-novorizontino.webp",
     capa_mobile: "/img/materias/galinhas-novo-horizonte-o-que-o-reporter-polones-quis-dizer-furia-novorizontino-mobile.webp",
     credito_capa: "Foto: Divulgação/FURIA Novorizontino · Captura: Meczyki.pl · Arte: Portal O Novorizontino",
-    criado_em: "2026-12-31T12:00:00-03:00",
+    criado_em: "2026-12-30T21:17:00-03:00",
     fonte_nome: "Meczyki.pl, reportagem de Piotrek Przyborowski, traduzida do polonês pelo portal",
     fonte_url: "https://www.meczyki.pl/newsy/plus/szokujacy-beniaminek-w-mocnej-lidze-takiego-klubu-jeszcze-tam-nie-bylo/321222",
   },
