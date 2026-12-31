@@ -1,5 +1,5 @@
-// Prévia do link das páginas do Tigre FC sem arte própria (1200×630, JPEG leve): chamada do jogo, escudos e
-// quantos torcedores já estão na disputa. ?tema=escalar muda a chamada para a escalação da rodada.
+// PrÃ©via do link das pÃ¡ginas do Tigre FC sem arte prÃ³pria (1200Ã—630, JPEG leve): chamada do jogo, escudos e
+// quantos torcedores jÃ¡ estÃ£o na disputa. ?tema=escalar muda a chamada para a escalaÃ§Ã£o da rodada.
 import { NextRequest } from 'next/server';
 import sharp from 'sharp';
 import { minhaPosicaoXp } from '@/lib/tigre-fc/jogador';
@@ -24,17 +24,17 @@ export async function GET(req: NextRequest) {
       <Faixas largura={1200} topo={-70} inclinacao={-6} />
       <div style={{ position: 'absolute', right: -120, top: 80, width: 700, height: 700, borderRadius: 999, background: 'radial-gradient(circle, rgba(245,196,0,.22) 0%, rgba(245,196,0,0) 70%)', display: 'flex' }} />
       <div style={{ display: 'flex', flexDirection: 'column', width: 680, padding: '100px 0 0 60px' }}>
-        <span style={{ fontSize: 22, letterSpacing: 5, color: GOLD }}>{escalar ? 'TIGRE FC · RODADA' : 'TIGRE FC · TEMPORADA 2027'}</span>
+        <span style={{ fontSize: 22, letterSpacing: 5, color: GOLD }}>{escalar ? 'TIGRE FC Â· RODADA' : 'TIGRE FC Â· TEMPORADA 2027'}</span>
         <span style={{ fontFamily: 'Anton', fontSize: 104, lineHeight: 1, marginTop: 14 }}>{escalar ? 'ESCALA' : 'O FANTASY'}</span>
         <span style={{ fontFamily: 'Anton', fontSize: 104, lineHeight: 1, color: GOLD }}>{escalar ? 'SEU TIGRE' : 'DO TIGRE'}</span>
-        <span style={{ fontSize: 30, color: '#d4d4d8', marginTop: 20, lineHeight: 1.3 }}>Escala, crava o placar e sobe de patente. Grátis, não é aposta.</span>
+        <span style={{ fontSize: 30, color: '#d4d4d8', marginTop: 20, lineHeight: 1.3 }}>Escala, crava o placar e sobe de patente. GrÃ¡tis, nÃ£o Ã© aposta.</span>
         {total > 0 && <span style={{ fontSize: 24, letterSpacing: 3, color: '#a1a1aa', marginTop: 18 }}>{`${n(total)} TORCEDORES NA DISPUTA`}</span>}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 1, paddingRight: 30 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {escudos && <img src={escudos} width={456} height={204} alt="" />}
       </div>
-      <Rodape chamada={escalar ? 'Duvido você cravar o placar!' : 'Vem pro Tigre FC!'} endereco="onovorizontino.com.br/tigre-fc" />
+      <Rodape chamada={escalar ? 'Duvido vocÃª cravar o placar!' : 'Vem pro Tigre FC!'} endereco="onovorizontino.com.br/tigre-fc" />
     </div>,
     f,
   );
