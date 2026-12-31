@@ -8574,7 +8574,72 @@ const GALINHAS_CONTEXTO_REPORTER_POLONES = `
 </div>
 `;
 
+const OPINIAO_GALINHA_DAVI_GOLIAS = `
+<p class="m-credito">Opinião · texto assinado por Felipe Makarios, fundador e jornalista responsável pelo Portal O Novorizontino · trechos do Meczyki.pl traduzidos do polonês pelo portal · Foto de capa: arquivo pessoal/Felipe Makarios</p>
+
+<p>Bastou uma galinha. Uma frase de um repórter polonês e uma arte com galinhas no gramado do Jorjão, e Novo Horizonte ganhou o assunto da semana. Teve quem riu, teve quem se ofendeu, teve quem achou que o portal estava zombando da própria cidade.</p>
+
+<p>Eu entendo o incômodo. Quem é daqui cresceu ouvindo que a cidade é pequena demais, que "não tem nada", que time de interior não chega a lugar nenhum. A gente aprendeu a se defender antes mesmo de ser atacado. Só que, desta vez, ninguém atacou. E é sobre isso que eu quero falar.</p>
+
+<h2>Uma frase não é a matéria inteira</h2>
+<p>A frase que causou tudo abre a reportagem do Meczyki.pl, site esportivo da Polônia que me ouviu para contar a história do FURIA Novorizontino. Na tradução do portal, ela diz: "Na cidade deles há duas vezes mais galinhas do que gente".</p>
+
+<p>Agora, leia o resto do parágrafo, que quase ninguém leu: "Faltam, em compensação, rede hoteleira e aeroporto. Isso não impediu, porém, que o Novorizontino virasse o símbolo de Novo Horizonte. O recém-promovido à Série A brasileira se prepara para a estreia na elite e mostra aos gigantes de lá o quanto valem a constância e o trabalho duro".</p>
+
+<p>Percebe a diferença? A galinha é o começo da frase. O fim é um elogio. Quem parou na primeira linha leu uma piada. Quem leu até o fim leu uma homenagem.</p>
+
+<p>A gente vive o tempo da chamada. Lê o título, vê a arte, já sente, já comenta, já compartilha. E o texto, que é onde está o sentido, fica para trás. Isso não é culpa de ninguém de Novo Horizonte em especial; é o jeito como todo mundo está consumindo informação. Mas é exatamente por isso que vale parar um minuto e ler. Uma frase e uma galinha não podem virar um causo maior do que a história que elas estão contando.</p>
+
+<h2>Por que um polonês falaria de galinhas</h2>
+<p>Pense no trabalho do repórter. Ele escreve para leitores na Polônia, que nunca ouviram falar de Novo Horizonte. Como explicar a alguém do outro lado do mundo o tamanho de uma cidade de 40 mil habitantes no interior de São Paulo?</p>
+
+<p>Ele podia ter escrito "cidade pequena", e ninguém lembraria. Escolheu uma imagem. É um recurso de linguagem, uma comparação excêntrica, sim, mas que cumpre o papel: o leitor europeu entende na hora que está diante de um lugar muito menor do que os centros do futebol brasileiro. E o dado nem foi inventado por ele: saiu de um perfil da cidade publicado pelo ge em novembro, que citava cerca de 91 mil galinhas e frangos de corte, e já rodava o mundo em inglês num vídeo do perfil The Sweeper.</p>
+
+<p>Fui um dos entrevistados e li a reportagem inteira. Na minha leitura, não há tom pejorativo em nenhuma linha. A cidade pequena aparece como cenário de uma história de superação. O próprio título chama o Tigre de "recém-promovido chocante" e diz que "nunca houve um clube assim" na Série A.</p>
+
+<h2>Davi contra Golias</h2>
+<p>É a história mais antiga do esporte, e talvez a mais bonita: o pequeno que enfrenta o gigante. Para essa história funcionar, alguém precisa mostrar o tamanho do pequeno. Foi o que a galinha fez.</p>
+
+<p>Novo Horizonte é, segundo o ge, a menor cidade a receber a Série A em 43 anos. Não tem aeroporto. Tem poucos hotéis. E mesmo assim o clube daqui subiu sete vezes em 14 anos, ganhou a Série B de 2026 e vai receber Flamengo, Palmeiras e Corinthians no Jorjão. Isso não é motivo de vergonha. É exatamente o que faz a nossa história interessar a um jornalista na Polônia.</p>
+
+<p>Um clube de cidade grande na Série A não vira reportagem na Europa. Um clube de uma cidade com mais galinhas do que moradores, vira. A galinha não diminui o Tigre. Ela mede o tamanho do salto.</p>
+
+<h2>Orgulho, e não ofensa</h2>
+<p>Eu queria que a gente olhasse para esta semana com outros olhos. O nome do Tigre está sendo escrito em polonês. Um site da Europa precisou de um texto longo, com três entrevistados no Brasil e na Polônia, para explicar aos leitores de lá o que está acontecendo aqui. Isso é inédito para Novo Horizonte.</p>
+
+<p>Se é para levar alguma coisa a sério, que seja isso: a cidade que muita gente acha pequena demais está na boca do futebol mundial. E está por mérito de um trabalho de anos, de uma família que acreditou no futebol daqui e de uma torcida que veste amarelo e preto todo fim de semana.</p>
+
+<p>Pode rir da galinha. Eu ri. Mas depois leia o texto inteiro, olhe para onde o nome da nossa cidade chegou e sinta orgulho. Davi nunca teve vergonha de ser pequeno. Foi justamente isso que fez a vitória dele ser lembrada até hoje.</p>
+
+<p><strong>Felipe Makarios</strong><br>Fundador e jornalista responsável pelo Portal O Novorizontino</p>
+
+<div class="m-painel">
+  <p><strong>Sobre este texto</strong></p>
+  <p>Este é um artigo de opinião e expressa a visão do autor. Felipe Makarios é um dos entrevistados da reportagem do Meczyki.pl citada aqui. Fontes dos fatos: Meczyki.pl, reportagem de Piotrek Przyborowski (página datada de 25/12/2026), com trechos traduzidos do polonês pelo portal; ge, "Metade do Maracanã: conheça Novo Horizonte, a menor cidade da Série A" (9/11/2026); The Sweeper, no X (3/12/2026). Leia também <a href="/noticias/galinhas-novo-horizonte-o-que-o-reporter-polones-quis-dizer-furia-novorizontino">o que o repórter polonês quis dizer</a> e <a href="/noticias/furia-novorizontino-polonia-meczyki-reportagem-portal-o-novorizontino">a matéria completa sobre a reportagem</a>. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA.</p>
+</div>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-opiniao-galinha-davi-golias",
+    titulo: "Opinião: a galinha, o polonês e Davi contra Golias",
+    slug: "opiniao-galinha-polones-davi-golias-felipe-makarios-furia-novorizontino",
+    categoria: "Torcida",
+    resumo_ia: "Artigo de opinião de Felipe Makarios, fundador do Portal O Novorizontino, sobre a polêmica das galinhas: uma frase não é a matéria inteira, a comparação do repórter polonês foi um recurso para explicar a cidade aos europeus e a história do FURIA Novorizontino é de Davi contra Golias.",
+    titulo_seo: "Opinião: a galinha, o polonês e Davi contra Golias",
+    descricao_seo: "Felipe Makarios escreve sobre a frase das galinhas do Meczyki.pl: leia além da chamada, entenda a comparação e sinta orgulho de onde chegou o nome do Tigre.",
+    palavras_chave: ["opinião", "Felipe Makarios", "galinhas Novo Horizonte", "FURIA Novorizontino", "Meczyki.pl", "Davi contra Golias", "Novo Horizonte", "Novorizontino Polônia"],
+    faq: [{"pergunta": "Quem escreveu este artigo?", "resposta": "Felipe Makarios, fundador e jornalista responsável pelo Portal O Novorizontino, que foi um dos entrevistados da reportagem do Meczyki.pl."}, {"pergunta": "O repórter polonês ofendeu Novo Horizonte?", "resposta": "Na leitura do autor, não. O parágrafo da frase das galinhas termina dizendo que o Novorizontino virou símbolo da cidade e mostra aos gigantes o valor da constância e do trabalho duro."}],
+    enquete: {"pergunta": "A frase das galinhas foi zoação ou elogio?", "opcoes": ["Zoação", "Elogio", "Os dois", "Nem liguei"]},
+    conteudo: OPINIAO_GALINHA_DAVI_GOLIAS.trim(),
+    autor_ia: "Felipe Makarios",
+    imagem_capa: "/img/materias/opiniao-galinha-polones-davi-golias-felipe-makarios-furia-novorizontino.webp",
+    capa_mobile: "/img/materias/opiniao-galinha-polones-davi-golias-felipe-makarios-furia-novorizontino-mobile.webp",
+    credito_capa: "Foto: arquivo pessoal/Felipe Makarios · Arte: Portal O Novorizontino",
+    criado_em: "2026-12-31T14:49:00-03:00",
+    fonte_nome: "Artigo de opinião de Felipe Makarios; fatos do Meczyki.pl e do ge",
+    fonte_url: "https://www.meczyki.pl/newsy/plus/szokujacy-beniaminek-w-mocnej-lidze-takiego-klubu-jeszcze-tam-nie-bylo/321222",
+  },
   {
     id: "estatica-galinhas-contexto-reporter-polones",
     titulo: "Mais galinha que gente? O que o repórter polonês quis dizer sobre Novo Horizonte",
