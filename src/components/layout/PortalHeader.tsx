@@ -14,7 +14,6 @@ const NAV_LINKS = [
   { label: 'Tabela',    href: '/tabela' },
   { label: 'Tigre FC',  href: '/tigre-fc' },
   { label: 'Apoie',     href: '/apoie' },
-  { label: '🏢 Nosso Escritório', href: '/escritorio' },
 ] as const;
 
 function IconHome() {

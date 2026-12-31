@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { OG_PADRAO } from '@/lib/seo/og';
 import HomeHero      from '@/components/home/HomeHero';
-import ConviteEscritorio from '@/components/home/ConviteEscritorio';
 import UltimasMaterias from '@/components/home/UltimasMaterias';
 import Manifesto        from '@/components/sections/Manifesto';
 import CTSection        from '@/components/sections/CTSection';
@@ -76,7 +75,6 @@ export default function Home() {
         <UltimasMaterias />
         <div className="mx-auto max-w-7xl px-4 pb-10"><ChamadaDesafio /></div>
         <PlacarMercado />
-        <ConviteEscritorio />
         {/* Scooter da GR Imports, longe do banner da Bonani */}
         <div className="mx-auto max-w-4xl px-4"><TravessiaGR local="home" /></div>
         {/* Primeiro explica o Tigre FC, depois mostra o ranking */}

@@ -189,7 +189,7 @@ export default function ExpedientePage() {
             </ul>
             <h3 className="text-yellow-500 text-xl font-bold mt-8">Uso de Inteligência Artificial</h3>
             <p>
-              Utilizamos ferramentas de IA como apoio na produção de conteúdo (rascunhos, ideias e otimização). No entanto, <strong>toda matéria publicada passa por revisão humana</strong> antes de ir ao ar. O Supervisor Editorial é o responsável final pela qualidade e veracidade das informações.
+              Utilizamos ferramentas de IA como apoio na pesquisa, na organização de dados, nos rascunhos e nas artes. Reportagens, análises, entrevistas e especulações de mercado só vão ao ar com a <strong>aprovação do jornalista responsável</strong>. Os únicos textos publicados de forma automática são os descritos na <a href="/politica-editorial" className="underline">Política Editorial</a> (lance a lance e resultado dos jogos, e notas curtas sobre fatos oficiais), e todos são revisados pela redação depois de publicados. O jornalista responsável responde por todo o conteúdo do portal.
             </p>
             <h3 className="text-yellow-500 text-xl font-bold mt-8">Compromisso com o Leitor</h3>
             <p>
