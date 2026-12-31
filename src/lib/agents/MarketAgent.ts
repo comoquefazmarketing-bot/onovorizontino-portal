@@ -150,6 +150,19 @@ const CONTEXTO_PARAGRAFO: Record<string, string[]> = {
     'Vitória que anima, que dá confiança e que confirma: esse grupo tem qualidade para incomodar qualquer um na competição. A campanha ganha mais um capítulo positivo.',
   ],
   derrota: [
+// ─── Integração com agent_learning_memory do Rafael ─────────────────────────
+
+export async function buscarAprendizadosHype(): Promise<string[]> {
+  try {
+    const res = await sql(
+      `SELECT texto FROM agent_learning_memory WHERE ativo AND setor = 'hype' AND criado_em > now() - interval '45 days' ORDER BY criado_em DESC LIMIT 4`
+    );
+    return res.map((r: { texto: string }) => r.texto);
+  } catch {
+    return [];
+  }
+}
+
     'Não tem desculpa que explique por completo — às vezes o adversário é melhor no dia e ponto. Mas tem coisas que dependem só do Novorizontino, e é aí que precisa melhorar antes do próximo jogo.',
     'Resultado ruim, semana difícil. Mas é exatamente nessas horas que o caráter de um grupo aparece. O Tigre já saiu do buraco antes — e a torcida sabe disso.',
     'Essa derrota tem que doer. Não para paralisar, mas para acender. Time que não sente a derrota não muda. Time que sente e reage é time de verdade.',
@@ -183,7 +196,7 @@ const CHAMADA_TORCIDA: string[] = [
  * Tom: torcedor pra torcedor — celebra vitória com honestidade,
  * critica derrota sem catastrofismo, nunca é só puxação de saco.
  */
-export function generateHypeScript(evento: string, ctx: Partial<GameContext> = {}): HypeScript {
+export async function generateHypeScript(evento: string, ctx: Partial<GameContext> = {}): Promise<HypeScript> {
   const context: GameContext = { evento, ...ctx };
   const isPoloSul = (context.temperatura ?? 99) < 16;
 
@@ -198,6 +211,7 @@ export function generateHypeScript(evento: string, ctx: Partial<GameContext> = {
   const copyBase    = interpolate(template, context);
   const contextoP   = pick((CONTEXTO_PARAGRAFO[evento] ?? CONTEXTO_PARAGRAFO.derrota));
   const chamadaP    = pick(CHAMADA_TORCIDA);
+  const aprendizados = await buscarAprendizadosHype();
 
   // Parágrafo de situação do confronto (quando há placar)
   const placar = buildPlacar(context);
@@ -211,12 +225,18 @@ export function generateHypeScript(evento: string, ctx: Partial<GameContext> = {
       }`
     : '';
 
+  // Bloco de aprendizado adaptativo injetado do Rafael se houver memória ativa
+  const blocoAprendizado = aprendizados.length > 0
+    ? `Nota da Análise Semanal (Rafael): ${aprendizados[0]}`
+    : '';
+
   // Monta o copy com múltiplos parágrafos (~1.000+ chars)
   const partes = [
     copyBase,
     situacao,
     contextoP,
     chamadaP,
+    blocoAprendizado,
     ASSINATURA,
   ].filter(Boolean);
 
@@ -238,25 +258,26 @@ export function generateHypeScript(evento: string, ctx: Partial<GameContext> = {
 // ─── generateBatchHype ────────────────────────────────────────────────────────
 // Gera múltiplos copies variados para o mesmo evento (útil para A/B em redes sociais).
 
-export function generateBatchHype(evento: string, ctx: Partial<GameContext> = {}, quantidade = 3): HypeScript[] {
-  return Array.from({ length: quantidade }, () => generateHypeScript(evento, ctx));
+export async function generateBatchHype(evento: string, ctx: Partial<GameContext> = {}, quantidade = 3): Promise<HypeScript[]> {
+  const promises = Array.from({ length: quantidade }, () => generateHypeScript(evento, ctx));
+  return Promise.all(promises);
 }
 
 // ─── MarketAgent ──────────────────────────────────────────────────────────────
-// Interface unificada do agente — futuramente conecta ao Supabase realtime.
+// Interface unificada do agente — conectado ao Supabase realtime e agent_learning_memory.
 
 export const MarketAgent = {
   name: 'Léo',
   role: 'Marketing & Social',
-  version: '1.0.0',
+  version: '1.1.0',
 
   /** Processa um evento de jogo e retorna o HypeScript pronto para publicação. */
-  processar(evento: string, ctx: Partial<GameContext> = {}): HypeScript {
+  async processar(evento: string, ctx: Partial<GameContext> = {}): Promise<HypeScript> {
     return generateHypeScript(evento, ctx);
   },
 
   /** Gera variações para teste A/B em múltiplos canais. */
-  batch(evento: string, ctx: Partial<GameContext> = {}, n = 3): HypeScript[] {
+  async batch(evento: string, ctx: Partial<GameContext> = {}, n = 3): Promise<HypeScript[]> {
     return generateBatchHype(evento, ctx, n);
   },
 
