@@ -56,7 +56,7 @@ export async function marcarLida(id: string) {
   await sql(`UPDATE board_meetings SET is_read = true WHERE id = $1::uuid`, [id]);
 }
 
-const SETOR_MEMORIA: Record<LiderId, SetorMemoria> = { seo_head: 'redacao', data_bi: 'redacao', qa_sre: 'games', video_head: 'marketing', editor: 'redacao', games: 'games', tech: 'games', kenji: 'games', chloe: 'games', marcus: 'games',
+const SETOR_MEMORIA: Record<LiderId, SetorMemoria> = { seo_head: 'redacao', data_bi: 'redacao', qa_sre: 'games', video_head: 'marketing', produto_visao: 'games', seo_discover: 'redacao', velocidade_escala: 'games', ia_dados: 'redacao', editor: 'redacao', games: 'games', tech: 'games', kenji: 'games', chloe: 'games', marcus: 'games',
   marketing: 'marketing', maya: 'marketing', leo: 'marketing', cfo: 'cfo' };
 
 /** Aprova a ideia para execução: marca na ata e põe a tarefa no quadro de direções, pelo caminho que o escritório já usa. */
@@ -186,7 +186,7 @@ export async function deliberacaoAutonoma(gatilho: Gatilho, tema: string, contex
   const esc = await perguntarJson<{ pareceres?: { lider?: string; texto?: string }[] }>(`${REGRAS}
 Escuta setorial antes da decisão da Diretoria. Cada líder abaixo dá UM parecer técnico de 1 frase (até 30 palavras) sobre a demanda, do ponto de vista da sua área.
 Líderes: ${ESCUTA.map((l) => `"${l.id}" = ${l.nome}, ${l.cargo} (${l.foco})`).join('; ')}.
-Responda só JSON {"pareceres":[{"lider":"editor","texto":"..."}]}, um item por líder.`, `TEMA: ${tema}\nCONTEXTO: ${contexto}`, { maxTokens: 1200, modelo: MODELO_ELITE });
+Responda só JSON {"pareceres":[{"lider":"editor","texto":"..."}]}, um item por líder.`, `TEMA: ${tema}\nCONTEXTO: ${contexto}`, { maxTokens: 1800, modelo: MODELO_ELITE });
   const pareceres: Parecer[] = (Array.isArray(esc?.pareceres) ? esc.pareceres : [])
     .filter((p) => ESCUTA.some((l) => l.id === p?.lider) && limpo(p?.texto, 300).length > 5).map((p) => ({ lider: p.lider as LiderId, texto: limpo(p.texto, 300) }));
   if (pareceres.length < Math.ceil(ESCUTA.length / 2)) return { aprovado: false, falhaIa: true }; // IA falhou ou veio incompleta: fica pendente

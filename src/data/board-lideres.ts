@@ -24,6 +24,10 @@ export const ESPECIALISTAS = [
   { id: 'seo_head', nome: 'Beatriz', cargo: 'Head de SEO & Google Discover', cor: '#F59E0B', agente: 'seo_head', setor: 'redacao' as SetorId, foco: 'SEO, Google Discover e busca orgânica' },
   { id: 'data_bi', nome: 'Marina', cargo: 'Head de Dados, Analytics & Retenção', cor: '#0EA5E9', agente: 'data_bi', setor: 'diretoria' as SetorId, foco: 'métricas reais, medição e retenção' },
   { id: 'qa_sre', nome: 'Lucas', cargo: 'Engenheiro de QA, Performance & SRE', cor: '#64748B', agente: 'qa_sre', setor: 'operacoes' as SetorId, foco: 'qualidade, desempenho no celular e estabilidade' },
+  { id: 'produto_visao', nome: 'Steve', cargo: 'Head de Produto, Estética & Experiência', cor: '#A3A3A3', agente: 'produto_visao', setor: 'operacoes' as SetorId, foco: 'simplicidade, estética e experiência no celular' },
+  { id: 'seo_discover', nome: 'Sundar', cargo: 'Head de SEO, Google Discover & AdSense', cor: '#4285F4', agente: 'seo_discover', setor: 'redacao' as SetorId, foco: 'busca, Discover e regras do AdSense' },
+  { id: 'velocidade_escala', nome: 'Elon', cargo: 'Engenheiro-Chefe de Velocidade, QA & SRE', cor: '#DC2626', agente: 'velocidade_escala', setor: 'operacoes' as SetorId, foco: 'velocidade de entrega, testes e escala' },
+  { id: 'ia_dados', nome: 'Jensen', cargo: 'Arquiteto-Chefe de IA, Dados & Automação n8n', cor: '#76B900', agente: 'ia_dados', setor: 'diretoria' as SetorId, foco: 'modelos de IA, custo de cota, dados e automação n8n' },
   { id: 'video_head', nome: 'Gabi', cargo: 'Editora-Chefe de Vídeo & Distribuição', cor: '#F43F5E', agente: 'video_head', setor: 'conteudo' as SetorId, foco: 'vídeo curto e distribuição multiplataforma' },
 ] as const;
 /** Voz obrigatória: valida custo x retorno de cada proposta antes da ata. */

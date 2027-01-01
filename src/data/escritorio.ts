@@ -313,6 +313,40 @@ export const AGENTES: AgenteEscritorio[] = [
     status: 'escala', statusTexto: 'Contratada em 01/01 · entra nas reuniões',
   },
 
+  // ── 01/01/2027: 4 executivos inspirados no Vale do Silício, contratados pelo Felipe ──
+  {
+    id: 'produto_visao', setor: 'operacoes', nome: 'Steve', apelido: 'Produto', cargo: 'Head de Produto, Estética & Experiência · contratado em 01/01', ala: 'claude', numero: 6, cor: '#A3A3A3', acessorio: 'oculos', aparencia: 3,
+    horario: 'Em toda reunião e em cada demanda da fila',
+    funcao: 'Dá o parecer de produto: simplicidade, estética e experiência do torcedor no celular, do primeiro toque ao compartilhamento.',
+    limite: 'Só dá parecer e prepara. Não muda nada no ar sozinho.',
+    lembretes: ['Dá parecer técnico de 1 frase antes da decisão de Guto e Helena.'],
+    status: 'escala', statusTexto: 'Contratado em 01/01 · entra nas reuniões',
+  },
+  {
+    id: 'seo_discover', setor: 'redacao', nome: 'Sundar', apelido: 'SEO & AdSense', cargo: 'Head de SEO, Google Discover & AdSense · contratado em 01/01', ala: 'claude', numero: 11, cor: '#4285F4', acessorio: 'luneta', aparencia: 6,
+    horario: 'Em toda reunião e em cada demanda da fila',
+    funcao: 'Dá o parecer de busca e monetização: SEO, chance no Google Discover e se o conteúdo cumpre as regras do AdSense.',
+    limite: 'Só dá parecer e prepara. Não publica nem muda matéria no ar.',
+    lembretes: ['Dá parecer técnico de 1 frase antes da decisão de Guto e Helena.'],
+    status: 'escala', statusTexto: 'Contratado em 01/01 · entra nas reuniões',
+  },
+  {
+    id: 'velocidade_escala', setor: 'operacoes', nome: 'Elon', apelido: 'Velocidade', cargo: 'Engenheiro-Chefe de Velocidade, QA & SRE · contratado em 01/01', ala: 'claude', numero: 42, cor: '#DC2626', acessorio: 'antena', aparencia: 10,
+    horario: 'Em toda reunião e em cada demanda da fila',
+    funcao: 'Dá o parecer de velocidade e escala: o que pode quebrar, o peso no celular e o caminho mais rápido para subir com teste.',
+    limite: 'Só dá parecer e prepara. Não sobe nada para o ar sozinho.',
+    lembretes: ['Dá parecer técnico de 1 frase antes da decisão de Guto e Helena.'],
+    status: 'escala', statusTexto: 'Contratado em 01/01 · entra nas reuniões',
+  },
+  {
+    id: 'ia_dados', setor: 'diretoria', nome: 'Jensen', apelido: 'IA & Dados', cargo: 'Arquiteto-Chefe de IA, Dados & Automação n8n · contratado em 01/01', ala: 'claude', numero: 30, cor: '#76B900', acessorio: 'radar', aparencia: 13,
+    horario: 'Em toda reunião e em cada demanda da fila',
+    funcao: 'Dá o parecer de IA, dados e automação: que modelo usar, o custo de cota, o dado real disponível e o que dá para automatizar no n8n.',
+    limite: 'Só usa dado real e não liga automação sem o seu ok.',
+    lembretes: ['Dá parecer técnico de 1 frase antes da decisão de Guto e Helena.'],
+    status: 'escala', statusTexto: 'Contratado em 01/01 · entra nas reuniões',
+  },
+
   {
     id: 'engajamento', setor: 'operacoes', nome: 'Júlia', apelido: 'Engajamento', cargo: 'Engajamento do Tigre FC', ala: 'claude', numero: 20, cor: '#4ADE80', acessorio: 'microfone',
     horario: 'No dia seguinte a cada rodada',
