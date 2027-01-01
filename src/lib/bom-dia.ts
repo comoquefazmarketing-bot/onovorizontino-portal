@@ -117,6 +117,8 @@ export async function sairNewsletter(email: string, token: string) {
 }
 
 /** Envia o e-mail da manhã (só se o Resend estiver configurado). Com `teste`, manda só para esse e-mail. */
+const quando = (iso: string) => new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(', ', ', às ').replace(':00', 'h');
+
 export async function enviarNewsletter(teste?: string): Promise<number> {
   if (!process.env.RESEND_API_KEY || !process.env.NEWSLETTER_REMETENTE) return 0;
   await garantirBomDia();
@@ -141,7 +143,7 @@ export async function enviarNewsletter(teste?: string): Promise<number> {
     const email = l.email!;
     const conteudo = `<h1 style="color:#fff;margin:0 0 14px">☀️ Bom dia, Tigre!</h1>
       ${evento ? `<div style="border:1px solid #F5C400;padding:16px;margin:0 0 18px"><p style="color:#F5C400;font-weight:bold;margin:0 0 8px">${esc(evento.titulo)}</p><p style="margin:0">${esc(evento.texto)}</p>${botao(evento.cta.texto, utm(evento.cta.link, campanha))}</div>` : ''}
-      ${r.proxima ? `<p>Faltam <b>${r.proxima.dias} dias</b> para ${esc(r.proxima.mando === 'casa' ? 'FURIA Novorizontino x ' + r.proxima.adversario : r.proxima.adversario + ' x FURIA Novorizontino')}.</p>` : ''}
+      ${r.proxima ? `<p>Faltam <b>${r.proxima.dias} dias</b> para ${esc(r.proxima.mando === 'casa' ? 'FURIA Novorizontino x ' + r.proxima.adversario : r.proxima.adversario + ' x FURIA Novorizontino')} (${quando(r.proxima.inicio)}).</p>` : ''}
       <p style="color:#F5C400;font-weight:bold">Notícias</p>
       ${r.destaques.map((m) => `<p style="margin:6px 0"><a style="color:#fff" href="${utm(`/noticias/${m.slug}`, campanha)}">${esc(m.titulo)}</a></p>`).join('')}
       ${r.mercado.negociando.length ? `<p>Mercado: em negociação com ${esc(r.mercado.negociando.join(', '))}. <a style="color:#F5C400" href="${utm('/mercado', campanha)}">Placar do Mercado</a></p>` : ''}
@@ -194,7 +196,7 @@ export async function enviarConvites(): Promise<{ enviados: number; falhas: numb
       <p style="color:#F5C400;font-size:12px;letter-spacing:3px;margin:0">PORTAL O NOVORIZONTINO · TIGRE FC</p>
       <h1 style="color:#fff;margin:8px 0 16px">☀️ Bom dia, ${nome}!</h1>
       <p>Você joga o Tigre FC, então vai gostar disto: o <b style="color:#F5C400">Bom dia, Tigre</b> é um resumo curto que chega todo dia de manhã no seu e-mail, com as notícias do FURIA Novorizontino, o mercado, a contagem para o próximo jogo e o desafio do dia no Tigre FC.</p>
-      ${r.proxima ? `<p>Faltam <b>${r.proxima.dias} dias</b> para ${esc(r.proxima.mando === 'casa' ? 'FURIA Novorizontino x ' + r.proxima.adversario : r.proxima.adversario + ' x FURIA Novorizontino')}.</p>` : ''}
+      ${r.proxima ? `<p>Faltam <b>${r.proxima.dias} dias</b> para ${esc(r.proxima.mando === 'casa' ? 'FURIA Novorizontino x ' + r.proxima.adversario : r.proxima.adversario + ' x FURIA Novorizontino')} (${quando(r.proxima.inicio)}).</p>` : ''}
       <p style="color:#F5C400;font-weight:bold;margin-top:20px">Hoje no portal</p>
       ${r.destaques.slice(0, 3).map((m) => `<p style="margin:6px 0"><a style="color:#fff" href="${SITE}/noticias/${m.slug}?utm_source=newsletter&utm_medium=email&utm_campaign=convite">${esc(m.titulo)}</a></p>`).join('')}
       <p style="text-align:center;margin:28px 0"><a href="${entrar}" style="background:#F5C400;color:#000;font-weight:bold;text-decoration:none;padding:14px 28px;display:inline-block">QUERO RECEBER O BOM DIA, TIGRE</a></p>

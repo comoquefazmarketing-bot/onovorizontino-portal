@@ -54,7 +54,8 @@ function semearTabela() {
        SELECT id, 'paulistao-2027', rodada, adversario, mando, inicio, local, confirmado
        FROM unnest($1::text[], $2::int[], $3::text[], $4::text[], $5::timestamptz[], $6::text[], $7::boolean[]) AS x(id, rodada, adversario, mando, inicio, local, confirmado)
        ON CONFLICT (id) DO UPDATE SET inicio = EXCLUDED.inicio, local = EXCLUDED.local, horario_confirmado = true
-         WHERE EXCLUDED.horario_confirmado AND NOT tfc_partidas.horario_confirmado AND tfc_partidas.status = 'agendada'`,
+         WHERE EXCLUDED.horario_confirmado AND tfc_partidas.status = 'agendada'
+           AND (NOT tfc_partidas.horario_confirmado OR tfc_partidas.inicio <> EXCLUDED.inicio)`,
       [pgArr(jogos.map((j) => j.id)), pgArr(jogos.map((j) => j.rodada)), pgArr(jogos.map((j) => j.adversario)),
         pgArr(jogos.map((j) => j.mando)), pgArr(jogos.map((j) => j.inicio)), pgArr(jogos.map((j) => j.local ?? '')), pgArr(jogos.map((j) => String(j.confirmado)))],
     ).then(() => undefined).catch((e) => { semeado = null; throw e; });

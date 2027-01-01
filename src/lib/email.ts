@@ -21,6 +21,13 @@ export async function cotaRestante(): Promise<number> {
   try { return Math.max(0, LIMITE_DIA - Number((await kv(['GET', `email:cota:${diaSP()}`])) ?? 0)); } catch { return LIMITE_DIA; }
 }
 
+/** Tira da lista um e-mail com bounce, reclamação ou na Suppression do Resend (não recebe mais nada). */
+export async function suprimirEmail(email: string, motivo: string) {
+  const { sql } = await import('@/lib/db');
+  await sql(`UPDATE tfc_newsletter SET ativo = false WHERE lower(email) = lower($1)`, [email]);
+  console.info(`[email] suprimido (${motivo}): ${email.replace(/^(.).*@/, '$1***@')}`);
+}
+
 /** Manda um e-mail e conta na cota do dia. Devolve true se o Resend aceitou. */
 export async function enviarEmail(para: string, assunto: string, html: string): Promise<boolean> {
   const chave = process.env.RESEND_API_KEY, de = process.env.NEWSLETTER_REMETENTE;
@@ -29,6 +36,11 @@ export async function enviarEmail(para: string, assunto: string, html: string): 
     method: 'POST', headers: { Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(8000),
     body: JSON.stringify({ from: de, to: para, reply_to: RESPONDER_PARA, subject: assunto, html }),
   }).catch(() => null);
+  if (!res?.ok) {
+    const corpo = res ? (await res.text().catch(() => '')).slice(0, 160) : '';
+    console.error(`[email] Resend recusou: ${res ? `${res.status} ${corpo}` : 'sem resposta'}`);
+    if (/suppress|bounce/i.test(corpo)) await suprimirEmail(para, 'recusado pelo Resend').catch(() => null);
+  }
   if (res?.ok && kvDisponivel) {
     const k = `email:cota:${diaSP()}`;
     await kv(['INCR', k]).then(() => kv(['EXPIRE', k, 2 * 86400])).catch(() => null);
