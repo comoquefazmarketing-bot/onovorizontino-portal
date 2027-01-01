@@ -19,7 +19,7 @@ import { garantirAprendizado, guardarDecisao, memoriaDaEquipe, resumoLivroCaixa,
 import { garantirMetricas } from '@/lib/metricas';
 import { emailConfigurado, enviarEmail, esc, SITE } from '@/lib/email';
 import { K_DIRECOES, acionar, avisoExecucao, lerDirecoes, type Direcao } from '@/lib/escritorio-fila';
-import { LIDERES, CONVIDADOS, ESPECIALISTAS, CFO_MESA, MESA, GATILHOS, type Fala, type Gatilho, type Ideia, type LiderId, type Reuniao } from '@/data/board-lideres';
+import { LIDERES, CONVIDADOS, ESPECIALISTAS, CFO_MESA, MESA, GATILHOS, CEREBRO_ESTRATEGISTA, type Fala, type Gatilho, type Ideia, type LiderId, type Reuniao } from '@/data/board-lideres';
 
 const EMAIL_ATA = 'comoquefazmarketing@gmail.com';
 const INTERVALO_QUENTE_H = 4;
@@ -206,6 +206,7 @@ export async function deliberacaoAutonoma(gatilho: Gatilho, tema: string, contex
   const esc = await perguntarJson<{ pareceres?: { lider?: string; texto?: string }[] }>(`${REGRAS}
 Escuta setorial antes da decisão da Diretoria. Cada líder abaixo dá UM parecer técnico de 1 frase (até 30 palavras) sobre a demanda, do ponto de vista da sua área.
 Líderes: ${ESCUTA.map((l) => `"${l.id}" = ${l.nome}, ${l.cargo} (${l.foco})`).join('; ')}.
+${CEREBRO_ESTRATEGISTA}
 Responda só JSON {"pareceres":[{"lider":"editor","texto":"..."}]}, um item por líder.`, `TEMA: ${tema}\nCONTEXTO: ${contexto}`, { maxTokens: 1800, modelo: MODELO_ELITE });
   const pareceres: Parecer[] = (Array.isArray(esc?.pareceres) ? esc.pareceres : [])
     // Diretriz para Guto e Helena: relatos de "bugs informais" (ex.: mesa flutuando) não são reprovados:
@@ -221,6 +222,7 @@ Responda só JSON {"pareceres":[{"lider":"editor","texto":"..."}]}, um item por 
     Atue como Guto (Diretor de Crescimento: foca em audiência, profundidade, contexto e viralização) e Helena (Diretora de Qualidade: foca em auditoria visual, fontes checadas, rigor editorial e padrão .m-*).
     Guto deve avaliar se a pauta traz profundidade e apelo ao leitor.
     Helena deve auditar: a capa é coerente? A fonte é oficial? O HTML está rico? Cumpre o rigor editorial?
+    ${CEREBRO_ESTRATEGISTA}
     Se ambos aprovarem, retornem aprovado=true.
     Responda em JSON: {"guto": {"aprovado": boolean, "comentario": string}, "helena": {"aprovado": boolean, "comentario": string}, "ideias": [...]}.`,
     `TEMA: ${tema}\nCONTEXTO: ${contexto}\nPARECERES DOS LÍDERES DE SETOR\n${escuta}`, { maxTokens: 1500, modelo: MODELO_ELITE }

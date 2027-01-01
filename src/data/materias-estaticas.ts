@@ -41,8 +41,8 @@ export interface MateriaEstatica {
   fotos_originais?: { src: string; alt: string; legenda: string }[];
   /** Especial interativo: componente que encaixa gráficos e animações nos espaços .esq-slot do texto. */
   especial?: 'esquadrao-cs';
-  fonte_nome: string;
-  fonte_url: string;
+  fonte_nome?: string;
+  fonte_url?: string;
 }
 
 const TITULO_SERIE_B = `

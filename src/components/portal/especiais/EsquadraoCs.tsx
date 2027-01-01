@@ -449,7 +449,7 @@ function Graficos() {
           {CONTRATOS.map((c, i) => (
             <div key={c.n} className={s.gLinha} style={{ '--i': i } as CSSProperties}>
               <span>{c.n}</span>
-              <div><i className={c.tracejado ? s.tracejado : ''} style={{ width: vis ? `${((c.ate - 2026) / 3) * 100}%` : '0%' }} /></div>
+              <div><i className={(c as { tracejado?: boolean }).tracejado ? s.tracejado : ''} style={{ width: vis ? `${((c.ate - 2026) / 3) * 100}%` : '0%' }} /></div>
               <b>{c.ate}</b>
               <small>{c.x}</small>
             </div>

@@ -1182,11 +1182,15 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     const time = agentes.filter((a) => a.setor === s.id && !a.supervisor);
     // com 7 ou mais na equipe, as fileiras ficam mais juntas para caber a terceira antes da fachada
     const passoFila = time.length + (op.vagas ?? []).filter((v) => v.setor === s.id).length > 6 ? 3.6 : 4.4;
-    time.forEach((a, j) => colocar(a, cx + ((j % 3) - 1) * 3.4, 6.6 + Math.floor(j / 3) * passoFila));
     const vagasSetor = (op.vagas ?? []).filter((v) => v.setor === s.id).slice(0, Math.max(0, 6 - time.length));
-    vagasSetor.forEach((v, k) => { const j = time.length + k; const m = montarVaga(v.titulo); m.position.set(cx + ((j % 3) - 1) * 3.4, 0, 6.6 + Math.floor(j / 3) * passoFila); cena.add(m); });
+    // 10 ou mais no setor: quatro colunas mais juntas, senão a última fileira passa da parede da frente (z 15)
+    const colunas = time.length + vagasSetor.length > 9 ? 4 : 3;
+    const passoCol = colunas === 4 ? 2.5 : 3.4;
+    const postoSetor = (j: number) => ({ x: cx + ((j % colunas) - (colunas - 1) / 2) * passoCol, z: 6.6 + Math.floor(j / colunas) * passoFila });
+    time.forEach((a, j) => { const p = postoSetor(j); colocar(a, p.x, p.z); });
+    vagasSetor.forEach((v, k) => { const p = postoSetor(time.length + k); const m = montarVaga(v.titulo); m.position.set(p.x, 0, p.z); cena.add(m); });
     // divisórias baixas: entre as colunas e nas costas de cada fileira
-    const filas = Math.max(1, Math.ceil((time.length + vagasSetor.length) / 3));
+    const filas = Math.max(1, Math.ceil((time.length + vagasSetor.length) / colunas));
     for (let f = 0; f < filas; f++) {
       const zf = 6.6 + f * passoFila;
       jardineira(cena, cx, zf - 2.35, 10.2);

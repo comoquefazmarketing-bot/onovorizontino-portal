@@ -33,7 +33,7 @@ export default function BarraJogador() {
   if (!eu) return null;
 
   if (!eu.logado) {
-    if (!eu.loginDisponivel) return null;
+    if (!('loginDisponivel' in eu && eu.loginDisponivel)) return null;
     return (
       <Hud>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">

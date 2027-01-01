@@ -36,7 +36,7 @@ export function montarSalaCfo(cena: THREE.Object3D, k: Kit) {
   bloco(0.18, k.y - 0.3, 0.18, X1 - 0.15, -k.y / 2 - 0.15, Z1 + 0.12, grafite);
   const ax0 = k.xMkt + 0.2, ax1 = 23.45, az0 = Z0 - 0.3, az1 = -16.5, pele = k.fachada.clone(); pele.repeat.set((ax1 - ax0) / 7.2, -k.solo / 14.4); pele.needsUpdate = true;
   const peleM = new THREE.MeshStandardMaterial({ map: pele, roughness: 0.22, metalness: 0.35 }), topoM = mat(0xe9e6e0, { ri: 0.9 });
-  bloco(ax1 - ax0, -k.solo, az1 - az0, (ax0 + ax1) / 2, k.solo / 2 - k.y, (az0 + az1) / 2, topoM).material = [peleM, peleM, topoM, topoM, peleM, peleM];
+  (bloco(ax1 - ax0, -k.solo, az1 - az0, (ax0 + ax1) / 2, k.solo / 2 - k.y, (az0 + az1) / 2, topoM) as THREE.Mesh<THREE.BufferGeometry, THREE.Material | THREE.Material[]>).material = [peleM, peleM, topoM, topoM, peleM, peleM];
 
   // passarela que sai do mezanino de Marketing, no alto da escada, com guarda-corpo de vidro dos dois lados
   const pl = X0 - k.xMkt, px = (k.xMkt + X0) / 2, zp = (k.vao[0] + k.vao[1]) / 2, lv = k.vao[1] - k.vao[0];

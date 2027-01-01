@@ -328,7 +328,7 @@ export const AGENTES: AgenteEscritorio[] = [
     funcao: 'Dá o parecer de busca e monetização: SEO, chance no Google Discover e se o conteúdo cumpre as regras do AdSense.',
     limite: 'Só dá parecer e prepara. Não publica nem muda matéria no ar.',
     lembretes: ['Dá parecer técnico de 1 frase antes da decisão de Guto e Helena.'],
-    status: 'trabalhando', statusTexto: 'Posicionado na Redação',
+    status: 'trabalhando',
     statusTexto: 'Posicionado dentro da Redação',
   },
   {
