@@ -20,7 +20,7 @@ export const Z = -52.5, MEIA = 4.6, ALT = 3, R = .22;
 const FUNDO = 2.6, MARCA = Z + 11;
 /** Instantes da cobrança, em segundos: fim da corrida, toque na bola e fim do movimento. */
 const T_APOIO = .5, T_IMPACTO = .9, T_FIM = 1.5;
-/** Instante do clipe de chute em que o pé (esquerdo) acerta a bola. */
+/** Instante do clipe de chute em que o pé (direito) acerta a bola. */
 const CLIPE_TOQUE = .5;
 const suave = (x: number) => { const u = Math.max(0, Math.min(1, x)); return u * u * (3 - 2 * u); };
 const TIGRE = { camisa: 0xffd21f, calcao: 0x0c0e12, meia: 0x0c0e12, luva: 0xb57a55 };
@@ -77,7 +77,7 @@ export class Penalti {
   private posicionarBatedor() {
     const b = this.batedor; if (!b) return;
     const o = this.origem, dx = o.x, dz = o.z - Z, m = Math.hypot(dx, dz), ux = dx / m, uz = dz / m, { atras, lado } = this.lugarDoBatedor;
-    b.raiz.position.set(o.x + ux * atras + uz * lado, 0, o.z + uz * atras - ux * lado); this.saida.copy(b.raiz.position);
+    b.raiz.position.set(o.x + ux * atras - uz * lado, 0, o.z + uz * atras + ux * lado); this.saida.copy(b.raiz.position);
     b.raiz.rotation.set(0, Math.atan2(-b.raiz.position.x, Z - b.raiz.position.z), 0);
     this.cobranca = null; b.tocar('parado', 0); this.assentar(b);
   }

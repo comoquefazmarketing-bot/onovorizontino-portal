@@ -22,10 +22,20 @@ function vestir(m: THREE.SkinnedMesh, cores: Cores) {
 
 const PADRAO: Cores = { camisa: 0x00a870, calcao: 0x0c0e12, meia: 0xf2bd00, luva: 0xf4f6f8 };
 export type Clipe = 'parado' | 'corrida' | 'chute' | 'espera' | 'defesaA' | 'defesaB' | 'vitoria' | 'pulo' | 'cabeceio';
+/** Espelha um clipe (esquerda↔direita): o chute do Mixamo é de canhoto e o batedor é destro. */
+function espelhar(c: THREE.AnimationClip) {
+  for (const t of c.tracks) {
+    t.name = t.name.replace(/Left|Right/, (l) => l === 'Left' ? 'Right' : 'Left');
+    const v = t.values;
+    if (t.name.endsWith('.quaternion')) for (let i = 0; i < v.length; i += 4) { v[i + 1] = -v[i + 1]; v[i + 2] = -v[i + 2]; }
+    else if (t.name.endsWith('.position')) for (let i = 0; i < v.length; i += 3) v[i] = -v[i];
+  }
+}
+
 let arquivo: ReturnType<GLTFLoader['loadAsync']> | null = null;
 export type Cores = { camisa: number; calcao: number; meia: number; luva: number };
 export async function carregarGoleiro(cores?: Cores) {
-  arquivo ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/models/jogador.glb').catch((e) => { arquivo = null; throw e; });
+  arquivo ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/models/jogador.glb').then((g) => { const chute = THREE.AnimationClip.findByName(g.animations, 'chute'); if (chute) espelhar(chute); return g; }).catch((e) => { arquivo = null; throw e; });
   const gltf = await arquivo, modelo = clonar(gltf.scene), raiz = new THREE.Group(), corpo = new THREE.Group();
   corpo.add(modelo); raiz.add(corpo);
   modelo.updateMatrixWorld(true);
@@ -93,7 +103,7 @@ export async function carregarGoleiro(cores?: Cores) {
       ossos.Hips.position.x = base.x; ossos.Hips.position.z = base.z;
       raiz.updateMatrixWorld(true);
     },
-    peDoChute(alvo: THREE.Vector3) { return ossos.LeftToeBase.getWorldPosition(alvo); },
+    peDoChute(alvo: THREE.Vector3) { return ossos.RightToeBase.getWorldPosition(alvo); },
     /** Prende uma peça (nome na camisa) ao tronco; a posição vem no espaço do jogador em repouso. */
     nasCostas(peca: THREE.Object3D) { raiz.add(peca); raiz.updateMatrixWorld(true); (ossos.Spine2 ?? ossos.Spine1).attach(peca); },
     /** Altura do ponto mais baixo do corpo (negativa = dentro do gramado). */
