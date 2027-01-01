@@ -8,6 +8,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { clone as clonar } from 'three/examples/jsm/utils/SkeletonUtils.js';
 
 const ALTURA = 2.05;
+export type Passada = { quadrilD: number; joelhoD: number; quadrilE: number; joelhoE: number; tronco: number; bracoE: number; bracoD: number };
 export type Pose = {
   t: number; v: number; longe: number; lado: number; baixo: boolean; altura: number; dobra: number; passo: number; queda: number;
 };
@@ -61,6 +62,8 @@ export async function carregarGoleiro(cores?: Cores) {
     if ((o as THREE.Bone).isBone) ossos[o.name.replace(/^mixamorig:?/, '')] = o as THREE.Bone;
     if ((o as THREE.SkinnedMesh).isSkinnedMesh) vestir(o as THREE.SkinnedMesh, mats);
   });
+  // Antropometria masculina: ombros mais largos que o quadril (o manequim de origem tem o inverso)
+  for (const lado of ['Left', 'Right']) { ossos[`${lado}Arm`]?.position.multiplyScalar(1.12); const q = ossos[`${lado}UpLeg`]; if (q) q.position.x *= .86; }
   const repouso = Object.values(ossos).map((b) => [b, b.quaternion.clone()] as const);
 
   const a = new THREE.Vector3(), b = new THREE.Vector3(), q = new THREE.Quaternion(), qm = new THREE.Quaternion(), qp = new THREE.Quaternion(), qr = new THREE.Quaternion();
@@ -106,17 +109,19 @@ export async function carregarGoleiro(cores?: Cores) {
         apontar(`${nome}Leg`, `${nome}Foot`, l * .02, -1, -salto * .5);
       }
     },
-    /** Batedor: `k` 0 = parado atrás da bola; 1 = perna do chute já atravessada. */
-    bater(k: number) {
+    /** Batedor: ângulos articulares em graus (quadril + à frente, joelho = flexão), tronco e abertura dos braços. */
+    cobrar({ quadrilD, joelhoD, quadrilE, joelhoE, tronco, bracoE, bracoD }: Passada) {
       for (const [o, r] of repouso) o.quaternion.copy(r);
-      const balanco = Math.sin(k * Math.PI);
-      for (const [nome, l] of [['Left', 1], ['Right', -1]] as const) {
-        apontar(`${nome}Arm`, `${nome}ForeArm`, l * (.35 + balanco * .6), -1, 0);
-        apontar(`${nome}ForeArm`, `${nome}Hand`, l * (.2 + balanco * .4), -1, .25);
+      const rad = Math.PI / 180, sen = (g: number) => Math.sin(g * rad), cos = (g: number) => Math.cos(g * rad);
+      apontar('Spine', 'Spine1', 0, cos(tronco), sen(tronco));
+      for (const [nome, l, quadril, joelho, braco] of [['Left', 1, quadrilE, joelhoE, bracoE], ['Right', -1, quadrilD, joelhoD, bracoD]] as const) {
+        apontar(`${nome}UpLeg`, `${nome}Leg`, l * .06, -cos(quadril), sen(quadril));
+        apontar(`${nome}Leg`, `${nome}Foot`, l * .02, -cos(quadril - joelho), sen(quadril - joelho));
+        // Braço abre para equilibrar e acompanha a passada (oposto à perna do mesmo lado); cotovelo fletido
+        const balanco = -quadril * .5;
+        apontar(`${nome}Arm`, `${nome}ForeArm`, l * sen(braco), -cos(braco) * cos(balanco), sen(balanco));
+        apontar(`${nome}ForeArm`, `${nome}Hand`, l * sen(braco) * .7, -cos(braco) * cos(balanco + 35), sen(balanco + 35));
       }
-      apontar('RightUpLeg', 'RightLeg', -.1, -1, -.25 + k * 1.25);
-      apontar('RightLeg', 'RightFoot', -.02, -1, -.35 - balanco * .5 + k * .9);
-      apontar('LeftUpLeg', 'LeftLeg', .14, -1, .08);
       raiz.updateMatrixWorld(true);
     },
     /** Prende uma peça (nome na camisa) ao tronco; a posição vem no espaço do jogador em repouso. */

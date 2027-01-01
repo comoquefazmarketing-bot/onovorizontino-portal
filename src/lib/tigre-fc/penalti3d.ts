@@ -6,7 +6,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import type { Arena3D } from './arena3d';
-import { carregarGoleiro, type Goleiro } from './goleiro3d';
+import { carregarGoleiro, type Goleiro, type Passada } from './goleiro3d';
 import { BONANI } from '@/data/bonani';
 
 // Bola oficial: massa 0,43 kg, raio 0,11 m, ar a 1,2 kg/m³ → K = ρ·A/(2m)
@@ -18,11 +18,24 @@ export const alcance = (t: number) => { const u = Math.max(0, t), ta = .39; retu
 const PASSO = .09, DISPERSAO: Record<'verde' | 'amarelo' | 'vermelho', number> = { verde: .18, amarelo: .55, vermelho: 1.3 };
 export const Z = -52.5, MEIA = 4.6, ALT = 3, R = .22;
 const FUNDO = 2.6, MARCA = Z + 11;
+/** Instantes da cobrança, em segundos: fim da corrida, fim da armada, toque na bola e fim do movimento. */
+const T_APOIO = .66, T_ARMADA = .8, T_IMPACTO = .9, T_FIM = 1.35;
+const PARADO: Passada = { quadrilD: -6, joelhoD: 8, quadrilE: 8, joelhoE: 10, tronco: 6, bracoE: 12, bracoD: 12 };
+// Quadros-chave da batida (pé direito): apoio, armada (joelho a 105°), impacto e continuação
+const CHAVES: [number, Passada][] = [
+  [T_APOIO, { quadrilD: -15, joelhoD: 70, quadrilE: 28, joelhoE: 20, tronco: 8, bracoE: 45, bracoD: 25 }],
+  [T_ARMADA, { quadrilD: -28, joelhoD: 105, quadrilE: 18, joelhoE: 30, tronco: 10, bracoE: 75, bracoD: 35 }],
+  [T_IMPACTO, { quadrilD: 22, joelhoD: 30, quadrilE: 4, joelhoE: 28, tronco: 12, bracoE: 65, bracoD: 30 }],
+  [1.1, { quadrilD: 70, joelhoD: 22, quadrilE: -6, joelhoE: 12, tronco: 2, bracoE: 40, bracoD: 45 }],
+  [T_FIM, { quadrilD: 25, joelhoD: 25, quadrilE: 2, joelhoE: 10, tronco: 6, bracoE: 20, bracoD: 20 }],
+];
+const suave = (x: number) => { const u = Math.max(0, Math.min(1, x)); return u * u * (3 - 2 * u); };
+const misturar = (a: Passada, b: Passada, k: number) => Object.fromEntries((Object.keys(a) as (keyof Passada)[]).map((n) => [n, a[n] + (b[n] - a[n]) * k])) as Passada;
 const TIGRE = { camisa: 0xffd21f, calcao: 0x0c0e12, meia: 0x0c0e12, luva: 0xb57a55 };
 export type Qualidade = 'verde' | 'amarelo' | 'vermelho';
 export type Chute = { x: number; y: number; curva: number; kmh: number; q: Qualidade; top?: number };
 export type Fim = 'gol' | 'defesa' | 'trave' | 'fora' | 'barreira';
-export type Som = 'trave' | 'luva' | 'rede';
+export type Som = 'chute' | 'trave' | 'luva' | 'rede';
 
 function texturaBola() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d')!;
@@ -51,9 +64,10 @@ export class Penalti {
   static async criar(arena: Arena3D) { const p = new Penalti(arena, await carregarGoleiro()); await p.chamarBatedor(); return p; }
 
   /** O batedor é o próprio jogador, com o nome dele nas costas. */
-  private batedor: Goleiro | null = null; private camisa: { c: HTMLCanvasElement; t: THREE.CanvasTexture } | null = null; private chuteT = 0;
+  private batedor: Goleiro | null = null; private camisa: { c: HTMLCanvasElement; t: THREE.CanvasTexture } | null = null;
+  private cobranca: { c: Chute; t: number; bateu: boolean } | null = null; private saida = new THREE.Vector3();
   /** Distância atrás e ao lado da bola, em metros. */
-  protected lugarDoBatedor = { atras: 2.8, lado: .8 };
+  protected lugarDoBatedor = { atras: 2.6, lado: 1.4 };
   protected async chamarBatedor() {
     const b = await carregarGoleiro(TIGRE), c = document.createElement('canvas'); c.width = 512; c.height = 384;
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; this.camisa = { c, t };
@@ -71,17 +85,36 @@ export class Penalti {
   private posicionarBatedor() {
     const b = this.batedor; if (!b) return;
     const o = this.origem, dx = o.x, dz = o.z - Z, m = Math.hypot(dx, dz), ux = dx / m, uz = dz / m, { atras, lado } = this.lugarDoBatedor;
-    b.raiz.position.set(o.x + ux * atras - uz * lado, 0, o.z + uz * atras + ux * lado);
+    b.raiz.position.set(o.x + ux * atras - uz * lado, 0, o.z + uz * atras + ux * lado); this.saida.copy(b.raiz.position);
     b.raiz.rotation.set(0, Math.atan2(-b.raiz.position.x, Z - b.raiz.position.z), 0);
-    this.chuteT = 0; b.bater(0);
+    this.cobranca = null; b.cobrar(PARADO); this.assentar(b);
   }
-  /** Passada até a bola e o chute, em 0,3 s. */
+  /** Encosta o pé de apoio no gramado. */
+  private assentar(b: Goleiro) { b.raiz.position.y = 0; b.raiz.position.y = -b.maisBaixo(); }
+  /** Corrida, apoio ao lado da bola, armada, impacto e continuação; a bola só sai no toque do pé. */
   private animarBatedor(dt: number) {
-    const b = this.batedor; if (!b || this.fase === 'parado' || this.chuteT >= 1) return;
-    const antes = this.chuteT; this.chuteT = Math.min(1, antes + dt / .3);
-    const f = (this.chuteT - antes) * .55;
-    b.raiz.position.x += (this.origem.x - b.raiz.position.x) * f; b.raiz.position.z += (this.origem.z + .35 - b.raiz.position.z) * f;
-    b.bater(this.chuteT);
+    const b = this.batedor, k = this.cobranca; if (!b || !k) return;
+    k.t += dt;
+    const o = this.origem, f = new THREE.Vector3(-o.x, 0, Z - o.z).normalize(), esquerda = new THREE.Vector3(f.z, 0, -f.x);
+    const apoio = new THREE.Vector3(o.x, 0, o.z).addScaledVector(f, -.15).addScaledVector(esquerda, .27);
+    const u = Math.min(1, k.t / T_APOIO), vindo = apoio.clone().sub(this.saida);
+    let pose: Passada;
+    if (k.t < T_APOIO) {
+      // Três passadas acelerando: quadril de -25° a 45°, joelho até 95° na perna que vem à frente
+      b.raiz.position.lerpVectors(this.saida, apoio, u * u * .4 + u * .6);
+      const fase = u * Math.PI * 3, s = Math.sin(fase), c = Math.cos(fase);
+      const corrida: Passada = { quadrilD: 10 + 35 * s, joelhoD: 20 + 75 * Math.max(0, c), quadrilE: 10 - 35 * s, joelhoE: 20 + 75 * Math.max(0, -c), tronco: 12, bracoE: 18, bracoD: 18 };
+      pose = misturar(misturar(PARADO, corrida, suave(u * 5)), CHAVES[0][1], suave((u - .75) * 4));
+    } else {
+      b.raiz.position.copy(apoio).addScaledVector(f, suave((k.t - T_IMPACTO) / (T_FIM - T_IMPACTO)) * .5);
+      const i = CHAVES.findIndex(([t]) => t >= k.t), [t1, p1] = CHAVES[i < 0 ? CHAVES.length - 1 : i], [t0, p0] = CHAVES[Math.max(0, (i < 0 ? CHAVES.length : i) - 1)];
+      pose = t1 > t0 ? misturar(p0, p1, Math.max(0, Math.min(1, (k.t - t0) / (t1 - t0)))) : p1;
+    }
+    const rumo = k.t < T_APOIO ? Math.atan2(vindo.x, vindo.z) : Math.atan2(f.x, f.z);
+    b.raiz.rotation.y += Math.atan2(Math.sin(rumo - b.raiz.rotation.y), Math.cos(rumo - b.raiz.rotation.y)) * Math.min(1, dt * 12);
+    b.cobrar(pose); this.assentar(b);
+    if (!k.bateu && k.t >= T_IMPACTO) { k.bateu = true; this.aoSom('chute'); this.disparar(k.c); }
+    if (k.t >= T_FIM) this.cobranca = null;
   }
 
   /** Tom de cinema, sombras suaves e brilho nos refletores e LEDs (sem brilho em aparelho fraco). */
@@ -200,8 +233,12 @@ export class Penalti {
     return { v0, giro: w, dur: chega, x: p.x, y: p.y };
   }
 
+  /** Com batedor, o lance começa na corrida e a bola sai no impacto. */
   chutar(c: Chute) {
-    if (this.fase !== 'parado') return;
+    if (this.fase !== 'parado' || this.cobranca) return;
+    if (this.batedor) this.cobranca = { c, t: 0, bateu: false }; else this.disparar(c);
+  }
+  private disparar(c: Chute) {
     // Cone de dispersão: depende do tempo do toque, cresce com a potência e com a distância
     const forca = Math.max(0, Math.min(1, (c.kmh - 58) / 70)), longe = Math.sqrt(Math.hypot(this.origem.x, this.origem.z - Z) / 11);
     const raio = DISPERSAO[c.q] * (.7 + .3 * forca) * longe * Math.sqrt(Math.random()), ang = Math.random() * Math.PI * 2;

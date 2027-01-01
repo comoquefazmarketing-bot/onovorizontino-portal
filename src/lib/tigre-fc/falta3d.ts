@@ -20,7 +20,7 @@ export class Falta extends Penalti {
 
   static async criar(arena: Arena3D) {
     const [gk, ...muro] = await Promise.all([carregarGoleiro(), ...Array.from({ length: 5 }, () => carregarGoleiro(CAMISA))]);
-    const p = new Falta(arena, gk, muro); p.lugarDoBatedor = { atras: .25, lado: .9 }; await p.chamarBatedor(); return p;
+    const p = new Falta(arena, gk, muro); p.lugarDoBatedor = { atras: .5, lado: 1 }; await p.chamarBatedor(); return p;
   }
   private constructor(arena: Arena3D, gk: Goleiro, muro: Goleiro[]) {
     super(arena, gk);
