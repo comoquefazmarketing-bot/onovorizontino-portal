@@ -106,6 +106,21 @@ export async function carregarGoleiro(cores?: Cores) {
         apontar(`${nome}Leg`, `${nome}Foot`, l * .02, -1, -salto * .5);
       }
     },
+    /** Batedor: `k` 0 = parado atrás da bola; 1 = perna do chute já atravessada. */
+    bater(k: number) {
+      for (const [o, r] of repouso) o.quaternion.copy(r);
+      const balanco = Math.sin(k * Math.PI);
+      for (const [nome, l] of [['Left', 1], ['Right', -1]] as const) {
+        apontar(`${nome}Arm`, `${nome}ForeArm`, l * (.35 + balanco * .6), -1, 0);
+        apontar(`${nome}ForeArm`, `${nome}Hand`, l * (.2 + balanco * .4), -1, .25);
+      }
+      apontar('RightUpLeg', 'RightLeg', -.1, -1, -.25 + k * 1.25);
+      apontar('RightLeg', 'RightFoot', -.02, -1, -.35 - balanco * .5 + k * .9);
+      apontar('LeftUpLeg', 'LeftLeg', .14, -1, .08);
+      raiz.updateMatrixWorld(true);
+    },
+    /** Prende uma peça (nome na camisa) ao tronco; a posição vem no espaço do jogador em repouso. */
+    nasCostas(peca: THREE.Object3D) { raiz.add(peca); raiz.updateMatrixWorld(true); (ossos.Spine2 ?? ossos.Spine1).attach(peca); },
     /** Altura do ponto mais baixo do corpo (negativa = dentro do gramado). */
     maisBaixo() {
       raiz.updateMatrixWorld(true);

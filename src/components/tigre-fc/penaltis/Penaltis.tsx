@@ -76,6 +76,8 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
         const [{ Arena3D }, { Penalti }, { Falta }, { Defesa }] = await Promise.all([import('@/lib/tigre-fc/arena3d'), import('@/lib/tigre-fc/penalti3d'), import('@/lib/tigre-fc/falta3d'), import('@/lib/tigre-fc/defesa3d')]);
         if (!vivo) return;
         el.prepend(canvas); const a = new Arena3D(canvas), p = goleiro ? await Defesa.criar(a) : falta ? await Falta.criar(a) : await Penalti.criar(a); if (!vivo) { a.destruir(); return; } jogo.current = p;
+        // Nome na camisa do batedor; sem login fica "VOCÊ"
+        if (!goleiro) fetch('/api/tigre-fc/eu', { cache: 'no-store' }).then((r) => r.json()).then((eu) => { if (vivo && eu?.logado) p.nomear(eu.usuario.apelido || eu.usuario.nome.split(' ')[0]); }).catch(() => {});
         a.aoFalhar = () => setEstado('erro'); a.luzes([1, 1, 1, 1]); a.mostrarTelao(titulo.toUpperCase());
         a.aoQuadro = (t, dt) => {
           p.quadro(t, dt); medidor.current?.quadro(() => !fimDeJogo.current && p.placaLegivel(el.clientHeight));

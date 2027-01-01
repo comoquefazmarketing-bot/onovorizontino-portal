@@ -12,6 +12,7 @@ import { BONANI } from '@/data/bonani';
 const ARRASTO = .0133, MAGNUS = .0058, PASSO = .09, DISPERSAO: Record<'verde' | 'amarelo' | 'vermelho', number> = { verde: .18, amarelo: .55, vermelho: 1.3 };
 export const Z = -52.5, MEIA = 4.6, ALT = 3, R = .22;
 const FUNDO = 2.6, MARCA = Z + 11;
+const TIGRE = { camisa: 0xffd21f, calcao: 0x0c0e12, meia: 0x0c0e12, luva: 0xb57a55 };
 export type Qualidade = 'verde' | 'amarelo' | 'vermelho';
 export type Chute = { x: number; y: number; curva: number; kmh: number; q: Qualidade; top?: number };
 export type Fim = 'gol' | 'defesa' | 'trave' | 'fora' | 'barreira';
@@ -41,7 +42,41 @@ export class Penalti {
   private placa!: THREE.Mesh; private placaT = 99;
   aoFim: (f: Fim) => void = () => {}; aoSom: (s: Som) => void = () => {};
 
-  static async criar(arena: Arena3D) { return new Penalti(arena, await carregarGoleiro()); }
+  static async criar(arena: Arena3D) { const p = new Penalti(arena, await carregarGoleiro()); await p.chamarBatedor(); return p; }
+
+  /** O batedor é o próprio jogador, com o nome dele nas costas. */
+  private batedor: Goleiro | null = null; private camisa: { c: HTMLCanvasElement; t: THREE.CanvasTexture } | null = null; private chuteT = 0;
+  /** Distância atrás e ao lado da bola, em metros. */
+  protected lugarDoBatedor = { atras: 2.8, lado: .8 };
+  protected async chamarBatedor() {
+    const b = await carregarGoleiro(TIGRE), c = document.createElement('canvas'); c.width = 512; c.height = 384;
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; this.camisa = { c, t };
+    const nome = new THREE.Mesh(new THREE.PlaneGeometry(.62, .46), new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false }));
+    nome.position.set(0, 1.45, -.29); nome.rotation.y = Math.PI; b.nasCostas(nome);
+    b.raiz.scale.setScalar(.92); this.arena.cena.add(b.raiz); this.batedor = b; this.nomear('VOCÊ'); this.posicionarBatedor();
+  }
+  nomear(nome: string) {
+    if (!this.camisa) return;
+    const g = this.camisa.c.getContext('2d')!, n = nome.trim().toUpperCase().slice(0, 12) || 'VOCÊ';
+    g.clearRect(0, 0, 512, 384); g.fillStyle = '#0a0a0a'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '900 130px Inter, Arial'; g.fillText(n, 256, 80, 500); g.font = '900 250px Inter, Arial'; g.fillText('10', 256, 255);
+    this.camisa.t.needsUpdate = true;
+  }
+  private posicionarBatedor() {
+    const b = this.batedor; if (!b) return;
+    const o = this.origem, dx = o.x, dz = o.z - Z, m = Math.hypot(dx, dz), ux = dx / m, uz = dz / m, { atras, lado } = this.lugarDoBatedor;
+    b.raiz.position.set(o.x + ux * atras - uz * lado, 0, o.z + uz * atras + ux * lado);
+    b.raiz.rotation.set(0, Math.atan2(-b.raiz.position.x, Z - b.raiz.position.z), 0);
+    this.chuteT = 0; b.bater(0);
+  }
+  /** Passada até a bola e o chute, em 0,3 s. */
+  private animarBatedor(dt: number) {
+    const b = this.batedor; if (!b || this.fase === 'parado' || this.chuteT >= 1) return;
+    const antes = this.chuteT; this.chuteT = Math.min(1, antes + dt / .3);
+    const f = (this.chuteT - antes) * .55;
+    b.raiz.position.x += (this.origem.x - b.raiz.position.x) * f; b.raiz.position.z += (this.origem.z + .35 - b.raiz.position.z) * f;
+    b.bater(this.chuteT);
+  }
 
   /** Tom de cinema, sombras suaves e brilho nos refletores e LEDs (sem brilho em aparelho fraco). */
   private cinema() {
@@ -133,7 +168,7 @@ export class Penalti {
     return ((alto - baixo) / 2) * altura >= 22;
   }
 
-  repor() { this.fase = 'parado'; this.fim = null; this.t = 0; this.mira = 0; this.jaBateu = false; this.defende = this.dificil = this.jaLenta = false; this.tempos = { relogio: 0, passo: 0, vai: 0, queda: 0 }; this.lenta = 0; this.ajuste.set(0, 0, 0); this.bola.position.copy(this.origem); this.rastro.forEach((q) => (q.visible = false)); this.gkX = this.posto; }
+  repor() { this.fase = 'parado'; this.fim = null; this.t = 0; this.mira = 0; this.jaBateu = false; this.defende = this.dificil = this.jaLenta = false; this.tempos = { relogio: 0, passo: 0, vai: 0, queda: 0 }; this.lenta = 0; this.ajuste.set(0, 0, 0); this.bola.position.copy(this.origem); this.rastro.forEach((q) => (q.visible = false)); this.gkX = this.posto; this.posicionarBatedor(); }
 
   /** Um passo da bola: gravidade 9,81, arrasto do ar, Magnus k·(ω × v) e quique no gramado. */
   protected integrar(p: THREE.Vector3, v: THREE.Vector3, w: THREE.Vector3, h: number) {
@@ -257,7 +292,7 @@ export class Penalti {
     // Nada atravessa o gramado
     const baixou = k.maisBaixo(); if (baixou < 0) k.raiz.position.y -= baixou;
 
-    this.batida.t += dt; this.moverRede();
+    this.batida.t += dt; this.moverRede(); this.animarBatedor(dt);
     // Fogos amarelos e pretos no gol
     this.soltarFogos(dt); this.acenderPlaca(real);
     this.enquadrar(t, real);
