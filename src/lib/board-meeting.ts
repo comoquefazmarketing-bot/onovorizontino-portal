@@ -257,3 +257,20 @@ export async function reuniaoQuente(): Promise<Resultado> {
   }
   return { ok: false, motivo: 'nenhuma pauta quente nova' };
 }
+// ── Reuniões Setoriais Autônomas & Produção de Entregáveis ────────────────────
+export async function reuniaoSetorialAutonoma(): Promise<Resultado> {
+  await garantirBoard();
+  const ref = `setorial:${diaSP()}:${Math.floor(Date.now() / (4 * 3600_000))}`;
+  if (await jaDiscutida(ref)) return { ok: false, motivo: 'reunião setorial recente já realizada' };
+  if (await emEspera()) return { ok: false, motivo: 'aguardando a IA voltar' };
+
+  const temasSetoriais = [
+    'Evolução do Tigre FC, minijogos e novas ligas por cidade para o Paulistão',
+    'Novas cotas de patrocínio local, Mídia Kit ao vivo e parceiros comerciais',
+    'Formatos virais para redes sociais (@ONovorizontino) e estratégias de retenção',
+    'Otimização de SEO e conversão de tráfego orgânico para aprovação do Google AdSense'
+  ];
+  const tema = temasSetoriais[Math.floor(Math.random() * temasSetoriais.length)];
+  return fazerReuniao({ gatilho: 'hot_news', tema: `[Setorial] ${tema}`, ref });
+}
+

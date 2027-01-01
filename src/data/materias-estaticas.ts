@@ -357,6 +357,40 @@ const COLETIVA_AO_VIVO = `
   <p>Transmissão oficial do canal TV FURIA Novorizontino no YouTube. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA.</p>
 </div>
 `;
+const CORINTHIANS_FURIA = `
+<p class="m-credito">Foto: Divulgação/FURIA Novorizontino</p>
+
+<p>A estreia do <strong>FURIA Novorizontino</strong> no Paulistão de 2027 já tem transmissão definida. O duelo contra o <strong>Corinthians</strong>, marcado para o dia 9 de janeiro, deve contar com a cobertura da <strong>TNT Sports</strong>, em um dos jogos de maior destaque da primeira rodada do estadual.</p>
+
+<div class="m-stats">
+  <div><b>09.01</b><span>estreia no Paulistão</span></div>
+  <div><b>TNT</b><span>deve transmitir</span></div>
+  <div><b>2027</b><span>Série A inédita</span></div>
+</div>
+
+<h2>Destaque na rodada</h2>
+<p>A parceria entre o clube aurinegro e a FURIA colocou o Novorizontino no centro das atenções, e a estreia diante do Corinthians em Itaquera é um dos pontos altos do calendário inicial de 2027. A expectativa é que a TNT Sports leve o sinal para o público nacional, reforçando a visibilidade do projeto de "FURIA Novorizontino" já no primeiro jogo oficial.</p>
+
+<ol class="m-linha">
+  <li><time>09.01.27</time><div><b>Corinthians x FURIA Novorizontino</b>Primeira rodada do Campeonato Paulista.</div></li>
+  <li><time>Transmissão</time><div><b>TNT Sports</b>Deve cobrir o confronto, consolidando a exposição da nova marca do Tigre.</div></li>
+</ol>
+
+<div class="m-painel">
+  <h3>O que está em jogo</h3>
+  <p>Além da estreia com novo nome, o jogo marca o primeiro teste oficial da comissão técnica de Enderson Moreira contra um clube de elite paulista em 2027, já de olho na preparação para a Série A do Brasileirão.</p>
+</div>
+
+<h2>Acompanhe pelo Portal</h2>
+<p>O Portal O Novorizontino fará o acompanhamento minuto a minuto, com as escalações, os bastidores antes da bola rolar e a repercussão pós-jogo de todos os lances da estreia.</p>
+
+<div class="m-painel m-painel-nota">
+  <h3>Sobre esta matéria</h3>
+  <p>Informações baseadas em expectativa de grades de transmissão, sujeitas a alteração. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube, a FURIA ou as emissoras de TV.</p>
+</div>
+`;
+
+
 
 const REPERCUSSAO_COLETIVA = `
 <p class="m-credito">Fontes: assessoria de imprensa do FURIA Novorizontino, TV FURIA Novorizontino, Terra, ESPN, CBN Ribeirão, Brazil Journal, Sport Insider, Beira do Campo e perfis públicos no X</p>
@@ -8620,6 +8654,24 @@ const OPINIAO_GALINHA_DAVI_GOLIAS = `
 `;
 
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-corinthians-furia-tnt",
+    titulo: "Corinthians x FURIA Novorizontino deve ter a TNT Sports na estreia do Paulistão",
+    slug: "corinthians-furia-novorizontino-tnt-sports-estreia-paulistao-2027",
+    categoria: "Paulistão",
+    resumo_ia: "O FURIA Novorizontino estreia no Paulistão 2027 contra o Corinthians no dia 9 de janeiro, e o duelo deve contar com transmissão da TNT Sports, em uma das partidas mais aguardadas do início da temporada.",
+    titulo_seo: "Corinthians x FURIA Novorizontino: TNT Sports na estreia",
+    descricao_seo: "Estreia do FURIA Novorizontino contra o Corinthians no Paulistão 2027 deve ter transmissão da TNT Sports. Veja o que esperar do duelo.",
+    palavras_chave: ["FURIA Novorizontino", "Corinthians", "Paulistão 2027", "TNT Sports", "estreia Paulistão"],
+    conteudo: CORINTHIANS_FURIA.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/novxcri-rdd38-brb26-10.webp",
+    credito_capa: "Divulgação/FURIA Novorizontino",
+    criado_em: "2026-12-31T15:00:00-03:00",
+    fonte_nome: "Expectativa de grade de transmissão; FURIA Novorizontino",
+    fonte_url: "https://www.gremionovorizontino.com.br",
+  },
+
   {
     id: "estatica-opiniao-galinha-davi-golias",
     titulo: "Opinião: a galinha, o polonês e Davi contra Golias",
