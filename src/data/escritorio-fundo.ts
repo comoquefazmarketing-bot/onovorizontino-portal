@@ -1,4 +1,4 @@
-// Fundo renderizado do escritório (22/12): uma imagem realista como cenário e cada agente por cima, no lugar dele.
+// Fundo renderizado do escritÃ³rio (22/12): uma imagem realista como cenÃ¡rio e cada agente por cima, no lugar dele.
 // Coordenadas em % da largura (x) e da altura (y) da imagem. Mapeadas olhando a imagem, cadeira por cadeira.
 export type Ponto = { x: number; y: number };
 export type VistaFoto = { x: number; y: number; zoom: number };
@@ -7,19 +7,20 @@ export const FUNDO = {
   src: '/img/escritorio/fundo-escritorio.jpg',
   largura: 1344,
   altura: 756,
-  /** Onde cada agente trabalha (a cabeça de quem está sentado). */
+  /** Onde cada agente trabalha (a cabeÃ§a de quem estÃ¡ sentado). */
   lugares: {
-    // Redação: o bloco de mesas do meio, com a Duda na ponta
+    // RedaÃ§Ã£o: o bloco de mesas do meio, com a Duda na ponta
     duda: { x: 51, y: 39.4 }, radar: { x: 54.6, y: 42.9 }, termometro: { x: 44, y: 45.8 }, redator: { x: 48.4, y: 48.8 },
     vigia: { x: 52.4, y: 50.8 }, narrador: { x: 43.5, y: 52.9 }, sentinela: { x: 40.2, y: 50.6 }, igor: { x: 47.2, y: 55.4 }, claude: { x: 47.4, y: 43.2 },
-    // Tigre FC e Conteúdo: o bloco de mesas da frente, perto da fachada
+    // Tigre FC e ConteÃºdo: o bloco de mesas da frente, perto da fachada
     automacao: { x: 64.5, y: 53.3 }, conferencia: { x: 71.5, y: 60.2 }, engajamento: { x: 57.5, y: 68.2 },
     beto: { x: 68.4, y: 56.4 }, tati: { x: 64.4, y: 63 }, dani: { x: 65.3, y: 67.8 },
     canal: { x: 61, y: 55.9 }, bomdia: { x: 58, y: 60.2 }, x: { x: 61.5, y: 62.2 }, fimdesemana: { x: 54, y: 65.2 }, elenco: { x: 57.8, y: 64 },
-    // Apuração: a mesa comprida da sala de reunião
+    // ApuraÃ§Ã£o: a mesa comprida da sala de reuniÃ£o
     noite: { x: 61, y: 35.4 }, manha: { x: 60.6, y: 40.6 }, tarde: { x: 62.6, y: 43.8 }, guinegao: { x: 64.6, y: 45.9 },
     // Diretoria: a sala redonda do canto
-    assessor: { x: 79.5, y: 47.9 }, brief: { x: 76.5, y: 50.9 }, checkins: { x: 82.4, y: 50.9 },
+    assessor: { x: 79.5, y: 47.9 },
+    helena: { x: 77.2, y: 46.8 }, brief: { x: 76.5, y: 50.9 }, checkins: { x: 82.4, y: 50.9 },
   } as Record<string, Ponto>,
   /** Mesas vazias das vagas abertas do Tigre FC. */
   vagas: [] as Ponto[],
@@ -34,7 +35,7 @@ export const FUNDO = {
     lounge: [[36, 62.6], [38.6, 63.8], [41, 65.2], [31, 66.8], [33.4, 68.2], [38, 28.8], [41.6, 31.4], [34.5, 66], [43.5, 63.5], [29, 64.5]].map(([x, y]) => ({ x, y })),
     cafe: [[29, 53.8], [31.5, 52.8], [33.2, 51.8], [35, 49.5], [35.8, 53.4], [27.5, 58.2], [30.5, 57.6], [33.2, 56.6], [36.6, 46.8], [24.6, 57.2]].map(([x, y]) => ({ x, y })),
   } as Record<'telao' | 'reuniao' | 'chefe' | 'lounge' | 'cafe', Ponto[]>,
-  /** Telão no painel de mármore atrás da recepção (desenhado por cima da imagem). */
+  /** TelÃ£o no painel de mÃ¡rmore atrÃ¡s da recepÃ§Ã£o (desenhado por cima da imagem). */
   telao: { x: 29.6, y: 26.6, largura: 9.4, inclinacao: -19 },
   /** Sala do Felipe (a do canto da frente, com quadros). */
   salaChefe: { x: 41, y: 70, w: 15, h: 19, rotulo: { x: 46, y: 72.5 } },
