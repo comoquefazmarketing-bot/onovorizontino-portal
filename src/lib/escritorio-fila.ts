@@ -151,6 +151,8 @@ export async function cicloDirecoes() {
   lista = lista.map((d) => chamadas.find((c) => c.id === d.id) ?? d);
   anunciar(lista);
 
+}
+
 /** Executa a aprovação de consenso sem travar na sala do Felipe. */
 export async function processarAprovacaoConsenso(ideia: Ideia) {
   // Executa direto para a fila
