@@ -7,6 +7,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import type { AgenteEscritorio, Acessorio, SetorId, Uniforme } from '@/data/escritorio';
 import { MARKETING, uniformeDe } from '@/data/escritorio-base';
 import { montarGameStudio } from './escritorio3d-studio';
+import { montarArena } from './escritorio3d-arena';
 import { montarSalaCfo } from './escritorio3d-cfo';
 
 /** escala (25/12): agente que só espera a vez (rotina com horário, jogo marcado); conta como em campo. Amarelo (aguardando) fica só para o que espera o Felipe. */
@@ -1423,6 +1424,8 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   };
   if (!op.publico) { renderer.domElement.addEventListener('pointerdown', onDown); renderer.domElement.addEventListener('pointerup', onUp); }
 
+  const arena = montarArena(cena);
+
   // ── Animação ──
   const relogio = new THREE.Clock(); let rodando = true; let quadroN = 0; let proxAuto = 6; let festaAte = 0; let modoJogo = false;
   const v3 = new THREE.Vector3();
@@ -1467,6 +1470,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     bolaMesa.rotation.y += dt * 0.8; taca.rotation.y = Math.sin(t * 0.5) * 0.3;
     for (const r of raios) { const f = r.userData.f as number; r.rotation.y = t * (0.5 + (f % 3) * 0.2); r.position.y += Math.sin(t * 1.1 + f) * 0.002; }
     studio.animar(t);
+    arena.animar(t);
     cfo.animar(t);
     for (const p of equipeMkt) {
       const f = t + p.fase; p.bracoE.rotation.x = -1.2 + Math.sin(f * 14) * 0.12; p.bracoD.rotation.x = -1.2 + Math.cos(f * 13) * 0.12;
