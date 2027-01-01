@@ -9,7 +9,13 @@ import type { Arena3D } from './arena3d';
 import { carregarGoleiro, type Goleiro } from './goleiro3d';
 import { BONANI } from '@/data/bonani';
 
-const ARRASTO = .0133, MAGNUS = .0058, PASSO = .09, DISPERSAO: Record<'verde' | 'amarelo' | 'vermelho', number> = { verde: .18, amarelo: .55, vermelho: 1.3 };
+// Bola oficial: massa 0,43 kg, raio 0,11 m, ar a 1,2 kg/m³ → K = ρ·A/(2m)
+const K = .053, RAIO_REAL = .11, CL_MAX = .33;
+/** Crise do arrasto: Cd cai de 0,47 (lenta) para 0,22 (acima de ~20 m/s). */
+const cd = (v: number) => .22 + .25 / (1 + Math.exp((v - 14) / 1.8));
+/** Até onde o goleiro chega com `t` segundos de movimento: envergadura + arrancada de 14 m/s² até 5,5 m/s. */
+export const alcance = (t: number) => { const u = Math.max(0, t), ta = .39; return 1.1 + (u < ta ? 7 * u * u : 7 * ta * ta + 5.5 * (u - ta)); };
+const PASSO = .09, DISPERSAO: Record<'verde' | 'amarelo' | 'vermelho', number> = { verde: .18, amarelo: .55, vermelho: 1.3 };
 export const Z = -52.5, MEIA = 4.6, ALT = 3, R = .22;
 const FUNDO = 2.6, MARCA = Z + 11;
 const TIGRE = { camisa: 0xffd21f, calcao: 0x0c0e12, meia: 0x0c0e12, luva: 0xb57a55 };
@@ -170,11 +176,12 @@ export class Penalti {
 
   repor() { this.fase = 'parado'; this.fim = null; this.t = 0; this.mira = 0; this.jaBateu = false; this.defende = this.dificil = this.jaLenta = false; this.tempos = { relogio: 0, passo: 0, vai: 0, queda: 0 }; this.lenta = 0; this.ajuste.set(0, 0, 0); this.bola.position.copy(this.origem); this.rastro.forEach((q) => (q.visible = false)); this.gkX = this.posto; this.posicionarBatedor(); }
 
-  /** Um passo da bola: gravidade 9,81, arrasto do ar, Magnus k·(ω × v) e quique no gramado. */
+  /** Um passo da bola: gravidade 9,81, arrasto ½ρCdAv², sustentação de Magnus ½ρClAv² (Cl cresce com ωr/v) e quique. */
   protected integrar(p: THREE.Vector3, v: THREE.Vector3, w: THREE.Vector3, h: number) {
-    const s = v.length(), ax = -ARRASTO * s * v.x + MAGNUS * (w.y * v.z - w.z * v.y), ay = -9.81 - ARRASTO * s * v.y + MAGNUS * (w.z * v.x - w.x * v.z), az = -ARRASTO * s * v.z + MAGNUS * (w.x * v.y - w.y * v.x);
-    v.x += ax * h; v.y += ay * h; v.z += az * h; p.addScaledVector(v, h);
-    if (p.y < R) { p.y = R; if (v.y < 0) v.y *= -.45; v.x *= .985; v.z *= .985; }
+    const s = v.length(), arrasto = K * cd(s) * s, m = new THREE.Vector3().crossVectors(w, v), giro = w.length();
+    if (giro > 0 && s > 0) m.multiplyScalar(K * Math.min(CL_MAX, 1.1 * giro * RAIO_REAL / s) * s / giro); else m.set(0, 0, 0);
+    v.x += (m.x - arrasto * v.x) * h; v.y += (m.y - 9.81 - arrasto * v.y) * h; v.z += (m.z - arrasto * v.z) * h; p.addScaledVector(v, h);
+    if (p.y < R) { p.y = R; if (v.y < 0) v.y *= -.6; v.x *= .985; v.z *= .985; }
   }
   /** Acha a velocidade de saída que leva a bola ao ponto mirado; depois do pé, só a física manda. */
   protected lancar(x: number, y: number, curva: number, top: number, rapidez: number) {
@@ -182,7 +189,8 @@ export class Penalti {
     const tempo = Math.hypot(x - inicio.x, Z - inicio.z) / rapidez;
     // Rotação vertical curva para o lado; horizontal, atravessada ao chute, é o topspin (folha seca)
     w.set(x - inicio.x, 0, Z - inicio.z).normalize(); w.crossVectors(new THREE.Vector3(0, 1, 0), w).multiplyScalar(top * 60);
-    w.y = Math.max(-75, Math.min(75, (8 * curva) / (tempo * tempo) / (MAGNUS * rapidez)));
+    // ω necessário para o desvio pedido: a = 8·curva/t², Cl = a/(K·v²), ω = (Cl/1,1)·v/r
+    w.y = Math.max(-75, Math.min(75, (8 * curva) / (tempo * tempo) / (K * rapidez * 1.1 * RAIO_REAL)));
     let chega = 0;
     for (let n = 0; n < 9; n++) {
       v0.subVectors(mira, inicio).setLength(rapidez); p.copy(inicio); v.copy(v0); chega = 0;
@@ -203,11 +211,14 @@ export class Penalti {
     this.decidir(c, tiro.x, tiro.y);
   }
 
-  /** Goleiro paredão: chute fraco, no meio ou fora do verde é defendido 8 em cada 10. */
+  /** Defesa por cinemática: o goleiro só pega o que alcança no tempo de voo da bola. */
   protected decidir(c: Chute, x: number, y: number) {
-    const noGol = Math.abs(x) < MEIA - R && y < ALT - R, angulo = Math.abs(x) > 3.2 && y > 2, ruim = c.q !== 'verde' || c.kmh < 80 || Math.abs(x) < 1.8;
-    this.defende = noGol && Math.random() < (ruim ? .8 : angulo ? .12 : .22 + this.nivel * .06);
-    this.dificil = this.defende ? !ruim || Math.abs(x) > 3 || c.kmh >= 90 : noGol && angulo;
+    const noGol = Math.abs(x) < MEIA - R && y < ALT - R, angulo = Math.abs(x) > 3.2 && y > 2, d = Math.hypot(x - this.posto, y - 1.1);
+    // No pênalti ele precisa adivinhar o lado; mira parada no mesmo canto entrega o chute
+    const leu = Math.random() < Math.min(.8, .45 + this.nivel * .06 + (this.mira && Math.sign(x) === this.mira ? .2 : 0));
+    const alc = leu ? alcance(this.dur + .05) : 1.3;
+    this.defende = noGol && d <= alc;
+    this.dificil = this.defende ? d > alc * .7 || c.kmh >= 95 : noGol && angulo;
     // Vai na bola se for defender; se não, chega curto ou cai para o outro lado
     const fora = !noGol && (Math.abs(x) > MEIA + .5 || y > ALT + .4), curto = Math.abs(x) > 2 ? x - Math.sign(x) * 1.8 : -Math.sign(x || 1) * 2.4;
     this.pulo = { x: this.defende ? x : curto, y: this.defende ? y : .5 + Math.random() * 1.6, espera: Math.max(.03, .1 - this.nivel * .015), olha: fora && Math.random() < .8 };

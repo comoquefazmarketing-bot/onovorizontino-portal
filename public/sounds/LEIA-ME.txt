@@ -1,4 +1,4 @@
-Sons do Tigre FC: só gravações reais, nenhum som sintético. Todos do Pixabay, sob a Licença de Conteúdo do Pixabay
+Sons do Tigre FC: gravações reais, exceto chute, luva e trave (modelados em scripts/sons-jogo.py). Todos do Pixabay, sob a Licença de Conteúdo do Pixabay
 (uso comercial liberado, sem atribuição obrigatória): https://pixabay.com/service/license-summary/
 Cortados, nivelados e convertidos para mp3. Se um arquivo faltar, aquele som fica mudo.
 

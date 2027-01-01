@@ -81,12 +81,12 @@ export default function TigreFC2027Page() {
         </section>
 
         <section id="desafios" aria-labelledby="desafios-titulo" className="mx-auto max-w-7xl scroll-mt-4 px-4 py-6 sm:px-6">
-          <Catalogo />
-          <div className="mb-4 mt-8 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 id="desafios-titulo" className="text-xl font-black uppercase italic tracking-tight">Arena <span className="text-yellow-500">Jorjão</span></h2>
             <BotaoComoJogar className="!px-4 !py-2.5" />
           </div>
           <BentoArena />
+          <div className="mt-8"><Catalogo /></div>
           <BannerBonani local="arena_3d" className="mt-4" />
         </section>
 

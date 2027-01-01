@@ -5,7 +5,7 @@ import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import type { Arena3D } from './arena3d';
 import { carregarGoleiro, type Goleiro } from './goleiro3d';
-import { Penalti, Z, MEIA, ALT, R, type Chute, type Fim } from './penalti3d';
+import { Penalti, Z, MEIA, ALT, R, alcance, type Chute, type Fim } from './penalti3d';
 
 /** [distância do gol, deslocamento lateral] em metros. */
 const POSICOES: [number, number][] = [[19, 0], [21, -7], [22, 8], [24, -3], [26, 5]];
@@ -60,9 +60,11 @@ export class Falta extends Penalti {
   }
 
   protected decidir(c: Chute, x: number, y: number) {
-    const noGol = Math.abs(x) < MEIA - R && y < ALT - R && y > 0, longeDele = Math.abs(x - this.posto) > 4 && y > 1.8, ruim = c.q !== 'verde' || Math.abs(x - this.posto) < 2;
-    this.defende = noGol && Math.random() < (ruim ? .82 : longeDele ? .2 : .42 + this.nivel * .05);
-    this.dificil = this.defende && !ruim;
+    const noGol = Math.abs(x) < MEIA - R && y < ALT - R && y > 0, d = Math.hypot(x - this.posto, y - 1.1);
+    // 250 ms de reação e mais o tempo em que a barreira esconde a bola
+    const alc = alcance(this.dur - Math.max(.3, .43 - this.nivel * .03));
+    this.defende = noGol && d <= alc;
+    this.dificil = this.defende && (d > alc * .7 || c.kmh >= 100);
     // 180 ms sem ver a bola atrás da barreira; depois vai nela (ou chega curto)
     const fora = !noGol && (Math.abs(x) > MEIA + .5 || y > ALT + .4), dele = x - this.posto;
     this.pulo = { x: this.defende ? x : x - (Math.sign(dele) || 1) * 1.7, y: this.defende ? y : .5 + Math.random() * 1.6, espera: Math.max(.18, this.dur - .5), olha: fora };

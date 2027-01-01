@@ -1,9 +1,9 @@
-// Motor de som do Tigre FC (5ª geração, dez/2026): só gravações reais de /public/sounds (origem de cada uma no LEIA-ME.txt).
-// Nada é sintetizado. Regras: só toca depois do primeiro toque do torcedor (exigência do navegador), um botão desliga
+// Motor de som do Tigre FC (5ª geração, dez/2026): gravações de /public/sounds; chute, luva e trave são modelados por
+// física (scripts no LEIA-ME.txt). Regras: só toca depois do primeiro toque do torcedor (exigência do navegador), um botão desliga
 // tudo e a escolha fica guardada no aparelho. Se um arquivo falhar, aquele som fica mudo e o jogo segue.
 const CHAVE = 'tfc27:som';
-/** Volumes finais, contra clipping: torcida ambiente 12%, apitos 18%, impactos e rede 35% (teto também dos demais). */
-const VOLUME_AMBIENTE = .12, VOLUME_APITO = .18, VOLUME_IMPACTO = .35;
+/** Volumes finais, contra clipping: torcida ambiente 12%, apitos 4,5%, impactos e rede 35% (teto também dos demais). */
+const VOLUME_AMBIENTE = .12, VOLUME_APITO = .045, VOLUME_IMPACTO = .35;
 let ligado: boolean | null = null;
 let ctx: AudioContext | null = null;
 let mix: { saida: GainNode; efeitos: GainNode; arena: GainNode } | null = null;
@@ -53,7 +53,7 @@ export function instalarDestrave() {
 const ARQUIVOS = {
   gol: 'torcida-gol', quase: 'torcida-quase', rugido: 'torcida-suave', ambiente: 'ambiente-suave',
   clique: 'clique', encaixe: 'encaixe', rede: 'gol-rede', whoosh: 'whoosh', aba: 'aba', scifi: 'impacto-scifi',
-  tigre: 'tigre-ataque', boom: 'boom', cravar: 'cravar', apito: 'apito-curto', apitoFinal: 'apito-final',
+  tigre: 'tigre-ataque', boom: 'boom', cravar: 'cravar', apito: 'apito-curto', chuteBola: 'chute', luva: 'luva', trave: 'trave', apitoFinal: 'apito-final',
 } as const;
 type Arquivo = keyof typeof ARQUIVOS;
 const buffers: Partial<Record<Arquivo, Promise<AudioBuffer | null>>> = {};
@@ -100,7 +100,7 @@ function tocar(nome: Arquivo, o: Toque = {}) {
     // Primeira vez em conexão lenta: melhor calar do que tocar fora de hora
     if (!b || !mix || !somLigado() || performance.now() - pedido > 1500) return;
     const t = c.currentTime + (o.em ?? 0), s = c.createBufferSource(), g = c.createGain();
-    s.buffer = b; s.playbackRate.value = o.taxa ?? 1; g.gain.value = o.ganho !== undefined ? Math.min(VOLUME_IMPACTO, o.ganho) : nome === 'apito' || nome === 'apitoFinal' ? VOLUME_APITO : ['encaixe', 'rede', 'cravar'].includes(nome) ? VOLUME_IMPACTO : Math.min(VOLUME_IMPACTO, (o.vol ?? 1) * .65); s.connect(g);
+    s.buffer = b; s.playbackRate.value = o.taxa ?? 1; g.gain.value = o.ganho !== undefined ? Math.min(VOLUME_IMPACTO, o.ganho) : nome === 'apito' || nome === 'apitoFinal' ? VOLUME_APITO : ['encaixe', 'rede', 'cravar', 'chuteBola', 'luva', 'trave'].includes(nome) ? VOLUME_IMPACTO : Math.min(VOLUME_IMPACTO, (o.vol ?? 1) * .65); s.connect(g);
     if (o.pan && typeof c.createStereoPanner === 'function') { const p = c.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, o.pan)); g.connect(p); p.connect(mix.efeitos); }
     else g.connect(mix.efeitos);
     if (LONGOS.includes(nome)) {
@@ -133,9 +133,10 @@ export const som = {
   /** Chute na bola: fraco sai seco e agudo; forte sai grave, cheio e com pancada. forca 0–1. */
   chute: efeito('chute', 80, (forca: number = .6) => {
     const f = Math.max(0, Math.min(1, forca));
-    tocar('encaixe', { ganho: .16 + .19 * f, taxa: (1.3 - .5 * f) * leve(.03) });
-    if (f > .35) tocar('boom', { ganho: (f - .35) * .5, taxa: 1.5 - .4 * f });
+    tocar('chuteBola', { ganho: .18 + .17 * f, taxa: (.92 + .16 * f) * leve(.03) });
   }),
+  luva: efeito('luva', 120, () => tocar('luva', { ganho: .3, taxa: leve(.04) })),
+  trave: efeito('trave', 120, () => tocar('trave', { ganho: .28, taxa: leve(.02) })),
   /** Contagem: cada passo sobe um pouco. */
   conta: efeito('conta', 45, (passo: number = 0) => tocar('clique', { vol: .6, taxa: 1 + Math.min(12, Math.max(0, passo)) * .06 })),
 

@@ -86,7 +86,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
           const m = alvoBola.current;
           if (m) { const b = p.naTela(); Object.assign(m.style, { left: `${b.x * 100}%`, top: `${b.y * 100}%`, opacity: livre.current ? '1' : '0' }); }
         };
-        p.aoSom = (s) => { vibrar(s === 'trave' ? [40, 30, 60] : 35); if (s === 'rede') som.rede(); else if (s === 'trave') som.cravar(); else som.encaixe(1.3); };
+        p.aoSom = (s) => { vibrar(s === 'trave' ? [40, 30, 60] : 35); if (s === 'rede') som.rede(); else if (s === 'trave') som.trave(); else som.luva(); };
         p.aoFim = (f) => {
           const n = feitos.current.length + 1; feitos.current = [...feitos.current, f]; setPlacar(feitos.current);
           const texto = goleiro ? (f === 'defesa' ? 'DEFESAÇA!' : f === 'gol' ? 'GOL DELES!' : TEXTO[f]) : TEXTO[f];
