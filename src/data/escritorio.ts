@@ -271,6 +271,14 @@ export const AGENTES: AgenteEscritorio[] = [
     status: 'escala', statusTexto: 'No ar desde 22/12 · primeira rodada em 09/01',
   },
   {
+    id: 'helena', setor: 'diretoria', nome: 'Helena', apelido: 'Helena', cargo: 'Diretora de Qualidade, Rigor & Governança', ala: 'claude', numero: 98, cor: '#EF4444', acessorio: 'oculos', aparencia: 18,
+    horario: 'Sempre que você chama',
+    funcao: 'Diretora de Qualidade, Rigor & Governança. Audita a coerência visual das capas, checa fontes, exige HTML rico (.m-painel, .m-ficha, .m-credito) e veta qualquer conteúdo que não esteja alinhado com as diretrizes de conteúdo do Google AdSense.',
+    limite: 'Veta capas genéricas ou fontes de boato.',
+    lembretes: ['Mesa ao lado do Guto na Diretoria.'],
+    status: 'trabalhando', statusTexto: 'Auditando a qualidade…',
+  },
+  {
     id: 'engajamento', setor: 'operacoes', nome: 'Júlia', apelido: 'Engajamento', cargo: 'Engajamento do Tigre FC', ala: 'claude', numero: 20, cor: '#4ADE80', acessorio: 'microfone',
     horario: 'No dia seguinte a cada rodada',
     funcao: 'Monta o ranking da rodada, os duelos e os convites em posts e avisos, só para quem aceitou receber, e deixa tudo em prévia para você aprovar.',
