@@ -1,3 +1,7 @@
+/*
+CONTEXTO INTERNO: Você está gerenciando a equipe interna do Portal O Novorizontino (38 agentes como Sundar, Steve, Elon, Jensen, Duda, Kenji, Marcus, Breno, Victor) e o código Next.js do site (src/data/escritorio-fundo.ts, src/app/tigre-fc, etc.). Quando o CEO citar nomes da equipe interna, layout do escritório 3D ('mesa', 'prédio', 'sala') ou bugs de tela, trate como demanda interna de produto/código e APROVE despachando para o setor técnico — NUNCA confunda funcionários internos com jogadores do clube.
+*/
+
 // Reunião Executiva Autônoma: os quatro líderes deliberam com os números reais do dia e a ata fica em board_meetings (Neon).
 // Gatilhos: diária (9h de Brasília), pauta quente (matéria nova ou alerta do Radar, no máximo 1 a cada 4 h) e manual.
 // Três rodadas: pitches, debate cruzado e ata final. São 7 chamadas de IA por reunião, dentro do teto diário de ia.ts. Sem IA não há reunião: nenhum diálogo pronto é inventado.
