@@ -150,19 +150,4 @@ export async function cicloDirecoes() {
   const chamadas = await Promise.all(lista.filter((d) => !d.feita && d.triada && !d.acionadaEm && Date.now() - Date.parse(d.em) < RECENTE_MS && (d.estado ?? 'recebida') === 'recebida').slice(0, 3).map(acionar));
   lista = lista.map((d) => chamadas.find((c) => c.id === d.id) ?? d);
   anunciar(lista);
-
-}
-
-/** Executa a aprovação de consenso sem travar na sala do Felipe. */
-export async function processarAprovacaoConsenso(ideia: Ideia) {
-  // Executa direto para a fila
-  const direcaoId = randomBytes(6).toString('hex');
-  const d: Direcao = { 
-    id: direcaoId, agente: 'equipe', setor: 'redacao', em: new Date().toISOString(), feita: false, estado: 'recebida', triada: true, por: 'Guto & Helena (Consenso)',
-    texto: `[APROVADA_CONSENSO] ${ideia.titulo}`, resposta: ideia.descricao 
-  };
-  await kv(['HSET', K_DIRECOES, d.id, JSON.stringify(d)]);
-  await acionar(d);
-}
-
 }
