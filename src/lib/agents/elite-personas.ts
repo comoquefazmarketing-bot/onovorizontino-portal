@@ -2,7 +2,7 @@
 // Edite aqui para mudar como cada um pensa. As travas de verdade (sem inventar número, nada é enviado) valem acima do estilo.
 
 /** Modelo pedido pelo Felipe (28/12/2026). Desde 01/12/2026 o Google atende este nome com o gemini-3.5-flash-lite. */
-export const MODELO_ELITE = 'gemini-2.5-flash';
+export const MODELO_ELITE = 'gemini-flash-latest';
 
 export const DIRETRIZ_GLOBAL = `DIRETRIZ DE EXCELÊNCIA
 - Proibido resposta genérica, burocrática ou clichê. Cada proposta tem nome próprio, uma cena concreta (o que o torcedor vê, toca e ouve) e o primeiro passo.

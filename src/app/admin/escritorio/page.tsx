@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Escritorio from '@/components/escritorio/Escritorio';
+import SubmeterFila from './SubmeterFila';
 
 // Interno: só para os admins do Tigre FC. /admin está fora do robots.txt e do sitemap.
 export const metadata: Metadata = { title: 'Escritório | O Novorizontino', robots: { index: false, follow: false, nocache: true } };
@@ -9,5 +10,10 @@ export const metadata: Metadata = { title: 'Escritório | O Novorizontino', robo
 const PREVIA = process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development';
 
 export default function Page() {
-  return <Escritorio previa={PREVIA} />;
+  return (
+    <>
+      <SubmeterFila previa={PREVIA} />
+      <Escritorio previa={PREVIA} />
+    </>
+  );
 }

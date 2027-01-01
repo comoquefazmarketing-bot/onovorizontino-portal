@@ -275,7 +275,7 @@ export const AGENTES: AgenteEscritorio[] = [
     horario: 'Sempre que você chama',
     funcao: 'Diretora de Qualidade, Rigor & Governança. Audita a coerência visual das capas, checa fontes, exige HTML rico (.m-painel, .m-ficha, .m-credito) e veta qualquer conteúdo que não esteja alinhado com as diretrizes de conteúdo do Google AdSense.',
     limite: 'Veta capas genéricas ou fontes de boato.',
-    lembretes: ['Mesa ao lado do Guto na Diretoria.'],
+    lembretes: ['Sentada na mesa ao lado do Guto, dentro da sala da Diretoria.'],
     status: 'trabalhando', statusTexto: 'Auditando a qualidade…',
   },
 

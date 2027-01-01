@@ -14,7 +14,7 @@ import { DIRETRIZ_GLOBAL, MODELO_ELITE, PERSONAS } from '@/lib/agents/elite-pers
 import { garantirAprendizado, guardarDecisao, memoriaDaEquipe, resumoLivroCaixa, type SetorMemoria } from '@/lib/agents/aprendizado';
 import { garantirMetricas } from '@/lib/metricas';
 import { emailConfigurado, enviarEmail, esc, SITE } from '@/lib/email';
-import { K_DIRECOES, acionar, avisoExecucao, type Direcao } from '@/lib/escritorio-fila';
+import { K_DIRECOES, acionar, avisoExecucao, lerDirecoes, type Direcao } from '@/lib/escritorio-fila';
 import { LIDERES, CONVIDADOS, CFO_MESA, MESA, GATILHOS, type Fala, type Gatilho, type Ideia, type LiderId, type Reuniao } from '@/data/board-lideres';
 
 const EMAIL_ATA = 'comoquefazmarketing@gmail.com';
@@ -146,6 +146,34 @@ export async function deliberacaoAutonoma(gatilho: Gatilho, tema: string, contex
 }
 
 
+// ── Esvaziar a mesa do CEO ────────────────────────────────────────────────
+// Pedido do Felipe (01/01/2027): o que acumulou hoje esperando por ele passa pela deliberação de Guto + Helena.
+// Aprovado por consenso volta para a fila e é executado; dinheiro ou contrato externo nunca passa: fica com ele.
+const SO_DO_FELIPE = /(r\$|reais|\bpag(ar|amento|o)\b|pix|cart[aã]o|fatura|boleto|compra|comprar|gasto|gastar|investiment|or[cç]amento|pre[cç]o|cobran[cç]a|assinatura|contrato|contratar|patroc[ií]n|proposta comercial|acordo|parceria paga|cota)/i;
+
+export type ItemFila = { id: string; texto: string; resultado: 'executada' | 'reprovada' | 'fica_com_felipe' | 'falhou'; motivo: string };
+
+export async function submeterFilaAosDiretores(): Promise<{ ok: boolean; motivo?: string; itens: ItemFila[] }> {
+  if (!kvDisponivel) return { ok: false, motivo: 'Redis não configurado: não há fila para ler.', itens: [] };
+  const hoje = diaSP();
+  const pendentes = (await lerDirecoes()).filter((d) => !d.feita && d.estado === 'precisa_voce' && diaSP(new Date(d.em)) === hoje).slice(0, 12);
+  if (!pendentes.length) return { ok: true, motivo: 'A mesa já está vazia: nada pendente hoje.', itens: [] };
+  const itens: ItemFila[] = [];
+  for (const d of pendentes) {
+    const texto = limpo(d.texto, 160);
+    if (SO_DO_FELIPE.test(`${d.texto} ${d.resposta ?? ''}`)) { itens.push({ id: d.id, texto, resultado: 'fica_com_felipe', motivo: 'Envolve dinheiro ou contrato externo.' }); continue; }
+    const r = await deliberacaoAutonoma('manual', limpo(d.texto, 300),
+      `Item parado na mesa do Felipe desde ${d.em}. Plano atual: ${limpo(d.resposta, 600) || '(sem plano)'}. Se envolver gasto financeiro, contrato externo, publicação de especulação ou dado pessoal, reprovem.`).catch(() => ({ aprovado: false }));
+    if (!r.aprovado) { itens.push({ id: d.id, texto, resultado: 'reprovada', motivo: 'Sem consenso de Guto e Helena (ou IA fora do ar).' }); continue; }
+    let novo: Direcao = { ...d, estado: 'recebida', triada: true, acionadaEm: undefined, por: 'Guto + Helena', atualizadaEm: new Date().toISOString(),
+      resposta: limpo(`Aprovada por consenso de Guto e Helena. ${d.resposta ?? ''}`, 600) };
+    try { await kv(['HSET', K_DIRECOES, novo.id, JSON.stringify(novo)]); novo = await acionar(novo); }
+    catch { itens.push({ id: d.id, texto, resultado: 'falhou', motivo: 'O quadro de tarefas não respondeu.' }); continue; }
+    itens.push({ id: d.id, texto, resultado: 'executada', motivo: `Consenso.${avisoExecucao(novo)}` });
+  }
+  return { ok: true, itens };
+}
+
 export async function fazerReuniao(p: Pedido): Promise<Resultado> {
   await garantirBoard();
   if (kvDisponivel) {
@@ -195,7 +223,7 @@ Responda só JSON {"falas":[{"lider":"tech","texto":"..."}]}.`, `${base}\n\nPITC
     const cfo = await perguntarJson<{ fala?: string }>(`${REGRAS}
 Você é ${PERSONAS.victor}
 Valide o custo contra o retorno de cada proposta da mesa antes da aprovação: diga o que aprova, o que aprova com condição e o que veta, e a receita que paga cada uma. De 60 a 130 palavras. Responda só JSON {"fala":"..."}.`,
-    `${base}\n\nCONVERSA\n${ata()}`, { maxTokens: 1500, timeoutMs: 30000, temperatura: 0.5, modelo: MODELO_ELITE, exclusivo: true });
+    `${base}\n\nCONVERSA\n${ata()}`, { maxTokens: 1500, timeoutMs: 30000, temperatura: 0.5, modelo: MODELO_ELITE });
     const parecer = limpo(cfo?.fala, 1200);
     if (parecer.length < 20) return await semIa(p.gatilho);
     const falaCfo: Fala = { lider: CFO_MESA.id, texto: parecer, rodada: 2 }; falas.push(falaCfo); p.ao?.({ tipo: 'fala', fala: falaCfo });

@@ -1,7 +1,7 @@
 // Cliente mínimo de IA para a Duda, sem dependências. Dois provedores:
 // • Gemini (Google AI Studio, tem faixa grátis): GEMINI_API_KEY (ou GOOGLE_API_KEY / GOOGLE_GENERATIVE_AI_API_KEY).
-//   Modelo: GEMINI_MODEL, padrão gemini-3.5-flash-lite (com reservas, até o apelido gemini-flash-latest, se o Google aposentar o modelo).
-// • Claude (Anthropic, pago): ANTHROPIC_API_KEY. Usado só se não houver chave do Gemini.
+//   Modelo: GEMINI_MODEL, padrão gemini-flash-latest, com reserva gemini-3.1-flash-lite (cota, 5xx ou modelo aposentado).
+// • Claude (Anthropic, pago): ANTHROPIC_API_KEY. Segundo cérebro: assume quando o Gemini falha e vice-versa (erro de cota/saldo).
 // • Reserva: AI Gateway da Vercel (US$5/mês grátis por time, sem cartão). Entra quando o Gemini/Claude falha
 //   (ex.: 429 da faixa grátis do Google). Na Vercel autentica sozinho (token OIDC); fora dela, AI_GATEWAY_API_KEY.
 //   Modelo: AI_GATEWAY_MODEL (padrão google/gemini-2.5-flash-lite, que a cota grátis aceita). Desligar: IA_GATEWAY=off.
@@ -14,7 +14,7 @@ const limpa = (v: string | undefined) => (v ?? '').trim().replace(/^["']|["']$/g
 const GEMINI = limpa(process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GEMINI_KEY
   || process.env.GOOGLE_GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY);
 const CLAUDE = limpa(process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY || process.env.ANTHROPIC_KEY || process.env.CLAUDE_KEY);
-const MODELOS_GEMINI = [...new Set([limpa(process.env.GEMINI_MODEL), 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash', 'gemini-flash-latest'].filter(Boolean))];
+const MODELOS_GEMINI = [...new Set([limpa(process.env.GEMINI_MODEL), 'gemini-flash-latest', 'gemini-3.1-flash-lite'].filter(Boolean))];
 const MODELO_CLAUDE = process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5';
 const LIMITE_DIA = Number(process.env.IA_LIMITE_DIA ?? 400) || 400;
 const GATEWAY_KEY = limpa(process.env.AI_GATEWAY_API_KEY);
@@ -47,7 +47,7 @@ async function textoGemini(sistema: string, usuario: string, maxTokens: number, 
       signal: AbortSignal.timeout(timeoutMs),
       cache: 'no-store',
     });
-    if (r.status === 404) continue; // modelo aposentado: tenta o próximo da lista
+    if (r.status === 404 || r.status === 429 || r.status >= 500) { console.warn(`[ia] gemini ${modelo} ${r.status}`); continue; } // aposentado, cota ou fora do ar: tenta o próximo da lista
     if (!r.ok) { console.warn(`[ia] gemini ${r.status}`); return null; } // 429 (limite grátis), 403 etc.: cai na resposta pronta
     const d = (await r.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
     return (d.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? '').join('');
@@ -107,6 +107,13 @@ export async function perguntarJson<T>(sistema: string, usuario: string, o: { ma
     texto = provedorIa === 'gemini' ? await textoGemini(sistema, usuario, max, tempo, temp, o.modelo, o.exclusivo)
       : provedorIa === 'claude' && !o.exclusivo ? await textoClaude(sistema, usuario, max, tempo, temp) : null;
   } catch { texto = null; }
+  // Dois cérebros: se um falhar (cota, saldo, fora do ar), o outro assume na hora.
+  if (!texto && !o.exclusivo) {
+    try {
+      if (provedorIa === 'gemini' && CLAUDE.length >= 20) texto = await textoClaude(sistema, usuario, max, tempo, temp);
+      else if (provedorIa === 'claude' && GEMINI.length >= 20) texto = await textoGemini(sistema, usuario, max, tempo, temp, o.modelo);
+    } catch { texto = null; }
+  }
   // Reserva: se o provedor principal falhou (limite grátis, fora do ar, demora), tenta o AI Gateway da Vercel.
   if (!texto && GATEWAY && !o.exclusivo) {
     try { texto = await textoGateway(sistema, usuario, max, tempo, temp); } catch { texto = null; }
