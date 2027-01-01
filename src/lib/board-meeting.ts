@@ -60,7 +60,7 @@ const SETOR_MEMORIA: Record<LiderId, SetorMemoria> = { editor: 'redacao', games:
   marketing: 'marketing', maya: 'marketing', leo: 'marketing', cfo: 'cfo' };
 
 /** Aprova a ideia para execução: marca na ata e põe a tarefa no quadro de direções, pelo caminho que o escritório já usa. */
-export async function aprovarIdeia(id: string, ideiaId: string): Promise<{ ok: boolean; motivo?: string; texto?: string }> {
+export async function aprovarIdeia(id: string, ideiaId: string, despacho?: { liderId: LiderId; por: string }): Promise<{ ok: boolean; motivo?: string; texto?: string }> {
   await garantirBoard();
   if (!kvDisponivel) return { ok: false, motivo: 'Redis não configurado: não há quadro para receber a tarefa.' };
   const direcaoId = randomBytes(6).toString('hex'), agora = new Date().toISOString();
@@ -68,21 +68,58 @@ export async function aprovarIdeia(id: string, ideiaId: string): Promise<{ ok: b
   const [l] = await sql(`UPDATE board_meetings SET approved_ideas = (
       SELECT jsonb_agg(CASE WHEN e->>'id' = $2 THEN e || $3::jsonb ELSE e END ORDER BY o) FROM jsonb_array_elements(approved_ideas) WITH ORDINALITY AS t(e, o))
     WHERE id = $1::uuid AND EXISTS (SELECT 1 FROM jsonb_array_elements(approved_ideas) e WHERE e->>'id' = $2 AND NOT (e ? 'execucao')) RETURNING *`,
-  [id, ideiaId, JSON.stringify({ execucao: true, execucaoEm: agora, direcao: direcaoId })]);
+  [id, ideiaId, JSON.stringify({ execucao: true, execucaoEm: agora, direcao: direcaoId,
+    ...(despacho ? { despachadoPor: despacho.por, executor: rotuloExecutor(despacho.liderId), consenso: 'aprovada' } : {}) })]);
   if (!l) return { ok: false, motivo: 'Ideia não encontrada ou já aprovada.' };
-  const r = paraReuniao(l), ideia = r.ideias.find((i) => i.id === ideiaId)!, lider = MESA.find((x) => x.id === ideia.lider) ?? LIDERES[0];
-  let d: Direcao = { id: direcaoId, agente: lider.agente ?? 'equipe', setor: lider.setor, em: agora, feita: false, estado: 'recebida', triada: true, por: lider.nome,
+  const r = paraReuniao(l), ideia = r.ideias.find((i) => i.id === ideiaId)!, lider = MESA.find((x) => x.id === (despacho?.liderId ?? ideia.lider)) ?? LIDERES[0];
+  let d: Direcao = { id: direcaoId, agente: lider.agente ?? 'equipe', setor: lider.setor, em: agora, feita: false, estado: 'recebida', triada: true, por: despacho?.por ?? lider.nome,
     texto: limpo(`Ideia aprovada na reunião: ${ideia.titulo}`, 500), resposta: limpo(ideia.descricao, 600) };
   try { await kv(['HSET', K_DIRECOES, d.id, JSON.stringify(d)]); }
   catch {
-    await sql(`UPDATE board_meetings SET approved_ideas = (SELECT jsonb_agg(CASE WHEN e->>'id' = $2 THEN e - 'execucao' - 'execucaoEm' - 'direcao' ELSE e END ORDER BY o)
+    await sql(`UPDATE board_meetings SET approved_ideas = (SELECT jsonb_agg(CASE WHEN e->>'id' = $2 THEN e - 'execucao' - 'execucaoEm' - 'direcao' - 'despachadoPor' - 'executor' - 'consenso' ELSE e END ORDER BY o)
       FROM jsonb_array_elements(approved_ideas) WITH ORDINALITY AS t(e, o)) WHERE id = $1::uuid`, [id, ideiaId]);
     return { ok: false, motivo: 'O quadro de tarefas não respondeu. Tente de novo.' };
   }
   d = await acionar(d);
+  if (despacho) await avisarN8n({ tipo: 'ideia_despachada', reuniao: id, ideia: ideia.titulo, executor: rotuloExecutor(despacho.liderId), setor: lider.setor, direcao: d.id });
   // A memória é um extra: se falhar, a aprovação e a tarefa continuam valendo
   await guardarDecisao(SETOR_MEMORIA[ideia.lider] ?? 'redacao', limpo(`${ideia.titulo}: ${ideia.descricao}`, 600), `reuniao:${id}:${ideiaId}`).catch(() => undefined);
   return { ok: true, texto: `Aprovada e no quadro de ${lider.nome}.${avisoExecucao(d)}` };
+}
+
+// ── Despacho automático das ideias (01/01/2027, Modo CEO) ─────────────────
+// Ideia da ata passa por Guto + Helena; com consenso e sem dinheiro/contrato, vira tarefa do executor do setor.
+// Vetada ou com impacto financeiro fica marcada na ata e só sai com o clique do Felipe.
+const EXECUTOR: Record<string, LiderId> = { minigame: 'kenji', produto: 'marcus', 'conteúdo': 'leo', conteudo: 'leo', social: 'leo', comercial: 'marketing' };
+const executorDe = (i: Ideia): LiderId => EXECUTOR[String(i.tipo ?? '').toLowerCase()] ?? i.lider;
+function rotuloExecutor(id: LiderId) { const l = MESA.find((x) => x.id === id); return l ? `${l.nome} (${l.cargo})` : 'Equipe'; }
+
+/** Avisa o n8n, se houver N8N_WEBHOOK_URL na Vercel. Sem dado pessoal; falha não atrapalha o despacho. */
+async function avisarN8n(corpo: Record<string, unknown>) {
+  const url = process.env.N8N_WEBHOOK_URL ?? '';
+  if (!url.startsWith('https://')) return;
+  await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...corpo, em: new Date().toISOString() }), signal: AbortSignal.timeout(8000), cache: 'no-store' }).catch(() => undefined);
+}
+
+async function marcarConsenso(id: string, ideiaId: string, consenso: 'vetada' | 'ceo', motivo: string) {
+  await sql(`UPDATE board_meetings SET approved_ideas = (SELECT jsonb_agg(CASE WHEN e->>'id' = $2 AND NOT (e ? 'execucao') THEN e || $3::jsonb ELSE e END ORDER BY o)
+    FROM jsonb_array_elements(approved_ideas) WITH ORDINALITY AS t(e, o)) WHERE id = $1::uuid`, [id, ideiaId, JSON.stringify({ consenso, motivoConsenso: motivo })]);
+}
+
+export async function processarAprovacaoConsenso(r: Reuniao, ideia: Ideia): Promise<{ resultado: 'despachada' | 'vetada' | 'ceo' | 'falhou' | 'ja'; texto: string }> {
+  if (ideia.execucao || ideia.consenso) return { resultado: 'ja', texto: 'Já decidida.' };
+  if (SO_DO_FELIPE.test(`${ideia.titulo} ${ideia.descricao}`)) { await marcarConsenso(r.id, ideia.id, 'ceo', 'Impacto financeiro ou contrato externo.'); return { resultado: 'ceo', texto: 'Impacto financeiro ou contrato externo: fica com o Felipe.' }; }
+  const d = await deliberacaoAutonoma('manual', ideia.titulo, `Ideia aprovada na ata "${limpo(r.tema, 160)}". ${limpo(ideia.descricao, 500)} Se envolver gasto financeiro direto, contrato externo, especulação publicada ou dado pessoal, reprovem.`).catch(() => ({ aprovado: false }));
+  if (!d.aprovado) { await marcarConsenso(r.id, ideia.id, 'vetada', 'Sem consenso de Guto e Helena.'); return { resultado: 'vetada', texto: 'Sem consenso de Guto e Helena.' }; }
+  const a = await aprovarIdeia(r.id, ideia.id, { liderId: executorDe(ideia), por: 'Guto + Helena' });
+  return a.ok ? { resultado: 'despachada', texto: `Despachada para ${rotuloExecutor(executorDe(ideia))}.` } : { resultado: 'falhou', texto: a.motivo ?? 'Não consegui despachar.' };
+}
+
+/** Despacha as ideias de uma ata e devolve a ata relida do banco. */
+async function despacharAta(r: Reuniao): Promise<Reuniao> {
+  for (const i of r.ideias) await processarAprovacaoConsenso(r, i).catch(() => undefined);
+  const [l] = await sql(`SELECT * FROM board_meetings WHERE id = $1::uuid`, [r.id]);
+  return l ? paraReuniao(l) : r;
 }
 
 // ── Contexto real do dia ──────────────────────────────────────────────────
@@ -157,7 +194,6 @@ export async function submeterFilaAosDiretores(): Promise<{ ok: boolean; motivo?
   if (!kvDisponivel) return { ok: false, motivo: 'Redis não configurado: não há fila para ler.', itens: [] };
   // 01/01/2027: o Felipe pediu para zerar a mesa inteira, não só o que chegou hoje
   const pendentes = (await lerDirecoes()).filter((d) => !d.feita && d.estado === 'precisa_voce').slice(0, 20);
-  if (!pendentes.length) return { ok: true, motivo: 'A mesa já está vazia: nada pendente.', itens: [] };
   const itens: ItemFila[] = [];
   for (const d of pendentes) {
     const texto = limpo(d.texto, 160);
@@ -171,6 +207,16 @@ export async function submeterFilaAosDiretores(): Promise<{ ok: boolean; motivo?
     catch { itens.push({ id: d.id, texto, resultado: 'falhou', motivo: 'O quadro de tarefas não respondeu.' }); continue; }
     itens.push({ id: d.id, texto, resultado: 'executada', motivo: `Consenso.${avisoExecucao(novo)}` });
   }
+  // Ideias das últimas atas que ainda não foram despachadas nem decididas
+  await garantirBoard();
+  const atas = (await sql(`SELECT * FROM board_meetings WHERE created_at > now() - interval '14 days' ORDER BY created_at DESC LIMIT 12`)).map(paraReuniao);
+  for (const r of atas) for (const i of r.ideias.filter((x) => !x.execucao && !x.consenso).slice(0, 4)) {
+    if (itens.length >= 30) break;
+    const p = await processarAprovacaoConsenso(r, i).catch(() => ({ resultado: 'falhou' as const, texto: 'Erro ao processar.' }));
+    if (p.resultado === 'ja') continue;
+    itens.push({ id: `${r.id}:${i.id}`, texto: limpo(`Ata: ${i.titulo}`, 160), resultado: p.resultado === 'despachada' ? 'executada' : p.resultado === 'vetada' ? 'reprovada' : p.resultado === 'ceo' ? 'fica_com_felipe' : 'falhou', motivo: p.texto });
+  }
+  if (!itens.length) return { ok: true, motivo: 'A mesa já está vazia: nada pendente.', itens };
   return { ok: true, itens };
 }
 
@@ -246,7 +292,8 @@ Responda só JSON {"fechamento":"...","ideias":[{"titulo":"...","descricao":"...
       VALUES ($1, $2, $3::jsonb, $4::jsonb, $5::boolean, $6, $7::jsonb, $8) ON CONFLICT DO NOTHING RETURNING *`,
     [p.gatilho, limpo(p.tema, 240), JSON.stringify(falas), JSON.stringify(ideias), p.gatilho === 'manual', limpo(f?.resumo, 600), JSON.stringify(dados), p.ref ?? null]);
     if (!l) return { ok: false, motivo: 'pauta já discutida' };
-    const reuniao = paraReuniao(l);
+    const bruta = paraReuniao(l);
+    const reuniao = kvDisponivel ? await despacharAta(bruta).catch(() => bruta) : bruta;
     if (p.gatilho !== 'manual') await mandarAta(reuniao).catch(() => undefined);
     return { ok: true, reuniao };
   } finally { if (kvDisponivel) await kv(['DEL', K_RODANDO]).catch(() => null); }

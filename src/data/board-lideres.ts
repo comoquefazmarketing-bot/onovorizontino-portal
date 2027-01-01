@@ -27,6 +27,8 @@ export type Gatilho = 'daily_auto' | 'hot_news' | 'manual';
 /** Rodadas: 1 pitches, 2 debate cruzado, 3 ata final. Atas antigas não têm rodada. */
 export const RODADAS = ['Pitches', 'Debate cruzado', 'Ata final aprovada'] as const;
 export type Fala = { lider: LiderId; texto: string; rodada?: 1 | 2 | 3 };
-export type Ideia = { id: string; titulo: string; descricao: string; lider: LiderId; tipo: string; execucao?: boolean; execucaoEm?: string; direcao?: string };
+export type Ideia = { id: string; titulo: string; descricao: string; lider: LiderId; tipo: string; execucao?: boolean; execucaoEm?: string; direcao?: string;
+  /** Despacho automático (01/01/2027): quem aprovou, para quem foi e o veredito de Guto + Helena. */
+  despachadoPor?: string; executor?: string; consenso?: 'aprovada' | 'vetada' | 'ceo'; motivoConsenso?: string };
 export type Reuniao = { id: string; gatilho: Gatilho; tema: string; falas: Fala[]; ideias: Ideia[]; resumo: string; dados: string[]; lida: boolean; em: string };
 export const GATILHOS: Record<Gatilho, string> = { daily_auto: 'Diária', hot_news: 'Pauta quente', manual: 'Convocada' };

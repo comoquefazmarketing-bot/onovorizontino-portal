@@ -119,8 +119,10 @@ export default function SalaReuniao({ demo, aoMudar, aoAprovar, reunir }: { demo
                 <h4 className="mt-4 text-sm font-black">Ideias aprovadas pela mesa</h4>
                 <ul className="mt-2 space-y-3">{r.ideias.map((i) => (
                   <li key={i.id} className="rounded-xl bg-zinc-100 p-3 text-sm"><b>{i.titulo}</b><p className="mt-1">{i.descricao}</p><p className="mt-1 text-xs text-zinc-600">{lider(i.lider).nome} · {i.tipo}</p>
-                    {i.execucao ? <p className="mt-2 text-xs font-black text-green-800">✓ Aprovada para execução, no quadro de tarefas</p>
-                      : <button type="button" disabled={!!aprovando} onClick={() => aprovar(r, i.id)} className="mt-2 min-h-11 w-full rounded-xl border-2 border-black bg-yellow-400 px-3 py-2 text-xs font-black text-black disabled:opacity-60">{aprovando === r.id + i.id ? 'Aprovando…' : 'Marcar Ideia como Aprovada para Execução'}</button>}
+                    {i.execucao ? (i.despachadoPor
+                      ? <p className="mt-2 inline-block rounded-full bg-green-600 px-3 py-1 text-xs font-black text-white">✓ Despachado por Guto &amp; Helena → {i.executor ?? 'Equipe'}</p>
+                      : <p className="mt-2 text-xs font-black text-green-800">✓ Aprovada para execução, no quadro de tarefas</p>)
+                      : <>{i.consenso && <p className="mt-2 text-xs font-bold text-red-700">{i.consenso === 'ceo' ? 'Impacto financeiro ou contrato: precisa do seu ok.' : 'Vetada por Guto e Helena: só sai com o seu ok.'}</p>}<button type="button" disabled={!!aprovando} onClick={() => aprovar(r, i.id)} className="mt-2 min-h-11 w-full rounded-xl border-2 border-black bg-yellow-400 px-3 py-2 text-xs font-black text-black disabled:opacity-60">{aprovando === r.id + i.id ? 'Aprovando…' : 'Marcar Ideia como Aprovada para Execução'}</button></>}
                   </li>))}</ul>
                 <h4 className="mt-4 text-sm font-black">Diálogo completo</h4><Dialogo falas={r.falas} />
                 <details className="mt-4 text-xs text-zinc-600"><summary className="cursor-pointer font-bold">Dados reais usados na reunião</summary><ul className="mt-2 list-disc space-y-1 pl-4">{r.dados.map((d, i) => <li key={i}>{d}</li>)}</ul></details>
