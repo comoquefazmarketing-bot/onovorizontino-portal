@@ -278,6 +278,7 @@ export const AGENTES: AgenteEscritorio[] = [
     lembretes: ['Mesa ao lado do Guto na Diretoria.'],
     status: 'trabalhando', statusTexto: 'Auditando a qualidade…',
   },
+
   {
     id: 'engajamento', setor: 'operacoes', nome: 'Júlia', apelido: 'Engajamento', cargo: 'Engajamento do Tigre FC', ala: 'claude', numero: 20, cor: '#4ADE80', acessorio: 'microfone',
     horario: 'No dia seguinte a cada rodada',
