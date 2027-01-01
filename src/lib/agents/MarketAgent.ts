@@ -150,6 +150,18 @@ const CONTEXTO_PARAGRAFO: Record<string, string[]> = {
     'Vitória que anima, que dá confiança e que confirma: esse grupo tem qualidade para incomodar qualquer um na competição. A campanha ganha mais um capítulo positivo.',
   ],
   derrota: [
+  ],
+  empate: [
+    'Ponto dividido, sentimento dividido. O Novorizontino teve chances para mais, mas o gol não saiu. Em competição longa, esses pontos que ficam pelo caminho podem fazer diferença lá na frente.',
+    'Empate justo? Pode ser. Mas o Tigre criou e podia ter convertido. Eficiência é uma coisa que precisa melhorar — e o grupo sabe disso.',
+  ],
+  goleada_sofrida: [
+    'Quando leva goleada, não tem análise que resolva na hora. Precisa de silêncio, de honestidade e de trabalho. O Novorizontino sabe se levantar — mas primeiro precisa encarar o espelho.',
+  ],
+};
+
+// ─── Integração com agent_learning_memory do Rafael ─────────────────────────
+
 // ─── Integração com agent_learning_memory do Rafael ─────────────────────────
 
 export async function buscarAprendizadosHype(): Promise<string[]> {
