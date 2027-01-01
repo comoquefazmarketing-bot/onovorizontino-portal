@@ -224,8 +224,6 @@ Responda só JSON {"pareceres":[{"lider":"editor","texto":"..."}]}, um item por 
     Se ambos aprovarem, retornem aprovado=true.
     Responda em JSON: {"guto": {"aprovado": boolean, "comentario": string}, "helena": {"aprovado": boolean, "comentario": string}, "ideias": [...]}.`,
     `TEMA: ${tema}\nCONTEXTO: ${contexto}\nPARECERES DOS LÍDERES DE SETOR\n${escuta}`, { maxTokens: 1500, modelo: MODELO_ELITE }
-    // MOTOR DE RESOLUÇÃO DENTRO E FORA DA CAIXA: Diante de qualquer problema, bug, relato informal ou oportunidade trazida pelo CEO, você NUNCA deve reprovar por falta de detalhe ou ficar presa à primeira resposta óbvia. Raciocine em profundidade explorando múltiplas soluções possíveis — tanto convencionais (ajuste direto no código/arquivo) quanto criativas 'fora da caixa' (atalhos de produto, automação via n8n, Supabase Realtime, SEO, monetização) — avalie o custo, o impacto e o momento atual do portal, escolha a melhor solução para agora e entregue a ordem técnica pronta (com arquivos, passos ou prompt) despachada para o squad responsável e para o n8n.
-
   );
   
   // Sem resposta válida da IA (cota, chave, erro) não é veto: quem chama deixa o item na fila
@@ -238,6 +236,8 @@ Responda só JSON {"pareceres":[{"lider":"editor","texto":"..."}]}, um item por 
 
 
 // ── Esvaziar a mesa do CEO ────────────────────────────────────────────────
+    const r = await comRetry(() => deliberacaoAutonoma('manual', limpo(d.texto, 300),
+
 // Pedido do Felipe (01/01/2027): tudo o que está esperando por ele na mesa passa pela deliberação de Guto + Helena.
 // Aprovado por consenso volta para a fila e é executado; dinheiro ou contrato externo nunca passa: fica com ele.
 const SO_DO_FELIPE = /(r\$|reais|\bpag(ar|amento|o)\b|pix|cart[aã]o|fatura|boleto|compra|comprar|gasto|gastar|investiment|or[cç]amento|pre[cç]o|cobran[cç]a|assinatura|contrato|contratar|patroc[ií]n|proposta comercial|acordo|parceria paga|cota)/i;
