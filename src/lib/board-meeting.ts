@@ -117,6 +117,22 @@ async function registrarPareceres(id: string, ideiaId: string, titulo: string, p
 export async function processarAprovacaoConsenso(r: Reuniao, ideia: Ideia): Promise<{ resultado: 'despachada' | 'vetada' | 'ceo' | 'falhou' | 'ja' | 'ia'; texto: string }> {
   if (ideia.execucao || ideia.consenso) return { resultado: 'ja', texto: 'Já decidida.' };
   if (SO_DO_FELIPE.test(`${ideia.titulo} ${ideia.descricao}`)) { await marcarConsenso(r.id, ideia.id, 'ceo', 'Impacto financeiro ou contrato externo.'); return { resultado: 'ceo', texto: 'Impacto financeiro ou contrato externo: fica com o Felipe.' }; }
+// retry automático para 429
+const PAUSA_RETRY_MS = 5000;
+async function comRetry<T>(fn: () => Promise<T>): Promise<T> {
+  try { return await fn(); }
+  // Instrução: Guto e Helena nunca devem reprovar relatos de bugs/ideias informais (ex.: "mesa flutuando"),
+  // traduzindo-os em ordem técnica com prompt/arquivos para o Squad de Tecnologia e n8n.
+
+  catch (e: any) {
+    if (e?.status === 429 || String(e).includes('429')) {
+      await new Promise(r => setTimeout(r, PAUSA_RETRY_MS));
+      return fn();
+    }
+    throw e;
+  }
+}
+
   const d = await deliberacaoAutonoma('manual', ideia.titulo, `Ideia aprovada na ata "${limpo(r.tema, 160)}". ${limpo(ideia.descricao, 500)} Se envolver gasto financeiro direto, contrato externo, especulação publicada ou dado pessoal, reprovem.`).catch(() => ({ aprovado: false, falhaIa: true, pareceres: [] as Parecer[] }));
   if (d.falhaIa) return { resultado: 'ia', texto: 'IA indisponível agora: a ideia continua na fila, tente de novo.' };
   await registrarPareceres(r.id, ideia.id, ideia.titulo, d.pareceres);
@@ -176,7 +192,7 @@ ${DIRETRIZ_GLOBAL}`;
  * Se ambos aprovarem, a tarefa é marcada como APROVADA_CONSENSO.
  */
 // Intervalo entre chamadas de IA, para não estourar o limite por minuto (429) em lote
-const INTERVALO_IA_MS = 1500;
+const INTERVALO_IA_MS = 5000;
 const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export type Parecer = { lider: LiderId; texto: string };
 const ESCUTA = [...LIDERES, ...ESPECIALISTAS];
@@ -188,6 +204,9 @@ Escuta setorial antes da decisão da Diretoria. Cada líder abaixo dá UM parece
 Líderes: ${ESCUTA.map((l) => `"${l.id}" = ${l.nome}, ${l.cargo} (${l.foco})`).join('; ')}.
 Responda só JSON {"pareceres":[{"lider":"editor","texto":"..."}]}, um item por líder.`, `TEMA: ${tema}\nCONTEXTO: ${contexto}`, { maxTokens: 1800, modelo: MODELO_ELITE });
   const pareceres: Parecer[] = (Array.isArray(esc?.pareceres) ? esc.pareceres : [])
+    // Diretriz para Guto e Helena: relatos de "bugs informais" (ex.: mesa flutuando) não são reprovados:
+    // eles devem ser convertidos em ordem técnica para o Squad de Tecnologia e n8n.
+
     .filter((p) => ESCUTA.some((l) => l.id === p?.lider) && limpo(p?.texto, 300).length > 5).map((p) => ({ lider: p.lider as LiderId, texto: limpo(p.texto, 300) }));
   if (pareceres.length < Math.ceil(ESCUTA.length / 2)) return { aprovado: false, falhaIa: true }; // IA falhou ou veio incompleta: fica pendente
   await pausa(INTERVALO_IA_MS);
@@ -213,6 +232,8 @@ Responda só JSON {"pareceres":[{"lider":"editor","texto":"..."}]}, um item por 
 
 
 // ── Esvaziar a mesa do CEO ────────────────────────────────────────────────
+    const r = await comRetry(() => deliberacaoAutonoma('manual', limpo(d.texto, 300),
+
 // Pedido do Felipe (01/01/2027): tudo o que está esperando por ele na mesa passa pela deliberação de Guto + Helena.
 // Aprovado por consenso volta para a fila e é executado; dinheiro ou contrato externo nunca passa: fica com ele.
 const SO_DO_FELIPE = /(r\$|reais|\bpag(ar|amento|o)\b|pix|cart[aã]o|fatura|boleto|compra|comprar|gasto|gastar|investiment|or[cç]amento|pre[cç]o|cobran[cç]a|assinatura|contrato|contratar|patroc[ií]n|proposta comercial|acordo|parceria paga|cota)/i;
