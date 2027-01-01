@@ -1115,8 +1115,11 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   // Diretoria (ao lado da presidência) + gabinete em baias na frente
   const dirSup = agentes.find((a) => a.setor === 'diretoria' && a.supervisor);
   const salaDir = salaDeVidro(6.4, 5.4, 'DIRETORIA', AMARELO, 2.9, { quadros: 3, pisoMadeira: true }); salaDir.position.set(8.8, 0, -13.2); cena.add(salaDir);
-  if (dirSup) colocar(dirSup, 8.8, -11.6);
-  const gabinete = agentes.filter((a) => a.setor === 'diretoria' && !a.supervisor);
+  // 01/01/2027: Helena senta na mesa ao lado do Guto, dentro da sala da Diretoria (duas mesas lado a lado)
+  const helena = agentes.find((a) => a.id === 'helena');
+  if (dirSup) colocar(dirSup, helena ? 7.4 : 8.8, -11.6);
+  if (helena) colocar(helena, 10.2, -11.6);
+  const gabinete = agentes.filter((a) => a.setor === 'diretoria' && !a.supervisor && a.id !== 'helena');
   gabinete.forEach((a, i) => colocar(a, 6.6 + i * 4.4, -6.2));
   if (gabinete.length > 1) { const d = divisoria(2.6, Math.PI / 2); d.position.set(8.8, 0, -7); cena.add(d); }
   centrosSetor.diretoria = new THREE.Vector3(8.8, 0, -9);
