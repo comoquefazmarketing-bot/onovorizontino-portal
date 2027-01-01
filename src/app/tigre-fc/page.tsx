@@ -6,13 +6,13 @@ import Link from 'next/link';
 import BannerBonani from '@/components/patrocinio/BannerBonani';
 import EspacoPatrocinado from '@/components/patrocinio/EspacoPatrocinado';
 import BentoArena from '@/components/tigre-fc/arena/BentoArena';
+import Catalogo from '@/components/tigre-fc/arena/Catalogo';
 import ArenaHero from '@/components/tigre-fc/arena/ArenaHero';
 import CardFifa from '@/components/tigre-fc/pre-temporada/CardFifa';
 import MercadoTorcida from '@/components/tigre-fc/pre-temporada/MercadoTorcida';
 import Adversarios from '@/components/tigre-fc/pre-temporada/Adversarios';
 import BarraJogador from '@/components/tigre-fc/jogador/BarraJogador';
 import AbrirNoTopo from '@/components/tigre-fc/jogador/AbrirNoTopo';
-import CardQuemE from '@/components/tigre-fc/quem-e/CardQuemE';
 import MateriasDoPortal from '@/components/tigre-fc/MateriasDoPortal';
 import ContagemJogo from '@/components/tigre-fc/ContagemJogo';
 import TutorialTigreFc, { BotaoComoJogar } from '@/components/tigre-fc/jogador/TutorialTigreFc';
@@ -81,23 +81,12 @@ export default function TigreFC2027Page() {
         </section>
 
         <section id="desafios" aria-labelledby="desafios-titulo" className="mx-auto max-w-7xl scroll-mt-4 px-4 py-6 sm:px-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <Catalogo />
+          <div className="mb-4 mt-8 flex flex-wrap items-center justify-between gap-3">
             <h2 id="desafios-titulo" className="text-xl font-black uppercase italic tracking-tight">Arena <span className="text-yellow-500">Jorjão</span></h2>
             <BotaoComoJogar className="!px-4 !py-2.5" />
           </div>
           <BentoArena />
-          <h3 className="mb-3 mt-6 text-base font-black uppercase italic">Desafios rápidos</h3>
-          <div className="grid gap-4 md:grid-cols-2">
-            <CardQuemE />
-            <Link href="/tigre-fc/vem-ou-nao-vem" className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-[#0D1117] p-4 transition-colors hover:border-yellow-500">
-              <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-white/10 text-3xl">📡</span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-lg font-black uppercase italic leading-tight">Vem ou Não Vem?</span>
-                <span className="mt-0.5 block text-sm text-zinc-400">Crave os boatos do mercado</span>
-              </span>
-              <span aria-hidden className="text-2xl font-black text-zinc-500 group-hover:text-yellow-500">›</span>
-            </Link>
-          </div>
           <BannerBonani local="arena_3d" className="mt-4" />
         </section>
 
