@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 type Item = { id: string; texto: string; resultado: string; motivo: string };
-const ROTULO: Record<string, string> = { executada: 'Executada', reprovada: 'Reprovada', fica_com_felipe: 'Fica com você', falhou: 'Falhou' };
+const ROTULO: Record<string, string> = { executada: 'Executada', reprovada: 'Reprovada', fica_com_felipe: 'Fica com você', falhou: 'Falhou', ia_indisponivel: 'IA indisponível, tente de novo' };
 
 export default function SubmeterFila({ previa }: { previa: boolean }) {
   const [rodando, setRodando] = useState(false);
