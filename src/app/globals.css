@@ -309,6 +309,8 @@ html { scroll-padding-top: calc(var(--shell-top) + 12px); }
 .materia .m-tabela th { background: rgba(245,196,0,.12); color: #F5C400; font-size: 11px; text-transform: uppercase; letter-spacing: .15em; padding: 10px 14px; text-align: left; }
 .materia .m-tabela td { padding: 12px 14px; border-top: 1px solid rgba(255,255,255,.06); color: #d4d4d8; }
 .materia .m-tabela .m-destaque td { background: rgba(245,196,0,.08); color: #fff; }
+/* Celular: a tabela rola dentro da própria caixa em vez de vazar a tela. */
+@media (max-width: 640px) { .materia .m-tabela { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; } .materia .m-tabela th, .materia .m-tabela td { padding: 10px; } }
 
 .materia .m-citacao {
   margin: 36px 0; padding: 0 0 0 20px; border-left: 4px solid #F5C400; font-size: 2rem; line-height: 1.1;

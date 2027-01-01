@@ -43,6 +43,7 @@ export function regrasDoJogo(): string {
     'Notificações: botão "Ativar notificações" no sino ou no Perfil. No iPhone só funcionam com o site adicionado à Tela de Início (Compartilhar → Adicionar à Tela de Início) e aberto por esse ícone.',
     'Perfil: lá o torcedor muda apelido, foto e cidade, e pode excluir a conta. O login é com a conta Google.',
     'Mini-jogos: "Quem é o Tigre?" (adivinhe o jogador do dia) e "Vem ou não vem?" (palpite sobre boatos de reforço).',
+    `Minijogos do Jorjão (3D, grátis): Pênaltis (/tigre-fc/penaltis), Faltas (/tigre-fc/faltas) e Goleiro (/tigre-fc/goleiro). XP: gol no Pênalti +${ACOES.penalti_gol.xp} (até ${ACOES.penalti_gol.limiteDia}×/dia), bônus de 4 ou 5 gols no Pênalti +${ACOES.penalti_bonus.xp} (1×/dia), gol de falta +${ACOES.falta_gol.xp} (até ${ACOES.falta_gol.limiteDia}×/dia), defesa no Goleiro +${ACOES.defesa_jorjao.xp} (até ${ACOES.defesa_jorjao.limiteDia}×/dia). Os limites de XP valem por dia.`,
   ].join('\n');
 }
 
@@ -182,6 +183,7 @@ export type Mensagem = {
   id: number; texto: string; resposta: string | null; respondidoPor: string | null; status: string;
   categoria: string | null; avaliacao: number | null; criadoEm: string; respondidoEm: string | null;
 };
+export type MensagemAdmin = Mensagem & { rascunho: string | null };
 const paraMensagem = (l: Record<string, string | null>): Mensagem => ({
   id: Number(l.id), texto: l.texto!, resposta: l.resposta, respondidoPor: l.respondido_por, status: l.status!,
   categoria: l.categoria, avaliacao: l.avaliacao === null ? null : Number(l.avaliacao), criadoEm: l.criado_em!, respondidoEm: l.respondido_em,
@@ -209,6 +211,15 @@ export async function enviarMensagem(usuarioId: string, texto: string) {
   return paraMensagem(m);
 }
 
+/** Rascunho para a equipe revisar e enviar (mensagens encaminhadas ou em moderação). */
+async function rascunhoEquipe(usuarioId: string, texto: string): Promise<string | null> {
+  const contexto = await contextoDoTorcedor(usuarioId).catch(() => '(sem dados)');
+  const extra = `\n\nAGORA você escreve um RASCUNHO para a equipe de Suporte/Comunidade revisar e enviar. Empático e preciso, até 6 frases, assinado "Equipe Tigre FC". Explique o que os dados mostram; o que não der para saber, diga que a equipe vai verificar. Nunca prometa nada.`;
+  const ia = await perguntarJson<RespostaIa>(SISTEMA(regrasDoJogo(), contexto) + extra, `<mensagem>${texto.replace(/<\/?mensagem>/gi, '')}</mensagem>`);
+  const r = ia?.resposta ? limparResposta(ia.resposta) : '';
+  return r.length >= 10 ? r : null;
+}
+
 export async function responderMensagem(id: number, o: { avisar?: boolean } = {}) {
   if (await pausado('atendimento')) return false; // fica pendente, sem gastar tentativa
   const [m] = await sql(
@@ -219,6 +230,10 @@ export async function responderMensagem(id: number, o: { avisar?: boolean } = {}
   await sql(
     `UPDATE tfc_suporte SET resposta = $2, categoria = $3, prioridade = $4, resumo = $5, status = $6, respondido_por = $7, respondido_em = now()
      WHERE id = $1`, [id, r.resposta, r.categoria, r.prioridade, r.resumo, status, r.via === 'ia' ? 'ia' : 'auto']);
+  if (status !== 'respondido') {
+    const rasc = await rascunhoEquipe(m.usuario_id!, m.texto!).catch(() => null);
+    await sql(`UPDATE tfc_suporte SET rascunho = $2 WHERE id = $1`, [id, rasc ?? faqLocal(m.texto!).resposta]).catch(() => null);
+  }
   if (o.avisar !== false) await avisarResposta(m.usuario_id!, id);
   return true;
 }
@@ -256,7 +271,7 @@ export async function caixaDoAdmin() {
      FROM tfc_suporte`);
   return {
     contagem: Object.fromEntries(Object.entries(cont ?? {}).map(([k, v]) => [k, Number(v ?? 0)])),
-    mensagens: linhas.map((l) => ({ ...paraMensagem(l), quem: l.quem, resumo: l.resumo, prioridade: l.prioridade })),
+    mensagens: linhas.map((l) => ({ ...paraMensagem(l), rascunho: l.rascunho ?? null, quem: l.quem, resumo: l.resumo, prioridade: l.prioridade })),
   };
 }
 

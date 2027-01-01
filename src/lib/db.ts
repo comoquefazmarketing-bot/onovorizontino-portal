@@ -196,6 +196,7 @@ export function garantirSchema(): Promise<void> {
           avaliacao smallint, criado_em timestamptz NOT NULL DEFAULT now(), respondido_em timestamptz)` },
       { query: `CREATE INDEX IF NOT EXISTS tfc_suporte_usuario ON tfc_suporte (usuario_id, criado_em DESC)` },
       { query: `CREATE INDEX IF NOT EXISTS tfc_suporte_status ON tfc_suporte (status, criado_em)` },
+      { query: `ALTER TABLE tfc_suporte ADD COLUMN IF NOT EXISTS rascunho text` },
       // ── Save na nuvem: o que o torcedor monta no aparelho (Time dos Sonhos, Quem é o Tigre, Mercado) ──
       { query: `CREATE TABLE IF NOT EXISTS tfc_nuvem (
           usuario_id uuid NOT NULL REFERENCES tfc_usuarios(id) ON DELETE CASCADE,

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ELENCO_2027 } from '@/data/tigre-fc-2027';
 
 type Alerta = { chave: string; nivel: 'critico' | 'atencao' | 'info'; texto: string; acao?: string | null; desde?: string; em?: string };
-type Msg = { id: number; texto: string; resposta: string | null; respondidoPor: string | null; status: string; categoria: string | null; avaliacao: number | null; criadoEm: string; quem: string | null; resumo: string | null; prioridade: string | null };
+type Msg = { id: number; texto: string; resposta: string | null; respondidoPor: string | null; status: string; categoria: string | null; avaliacao: number | null; criadoEm: string; quem: string | null; resumo: string | null; prioridade: string | null; rascunho?: string | null };
 type Painel = {
   config: { ia: boolean; provedor?: string | null; whatsapp: boolean; push: boolean; redis: boolean };
   alertas: Alerta[]; resolvidos: Alerta[];
@@ -149,8 +149,8 @@ export default function AdminDuda({ avisar }: { avisar: (ok: boolean, t: string)
             {m.resposta && <p className="mt-2 whitespace-pre-wrap border-l-2 border-cyan-400/50 pl-3 text-zinc-400">{m.resposta} <span className="text-[10px] uppercase">({m.respondidoPor === 'equipe' ? 'você' : m.respondidoPor === 'ia' ? 'IA' : 'resposta pronta'})</span></p>}
             {m.status !== 'resolvido' && (
               <div className="mt-2 flex flex-wrap gap-2">
-                <input value={rasc[m.id] ?? ''} onChange={(e) => setRasc((r) => ({ ...r, [m.id]: e.target.value }))} placeholder="Responder como equipe (opcional)…" className="min-w-0 flex-1 rounded-lg border border-white/15 bg-black px-3 py-2 text-sm" />
-                <button type="button" disabled={ocupado || (rasc[m.id] ?? '').trim().length < 4} onClick={() => acao({ acao: 'responder', id: m.id, texto: rasc[m.id] }, 'Resposta enviada ao torcedor.').then(() => setRasc((r) => ({ ...r, [m.id]: '' })))} className="rounded-lg bg-cyan-400 px-3 py-2 text-[11px] font-black uppercase text-black disabled:opacity-40">Enviar</button>
+                <textarea rows={m.rascunho ? 4 : 1} value={rasc[m.id] ?? m.rascunho ?? ''} onChange={(e) => setRasc((r) => ({ ...r, [m.id]: e.target.value }))} placeholder="Responder como equipe (opcional)…" title={m.rascunho ? 'Rascunho da IA: revise antes de enviar' : undefined} className="min-w-0 w-full flex-1 rounded-lg border border-white/15 bg-black px-3 py-2 text-sm" />
+                <button type="button" disabled={ocupado || (rasc[m.id] ?? m.rascunho ?? '').trim().length < 4} onClick={() => acao({ acao: 'responder', id: m.id, texto: rasc[m.id] ?? m.rascunho }, 'Resposta enviada ao torcedor.').then(() => setRasc((r) => ({ ...r, [m.id]: '' })))} className="rounded-lg bg-cyan-400 px-3 py-2 text-[11px] font-black uppercase text-black disabled:opacity-40">Enviar</button>
                 <button type="button" disabled={ocupado} onClick={() => acao({ acao: 'resolver', id: m.id }, 'Marcado como resolvido.')} className="rounded-lg border border-white/20 px-3 py-2 text-[11px] font-black uppercase">Resolvido</button>
               </div>
             )}
