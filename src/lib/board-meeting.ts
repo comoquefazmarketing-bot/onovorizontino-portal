@@ -15,7 +15,7 @@ import { garantirAprendizado, guardarDecisao, memoriaDaEquipe, resumoLivroCaixa,
 import { garantirMetricas } from '@/lib/metricas';
 import { emailConfigurado, enviarEmail, esc, SITE } from '@/lib/email';
 import { K_DIRECOES, acionar, avisoExecucao, lerDirecoes, type Direcao } from '@/lib/escritorio-fila';
-import { LIDERES, CONVIDADOS, CFO_MESA, MESA, GATILHOS, type Fala, type Gatilho, type Ideia, type LiderId, type Reuniao } from '@/data/board-lideres';
+import { LIDERES, CONVIDADOS, ESPECIALISTAS, CFO_MESA, MESA, GATILHOS, type Fala, type Gatilho, type Ideia, type LiderId, type Reuniao } from '@/data/board-lideres';
 
 const EMAIL_ATA = 'comoquefazmarketing@gmail.com';
 const INTERVALO_QUENTE_H = 4;
@@ -56,7 +56,7 @@ export async function marcarLida(id: string) {
   await sql(`UPDATE board_meetings SET is_read = true WHERE id = $1::uuid`, [id]);
 }
 
-const SETOR_MEMORIA: Record<LiderId, SetorMemoria> = { editor: 'redacao', games: 'games', tech: 'games', kenji: 'games', chloe: 'games', marcus: 'games',
+const SETOR_MEMORIA: Record<LiderId, SetorMemoria> = { seo_head: 'redacao', data_bi: 'redacao', qa_sre: 'games', video_head: 'marketing', editor: 'redacao', games: 'games', tech: 'games', kenji: 'games', chloe: 'games', marcus: 'games',
   marketing: 'marketing', maya: 'marketing', leo: 'marketing', cfo: 'cfo' };
 
 /** Aprova a ideia para execução: marca na ata e põe a tarefa no quadro de direções, pelo caminho que o escritório já usa. */
@@ -106,11 +106,20 @@ async function marcarConsenso(id: string, ideiaId: string, consenso: 'vetada' | 
     FROM jsonb_array_elements(approved_ideas) WITH ORDINALITY AS t(e, o)) WHERE id = $1::uuid`, [id, ideiaId, JSON.stringify({ consenso, motivoConsenso: motivo })]);
 }
 
+/** Grava os pareceres na ideia e no diálogo da ata (rodada 3), para ficar registrado quem disse o quê. */
+async function registrarPareceres(id: string, ideiaId: string, titulo: string, pareceres: Parecer[] = []) {
+  if (!pareceres.length) return;
+  const falas: Fala[] = pareceres.map((p) => ({ lider: p.lider, texto: limpo(`Escuta setorial sobre "${titulo}": ${p.texto}`, 600), rodada: 3 }));
+  await sql(`UPDATE board_meetings SET transcript = transcript || $4::jsonb, approved_ideas = (SELECT jsonb_agg(CASE WHEN e->>'id' = $2 THEN e || $3::jsonb ELSE e END ORDER BY o)
+    FROM jsonb_array_elements(approved_ideas) WITH ORDINALITY AS t(e, o)) WHERE id = $1::uuid`, [id, ideiaId, JSON.stringify({ pareceres }), JSON.stringify(falas)]).catch(() => undefined);
+}
+
 export async function processarAprovacaoConsenso(r: Reuniao, ideia: Ideia): Promise<{ resultado: 'despachada' | 'vetada' | 'ceo' | 'falhou' | 'ja' | 'ia'; texto: string }> {
   if (ideia.execucao || ideia.consenso) return { resultado: 'ja', texto: 'Já decidida.' };
   if (SO_DO_FELIPE.test(`${ideia.titulo} ${ideia.descricao}`)) { await marcarConsenso(r.id, ideia.id, 'ceo', 'Impacto financeiro ou contrato externo.'); return { resultado: 'ceo', texto: 'Impacto financeiro ou contrato externo: fica com o Felipe.' }; }
-  const d = await deliberacaoAutonoma('manual', ideia.titulo, `Ideia aprovada na ata "${limpo(r.tema, 160)}". ${limpo(ideia.descricao, 500)} Se envolver gasto financeiro direto, contrato externo, especulação publicada ou dado pessoal, reprovem.`).catch(() => ({ aprovado: false, falhaIa: true }));
+  const d = await deliberacaoAutonoma('manual', ideia.titulo, `Ideia aprovada na ata "${limpo(r.tema, 160)}". ${limpo(ideia.descricao, 500)} Se envolver gasto financeiro direto, contrato externo, especulação publicada ou dado pessoal, reprovem.`).catch(() => ({ aprovado: false, falhaIa: true, pareceres: [] as Parecer[] }));
   if (d.falhaIa) return { resultado: 'ia', texto: 'IA indisponível agora: a ideia continua na fila, tente de novo.' };
+  await registrarPareceres(r.id, ideia.id, ideia.titulo, d.pareceres);
   if (!d.aprovado) { await marcarConsenso(r.id, ideia.id, 'vetada', 'Guto e Helena vetaram.'); return { resultado: 'vetada', texto: 'Guto e Helena vetaram.' }; }
   const a = await aprovarIdeia(r.id, ideia.id, { liderId: executorDe(ideia), por: 'Guto + Helena' });
   return a.ok ? { resultado: 'despachada', texto: `Despachada para ${rotuloExecutor(executorDe(ideia))}.` } : { resultado: 'falhou', texto: a.motivo ?? 'Não consegui despachar.' };
@@ -118,7 +127,7 @@ export async function processarAprovacaoConsenso(r: Reuniao, ideia: Ideia): Prom
 
 /** Despacha as ideias de uma ata e devolve a ata relida do banco. */
 async function despacharAta(r: Reuniao): Promise<Reuniao> {
-  for (const i of r.ideias) await processarAprovacaoConsenso(r, i).catch(() => undefined);
+  for (const i of r.ideias) { await processarAprovacaoConsenso(r, i).catch(() => undefined); await pausa(INTERVALO_IA_MS); }
   const [l] = await sql(`SELECT * FROM board_meetings WHERE id = $1::uuid`, [r.id]);
   return l ? paraReuniao(l) : r;
 }
@@ -166,7 +175,24 @@ ${DIRETRIZ_GLOBAL}`;
  * Reunião Executiva: Guto (crescimento/contexto) e Helena (auditoria/qualidade).
  * Se ambos aprovarem, a tarefa é marcada como APROVADA_CONSENSO.
  */
-export async function deliberacaoAutonoma(gatilho: Gatilho, tema: string, contexto: string): Promise<{ aprovado: boolean; ideias?: Ideia[]; falhaIa?: boolean }> {
+// Intervalo entre chamadas de IA, para não estourar o limite por minuto (429) em lote
+const INTERVALO_IA_MS = 1500;
+const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms));
+export type Parecer = { lider: LiderId; texto: string };
+const ESCUTA = [...LIDERES, ...ESPECIALISTAS];
+
+export async function deliberacaoAutonoma(gatilho: Gatilho, tema: string, contexto: string): Promise<{ aprovado: boolean; ideias?: Ideia[]; falhaIa?: boolean; pareceres?: Parecer[] }> {
+  // 1. Escuta setorial obrigatória: cada líder dá um parecer técnico de 1 frase (uma chamada só, para poupar a cota)
+  const esc = await perguntarJson<{ pareceres?: { lider?: string; texto?: string }[] }>(`${REGRAS}
+Escuta setorial antes da decisão da Diretoria. Cada líder abaixo dá UM parecer técnico de 1 frase (até 30 palavras) sobre a demanda, do ponto de vista da sua área.
+Líderes: ${ESCUTA.map((l) => `"${l.id}" = ${l.nome}, ${l.cargo} (${l.foco})`).join('; ')}.
+Responda só JSON {"pareceres":[{"lider":"editor","texto":"..."}]}, um item por líder.`, `TEMA: ${tema}\nCONTEXTO: ${contexto}`, { maxTokens: 1200, modelo: MODELO_ELITE });
+  const pareceres: Parecer[] = (Array.isArray(esc?.pareceres) ? esc.pareceres : [])
+    .filter((p) => ESCUTA.some((l) => l.id === p?.lider) && limpo(p?.texto, 300).length > 5).map((p) => ({ lider: p.lider as LiderId, texto: limpo(p.texto, 300) }));
+  if (pareceres.length < Math.ceil(ESCUTA.length / 2)) return { aprovado: false, falhaIa: true }; // IA falhou ou veio incompleta: fica pendente
+  await pausa(INTERVALO_IA_MS);
+  const escuta = pareceres.map((p) => `${MESA.find((l) => l.id === p.lider)?.nome}: ${p.texto}`).join('\n');
+  // 2. Decisão final de Guto + Helena, já com os pareceres
   const avaliacao = await perguntarJson<{ guto: { aprovado: boolean; comentario: string }; helena: { aprovado: boolean; comentario: string }; ideias?: Ideia[] }>(
     `${REGRAS}
     Atue como Guto (Diretor de Crescimento: foca em audiência, profundidade, contexto e viralização) e Helena (Diretora de Qualidade: foca em auditoria visual, fontes checadas, rigor editorial e padrão .m-*).
@@ -174,15 +200,15 @@ export async function deliberacaoAutonoma(gatilho: Gatilho, tema: string, contex
     Helena deve auditar: a capa é coerente? A fonte é oficial? O HTML está rico? Cumpre o rigor editorial?
     Se ambos aprovarem, retornem aprovado=true.
     Responda em JSON: {"guto": {"aprovado": boolean, "comentario": string}, "helena": {"aprovado": boolean, "comentario": string}, "ideias": [...]}.`,
-    `TEMA: ${tema}\nCONTEXTO: ${contexto}`, { maxTokens: 1500, modelo: MODELO_ELITE }
+    `TEMA: ${tema}\nCONTEXTO: ${contexto}\nPARECERES DOS LÍDERES DE SETOR\n${escuta}`, { maxTokens: 1500, modelo: MODELO_ELITE }
   );
   
   // Sem resposta válida da IA (cota, chave, erro) não é veto: quem chama deixa o item na fila
-  if (!avaliacao?.guto || !avaliacao?.helena) return { aprovado: false, falhaIa: true };
+  if (!avaliacao?.guto || !avaliacao?.helena) return { aprovado: false, falhaIa: true, pareceres };
   if (avaliacao.guto.aprovado && avaliacao.helena.aprovado) {
-    return { aprovado: true, ideias: avaliacao.ideias };
+    return { aprovado: true, ideias: avaliacao.ideias, pareceres };
   }
-  return { aprovado: false };
+  return { aprovado: false, pareceres };
 }
 
 
@@ -198,15 +224,19 @@ export async function submeterFilaAosDiretores(): Promise<{ ok: boolean; motivo?
   // 01/01/2027: o Felipe pediu para zerar a mesa inteira, não só o que chegou hoje
   const pendentes = (await lerDirecoes()).filter((d) => !d.feita && d.estado === 'precisa_voce').slice(0, 20);
   const itens: ItemFila[] = [];
+  // Prazo de 240 s (a rota tem 300): o que não couber continua pendente para o próximo clique
+  const prazo = Date.now() + 240_000, semTempo = () => Date.now() > prazo;
   for (const d of pendentes) {
+    if (semTempo()) break;
     const texto = limpo(d.texto, 160);
     if (SO_DO_FELIPE.test(`${d.texto} ${d.resposta ?? ''}`)) { itens.push({ id: d.id, texto, resultado: 'fica_com_felipe', motivo: 'Envolve dinheiro ou contrato externo.' }); continue; }
     const r = await deliberacaoAutonoma('manual', limpo(d.texto, 300),
-      `Item parado na mesa do Felipe desde ${d.em}. Plano atual: ${limpo(d.resposta, 600) || '(sem plano)'}. Se envolver gasto financeiro, contrato externo, publicação de especulação ou dado pessoal, reprovem.`).catch(() => ({ aprovado: false, falhaIa: true }));
+      `Item parado na mesa do Felipe desde ${d.em}. Plano atual: ${limpo(d.resposta, 600) || '(sem plano)'}. Se envolver gasto financeiro, contrato externo, publicação de especulação ou dado pessoal, reprovem.`).catch(() => ({ aprovado: false, falhaIa: true, pareceres: [] as Parecer[] }));
+    await pausa(INTERVALO_IA_MS);
     if (r.falhaIa) { itens.push({ id: d.id, texto, resultado: 'ia_indisponivel', motivo: 'IA indisponível agora: o item continua na sua mesa, tente de novo.' }); continue; }
     if (!r.aprovado) { itens.push({ id: d.id, texto, resultado: 'reprovada', motivo: 'Guto e Helena vetaram.' }); continue; }
     let novo: Direcao = { ...d, estado: 'recebida', triada: true, acionadaEm: undefined, por: 'Guto + Helena', atualizadaEm: new Date().toISOString(),
-      resposta: limpo(`Aprovada por consenso de Guto e Helena. ${d.resposta ?? ''}`, 600) };
+      resposta: limpo(`Aprovada por consenso de Guto e Helena. Escuta: ${(r.pareceres ?? []).map((p) => `${MESA.find((l) => l.id === p.lider)?.nome}: ${p.texto}`).join(' | ')} ${d.resposta ?? ''}`, 600) };
     try { await kv(['HSET', K_DIRECOES, novo.id, JSON.stringify(novo)]); novo = await acionar(novo); }
     catch { itens.push({ id: d.id, texto, resultado: 'falhou', motivo: 'O quadro de tarefas não respondeu.' }); continue; }
     itens.push({ id: d.id, texto, resultado: 'executada', motivo: `Consenso.${avisoExecucao(novo)}` });
@@ -215,9 +245,10 @@ export async function submeterFilaAosDiretores(): Promise<{ ok: boolean; motivo?
   await garantirBoard();
   const atas = (await sql(`SELECT * FROM board_meetings WHERE created_at > now() - interval '14 days' ORDER BY created_at DESC LIMIT 12`)).map(paraReuniao);
   for (const r of atas) for (const i of r.ideias.filter((x) => !x.execucao && !x.consenso).slice(0, 4)) {
-    if (itens.length >= 30) break;
+    if (itens.length >= 30 || semTempo()) break;
     const p = await processarAprovacaoConsenso(r, i).catch(() => ({ resultado: 'falhou' as const, texto: 'Erro ao processar.' }));
     if (p.resultado === 'ja') continue;
+    await pausa(INTERVALO_IA_MS);
     itens.push({ id: `${r.id}:${i.id}`, texto: limpo(`Ata: ${i.titulo}`, 160), resultado: p.resultado === 'despachada' ? 'executada' : p.resultado === 'vetada' ? 'reprovada' : p.resultado === 'ceo' ? 'fica_com_felipe' : p.resultado === 'ia' ? 'ia_indisponivel' : 'falhou', motivo: p.texto });
   }
   if (!itens.length) return { ok: true, motivo: 'A mesa já está vazia: nada pendente.', itens };

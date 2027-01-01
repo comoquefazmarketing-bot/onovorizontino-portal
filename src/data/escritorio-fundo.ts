@@ -20,6 +20,8 @@ export const FUNDO = {
     noite: { x: 61, y: 35.4 }, manha: { x: 60.6, y: 40.6 }, tarde: { x: 62.6, y: 43.8 }, guinegao: { x: 64.6, y: 45.9 },
     // Diretoria: a sala redonda do canto
     assessor: { x: 79.5, y: 47.9 }, helena: { x: 82, y: 47.9 }, brief: { x: 76.5, y: 50.9 }, checkins: { x: 82.4, y: 50.9 },
+    // 01/01/2027: especialistas novos, cada um no bloco do seu setor, longe das cadeiras ocupadas
+    seo_head: { x: 55.8, y: 47.2 }, data_bi: { x: 79.5, y: 53.8 }, qa_sre: { x: 68.2, y: 61.8 }, video_head: { x: 61.8, y: 66.6 },
   } as Record<string, Ponto>,
   /** Mesas vazias das vagas abertas do Tigre FC. */
   vagas: [] as Ponto[],

@@ -279,6 +279,40 @@ export const AGENTES: AgenteEscritorio[] = [
     status: 'trabalhando', statusTexto: 'Auditando a qualidade…',
   },
 
+  // ── 01/01/2027: 4 especialistas contratados pelo Felipe para fechar o fluxo estilo Big Tech ──
+  {
+    id: 'seo_head', setor: 'redacao', nome: 'Beatriz', apelido: 'SEO', cargo: 'Head de SEO & Google Discover · contratada em 01/01', ala: 'claude', numero: 14, cor: '#F59E0B', acessorio: 'luneta', aparencia: 2,
+    horario: 'Em toda reunião e em cada demanda da fila',
+    funcao: 'Dá o parecer de SEO e Google Discover: título, palavra-chave, dados estruturados e chance de a pauta aparecer nas buscas e no Discover.',
+    limite: 'Só dá parecer e prepara. Não publica nem muda matéria no ar.',
+    lembretes: ['Dá parecer técnico de 1 frase antes da decisão de Guto e Helena.'],
+    status: 'escala', statusTexto: 'Contratada em 01/01 · entra nas reuniões',
+  },
+  {
+    id: 'data_bi', setor: 'diretoria', nome: 'Marina', apelido: 'Dados', cargo: 'Head de Dados, Analytics & Retenção · contratada em 01/01', ala: 'claude', numero: 23, cor: '#0EA5E9', acessorio: 'radar', aparencia: 5,
+    horario: 'Em toda reunião e em cada demanda da fila',
+    funcao: 'Dá o parecer de dados: o que os números do portal e do Tigre FC dizem sobre a ideia, como medir e o efeito esperado em retenção.',
+    limite: 'Só usa número real do painel. Nunca inventa dado.',
+    lembretes: ['Dá parecer técnico de 1 frase antes da decisão de Guto e Helena.'],
+    status: 'escala', statusTexto: 'Contratada em 01/01 · entra nas reuniões',
+  },
+  {
+    id: 'qa_sre', setor: 'operacoes', nome: 'Lucas', apelido: 'QA & SRE', cargo: 'Engenheiro de QA, Performance & SRE · contratado em 01/01', ala: 'claude', numero: 40, cor: '#64748B', acessorio: 'antena', aparencia: 9,
+    horario: 'Em toda reunião e em cada demanda da fila',
+    funcao: 'Dá o parecer técnico de qualidade, desempenho no celular e estabilidade: o que pode quebrar, o custo de carga e como testar antes de subir.',
+    limite: 'Só dá parecer e prepara. Não sobe nada para o ar sozinho.',
+    lembretes: ['Dá parecer técnico de 1 frase antes da decisão de Guto e Helena.'],
+    status: 'escala', statusTexto: 'Contratado em 01/01 · entra nas reuniões',
+  },
+  {
+    id: 'video_head', setor: 'conteudo', nome: 'Gabi', apelido: 'Vídeo', cargo: 'Editora-Chefe de Vídeo & Distribuição Multiplataforma · contratada em 01/01', ala: 'claude', numero: 24, cor: '#F43F5E', acessorio: 'microfone', aparencia: 12,
+    horario: 'Em toda reunião e em cada demanda da fila',
+    funcao: 'Dá o parecer de vídeo e distribuição: formato (Reels, Shorts, TikTok), roteiro curto e em quais canais a pauta rende mais.',
+    limite: 'Só dá parecer e prepara. Nada é postado sem o seu ok.',
+    lembretes: ['Dá parecer técnico de 1 frase antes da decisão de Guto e Helena.'],
+    status: 'escala', statusTexto: 'Contratada em 01/01 · entra nas reuniões',
+  },
+
   {
     id: 'engajamento', setor: 'operacoes', nome: 'Júlia', apelido: 'Engajamento', cargo: 'Engajamento do Tigre FC', ala: 'claude', numero: 20, cor: '#4ADE80', acessorio: 'microfone',
     horario: 'No dia seguinte a cada rodada',

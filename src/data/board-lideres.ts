@@ -19,9 +19,16 @@ export const CONVIDADOS = [
   { id: 'maya', nome: 'Maya', cargo: 'Exposição e EMV', cor: '#D946EF', agente: null, setor: 'conteudo' as SetorId, foco: 'exposição e valor equivalente de mídia' },
   { id: 'leo', nome: 'Léo', cargo: 'Conversão e Pico', cor: '#22C55E', agente: null, setor: 'conteudo' as SetorId, foco: 'cliques e horários de pico' },
 ] as const;
+/** 01/01/2027: especialistas que dão o parecer técnico de 1 frase (escuta setorial) antes de Guto + Helena decidirem. */
+export const ESPECIALISTAS = [
+  { id: 'seo_head', nome: 'Beatriz', cargo: 'Head de SEO & Google Discover', cor: '#F59E0B', agente: 'seo_head', setor: 'redacao' as SetorId, foco: 'SEO, Google Discover e busca orgânica' },
+  { id: 'data_bi', nome: 'Marina', cargo: 'Head de Dados, Analytics & Retenção', cor: '#0EA5E9', agente: 'data_bi', setor: 'diretoria' as SetorId, foco: 'métricas reais, medição e retenção' },
+  { id: 'qa_sre', nome: 'Lucas', cargo: 'Engenheiro de QA, Performance & SRE', cor: '#64748B', agente: 'qa_sre', setor: 'operacoes' as SetorId, foco: 'qualidade, desempenho no celular e estabilidade' },
+  { id: 'video_head', nome: 'Gabi', cargo: 'Editora-Chefe de Vídeo & Distribuição', cor: '#F43F5E', agente: 'video_head', setor: 'conteudo' as SetorId, foco: 'vídeo curto e distribuição multiplataforma' },
+] as const;
 /** Voz obrigatória: valida custo x retorno de cada proposta antes da ata. */
 export const CFO_MESA = { id: 'cfo', nome: 'Victor', cargo: 'CFO & ROI', cor: '#10B981', agente: null, setor: 'diretoria' as SetorId, foco: 'custo, retorno, payback e de onde vem a receita' } as const;
-export const MESA = [...LIDERES, ...CONVIDADOS, CFO_MESA];
+export const MESA = [...LIDERES, ...CONVIDADOS, ...ESPECIALISTAS, CFO_MESA];
 export type LiderId = (typeof MESA)[number]['id'];
 export type Gatilho = 'daily_auto' | 'hot_news' | 'manual';
 /** Rodadas: 1 pitches, 2 debate cruzado, 3 ata final. Atas antigas não têm rodada. */
@@ -29,6 +36,7 @@ export const RODADAS = ['Pitches', 'Debate cruzado', 'Ata final aprovada'] as co
 export type Fala = { lider: LiderId; texto: string; rodada?: 1 | 2 | 3 };
 export type Ideia = { id: string; titulo: string; descricao: string; lider: LiderId; tipo: string; execucao?: boolean; execucaoEm?: string; direcao?: string;
   /** Despacho automático (01/01/2027): quem aprovou, para quem foi e o veredito de Guto + Helena. */
-  despachadoPor?: string; executor?: string; consenso?: 'aprovada' | 'vetada' | 'ceo'; motivoConsenso?: string };
+  despachadoPor?: string; executor?: string; consenso?: 'aprovada' | 'vetada' | 'ceo'; motivoConsenso?: string;
+  /** Escuta setorial: parecer de 1 frase de cada líder antes de Guto + Helena. */ pareceres?: { lider: LiderId; texto: string }[] };
 export type Reuniao = { id: string; gatilho: Gatilho; tema: string; falas: Fala[]; ideias: Ideia[]; resumo: string; dados: string[]; lida: boolean; em: string };
 export const GATILHOS: Record<Gatilho, string> = { daily_auto: 'Diária', hot_news: 'Pauta quente', manual: 'Convocada' };
