@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { getSupabaseClient } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase';
 
 const REACOES = [
   { id: 'vai', label: '🐯 Vai Tigre!' },
@@ -14,7 +14,7 @@ export default function ArenaAoVivo() {
   const [supa, setSupa] = useState<any>(null);
 
   useEffect(() => {
-    const client = getSupabaseClient();
+    const client = supabase;
     if (!client) return;
     setSupa(client);
 
