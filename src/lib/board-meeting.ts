@@ -236,8 +236,6 @@ Responda só JSON {"pareceres":[{"lider":"editor","texto":"..."}]}, um item por 
 
 
 // ── Esvaziar a mesa do CEO ────────────────────────────────────────────────
-    const r = await comRetry(() => deliberacaoAutonoma('manual', limpo(d.texto, 300),
-
 // Pedido do Felipe (01/01/2027): tudo o que está esperando por ele na mesa passa pela deliberação de Guto + Helena.
 // Aprovado por consenso volta para a fila e é executado; dinheiro ou contrato externo nunca passa: fica com ele.
 const SO_DO_FELIPE = /(r\$|reais|\bpag(ar|amento|o)\b|pix|cart[aã]o|fatura|boleto|compra|comprar|gasto|gastar|investiment|or[cç]amento|pre[cç]o|cobran[cç]a|assinatura|contrato|contratar|patroc[ií]n|proposta comercial|acordo|parceria paga|cota)/i;
