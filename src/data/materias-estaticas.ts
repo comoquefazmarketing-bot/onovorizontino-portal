@@ -357,6 +357,36 @@ const COLETIVA_AO_VIVO = `
   <p>Transmissão oficial do canal TV FURIA Novorizontino no YouTube. O Portal O Novorizontino é independente e não tem vínculo oficial com o clube nem com a FURIA.</p>
 </div>
 `;
+const CORINTHIANS_FURIA_REPORTAGEM = `
+<p class="m-credito">Foto: Divulgação/FURIA Novorizontino</p>
+
+<p>A estreia do <strong>FURIA Novorizontino</strong> no Campeonato Paulista de 2027 ganha contornos de vitrine nacional. Segundo informações da coluna <em>Outro Canal</em>, da Folha de S.Paulo, o duelo contra o <strong>Corinthians</strong>, previsto para o dia 9 de janeiro, às 16h, na Neo Química Arena, deve ser o palco da estreia da repórter Alinne Fanelli na TNT Sports.</p>
+
+<p>A expectativa é que a emissora aposte no confronto como um dos destaques da abertura do estadual, consolidando a visibilidade da nova marca aurinegra — agora sob a gestão de marca e comunicação da FURIA — logo no primeiro compromisso oficial do ano.</p>
+
+<div class="m-painel">
+  <h3>Serviço do Jogo · 1ª Rodada do Paulistão 2027</h3>
+  <p class="m-ficha"><b>Corinthians × FURIA Novorizontino</b></p>
+  <p class="m-ficha-tec">Data: <b>09/01/2027 (sábado)</b> · Horário: <b>16h</b></p>
+  <p class="m-ficha-tec">Local: <b>Neo Química Arena (Itaquera)</b>, São Paulo</p>
+  <p>Na sequência, o Tigre do Vale tem o apoio da torcida no Jorjão: enfrenta o <b>Capivariano</b> no dia 12 e o <b>Red Bull Bragantino</b> no dia 16.</p>
+</div>
+
+<h2>Status oficial: a grade ainda é especulação</h2>
+<p>Embora a movimentação nos bastidores da TV e a contratação de novos talentos indiquem uma cobertura diferenciada para o jogo em Itaquera, é importante manter o rigor editorial: até o momento, nem o FURIA Novorizontino, nem a Federação Paulista de Futebol (FPF), nem a TNT Sports oficializaram a grade de transmissão da primeira rodada.</p>
+<p>Conforme noticiado no boletim da <em>Revista Oeste</em> em 30 de dezembro, a FPF trabalha nos últimos detalhes do cronograma, que sofreu ajustes e foi remarcado pela entidade no dia 22 de dezembro.</p>
+
+<h2>Retrospecto: o Tigre já venceu em Itaquera</h2>
+<p>Para quem veste a camisa do Novorizontino, enfrentar o Corinthians na Neo Química Arena traz boas lembranças. Em fevereiro de 2024, pelo Paulistão, o time protagonizou uma vitória histórica por <strong>3 a 1</strong> dentro da casa do adversário, com um hat-trick inesquecível de Jenison. O duelo equilibrado no Jorjão, em 2025, provou que o confronto é, atualmente, um dos mais competitivos do calendário estadual.</p>
+
+<blockquote class="m-citacao">Vitrine nacional logo na estreia da era FURIA Novorizontino.</blockquote>
+
+<h2>Análise: impacto de marca</h2>
+<p>Se confirmada, a cobertura da TNT Sports para a estreia reforça o objetivo da parceria: elevar o patamar de exposição do clube. Em ano de estreia na Série A do Campeonato Brasileiro, começar os trabalhos com holofotes nacionais é o cenário ideal para o projeto de expansão de marca que o FURIA Novorizontino almeja.</p>
+
+<p class="m-credito">Fontes: Folha de S.Paulo (Outro Canal/F5, 30/12/2026), Revista Oeste (30/12/2026) e site oficial do FURIA Novorizontino (22/12/2026).</p>
+`;
+
 const CORINTHIANS_FURIA = `
 <p class="m-credito">Foto: Divulgação/FURIA Novorizontino</p>
 
@@ -8663,12 +8693,12 @@ export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
     titulo_seo: "Corinthians x FURIA Novorizontino: TNT Sports na estreia",
     descricao_seo: "Estreia do FURIA Novorizontino contra o Corinthians no Paulistão 2027 deve ter transmissão da TNT Sports. Veja o que esperar do duelo.",
     palavras_chave: ["FURIA Novorizontino", "Corinthians", "Paulistão 2027", "TNT Sports", "estreia Paulistão"],
-    conteudo: CORINTHIANS_FURIA.trim(),
+    conteudo: CORINTHIANS_FURIA_REPORTAGEM.trim(),
     autor_ia: "Redação O Novorizontino",
-    imagem_capa: "/img/materias/novxcri-rdd38-brb26-10.webp",
-    credito_capa: "Divulgação/FURIA Novorizontino",
+    imagem_capa: "/img/taca-serie-b-2026.jpg",
+    credito_capa: "Divulgação / FURIA Novorizontino",
     criado_em: "2026-12-31T15:00:00-03:00",
-    fonte_nome: "Expectativa de grade de transmissão; FURIA Novorizontino",
+    fonte_nome: "Folha de S.Paulo, Revista Oeste, FURIA Novorizontino",
     fonte_url: "https://www.gremionovorizontino.com.br",
   },
 
