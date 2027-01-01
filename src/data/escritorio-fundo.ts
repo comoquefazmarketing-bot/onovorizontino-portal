@@ -19,8 +19,7 @@ export const FUNDO = {
     // ApuraÃ§Ã£o: a mesa comprida da sala de reuniÃ£o
     noite: { x: 61, y: 35.4 }, manha: { x: 60.6, y: 40.6 }, tarde: { x: 62.6, y: 43.8 }, guinegao: { x: 64.6, y: 45.9 },
     // Diretoria: a sala redonda do canto
-    assessor: { x: 79.5, y: 47.9 },
-    helena: { x: 77.2, y: 46.8 }, brief: { x: 76.5, y: 50.9 }, checkins: { x: 82.4, y: 50.9 },
+    assessor: { x: 79.5, y: 47.9 }, helena: { x: 77.5, y: 44.9 }, brief: { x: 76.5, y: 50.9 }, checkins: { x: 82.4, y: 50.9 },
   } as Record<string, Ponto>,
   /** Mesas vazias das vagas abertas do Tigre FC. */
   vagas: [] as Ponto[],
