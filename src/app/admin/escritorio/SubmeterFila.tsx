@@ -1,5 +1,5 @@
 'use client';
-// Botão do topo do escritório: passa a fila de hoje da mesa do Felipe para Guto + Helena.
+// Botão do topo do escritório: passa a fila da mesa do Felipe para Guto + Helena.
 import { useState } from 'react';
 
 type Item = { id: string; texto: string; resultado: string; motivo: string };
@@ -17,7 +17,7 @@ export default function SubmeterFila({ previa }: { previa: boolean }) {
       const j = (await r.json().catch(() => ({}))) as { ok?: boolean; motivo?: string; itens?: Item[] };
       const lista = j.itens ?? [];
       setItens(lista);
-      setMsg(j.motivo ?? (lista.length ? `${lista.filter((i) => i.resultado === 'executada').length} de ${lista.length} aprovadas e executadas.` : 'Nada pendente hoje.'));
+      setMsg(j.motivo ?? (lista.length ? `${lista.filter((i) => i.resultado === 'executada').length} de ${lista.length} aprovadas e executadas.` : 'Nada pendente.'));
     } catch { setMsg('Não consegui falar com o servidor.'); }
     setRodando(false);
   }

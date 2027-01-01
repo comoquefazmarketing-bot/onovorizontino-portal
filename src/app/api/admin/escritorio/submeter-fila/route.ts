@@ -1,4 +1,4 @@
-// Esvazia a mesa do Felipe (só admin): POST passa os itens pendentes de hoje pela deliberação de Guto + Helena.
+// Esvazia a mesa do Felipe (só admin): POST passa os itens pendentes pela deliberação de Guto + Helena.
 // Aprovado por consenso volta para a fila e é executado; gasto financeiro ou contrato externo fica com o Felipe.
 import { NextRequest, NextResponse } from 'next/server';
 import { lerSessao, ehAdmin } from '@/lib/tigre-fc/sessao';

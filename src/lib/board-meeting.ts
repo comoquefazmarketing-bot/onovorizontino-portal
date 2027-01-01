@@ -147,7 +147,7 @@ export async function deliberacaoAutonoma(gatilho: Gatilho, tema: string, contex
 
 
 // ── Esvaziar a mesa do CEO ────────────────────────────────────────────────
-// Pedido do Felipe (01/01/2027): o que acumulou hoje esperando por ele passa pela deliberação de Guto + Helena.
+// Pedido do Felipe (01/01/2027): tudo o que está esperando por ele na mesa passa pela deliberação de Guto + Helena.
 // Aprovado por consenso volta para a fila e é executado; dinheiro ou contrato externo nunca passa: fica com ele.
 const SO_DO_FELIPE = /(r\$|reais|\bpag(ar|amento|o)\b|pix|cart[aã]o|fatura|boleto|compra|comprar|gasto|gastar|investiment|or[cç]amento|pre[cç]o|cobran[cç]a|assinatura|contrato|contratar|patroc[ií]n|proposta comercial|acordo|parceria paga|cota)/i;
 
@@ -155,9 +155,9 @@ export type ItemFila = { id: string; texto: string; resultado: 'executada' | 're
 
 export async function submeterFilaAosDiretores(): Promise<{ ok: boolean; motivo?: string; itens: ItemFila[] }> {
   if (!kvDisponivel) return { ok: false, motivo: 'Redis não configurado: não há fila para ler.', itens: [] };
-  const hoje = diaSP();
-  const pendentes = (await lerDirecoes()).filter((d) => !d.feita && d.estado === 'precisa_voce' && diaSP(new Date(d.em)) === hoje).slice(0, 12);
-  if (!pendentes.length) return { ok: true, motivo: 'A mesa já está vazia: nada pendente hoje.', itens: [] };
+  // 01/01/2027: o Felipe pediu para zerar a mesa inteira, não só o que chegou hoje
+  const pendentes = (await lerDirecoes()).filter((d) => !d.feita && d.estado === 'precisa_voce').slice(0, 20);
+  if (!pendentes.length) return { ok: true, motivo: 'A mesa já está vazia: nada pendente.', itens: [] };
   const itens: ItemFila[] = [];
   for (const d of pendentes) {
     const texto = limpo(d.texto, 160);
