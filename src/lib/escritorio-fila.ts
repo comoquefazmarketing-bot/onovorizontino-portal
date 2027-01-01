@@ -147,7 +147,8 @@ export async function cicloDirecoes() {
     const feitas = await Promise.all(pendentes.map((d) => triar(d, ctx)));
     lista = lista.map((d) => feitas.find((f) => f.id === d.id) ?? d);
   }
-  const chamadas = await Promise.all(lista.filter((d) => !d.feita && d.triada && !d.acionadaEm && Date.now() - Date.parse(d.em) < RECENTE_MS && (d.estado ?? 'recebida') === 'recebida').slice(0, 3).map(acionar));
+  // 01/01/2027: pedido antigo aprovado por Guto + Helena conta a partir da aprovação, não do pedido
+  const chamadas = await Promise.all(lista.filter((d) => !d.feita && d.triada && !d.acionadaEm && Date.now() - Date.parse(d.por === 'Guto + Helena' ? d.atualizadaEm ?? d.em : d.em) < RECENTE_MS && (d.estado ?? 'recebida') === 'recebida').slice(0, 3).map(acionar));
   lista = lista.map((d) => chamadas.find((c) => c.id === d.id) ?? d);
   anunciar(lista);
 }
