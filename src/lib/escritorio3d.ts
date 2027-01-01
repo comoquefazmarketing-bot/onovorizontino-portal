@@ -1181,18 +1181,20 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     if (sup) colocar(sup, cx, 1.7);
     const time = agentes.filter((a) => a.setor === s.id && !a.supervisor);
     // com 7 ou mais na equipe, as fileiras ficam mais juntas para caber a terceira antes da fachada
-    const passoFila = time.length + (op.vagas ?? []).filter((v) => v.setor === s.id).length > 6 ? 3.6 : 4.4;
+    const passoFila = time.length + (op.vagas ?? []).filter((v) => v.setor === s.id).length > 6 ? 3.4 : 4.4;
+    // com passo de 3,4 a primeira fileira começa mais perto da divisória e a última fica longe da parede da frente (z 15)
+    const zFila0 = passoFila === 3.4 ? 5.6 : 6.6;
     const vagasSetor = (op.vagas ?? []).filter((v) => v.setor === s.id).slice(0, Math.max(0, 6 - time.length));
     // 10 ou mais no setor: quatro colunas mais juntas, senão a última fileira passa da parede da frente (z 15)
     const colunas = time.length + vagasSetor.length > 9 ? 4 : 3;
     const passoCol = colunas === 4 ? 2.5 : 3.4;
-    const postoSetor = (j: number) => ({ x: cx + ((j % colunas) - (colunas - 1) / 2) * passoCol, z: 6.6 + Math.floor(j / colunas) * passoFila });
+    const postoSetor = (j: number) => ({ x: cx + ((j % colunas) - (colunas - 1) / 2) * passoCol, z: zFila0 + Math.floor(j / colunas) * passoFila });
     time.forEach((a, j) => { const p = postoSetor(j); colocar(a, p.x, p.z); });
     vagasSetor.forEach((v, k) => { const p = postoSetor(time.length + k); const m = montarVaga(v.titulo); m.position.set(p.x, 0, p.z); cena.add(m); });
     // divisórias baixas: entre as colunas e nas costas de cada fileira
     const filas = Math.max(1, Math.ceil((time.length + vagasSetor.length) / colunas));
     for (let f = 0; f < filas; f++) {
-      const zf = 6.6 + f * passoFila;
+      const zf = zFila0 + f * passoFila;
       jardineira(cena, cx, zf - 2.35, 10.2);
       { const l = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.022, 0.03), mat(0xfff7e6, { em: 1.4, ri: 0.4 })); l.position.set(cx, ALT - 0.35, zf - 0.2); l.userData.semSombra = true; cena.add(l); }
       for (const dx of [-1.7, 1.7]) { const d = divisoria(2.4, Math.PI / 2); d.position.set(cx + dx, 0, zf - 0.95); cena.add(d); }
