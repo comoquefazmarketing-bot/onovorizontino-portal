@@ -3,26 +3,33 @@ import Link from 'next/link';
 import TimeDosSonhos from '../pre-temporada/TimeDosSonhos';
 
 const JOGOS = [
-  { href: '/tigre-fc/penaltis', icone: '⚽', nome: 'Pênaltis no Jorjão', info: '5 cobranças', xp: '+15 XP/gol' },
-  { href: '/tigre-fc/faltas', icone: '🎯', nome: 'Faltas com Barreira', info: 'Efeito Magnus', xp: '+20 XP/gol' },
-  { href: '/tigre-fc/goleiro', icone: '🧤', nome: 'Goleiro no Jorjão', info: '5 defesas', xp: '+15 XP/defesa' },
+  { href: '/tigre-fc/penaltis', img: '/img/tigre-fc/capa-penaltis-uefa.png', nome: 'Pênaltis no Jorjão', xp: '+15 XP/gol' },
+  { href: '/tigre-fc/faltas', img: '/img/tigre-fc/capa-faltas-uefa.png', nome: 'Faltas com Barreira', xp: '+20 XP/gol' },
+  { href: '/tigre-fc/goleiro', img: '/img/tigre-fc/capa-goleiro-uefa.png', nome: 'Goleiro no Jorjão', xp: '+15 XP/defesa' },
 ];
 
 export default function BentoArena() {
   return (
-    <div id="time-dos-sonhos">
-      <TimeDosSonhos lateral={JOGOS.map((j) => (
-        <Link key={j.href} href={j.href} className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-[#0D1117] p-4 transition duration-200 hover:border-yellow-500 focus-visible:border-yellow-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 motion-safe:hover:scale-[1.015] sm:p-5">
-          <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-white/10 text-3xl transition-colors group-hover:bg-yellow-500">{j.icone}</span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-lg font-black uppercase italic leading-tight">{j.nome}</span>
-            <span className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-zinc-300">{j.info}
-              <span className="rounded bg-yellow-500/15 px-2 py-0.5 text-xs font-black text-yellow-400">{j.xp}</span>
-            </span>
-          </span>
-          <span aria-hidden className="text-2xl font-black text-zinc-500 transition group-hover:translate-x-1 group-hover:text-yellow-500">›</span>
-        </Link>
-      ))} />
+    <div id="time-dos-sonhos" className="grid gap-6 md:grid-cols-2">
+      <TimeDosSonhos />
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {JOGOS.map((j) => (
+          <Link key={j.href} href={j.href} className="group relative block aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 transition-transform duration-500 hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-yellow-500">
+            <img src={j.img} alt={j.nome} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-transparent p-4 flex flex-col justify-end">
+              <span className="mb-2 w-fit rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-black uppercase text-white tracking-widest border border-white/20">
+                {j.xp}
+              </span>
+              <span className="text-sm font-black uppercase italic leading-tight text-white mb-3">
+                {j.nome}
+              </span>
+              <span className="flex items-center justify-center rounded-lg border border-yellow-500/50 bg-black/50 py-2 text-xs font-black uppercase tracking-widest text-white transition-colors group-hover:bg-yellow-500 group-hover:text-black">
+                ▶ Jogar
+              </span>
+            </div>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }
