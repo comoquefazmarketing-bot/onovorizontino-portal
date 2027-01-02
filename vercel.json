@@ -45,6 +45,10 @@
     {
       "path": "/api/cron/quadro",
       "schedule": "*/15 * * * *"
+    },
+    {
+      "path": "/api/cron/redacao-reserva",
+      "schedule": "7,22,37,52 * * * *"
     }
   ],
   "git": {

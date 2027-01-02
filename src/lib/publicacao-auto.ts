@@ -78,12 +78,14 @@ function horaSP() {
 export type ResultadoPublicacao = { publicado: false; motivo: string; item?: string } | { publicado: true; slug: string; titulo: string; nota: number };
 
 /** Tenta publicar o item VERDE de maior nota. Uma matéria por chamada. */
-export async function publicarVerdes(itens: NovoRadar[], manual = false): Promise<ResultadoPublicacao> {
+/** reserva = true: chamada pela Redação Reserva (src/lib/redacao-reserva.ts) quando os redatores pararam; passa pela pausa do AdSense
+ *  (pedido do Felipe em 02/01/2027: reservas para a redação nunca ficar parada), mas respeita a pausa da rede e todas as travas do texto. */
+export async function publicarVerdes(itens: NovoRadar[], manual = false, reserva = false): Promise<ResultadoPublicacao> {
   const verdes = itens.filter((i) => i.faixa === 'verde').sort((a, b) => b.nota - a.nota);
   if (!verdes.length) return { publicado: false, motivo: 'nenhum item verde' };
   if (await pausado('redacao')) return { publicado: false, motivo: 'rede pausada' };
   if (!autoPublicacaoLigada()) return { publicado: false, motivo: 'publicação automática desligada' };
-  if (!manual && PAUSA_ADSENSE) return { publicado: false, motivo: 'pausa até a aprovação do AdSense' };
+  if (!manual && !reserva && PAUSA_ADSENSE) return { publicado: false, motivo: 'pausa até a aprovação do AdSense' };
   if (!iaDisponivel) return { publicado: false, motivo: 'sem IA para escrever' };
   const h = horaSP();
   if (!manual && (h < 6 || h >= 23)) return { publicado: false, motivo: 'fora do horário (6h às 23h)' };

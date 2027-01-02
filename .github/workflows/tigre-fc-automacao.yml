@@ -8,7 +8,7 @@ on:
 jobs:
   disparar:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
       - name: Chamar a automação
         run: |
@@ -16,6 +16,9 @@ jobs:
       - name: Vigia da redação (elenco, revisão das automáticas e boletins)
         run: |
           curl -fsS --max-time 70 -A "tigre-fc-agendador" "https://www.onovorizontino.com.br/api/tigre-fc/redacao" || echo "falhou (tenta de novo em 10 min)"
+      - name: Redação Reserva (entra quando os redatores param; segundo agendador se o cron da Vercel falhar)
+        run: |
+          curl -fsS --max-time 290 -A "tigre-fc-agendador" -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "https://www.onovorizontino.com.br/api/cron/redacao-reserva" || echo "falhou (tenta de novo em 10 min)"
       - name: Programação de e-mails (Bom dia, Tigre)
         run: |
           curl -fsS --max-time 70 -A "tigre-fc-agendador" -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "https://www.onovorizontino.com.br/api/newsletter/programa" || echo "falhou (tenta de novo em 10 min)"

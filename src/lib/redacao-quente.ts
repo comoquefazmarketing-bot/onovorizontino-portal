@@ -29,6 +29,12 @@ export async function modoQuente(): Promise<ModoQuente> {
     return PAUSA_ADSENSE ? 'rascunhos' : 'sozinha'; // pausa do AdSense: nada sai sozinho (src/lib/pausa-adsense.ts)
   } catch { return 'desligada'; }
 }
+/** Redação Reserva (02/01/2027): quando os redatores param, a Quente publica sozinha mesmo com a pausa do AdSense.
+ *  Só não publica se o Felipe escolheu "desligada" no painel (ou sem Redis). */
+async function modoReserva(): Promise<ModoQuente> {
+  if (!kvDisponivel) return 'desligada';
+  try { return (await kv(['GET', K_MODO])) === 'desligada' ? 'desligada' : 'sozinha'; } catch { return 'desligada'; }
+}
 export const mudarModoQuente = (m: ModoQuente) => kvPipeline([['SET', K_MODO, m], ['SET', K_DESDE, new Date().toISOString()]]);
 const K_DESDE = 'redacao:quente:desde', LIGADA_EM = '2026-12-30T11:12:00.000Z'; // o pedido do Felipe
 /** Pausa que vale para cá: feita depois da última vez que o modo foi escolhido. Se o Redis falhar, para. */
@@ -223,6 +229,23 @@ export async function publicarQuente(id: string) {
   if (await freioQuente()) return { ok: false, motivo: 'A Redação está pausada.' };
   return colocarNoAr(id);
 }
+/** Redação Reserva: publica o texto mais novo que passou em todas as travas (situação "ensaio", últimas 12 h) e ficou
+ *  esperando aprovação por causa da pausa do AdSense. Sem IA: o texto já foi conferido e revisado. */
+export async function publicarEnsaioReserva(filtro: (titulo: string) => boolean): Promise<{ ok: boolean; motivo?: string; slug?: string; titulo?: string }> {
+  await garantir();
+  if ((await modoReserva()) !== 'sozinha' || (await freioQuente())) return { ok: false, motivo: 'Redação Quente desligada ou pausada' };
+  const prontos = await sql(`SELECT id, titulo, materia FROM tfc_quente WHERE situacao = 'ensaio' AND atualizado_em > now() - interval '12 hours' ORDER BY nota DESC, atualizado_em DESC LIMIT 5`);
+  for (const x of prontos) {
+    const m = lerJson<Materia>(x.materia);
+    if (!m || ehDelicado(m.titulo) || ehDelicado(x.titulo!) || !filtro(`${x.titulo} ${m.titulo} ${m.resumo}`)) continue;
+    const p = await colocarNoAr(x.id!, true);
+    if (p.ok) {
+      await avisarResponsavel(`quente:${x.id}`, `🛟 Reserva publicou: ${m.titulo}. X e e-mail esperam ${L.esperaMin} min: dá para tirar do ar no Radar.`);
+      return { ...p, titulo: m.titulo };
+    }
+  }
+  return { ok: false, motivo: 'nenhum texto pronto' };
+}
 /** Some do site na hora. Post no X ou e-mail que já saiu não volta. */
 export async function tirarDoAr(id: string): Promise<{ ok: boolean; motivo?: string }> {
   await garantir();
@@ -237,8 +260,9 @@ export async function tirarDoAr(id: string): Promise<{ ok: boolean; motivo?: str
 // ── Rodada ──
 const hora = () => Number(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hourCycle: 'h23' }));
 const HOJE = `(criado_em AT TIME ZONE 'America/Sao_Paulo')::date = (now() AT TIME ZONE 'America/Sao_Paulo')::date`;
-export async function rodarQuente(tempoMs = 270_000): Promise<{ feito: string }> {
-  const fim = Date.now() + tempoMs, modo = await modoQuente();
+export async function rodarQuente(tempoMs = 270_000, reserva = false): Promise<{ feito: string }> {
+  const lerModo = reserva ? modoReserva : modoQuente;
+  const fim = Date.now() + tempoMs, modo = await lerModo();
   if (modo === 'desligada') return { feito: 'desligada' };
   if (await freioQuente()) return { feito: 'pausada' };
   if (!iaDisponivel) return { feito: 'sem IA' };
@@ -275,7 +299,7 @@ export async function rodarQuente(tempoMs = 270_000): Promise<{ feito: string }>
       return { feito: `${situacao}: ${r.motivo}` };
     }
     // Confere de novo na hora de publicar: a escrita leva minutos e o Felipe pode ter desligado ou pausado
-    if ((await modoQuente()) === 'sozinha' && !(await freioQuente()) && !ehDelicado(r.materia!.titulo)) {
+    if ((await lerModo()) === 'sozinha' && !(await freioQuente()) && !ehDelicado(r.materia!.titulo)) {
       const p = await colocarNoAr(id, true);
       await avisarResponsavel(`quente:${id}`, p.ok ? `🔥 Publiquei sozinho: ${r.materia!.titulo} (${a.portais.join(', ')}). X e e-mail esperam ${L.esperaMin} min: dá para tirar do ar no Radar.` : `✋ Texto pronto, mas não publiquei: ${p.motivo}`,
         p.ok ? `🔥 Publiquei sozinho: ${r.materia!.titulo}\nConfirmada por: ${a.portais.join(', ')}\nhttps://www.onovorizontino.com.br/noticias/${p.slug}\nX e e-mail esperam ${L.esperaMin} min. Para tirar do ar: painel do Radar.` : undefined);
