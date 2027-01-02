@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
   const mud: Parameters<typeof atualizarPerfil>[1] = {};
   if (typeof body.apelido === 'string') {
     const v = validarApelido(body.apelido);
-    if (!v.ok) return NextResponse.json({ ok: false, motivo: v.motivo }, { status: 400 });
+    if (!v.ok) return NextResponse.json({ ok: false, motivo: (v as { motivo: string }).motivo }, { status: 400 });
     mud.apelido = v.apelido;
   }
   if (typeof body.cidade === 'string') {

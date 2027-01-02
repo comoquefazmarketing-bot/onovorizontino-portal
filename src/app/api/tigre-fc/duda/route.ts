@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
       }
       case 'responder': {
         const v = validarTexto(c.texto);
-        if (!v.ok) return NextResponse.json({ ok: false, motivo: v.motivo }, { status: 400 });
+        if (!v.ok) return NextResponse.json({ ok: false, motivo: (v as { motivo: string }).motivo }, { status: 400 });
         return NextResponse.json({ ok: await responderComoAdmin(Number(c.id), v.texto) });
       }
       case 'resolver': await marcarResolvido(Number(c.id)); return NextResponse.json({ ok: true });

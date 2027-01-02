@@ -254,6 +254,14 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     setParaClaude(!p.acaoReal && doClaude.length ? `Direção do chefe para ${p.quem}: ${frase}` : null);
     setEntendi({ ok: true, t: `${p.quem}: ${partes.join('; ')}.` });
   }
+  // "Alexa" da casa: comando dado por voz é respondido por voz
+  const porVoz = useRef(false);
+  useEffect(() => {
+    if (!porVoz.current || !entendi || !('speechSynthesis' in window)) return;
+    porVoz.current = false;
+    const fala = new SpeechSynthesisUtterance(entendi.t.replace('→', ', indo para '));
+    fala.lang = 'pt-BR'; window.speechSynthesis.cancel(); window.speechSynthesis.speak(fala);
+  }, [entendi]);
   function falar() {
     const W = window as unknown as { SpeechRecognition?: new () => Reconhecedor; webkitSpeechRecognition?: new () => Reconhecedor };
     const R = W.SpeechRecognition ?? W.webkitSpeechRecognition;
@@ -262,7 +270,7 @@ export default function Escritorio({ previa = false }: { previa?: boolean }) {
     const r = new R(); r.lang = 'pt-BR'; r.interimResults = true; r.continuous = false;
     let final = '';
     r.onresult = (e) => { final = Array.from(e.results).map((x) => x[0].transcript).join(' '); setFalado(final); };
-    r.onend = () => { setOuvindo(false); if (final.trim()) executar(final); };
+    r.onend = () => { setOuvindo(false); const frase = final.replace(/^\s*((ei|ok)\s+)?tigr[aã]o[,!.]?\s*/i, '').trim(); if (frase) { porVoz.current = true; executar(frase); } };
     r.onerror = () => { setOuvindo(false); setEntendi({ ok: false, t: 'Não consegui ouvir. Confira a permissão do microfone.' }); };
     reconhecedor.current = r; setFalado(''); setOuvindo(true); r.start();
   }

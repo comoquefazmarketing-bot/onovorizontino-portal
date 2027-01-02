@@ -193,7 +193,6 @@ export default async function NoticiasPage({
                   <div className="flex items-center justify-between mt-auto md:border-t md:border-zinc-800/50 md:pt-6">
                     <span className="text-zinc-400 text-[11px] font-bold uppercase tracking-widest">
                       {new Date(post.criado_em).toLocaleDateString('pt-BR', {
-                        timeZone: 'America/Sao_Paulo',
                         day: '2-digit', month: 'short', timeZone: 'America/Sao_Paulo',
                       })}
                     </span>

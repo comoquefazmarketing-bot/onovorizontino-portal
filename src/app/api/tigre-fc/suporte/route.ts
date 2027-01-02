@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
     const v = validarTexto(corpo.texto);
-    if (!v.ok) return NextResponse.json({ ok: false, motivo: v.motivo }, { status: 400 });
+    if (!v.ok) return NextResponse.json({ ok: false, motivo: (v as { motivo: string }).motivo }, { status: 400 });
     if (!(await dentroDoLimite(`suporte:${s.uid}`, 5, 3600)) || !(await dentroDoLimite(`suporte-dia:${s.uid}`, 15, 86400))) {
       return NextResponse.json({ ok: false, motivo: 'Você mandou muitas mensagens seguidas. Aguarde um pouco que a gente já está vendo as anteriores.' }, { status: 429 });
     }

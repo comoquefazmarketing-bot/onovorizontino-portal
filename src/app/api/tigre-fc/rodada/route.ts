@@ -40,7 +40,7 @@ export async function PUT(req: NextRequest) {
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return NextResponse.json({ ok: false }, { status: 400 }); }
   const v = validarEscalacao(body as never);
-  if (!v.ok) return NextResponse.json({ ok: false, motivo: v.motivo }, { status: 400 });
+  if (!v.ok) return NextResponse.json({ ok: false, motivo: (v as { motivo: string }).motivo }, { status: 400 });
   try {
     const r = await salvarEscalacao(s.uid, String(body.partidaId ?? ''), v.esc, { admin: ehAdmin(s.email) });
     return NextResponse.json(r, { status: r.ok ? 200 : 409 });

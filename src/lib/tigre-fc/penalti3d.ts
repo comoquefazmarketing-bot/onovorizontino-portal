@@ -9,13 +9,25 @@ import type { Arena3D } from './arena3d';
 import { carregarGoleiro, type Goleiro } from './goleiro3d';
 import { BONANI } from '@/data/bonani';
 
-const ARRASTO = .0133, MAGNUS = .0058, PASSO = .09, DISPERSAO: Record<'verde' | 'amarelo' | 'vermelho', number> = { verde: .18, amarelo: .55, vermelho: 1.3 };
+// Bola oficial: massa 0,43 kg, raio 0,11 m, ar a 1,2 kg/m³ → K = ρ·A/(2m)
+const K = .053, RAIO_REAL = .11, CL_MAX = .33;
+/** Crise do arrasto: Cd cai de 0,47 (lenta) para 0,22 (acima de ~20 m/s). */
+const cd = (v: number) => .22 + .25 / (1 + Math.exp((v - 14) / 1.8));
+/** Até onde o goleiro chega com `t` segundos de movimento: envergadura + arrancada de 14 m/s² até 5,5 m/s. */
+export const alcance = (t: number) => { const u = Math.max(0, t), ta = .39; return 1.1 + (u < ta ? 7 * u * u : 7 * ta * ta + 5.5 * (u - ta)); };
+const PASSO = .09, DISPERSAO: Record<'verde' | 'amarelo' | 'vermelho', number> = { verde: .18, amarelo: .55, vermelho: 1.3 };
 export const Z = -52.5, MEIA = 4.6, ALT = 3, R = .22;
 const FUNDO = 2.6, MARCA = Z + 11;
+/** Instantes da cobrança, em segundos: fim da corrida, toque na bola e fim do movimento. */
+const T_APOIO = .5, T_IMPACTO = .9, T_FIM = 1.5;
+/** Instante do clipe de chute em que o pé (direito) acerta a bola. */
+const CLIPE_TOQUE = .5;
+const suave = (x: number) => { const u = Math.max(0, Math.min(1, x)); return u * u * (3 - 2 * u); };
+const TIGRE = { camisa: 0xffd21f, calcao: 0x0c0e12, meia: 0x0c0e12, luva: 0xb57a55 };
 export type Qualidade = 'verde' | 'amarelo' | 'vermelho';
 export type Chute = { x: number; y: number; curva: number; kmh: number; q: Qualidade; top?: number };
 export type Fim = 'gol' | 'defesa' | 'trave' | 'fora' | 'barreira';
-export type Som = 'trave' | 'luva' | 'rede';
+export type Som = 'chute' | 'trave' | 'luva' | 'rede';
 
 function texturaBola() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d')!;
@@ -41,7 +53,57 @@ export class Penalti {
   private placa!: THREE.Mesh; private placaT = 99;
   aoFim: (f: Fim) => void = () => {}; aoSom: (s: Som) => void = () => {};
 
-  static async criar(arena: Arena3D) { return new Penalti(arena, await carregarGoleiro()); }
+  static async criar(arena: Arena3D) { const p = new Penalti(arena, await carregarGoleiro()); await p.chamarBatedor(); return p; }
+
+  /** O batedor é o próprio jogador, com o nome dele nas costas. */
+  private batedor: Goleiro | null = null; private camisa: { c: HTMLCanvasElement; t: THREE.CanvasTexture } | null = null;
+  private cobranca: { c: Chute; t: number; bateu: boolean } | null = null; private saida = new THREE.Vector3(); private relogioBatedor = 0;
+  /** Distância atrás e ao lado da bola, em metros. */
+  protected lugarDoBatedor = { atras: 2.6, lado: 1.4 };
+  protected async chamarBatedor() {
+    const b = await carregarGoleiro(TIGRE), c = document.createElement('canvas'); c.width = 512; c.height = 384;
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; this.camisa = { c, t };
+    const nome = new THREE.Mesh(new THREE.PlaneGeometry(.5, .37), new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false }));
+    nome.position.set(.1, 1.4, -.33); nome.rotation.y = Math.PI; b.nasCostas(nome);
+    b.raiz.scale.setScalar(.92); this.arena.cena.add(b.raiz); this.batedor = b; this.nomear('VOCÊ'); this.posicionarBatedor();
+  }
+  nomear(nome: string) {
+    if (!this.camisa) return;
+    const g = this.camisa.c.getContext('2d')!, n = nome.trim().toUpperCase().slice(0, 12) || 'VOCÊ';
+    g.clearRect(0, 0, 512, 384); g.fillStyle = '#0a0a0a'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '900 130px Inter, Arial'; g.fillText(n, 256, 80, 440); g.font = '900 250px Inter, Arial'; g.fillText('10', 256, 255);
+    this.camisa.t.needsUpdate = true;
+  }
+  private posicionarBatedor() {
+    const b = this.batedor; if (!b) return;
+    const o = this.origem, dx = o.x, dz = o.z - Z, m = Math.hypot(dx, dz), ux = dx / m, uz = dz / m, { atras, lado } = this.lugarDoBatedor;
+    b.raiz.position.set(o.x + ux * atras - uz * lado, 0, o.z + uz * atras + ux * lado); this.saida.copy(b.raiz.position);
+    b.raiz.rotation.set(0, Math.atan2(-b.raiz.position.x, Z - b.raiz.position.z), 0);
+    this.cobranca = null; b.tocar('parado', 0); this.assentar(b);
+  }
+  /** Encosta o pé de apoio no gramado. */
+  private assentar(b: Goleiro) { b.raiz.position.y = 0; b.raiz.position.y = -b.maisBaixo(); }
+  /** Corrida, apoio ao lado da bola, armada, impacto e continuação; a bola só sai no toque do pé. */
+  private animarBatedor(dt: number) {
+    const b = this.batedor, k = this.cobranca; if (!b) return;
+    if (!k) { this.relogioBatedor += dt; b.tocar('parado', this.relogioBatedor, true); this.assentar(b); return; }
+    k.t += dt;
+    const o = this.origem, f = new THREE.Vector3(-o.x, 0, Z - o.z).normalize(), frente = Math.atan2(f.x, f.z);
+    // Onde o pé fica no toque, medido no próprio clipe: o corpo para de modo que a chuteira encontre a bola
+    b.raiz.rotation.y = frente; b.tocar('chute', CLIPE_TOQUE);
+    const pe = b.peDoChute(new THREE.Vector3()).sub(b.raiz.position);
+    const apoio = new THREE.Vector3(o.x - pe.x, 0, o.z - pe.z).addScaledVector(f, -.12);
+    const u = Math.min(1, k.t / T_APOIO), vindo = apoio.clone().sub(this.saida);
+    if (k.t < T_APOIO) {
+      b.raiz.position.lerpVectors(this.saida, apoio, u * u * .4 + u * .6);
+      b.raiz.rotation.y = Math.atan2(vindo.x, vindo.z); b.tocar('corrida', k.t * 1.3, true);
+    } else {
+      b.raiz.position.copy(apoio).addScaledVector(f, suave((k.t - T_IMPACTO) / (T_FIM - T_IMPACTO)) * .5);
+      b.raiz.rotation.y = frente; b.tocar('chute', k.t - T_IMPACTO + CLIPE_TOQUE);
+    }
+    this.assentar(b);
+    if (!k.bateu && k.t >= T_IMPACTO) { k.bateu = true; this.aoSom('chute'); this.disparar(k.c); }
+  }
 
   /** Tom de cinema, sombras suaves e brilho nos refletores e LEDs (sem brilho em aparelho fraco). */
   private cinema() {
@@ -133,13 +195,14 @@ export class Penalti {
     return ((alto - baixo) / 2) * altura >= 22;
   }
 
-  repor() { this.fase = 'parado'; this.fim = null; this.t = 0; this.mira = 0; this.jaBateu = false; this.defende = this.dificil = this.jaLenta = false; this.tempos = { relogio: 0, passo: 0, vai: 0, queda: 0 }; this.lenta = 0; this.ajuste.set(0, 0, 0); this.bola.position.copy(this.origem); this.rastro.forEach((q) => (q.visible = false)); this.gkX = this.posto; }
+  repor() { this.fase = 'parado'; this.fim = null; this.t = 0; this.mira = 0; this.jaBateu = false; this.defende = this.dificil = this.jaLenta = false; this.tempos = { relogio: 0, passo: 0, vai: 0, queda: 0 }; this.lenta = 0; this.ajuste.set(0, 0, 0); this.bola.position.copy(this.origem); this.rastro.forEach((q) => (q.visible = false)); this.gkX = this.posto; this.posicionarBatedor(); }
 
-  /** Um passo da bola: gravidade 9,81, arrasto do ar, Magnus k·(ω × v) e quique no gramado. */
+  /** Um passo da bola: gravidade 9,81, arrasto ½ρCdAv², sustentação de Magnus ½ρClAv² (Cl cresce com ωr/v) e quique. */
   protected integrar(p: THREE.Vector3, v: THREE.Vector3, w: THREE.Vector3, h: number) {
-    const s = v.length(), ax = -ARRASTO * s * v.x + MAGNUS * (w.y * v.z - w.z * v.y), ay = -9.81 - ARRASTO * s * v.y + MAGNUS * (w.z * v.x - w.x * v.z), az = -ARRASTO * s * v.z + MAGNUS * (w.x * v.y - w.y * v.x);
-    v.x += ax * h; v.y += ay * h; v.z += az * h; p.addScaledVector(v, h);
-    if (p.y < R) { p.y = R; if (v.y < 0) v.y *= -.45; v.x *= .985; v.z *= .985; }
+    const s = v.length(), arrasto = K * cd(s) * s, m = new THREE.Vector3().crossVectors(w, v), giro = w.length();
+    if (giro > 0 && s > 0) m.multiplyScalar(K * Math.min(CL_MAX, 1.1 * giro * RAIO_REAL / s) * s / giro); else m.set(0, 0, 0);
+    v.x += (m.x - arrasto * v.x) * h; v.y += (m.y - 9.81 - arrasto * v.y) * h; v.z += (m.z - arrasto * v.z) * h; p.addScaledVector(v, h);
+    if (p.y < R) { p.y = R; if (v.y < 0) v.y *= -.6; v.x *= .985; v.z *= .985; }
   }
   /** Acha a velocidade de saída que leva a bola ao ponto mirado; depois do pé, só a física manda. */
   protected lancar(x: number, y: number, curva: number, top: number, rapidez: number) {
@@ -147,7 +210,8 @@ export class Penalti {
     const tempo = Math.hypot(x - inicio.x, Z - inicio.z) / rapidez;
     // Rotação vertical curva para o lado; horizontal, atravessada ao chute, é o topspin (folha seca)
     w.set(x - inicio.x, 0, Z - inicio.z).normalize(); w.crossVectors(new THREE.Vector3(0, 1, 0), w).multiplyScalar(top * 60);
-    w.y = Math.max(-75, Math.min(75, (8 * curva) / (tempo * tempo) / (MAGNUS * rapidez)));
+    // ω necessário para o desvio pedido: a = 8·curva/t², Cl = a/(K·v²), ω = (Cl/1,1)·v/r
+    w.y = Math.max(-75, Math.min(75, (8 * curva) / (tempo * tempo) / (K * rapidez * 1.1 * RAIO_REAL)));
     let chega = 0;
     for (let n = 0; n < 9; n++) {
       v0.subVectors(mira, inicio).setLength(rapidez); p.copy(inicio); v.copy(v0); chega = 0;
@@ -157,8 +221,12 @@ export class Penalti {
     return { v0, giro: w, dur: chega, x: p.x, y: p.y };
   }
 
+  /** Com batedor, o lance começa na corrida e a bola sai no impacto. */
   chutar(c: Chute) {
-    if (this.fase !== 'parado') return;
+    if (this.fase !== 'parado' || this.cobranca) return;
+    if (this.batedor) this.cobranca = { c, t: 0, bateu: false }; else this.disparar(c);
+  }
+  private disparar(c: Chute) {
     // Cone de dispersão: depende do tempo do toque, cresce com a potência e com a distância
     const forca = Math.max(0, Math.min(1, (c.kmh - 58) / 70)), longe = Math.sqrt(Math.hypot(this.origem.x, this.origem.z - Z) / 11);
     const raio = DISPERSAO[c.q] * (.7 + .3 * forca) * longe * Math.sqrt(Math.random()), ang = Math.random() * Math.PI * 2;
@@ -168,11 +236,14 @@ export class Penalti {
     this.decidir(c, tiro.x, tiro.y);
   }
 
-  /** Goleiro paredão: chute fraco, no meio ou fora do verde é defendido 8 em cada 10. */
+  /** Defesa por cinemática: o goleiro só pega o que alcança no tempo de voo da bola. */
   protected decidir(c: Chute, x: number, y: number) {
-    const noGol = Math.abs(x) < MEIA - R && y < ALT - R, angulo = Math.abs(x) > 3.2 && y > 2, ruim = c.q !== 'verde' || c.kmh < 80 || Math.abs(x) < 1.8;
-    this.defende = noGol && Math.random() < (ruim ? .8 : angulo ? .12 : .22 + this.nivel * .06);
-    this.dificil = this.defende ? !ruim || Math.abs(x) > 3 || c.kmh >= 90 : noGol && angulo;
+    const noGol = Math.abs(x) < MEIA - R && y < ALT - R, angulo = Math.abs(x) > 3.2 && y > 2, d = Math.hypot(x - this.posto, y - 1.1);
+    // No pênalti ele precisa adivinhar o lado; mira parada no mesmo canto entrega o chute
+    const leu = Math.random() < Math.min(.8, .45 + this.nivel * .06 + (this.mira && Math.sign(x) === this.mira ? .2 : 0));
+    const alc = leu ? alcance(this.dur + .05) : 1.3;
+    this.defende = noGol && d <= alc;
+    this.dificil = this.defende ? d > alc * .7 || c.kmh >= 95 : noGol && angulo;
     // Vai na bola se for defender; se não, chega curto ou cai para o outro lado
     const fora = !noGol && (Math.abs(x) > MEIA + .5 || y > ALT + .4), curto = Math.abs(x) > 2 ? x - Math.sign(x) * 1.8 : -Math.sign(x || 1) * 2.4;
     this.pulo = { x: this.defende ? x : curto, y: this.defende ? y : .5 + Math.random() * 1.6, espera: Math.max(.03, .1 - this.nivel * .015), olha: fora && Math.random() < .8 };
@@ -248,7 +319,8 @@ export class Penalti {
       v * Math.max(0, p.y - 2.3 * Math.cos(rot)) * longe * (1 - q * q), Z + .35);
     k.raiz.rotation.set(0, 0, -lado * rotFim);
     const dobra = (1 - v) * (.6 + Math.sin(t * 5.2) * .04 * (voando ? 0 : 1) + Math.sin(g.passo * Math.PI) * .3) + Math.sin(q * Math.PI) * .7;
-    k.posar({ t, v, longe, lado, baixo, altura: p.y, dobra, passo: Math.sin(g.passo * Math.PI) * (1 - v), queda: cai });
+    if (voando) k.posar({ t, v, longe, lado, baixo, altura: p.y, dobra, passo: Math.sin(g.passo * Math.PI) * (1 - v), queda: cai });
+    else k.tocar('espera', t, true);
     if (this.defende) {
       // Garante a luva na bola no instante da defesa; o ajuste some conforme ele cai
       if (this.fase === 'voo') { const u = Math.max(0, Math.min(1, (this.t / this.dur - .45) / .55)); this.ajuste.set(this.chute.x, this.chute.y, Z + .1).sub(k.maos(new THREE.Vector3())).multiplyScalar(u * u * (3 - 2 * u)); }
@@ -257,7 +329,7 @@ export class Penalti {
     // Nada atravessa o gramado
     const baixou = k.maisBaixo(); if (baixou < 0) k.raiz.position.y -= baixou;
 
-    this.batida.t += dt; this.moverRede();
+    this.batida.t += dt; this.moverRede(); this.animarBatedor(dt);
     // Fogos amarelos e pretos no gol
     this.soltarFogos(dt); this.acenderPlaca(real);
     this.enquadrar(t, real);

@@ -53,7 +53,7 @@ export default function PainelJogador() {
           <img src="/img/tigre-fc-icone-192.webp" alt="" className="mx-auto h-20 w-20 rounded-full" />
           <h1 className="mt-6 text-3xl font-black uppercase italic">Seu perfil de jogador</h1>
           <p className="mx-auto mt-3 max-w-sm text-zinc-400">Entre com o Google para ganhar XP, subir de patente e aparecer no ranking.</p>
-          {eu.loginDisponivel
+          {('loginDisponivel' in eu && eu.loginDisponivel)
             ? <BotaoGoogle className="mt-8" />
             : <p className="mt-8 text-sm text-yellow-500">O login abre em instantes. Volte daqui a pouco.</p>}
         </div>

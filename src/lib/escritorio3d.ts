@@ -7,6 +7,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import type { AgenteEscritorio, Acessorio, SetorId, Uniforme } from '@/data/escritorio';
 import { MARKETING, uniformeDe } from '@/data/escritorio-base';
 import { montarGameStudio } from './escritorio3d-studio';
+import { montarArena } from './escritorio3d-arena';
 import { montarSalaCfo } from './escritorio3d-cfo';
 
 /** escala (25/12): agente que só espera a vez (rotina com horário, jogo marcado); conta como em campo. Amarelo (aguardando) fica só para o que espera o Felipe. */
@@ -1181,14 +1182,20 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     if (sup) colocar(sup, cx, 1.7);
     const time = agentes.filter((a) => a.setor === s.id && !a.supervisor);
     // com 7 ou mais na equipe, as fileiras ficam mais juntas para caber a terceira antes da fachada
-    const passoFila = time.length + (op.vagas ?? []).filter((v) => v.setor === s.id).length > 6 ? 3.6 : 4.4;
-    time.forEach((a, j) => colocar(a, cx + ((j % 3) - 1) * 3.4, 6.6 + Math.floor(j / 3) * passoFila));
+    const passoFila = time.length + (op.vagas ?? []).filter((v) => v.setor === s.id).length > 6 ? 3.4 : 4.4;
+    // com passo de 3,4 a primeira fileira começa mais perto da divisória e a última fica longe da parede da frente (z 15)
+    const zFila0 = passoFila === 3.4 ? 5.6 : 6.6;
     const vagasSetor = (op.vagas ?? []).filter((v) => v.setor === s.id).slice(0, Math.max(0, 6 - time.length));
-    vagasSetor.forEach((v, k) => { const j = time.length + k; const m = montarVaga(v.titulo); m.position.set(cx + ((j % 3) - 1) * 3.4, 0, 6.6 + Math.floor(j / 3) * passoFila); cena.add(m); });
+    // 10 ou mais no setor: quatro colunas mais juntas, senão a última fileira passa da parede da frente (z 15)
+    const colunas = time.length + vagasSetor.length > 9 ? 4 : 3;
+    const passoCol = colunas === 4 ? 2.5 : 3.4;
+    const postoSetor = (j: number) => ({ x: cx + ((j % colunas) - (colunas - 1) / 2) * passoCol, z: zFila0 + Math.floor(j / colunas) * passoFila });
+    time.forEach((a, j) => { const p = postoSetor(j); colocar(a, p.x, p.z); });
+    vagasSetor.forEach((v, k) => { const p = postoSetor(time.length + k); const m = montarVaga(v.titulo); m.position.set(p.x, 0, p.z); cena.add(m); });
     // divisórias baixas: entre as colunas e nas costas de cada fileira
-    const filas = Math.max(1, Math.ceil((time.length + vagasSetor.length) / 3));
+    const filas = Math.max(1, Math.ceil((time.length + vagasSetor.length) / colunas));
     for (let f = 0; f < filas; f++) {
-      const zf = 6.6 + f * passoFila;
+      const zf = zFila0 + f * passoFila;
       jardineira(cena, cx, zf - 2.35, 10.2);
       { const l = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.022, 0.03), mat(0xfff7e6, { em: 1.4, ri: 0.4 })); l.position.set(cx, ALT - 0.35, zf - 0.2); l.userData.semSombra = true; cena.add(l); }
       for (const dx of [-1.7, 1.7]) { const d = divisoria(2.4, Math.PI / 2); d.position.set(cx + dx, 0, zf - 0.95); cena.add(d); }
@@ -1417,6 +1424,8 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
   };
   if (!op.publico) { renderer.domElement.addEventListener('pointerdown', onDown); renderer.domElement.addEventListener('pointerup', onUp); }
 
+  const arena = montarArena(cena);
+
   // ── Animação ──
   const relogio = new THREE.Clock(); let rodando = true; let quadroN = 0; let proxAuto = 6; let festaAte = 0; let modoJogo = false;
   const v3 = new THREE.Vector3();
@@ -1461,6 +1470,7 @@ export async function montarEscritorio(el: HTMLDivElement, agentes: AgenteEscrit
     bolaMesa.rotation.y += dt * 0.8; taca.rotation.y = Math.sin(t * 0.5) * 0.3;
     for (const r of raios) { const f = r.userData.f as number; r.rotation.y = t * (0.5 + (f % 3) * 0.2); r.position.y += Math.sin(t * 1.1 + f) * 0.002; }
     studio.animar(t);
+    arena.animar(t);
     cfo.animar(t);
     for (const p of equipeMkt) {
       const f = t + p.fase; p.bracoE.rotation.x = -1.2 + Math.sin(f * 14) * 0.12; p.bracoD.rotation.x = -1.2 + Math.cos(f * 13) * 0.12;

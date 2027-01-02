@@ -238,7 +238,7 @@ export async function POST(req: NextRequest) {
         categoria: x.categoria as CategoriaRadar, prioridade: Number(x.prioridade), furo: x.furo === 't' || x.furo === 'true',
         resumo: x.resumo ?? '', descricao: x.descricao ?? '', nota: Number(x.termometro), faixa: 'verde' as const, travas: [],
       })), true);
-      return NextResponse.json({ ok: true, texto: p.publicado ? `Publicada: ${p.titulo} (/noticias/${p.slug})` : `Não publiquei: ${p.motivo}${p.item ? ` · ${p.item}` : ''}. ${itens.length} pauta(s) na fila.` });
+      return NextResponse.json({ ok: true, texto: p.publicado ? `Publicada: ${p.titulo} (/noticias/${p.slug})` : `Não publiquei: ${(p as { motivo: string }).motivo}${(p as { item?: string }).item ? ` · ${(p as { item?: string }).item}` : ''}. ${itens.length} pauta(s) na fila.` });
     }
     if (c.acao === 'duda-resumo') {
       const r = await montarResumo();

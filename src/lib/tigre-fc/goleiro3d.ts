@@ -1,7 +1,5 @@
-// Goleiro humanoide (public/models/goalkeeper.glb: "Xbot" dos exemplos do three.js, esqueleto Mixamo;
-// sem as animações e comprimido com meshopt (281 KB, mesma forma; decodificador leve do three, sem wasm externo),
-// o original está no histórico do git).
-// O uniforme é pintado por osso com materiais PBR; as poses apontam cada osso para uma direção no espaço do goleiro.
+// Jogador humanoide (public/models/jogador.glb: personagem "Remy" e animações do Mixamo, comprimido com meshopt).
+// O uniforme troca a cor das roupas; as poses calculadas apontam cada osso, e os clipes dão a corrida, o chute e a espera.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -12,41 +10,32 @@ export type Pose = {
   t: number; v: number; longe: number; lado: number; baixo: boolean; altura: number; dobra: number; passo: number; queda: number;
 };
 
-const MATERIAIS = () => [
-  new THREE.MeshPhysicalMaterial({ color: 0x00a870, roughness: .78, sheen: .6, sheenColor: new THREE.Color(0x7dffd0), sheenRoughness: .5 }), // 0 camisa
-  new THREE.MeshStandardMaterial({ color: 0x0c0e12, roughness: .85 }), // 1 calção
-  new THREE.MeshStandardMaterial({ color: 0xb57a55, roughness: .62 }), // 2 pele
-  new THREE.MeshPhysicalMaterial({ color: 0xf4f6f8, roughness: .5, clearcoat: .35, clearcoatRoughness: .55 }), // 3 luva de látex
-  new THREE.MeshStandardMaterial({ color: 0xf2bd00, roughness: .9 }), // 4 meia
-  new THREE.MeshPhysicalMaterial({ color: 0x111216, roughness: .28, clearcoat: 1, clearcoatRoughness: .2 }), // 5 chuteira
-  new THREE.MeshStandardMaterial({ color: 0x1b120c, roughness: .9 }), // 6 cabelo
-];
 /** Ossos que podem tocar o chão e a espessura de cada parte. */
 const APOIOS: [string, number][] = [['Head', .1], ['Spine1', .2], ['Hips', .18], ['LeftHand', .08], ['RightHand', .08], ['LeftForeArm', .08], ['RightForeArm', .08], ['LeftLeg', .1], ['RightLeg', .1], ['LeftToeBase', .03], ['RightToeBase', .03]];
-const parte = (osso: string) => /Hand/.test(osso) ? 3 : /Head|Neck|Eye/.test(osso) ? 2 : /Foot|Toe/.test(osso) ? 5 : /UpLeg|Hips/.test(osso) ? 1 : /Leg/.test(osso) ? 4 : 0;
+/** Troca a textura das roupas pela cor do uniforme, mantendo o relevo do tecido. */
+function vestir(m: THREE.SkinnedMesh, cores: Cores) {
+  const mat = (m.material as THREE.MeshStandardMaterial).clone();
+  const cor = /^Top/.test(mat.name) ? cores.camisa : /^Bottom/.test(mat.name) ? cores.calcao : /^Shoes/.test(mat.name) ? 0x111216 : null;
+  if (cor !== null) { mat.map = null; mat.color.setHex(cor); mat.roughness = .75; mat.metalness = 0; }
+  m.material = mat; m.castShadow = true; m.frustumCulled = false;
+}
 
-/** Reparte os triângulos em grupos de material conforme o osso que mais pesa em cada um. */
-function vestir(m: THREE.SkinnedMesh, mats: THREE.Material[]) {
-  const g = m.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, n = g.attributes.position.count;
-  const por = new Array<number>(n), cabeca: [number, number][] = [], v = new THREE.Vector3();
-  let min = Infinity, max = -Infinity;
-  for (let i = 0; i < n; i++) {
-    let k = 0; for (let j = 1; j < 4; j++) if (sw.getComponent(i, j) > sw.getComponent(i, k)) k = j;
-    por[i] = parte(m.skeleton.bones[si.getComponent(i, k)].name);
-    if (por[i] === 2) { m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld); cabeca.push([i, v.y]); min = Math.min(min, v.y); max = Math.max(max, v.y); }
+const PADRAO: Cores = { camisa: 0x00a870, calcao: 0x0c0e12, meia: 0xf2bd00, luva: 0xf4f6f8 };
+export type Clipe = 'parado' | 'corrida' | 'chute' | 'espera' | 'defesaA' | 'defesaB' | 'vitoria' | 'pulo' | 'cabeceio';
+/** Espelha um clipe (esquerda↔direita): o chute do Mixamo é de canhoto e o batedor é destro. */
+function espelhar(c: THREE.AnimationClip) {
+  for (const t of c.tracks) {
+    t.name = t.name.replace(/Left|Right/, (l) => l === 'Left' ? 'Right' : 'Left');
+    const v = t.values;
+    if (t.name.endsWith('.quaternion')) for (let i = 0; i < v.length; i += 4) { v[i + 1] = -v[i + 1]; v[i + 2] = -v[i + 2]; }
+    else if (t.name.endsWith('.position')) for (let i = 0; i < v.length; i += 3) v[i] = -v[i];
   }
-  for (const [i, y] of cabeca) if (y > min + (max - min) * .72) por[i] = 6;
-  const idx = g.index!, grupos: number[][] = mats.map(() => []);
-  for (let i = 0; i < idx.count; i += 3) { const a = idx.getX(i); grupos[por[a]].push(a, idx.getX(i + 1), idx.getX(i + 2)); }
-  g.setIndex(grupos.flat()); g.clearGroups();
-  let ini = 0; grupos.forEach((l, k) => { g.addGroup(ini, l.length, k); ini += l.length; });
-  m.material = mats; m.castShadow = true; m.frustumCulled = false;
 }
 
 let arquivo: ReturnType<GLTFLoader['loadAsync']> | null = null;
 export type Cores = { camisa: number; calcao: number; meia: number; luva: number };
 export async function carregarGoleiro(cores?: Cores) {
-  arquivo ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/models/goalkeeper.glb').catch((e) => { arquivo = null; throw e; });
+  arquivo ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/models/jogador.glb').then((g) => { const chute = THREE.AnimationClip.findByName(g.animations, 'chute'); if (chute) espelhar(chute); return g; }).catch((e) => { arquivo = null; throw e; });
   const gltf = await arquivo, modelo = clonar(gltf.scene), raiz = new THREE.Group(), corpo = new THREE.Group();
   corpo.add(modelo); raiz.add(corpo);
   modelo.updateMatrixWorld(true);
@@ -54,14 +43,14 @@ export async function carregarGoleiro(cores?: Cores) {
   modelo.scale.multiplyScalar(ALTURA / (caixa.max.y - caixa.min.y)); modelo.updateMatrixWorld(true);
   modelo.position.y -= new THREE.Box3().setFromObject(modelo).min.y;
   raiz.updateMatrixWorld(true);
-  const mats = MATERIAIS(), ossos: Record<string, THREE.Bone> = {};
-  if (cores) [cores.camisa, cores.calcao, null, cores.luva, cores.meia].forEach((c, i) => { if (c !== null) mats[i].color.setHex(c); });
+  const ossos: Record<string, THREE.Bone> = {};
   modelo.traverse((o) => {
-    const m = o as THREE.SkinnedMesh; if (m.isSkinnedMesh) m.geometry = m.geometry.clone(); // cada um reparte os próprios triângulos
     if ((o as THREE.Bone).isBone) ossos[o.name.replace(/^mixamorig:?/, '')] = o as THREE.Bone;
-    if ((o as THREE.SkinnedMesh).isSkinnedMesh) vestir(o as THREE.SkinnedMesh, mats);
+    if ((o as THREE.SkinnedMesh).isSkinnedMesh) vestir(o as THREE.SkinnedMesh, cores ?? PADRAO);
   });
-  const repouso = Object.values(ossos).map((b) => [b, b.quaternion.clone()] as const);
+  const repouso = Object.values(ossos).map((b) => [b, b.quaternion.clone()] as const), base = ossos.Hips.position.clone();
+  const repousar = () => { for (const [o, r] of repouso) o.quaternion.copy(r); ossos.Hips.position.copy(base); };
+  const mixer = new THREE.AnimationMixer(modelo);
 
   const a = new THREE.Vector3(), b = new THREE.Vector3(), q = new THREE.Quaternion(), qm = new THREE.Quaternion(), qp = new THREE.Quaternion(), qr = new THREE.Quaternion();
   /** Gira o osso até o filho apontar para (x, y, z) no espaço do goleiro. */
@@ -77,7 +66,7 @@ export async function carregarGoleiro(cores?: Cores) {
   return {
     raiz,
     posar({ t, v, longe, lado, baixo, altura, dobra, passo, queda }: Pose) {
-      for (const [o, r] of repouso) o.quaternion.copy(r);
+      repousar();
       const pes = v * (1 - longe) * (baixo ? 1 : 0), ginga = Math.sin(t * 5.2) * .05 * (1 - v);
       corpo.position.y = -dobra * .24 - pes * .2;
       // Tronco inclinado à frente; na queda, gira junto com o quadril
@@ -98,7 +87,7 @@ export async function carregarGoleiro(cores?: Cores) {
     },
     /** Jogador de barreira: mãos protegendo à frente; `salto` 0 a 1 dobra um pouco os joelhos no ar. */
     barreira(salto: number) {
-      for (const [o, r] of repouso) o.quaternion.copy(r);
+      repousar();
       for (const [nome, l] of [['Left', 1], ['Right', -1]] as const) {
         apontar(`${nome}Arm`, `${nome}ForeArm`, l * .12, -1, .2);
         apontar(`${nome}ForeArm`, `${nome}Hand`, -l * .55, -.75, .3);
@@ -106,6 +95,17 @@ export async function carregarGoleiro(cores?: Cores) {
         apontar(`${nome}Leg`, `${nome}Foot`, l * .02, -1, -salto * .5);
       }
     },
+    /** Mostra o instante `t` de um clipe, sem sair do lugar (o deslocamento é do jogo). */
+    tocar(nome: Clipe, t: number, repete = false) {
+      const clipe = THREE.AnimationClip.findByName(gltf.animations, nome); if (!clipe) return;
+      mixer.stopAllAction(); repousar();
+      const acao = mixer.clipAction(clipe); acao.play(); acao.time = repete ? t % clipe.duration : Math.min(t, clipe.duration - .001); mixer.update(0);
+      ossos.Hips.position.x = base.x; ossos.Hips.position.z = base.z;
+      raiz.updateMatrixWorld(true);
+    },
+    peDoChute(alvo: THREE.Vector3) { return ossos.RightToeBase.getWorldPosition(alvo); },
+    /** Prende uma peça (nome na camisa) ao tronco; a posição vem no espaço do jogador em repouso. */
+    nasCostas(peca: THREE.Object3D) { raiz.add(peca); raiz.updateMatrixWorld(true); (ossos.Spine2 ?? ossos.Spine1).attach(peca); },
     /** Altura do ponto mais baixo do corpo (negativa = dentro do gramado). */
     maisBaixo() {
       raiz.updateMatrixWorld(true);

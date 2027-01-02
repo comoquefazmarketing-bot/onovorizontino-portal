@@ -29,6 +29,7 @@ export function fraseDoRecorde(m: { atual: number; recorde: number; melhor: numb
 
 export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'falta' | 'goleiro' }) {
   const falta = modo === 'falta', goleiro = modo === 'goleiro', titulo = goleiro ? 'Goleiro no Jorjão' : falta ? 'Faltas no Jorjão' : 'Pênalti no Jorjão';
+  const forcaDoChute = useRef(0);
   const certo: Fim = goleiro ? 'defesa' : 'gol';
   const cobranca = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** No modo goleiro o jogo apita e, num instante sorteado, cobra. */
@@ -76,6 +77,8 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
         const [{ Arena3D }, { Penalti }, { Falta }, { Defesa }] = await Promise.all([import('@/lib/tigre-fc/arena3d'), import('@/lib/tigre-fc/penalti3d'), import('@/lib/tigre-fc/falta3d'), import('@/lib/tigre-fc/defesa3d')]);
         if (!vivo) return;
         el.prepend(canvas); const a = new Arena3D(canvas), p = goleiro ? await Defesa.criar(a) : falta ? await Falta.criar(a) : await Penalti.criar(a); if (!vivo) { a.destruir(); return; } jogo.current = p;
+        // Nome na camisa do batedor; sem login fica "VOCÊ"
+        if (!goleiro) fetch('/api/tigre-fc/eu', { cache: 'no-store' }).then((r) => r.json()).then((eu) => { if (vivo && eu?.logado) p.nomear(eu.usuario.apelido || eu.usuario.nome.split(' ')[0]); }).catch(() => {});
         a.aoFalhar = () => setEstado('erro'); a.luzes([1, 1, 1, 1]); a.mostrarTelao(titulo.toUpperCase());
         a.aoQuadro = (t, dt) => {
           p.quadro(t, dt); medidor.current?.quadro(() => !fimDeJogo.current && p.placaLegivel(el.clientHeight));
@@ -84,7 +87,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
           const m = alvoBola.current;
           if (m) { const b = p.naTela(); Object.assign(m.style, { left: `${b.x * 100}%`, top: `${b.y * 100}%`, opacity: livre.current ? '1' : '0' }); }
         };
-        p.aoSom = (s) => { vibrar(s === 'trave' ? [40, 30, 60] : 35); if (s === 'rede') som.rede(); else if (s === 'trave') som.cravar(); else som.encaixe(1.3); };
+        p.aoSom = (s) => { if (s === 'chute') { som.chute(forcaDoChute.current); return; } vibrar(s === 'trave' ? [40, 30, 60] : 35); if (s === 'rede') som.rede(); else if (s === 'trave') som.trave(); else som.luva(); };
         p.aoFim = (f) => {
           const n = feitos.current.length + 1; feitos.current = [...feitos.current, f]; setPlacar(feitos.current);
           const texto = goleiro ? (f === 'defesa' ? 'DEFESAÇA!' : f === 'gol' ? 'GOL DELES!' : TEXTO[f]) : TEXTO[f];
@@ -163,7 +166,7 @@ export default function Penaltis({ modo = 'penalti' }: { modo?: 'penalti' | 'fal
     const kmh = q === 'verde' ? Math.round(tiro.kmh * 1.08) : tiro.kmh;
     livre.current = false;
     ultimo.current = `${kmh} km/h${tiro.top > .4 ? ' · folha seca' : Math.abs(tiro.curva) > .6 ? ' · com efeito' : ''}${q === 'verde' ? ' · tempo perfeito' : ''}`;
-    contarInicio(); som.chute((kmh - 58) / 72); vibrar(kmh > 100 ? 60 : 35); j.chutar({ ...tiro, kmh, q });
+    contarInicio(); forcaDoChute.current = (kmh - 58) / 72; vibrar(kmh > 100 ? 60 : 35); j.chutar({ ...tiro, kmh, q });
   };
 
   const gols = placar.filter((f) => f === certo).length, acabou = placar.length === 5 && !aviso;

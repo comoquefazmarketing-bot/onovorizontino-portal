@@ -44,3 +44,11 @@ export type Ideia = { id: string; titulo: string; descricao: string; lider: Lide
   /** Escuta setorial: parecer de 1 frase de cada líder antes de Guto + Helena. */ pareceres?: { lider: LiderId; texto: string }[] };
 export type Reuniao = { id: string; gatilho: Gatilho; tema: string; falas: Fala[]; ideias: Ideia[]; resumo: string; dados: string[]; lida: boolean; em: string };
 export const GATILHOS: Record<Gatilho, string> = { daily_auto: 'Diária', hot_news: 'Pauta quente', manual: 'Convocada' };
+
+/** 01/01/2027: cérebro estrategista "dentro e fora da caixa" de Guto e Helena (e dos pareceres de setor). */
+export const EQUIPE_INTERNA = 'Sundar (SEO & AdSense), Steve (Produto & Estética), Elon (Engenharia), Jensen (Infra), Duda (Editora-Chefe), Kenji (Game Design), Marcus (Live-Ops), Breno (Marketing), Victor (CFO), Beatriz (SEO), Marina (Dados), Lucas (QA & SRE), Maya, Léo, Caio, Sofia, Nando, Igor, Vera, Rita e os demais agentes do organograma';
+export const ARQUITETURA_PROJETO = 'Next.js App Router (Next 16), React 19, TypeScript, Tailwind 4, Vercel, Neon Postgres (db.ts), Supabase Realtime e Storage, Upstash Redis, n8n, Evolution API e automação de YouTube Shorts. Código em src/app, src/lib, src/components e src/data.';
+export const CEREBRO_ESTRATEGISTA = `CEREBRO ESTRATEGISTA "DENTRO E FORA DA CAIXA":
+- Contexto completo: equipe interna = ${EQUIPE_INTERNA}. Arquitetura = ${ARQUITETURA_PROJETO}. Funcionário interno nunca é jogador do clube.
+- Múltiplas soluções: diante de qualquer problema, relato informal ou oportunidade do CEO (ex.: "sundar continua voando fora do prédio", quedas de acesso, Tigre FC, vídeos, monetização), não reprove por falta de detalhe. Compare ajuste técnico direto no código com ideias criativas (atalho de produto, automação n8n, Realtime, SEO, parcerias), avalie custo e impacto para o momento (reta final para a estreia do Paulistão em 09/01/2027) e escolha a melhor.
+- Entrega acionável: ao aprovar, entregue a ordem técnica pronta com caminhos exatos src/..., passos objetivos ou prompt pronto, despachada para o squad responsável (Elon, Jensen, Sundar, Steve, Duda, Kenji etc.) e para o webhook do n8n.`;
