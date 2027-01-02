@@ -8832,7 +8832,77 @@ const HEREDA_OFICIAL = `
 <p class="m-credito">Fontes: FURIA Novorizontino (Instagram e X oficiais, 01/01 e 02/01); ge (04/12 e 27/12); Lance!, via Head Topics (02/01) e levantamento de 2026; Terra, com Esporte News Mundo (01/01); CRB (08/12); Gazeta de Alagoas (04/12); revista Placar (05/12). Arte: Portal O Novorizontino, sem fotos de outros veículos.</p>
 `;
 
+const OBRAS_JORJAO_VISITANTE_2027 = `
+<p class="m-credito">Foto de capa: obras na Entrada Visitante do Estádio Jorge Ismael de Biasi · Redação O Novorizontino</p>
+
+<p>As movimentações fora das quatro linhas continuam a todo vapor em Novo Horizonte. Em registro exclusivo feito pela reportagem do <strong>O Novorizontino</strong> neste sábado (2), foi possível flagrar o andamento das obras na área interna da <strong>Entrada Visitante</strong> do Estádio Dr. Jorge Ismael de Biasi, o Jorjão.</p>
+
+<p>Com o portão de acesso aberto para a movimentação de materiais e equipamentos, trabalhadores atuam na preparação da base e concretagem do pátio. Segundo informações apuradas pela reportagem no local, a intervenção tem dois objetivos principais: a instalação de um <strong>novo camarote para visitantes</strong> e a <strong>reestruturação completa da entrada dos ônibus</strong> das delegações adversárias.</p>
+
+<div class="m-duo">
+  <div class="m-painel">
+    <h3>Camarote modular</h3>
+    <p>Estrutura <b>pré-montada</b> moderna para diretorias visitantes, equipada inclusive com <b>cozinha própria</b>.</p>
+  </div>
+  <div class="m-painel">
+    <h3>Acesso dos ônibus</h3>
+    <p>Novo piso e fluxo direto para <b>desembarque seguro</b> e encaminhamento rápido dos jogadores aos vestiários.</p>
+  </div>
+</div>
+
+<h2>Camarote pré-montado com estrutura completa</h2>
+<p>Para atender às exigências de hospitalidade das grandes competições de 2027 — que incluem o Campeonato Paulista e a histórica estreia do Tigre do Vale na elite do Campeonato Brasileiro —, o setor ganhará um camarote moderno do tipo modular (pré-montado).</p>
+
+<figure>
+  <img src="/img/materias/obras-jorjao-setor-visitante-2027-02.jpg" alt="Trabalhos de concretagem e preparação de base no pátio interno do Jorjão" loading="lazy" />
+  <figcaption class="m-credito">Trabalhos de concretagem e preparação de base no pátio interno da Entrada Visitante · Foto: Redação O Novorizontino</figcaption>
+</figure>
+
+<p>O espaço está sendo projetado para oferecer alto padrão de conforto às diretorias e convidados dos clubes visitantes, contando inclusive com <strong>cozinha própria integrada</strong> à estrutura. A escolha pelo modelo pré-montado permite agilidade na entrega sem abrir mão da modernidade exigida pelos protocolos atuais do futebol brasileiro.</p>
+
+<h2>Novo fluxo para ônibus e delegações</h2>
+<p>Além da área VIP, o pátio interno passa por adequações de nivelamento e concretagem para modernizar a chegada das delegações. O objetivo é tornar o desembarque do ônibus visitante mais prático e funcional, criando um trajeto direto e protegido para que atletas e comissões técnicas acessem os vestiários.</p>
+
+<figure>
+  <img src="/img/materias/obras-jorjao-setor-visitante-2027-03.jpg" alt="Obras e movimentação de materiais no setor visitante do Estádio Jorge Ismael de Biasi" loading="lazy" />
+  <figcaption class="m-credito">Movimentação de materiais e nivelamento da área de acesso ao setor visitante · Foto: Redação O Novorizontino</figcaption>
+</figure>
+
+<p>As melhorias no setor visitante somam-se aos trabalhos de revitalização do gramado e ajustes estruturais que o clube vem promovendo nesta pré-temporada, preparando o Jorjão para receber os principais clubes do país ao longo de 2027.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-exclusivo-obras-jorjao-camarote-visitante-onibus-2027",
+    titulo: "Exclusivo: Jorjão passa por obras no setor visitante para ganhar camarote moderno e novo acesso para ônibus",
+    slug: "exclusivo-obras-jorjao-camarote-visitante-acesso-onibus-2027",
+    categoria: "Clube",
+    resumo_ia: "Reportagem do O Novorizontino flagrou neste sábado (2) obras na Entrada Visitante do Jorjão. Espaço vai ganhar camarote pré-montado com cozinha e novo fluxo de desembarque para ônibus adversários visando o Paulistão e a Série A de 2027.",
+    titulo_seo: "Exclusivo: obras no Jorjão preparam camarote visitante e novo acesso",
+    descricao_seo: "Flagra exclusivo mostra obras na Entrada Visitante do Jorjão para 2027: camarote pré-montado com cozinha e novo acesso direto para ônibus adversários.",
+    palavras_chave: ["obras Jorjão", "Estádio Jorge Ismael de Biasi", "Novorizontino 2027", "camarote visitante Jorjão", "Novorizontino Série A", "Novo Horizonte"],
+    faq: [
+      { pergunta: "O que está sendo construído no setor visitante do Jorjão?", resposta: "Segundo apuração do O Novorizontino no local, o clube prepara a base para instalar um camarote pré-montado com cozinha para visitantes e reestruturar a entrada dos ônibus das delegações adversárias." },
+      { pergunta: "Como será o novo camarote visitante do Jorjão?", resposta: "Será uma estrutura moderna do tipo modular (pré-montada), equipada inclusive com cozinha própria para atender diretorias e convidados dos clubes visitantes." },
+      { pergunta: "Por que o Jorjão está passando por essas obras?", resposta: "As intervenções preparam o Estádio Jorge Ismael de Biasi para receber grandes clubes no Paulistão e na disputa inédita do Brasileirão Série A em 2027." }
+    ],
+    enquete: {
+      pergunta: "Qual melhoria no Jorjão mais te empolga para a Série A de 2027?",
+      opcoes: ["Camarotes e estrutura VIP", "Revitalização do gramado", "Logística e acessos ao estádio"]
+    },
+    conteudo: OBRAS_JORJAO_VISITANTE_2027.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/obras-jorjao-setor-visitante-2027-01.jpg",
+    capa_mobile: "/img/materias/obras-jorjao-setor-visitante-2027-mobile-01.jpg",
+    credito_capa: "Redação O Novorizontino",
+    criado_em: "2027-01-02T14:15:00-03:00",
+    atualizado_em: "2027-01-02T14:15:00-03:00",
+    fotos_originais: [
+      { src: "/img/materias/obras-jorjao-setor-visitante-2027-01.jpg", alt: "Entrada Visitante do Estádio Jorge Ismael de Biasi em obras", legenda: "Obras na área da Entrada Visitante do Jorjão neste sábado (2)" },
+      { src: "/img/materias/obras-jorjao-setor-visitante-2027-02.jpg", alt: "Concretagem e preparação de base no pátio interno do Jorjão", legenda: "Preparação de piso para o novo acesso de ônibus e camarote modular" },
+      { src: "/img/materias/obras-jorjao-setor-visitante-2027-03.jpg", alt: "Setor visitante do Jorjão passa por melhorias estruturais para 2027", legenda: "Movimentação de trabalhadores no setor visitante do estádio" }
+    ]
+  },
   {
     id: "estatica-hereda-oficial-lateral-direito-ex-crb",
     titulo: "Hereda é da FURIA: Tigre anuncia lateral-direito ex-CRB, nono reforço para 2027",
