@@ -1,0 +1,541 @@
+{
+ "gerado": "2027-01-01T16:17:07.389Z",
+ "capas": {
+  "corinthians-furia-novorizontino-tnt-sports-estreia-paulistao-2027": {
+   "capa": "/img/materias/neo-quimica-arena-vista-estacao-corinthians-itaquera-foto.webp",
+   "mobile": null,
+   "credito": "Foto: Divulgação / FURIA Novorizontino"
+  },
+  "opiniao-galinha-polones-davi-golias-felipe-makarios-furia-novorizontino": {
+   "capa": "/img/materias/opiniao-galinha-polones-davi-golias-felipe-makarios-furia-novorizontino.webp",
+   "mobile": "/img/materias/opiniao-galinha-polones-davi-golias-felipe-makarios-furia-novorizontino-mobile.webp",
+   "credito": "Foto: arquivo pessoal/Felipe Makarios · Arte: Portal O Novorizontino"
+  },
+  "quem-fica-elenco-campeao-serie-b-furia-novorizontino-2027-ano-de-cada-um": {
+   "capa": "/img/materias/quem-fica-elenco-campeao-serie-b-furia-novorizontino-2027-ano-de-cada-um.webp",
+   "mobile": "/img/materias/quem-fica-elenco-campeao-serie-b-furia-novorizontino-2027-ano-de-cada-um-mobile.webp",
+   "credito": "Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "novo-horizonte-mais-galinhas-que-gente-ibge-furia-novorizontino": {
+   "capa": "/img/materias/novo-horizonte-mais-galinhas-que-gente-ibge-furia-novorizontino.webp",
+   "mobile": "/img/materias/novo-horizonte-mais-galinhas-que-gente-ibge-furia-novorizontino-mobile.webp",
+   "credito": "Montagem: Portal O Novorizontino · Foto: Divulgação/FURIA Novorizontino · Galinhas: Matt Davis, nickodoherty e Dan Pappo/Flickr (CC BY 2.0)"
+  },
+  "caravana-furia-novorizontino-estreia-corinthians-itaquera-dezorganizada": {
+   "capa": "/img/materias/caravana-furia-novorizontino-estreia-corinthians-itaquera-dezorganizada.webp",
+   "mobile": "/img/materias/caravana-furia-novorizontino-estreia-corinthians-itaquera-dezorganizada-mobile.webp",
+   "credito": "Foto: Jorge Morales Piderit/Wikimedia Commons (CC0) · Arte: Portal O Novorizontino"
+  },
+  "vinicius-oficial-furia-novorizontino-meia-atacante-artilheiro-nautico": {
+   "capa": "/img/materias/vinicius-oficial-furia-novorizontino-meia-atacante-artilheiro-nautico.webp",
+   "mobile": "/img/materias/vinicius-oficial-furia-novorizontino-meia-atacante-artilheiro-nautico-mobile.webp",
+   "credito": "Foto do jogador: FURIA Novorizontino/Divulgação · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "vila-nova-furia-novorizontino-reforcos-promovidos-serie-a-2027": {
+   "capa": "/img/materias/vila-nova-furia-novorizontino-reforcos-promovidos-serie-a-2027.webp",
+   "mobile": "/img/materias/vila-nova-furia-novorizontino-reforcos-promovidos-serie-a-2027-mobile.webp",
+   "credito": "Fotos: divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "enderson-furia-novorizontino-seta-apontada-queda-serie-a-2027": {
+   "capa": "/img/materias/enderson-furia-novorizontino-seta-apontada-queda-serie-a-2027.webp",
+   "mobile": "/img/materias/enderson-furia-novorizontino-seta-apontada-queda-serie-a-2027-mobile.webp",
+   "credito": "Foto: divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "elenco-furia-novorizontino-2027-quem-fica-quem-chega-o-que-falta": {
+   "capa": "/img/materias/elenco-furia-novorizontino-2027-quem-fica-quem-chega-o-que-falta.webp",
+   "mobile": "/img/materias/elenco-furia-novorizontino-2027-quem-fica-quem-chega-o-que-falta-mobile.webp",
+   "credito": "Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "furia-novorizontino-recados-enderson-montemor-coletiva-28-12": {
+   "capa": "/img/materias/furia-novorizontino-recados-enderson-montemor-coletiva-28-12.webp",
+   "mobile": "/img/materias/furia-novorizontino-recados-enderson-montemor-coletiva-28-12-mobile.webp",
+   "credito": "Fotos: Felipe Makarios/O Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "enderson-furia-novorizontino-manteve-60-elenco-preparacao-longa": {
+   "capa": "/img/materias/enderson-furia-novorizontino-manteve-60-elenco-preparacao-longa.webp",
+   "mobile": "/img/materias/enderson-furia-novorizontino-manteve-60-elenco-preparacao-longa-mobile.webp",
+   "credito": "Foto: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "gui-negao-montemor-confirma-conversas-corinthians-furia-novorizontino": {
+   "capa": "/img/materias/gui-negao-montemor-confirma-conversas-corinthians-furia-novorizontino.webp",
+   "mobile": "/img/materias/gui-negao-montemor-confirma-conversas-corinthians-furia-novorizontino-mobile.webp",
+   "credito": "Foto: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor": {
+   "capa": "/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor-v2.webp",
+   "mobile": "/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor-v2-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "romulo-esperanca-nao-morreu-furia-novorizontino-palmeiras-2027": {
+   "capa": "/img/materias/romulo-esperanca-nao-morreu-furia-novorizontino-palmeiras-2027.webp",
+   "mobile": "/img/materias/romulo-esperanca-nao-morreu-furia-novorizontino-palmeiras-2027-mobile.webp",
+   "credito": "Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "silencio-que-antecede-o-trovao-furia-novorizontino-mercado-reforcos": {
+   "capa": "/img/materias/silencio-que-antecede-o-trovao-furia-novorizontino-mercado-reforcos.webp",
+   "mobile": "/img/materias/silencio-que-antecede-o-trovao-furia-novorizontino-mercado-reforcos-mobile.webp",
+   "credito": "Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "portal-o-novorizontino-23-paises-tigre-pelo-mundo": {
+   "capa": "/img/materias/portal-o-novorizontino-23-paises-tigre-pelo-mundo.webp",
+   "mobile": "/img/materias/portal-o-novorizontino-23-paises-tigre-pelo-mundo-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino · Dados: Vercel Analytics"
+  },
+  "raio-x-elenco-furia-novorizontino-2027-esquadrao-enderson-moreira": {
+   "capa": "/img/materias/raio-x-elenco-furia-novorizontino-2027-esquadrao-enderson-moreira.webp",
+   "mobile": "/img/materias/raio-x-elenco-furia-novorizontino-2027-esquadrao-enderson-moreira-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino, com fotos de divulgação do FURIA Novorizontino"
+  },
+  "copa-do-brasil-2027-furia-novorizontino-quando-estreia-quinta-fase-regras": {
+   "capa": "/img/materias/copa-do-brasil-2027-furia-novorizontino-quando-estreia-quinta-fase-regras.webp",
+   "mobile": "/img/materias/copa-do-brasil-2027-furia-novorizontino-quando-estreia-quinta-fase-regras-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "mirassol-2-0-furia-novorizontino-trio-neto-moura-eduardo-carlos-eduardo": {
+   "capa": "/img/materias/mirassol-2-0-furia-novorizontino-trio-neto-moura-eduardo-carlos-eduardo.webp",
+   "mobile": "/img/materias/mirassol-2-0-furia-novorizontino-trio-neto-moura-eduardo-carlos-eduardo-mobile.webp",
+   "credito": "Fotos dos jogadores: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "pedro-zenatti-emprestado-londrina-2027-furia-novorizontino": {
+   "capa": "/img/materias/pedro-zenatti-emprestado-londrina-2027-furia-novorizontino.webp",
+   "mobile": "/img/materias/pedro-zenatti-emprestado-londrina-2027-furia-novorizontino-mobile.webp",
+   "credito": "Fundo: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "tigres-em-acao-projeto-social-furia-novorizontino-40-criancas-futsal-novo-horizonte": {
+   "capa": "/img/materias/tigres-em-acao-projeto-social-furia-novorizontino-40-criancas-futsal-novo-horizonte-v2.webp",
+   "mobile": "/img/materias/tigres-em-acao-projeto-social-furia-novorizontino-40-criancas-futsal-novo-horizonte-v2-mobile.webp",
+   "credito": "Ilustração e arte: Portal O Novorizontino"
+  },
+  "raio-x-corinthians-capivariano-bragantino-primeiros-adversarios-furia-novorizontino-paulistao-2027": {
+   "capa": "/img/materias/raio-x-corinthians-capivariano-bragantino-primeiros-adversarios-furia-novorizontino-paulistao-2027.webp",
+   "mobile": "/img/materias/raio-x-corinthians-capivariano-bragantino-primeiros-adversarios-furia-novorizontino-paulistao-2027-mobile.webp",
+   "credito": "Fotos dos jogadores: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "estreia-furia-novorizontino-paulistao-2027-sabado-9-janeiro-16h-datas-novas": {
+   "capa": "/img/materias/estreia-furia-novorizontino-paulistao-2027-sabado-9-janeiro-16h-datas-novas.webp",
+   "mobile": "/img/materias/estreia-furia-novorizontino-paulistao-2027-sabado-9-janeiro-16h-datas-novas-mobile.webp",
+   "credito": "Foto: Juan Rodrigues e Rainier Moura/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "mercado-furia-novorizontino-virada-do-ano-oito-reforcos-quinze-saidas-falta-ataque": {
+   "capa": "/img/materias/mercado-furia-novorizontino-virada-do-ano-oito-reforcos-quinze-saidas-falta-ataque.webp",
+   "mobile": "/img/materias/mercado-furia-novorizontino-virada-do-ano-oito-reforcos-quinze-saidas-falta-ataque-mobile.webp",
+   "credito": "Fotos dos jogadores: Divulgação/FURIA Novorizontino · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "retrospectiva-2026-parte-2-serie-b-novorizontino-jogos-que-decidiram-titulo": {
+   "capa": "/img/materias/retrospectiva-2026-parte-2-serie-b-novorizontino-jogos-que-decidiram-titulo.webp",
+   "mobile": "/img/materias/retrospectiva-2026-parte-2-serie-b-novorizontino-jogos-que-decidiram-titulo-mobile.webp",
+   "credito": "Fotos dos jogadores: Divulgação/Novorizontino · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "corinthians-x-furia-novorizontino-reencontro-semifinal-o-que-mudou": {
+   "capa": "/img/materias/corinthians-x-furia-novorizontino-reencontro-semifinal-o-que-mudou.webp",
+   "mobile": "/img/materias/corinthians-x-furia-novorizontino-reencontro-semifinal-o-que-mudou-mobile.webp",
+   "credito": "Fotos dos jogadores: Divulgação/Novorizontino · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "gui-negao-erzurumspor-turquia-disputa-furia-novorizontino": {
+   "capa": "/img/materias/gui-negao-erzurumspor-turquia-disputa-furia-novorizontino.webp",
+   "mobile": "/img/materias/gui-negao-erzurumspor-turquia-disputa-furia-novorizontino-mobile.webp",
+   "credito": "Fundo: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "patrick-sao-paulo-presidente-confirma-acerto-nao-tem-mais-volta-furia-novorizontino": {
+   "capa": "/img/materias/patrick-sao-paulo-presidente-confirma-acerto-nao-tem-mais-volta-furia-novorizontino.webp",
+   "mobile": "/img/materias/patrick-sao-paulo-presidente-confirma-acerto-nao-tem-mais-volta-furia-novorizontino-mobile.webp",
+   "credito": "Foto do jogador: Divulgação/FURIA Novorizontino · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "retrospectiva-2026-parte-1-paulistao-novorizontino-final-selecao-desmontada": {
+   "capa": "/img/materias/retrospectiva-2026-parte-1-paulistao-novorizontino-final-selecao-desmontada.webp",
+   "mobile": "/img/materias/retrospectiva-2026-parte-1-paulistao-novorizontino-final-selecao-desmontada-mobile.webp",
+   "credito": "Fotos dos jogadores: Divulgação/Novorizontino · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "eduardo-oficial-furia-novorizontino-meia-campeao-libertadores-artilheiro-mirassol": {
+   "capa": "/img/materias/eduardo-oficial-furia-novorizontino-meia-campeao-libertadores-artilheiro-mirassol.webp",
+   "mobile": "/img/materias/eduardo-oficial-furia-novorizontino-meia-campeao-libertadores-artilheiro-mirassol-mobile.webp",
+   "credito": "Foto do jogador: FURIA Novorizontino/Divulgação · Arte: Portal O Novorizontino"
+  },
+  "neto-moura-oficial-furia-novorizontino-volante-recordista-mirassol": {
+   "capa": "/img/materias/neto-moura-e-do-tigre-furia-novorizontino-200-jogos.webp",
+   "mobile": "/img/materias/neto-moura-e-do-tigre-furia-novorizontino-200-jogos-mobile.webp",
+   "credito": "Foto do jogador: FURIA Novorizontino/Divulgação · Arte: Portal O Novorizontino"
+  },
+  "patrick-reuniao-decisiva-sao-paulo-a-vista-ou-parcelado-furia-novorizontino": {
+   "capa": "/img/materias/patrick-reuniao-decisiva-sao-paulo-a-vista-ou-parcelado-furia-novorizontino.webp",
+   "mobile": "/img/materias/patrick-reuniao-decisiva-sao-paulo-a-vista-ou-parcelado-furia-novorizontino-mobile.webp",
+   "credito": "Foto do jogador: Divulgação/FURIA Novorizontino · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "kauan-alemao-volta-furia-novorizontino-titulo-copa-parana-athletico": {
+   "capa": "/img/materias/kauan-alemao-volta-furia-novorizontino-titulo-copa-parana-athletico.webp",
+   "mobile": "/img/materias/kauan-alemao-volta-furia-novorizontino-titulo-copa-parana-athletico-mobile.webp",
+   "credito": "Foto do jogador: Divulgação/FURIA Novorizontino · Fundo: Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "torcida-organizada-novorizontino-guia-garra-do-tigre-furia": {
+   "capa": "/img/materias/torcida-organizada-novorizontino-guia-garra-do-tigre-furia.webp",
+   "mobile": "/img/materias/torcida-organizada-novorizontino-guia-garra-do-tigre-furia-mobile.webp",
+   "credito": "Foto: Juan Rodrigues/Novorizontino (divulgação) · Arte: Portal O Novorizontino"
+  },
+  "como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi": {
+   "capa": "/img/materias/como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi.webp",
+   "mobile": null,
+   "credito": "Projeção conceitual · Arte: Portal O Novorizontino"
+  },
+  "furia-novorizontino-exames-cardiologicos-pre-temporada-2027": {
+   "capa": "/img/materias/furia-novorizontino-exames-cardiologicos-pre-temporada-2027.webp",
+   "mobile": "/img/materias/furia-novorizontino-exames-cardiologicos-pre-temporada-2027-mobile.webp",
+   "credito": "Foto: Ozzair Jr./FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "patrick-sao-paulo-encaminhado-valores-furia-novorizontino": {
+   "capa": "/img/materias/patrick-sao-paulo-encaminhado-valores-furia-novorizontino.webp",
+   "mobile": "/img/materias/patrick-sao-paulo-encaminhado-valores-furia-novorizontino-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "regras-serie-a-2027-o-que-muda-furia-novorizontino": {
+   "capa": "/img/materias/regras-serie-a-2027-o-que-muda-furia-novorizontino.webp",
+   "mobile": "/img/materias/regras-serie-a-2027-o-que-muda-furia-novorizontino-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "retrospecto-furia-novorizontino-19-adversarios-serie-a-2027-confrontos": {
+   "capa": "/img/materias/retrospecto-furia-novorizontino-19-adversarios-serie-a-2027-confrontos.webp",
+   "mobile": "/img/materias/retrospecto-furia-novorizontino-19-adversarios-serie-a-2027-confrontos-mobile.webp",
+   "credito": "Fotos: Divulgação/FURIA Novorizontino · Dados: Transfermarkt e ogol · Arte: Portal O Novorizontino"
+  },
+  "tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos": {
+   "capa": "/img/materias/tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos.webp",
+   "mobile": "/img/materias/tabela-furia-novorizontino-serie-a-2027-estreia-coritiba-38-jogos-mobile.webp",
+   "credito": "Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "furia-novorizontino-perguntas-e-respostas-parceria-neymar-escudo-kings-league": {
+   "capa": "/img/materias/furia-novorizontino-perguntas-e-respostas-parceria-neymar-escudo-kings-league.webp",
+   "mobile": "/img/materias/furia-novorizontino-perguntas-e-respostas-parceria-neymar-escudo-kings-league-mobile.webp",
+   "credito": "Fotos: Divulgação e Ozzair Jr./FURIA Novorizontino · Escudos: marcas de seus titulares · Arte: Portal O Novorizontino"
+  },
+  "furia-visita-novo-horizonte-uniformes-patches-patrocinadores-fornecedor-local": {
+   "capa": "/img/materias/furia-visita-novo-horizonte-uniformes-patches-patrocinadores-fornecedor-local.webp",
+   "mobile": "/img/materias/furia-visita-novo-horizonte-uniformes-patches-patrocinadores-fornecedor-local-mobile.webp",
+   "credito": "Camisa: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "patrick-sao-paulo-proposta-zagueiro-furia-novorizontino": {
+   "capa": "/img/materias/patrick-sao-paulo-proposta-zagueiro-furia-novorizontino.webp",
+   "mobile": "/img/materias/patrick-sao-paulo-proposta-zagueiro-furia-novorizontino-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "pre-temporada-furia-novorizontino-tres-dias-treinos-dedo-leleti": {
+   "capa": "/img/materias/pre-temporada-furia-novorizontino-tres-dias-treinos-dedo-leleti.webp",
+   "mobile": "/img/materias/pre-temporada-furia-novorizontino-tres-dias-treinos-dedo-leleti-mobile.webp",
+   "credito": "Fotos: Ozzair Jr. e Juan Rodrigues/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "paulistao-2027-tabela-novorizontino-oito-jogos-analise": {
+   "capa": "/img/materias/paulistao-2027-tabela-novorizontino-oito-jogos-analise.webp",
+   "mobile": "/img/materias/paulistao-2027-tabela-novorizontino-oito-jogos-analise-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar": {
+   "capa": "/img/materias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar.webp",
+   "mobile": "/img/materias/estreia-paulistao-2027-corinthians-novorizontino-itaquera-como-chegar-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "corinthians-x-furia-novorizontino-onde-assistir-horario-ingressos-escalacoes-paulistao-2027": {
+   "capa": "/img/materias/corinthians-x-furia-novorizontino-onde-assistir-horario-ingressos-escalacoes-paulistao-2027.webp",
+   "mobile": "/img/materias/corinthians-x-furia-novorizontino-onde-assistir-horario-ingressos-escalacoes-paulistao-2027-mobile.webp",
+   "credito": "Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "elenco-furia-novorizontino-2027-setor-por-setor": {
+   "capa": "/img/materias/elenco-furia-novorizontino-2027-setor-por-setor.webp",
+   "mobile": "/img/materias/elenco-furia-novorizontino-2027-setor-por-setor-mobile.webp",
+   "credito": "Fotos: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes": {
+   "capa": "/img/materias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes.webp",
+   "mobile": "/img/materias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes-mobile.webp",
+   "credito": "Foto: Higor Basso/Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "bets-fora-camisas-15-clubes-serie-a-sem-patrocinio-master-trident-furia-novorizontino": {
+   "capa": "/img/materias/furia-novorizontino-entre-cinco-clubes-serie-a-com-patrocinio-master-2027.webp",
+   "mobile": "/img/materias/furia-novorizontino-entre-cinco-clubes-serie-a-com-patrocinio-master-2027-mobile.webp",
+   "credito": "Camisas: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "moises-santos-furia-novorizontino-pros-contras-sondagem": {
+   "capa": "/img/materias/moises-santos-novorizontino-sondagem-vitoria-fortaleza-juventude.webp",
+   "mobile": "/img/materias/moises-santos-novorizontino-sondagem-vitoria-fortaleza-juventude-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "perotti-negociacao-furia-novorizontino-avanca-ainda-nao-fechada": {
+   "capa": "/img/materias/perotti-acerta-furia-novorizontino-atacante-sport.webp",
+   "mobile": "/img/materias/perotti-acerta-furia-novorizontino-atacante-sport-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "furia-novorizontino-entre-cinco-clubes-serie-a-com-patrocinio-master-2027": {
+   "capa": "/img/materias/furia-novorizontino-entre-cinco-clubes-serie-a-com-patrocinio-master-2027.webp",
+   "mobile": "/img/materias/furia-novorizontino-entre-cinco-clubes-serie-a-com-patrocinio-master-2027-mobile.webp",
+   "credito": "Camisas: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "como-chegar-novo-horizonte-jorjao-carro-onibus-aviao": {
+   "capa": "/img/materias/como-chegar-novo-horizonte-jorjao.webp",
+   "mobile": "/img/materias/como-chegar-novo-horizonte-jorjao-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "onde-se-hospedar-novo-horizonte-jogo-jorjao-catanduva-rio-preto": {
+   "capa": "/img/materias/onde-ficar-novo-horizonte-jorjao.webp",
+   "mobile": "/img/materias/onde-ficar-novo-horizonte-jorjao-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "perotti-acerta-furia-novorizontino-atacante-sport": {
+   "capa": "/img/materias/perotti-acerta-furia-novorizontino-atacante-sport.webp",
+   "mobile": "/img/materias/perotti-acerta-furia-novorizontino-atacante-sport-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "jefferson-maciel-novorizontino-zagueiro-avai-acordo": {
+   "capa": "/img/materias/jefferson-maciel-novorizontino-zagueiro-avai-acordo.webp",
+   "mobile": "/img/materias/jefferson-maciel-novorizontino-zagueiro-avai-acordo-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "guia-reapresentacao-furia-novorizontino-16-dezembro-quem-volta-quem-chega": {
+   "capa": "/img/materias/guia-reapresentacao-furia-novorizontino-16-dezembro-quem-volta-quem-chega.webp",
+   "mobile": "/img/materias/guia-reapresentacao-furia-novorizontino-16-dezembro-quem-volta-quem-chega-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "moises-santos-novorizontino-sondagem-vitoria-fortaleza-juventude": {
+   "capa": "/img/materias/moises-santos-novorizontino-sondagem-vitoria-fortaleza-juventude.webp",
+   "mobile": "/img/materias/moises-santos-novorizontino-sondagem-vitoria-fortaleza-juventude-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "raio-x-mercado-furia-novorizontino-2027-reforcos-especulacoes-saidas": {
+   "capa": "/img/materias/raio-x-mercado-2027.webp",
+   "mobile": "/img/materias/raio-x-mercado-2027-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "furia-campea-major-singapura-cs2-jogadores-socios-neymar-novorizontino": {
+   "capa": "/img/materias/furia-campea-major-singapura-cs2-jogadores-socios-neymar-novorizontino.webp",
+   "mobile": "/img/materias/furia-campea-major-singapura-cs2-jogadores-socios-neymar-novorizontino-mobile.webp",
+   "credito": "Foto: Divulgação/PGL · Arte: Portal O Novorizontino"
+  },
+  "dois-escudos-camisa-furia-novorizontino-2027-torcida-repercussao": {
+   "capa": "/img/materias/dois-escudos-repercussao.webp",
+   "mobile": "/img/materias/dois-escudos-repercussao-mobile.webp",
+   "credito": "Divulgação/FURIA Novorizontino"
+  },
+  "jorjao-naming-rights-furia-novorizontino-mondelez-analise": {
+   "capa": "/img/materias/jorjao-naming-rights.webp",
+   "mobile": "/img/materias/jorjao-naming-rights-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "trident-patrocinadora-master-furia-novorizontino-2027-mondelez": {
+   "capa": "/img/materias/trident-master-2027.webp",
+   "mobile": "/img/materias/trident-master-2027-mobile.webp",
+   "credito": "Divulgação/FURIA Novorizontino"
+  },
+  "opiniao-novorizontino-loja-camisa-serie-a-venda-online": {
+   "capa": "/img/materias/opiniao-loja-serie-a.webp",
+   "mobile": "/img/materias/opiniao-loja-serie-a-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "onde-comprar-camisa-furia-novorizontino-2027-loja-online-preco": {
+   "capa": "/img/materias/onde-comprar-camisa-2027.webp",
+   "mobile": "/img/materias/onde-comprar-camisa-2027-mobile.webp",
+   "credito": "Divulgação/FURIA Novorizontino"
+  },
+  "furia-novorizontino-camisas-2027-detalhes-oficiais-jacquard-estreia-corinthians": {
+   "capa": "/img/materias/camisas-2027-release-oficial.webp",
+   "mobile": "/img/materias/camisas-2027-release-oficial-mobile.webp",
+   "credito": "Divulgação/FURIA Novorizontino"
+  },
+  "uniforme-completo-furia-novorizontino-2027-calcao-detalhes": {
+   "capa": "/img/materias/uniforme-completo-2027.webp",
+   "mobile": "/img/materias/uniforme-completo-2027-mobile.webp",
+   "credito": "Divulgação/FURIA Novorizontino"
+  },
+  "torcida-novorizontino-espera-camisa-2027-memes-cinco-estagios": {
+   "capa": "/img/materias/cinco-estagios-espera.webp",
+   "mobile": "/img/materias/cinco-estagios-espera-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "furia-novorizontino-camisa-paulistao-2027-atraso-torcida-espera": {
+   "capa": "/img/materias/cade-o-manto.webp",
+   "mobile": "/img/materias/cade-o-manto-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "furia-novorizontino-camisa-paulistao-2027-lancamento-hoje": {
+   "capa": "/img/materias/habemus-manto.webp",
+   "mobile": "/img/materias/habemus-manto-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "mercado-novorizontino-vinicius-nautico-carlos-eduardo-mirassol": {
+   "capa": "/img/materias/mercado-vinicius-carlos-eduardo.webp",
+   "mobile": "/img/materias/mercado-vinicius-carlos-eduardo-mobile.webp",
+   "credito": "Foto: Higor Basso/Novorizontino"
+  },
+  "camisa-furia-novorizontino-2027-torcedores-cocriacao": {
+   "capa": "/img/materias/camisa-2027-cocriacao.webp",
+   "mobile": "/img/materias/camisa-2027-cocriacao-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino"
+  },
+  "balanco-novorizontino-2025-direito-de-imagem-prejuizo": {
+   "capa": "/img/materias/balanco-2025.webp",
+   "mobile": "/img/materias/balanco-2025-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "dantas-athletico-compra-novorizontino-caixa": {
+   "capa": "/img/materias/dantas-venda.webp",
+   "mobile": "/img/materias/dantas-venda-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "edgard-montemor-enderson-efeito-ioio-novorizontino": {
+   "capa": "/img/materias/montemor-enderson.webp",
+   "mobile": "/img/materias/montemor-enderson-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "marcelo-hermes-furia-novorizontino-2027": {
+   "capa": "/img/materias/marcelo-hermes-encaminhado.webp",
+   "mobile": "/img/materias/marcelo-hermes-encaminhado-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "natal-iluminado-jorjao-2026-vilarejo-de-noel": {
+   "capa": "/img/materias/natal-iluminado-2026.webp",
+   "mobile": "/img/materias/natal-iluminado-2026-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "yago-felipe-furia-novorizontino-2027": {
+   "capa": "/img/materias/yago-felipe-encaminhado.webp",
+   "mobile": "/img/materias/yago-felipe-encaminhado-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "furia-novorizontino-novo-uniforme-2027-teaser": {
+   "capa": "/img/materias/novo-uniforme-teaser.webp",
+   "mobile": "/img/materias/novo-uniforme-teaser-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "opiniao-torcida-novorizontino-era-furia-todos-jogam-junto": {
+   "capa": "/img/materias/opiniao-torcida-furia.webp",
+   "mobile": "/img/materias/opiniao-torcida-furia-mobile.webp",
+   "credito": "Foto: Juan Rodrigues e Rainier Moura/Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "exclusivo-marcio-flores-novorizontino-dez-reforcos-2027": {
+   "capa": "/img/materias/novorizontino-dez-reforcos.webp",
+   "mobile": "/img/materias/novorizontino-dez-reforcos-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "novorizontino-confirma-saida-de-10-jogadores": {
+   "capa": "/img/materias/novorizontino-10-saidas.webp",
+   "mobile": "/img/materias/novorizontino-10-saidas-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "hereda-acerta-com-furia-novorizontino-2027": {
+   "capa": "/img/materias/hereda-novorizontino.webp",
+   "mobile": "/img/materias/hereda-novorizontino-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "cesar-martins-visto-novo-horizonte-vila-nova": {
+   "capa": "/img/materias/cesar-martins-novo-horizonte.webp",
+   "mobile": "/img/materias/cesar-martins-novo-horizonte-mobile.webp",
+   "credito": "Foto: Gustavo Ribeiro / Novorizontino"
+  },
+  "furia-novorizontino-verdade-ou-boato-10-teorias": {
+   "capa": "/img/materias/verdade-ou-boato-10-teorias.webp",
+   "mobile": "/img/materias/verdade-ou-boato-10-teorias-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "romulo-futuro-novorizontino-palmeiras-fluminense": {
+   "capa": "/img/materias/romulo-futuro.webp",
+   "mobile": "/img/materias/romulo-futuro-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "marlon-se-despede-do-novorizontino": {
+   "capa": "/img/materias/marlon-despedida.webp",
+   "mobile": "/img/materias/marlon-despedida-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "checagem-patrick-de-paula-reinaldo-bolasie-novorizontino": {
+   "capa": "/img/materias/checagem-patrick-reinaldo-bolasie.webp",
+   "mobile": "/img/materias/checagem-patrick-reinaldo-bolasie-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "mercado-carlao-nicolas-careca-ceara": {
+   "capa": "/img/materias/mercado-carlao-nicolas-careca-ceara.webp",
+   "mobile": "/img/materias/mercado-carlao-nicolas-careca-ceara-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "balanco-contratos-elenco-novorizontino-2027": {
+   "capa": "/img/materias/balanco-contratos-elenco-2027.webp",
+   "mobile": null,
+   "credito": "Arte: Portal O Novorizontino · fotos dos atletas: divulgação do clube"
+  },
+  "ivan-alvarino-se-despede-do-novorizontino": {
+   "capa": "/img/materias/ivan-alvarino-despedida.webp",
+   "mobile": null,
+   "credito": "Foto: arquivo do Portal O Novorizontino"
+  },
+  "romulo-botafogo-palmeiras-danilo-proposta-furia-novorizontino-30-por-cento": {
+   "capa": "/img/materias/romulo-futuro.webp",
+   "mobile": "/img/materias/romulo-futuro-mobile.webp",
+   "credito": "Foto: Divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "coletiva-enderson-montemor-hoje-13h30-jorjao-o-que-esperar": {
+   "capa": "/img/materias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes.webp",
+   "mobile": "/img/materias/exclusivo-edgard-montemor-entrevista-novorizontino-serie-a-2027-dois-centroavantes-mobile.webp",
+   "credito": "Foto: Higor Basso/Novorizontino · Arte: Portal O Novorizontino"
+  },
+  "portal-o-novorizontino-coletiva-hoje-credenciado-jorjao": {
+   "capa": "/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor-v2.webp",
+   "mobile": "/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor-v2-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  },
+  "ao-vivo-hora-da-coletiva-enderson-montemor-jorjao": {
+   "capa": "/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor-v2.webp",
+   "mobile": "/img/materias/primeira-coletiva-portal-o-novorizontino-jorjao-enderson-montemor-v2-mobile.webp",
+   "credito": "Arte: Portal O Novorizontino"
+  }
+ },
+ "fotos": [
+  {
+   "src": "/img/materias/estadio-jorge-ismael-de-biasi-jorjao-fachada-principal-panoramica-novo-horizonte.webp",
+   "credito": "Foto: Felipe Makarios/Portal O Novorizontino",
+   "alt": "Fachada principal do Estádio Dr. Jorge Ismael de Biasi (Jorjão), em Novo Horizonte (SP), em vista panorâmica",
+   "generica": true,
+   "slugs": [
+    "como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi"
+   ]
+  },
+  {
+   "src": "/img/materias/estadio-jorjao-fachada-lateral-portao-1-estatua-novo-horizonte.webp",
+   "credito": "Foto: Felipe Makarios/Portal O Novorizontino",
+   "alt": "Fachada lateral do Estádio Jorjão, em Novo Horizonte (SP), com o Portão 1 e a estátua do fundador",
+   "generica": true,
+   "slugs": [
+    "como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi"
+   ]
+  },
+  {
+   "src": "/img/materias/estadio-jorjao-muro-lateral-entrada-ambulancia-refletor-novo-horizonte.webp",
+   "credito": "Foto: Felipe Makarios/Portal O Novorizontino",
+   "alt": "Muro lateral do Estádio Jorjão, em Novo Horizonte (SP), com a entrada de ambulância e a torre de iluminação",
+   "generica": true,
+   "slugs": [
+    "como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi"
+   ]
+  },
+  {
+   "src": "/img/materias/estadio-jorjao-rampa-acesso-geral-portao-3-rua-novo-horizonte.webp",
+   "credito": "Foto: Felipe Makarios/Portal O Novorizontino",
+   "alt": "Rampa de acesso à arquibancada Geral e ao Portão 3 do Estádio Jorjão, em Novo Horizonte (SP)",
+   "generica": true,
+   "slugs": [
+    "como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi"
+   ]
+  },
+  {
+   "src": "/img/materias/estadio-jorjao-portao-3-geral-vista-da-rampa-novo-horizonte.webp",
+   "credito": "Foto: Felipe Makarios/Portal O Novorizontino",
+   "alt": "Portão 3 da Geral do Estádio Jorjão, em Novo Horizonte (SP), visto do alto da rampa",
+   "generica": true,
+   "slugs": [
+    "como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi"
+   ]
+  },
+  {
+   "src": "/img/materias/estadio-jorjao-portao-3-geral-fechado-torre-de-iluminacao-novo-horizonte.webp",
+   "credito": "Foto: Felipe Makarios/Portal O Novorizontino",
+   "alt": "Portões do Portão 3 da Geral do Estádio Jorjão, em Novo Horizonte (SP), com a torre de iluminação",
+   "generica": true,
+   "slugs": [
+    "como-o-jorjao-pode-ficar-serie-a-2027-estadio-jorge-ismael-de-biasi"
+   ]
+  }
+ ]
+}
