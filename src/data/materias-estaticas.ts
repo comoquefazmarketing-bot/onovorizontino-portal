@@ -8767,7 +8767,92 @@ const PATRICK_DESPEDIDA_OFICIAL = `
 <p class="m-credito">Fontes: FURIA Novorizontino (Instagram oficial, 02/01, 9h45); São Paulo FC (site oficial, 02/01, 9h15); ge (02/01 e 21/12); Lance!, via Head Topics (02/01); Jogada10, via iG (02/01); Mais Futebol (02/01); Avante Meu Tricolor, com dados do Sofascore; Vox Sports (22/12); tabela detalhada da FPF (22/12); tabela da CBF. Foto do jogador: Divulgação/FURIA Novorizontino.</p>
 `;
 
+const HEREDA_OFICIAL = `
+<p class="m-credito">Mercado · Oficial · Informações do anúncio do FURIA Novorizontino no Instagram e no X, do ge, do Lance!, do Terra e do CRB · Arte: Portal O Novorizontino</p>
+
+<p>O lateral-direito <strong>Hereda</strong> é oficialmente do <strong>FURIA Novorizontino</strong>. O clube anunciou a contratação na noite de sexta-feira (1º), no Instagram e no X, com a frase "Hereda é da FURIA Novorizontino!", e publicou neste sábado (2) um vídeo de boas-vindas ao jogador. Aos 28 anos, ele chega do CRB, onde viveu em 2026 a temporada mais produtiva da carreira, para disputar a lateral direita na primeira Série A da história do Tigre.</p>
+
+<div class="m-stats">
+  <div><b>28</b><span>anos</span></div>
+  <div><b>47</b><span>jogos pelo CRB em 2026</span></div>
+  <div><b>10</b><span>participações em gols em 2026</span></div>
+  <div><b>133</b><span>jogos pelo Náutico</span></div>
+</div>
+
+<div class="m-painel">
+  <h3>Situação em 02/01</h3>
+  <p><b>Oficial.</b> Anunciado pelo FURIA Novorizontino no Instagram e no X em 1º de janeiro, às 20h35. <b>Duração do contrato:</b> o clube não informou. <b>Valores:</b> não divulgados. Hereda não renovou com o CRB, segundo o ge, e chega depois do fim do contrato. Na leitura do portal, por isso, a contratação não deve envolver pagamento de transferência.</p>
+</div>
+
+<h2>O que diz o anúncio do clube</h2>
+<p>O post de apresentação é curto. O FURIA Novorizontino escreveu que "o lateral Hereda chega para reforçar a zaga em 2027" e encerrou com "Bem-vindo, guerreiro!". A publicação foi feita em conjunto com o perfil do próprio jogador, marcada em Novo Horizonte. Até o começo da tarde deste sábado, tinha mais de 4 mil curtidas e 150 comentários.</p>
+<p>No sábado, o clube publicou um segundo post, um vídeo com a mensagem "Seja bem-vindo à FURIA Novorizontino", que passou de 65 mil visualizações nas primeiras horas. É o mesmo roteiro que o clube usou com os outros reforços: primeiro o card do anúncio, depois o vídeo do jogador já em Novo Horizonte.</p>
+
+<h2>Como a contratação chegou até aqui</h2>
+<ol class="m-linha">
+  <li><time>04.12</time><div><b>A despedida do CRB</b>Sem renovar o contrato, Hereda se despede do clube alagoano nas redes. O ge já informa que ele vai acertar com o Tigre.</div></li>
+  <li><time>05.12</time><div><b>O portal antecipa</b>Com informações da Placar e do jornalista Lucas Rossafa, <a href="/noticias/hereda-acerta-com-furia-novorizontino-2027">o portal publicou que o acerto estava perto</a>.</div></li>
+  <li><time>27.12</time><div><b>Na conta da imprensa</b>O ge já lista Hereda entre os acertos do Tigre para 2027, ainda sem o anúncio do clube.</div></li>
+  <li><time>01.01</time><div><b>Oficial</b>O FURIA Novorizontino anuncia o lateral às 20h35, no primeiro dia do ano.</div></li>
+</ol>
+<p>Foram quase quatro semanas entre a despedida do CRB e o anúncio. Na leitura do portal, a demora tem explicação simples: o contrato de Hereda com o clube alagoano ia até dezembro, e o Tigre esperou o vínculo acabar para oficializar.</p>
+
+<h2>Quem é Hereda</h2>
+<p>Diogo Hereda da Silva passou pelas categorias de base de Cruzeiro, Fluminense e Vasco, segundo o Terra, e foi revelado como profissional pelo <strong>Náutico</strong>, segundo o ge. No Timbu, entre 2018 e 2022, fez <strong>133 jogos</strong>, com três gols e cinco assistências, pelos números do ge.</p>
+<p>Chegou ao <strong>CRB</strong> em 2023, jogou pelo clube alagoano em 2023 e 2024, foi emprestado ao <strong>Sport</strong> em 2025, na Série A, e voltou a Maceió em 2026. Pelo CRB, foi bicampeão alagoano. Na última temporada, segundo o Lance!, fez <strong>47 jogos, com três gols e sete assistências</strong>, a melhor marca ofensiva da carreira.</p>
+<ul>
+  <li><strong>Lateral de apoio:</strong> participa da construção das jogadas e chega à linha de fundo, como mostram as dez participações em gols de 2026.</li>
+  <li><strong>Experiência de Série A:</strong> passou o ano de 2025 no Sport, na elite, o que conta para um elenco que vai estrear na divisão.</li>
+  <li><strong>Recuperação:</strong> segundo o ge, recuperou a titularidade no CRB e foi peça importante na reta final da Série B.</li>
+</ul>
+
+<h2>A despedida de Maceió</h2>
+<p>Hereda se despediu do CRB em 4 de dezembro, com uma mensagem nas redes. Segundo o ge e a Gazeta de Alagoas, ele agradeceu ao clube por ter apostado nele num momento em que se recuperava de lesões, lamentou não ter alcançado o acesso à Série A com o time alagoano e terminou com esta frase: <em>"Hoje, me despeço como jogador, mas tenham certeza de que o CRB ganhou mais um torcedor"</em>.</p>
+
+<h2>Como fica a lateral direita do Tigre</h2>
+<table class="m-tabela">
+  <thead><tr><th>Jogador</th><th>Situação</th></tr></thead>
+  <tbody>
+    <tr class="m-destaque"><td><b>Hereda</b></td><td>Reforço oficial, 28 anos, ex-CRB</td></tr>
+    <tr><td><b>Madson</b></td><td>Renovou com o clube, contrato até o fim de 2027</td></tr>
+    <tr><td><b>Arthur Barbosa</b></td><td>Contrato terminou em 2026, situação a definir</td></tr>
+  </tbody>
+</table>
+<p>A lateral direita era uma das posições que o Tigre precisava resolver: Alvariño e Jhilmar Lora estão entre as saídas confirmadas pela diretoria em dezembro, segundo a Placar. Com Hereda, o técnico Enderson Moreira ganha um lateral de apoio para disputar a posição com Madson, como também apontou o Terra.</p>
+
+<h2>O nono reforço</h2>
+<p>Pela conta do <a href="/mercado">Placar do Mercado</a> do portal, Hereda é o <strong>nono reforço anunciado</strong> pelo FURIA Novorizontino para 2027, sem contar a volta de Kauan Alemão do empréstimo ao Athletico-PR. A lista tem os zagueiros Jefferson Maciel e Lucas Ribeiro, o lateral-esquerdo Marcelo Hermes, os atacantes Carlos Eduardo e Perotti, o volante Neto Moura, o meia Eduardo, o meia-atacante Vinícius e, agora, Hereda.</p>
+<p>A chegada acontece no mesmo fim de semana da saída do zagueiro Patrick, oficializado pelo São Paulo neste sábado, como o portal mostrou <a href="/noticias/patrick-despedida-furia-novorizontino-homenagem-sao-paulo-oficial-2029">nesta matéria</a>. A defesa segue sendo o setor que mais mexe no elenco campeão da Série B.</p>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Na opinião do portal, é uma contratação coerente com o que o clube tem feito neste mercado: jogadores experientes, acostumados à pressão de Série B e com passagem pela elite, que chegam sem custo de transferência. Hereda não é um nome de impacto para a torcida, mas resolve uma carência real, a lateral direita, que perdeu dois jogadores no fim de 2026.</p>
+<p>O ponto a acompanhar é a parte física. O próprio jogador lembrou, na despedida do CRB, que passou por um período de recuperação de lesões. A temporada de 2026, com 47 jogos, indica que esse período ficou para trás, mas o calendário de 2027, com Paulistão, Copa do Brasil e Série A, vai exigir mais.</p>
+<p>A disputa com Madson tende a ser boa para o Tigre. São dois laterais de características parecidas, e a concorrência numa posição que exige muito fôlego ajuda a manter o nível ao longo do ano. A estreia no Paulistão é no sábado, 9 de janeiro, contra o Corinthians, em Itaquera, e Hereda tem uma semana para se adaptar.</p>
+
+<p class="m-credito">Fontes: FURIA Novorizontino (Instagram e X oficiais, 01/01 e 02/01); ge (04/12 e 27/12); Lance!, via Head Topics (02/01) e levantamento de 2026; Terra, com Esporte News Mundo (01/01); CRB (08/12); Gazeta de Alagoas (04/12); revista Placar (05/12). Arte: Portal O Novorizontino, sem fotos de outros veículos.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-hereda-oficial-lateral-direito-ex-crb",
+    titulo: "Hereda é da FURIA: Tigre anuncia lateral-direito ex-CRB, nono reforço para 2027",
+    slug: "hereda-oficial-furia-novorizontino-lateral-direito-ex-crb-2027",
+    categoria: "Mercado",
+    resumo_ia: "O FURIA Novorizontino anunciou na noite de 1º de janeiro o lateral-direito Hereda, de 28 anos, que chega do CRB depois da melhor temporada da carreira: 47 jogos, 3 gols e 7 assistências em 2026. Veja quem é, como fica a lateral direita, a disputa com Madson e a análise do portal.",
+    titulo_seo: "Hereda é oficial no FURIA Novorizontino: quem é o lateral",
+    descricao_seo: "FURIA Novorizontino anuncia Hereda, lateral-direito de 28 anos ex-CRB e revelado pelo Náutico. Números, a disputa com Madson e o nono reforço para 2027.",
+    palavras_chave: ["Hereda", "Hereda Novorizontino", "Hereda CRB", "lateral-direito Novorizontino", "reforços Novorizontino 2027", "FURIA Novorizontino", "mercado Novorizontino"],
+    faq: [{"pergunta": "O Novorizontino contratou Hereda?", "resposta": "Sim. O FURIA Novorizontino anunciou o lateral-direito no Instagram e no X em 1º de janeiro de 2027."}, {"pergunta": "De onde vem Hereda?", "resposta": "Do CRB, onde jogou em 2023, 2024 e 2026. Foi revelado pelo Náutico, segundo o ge, e passou 2025 emprestado ao Sport."}, {"pergunta": "Quais os números de Hereda em 2026?", "resposta": "47 jogos, 3 gols e 7 assistências pelo CRB, segundo o Lance!."}, {"pergunta": "Qual a duração do contrato de Hereda?", "resposta": "O clube não informou a duração do contrato nem os valores."}],
+    enquete: {"pergunta": "Quem começa na lateral direita em Itaquera?", "opcoes": ["Hereda", "Madson", "Depende do adversário"]},
+    conteudo: HEREDA_OFICIAL.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/hereda-oficial-furia-novorizontino-lateral-direito-ex-crb-2027.webp",
+    capa_mobile: "/img/materias/hereda-oficial-furia-novorizontino-lateral-direito-ex-crb-2027-mobile.webp",
+    credito_capa: "Escudo: FURIA Novorizontino · Arte: Portal O Novorizontino",
+    criado_em: '2027-01-02T11:32:00-03:00',
+    fonte_nome: "FURIA Novorizontino (Instagram e X oficiais, 01/01); ge; Lance!; Terra; CRB; Gazeta de Alagoas",
+    fonte_url: "https://www.instagram.com/p/Dhq_ib-u7Rq/",
+  },
   {
     id: "estatica-patrick-despedida-homenagem-oficial-sao-paulo",
     titulo: "\"Obrigado, Patrick\": FURIA Novorizontino se despede do zagueiro, oficializado pelo São Paulo até 2029",
