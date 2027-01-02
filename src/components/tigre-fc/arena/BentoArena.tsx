@@ -3,7 +3,6 @@ import TimeDosSonhos from '../pre-temporada/TimeDosSonhos';
 
 // Grade principal do hub (padrão console): o campo 3D do Time dos Sonhos em destaque e os 3 minigames ao lado.
 import Link from 'next/link';
-import TimeDosSonhos from '../pre-temporada/TimeDosSonhos';
 
 const JOGOS = [
   { href: '/tigre-fc/penaltis', img: '/img/tigre-fc/capa-penaltis-uefa.png', nome: 'Pênaltis no Jorjão', xp: '+15 XP/gol' },
