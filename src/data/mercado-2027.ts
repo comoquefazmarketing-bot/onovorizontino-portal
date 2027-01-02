@@ -27,7 +27,7 @@ export interface Movimento {
   atletaId?: string;
 }
 
-export const MERCADO_ATUALIZADO_EM = '2026-12-29';
+export const MERCADO_ATUALIZADO_EM = '2027-01-02';
 
 /** Projeção da diretoria, mostrada enquanto não há chegadas anunciadas. */
 export const MERCADO_PROJECAO = { texto: 'A diretoria programa pelo menos dez reforços, alguns já com pré-contrato, segundo o assessor executivo Marcio Flores ao portal.', materia: 'exclusivo-marcio-flores-novorizontino-dez-reforcos-2027' };
@@ -53,7 +53,7 @@ export const MERCADO_2027: Movimento[] = [
 
   // ── Em negociação / em aberto
   { nome: 'Gui Negão', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Corinthians', detalhe: 'Empréstimo; o Tigre tem prioridade, segundo o Bolavip. Inter e Göztepe também interessados; nada assinado', fonte: 'Bolavip e ESPN (19/12); Diário do Grande ABC (20/12)', materia: 'gui-negao-prioridade-furia-novorizontino-opcao-compra-inter-goztepe', data: '2026-12-20' },
-  { nome: 'Patrick', posicao: 'Zagueiro', tipo: 'saida', status: 'diretoria', clube: 'São Paulo', detalhe: 'Presidente confirma acerto; falta trocar os papéis', fonte: 'Presidente Genilson Rocha Santos à rádio Energia 97 (22/12)', materia: 'patrick-sao-paulo-presidente-confirma-acerto-nao-tem-mais-volta-furia-novorizontino', data: '2026-12-22' },
+  { nome: 'Patrick', posicao: 'Zagueiro', tipo: 'saida', status: 'oficial', clube: 'São Paulo', detalhe: 'Transferência definitiva; contrato com o São Paulo até 31/12/2029; cerca de €1 milhão em duas parcelas, segundo o ge', fonte: 'São Paulo (site oficial) e FURIA Novorizontino (Instagram oficial), 02/01', materia: 'patrick-despedida-furia-novorizontino-homenagem-sao-paulo-oficial-2029', data: '2027-01-02' },
   { nome: 'Hereda', posicao: 'Lateral-direito', tipo: 'negociacao', status: 'negociacao', clube: 'CRB', detalhe: 'Contratação encaminhada, segundo a imprensa; sem anúncio do clube', fonte: 'ge, Placar e Lucas Rossafa', materia: 'hereda-acerta-com-furia-novorizontino-2027', data: '2026-12-15' },
   { nome: 'Yago Felipe', posicao: 'Meio-campista', tipo: 'negociacao', status: 'negociacao', clube: 'Chapecoense', detalhe: 'Encaminhado, segundo o ogol; livre no mercado e sem anúncio do clube', fonte: 'ogol', materia: 'yago-felipe-furia-novorizontino-2027', data: '2026-12-08' },
   { nome: 'David Braga', posicao: 'Atacante', tipo: 'negociacao', status: 'negociacao', clube: 'Remo', detalhe: 'Conversas entre os clubes em andamento; contrato com o Remo até 2027', fonte: 'O Liberal', data: '2026-12-11' },

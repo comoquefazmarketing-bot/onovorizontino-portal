@@ -8683,7 +8683,111 @@ const OPINIAO_GALINHA_DAVI_GOLIAS = `
 </div>
 `;
 
+const PATRICK_DESPEDIDA_OFICIAL = `
+<p class="m-credito">Mercado · Oficial · Informações da homenagem publicada pelo FURIA Novorizontino no Instagram, do anúncio oficial do São Paulo e do ge · Foto do jogador: Divulgação/FURIA Novorizontino</p>
+
+<p>Agora é oficial dos dois lados. O <strong>FURIA Novorizontino</strong> publicou na manhã deste sábado (2) uma homenagem de despedida ao zagueiro <strong>Patrick</strong>, horas depois de o <strong>São Paulo</strong> anunciar a contratação do jogador, com contrato até <strong>31 de dezembro de 2029</strong>. "Obrigado, Patrick!", escreveu o clube no Instagram, ao lembrar que o defensor "virou pilar da nossa defesa" na campanha do vice-paulista, do título da Série B e do acesso inédito à Série A.</p>
+
+<div class="m-stats">
+  <div><b>116</b><span>jogos pelo Tigre</span></div>
+  <div><b>2</b><span>gols</span></div>
+  <div><b>5</b><span>assistências</span></div>
+  <div><b>2029</b><span>contrato com o São Paulo</span></div>
+</div>
+
+<div class="m-painel">
+  <h3>Situação em 02/01</h3>
+  <p><b>Oficial.</b> O São Paulo anunciou a contratação às 9h15 em seu site, e o FURIA Novorizontino se despediu do jogador às 9h45 no Instagram. A transferência é definitiva. Os clubes não divulgaram os valores oficialmente. Segundo o ge, o negócio é de <b>cerca de 1 milhão de euros</b>, perto de R$ 6 milhões, pago em duas parcelas.</p>
+</div>
+
+<h2>O que diz a homenagem do Tigre</h2>
+<p>A publicação do FURIA Novorizontino foi feita em conjunto com o perfil do próprio Patrick e traz um texto curto, de tom de agradecimento. O clube escreveu que o zagueiro "chegou, virou pilar da nossa defesa e fez parte de um dos capítulos mais importantes da história do Tigre do Vale: vice-campeão paulista, campeão da Série B e o acesso inédito à Série A".</p>
+<p>Os números oficiais vieram junto: segundo o clube, Patrick <strong>defendeu o manto em 116 jogos desde 2024, marcou 2 gols e deu 5 assistências</strong>. O texto termina com elogios à postura do jogador, com "entrega, profissionalismo e respeito à nossa camisa em cada minuto", e com o desejo de "sucesso na nova etapa". Até o fim da manhã, o post tinha mais de 2,5 mil curtidas.</p>
+<p>Um detalhe para quem acompanha os números: em dezembro, o levantamento do Lance! citado pelo portal falava em três assistências. A conta do clube, agora, é de cinco. O portal passa a usar o número oficial.</p>
+
+<h2>O que o São Paulo anunciou</h2>
+<p>O anúncio do São Paulo saiu no site oficial do clube às 9h15. Segundo o texto, o Tricolor acertou com a equipe do interior a <strong>transferência definitiva</strong> do jogador, que chega com contrato válido até 31 de dezembro de 2029, ou seja, por três temporadas. Patrick já fez exames médicos e avaliações físicas e vai se juntar ao grupo na reapresentação para a pré-temporada. É o primeiro reforço do São Paulo para 2027, segundo o ge.</p>
+<p>Em declaração reproduzida pelo ge, Patrick falou em honra: <em>"Eu me sinto muito honrado de poder vestir a camisa do São Paulo. É uma grande oportunidade, a maior da minha carreira. Eu quero corresponder a isso dentro de campo"</em>.</p>
+<p>O texto oficial do São Paulo também chama o ex-clube do jogador de "FURIA Novorizontino, equipe finalista do Paulistão e campeã do Campeonato Brasileiro da Série B", já com o nome novo do Tigre.</p>
+
+<h2>Os valores do negócio</h2>
+<p>Nenhum dos clubes publicou os valores. As informações abaixo são da imprensa e ficam atribuídas a cada veículo:</p>
+<table class="m-tabela">
+  <thead><tr><th>Ponto</th><th>O que se sabe</th><th>Fonte</th></tr></thead>
+  <tbody>
+    <tr><td>Valor</td><td>Cerca de €1 milhão (R$ 6 milhões)</td><td>ge (02/01)</td></tr>
+    <tr><td>Parcelas</td><td>Duas, em março e junho de 2027</td><td>ge (02/01)</td></tr>
+    <tr><td>Valor em reais</td><td>Cerca de R$ 7,2 milhões</td><td>Jogada10, via iG (02/01)</td></tr>
+    <tr><td>Parte da Portuguesa</td><td>30% dos direitos econômicos</td><td>ge (21/12)</td></tr>
+    <tr class="m-destaque"><td>Contrato com o São Paulo</td><td>Até 31/12/2029</td><td>São Paulo (oficial)</td></tr>
+  </tbody>
+</table>
+<p>A diferença entre R$ 6 milhões e R$ 7,2 milhões vem, provavelmente, da cotação do euro usada por cada veículo e do valor exato do acordo, que nenhum dos clubes confirmou. A simulação do portal feita em 23/12, com base nos números do ge, apontava que o Tigre deve ficar com cerca de R$ 4,2 milhões depois de pagar a parte da Portuguesa. Os termos do acordo com a Lusa não foram divulgados.</p>
+
+<h2>Como a novela chegou ao fim</h2>
+<ol class="m-linha">
+  <li><time>18.12</time><div><b>A proposta</b>O São Paulo faz proposta pelo zagueiro, aprovado pelo técnico Rafael Guanaes. <a href="/noticias/patrick-sao-paulo-proposta-zagueiro-furia-novorizontino">O portal noticiou no mesmo dia.</a></div></li>
+  <li><time>20.12</time><div><b>Os valores</b>A ESPN fala em duas parcelas e contrato de três anos. <a href="/noticias/patrick-sao-paulo-encaminhado-valores-furia-novorizontino">Veja a matéria.</a></div></li>
+  <li><time>21.12</time><div><b>A reunião</b>Os clubes discutem pagamento à vista ou parcelado e, segundo o ge, fecham em março e junho. <a href="/noticias/patrick-reuniao-decisiva-sao-paulo-a-vista-ou-parcelado-furia-novorizontino">Veja a matéria.</a></div></li>
+  <li><time>22.12</time><div><b>"Não tem mais volta"</b>O presidente Genilson Rocha Santos confirma o acerto na rádio Energia 97. <a href="/noticias/patrick-sao-paulo-presidente-confirma-acerto-nao-tem-mais-volta-furia-novorizontino">Veja a matéria.</a></div></li>
+  <li><time>02.01</time><div><b>Oficial</b>O São Paulo anuncia às 9h15, e o FURIA Novorizontino se despede às 9h45.</div></li>
+</ol>
+
+<h2>Quem foi Patrick no Tigre</h2>
+<p>Patrick Marcos de Sousa Freitas nasceu em São Paulo em 9 de abril de 1999 e tem 1,83 m, segundo a ficha do São Paulo. Começou na base do EC São Bernardo, passou pelo Flamengo-SP e se formou na Portuguesa, onde estreou como profissional, ganhou a Copa Paulista de 2020 e o Paulistão A2 de 2022, eleito o melhor zagueiro da competição. Emprestado ao ABC, subiu com o time potiguar da Série C para a Série B de 2023.</p>
+<p>Chegou a Novo Horizonte em 2024 e se firmou rápido. Em 2026, foi titular na campanha que levou o clube à primeira final de Paulistão da sua história e disputou <strong>33 dos 38 jogos</strong> do título da Série B, segundo o São Paulo. Pelos dados do Sofascore citados pela imprensa, foram 46 jogos na temporada, com um gol e duas assistências.</p>
+<ul>
+  <li><strong>Canhoto:</strong> um perfil raro de zagueiro, que também pode jogar na lateral esquerda, segundo o site português Mais Futebol.</li>
+  <li><strong>Saída de bola:</strong> acertou 81% dos passes em 2026, pelos dados do Sofascore citados pelo Avante Meu Tricolor em dezembro.</li>
+  <li><strong>Vitrine:</strong> esteve na mira de Atlético-MG, Santos, Orlando City e FC Dallas durante a temporada, segundo o ge, e ficou para ser campeão.</li>
+</ul>
+
+<h2>Como fica a zaga do FURIA Novorizontino</h2>
+<p>Com a saída confirmada, estes são os zagueiros do elenco para 2027, pela lista do portal:</p>
+<table class="m-tabela">
+  <thead><tr><th>Zagueiro</th><th>Situação</th></tr></thead>
+  <tbody>
+    <tr><td><b>Eduardo Brock</b></td><td>Titular do time campeão, contrato até o fim de 2027</td></tr>
+    <tr><td><b>Jefferson Maciel</b></td><td>Reforço oficial, ex-Avaí, contrato até 2028</td></tr>
+    <tr><td><b>Lucas Ribeiro</b></td><td>Reforço oficial, ex-Goiás</td></tr>
+    <tr><td><b>Kauan Alemão</b></td><td>Voltou do empréstimo ao Athletico-PR</td></tr>
+    <tr><td><b>Gabriel Bahia</b></td><td>Contrato terminou em 2026, situação a definir</td></tr>
+  </tbody>
+</table>
+<p>O clube não anunciou até agora um zagueiro canhoto para a vaga. Em 22/12, o presidente disse à Vox Sports que o Tigre vai buscar um zagueiro para o lugar de Patrick, como o portal contou <a href="/noticias/genilson-presidente-furia-novorizontino-gui-negao-patrick-romulo-jorjao-vox-sports">nesta matéria</a>. Na defesa, a novidade mais recente é na lateral: o clube anunciou o lateral-direito Hereda na noite de sexta-feira (1º). O andamento das chegadas e saídas fica no <a href="/mercado">Placar do Mercado</a>.</p>
+
+<h2>Análise do portal (opinião)</h2>
+<p>Na opinião do portal, a despedida foi do tamanho do que Patrick representou. O clube poderia ter publicado uma nota seca, mas escolheu lembrar os três capítulos do ano, o vice-paulista, o título e o acesso, e fez o post junto com o jogador. Para um clube que quer construir identidade na primeira Série A da sua história, tratar bem quem sai também é mensagem para quem chega.</p>
+<p>O ponto de atenção é o relógio. A estreia no Paulistão é no sábado, 9 de janeiro, contra o Corinthians, em Itaquera, e o Tigre ainda não tem o substituto com o mesmo perfil. Brock, Jefferson Maciel e Lucas Ribeiro dão número ao setor, mas nenhum foi apresentado como canhoto. Se a reposição não vier antes da estreia, Enderson Moreira vai ter que montar uma dupla nova e ganhar entrosamento com o campeonato em andamento.</p>
+<p>No balanço, a venda tem lógica. O Tigre vende por cerca de 1 milhão de euros, segundo o ge, um jogador que chegou da Portuguesa e saiu valorizado, e recebe a maior parte no primeiro semestre, quando precisa reforçar o elenco para a elite. O que vai definir se foi um bom negócio é o que o clube fizer com esse dinheiro nas próximas semanas.</p>
+
+<h2>O reencontro já tem data</h2>
+<p>O torcedor vai rever Patrick cedo. O FURIA Novorizontino recebe o São Paulo no Jorjão no <strong>domingo, 14 de fevereiro, às 20h30</strong>, pela 8ª rodada do <a href="/tabela">Paulistão</a>, segundo a tabela detalhada da FPF. Na Série A, os times se enfrentam na 10ª rodada, em São Paulo, entre 10 e 12 de abril, e na 29ª, em Novo Horizonte, em setembro, pela tabela da CBF.</p>
+
+<p class="m-credito">Fontes: FURIA Novorizontino (Instagram oficial, 02/01, 9h45); São Paulo FC (site oficial, 02/01, 9h15); ge (02/01 e 21/12); Lance!, via Head Topics (02/01); Jogada10, via iG (02/01); Mais Futebol (02/01); Avante Meu Tricolor, com dados do Sofascore; Vox Sports (22/12); tabela detalhada da FPF (22/12); tabela da CBF. Foto do jogador: Divulgação/FURIA Novorizontino.</p>
+`;
+
 export const MATERIAS_ESTATICAS: MateriaEstatica[] = [
+  {
+    id: "estatica-patrick-despedida-homenagem-oficial-sao-paulo",
+    titulo: "\"Obrigado, Patrick\": FURIA Novorizontino se despede do zagueiro, oficializado pelo São Paulo até 2029",
+    slug: "patrick-despedida-furia-novorizontino-homenagem-sao-paulo-oficial-2029",
+    categoria: "Mercado",
+    resumo_ia: "O FURIA Novorizontino publicou neste sábado (2) uma homenagem de despedida a Patrick, com os números oficiais: 116 jogos, 2 gols e 5 assistências desde 2024. Pouco antes, o São Paulo anunciou a compra definitiva do zagueiro, com contrato até 2029. Veja o que diz a homenagem, os valores segundo o ge, a zaga sem ele e a análise do portal.",
+    titulo_seo: "Patrick: FURIA Novorizontino se despede; São Paulo oficializa",
+    descricao_seo: "FURIA Novorizontino homenageia Patrick (116 jogos, 2 gols, 5 assistências) e São Paulo anuncia o zagueiro até 2029. Valores, a zaga sem ele e o reencontro.",
+    palavras_chave: ["Patrick", "Patrick São Paulo", "Patrick Novorizontino", "Patrick zagueiro", "FURIA Novorizontino", "São Paulo anuncia Patrick", "despedida Patrick", "mercado Novorizontino"],
+    faq: [{"pergunta": "O Patrick saiu do Novorizontino?", "resposta": "Sim. O São Paulo anunciou a contratação definitiva do zagueiro em 2 de janeiro de 2027, e o FURIA Novorizontino publicou uma homenagem de despedida no mesmo dia."}, {"pergunta": "Até quando vai o contrato de Patrick com o São Paulo?", "resposta": "Até 31 de dezembro de 2029, segundo o site oficial do São Paulo."}, {"pergunta": "Quantos jogos Patrick fez pelo Novorizontino?", "resposta": "116 jogos desde 2024, com 2 gols e 5 assistências, segundo a homenagem publicada pelo clube."}, {"pergunta": "Quanto o São Paulo pagou por Patrick?", "resposta": "Os clubes não divulgaram. Segundo o ge, cerca de 1 milhão de euros, perto de R$ 6 milhões, em duas parcelas, em março e junho."}],
+    enquete: {"pergunta": "Qual vai ser a marca de Patrick na história do Tigre?", "opcoes": ["Pilar do acesso", "Bom zagueiro, mas substituível", "Saiu na hora certa"]},
+    conteudo: PATRICK_DESPEDIDA_OFICIAL.trim(),
+    autor_ia: "Redação O Novorizontino",
+    imagem_capa: "/img/materias/patrick-despedida-furia-novorizontino-homenagem-sao-paulo-oficial-2029.webp",
+    capa_mobile: "/img/materias/patrick-despedida-furia-novorizontino-homenagem-sao-paulo-oficial-2029-mobile.webp",
+    credito_capa: "Foto: divulgação/FURIA Novorizontino · Arte: Portal O Novorizontino",
+    criado_em: '2027-01-02T11:28:00-03:00',
+    fonte_nome: "FURIA Novorizontino (Instagram oficial, 02/01); São Paulo FC (site oficial, 02/01); ge; Lance!; Jogada10; Mais Futebol",
+    fonte_url: "https://www.instagram.com/p/DhsaDEfNLMz/",
+  },
   {
     id: "estatica-corinthians-furia-tnt",
     titulo: "Corinthians x FURIA Novorizontino deve ter a TNT Sports na estreia do Paulistão",
